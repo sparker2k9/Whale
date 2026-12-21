@@ -54,7 +54,7 @@ export class RawWorkspaceBackup {
 
   static async create(parentDir: string, operationId: string): Promise<RawWorkspaceBackup> {
     const safeOp = operationId.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 32)
-    const dir = path.join(parentDir, `orca-rewind-backup-${safeOp}-${randomUUID().slice(0, 8)}`)
+    const dir = path.join(parentDir, `whale-rewind-backup-${safeOp}-${randomUUID().slice(0, 8)}`)
     await mkdir(dir, { recursive: true })
     // Stamp the start with the workspace's own filesystem clock (same device): Windows file times
     // run ~1 ms ahead of Date.now(), which flagged files written just before rewind as edited.

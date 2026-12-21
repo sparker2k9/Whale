@@ -61,7 +61,7 @@ export async function createQueuedMessageTestRig(
   } = {}
 ) {
   const SESSION = options.sessionId ?? DEFAULT_SESSION
-  const root = await mkdtemp(join(tmpdir(), 'orca-queued-messages-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-queued-messages-'))
   resetHostTestOperationIds()
   let store = await openTestAgentSessionRecordStore(root, options)
   const provider = createQueuedRigProvider(

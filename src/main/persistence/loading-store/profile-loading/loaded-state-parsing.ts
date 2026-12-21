@@ -2,10 +2,10 @@ import type { OnboardingAgentSurfaceCohort } from '../../../../shared/telemetry/
 import { homedir } from 'node:os'
 import { normalizeProxyUrl } from '../../../../shared/network/network-proxy'
 import { normalizeKagiSessionLink } from '../../../../shared/browser/navigation/browser-url'
-import type { PersistedState } from '../../../../shared/orca-profiles/persisted-state-types'
+import type { PersistedState } from '../../../../shared/whale-profiles/persisted-state-types'
 import type { ChatUiLaunchTipAudience } from '../../../../shared/feature-education/chat-ui-launch-tip-audience'
 import type { SshPtyConsumerRecovery } from '../../../../shared/remote-runtime/ssh/ssh-types'
-import { getDefaultPersistedState } from '../../../../shared/orca-profiles/constants'
+import { getDefaultPersistedState } from '../../../../shared/whale-profiles/constants'
 import { pruneLocalTerminalScrollbackBuffers } from '../../../../shared/workspace-session/workspace-session-terminal-buffers'
 import { pruneWorkspaceSessionBrowserHistory } from '../../../../shared/workspace-session/workspace-session-browser-history'
 import { clearMissingProjectGroupMemberships } from '../../../../shared/project/groups/project-groups'
@@ -258,7 +258,7 @@ export class LoadedStateParsingOperations {
       chatUiLaunchTipAudience ?? this.cohorts.captureChatUiLaunchTipAudience(undefined)
     const migrated = {
       ...this.cohorts.carryChatUiChoices(
-        this.cohorts.seedDeleteOrcaChatsWithWorkspace(
+        this.cohorts.seedDeleteWhaleChatsWithWorkspace(
           this.cohorts.keepMobileButtonForExistingProfiles(
             this.cohorts.keepAppRailAndActivityCenterOffForExistingProfiles(
               this.cohorts.seedWorktreeCardStyle(

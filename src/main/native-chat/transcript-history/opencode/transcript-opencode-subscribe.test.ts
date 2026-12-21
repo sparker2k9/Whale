@@ -104,7 +104,7 @@ it('recovers a transcript gap with a pageable replacement and continues appendin
 
 it('replaces the window when a rewrite cannot be an in-place update', async () => {
   vi.useFakeTimers()
-  tempDir = mkdtempSync(join(tmpdir(), 'orca-opencode-subscribe-'))
+  tempDir = mkdtempSync(join(tmpdir(), 'whale-opencode-subscribe-'))
   const dbPath = join(tempDir, 'opencode.db')
   writeOpenCodeSqliteDatabase(dbPath, [
     {

@@ -1,5 +1,5 @@
 import { types } from 'node:util'
-import type { PersistedState } from '../../../../shared/orca-profiles/persisted-state-types'
+import type { PersistedState } from '../../../../shared/whale-profiles/persisted-state-types'
 import { omitDefaultWorktreeMetaFields } from '../../../../shared/worktree/metadata/meta-persisted-defaults'
 import type { WorktreeMeta } from '../../../../shared/worktree/meta-types'
 import { isPatchedSaveDomain } from '../../profile-save-domains'

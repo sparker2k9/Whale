@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import type { FolderWorkspace } from '../../../../shared/folder-workspaces/folder-workspace-types'
-import type { PersistedState } from '../../../../shared/orca-profiles/persisted-state-types'
+import type { PersistedState } from '../../../../shared/whale-profiles/persisted-state-types'
 import type { Repo } from '../../../../shared/repository/repo-types'
 import type { WorktreeMeta } from '../../../../shared/worktree/meta-types'
 import { getRepoExecutionHostId } from '../../../../shared/execution-host/execution-host'
@@ -49,7 +49,7 @@ export function migrateFolderWorkspaceToWorktreeMeta(args: {
     executionHostId: _executionHostId,
     linkedTask,
     updatedAt: _updatedAt,
-    orcadRetained: _orcadRetained,
+    whaledRetained: _whaledRetained,
     // First-message rename state is folder-title state; project instance ids have no title-rename path.
     pendingFirstAgentMessageRename: _pendingFirstAgentMessageRename,
     firstAgentMessageRenameError: _firstAgentMessageRenameError,

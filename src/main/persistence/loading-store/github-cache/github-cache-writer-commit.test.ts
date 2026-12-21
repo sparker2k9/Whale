@@ -22,9 +22,9 @@ afterEach(() => {
 })
 
 function dataFile(): string {
-  const directory = mkdtempSync(join(tmpdir(), 'orca-github-cache-writer-'))
+  const directory = mkdtempSync(join(tmpdir(), 'whale-github-cache-writer-'))
   directories.push(directory)
-  return join(directory, 'orca-data.json')
+  return join(directory, 'whale-data.json')
 }
 
 describe('commitGitHubCacheRows', () => {

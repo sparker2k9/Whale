@@ -5,7 +5,7 @@ import { getLocalRepoForRegisteredWorktree } from '../../../ipc/worktrees/local-
 import { getLocalTaskFolderRoots } from '../../../ipc/filesystem/access/local-task-folder-roots'
 import { isRecordedLocalRoot } from '../../../ipc/worktrees/removal/registered-worktree-root-match'
 import { getRepoForSourceControlAi } from '../../../ipc/filesystem/source-control/filesystem-source-control-ai-targets'
-import { OrcaRuntimeService } from '../../../runtime/orca-runtime'
+import { WhaleRuntimeService } from '../../../runtime/whale-runtime'
 import { local, pathStore } from './worktree-path-index.test-fixture'
 
 afterEach(() => {
@@ -27,7 +27,7 @@ it('does not enumerate 1,900 metadata rows again between activity writes and pat
     { target: local('remote::/checkout/'), meta: {} },
     { target, meta: { taskFolderRoot: path } }
   ])
-  const runtime = new OrcaRuntimeService(store)
+  const runtime = new WhaleRuntimeService(store)
   async function lookup() {
     expect(getLocalRepoForRegisteredWorktree(store, path, path)?.id).toBe('r')
     expect(getLocalTaskFolderRoots(store)).toEqual([path])

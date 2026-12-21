@@ -14,7 +14,7 @@ afterEach(async () => {
 })
 
 it('stamps the rewind start with the filesystem clock, not Date.now()', async () => {
-  const root = await mkdtemp(path.join(tmpdir(), 'orca-raw-backup-'))
+  const root = await mkdtemp(path.join(tmpdir(), 'whale-raw-backup-'))
   roots.push(root)
   const workspace = path.join(root, 'workspace')
   await mkdir(workspace)

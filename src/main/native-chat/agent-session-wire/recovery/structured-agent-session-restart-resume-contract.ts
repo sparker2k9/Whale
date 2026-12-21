@@ -1,4 +1,4 @@
-import type { AgentSessionOrcaStopCause } from '../../../../shared/agent-session/lifecycle/stopping/agent-session-orca-stop'
+import type { AgentSessionWhaleStopCause } from '../../../../shared/agent-session/lifecycle/stopping/agent-session-whale-stop'
 import type { AgentSessionResumeTrigger } from '../../../../shared/agent-session/lifecycle/resume/agent-session-resume-marker'
 import type { createInterruptedContinuation } from './structured-agent-session-interrupted-continuation'
 import type { StructuredAgentSessionContinuationOutcome } from './structured-agent-session-restart-continuation'
@@ -11,13 +11,13 @@ import type {
 
 export type StructuredAgentSessionRestartCut = {
   /** A reboot reads as the crash it is to this run: nothing recorded an offer before it. */
-  cause: Exclude<AgentSessionOrcaStopCause, 'reboot'>
+  cause: Exclude<AgentSessionWhaleStopCause, 'reboot'>
   turnId: string
   /** The turn was asking its person: the prompt's item when known. */
   waitingOnPerson?: true
   /** A crash that did not prove the agent exited: it may still be running. */
   exitUnproven?: true
-  /** Orca handed the cut back to the agent but never saw it taken: it may be running. */
+  /** Whale handed the cut back to the agent but never saw it taken: it may be running. */
   continuationUnconfirmed?: true
   /** The lead's turn had finished; only its background work was cut. */
   leadDone?: true

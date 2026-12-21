@@ -34,7 +34,7 @@ vi.mock('node:fs/promises', async (original) => {
     ...fs,
     // Liveness reads text only.
     readFile: async (path: string, encoding: BufferEncoding) => {
-      if (path.includes('.orca-users')) {
+      if (path.includes('.whale-users')) {
         reads.records += 1
       }
       return fs.readFile(path, encoding)
@@ -58,7 +58,7 @@ afterEach(async () => {
 })
 
 it.each([9, 90])('keeps %i recorded releases without reading a record', async (count) => {
-  data = await mkdtemp(join(tmpdir(), 'orca-release-liveness-'))
+  data = await mkdtemp(join(tmpdir(), 'whale-release-liveness-'))
   const folders = Array.from({ length: count }, (_, index) => join(data!, String(index)))
   for (const folder of folders) {
     await mkdir(join(folder, RELEASE_USERS_DIRECTORY), { recursive: true })
@@ -71,7 +71,7 @@ it.each([9, 90])('keeps %i recorded releases without reading a record', async (c
 })
 
 it.each([9, 90])('leaves nothing in %i releases when record writes fail', async (count) => {
-  data = await mkdtemp(join(tmpdir(), 'orca-release-liveness-'))
+  data = await mkdtemp(join(tmpdir(), 'whale-release-liveness-'))
   const folders = Array.from({ length: count }, (_, index) =>
     join(data!, 'agent-runtimes', 'claude', String(index))
   )
@@ -95,7 +95,7 @@ it.each([9, 90])('leaves nothing in %i releases when record writes fail', async 
 })
 
 it.each([9, 90])('keeps %i pre-recording releases without reading a record', async (count) => {
-  data = await mkdtemp(join(tmpdir(), 'orca-release-liveness-'))
+  data = await mkdtemp(join(tmpdir(), 'whale-release-liveness-'))
   const root = join(data, 'agent-runtimes', 'claude')
   const versions = ['current', ...Array.from({ length: count }, (_, index) => `old-${index}`)]
   for (const version of versions) {
@@ -118,7 +118,7 @@ it.each([9, 90])('keeps %i pre-recording releases without reading a record', asy
 })
 
 it.each([9, 90])('reads one live terminal identity once across %i releases', async (count) => {
-  data = await mkdtemp(join(tmpdir(), 'orca-release-liveness-'))
+  data = await mkdtemp(join(tmpdir(), 'whale-release-liveness-'))
   const folders = Array.from({ length: count }, (_, index) => join(data!, String(index)))
   for (const folder of folders) {
     await mkdir(join(folder, RELEASE_USERS_DIRECTORY), { recursive: true })

@@ -5,7 +5,7 @@ import type { GitHubCacheWriterRequest } from './github-cache-writer-protocol'
 
 const port = parentPort
 if (port) {
-  installWorkerSendLedger('orca-github-cache-writer')
+  installWorkerSendLedger('whale-github-cache-writer')
   port.on('message', (request: GitHubCacheWriterRequest) => {
     port.postMessage(commitGitHubCacheRows(request))
   })

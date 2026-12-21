@@ -5,7 +5,7 @@ import { JournalOutcomeDecodeError } from '../../agent-session-journal/writing/j
 export const isPermanentJournalFailure = (error: unknown): boolean =>
   journalSqlSourceFailure(error).sourceContent !== undefined ||
   journalOpen.classifyJournalOpenFailure(error) === 'journalCorrupt' ||
-  journalOpen.isJournalWrittenByNewerOrca(error) ||
+  journalOpen.isJournalWrittenByNewerWhale(error) ||
   error instanceof JournalOutcomeDecodeError
 
 export type RecoveryRetry = { delay: number; due: number }

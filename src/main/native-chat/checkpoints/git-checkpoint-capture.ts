@@ -89,10 +89,10 @@ async function captureOnce(
   const { gitCommonDir, indexPath, topLevel, prefix, headExists, head } =
     await resolveCaptureRepository(target)
   const token = randomUUID()
-  const tempIndexPath = path.join(gitCommonDir, `orca-checkpoint-index-${token}`)
+  const tempIndexPath = path.join(gitCommonDir, `whale-checkpoint-index-${token}`)
   const keptIndexPath = `${tempIndexPath}.keep`
   const sharedObjects = path.join(gitCommonDir, 'objects')
-  const privateObjects = await mkdtemp(path.join(sharedObjects, 'tmp_objdir-orca-checkpoint-'))
+  const privateObjects = await mkdtemp(path.join(sharedObjects, 'tmp_objdir-whale-checkpoint-'))
   const privateLfs = path.join(privateObjects, 'lfs')
   void sweepStaleCheckpointScratch(gitCommonDir)
   const quotedObjects = quoteGitAlternatePath(sharedObjects)

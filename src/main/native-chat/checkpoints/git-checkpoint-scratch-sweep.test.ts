@@ -16,7 +16,7 @@ afterEach(async () => {
 })
 
 async function createGitCommonDir(): Promise<string> {
-  const gitCommonDir = await mkdtemp(path.join(tmpdir(), 'orca-ckpt-sweep-'))
+  const gitCommonDir = await mkdtemp(path.join(tmpdir(), 'whale-ckpt-sweep-'))
   tempDirs.push(gitCommonDir)
   return gitCommonDir
 }
@@ -27,11 +27,11 @@ describe('sweepStaleCheckpointScratch', () => {
     const gitCommonDir = await createGitCommonDir()
     const captureLock = path.join(
       gitCommonDir,
-      'orca-checkpoint-index-11111111-1111-4111-8111-111111111111.lock'
+      'whale-checkpoint-index-11111111-1111-4111-8111-111111111111.lock'
     )
     const bareCaptureIndex = path.join(
       gitCommonDir,
-      'orca-checkpoint-index-22222222-2222-4222-8222-222222222222'
+      'whale-checkpoint-index-22222222-2222-4222-8222-222222222222'
     )
     const userIndexLock = path.join(gitCommonDir, 'index.lock')
     await writeFile(captureLock, '')

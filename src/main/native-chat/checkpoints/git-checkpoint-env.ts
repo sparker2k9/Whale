@@ -3,7 +3,7 @@ import { gitExecFileAsync } from '../../git/command-runner/git-exec-file'
 import { PATHSPEC_MODE_RESET_GIT_ENV } from '../../git/command-runner/git-environment/git-process-env'
 import { parseWslPath } from '../../wsl/filesystem/unc-path-access'
 
-export const CHECKPOINT_REFS_PREFIX = 'refs/orca/checkpoints'
+export const CHECKPOINT_REFS_PREFIX = 'refs/whale/checkpoints'
 export const GIT_INDEX_LOCKED_DETAIL =
   'Git is busy in this workspace (.git/index.lock is held). Wait for the other Git operation to finish and try again.'
 
@@ -21,10 +21,10 @@ export const CHECKPOINT_INDEX_CONFIG = [
 ] as const
 
 export const CHECKPOINT_IDENTITY_ENV: NodeJS.ProcessEnv = {
-  GIT_AUTHOR_NAME: 'Orca',
-  GIT_AUTHOR_EMAIL: 'orca@users.noreply.github.com',
-  GIT_COMMITTER_NAME: 'Orca',
-  GIT_COMMITTER_EMAIL: 'orca@users.noreply.github.com'
+  GIT_AUTHOR_NAME: 'Whale',
+  GIT_AUTHOR_EMAIL: 'whale@users.noreply.github.com',
+  GIT_COMMITTER_NAME: 'Whale',
+  GIT_COMMITTER_EMAIL: 'whale@users.noreply.github.com'
 }
 
 export type CheckpointGitTarget = {
@@ -60,7 +60,7 @@ export function isGitIndexLockedError(error: unknown): boolean {
   )
 }
 
-/** Run Git through Orca's command runner so admission, WSL routing, and timeouts apply uniformly. */
+/** Run Git through Whale's command runner so admission, WSL routing, and timeouts apply uniformly. */
 export async function runCheckpointGit(
   target: CheckpointGitTarget,
   args: readonly string[],

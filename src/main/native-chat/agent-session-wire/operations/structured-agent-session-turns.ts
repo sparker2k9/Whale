@@ -27,7 +27,7 @@ import type { JournalOperationReceipt } from '../../agent-session-journal/writin
 import type { StructuredAgentSessionAdapter } from '../providers/structured-agent-session-adapter'
 import {
   classifyJournalOpenFailure,
-  isJournalWrittenByNewerOrca,
+  isJournalWrittenByNewerWhale,
   journalOpenRefusal
 } from '../../agent-session-journal/replay/journal-open-failure'
 import type { StructuredAgentSessionLogger } from '../host/structured-agent-session-logger'
@@ -117,7 +117,7 @@ export function agentSessionAdmissionWriteRefusal(
     isAgentSessionRefusalError(error) ||
     openFailure === 'journalCorrupt' ||
     openFailure === 'journalStorageFull' ||
-    isJournalWrittenByNewerOrca(error)
+    isJournalWrittenByNewerWhale(error)
   ) {
     return { ok: false, refusal: journalOpenRefusal(error) }
   }

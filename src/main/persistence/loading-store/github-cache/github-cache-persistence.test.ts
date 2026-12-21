@@ -16,7 +16,7 @@ const INTERVAL_MS = 3 * 60_000
 
 function runtime(overrides: Partial<Runtime> = {}): Runtime {
   return {
-    dataFile: '/profile/orca-data.json',
+    dataFile: '/profile/whale-data.json',
     githubCacheDirty: true,
     githubCacheLegacyFileHash: 'legacy-hash',
     githubCachePersistenceDisabled: false,
@@ -66,7 +66,7 @@ describe('persistGithubCache routine saves', () => {
     await drainGithubCacheWrites(r)
 
     expect(writer).toHaveBeenCalledWith(
-      '/profile/orca-data.json',
+      '/profile/whale-data.json',
       [{ key: 'pr\u0000o/r#1', json: '{"fetchedAt":1}' }],
       { busyTimeoutMs: 25, importedLegacyFileHash: 'legacy-hash' }
     )

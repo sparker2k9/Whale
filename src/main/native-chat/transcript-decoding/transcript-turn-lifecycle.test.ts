@@ -84,7 +84,7 @@ describe('decodeClaudeTurnLifecycle with Code Mode', () => {
   })
 
   async function readLiveStatus(rows: object[]) {
-    dir ??= await mkdtemp(join(tmpdir(), 'orca-code-mode-lifecycle-'))
+    dir ??= await mkdtemp(join(tmpdir(), 'whale-code-mode-lifecycle-'))
     const filePath = join(dir, 'session.jsonl')
     await writeFile(filePath, `${rows.map((row) => JSON.stringify(row)).join('\n')}\n`)
     const tail = await readNativeChatTranscriptTail({

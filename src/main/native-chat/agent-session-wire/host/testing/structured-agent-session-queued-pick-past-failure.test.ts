@@ -60,7 +60,7 @@ async function retryingTurn(current: QueuedMessageTestRig): Promise<string> {
   await current.settleAccepted(working, 'working')
   await providerTurn(working, 'running')
   await journal().appendItem(
-    { provider: 'orca', clientMessageId: 'retry-3-of-5' },
+    { provider: 'whale', clientMessageId: 'retry-3-of-5' },
     {
       kind: 'status',
       ...agentSessionFailureWords(agentSessionFailureFact('providerRetrying'), { surface: 'row' })

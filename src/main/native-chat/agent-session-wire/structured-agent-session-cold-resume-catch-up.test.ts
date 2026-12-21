@@ -46,7 +46,7 @@ function userSubmission(clientMessageId: string, fence: number): AgentJournalSub
 }
 
 it('carries bounded earlier history once into a host restart continuation after a restore-failed-catch-up replacement', async () => {
-  const stateDirectory = await mkdtemp(join(tmpdir(), 'orca-cold-resume-catch-up-'))
+  const stateDirectory = await mkdtemp(join(tmpdir(), 'whale-cold-resume-catch-up-'))
   const record = agentSessionRecordFixture()
   const { sessionId } = record
   const replacement: AgentSessionProviderHandleLink = {
@@ -76,12 +76,12 @@ it('carries bounded earlier history once into a host restart continuation after 
     try {
       const scope = AGENT_JOURNAL_THREAD_SCOPE
       await journal.appendItem(
-        { provider: 'orca', clientMessageId: 'before-restart-user' },
+        { provider: 'whale', clientMessageId: 'before-restart-user' },
         userMessage('Inspect the build scripts and summarize failures.'),
         { fence: 1, turnScope: scope }
       )
       await journal.appendItem(
-        { provider: 'orca', clientMessageId: 'before-restart-assistant' },
+        { provider: 'whale', clientMessageId: 'before-restart-assistant' },
         {
           kind: 'message',
           role: 'assistant',
@@ -114,7 +114,7 @@ it('carries bounded earlier history once into a host restart continuation after 
       const carried = messageWords(first.outgoing(continuationBody))
       expect(carried).toContain('Inspect the build scripts and summarize failures.')
       expect(carried).toContain('Checking package.json and CI scripts now.')
-      expect(carried).toContain('Orca restarted.')
+      expect(carried).toContain('Whale restarted.')
       await first.taken(2)
 
       const followUpBody = userMessage('Continue with the next check.')
@@ -136,7 +136,7 @@ it('carries bounded earlier history once into a host restart continuation after 
 })
 
 it('skips history catch-up on a legacy restore-failed replacement', async () => {
-  const stateDirectory = await mkdtemp(join(tmpdir(), 'orca-cold-resume-legacy-'))
+  const stateDirectory = await mkdtemp(join(tmpdir(), 'whale-cold-resume-legacy-'))
   const record = agentSessionRecordFixture()
   const { sessionId } = record
   const replacement: AgentSessionProviderHandleLink = {
@@ -166,7 +166,7 @@ it('skips history catch-up on a legacy restore-failed replacement', async () => 
     try {
       const scope = AGENT_JOURNAL_THREAD_SCOPE
       await journal.appendItem(
-        { provider: 'orca', clientMessageId: 'old-msg' },
+        { provider: 'whale', clientMessageId: 'old-msg' },
         userMessage('Old pre-replacement context'),
         { fence: 1, turnScope: scope }
       )
@@ -189,7 +189,7 @@ it('skips history catch-up on a legacy restore-failed replacement', async () => 
 })
 
 it('preserves the 3-attempt catch-up retry budget for restore-failed-catch-up across /compact, refused queued commands, and transient read errors including restart', async () => {
-  const stateDirectory = await mkdtemp(join(tmpdir(), 'orca-cold-resume-retry-budget-'))
+  const stateDirectory = await mkdtemp(join(tmpdir(), 'whale-cold-resume-retry-budget-'))
   const record = agentSessionRecordFixture()
   const { sessionId } = record
   const replacement: AgentSessionProviderHandleLink = {
@@ -218,7 +218,7 @@ it('preserves the 3-attempt catch-up retry budget for restore-failed-catch-up ac
     try {
       const scope = AGENT_JOURNAL_THREAD_SCOPE
       await journal.appendItem(
-        { provider: 'orca', clientMessageId: 'before-loss-user' },
+        { provider: 'whale', clientMessageId: 'before-loss-user' },
         userMessage('Remember the release checklist before restart.'),
         { fence: 1, turnScope: scope }
       )
@@ -240,7 +240,7 @@ it('preserves the 3-attempt catch-up retry budget for restore-failed-catch-up ac
       expect(compactRideAlong.outgoing(compactBody)).toEqual(compactBody)
       await compactRideAlong.taken(2)
       await journal.appendItem(
-        { provider: 'orca', clientMessageId: 'compact-turn' },
+        { provider: 'whale', clientMessageId: 'compact-turn' },
         {
           kind: 'turn',
           turnId: 'turn-compact',
@@ -316,7 +316,7 @@ it('preserves the 3-attempt catch-up retry budget for restore-failed-catch-up ac
         expect(messageWords(rideAlong.outgoing(body))).toBe(`Attempt ${attempt} during outage`)
         await rideAlong.taken(2)
         await journal.appendItem(
-          { provider: 'orca', clientMessageId: `outage-turn-${attempt}` },
+          { provider: 'whale', clientMessageId: `outage-turn-${attempt}` },
           {
             kind: 'turn',
             turnId: `turn-outage-${attempt}`,

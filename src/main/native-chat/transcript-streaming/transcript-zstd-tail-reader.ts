@@ -16,7 +16,7 @@ import {
   zstdTranscriptStream
 } from './transcript-zstd-decompression'
 
-const OVERSIZED_SENTINEL = '\0__orca_oversized_zstd__'
+const OVERSIZED_SENTINEL = '\0__whale_oversized_zstd__'
 const [MAX_CACHE_BYTES, DEFAULT_MAX_RECORD_BYTES] = [16 * 1024 * 1024, 2 * 1024 * 1024]
 const TAIL_CACHE_IDLE_TTL_MS = 3 * 60_000
 

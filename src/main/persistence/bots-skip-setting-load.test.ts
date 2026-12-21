@@ -18,7 +18,7 @@ vi.mock('electron', () => ({
 // Skip on the first-bot card used to save its own flag, which hid the sidebar's Bots section while
 // Settings › Bots › Enable bots stayed on, with no switch left to bring it back.
 beforeEach(() => {
-  testState.dir = mkdtempSync(join(tmpdir(), 'orca-bots-skip-'))
+  testState.dir = mkdtempSync(join(tmpdir(), 'whale-bots-skip-'))
 })
 
 afterEach(async () => {

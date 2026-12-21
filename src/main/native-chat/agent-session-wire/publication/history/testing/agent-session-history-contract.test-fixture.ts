@@ -67,7 +67,7 @@ export async function appendItems(count: number): Promise<void> {
 }
 
 beforeEach(async () => {
-  root = await mkdtemp(join(tmpdir(), 'orca-wire-history-'))
+  root = await mkdtemp(join(tmpdir(), 'whale-wire-history-'))
   clock = 1_000
   epochs = 0
   journal = await journals.open({

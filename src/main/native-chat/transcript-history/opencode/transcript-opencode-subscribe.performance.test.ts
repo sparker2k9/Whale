@@ -28,7 +28,7 @@ afterEach(() => {
 // Before, every part write republished the whole chat window (300 to 2400 messages) once a second.
 it('publishes one message per poll while an OpenCode reply streams', async () => {
   vi.useFakeTimers()
-  dir = mkdtempSync(join(tmpdir(), 'orca-opencode-subscribe-'))
+  dir = mkdtempSync(join(tmpdir(), 'whale-opencode-subscribe-'))
   const dbPath = join(dir, 'opencode.db')
   writeOpenCodeSqliteDatabase(dbPath, [
     {

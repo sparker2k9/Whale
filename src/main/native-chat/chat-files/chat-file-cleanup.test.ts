@@ -119,8 +119,8 @@ function seedAgySlot(stateDir: string, sessionId: string, canonicalDir: string):
 
 describe('chat-file-cleanup', () => {
   it('strips secrets and bin/ at rest for closed Antigravity chats while keeping conversations, brain, and live/kept chats', async () => {
-    const stateDir = makeTempDir('orca-cleanup-close-')
-    const canonicalDir = makeTempDir('orca-cleanup-canon-')
+    const stateDir = makeTempDir('whale-cleanup-close-')
+    const canonicalDir = makeTempDir('whale-cleanup-canon-')
     const closedAgy = makeRecord('agy-closed', 'antigravity')
     const liveAgy = makeRecord('agy-live', 'antigravity', { claimStatus: 'live' })
     const keptAgy = makeRecord('agy-kept', 'antigravity', { handoffStage: 'recovering' })
@@ -177,9 +177,9 @@ describe('chat-file-cleanup', () => {
     expect(existsSync(join(claudeScratch, 'chart.html'))).toBe(true)
   })
 
-  it('removes all Orca-owned per-chat files and checkpoints when a chat is forgotten', async () => {
-    const stateDir = makeTempDir('orca-cleanup-forget-')
-    const canonicalDir = makeTempDir('orca-cleanup-canon-')
+  it('removes all Whale-owned per-chat files and checkpoints when a chat is forgotten', async () => {
+    const stateDir = makeTempDir('whale-cleanup-forget-')
+    const canonicalDir = makeTempDir('whale-cleanup-canon-')
     const deleted = makeRecord('chat-delete', 'antigravity')
     const survivor = makeRecord('chat-keep', 'antigravity')
 
@@ -247,8 +247,8 @@ describe('chat-file-cleanup', () => {
   })
 
   it('sweeps unowned orphans (with agy 15-min grace), strips held at-rest slots after reconcile, ignores symlinks and null rosters', async () => {
-    const stateDir = makeTempDir('orca-cleanup-sweep-')
-    const canonicalDir = makeTempDir('orca-cleanup-canon-')
+    const stateDir = makeTempDir('whale-cleanup-sweep-')
+    const canonicalDir = makeTempDir('whale-cleanup-canon-')
     const now = Date.parse('2026-12-08T12:00:00.000Z')
     const oldDate = new Date(now - 20 * 60_000)
     const freshDate = new Date(now - 5 * 60_000)
@@ -282,7 +282,7 @@ describe('chat-file-cleanup', () => {
     writeFileSync(heldInstrMd, 'held')
 
     // Symlink inside scratch root must never be followed or deleted
-    const externalDir = makeTempDir('orca-cleanup-external-')
+    const externalDir = makeTempDir('whale-cleanup-external-')
     writeFileSync(join(externalDir, 'precious.txt'), 'keep')
     const linkName = nativeChatScratchFolderName('symlink-orphan')
     const scratchLink = join(nativeChatScratchRootFor(stateDir), linkName)
@@ -357,7 +357,7 @@ describe('chat-file-cleanup', () => {
   })
 
   it('respects Workspace Cleanup chat-history switch on workspace deletion', async () => {
-    const root = makeTempDir('orca-cleanup-ws-')
+    const root = makeTempDir('whale-cleanup-ws-')
     const botsRoot = join(root, 'bots')
     mkdirSync(botsRoot, { recursive: true })
     const deletedBotHome = join(botsRoot, 'gone-bot')
@@ -390,8 +390,8 @@ describe('chat-file-cleanup', () => {
       getAllWorktreeMetaForHost: () => ({})
     } as unknown as RuntimeStore
 
-    const stateDir = makeTempDir('orca-cleanup-ws-state-')
-    const canonicalDir = makeTempDir('orca-cleanup-ws-canon-')
+    const stateDir = makeTempDir('whale-cleanup-ws-state-')
+    const canonicalDir = makeTempDir('whale-cleanup-ws-canon-')
     const slot = seedAgySlot(stateDir, chat.sessionId, canonicalDir)
     const cleanup = createChatFileCleanup({
       stateDirectory: stateDir,
@@ -419,7 +419,7 @@ describe('chat-file-cleanup', () => {
       listSessions: async () => [],
       deleteSessions: async () => ({ deleted: 0, failed: 0, freedBytes: 0 }),
       isEnabled: () => false,
-      isOrcaChatsEnabled: () => false
+      isWhaleChatsEnabled: () => false
     })
     expect(existsSync(slot)).toBe(true)
 
@@ -438,15 +438,15 @@ describe('chat-file-cleanup', () => {
       listSessions: async () => [],
       deleteSessions: async () => ({ deleted: 0, failed: 0, freedBytes: 0 }),
       isEnabled: () => false,
-      isOrcaChatsEnabled: () => true
+      isWhaleChatsEnabled: () => true
     })
     expect(existsSync(slot)).toBe(false)
   })
 
   it('isolates cleanup per host stateDirectory so a remote host never touches another host', async () => {
-    const localState = makeTempDir('orca-cleanup-local-')
-    const remoteState = makeTempDir('orca-cleanup-remote-')
-    const canonicalDir = makeTempDir('orca-cleanup-host-canon-')
+    const localState = makeTempDir('whale-cleanup-local-')
+    const remoteState = makeTempDir('whale-cleanup-remote-')
+    const canonicalDir = makeTempDir('whale-cleanup-host-canon-')
     const sharedSessionId = 'shared-id'
 
     const localSlot = seedAgySlot(localState, sharedSessionId, canonicalDir)
@@ -476,8 +476,8 @@ describe('chat-file-cleanup', () => {
   })
 
   it('does not starve unstripped Antigravity slots behind 200 already-clean slots during sweep', async () => {
-    const stateDir = makeTempDir('orca-cleanup-starve-')
-    const canonicalDir = makeTempDir('orca-cleanup-starve-canon-')
+    const stateDir = makeTempDir('whale-cleanup-starve-')
+    const canonicalDir = makeTempDir('whale-cleanup-starve-canon-')
     const records = new Map<string, ChatFileCleanupRecord>()
     for (let i = 0; i < 200; i += 1) {
       const id = `clean-${i}`
@@ -553,8 +553,8 @@ describe('chat-file-cleanup', () => {
   })
 
   it('never follows a symlinked slotDir on strip/delete and preserves standalone slot-local mcp_oauth_tokens.json on strip', async () => {
-    const stateDir = makeTempDir('orca-cleanup-slot-guard-')
-    const targetDir = makeTempDir('orca-cleanup-slot-target-')
+    const stateDir = makeTempDir('whale-cleanup-slot-guard-')
+    const targetDir = makeTempDir('whale-cleanup-slot-target-')
     writeFileSync(join(targetDir, 'antigravity-oauth-token'), 'external-secret')
     mkdirSync(join(targetDir, 'bin'), { recursive: true })
     writeFileSync(join(targetDir, 'bin', 'keep'), 'keep')
@@ -588,7 +588,7 @@ describe('chat-file-cleanup', () => {
   })
 
   it('invalidates an in-flight hand-off snapshot writer when the chat is forgotten', async () => {
-    const stateDir = makeTempDir('orca-cleanup-handoff-race-')
+    const stateDir = makeTempDir('whale-cleanup-handoff-race-')
     tempRoots.push(agentSessionContextSnapshotRoot(stateDir))
     let releaseStream!: () => void
     let markStarted!: () => void

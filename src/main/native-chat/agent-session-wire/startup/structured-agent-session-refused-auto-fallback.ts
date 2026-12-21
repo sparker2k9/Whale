@@ -52,7 +52,7 @@ async function recordAutoFallbackNotice(
   }
   try {
     await session.journal.appendItem(
-      { provider: 'orca', clientMessageId: `auto-permission-fallback:${key}` },
+      { provider: 'whale', clientMessageId: `auto-permission-fallback:${key}` },
       {
         kind: 'status',
         text: autoFallbackNoticeText(agent, reason),

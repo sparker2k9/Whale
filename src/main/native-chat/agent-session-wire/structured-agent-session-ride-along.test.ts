@@ -14,7 +14,7 @@ import { HELD_BOT_RULES } from '../../bots/bot-turn-rules.test-fixture'
 import type { AgentSessionHandoverContext } from './host/structured-agent-session-host-types'
 import { structuredAgentSessionRideAlong } from './structured-agent-session-ride-along'
 
-const FOLDER = '/home/me/.orca/bots/scout'
+const FOLDER = '/home/me/.whale/bots/scout'
 const MEMORY = join(FOLDER, 'MEMORY.md')
 const OLD = '- 2026-11-01 ships on Fridays\n'
 const ADDED = '- 2026-11-09 deploys freeze on Fridays'

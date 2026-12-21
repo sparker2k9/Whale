@@ -25,7 +25,7 @@ vi.mock('../telemetry/client', () => ({ track: vi.fn() }))
 
 describe('GitHub cache barriers with an off-main save in flight', () => {
   beforeEach(() => {
-    testState.dir = mkdtempSync(join(tmpdir(), 'orca-test-'))
+    testState.dir = mkdtempSync(join(tmpdir(), 'whale-test-'))
     vi.useFakeTimers({ toFake: ['Date'] })
     resetSaveInFlightFixture()
   })

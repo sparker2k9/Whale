@@ -18,7 +18,7 @@ import { structuredAgentSessionStopNoteIdentity } from '../../../operations/stru
 
 export const journals = createTrackedJournalOpener()
 
-export const turnIdentity = { provider: 'orca', clientMessageId: 'turn-1' } as const
+export const turnIdentity = { provider: 'whale', clientMessageId: 'turn-1' } as const
 
 export const turnItemId = agentJournalItemKey(turnIdentity)
 
@@ -42,7 +42,7 @@ let root: string
 let journal: AgentSessionJournal
 
 beforeEach(async () => {
-  root = await mkdtemp(join(tmpdir(), 'orca-stop-note-projection-'))
+  root = await mkdtemp(join(tmpdir(), 'whale-stop-note-projection-'))
   journal = await journals.open({
     identity: {
       sessionId: 'session-1',

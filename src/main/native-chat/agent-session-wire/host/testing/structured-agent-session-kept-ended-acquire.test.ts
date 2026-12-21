@@ -17,7 +17,7 @@ let rig: QueuedMessageTestRig
 
 afterEach(() => rig.dispose())
 
-// A kept agent that ended while Orca was closed is handed back once, to replay its output: the send
+// A kept agent that ended while Whale was closed is handed back once, to replay its output: the send
 // waiting on it never reached it, so a fresh agent takes it exactly once, after that output.
 it('hands a send queued on an ended kept agent to a fresh agent once, after its output', async () => {
   rig = await createQueuedMessageTestRig({ endedBeforeAcquire: true, restartable: true })
@@ -31,7 +31,7 @@ it('hands a send queued on an ended kept agent to a fresh agent once, after its 
   await result
   await eventually(() => expect(session()?.child?.phase).toBe('ready'))
   expect(session()?.child?.generation).toBe(KEPT_ENDED_GENERATION)
-  const replayed = { provider: 'orca' as const, clientMessageId: 'replayed-output' }
+  const replayed = { provider: 'whale' as const, clientMessageId: 'replayed-output' }
   rig.providerEvents().appendLifecycleBatch!(
     'replayed-output',
     [

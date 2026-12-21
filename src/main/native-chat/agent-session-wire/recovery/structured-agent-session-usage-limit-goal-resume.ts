@@ -21,7 +21,7 @@ const ACTIVE: AgentSessionThreadGoalChange = {
   onlyFrom: 'usageLimited'
 }
 
-/** The automatic continue's calls into the host, made as Orca's own usage-limit caller. */
+/** The automatic continue's calls into the host, made as Whale's own usage-limit caller. */
 export function usageLimitContinueHostCalls(
   host: GoalHost,
   now: () => number

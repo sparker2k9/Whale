@@ -12,7 +12,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { rmSync, mkdtempSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
-import { getDefaultPersistedState } from '../../../shared/orca-profiles/constants'
+import { getDefaultPersistedState } from '../../../shared/whale-profiles/constants'
 import type { Project } from '../../../shared/project/project-types'
 import type { Repo } from '../../../shared/repository/repo-types'
 import type * as NewDefaultModule from '../../wsl/filesystem/wsl-drive-project-new-default'
@@ -107,7 +107,7 @@ function backgroundAdmission(store: TestStore, cwd = REPO.path): Promise<void> |
 
 describe('pre-rollout WSL-drive projects keep their Git split', () => {
   beforeEach(() => {
-    testState.dir = mkdtempSync(join(tmpdir(), 'orca-wsl-drive-legacy-'))
+    testState.dir = mkdtempSync(join(tmpdir(), 'whale-wsl-drive-legacy-'))
   })
 
   afterEach(async () => {

@@ -8,8 +8,8 @@ import {
   extractRuntimeArchive,
   ReleaseMismatchError
 } from './runtime-archive-download'
-import { findOrcadCachePath } from './orcad-cache-path'
-import { orcadNodeRuntimeExecutable } from '../../shared/remote-runtime/orcad-distribution/orcad-artifacts'
+import { findWhaledCachePath } from './whaled-cache-path'
+import { whaledNodeRuntimeExecutable } from '../../shared/remote-runtime/whaled-distribution/whaled-artifacts'
 import { nodeDistMirrorUrl } from '../../shared/node-runtime/node-dist-mirror'
 import { configuredNodeDistMirror } from './node-dist-mirror-setting'
 import {
@@ -59,7 +59,7 @@ export async function materializeVerifiedRuntimeArchive(
   options.signal?.throwIfAborted()
   await mkdir(cacheDir, { recursive: true })
   const name = archiveName(archive)
-  const cached = await findOrcadCachePath(
+  const cached = await findWhaledCachePath(
     (attempt) => join(cacheDir, `${attempt ? `repair-${attempt}-` : ''}${name}`),
     async (path) => (await fileSha256(path)) === archive.archiveSha256
   )
@@ -108,7 +108,7 @@ function unreachableArchiveError(
   const cause = errorMessage(error)
   return new DesktopDownloadUnreachableError(
     `This computer couldn't download ${archive.label} from ${archive.url} (${cause}). ` +
-      `Orca uploads ${archive.label} to the host from this computer, so the host doesn't need ` +
+      `Whale uploads ${archive.label} to the host from this computer, so the host doesn't need ` +
       `internet access, but this computer must reach that address once. Check this computer's ` +
       `network connection or proxy and connect again, set a mirror in Settings > Advanced > ` +
       `Network > Node.js download mirror, or download that file on another machine ` +
@@ -134,7 +134,7 @@ export async function materializeCachedRuntimeExecutable(
   options: PinnedRuntimeMaterializeOptions
 ): Promise<string> {
   options.signal?.throwIfAborted()
-  const cached = await findOrcadCachePath(
+  const cached = await findWhaledCachePath(
     runtime.cachePath,
     async (path) => (await fileSha256(path)) === runtime.executableSha256
   )
@@ -281,7 +281,7 @@ export function materializeCachedNodeRuntime(
   options: PinnedRuntimeMaterializeOptions
 ): Promise<string> {
   const asset = pinnedNodeRuntimeAsset(target)
-  const executableName = basename(orcadNodeRuntimeExecutable(target))
+  const executableName = basename(whaledNodeRuntimeExecutable(target))
   return withNodeDistMirror(target, options, (archive, download) =>
     materializeCachedRuntimeExecutable(
       {

@@ -1,4 +1,4 @@
-// One owner for per-chat files in Orca's own data: strip secrets/rebuildables at rest, remove on forget, sweep orphans.
+// One owner for per-chat files in Whale's own data: strip secrets/rebuildables at rest, remove on forget, sweep orphans.
 
 import { lstat, rm } from 'node:fs/promises'
 import type { AgentSessionRecord } from '../../../shared/agent-session/lifecycle/agent-session-record'
@@ -7,7 +7,7 @@ import { yieldToEventLoop } from '../../../shared/concurrency/event-loop-yield'
 import { isDefinitiveAbsence } from '../../../shared/errors/definitive-filesystem-absence'
 import type { StructuredAgentSessionLogger } from '../agent-session-wire/host/structured-agent-session-logger'
 import { nativeChatScratchFolderName } from '../conversation-files/native-chat-scratch-folder'
-import { createOrcaDataChatFileEntries } from './chat-file-cleanup-entries'
+import { createwhaledataChatFileEntries } from './chat-file-cleanup-entries'
 
 export type ChatFileCleanupRecord = Pick<AgentSessionRecord, 'sessionId' | 'provider' | 'lease'> &
   Partial<Pick<AgentSessionRecord, 'accountHome' | 'launchedAccount' | 'location'>>
@@ -98,7 +98,7 @@ async function buildHeldFolderSet(
 
 export function createChatFileCleanup(deps: ChatFileCleanupDeps): ChatFileCleanup {
   const entries = deps.entries ?? [
-    ...createOrcaDataChatFileEntries(deps),
+    ...createwhaledataChatFileEntries(deps),
     ...(deps.extraEntries ?? [])
   ]
   const remove = deps.remove ?? defaultRemove

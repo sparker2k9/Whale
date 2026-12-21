@@ -263,7 +263,7 @@ export async function flushPendingModelChange(
         continue
       }
       const clientMessageId = ps.modelSwitchDividerItemId(fence, p)
-      const id = { provider: 'orca' as const, clientMessageId }
+      const id = { provider: 'whale' as const, clientMessageId }
       if (has && !(await session.journal.reads.itemBody(agentJournalItemKey(id)))) {
         const body = recOpts.modelSwitchStatusBody(cur.provider, p)
         await session.journal.appendItem(id, body, { fence, turnScope: AGENT_JOURNAL_THREAD_SCOPE })

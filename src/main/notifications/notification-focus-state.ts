@@ -3,8 +3,8 @@ import { getMacosNotificationBundleId } from './macos-notification-bundle-id'
 import { isAppSilencedByWindowsFocusAssist } from './windows-focus-state'
 import { getWindowsNotificationAppUserModelId } from './windows-notification-app-user-model-id'
 
-/** True when a system Focus may silence Orca's notifications, so Orca must not play their sound. */
-export async function isOrcaSilencedByFocus(): Promise<boolean> {
+/** True when a system Focus may silence Whale's notifications, so Whale must not play their sound. */
+export async function isWhaleSilencedByFocus(): Promise<boolean> {
   if (process.platform === 'darwin') {
     return isAppSilencedByMacosFocus(getMacosNotificationBundleId())
   }

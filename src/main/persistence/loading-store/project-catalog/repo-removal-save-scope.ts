@@ -9,7 +9,7 @@ import type { WorkspaceSessionPartitionId } from '../../../../shared/workspace-s
 import type { WorkspaceSessionState } from '../../../../shared/workspace-session/workspace-session-state-types'
 import { cachedSessionRefsForSession } from '../../../../shared/workspace-layout/persistence/workspace-layout-load-ties'
 import { noteSlicedSessionPatch } from '../../../../shared/workspace-layout/persistence/workspace-layout-session-refs-cache'
-import { ownerKeyBelongsToRepo } from '../../../orca-profiles/project-transfer/profile-project-worktree-identity'
+import { ownerKeyBelongsToRepo } from '../../../whale-profiles/project-transfer/profile-project-worktree-identity'
 import { isWslMoveProjectSessionFrozen } from '../../moving-wsl-projects/quiescence/wsl-move-scope-guard'
 import { REMOVE_PROJECT_NON_SESSION_DOMAINS } from '../../profile-save-domains'
 import { WORKSPACE_SESSION_DOMAINS } from '../../workspace-session-domains'

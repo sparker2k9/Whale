@@ -54,7 +54,7 @@ async function git(cwd: string, args: string[]): Promise<string> {
 }
 
 async function createRepo(): Promise<string> {
-  const dir = await mkdtemp(path.join(tmpdir(), 'orca-rewind-test-'))
+  const dir = await mkdtemp(path.join(tmpdir(), 'whale-rewind-test-'))
   cleanupDirs.push(dir)
   await git(dir, ['init', '-b', 'main'])
   await writeFile(path.join(dir, 'tracked.txt'), 'v1\n', 'utf8')
@@ -122,7 +122,7 @@ describe('RewindCheckpointService', () => {
     // Turn 1: clean HEAD fast path
     await service.captureTurnBaseline({
       sessionId: 'sess-1',
-      itemId: 'orca:send:m1',
+      itemId: 'whale:send:m1',
       cwd: repo,
       wslDistro: null
     })
@@ -142,7 +142,7 @@ describe('RewindCheckpointService', () => {
     // Turn 2: dirty capture using kept scratch index
     await service.captureTurnBaseline({
       sessionId: 'sess-1',
-      itemId: 'orca:send:m2',
+      itemId: 'whale:send:m2',
       cwd: repo,
       wslDistro: null
     })
@@ -151,12 +151,12 @@ describe('RewindCheckpointService', () => {
     // Turn 3: unchanged disk should copy turn 2's checkpoint ref
     await service.captureTurnBaseline({
       sessionId: 'sess-1',
-      itemId: 'orca:send:m3',
+      itemId: 'whale:send:m3',
       cwd: repo,
       wslDistro: null
     })
     expect(
-      await hasGitCheckpointRef({ cwd: repo }, turnCheckpointRef('sess-1', 'orca:send:m3'))
+      await hasGitCheckpointRef({ cwd: repo }, turnCheckpointRef('sess-1', 'whale:send:m3'))
     ).toBe(true)
 
     // Further edits during turn 3
@@ -166,7 +166,7 @@ describe('RewindCheckpointService', () => {
     // Restore back to turn 1
     const restored = await service.restoreForRewind({
       sessionId: 'sess-1',
-      itemId: 'orca:send:m1',
+      itemId: 'whale:send:m1',
       operationId: 'op-1',
       isWorkspaceBusy: notBusy
     })
@@ -202,7 +202,7 @@ describe('RewindCheckpointService', () => {
 
     await service.captureTurnBaseline({
       sessionId: 'sess-wt',
-      itemId: 'orca:send:w1',
+      itemId: 'whale:send:w1',
       cwd: worktree,
       wslDistro: null
     })
@@ -216,7 +216,7 @@ describe('RewindCheckpointService', () => {
     // Rewind files -> working tree restores LF baseline + file-over-dir byte-for-byte AND user's staged index stays intact
     const restored = await service.restoreForRewind({
       sessionId: 'sess-wt',
-      itemId: 'orca:send:w1',
+      itemId: 'whale:send:w1',
       operationId: 'op-wt',
       isWorkspaceBusy: notBusy
     })
@@ -229,26 +229,26 @@ describe('RewindCheckpointService', () => {
     await rm(worktree, { recursive: true, force: true })
     await service.deleteSessionCheckpoints('sess-wt')
     expect(
-      await hasGitCheckpointRef({ cwd: repo }, turnCheckpointRef('sess-wt', 'orca:send:w1'))
+      await hasGitCheckpointRef({ cwd: repo }, turnCheckpointRef('sess-wt', 'whale:send:w1'))
     ).toBe(false)
   })
 
   it('reports non-git folders cleanly and refuses restore when another chat is busy in the workspace', async () => {
-    const folder = await mkdtemp(path.join(tmpdir(), 'orca-nongit-'))
+    const folder = await mkdtemp(path.join(tmpdir(), 'whale-nongit-'))
     cleanupDirs.push(folder)
     const { storage } = createSqliteStorage()
     const service = new RewindCheckpointService(storage, silentLogger)
 
     await service.captureTurnBaseline({
       sessionId: 'sess-ng',
-      itemId: 'orca:send:m1',
+      itemId: 'whale:send:m1',
       cwd: folder,
       wslDistro: null
     })
     expect(
       await service.checkRewindCheckpoint({
         sessionId: 'sess-ng',
-        itemId: 'orca:send:m1',
+        itemId: 'whale:send:m1',
         isWorkspaceBusy: notBusy
       })
     ).toEqual({ canRestoreFiles: false, reason: 'non-git' })
@@ -256,7 +256,7 @@ describe('RewindCheckpointService', () => {
     const repo = await createRepo()
     await service.captureTurnBaseline({
       sessionId: 'sess-busy',
-      itemId: 'orca:send:m1',
+      itemId: 'whale:send:m1',
       cwd: repo,
       wslDistro: null
     })
@@ -265,14 +265,14 @@ describe('RewindCheckpointService', () => {
     expect(
       await service.checkRewindCheckpoint({
         sessionId: 'sess-busy',
-        itemId: 'orca:send:m1',
+        itemId: 'whale:send:m1',
         isWorkspaceBusy: busy
       })
     ).toEqual({ canRestoreFiles: false, reason: 'workspace-busy' })
     expect(
       await service.restoreForRewind({
         sessionId: 'sess-busy',
-        itemId: 'orca:send:m1',
+        itemId: 'whale:send:m1',
         operationId: 'op-busy',
         isWorkspaceBusy: busy
       })
@@ -281,7 +281,7 @@ describe('RewindCheckpointService', () => {
   })
 
   it('keeps non-git cleanup debt without retrying Git and still drains real debt queued behind it', async () => {
-    const folder = await mkdtemp(path.join(tmpdir(), 'orca-nongit-debt-'))
+    const folder = await mkdtemp(path.join(tmpdir(), 'whale-nongit-debt-'))
     cleanupDirs.push(folder)
     const repo = await createRepo()
     const { storage } = createSqliteStorage()
@@ -314,13 +314,13 @@ describe('RewindCheckpointService', () => {
       })
     // Older non-git debt fills the whole 64-row drain page ahead of the real debt, with one row beyond it.
     for (let index = 0; index < 65; index++) {
-      await seed('sess-ng', `orca:send:d${index}`, folder, 'deleting', index)
+      await seed('sess-ng', `whale:send:d${index}`, folder, 'deleting', index)
     }
-    await seed('sess-ng', 'orca:send:e1', folder, 'error', 65)
-    await seed('sess-ng', 'orca:send:m1', folder, 'missing', 66)
-    const realRef = turnCheckpointRef('sess-real', 'orca:send:r1')
+    await seed('sess-ng', 'whale:send:e1', folder, 'error', 65)
+    await seed('sess-ng', 'whale:send:m1', folder, 'missing', 66)
+    const realRef = turnCheckpointRef('sess-real', 'whale:send:r1')
     await git(repo, ['update-ref', realRef, 'HEAD'])
-    await seed('sess-real', 'orca:send:r1', repo, 'deleting', 100)
+    await seed('sess-real', 'whale:send:r1', repo, 'deleting', 100)
     // Sorted by item: requeued rows share a timestamp, so the query's order among them is arbitrary.
     const listSession = async (sessionId: string) =>
       (await storage.read({ kind: 'list-session', sessionId })).sort((a, b) =>
@@ -365,7 +365,7 @@ describe('RewindCheckpointService', () => {
   })
 
   it('skips other chats in a folder with no repo while that folder backs off', async () => {
-    const folder = await mkdtemp(path.join(tmpdir(), 'orca-nongit-shared-'))
+    const folder = await mkdtemp(path.join(tmpdir(), 'whale-nongit-shared-'))
     cleanupDirs.push(folder)
     const { storage } = createSqliteStorage()
     const calls: string[] = []
@@ -395,8 +395,8 @@ describe('RewindCheckpointService', () => {
             kind: 'upsert',
             row: {
               sessionId,
-              itemId: `orca:send:${index}`,
-              checkpointRef: turnCheckpointRef(sessionId, `orca:send:${index}`),
+              itemId: `whale:send:${index}`,
+              checkpointRef: turnCheckpointRef(sessionId, `whale:send:${index}`),
               cwd: folder,
               wslDistro: null,
               gitCommonDir: null,
@@ -470,20 +470,20 @@ describe('RewindCheckpointService', () => {
       })
 
     // Trigger an ordinary Git failure so the real repository enters workspace backoff.
-    await seed('sess-fail', 'orca:send:f1', 'refs/orca/checkpoints/invalid..ref', 'deleting', 1)
+    await seed('sess-fail', 'whale:send:f1', 'refs/whale/checkpoints/invalid..ref', 'deleting', 1)
     await service.drainDeletingCheckpoints()
     expect(warnings).toHaveLength(1)
 
-    const realRef = turnCheckpointRef('sess-mixed', 'orca:send:r1')
+    const realRef = turnCheckpointRef('sess-mixed', 'whale:send:r1')
     await git(repo, ['update-ref', realRef, 'HEAD'])
     await seed(
       'sess-mixed',
-      'orca:send:m1',
-      turnCheckpointRef('sess-mixed', 'orca:send:m1'),
+      'whale:send:m1',
+      turnCheckpointRef('sess-mixed', 'whale:send:m1'),
       'missing',
       2
     )
-    await seed('sess-mixed', 'orca:send:r1', realRef, 'ready', 3)
+    await seed('sess-mixed', 'whale:send:r1', realRef, 'ready', 3)
 
     now += 1_000
     writes.length = 0
@@ -494,15 +494,15 @@ describe('RewindCheckpointService', () => {
       (a, b) => a.itemId.localeCompare(b.itemId)
     )
     expect(rows.map(({ itemId, status, capturedAt }) => ({ itemId, status, capturedAt }))).toEqual([
-      { itemId: 'orca:send:m1', status: 'deleting', capturedAt: now },
-      { itemId: 'orca:send:r1', status: 'deleting', capturedAt: now }
+      { itemId: 'whale:send:m1', status: 'deleting', capturedAt: now },
+      { itemId: 'whale:send:r1', status: 'deleting', capturedAt: now }
     ])
   })
 
   it.skipIf(process.platform === 'win32' || process.getuid?.() === 0)(
     'still tries Git when repository discovery hits a permission error',
     async () => {
-      const parent = await mkdtemp(path.join(tmpdir(), 'orca-unreadable-'))
+      const parent = await mkdtemp(path.join(tmpdir(), 'whale-unreadable-'))
       cleanupDirs.push(parent)
       const folder = path.join(parent, 'locked')
       await mkdir(folder)
@@ -516,8 +516,8 @@ describe('RewindCheckpointService', () => {
         kind: 'upsert',
         row: {
           sessionId: 'sess-locked',
-          itemId: 'orca:send:l1',
-          checkpointRef: turnCheckpointRef('sess-locked', 'orca:send:l1'),
+          itemId: 'whale:send:l1',
+          checkpointRef: turnCheckpointRef('sess-locked', 'whale:send:l1'),
           cwd: folder,
           wslDistro: null,
           gitCommonDir: null,
@@ -549,14 +549,14 @@ describe('RewindCheckpointService', () => {
     await writeFile(path.join(repo, 'tracked.txt'), 'dirty-1\n', 'utf8')
     await service.captureTurnBaseline({
       sessionId: 'sess-alias',
-      itemId: 'orca:send:c1',
+      itemId: 'whale:send:c1',
       cwd: repo,
       wslDistro: null
     })
     await writeFile(path.join(repo, 'tracked.txt'), 'dirty-2\n', 'utf8')
     await service.captureTurnBaseline({
       sessionId: 'sess-alias',
-      itemId: 'orca:send:c2',
+      itemId: 'whale:send:c2',
       cwd: repo,
       wslDistro: null
     })
@@ -583,7 +583,7 @@ describe('RewindCheckpointService', () => {
       'epoch-1',
       'c1',
       1,
-      'orca:send:c1',
+      'whale:send:c1',
       1,
       1,
       'fp-1',
@@ -594,7 +594,7 @@ describe('RewindCheckpointService', () => {
       'epoch-1',
       'c2',
       2,
-      'orca:send:c2',
+      'whale:send:c2',
       2,
       2,
       'fp-2',
@@ -612,10 +612,10 @@ describe('RewindCheckpointService', () => {
     // Prune c2 via its canonical provider item id
     await service.pruneAfterRewind('sess-alias', ['provider-msg-2'])
     expect(
-      await hasGitCheckpointRef({ cwd: repo }, turnCheckpointRef('sess-alias', 'orca:send:c2'))
+      await hasGitCheckpointRef({ cwd: repo }, turnCheckpointRef('sess-alias', 'whale:send:c2'))
     ).toBe(false)
     expect(
-      await hasGitCheckpointRef({ cwd: repo }, turnCheckpointRef('sess-alias', 'orca:send:c1'))
+      await hasGitCheckpointRef({ cwd: repo }, turnCheckpointRef('sess-alias', 'whale:send:c1'))
     ).toBe(true)
 
     // Delete session -> removes remaining refs, leftover pre-rewind ref, SQLite rows, and kept capture index
@@ -623,7 +623,7 @@ describe('RewindCheckpointService', () => {
     expect((await readdir(indexRoot)).length).toBeGreaterThan(0)
     await service.deleteSessionCheckpoints('sess-alias')
     expect(
-      await hasGitCheckpointRef({ cwd: repo }, turnCheckpointRef('sess-alias', 'orca:send:c1'))
+      await hasGitCheckpointRef({ cwd: repo }, turnCheckpointRef('sess-alias', 'whale:send:c1'))
     ).toBe(false)
     expect(await hasGitCheckpointRef({ cwd: repo }, leftoverPreRef)).toBe(false)
     expect(
@@ -633,6 +633,6 @@ describe('RewindCheckpointService', () => {
     expect(
       applyRewindCheckpointStorage(db, { kind: 'delete-session', sessionId: 'sess-alias' })
     ).toEqual([])
-    expect(checkpointScopeRefPrefix('sess-alias')).toContain('refs/orca/checkpoints/')
+    expect(checkpointScopeRefPrefix('sess-alias')).toContain('refs/whale/checkpoints/')
   })
 })

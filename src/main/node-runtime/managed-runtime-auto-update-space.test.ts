@@ -56,7 +56,7 @@ beforeEach(async () => {
   installs.length = 0
   disk.unreadable = false
   disk.freeBytes = undefined
-  data = await mkdtemp(join(tmpdir(), 'orca-runtime-space-'))
+  data = await mkdtemp(join(tmpdir(), 'whale-runtime-space-'))
   const folder = join(data, 'agent-runtimes', 'server', '1.5.0')
   await mkdir(folder, { recursive: true })
   await writeFile(join(folder, 'server'), OLD)
@@ -117,14 +117,14 @@ function installNeeding(neededBytes: number, automaticFreeSpaceMarginBytes?: num
 it('refuses an install that would leave less than its margin free', async () => {
   disk.freeBytes = 1024 ** 3
   await expect(installNeeding(0, 2 * 1024 ** 3)).rejects.toThrow(
-    'Orca updates Server by itself only with 2.0 GB free, and this host has 1.0 GB. Update needs 256.0 MB.'
+    'Whale updates Server by itself only with 2.0 GB free, and this host has 1.0 GB. Update needs 256.0 MB.'
   )
 })
 
 it('shows the refused threshold above the free space even within a rounding step of it', async () => {
   disk.freeBytes = Math.round(2.13 * 1024 ** 3)
   await expect(installNeeding(150 * 1024 ** 2, 2 * 1024 ** 3)).rejects.toThrow(
-    'Orca updates Server by itself only with 2.2 GB free, and this host has 2.1 GB. Update needs 406.0 MB.'
+    'Whale updates Server by itself only with 2.2 GB free, and this host has 2.1 GB. Update needs 406.0 MB.'
   )
 })
 

@@ -13,7 +13,7 @@ const seen = () => createStore().getUI().botFollowUpsChangeNoticeSeen
 
 describe('bot follow-ups change notice audience', () => {
   beforeEach(() => {
-    testState.dir = mkdtempSync(join(tmpdir(), 'orca-bot-follow-ups-notice-'))
+    testState.dir = mkdtempSync(join(tmpdir(), 'whale-bot-follow-ups-notice-'))
   })
 
   afterEach(async () => {

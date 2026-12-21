@@ -21,7 +21,7 @@ export type RepoLifecycleOperationsRuntime = Pick<
   | 'repoOrderOperations'
   | 'repoUpdateOperations'
   | 'state'
-  | 'orcadTerminalRestoreHints'
+  | 'whaledTerminalRestoreHints'
   | 'settingsChangeListeners'
 >
 

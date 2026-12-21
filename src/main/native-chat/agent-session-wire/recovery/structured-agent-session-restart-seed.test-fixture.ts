@@ -56,7 +56,7 @@ export async function seedRestartSessions(input: {
   fastDispatchedTimeout?: true
   onPublishStatus?: (sessionId: string, phase: string | undefined) => void
 }) {
-  const root = await mkdtemp(join(tmpdir(), 'orca-restart-deadline-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-restart-deadline-'))
   roots.push(root)
   let clock = BASE_TIME
   const now = () => {

@@ -1,4 +1,4 @@
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import type { Notification } from 'electron'
 
 const pendingShows = new WeakSet<Notification>()

@@ -183,7 +183,7 @@ export async function fixture(
   legacyOpenCodeGoApiKey?: string,
   retainedChatSetting: Record<string, unknown> = {}
 ) {
-  const directory = mkdtempSync(join(tmpdir(), 'orca-worker-coordination-'))
+  const directory = mkdtempSync(join(tmpdir(), 'whale-worker-coordination-'))
   const path = join(directory, 'profile-state.db')
   const inner = new ProfileStateSqliteAuthority(path, 'coordination-test')
   const initial = buildProfileStateCutoverFixture(directory)
@@ -201,7 +201,7 @@ export async function fixture(
   )
   const authority = new DelayedAuthority(inner)
   const store = new Store({
-    dataFile: join(directory, 'orca-data.json'),
+    dataFile: join(directory, 'whale-data.json'),
     profileStateAuthority: authority
   })
   cleanups.push(async () => {

@@ -14,7 +14,7 @@ afterEach(() => {
 })
 
 function setupFixture(configYaml: string): { cwd: string; agentDir: string } {
-  const root = mkdtempSync(join(tmpdir(), 'orca-omp-mcp-'))
+  const root = mkdtempSync(join(tmpdir(), 'whale-omp-mcp-'))
   roots.push(root)
   const agentDir = join(root, 'home', '.omp', 'agent')
   const cwd = join(root, 'repo')
@@ -69,7 +69,7 @@ describe('readOmpMcpServers mcp.allowedServers', () => {
 describe('readOmpMcpServers env names on win32', () => {
   it('expands PI_CODING_AGENT_DIR to the profile folder over a stale lowercase alias', async () => {
     vi.spyOn(process, 'platform', 'get').mockReturnValue('win32')
-    const root = mkdtempSync(join(tmpdir(), 'orca-omp-env-case-'))
+    const root = mkdtempSync(join(tmpdir(), 'whale-omp-env-case-'))
     roots.push(root)
     const home = join(root, 'home')
     const profileAgentDir = join(home, '.custom-omp', 'profiles', 'work', 'agent')

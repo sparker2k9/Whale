@@ -7,8 +7,8 @@ import {
   toSshExecutionHostId,
   type ExecutionHostId
 } from '../../../../shared/execution-host/execution-host'
-import { getDefaultWorkspaceSession } from '../../../../shared/orca-profiles/constants'
-import type { PersistedState } from '../../../../shared/orca-profiles/persisted-state-types'
+import { getDefaultWorkspaceSession } from '../../../../shared/whale-profiles/constants'
+import type { PersistedState } from '../../../../shared/whale-profiles/persisted-state-types'
 import type { LayoutCommand } from '../../../../shared/workspace-layout/workspace-layout-command-types'
 import { buildProfileStateCutoverFixture } from '../../profile-state-cutover-fixture'
 import { ProfileStateSqliteAuthority } from '../../profile-state/profile-state-sqlite-authority'
@@ -79,10 +79,10 @@ export type TestHarness = {
 
 export async function createMultiPartitionStore(): Promise<TestHarness> {
   if (!appDir) {
-    appDir = mkdtempSync(join(tmpdir(), 'orca-group-commit-app-'))
+    appDir = mkdtempSync(join(tmpdir(), 'whale-group-commit-app-'))
     installFakeAppEnvironment({ getPath: () => appDir })
   }
-  const directory = mkdtempSync(join(tmpdir(), 'orca-group-commit-store-'))
+  const directory = mkdtempSync(join(tmpdir(), 'whale-group-commit-store-'))
   const dbPath = join(directory, 'profile-state.db')
   const inner = new ProfileStateSqliteAuthority(dbPath, 'group-commit-test')
   const base = buildProfileStateCutoverFixture(directory)
@@ -111,7 +111,7 @@ export async function createMultiPartitionStore(): Promise<TestHarness> {
   )
   const authority = new DelayedAuthority(inner)
   const store = new Store({
-    dataFile: join(directory, 'orca-data.json'),
+    dataFile: join(directory, 'whale-data.json'),
     profileStateAuthority: authority
   })
   cleanups.push(async () => {

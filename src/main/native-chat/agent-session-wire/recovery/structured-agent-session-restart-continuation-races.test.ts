@@ -75,7 +75,7 @@ async function createJournalPool(prefix: string) {
 
 describe('restart continuation abort and settlement race invariants', () => {
   it('avoids unhandled rejections on an already-aborted signal and preserves terminal outcomes at the deadline boundary', async () => {
-    const { openChat, now } = await createJournalPool('orca-restart-race-')
+    const { openChat, now } = await createJournalPool('whale-restart-race-')
     const abortedJournal = await openChat('chat-pre-aborted')
     const boundaryJournal = await openChat('chat-boundary-accept')
     const lateSqlJournal = await openChat('chat-late-sql-accept')
@@ -272,7 +272,7 @@ describe('restart continuation abort and settlement race invariants', () => {
   })
 
   it('re-reads durable terminal accepted/rejected writes committed between settleUnanswered read and unknown dispatch', async () => {
-    const { openChat, now } = await createJournalPool('orca-restart-mid-settle-')
+    const { openChat, now } = await createJournalPool('whale-restart-mid-settle-')
     for (const [sessionId, commitKind] of [
       ['chat-mid-settle-accept', 'accepted'],
       ['chat-mid-settle-reject', 'rejected']

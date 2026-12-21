@@ -84,7 +84,7 @@ async function git(cwd: string, args: string[]): Promise<string> {
 }
 
 async function createRepo(): Promise<string> {
-  const dir = await mkdtemp(path.join(tmpdir(), 'orca-rewind-conc-'))
+  const dir = await mkdtemp(path.join(tmpdir(), 'whale-rewind-conc-'))
   cleanupDirs.push(dir)
   await git(dir, ['init', '-b', 'main'])
   await mkdir(path.join(dir, 'packages', 'a', 'nested'), { recursive: true })
@@ -146,7 +146,7 @@ describe('RewindCheckpointService restore concurrency fence (STA-23198)', () => 
     const pkgA = path.join(repo, 'packages', 'a')
     const pkgANested = path.join(pkgA, 'nested')
     const pkgB = path.join(repo, 'packages', 'b')
-    const aliasBase = await mkdtemp(path.join(tmpdir(), 'orca-rewind-alias-'))
+    const aliasBase = await mkdtemp(path.join(tmpdir(), 'whale-rewind-alias-'))
     cleanupDirs.push(aliasBase)
     const symlinkRepo = path.join(aliasBase, 'repo-link')
     await symlink(repo, symlinkRepo)
@@ -160,7 +160,7 @@ describe('RewindCheckpointService restore concurrency fence (STA-23198)', () => 
 
     await service.captureTurnBaseline({
       sessionId: 'sess-rewind',
-      itemId: 'orca:send:r1',
+      itemId: 'whale:send:r1',
       cwd: pkgA,
       wslDistro: null
     })
@@ -170,7 +170,7 @@ describe('RewindCheckpointService restore concurrency fence (STA-23198)', () => 
     const releaseRestore = Promise.withResolvers<void>()
     const restorePromise = service.restoreForRewind({
       sessionId: 'sess-rewind',
-      itemId: 'orca:send:r1',
+      itemId: 'whale:send:r1',
       operationId: 'op-overlap',
       isWorkspaceBusy: async () => {
         restoreEntered.resolve()
@@ -250,7 +250,7 @@ describe('RewindCheckpointService restore concurrency fence (STA-23198)', () => 
 
     await service.captureTurnBaseline({
       sessionId: 'sess-rewind',
-      itemId: 'orca:send:r1',
+      itemId: 'whale:send:r1',
       cwd: repo,
       wslDistro: null
     })
@@ -262,7 +262,13 @@ describe('RewindCheckpointService restore concurrency fence (STA-23198)', () => 
        VALUES (?, ?, ?, ?, NULL, NULL, 'ready', ?)`
     )
     for (let i = 0; i < ADMISSION_CAP_ROWS_PER_SESSION; i++) {
-      insertRow.run('sess-capped', `orca:send:c-${i}`, `refs/orca/checkpoints/c/${i}`, repo, clock)
+      insertRow.run(
+        'sess-capped',
+        `whale:send:c-${i}`,
+        `refs/whale/checkpoints/c/${i}`,
+        repo,
+        clock
+      )
     }
 
     vi.useFakeTimers()
@@ -272,7 +278,7 @@ describe('RewindCheckpointService restore concurrency fence (STA-23198)', () => 
     for (let i = 0; i < TIMEOUT_STREAK_SKIP_THRESHOLD; i++) {
       const p = service.captureTurnBaseline({
         sessionId: 'sess-backoff',
-        itemId: `orca:send:to-${i}`,
+        itemId: `whale:send:to-${i}`,
         cwd: repo,
         wslDistro: null
       })
@@ -285,7 +291,7 @@ describe('RewindCheckpointService restore concurrency fence (STA-23198)', () => 
     const releaseRestore = Promise.withResolvers<void>()
     const restorePromise = service.restoreForRewind({
       sessionId: 'sess-rewind',
-      itemId: 'orca:send:r1',
+      itemId: 'whale:send:r1',
       operationId: 'op-long',
       isWorkspaceBusy: async () => {
         restoreEntered.resolve()
@@ -301,7 +307,7 @@ describe('RewindCheckpointService restore concurrency fence (STA-23198)', () => 
     const normalCapture = service
       .captureTurnBaseline({
         sessionId: 'sess-normal',
-        itemId: 'orca:send:n1',
+        itemId: 'whale:send:n1',
         cwd: repo,
         wslDistro: null
       })
@@ -311,7 +317,7 @@ describe('RewindCheckpointService restore concurrency fence (STA-23198)', () => 
     const cappedCapture = service
       .captureTurnBaseline({
         sessionId: 'sess-capped',
-        itemId: 'orca:send:cap-new',
+        itemId: 'whale:send:cap-new',
         cwd: repo,
         wslDistro: null
       })
@@ -321,7 +327,7 @@ describe('RewindCheckpointService restore concurrency fence (STA-23198)', () => 
     const backoffCapture = service
       .captureTurnBaseline({
         sessionId: 'sess-backoff',
-        itemId: 'orca:send:bo-new',
+        itemId: 'whale:send:bo-new',
         cwd: repo,
         wslDistro: null
       })
@@ -342,7 +348,7 @@ describe('RewindCheckpointService restore concurrency fence (STA-23198)', () => 
     const abortedCapture = service
       .captureTurnBaseline({
         sessionId: 'sess-aborted',
-        itemId: 'orca:send:ab1',
+        itemId: 'whale:send:ab1',
         cwd: repo,
         wslDistro: null,
         signal: abortController.signal
@@ -418,7 +424,7 @@ describe('RewindCheckpointService bounded restore fence wait and abort-aware sco
 
     await service.captureTurnBaseline({
       sessionId: 'sess-rewind',
-      itemId: 'orca:send:r1',
+      itemId: 'whale:send:r1',
       cwd: repo,
       wslDistro: null
     })
@@ -427,7 +433,7 @@ describe('RewindCheckpointService bounded restore fence wait and abort-aware sco
     const releaseRestore = Promise.withResolvers<void>()
     const restorePromise = service.restoreForRewind({
       sessionId: 'sess-rewind',
-      itemId: 'orca:send:r1',
+      itemId: 'whale:send:r1',
       operationId: 'op-stalled',
       workspaceId: 'ws-stalled',
       isWorkspaceBusy: async () => {
@@ -446,7 +452,7 @@ describe('RewindCheckpointService bounded restore fence wait and abort-aware sco
     const freshSend = service
       .captureTurnBaseline({
         sessionId: 'sess-fresh',
-        itemId: 'orca:send:f1',
+        itemId: 'whale:send:f1',
         cwd: repo,
         wslDistro: null,
         workspaceId: 'ws-stalled'
@@ -521,7 +527,7 @@ describe('RewindCheckpointService bounded restore fence wait and abort-aware sco
 
     await service.captureTurnBaseline({
       sessionId: 'sess-other-restore',
-      itemId: 'orca:send:r1',
+      itemId: 'whale:send:r1',
       cwd: repo,
       wslDistro: null
     })
@@ -550,7 +556,7 @@ describe('RewindCheckpointService bounded restore fence wait and abort-aware sco
     const abortedCapture = service
       .captureTurnBaseline({
         sessionId: 'sess-aborted-hung',
-        itemId: 'orca:send:h1',
+        itemId: 'whale:send:h1',
         cwd: hungMount,
         wslDistro: null,
         signal: abortController.signal
@@ -570,7 +576,7 @@ describe('RewindCheckpointService bounded restore fence wait and abort-aware sco
     const releaseRestore = Promise.withResolvers<void>()
     const restorePromise = service.restoreForRewind({
       sessionId: 'sess-other-restore',
-      itemId: 'orca:send:r1',
+      itemId: 'whale:send:r1',
       operationId: 'op-other',
       isWorkspaceBusy: async () => {
         restoreEntered.resolve()
@@ -597,7 +603,7 @@ describe('RewindCheckpointService bounded restore fence wait and abort-aware sco
     const failClosedCapture = service
       .captureTurnBaseline({
         sessionId: 'sess-fail-closed-hung',
-        itemId: 'orca:send:h2',
+        itemId: 'whale:send:h2',
         cwd: hungMount,
         wslDistro: null
       })
@@ -643,7 +649,7 @@ describe('RewindCheckpointService bounded restore fence wait and abort-aware sco
     const catchTimeoutCapture = service
       .captureTurnBaseline({
         sessionId: 'sess-catch-timeout',
-        itemId: 'orca:send:h3',
+        itemId: 'whale:send:h3',
         cwd: hungMount,
         wslDistro: null
       })
@@ -661,7 +667,7 @@ describe('RewindCheckpointService bounded restore fence wait and abort-aware sco
     const releaseRestore2 = Promise.withResolvers<void>()
     const restorePromise2 = service.restoreForRewind({
       sessionId: 'sess-other-restore',
-      itemId: 'orca:send:r1',
+      itemId: 'whale:send:r1',
       operationId: 'op-other-2',
       isWorkspaceBusy: async () => {
         restoreEntered2.resolve()
@@ -709,7 +715,7 @@ describe('RewindCheckpointService bounded restore fence wait and abort-aware sco
     const service = new RewindCheckpointService(wrappedStorage, silentLogger)
     await service.captureTurnBaseline({
       sessionId: 'sess-rewind',
-      itemId: 'orca:send:r1',
+      itemId: 'whale:send:r1',
       cwd: repo,
       wslDistro: null
     })
@@ -736,7 +742,7 @@ describe('RewindCheckpointService bounded restore fence wait and abort-aware sco
     const siblingCapture = service
       .captureTurnBaseline({
         sessionId: 'sess-sibling',
-        itemId: 'orca:send:s1',
+        itemId: 'whale:send:s1',
         cwd: repo,
         wslDistro: null
       })
@@ -750,7 +756,7 @@ describe('RewindCheckpointService bounded restore fence wait and abort-aware sco
     const releaseRestore = Promise.withResolvers<void>()
     const restorePromise = service.restoreForRewind({
       sessionId: 'sess-rewind',
-      itemId: 'orca:send:r1',
+      itemId: 'whale:send:r1',
       operationId: 'op-midflight',
       isWorkspaceBusy: async () => {
         restoreEntered.resolve()

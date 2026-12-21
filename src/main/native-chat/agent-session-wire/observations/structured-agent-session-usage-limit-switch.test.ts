@@ -47,7 +47,7 @@ it('names the held cut to clients only while the switch is undecided, never on m
     latestPrompt: 'fix it',
     updatedAt: 1
   }
-  const cut = { turnItemId: 'orca:t1' }
+  const cut = { turnItemId: 'whale:t1' }
   const pending = heldStatusSummaries(failed, true, 'pending', cut)
   expect(pending.summary).toMatchObject({ status: 'working', usageLimitSwitch: cut })
   expect(pending.held.status).toBe('working')

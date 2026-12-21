@@ -10,8 +10,8 @@ import {
   toSshExecutionHostId,
   type ExecutionHostId
 } from '../../../../shared/execution-host/execution-host'
-import { getDefaultWorkspaceSession } from '../../../../shared/orca-profiles/constants'
-import type { PersistedState } from '../../../../shared/orca-profiles/persisted-state-types'
+import { getDefaultWorkspaceSession } from '../../../../shared/whale-profiles/constants'
+import type { PersistedState } from '../../../../shared/whale-profiles/persisted-state-types'
 import { applyWorkspaceLayoutRecordChange } from '../../../../shared/workspace-layout/published-layout/workspace-layout-records'
 import type { PublishedWorkspaceLayout } from '../../../../shared/workspace-layout/published-layout/workspace-layout-published'
 import type { WorkspaceLayoutStreamEvent } from '../../../../shared/workspace-layout/published-layout/workspace-layout-stream-frames'
@@ -120,10 +120,10 @@ export type AdversarialHarness = {
 
 export async function createAdversarialHarness(): Promise<AdversarialHarness> {
   if (!appDir) {
-    appDir = mkdtempSync(join(tmpdir(), 'orca-group-commit-adv-app-'))
+    appDir = mkdtempSync(join(tmpdir(), 'whale-group-commit-adv-app-'))
     installFakeAppEnvironment({ getPath: () => appDir })
   }
-  const directory = mkdtempSync(join(tmpdir(), 'orca-group-commit-adv-store-'))
+  const directory = mkdtempSync(join(tmpdir(), 'whale-group-commit-adv-store-'))
   const dbPath = join(directory, 'profile-state.db')
   const inner = new ProfileStateSqliteAuthority(dbPath, 'group-commit-adv')
   const base = buildProfileStateCutoverFixture(directory)
@@ -150,7 +150,7 @@ export async function createAdversarialHarness(): Promise<AdversarialHarness> {
     return gate
   }
   const store = new Store({
-    dataFile: join(directory, 'orca-data.json'),
+    dataFile: join(directory, 'whale-data.json'),
     profileStateAuthority: authority
   })
   const frames = attachLayoutStream(store)

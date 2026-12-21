@@ -9,7 +9,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { rmSync, mkdtempSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
-import { getDefaultPersistedState } from '../../../shared/orca-profiles/constants'
+import { getDefaultPersistedState } from '../../../shared/whale-profiles/constants'
 
 vi.mock('electron', () => ({
   app: { getPath: () => testState.dir },
@@ -35,7 +35,7 @@ function writeProfileSettings(settings: Record<string, unknown>): void {
 
 describe('WSL hosts default-on rollout', () => {
   beforeEach(() => {
-    testState.dir = mkdtempSync(join(tmpdir(), 'orca-wsl-hosts-default-'))
+    testState.dir = mkdtempSync(join(tmpdir(), 'whale-wsl-hosts-default-'))
   })
 
   afterEach(async () => {

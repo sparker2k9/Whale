@@ -1,6 +1,6 @@
 import type { PtySpawnOutcome } from '../../ipc/pty/spawn/spawn-outcome'
 import { agentHookServer } from '../../agent-hooks/server/agent-hook-server'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import type { IPtyProvider } from '../../providers/pty/provider-contract'
 import type { PtySpawnResult } from '../../providers/pty/spawn-result'
 import { ptyIncarnationById, ptyOwnership } from '../../ipc/pty/provider/ownership-state'
@@ -13,7 +13,7 @@ import {
 import { OpenCodeStartupPromptClaims } from './opencode-startup-prompt-claims'
 
 type OpenCodePromptRuntime = Pick<
-  OrcaRuntimeService,
+  WhaleRuntimeService,
   | 'terminalRunFacts'
   | 'readOpenCodeStartupPromptOwner'
   | 'isPtyStopRequested'
@@ -90,7 +90,7 @@ export function bindOpenCodeStartupPromptOwner(options: {
   const { env, result, runtime, provider } = options
   const nonce = env?.[OPENCODE_STARTUP_PROMPT_NONCE_ENV]
   const digest = env?.[OPENCODE_STARTUP_PROMPT_SHA256_ENV]
-  const launchToken = env?.ORCA_AGENT_LAUNCH_TOKEN
+  const launchToken = env?.WHALE_AGENT_LAUNCH_TOKEN
   const incarnation = result.incarnationId
   if (
     options.connectionId ||

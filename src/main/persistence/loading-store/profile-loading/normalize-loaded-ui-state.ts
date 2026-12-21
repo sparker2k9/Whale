@@ -3,7 +3,7 @@ import { withoutTeammateViewActivityMarkSeeds } from '../../../../shared/agent-s
 import { normalizeGitGraphFilters } from '../../../../shared/git/history/git-graph-filters'
 import { resolveStatusBarCompactChangeNoticeDismissed } from '../../../../shared/status-bar/status-bar-compact-change-notice'
 import { migrateExplorerDisplayRoots } from '../../../../shared/file-listing/file-explorer-display-root'
-import '../../../../shared/orca-profiles/constants'
+import '../../../../shared/whale-profiles/constants'
 import {
   getWorktreeCardModeProperties,
   isCurrentCompactWorktreeCardProperties,
@@ -25,7 +25,7 @@ import {
   readDeprecatedExperimentFlag,
   resolveSetupGuideSidebarDismissedOnLoad
 } from '../../applying-settings/onboarding-normalization'
-import type { PersistedState } from '../../../../shared/orca-profiles/persisted-state-types'
+import type { PersistedState } from '../../../../shared/whale-profiles/persisted-state-types'
 import { ONE_SHOT_MIGRATION_MARKERS } from './new-profile-cohort-seeds'
 import type { OnboardingState } from '../../../../shared/onboarding/onboarding-state-types'
 

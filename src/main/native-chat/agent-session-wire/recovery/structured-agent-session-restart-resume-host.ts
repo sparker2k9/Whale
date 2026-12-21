@@ -8,7 +8,7 @@ import {
 } from '../../../../shared/agent-session/failures/agent-session-wire-refusals'
 import type { AgentSessionResumeMarker } from '../../../../shared/agent-session/lifecycle/resume/agent-session-resume-marker'
 import {
-  createNewerOrcaChats,
+  createNewerWhaleChats,
   createStructuredAgentSessionRestartCandidateReaders
 } from './structured-agent-session-restart-candidates'
 import { createStructuredAgentSessionRestartFailureLedger } from './structured-agent-session-restart-failure-ledger'
@@ -79,7 +79,7 @@ export function createStructuredAgentSessionRestartResume(
     now: surfaces.now,
     enqueue: enqueueRecoveryOperation
   })
-  const newerOrca = createNewerOrcaChats(() => deps.journalDatabase.readOnly)
+  const newerWhale = createNewerWhaleChats(() => deps.journalDatabase.readOnly)
   const isSessionClosed = (sessionId: string): boolean =>
     !deps.journalDatabase.readOnly && deps.store.isSessionExplicitlyClosed(sessionId)
   const { derive, deriveAtSend } = createStructuredAgentSessionRestartCandidateReaders({
@@ -88,7 +88,7 @@ export function createStructuredAgentSessionRestartResume(
     adapter: deps.adapter,
     agents: deps.agents,
     movedOn: withdrawal.movedOn,
-    savedByNewerOrca: newerOrca.has,
+    savedByNewerWhale: newerWhale.has,
     isSessionClosed
   })
   const failures = createStructuredAgentSessionRestartFailureLedger({
@@ -96,7 +96,7 @@ export function createStructuredAgentSessionRestartResume(
     getRecord: deps.store.getConversation,
     retryable: async (marker) => (await derive([marker], 'may-be-held')).candidates.length === 1,
     deliveredSince: withdrawal.deliveredSince,
-    savedByNewerOrca: newerOrca.has,
+    savedByNewerWhale: newerWhale.has,
     logger: deps.logger,
     now: surfaces.now,
     enqueue: enqueueRecoveryOperation
@@ -108,7 +108,7 @@ export function createStructuredAgentSessionRestartResume(
       readFailedMarkers: async () => (await failures.read()).map((failure) => failure.marker),
       hasSession: (sessionId) => sessions.has(sessionId),
       reveal: async (sessionId) => {
-        newerOrca.note(sessionId, await surfaces.revealSession(sessionId).catch(() => null))
+        newerWhale.note(sessionId, await surfaces.revealSession(sessionId).catch(() => null))
       },
       logger: deps.logger,
       now: surfaces.now,

@@ -90,7 +90,7 @@ describe('worktree metadata row patches', () => {
   it('stores what a whole save stores, through a failed write and after it', async () => {
     vi.useFakeTimers({ toFake: ['Date'] })
     vi.setSystemTime(NOW)
-    appDir = mkdtempSync(join(tmpdir(), 'orca-meta-row-patches-'))
+    appDir = mkdtempSync(join(tmpdir(), 'whale-meta-row-patches-'))
     installFakeAppEnvironment({ getPath: () => appDir })
     const { store, authority, readState } = await fixture()
     const local = hostWorktreeTarget({ id: LOCAL, hostId: 'local' })
@@ -147,7 +147,7 @@ describe('worktree metadata row patches', () => {
   it('stores a prior id recorded on a row that already holds the new locator', async () => {
     vi.useFakeTimers({ toFake: ['Date'] })
     vi.setSystemTime(NOW)
-    appDir = mkdtempSync(join(tmpdir(), 'orca-meta-row-patches-'))
+    appDir = mkdtempSync(join(tmpdir(), 'whale-meta-row-patches-'))
     installFakeAppEnvironment({ getPath: () => appDir })
     const { store, readState } = await fixture()
     const moved = 'repo-local::/fixture/moved'

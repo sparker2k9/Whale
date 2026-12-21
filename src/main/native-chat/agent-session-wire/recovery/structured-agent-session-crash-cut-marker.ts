@@ -19,11 +19,11 @@ import {
   isAgentSessionProviderHandleInNamespace
 } from '../../../../shared/agent-session/lifecycle/provider-handles/agent-session-provider-handle-encoding'
 import { readAgentJournalTurn } from '../../../../shared/agent-session/lifecycle/records/agent-session-turn-record'
-import { orcaStopCauseOfRow } from '../../../../shared/native-chat/transcript/continuation/native-chat-orca-stop-cut'
+import { whaleStopCauseOfRow } from '../../../../shared/native-chat/transcript/continuation/native-chat-whale-stop-cut'
 import {
-  isUnplannedAgentSessionOrcaStop,
-  type AgentSessionOrcaStopCause
-} from '../../../../shared/agent-session/lifecycle/stopping/agent-session-orca-stop'
+  isUnplannedAgentSessionWhaleStop,
+  type AgentSessionWhaleStopCause
+} from '../../../../shared/agent-session/lifecycle/stopping/agent-session-whale-stop'
 import {
   isBackgroundTaskBlock,
   isSubagentBlock,
@@ -47,7 +47,7 @@ function inTurn(item: AgentJournalRenderItem, turnItemId: string): boolean {
   return item.turnScope?.kind === 'turn' && item.turnScope.turnItemId === turnItemId
 }
 
-/** Prompts the settlement cancelled: the person was being asked when Orca went away. */
+/** Prompts the settlement cancelled: the person was being asked when Whale went away. */
 function cancelledPrompts(
   items: readonly AgentJournalRenderItem[],
   turnItemId: string
@@ -120,7 +120,7 @@ export function crashCutResumeMarker(input: {
   const provenCut =
     settled.some(
       (item) =>
-        inTurn(item, turnItem.itemId) && isUnplannedAgentSessionOrcaStop(orcaStopCauseOfRow(item))
+        inTurn(item, turnItem.itemId) && isUnplannedAgentSessionWhaleStop(whaleStopCauseOfRow(item))
     ) ||
     (settled.includes(turnItem) && turn.state === 'interrupted')
   // No proof its agent exited: it may still be running, so only a person may continue it.
@@ -147,7 +147,7 @@ export function crashCutResumeMarker(input: {
     // A reboot, like a crash, recorded no offer; its row keeps the words.
     trigger: markerTrigger(
       settled.flatMap(
-        (item) => (inTurn(item, turnItem.itemId) && orcaStopCauseOfRow(item)) || []
+        (item) => (inTurn(item, turnItem.itemId) && whaleStopCauseOfRow(item)) || []
       )[0]
     ),
     teardownId: crashCutTeardownId(input.crashedRuntime),
@@ -167,7 +167,7 @@ export function crashCutResumeMarker(input: {
 }
 
 function markerTrigger(
-  cause: AgentSessionOrcaStopCause | undefined
+  cause: AgentSessionWhaleStopCause | undefined
 ): AgentSessionResumeMarker['trigger'] {
   return cause === undefined || cause === 'crash' || cause === 'reboot' ? 'crash' : cause
 }

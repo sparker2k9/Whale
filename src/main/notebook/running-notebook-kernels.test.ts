@@ -66,7 +66,7 @@ describe('shutdownNotebookKernelsUnder', () => {
 
   it('matches a workspace reached through a symlink', async () => {
     // Production tracks the realpath'd notebook folder as the kernel cwd.
-    const base = await realpath(await mkdtemp(join(tmpdir(), 'orca-nb-kernels-')))
+    const base = await realpath(await mkdtemp(join(tmpdir(), 'whale-nb-kernels-')))
     try {
       const real = join(base, 'real')
       await mkdir(join(real, 'nb'), { recursive: true })

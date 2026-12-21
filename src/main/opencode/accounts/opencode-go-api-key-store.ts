@@ -2,7 +2,7 @@ import { createEncryptedApiKeyFileStore } from '../../credentials/encrypted-api-
 
 const store = createEncryptedApiKeyFileStore({
   fileName: 'opencode-go-api-key.enc',
-  envelopePrefix: 'orca-opencode-go-api-key:v1:',
+  envelopePrefix: 'whale-opencode-go-api-key:v1:',
   providerLabel: 'OpenCode Go',
   logScope: 'opencode-go'
 })

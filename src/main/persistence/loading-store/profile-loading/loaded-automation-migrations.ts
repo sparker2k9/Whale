@@ -1,4 +1,4 @@
-import type { PersistedState } from '../../../../shared/orca-profiles/persisted-state-types'
+import type { PersistedState } from '../../../../shared/whale-profiles/persisted-state-types'
 import { backfillLegacyAutomationContexts } from '../../scheduling-automations/automation-context-migration'
 import { migrateAutomationOwners } from '../../../automations/ownership/automation-owner-migration'
 import { reseedLoadedAutomationZones } from '../../scheduling-automations/automation-zone-reseed'
@@ -10,7 +10,7 @@ import type { StoreRuntimeState } from '../store-runtime-state'
 
 /**
  * A loaded profile's automations: legacy run contexts backfilled, owners migrated, and next runs an
- * older Orca saved on the host clock re-seeded on their zone. Any change marks the load for saving.
+ * older Whale saved on the host clock re-seeded on their zone. Any change marks the load for saving.
  */
 export function migrateLoadedAutomations<T extends PersistedState>(
   loaded: T,

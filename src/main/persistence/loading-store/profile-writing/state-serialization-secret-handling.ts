@@ -4,7 +4,7 @@ import {
 } from './profile-state-authority-writes'
 import type { ProfileStateDomainReplacement } from './profile-state-authority'
 import { randomUUID } from 'node:crypto'
-import type { PersistedState } from '../../../../shared/orca-profiles/persisted-state-types'
+import type { PersistedState } from '../../../../shared/whale-profiles/persisted-state-types'
 import { collectFolderWorkspaceDiffComments } from '../../../workspaces/catalog/folder-workspace-diff-comments'
 import {
   PROTECTED_SECRET_SLOT,
@@ -171,7 +171,7 @@ export class StateSerializationSecretHandlingOperations {
       if (blob === plaintext && hashValue === plaintext) {
         return blob
       }
-      const sentinel = `orca-secret-slot-${randomUUID()}`
+      const sentinel = `whale-secret-slot-${randomUUID()}`
       secretSubs.push({ sentinel, blob, hashValue })
       return sentinel
     }

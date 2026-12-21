@@ -68,10 +68,10 @@ async function setUp(options: { unreadableJournal?: boolean } = {}) {
   cleanups.push(seeded.cleanup)
   if (options.unreadableJournal) {
     vi.spyOn(console, 'warn').mockImplementation(() => {})
-    writeFileSync(join(seeded.userDataPath, 'orcad-migration-cutovers-wsl', 'corrupt.json'), '{')
+    writeFileSync(join(seeded.userDataPath, 'whaled-migration-cutovers-wsl', 'corrupt.json'), '{')
     loadWslMoveFence(seeded.userDataPath)
   }
-  const dir = mkdtempSync(join(tmpdir(), 'orca-moved-chat-removal-'))
+  const dir = mkdtempSync(join(tmpdir(), 'whale-moved-chat-removal-'))
   cleanups.push(() => rmSync(dir, { recursive: true, force: true }))
   cleanups.push(closeTrackedTopologyStores)
   return dir

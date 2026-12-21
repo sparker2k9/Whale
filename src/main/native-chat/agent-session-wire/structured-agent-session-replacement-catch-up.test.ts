@@ -31,7 +31,7 @@ import { StructuredAgentSessionInputNotAdmitted } from './delivery/structured-ag
 import { structuredAgentSessionRideAlong } from './structured-agent-session-ride-along'
 
 it('carries the earlier journal once for a replacement, including after it has been resumed', async () => {
-  const stateDirectory = await mkdtemp(join(tmpdir(), 'orca-replacement-context-'))
+  const stateDirectory = await mkdtemp(join(tmpdir(), 'whale-replacement-context-'))
   const record = agentSessionRecordFixture(
     agentSessionLeaseFixture({ sessionId: 'bot-group-member-replacement' })
   )
@@ -80,7 +80,7 @@ it('carries the earlier journal once for a replacement, including after it has b
     try {
       const scope = AGENT_JOURNAL_THREAD_SCOPE
       await journal.appendItem(
-        { provider: 'orca', clientMessageId: 'earlier' },
+        { provider: 'whale', clientMessageId: 'earlier' },
         message('Earlier saved message'),
         {
           fence: 1,
@@ -88,7 +88,7 @@ it('carries the earlier journal once for a replacement, including after it has b
         }
       )
       await journal.appendItem(
-        { provider: 'orca', clientMessageId: 'retry' },
+        { provider: 'whale', clientMessageId: 'retry' },
         message('Current user message'),
         {
           fence: 1,
@@ -96,7 +96,7 @@ it('carries the earlier journal once for a replacement, including after it has b
         }
       )
       await journal.appendItem(
-        { provider: 'orca', clientMessageId: 'after' },
+        { provider: 'whale', clientMessageId: 'after' },
         message('After replacement', 'assistant'),
         {
           fence: 2,
@@ -331,9 +331,9 @@ it('carries the earlier journal once for a replacement, including after it has b
         kind: 'status',
         tone: 'warning',
         presentation: AGENT_SESSION_TURN_NOTICE_PRESENTATION,
-        text: 'Earlier messages could not be included right now. Restart Orca to retry loading them.'
+        text: 'Earlier messages could not be included right now. Restart Whale to retry loading them.'
       })
-      // Fresh in-memory tracker (simulating Orca restart) retries cleanly and delivers catch-up on recovery.
+      // Fresh in-memory tracker (simulating Whale restart) retries cleanly and delivers catch-up on recovery.
       readerRecovered = true
       const afterRestartTracker = createReplacementCatchUpFailureTracker()
       const afterRestart = structuredAgentSessionRideAlong(
@@ -362,7 +362,7 @@ it('carries the earlier journal once for a replacement, including after it has b
         readWith: 'broken-after-restart'
       })
       // Earlier saved transcript remains intact despite the export failure.
-      expect(await journal.reads.itemBody('orca:earlier')).not.toBeNull()
+      expect(await journal.reads.itemBody('whale:earlier')).not.toBeNull()
 
       // Agent-sender turns (body.from) also carry replacement catch-up once and record the receipt.
       const agentTurnLink: AgentSessionProviderHandleLink = {
@@ -412,7 +412,7 @@ it('carries the earlier journal once for a replacement, including after it has b
 })
 
 it('prepares replacement catch-up outside continueInput rebind serialization', async () => {
-  const stateDirectory = await mkdtemp(join(tmpdir(), 'orca-replacement-handover-'))
+  const stateDirectory = await mkdtemp(join(tmpdir(), 'whale-replacement-handover-'))
   const record = agentSessionRecordFixture()
   const { sessionId } = record
   record.provider = 'antigravity'
@@ -443,7 +443,7 @@ it('prepares replacement catch-up outside continueInput rebind serialization', a
     })
     try {
       await journal.appendItem(
-        { provider: 'orca', clientMessageId: 'earlier' },
+        { provider: 'whale', clientMessageId: 'earlier' },
         msg('Earlier turn'),
         { fence: 1, turnScope: AGENT_JOURNAL_THREAD_SCOPE }
       )
@@ -539,7 +539,7 @@ it('prepares replacement catch-up outside continueInput rebind serialization', a
 })
 
 it('describes truncated snapshots as recent excerpts and non-truncated snapshots as complete records', async () => {
-  const stateDirectory = await mkdtemp(join(tmpdir(), 'orca-replacement-truncated-'))
+  const stateDirectory = await mkdtemp(join(tmpdir(), 'whale-replacement-truncated-'))
   try {
     const database = await openTestAgentSessionDatabase(stateDirectory)
     const journal = await AgentSessionJournal.open({
@@ -554,7 +554,7 @@ it('describes truncated snapshots as recent excerpts and non-truncated snapshots
     })
     try {
       await journal.appendItem(
-        { provider: 'orca', clientMessageId: 'msg-1' },
+        { provider: 'whale', clientMessageId: 'msg-1' },
         { kind: 'message', role: 'user', blocks: [{ type: 'text', text: 'Short history' }] },
         { fence: 1, turnScope: AGENT_JOURNAL_THREAD_SCOPE }
       )
@@ -637,7 +637,7 @@ it('withdraws queued catch-up exports before reader admission when aborted and r
     'chat-abort'
   )
 
-  const stateDirectory = await mkdtemp(join(tmpdir(), 'orca-replacement-abort-'))
+  const stateDirectory = await mkdtemp(join(tmpdir(), 'whale-replacement-abort-'))
   try {
     const journal = { stateDirectory, reads }
     const cancelledOne = new AbortController()
@@ -695,7 +695,7 @@ it('withdraws queued catch-up exports before reader admission when aborted and r
 })
 
 it('hands a portable rewind its kept history once, and nothing when none was kept', async () => {
-  const stateDirectory = await mkdtemp(join(tmpdir(), 'orca-portable-catch-up-'))
+  const stateDirectory = await mkdtemp(join(tmpdir(), 'whale-portable-catch-up-'))
   const record = agentSessionRecordFixture()
   const { sessionId } = record
   record.provider = 'pi'
@@ -739,7 +739,7 @@ it('hands a portable rewind its kept history once, and nothing when none was kep
     })
     try {
       const send = async (id: string, text: string) => {
-        await journal.appendItem({ provider: 'orca', clientMessageId: id }, user(text), {
+        await journal.appendItem({ provider: 'whale', clientMessageId: id }, user(text), {
           fence: 2,
           turnScope: AGENT_JOURNAL_THREAD_SCOPE
         })

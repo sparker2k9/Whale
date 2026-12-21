@@ -20,7 +20,7 @@ afterEach(() => {
 
 describe('tracked flush coalescing', () => {
   it('preserves complete-save escalation when an explicit flush coalesces with a dirty tracked domain', async () => {
-    appDir = mkdtempSync(join(tmpdir(), 'orca-explicit-flush-'))
+    appDir = mkdtempSync(join(tmpdir(), 'whale-explicit-flush-'))
     installFakeAppEnvironment({ getPath: () => appDir })
     const { store, authority } = await fixture()
     await store.flushPendingOrThrowAsync()

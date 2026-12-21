@@ -7,13 +7,13 @@ import { delimiter, isAbsolute, join } from 'node:path'
 import { readPosixProcessRow } from '../provider-process/provider-process-row-read'
 import { readWindowsProcessCreationTime } from '../windows/windows-process-table'
 
-export const RELEASE_USERS_DIRECTORY = '.orca-users'
+export const RELEASE_USERS_DIRECTORY = '.whale-users'
 /** A record being written, named for the writing process: `.staged-<writer pid>-<id>`. */
 export const STAGED_RECORD = '.staged-'
 // Written last when a release is published (managed-runtime-release.ts).
 const RELEASE_RECEIPT = '.install-complete.json'
 // Every runtime keeps releases in <data>/agent-runtimes/<runtime>/<release>; read from the path so
-// processes without Orca's app environment (the terminal daemon) record too.
+// processes without Whale's app environment (the terminal daemon) record too.
 const RELEASE_FOLDER = /^(.*?[\\/]agent-runtimes[\\/][^\\/.][^\\/]*[\\/][^\\/.][^\\/]*)(?:[\\/]|$)/
 
 /** Record `pid` as running from each release that holds one of `paths`; it holds them until it exits. */
@@ -45,13 +45,13 @@ export async function settleRuntimeReleaseUserRecords(): Promise<void> {
   await Promise.all(pendingRecords)
 }
 
-/** A terminal holds the releases its program and the agent folders Orca gave its PATH came from. */
+/** A terminal holds the releases its program and the agent folders Whale gave its PATH came from. */
 export function noteTerminalRuntimeReleaseUser(
   env: Record<string, string | undefined> | undefined,
   program: string | readonly (string | undefined)[] | undefined,
   pid: number | null | undefined
 ): void {
-  const folders = env?.ORCA_MANAGED_AGENT_PATH?.split(
+  const folders = env?.WHALE_MANAGED_AGENT_PATH?.split(
     process.platform === 'win32' ? ';' : delimiter
   )
   const programs = typeof program === 'string' || program === undefined ? [program] : program

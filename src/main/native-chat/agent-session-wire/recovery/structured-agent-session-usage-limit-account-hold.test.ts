@@ -64,7 +64,7 @@ it('continues an unknown-reset cut once the chat moved to an account with room',
 
 it('releases a resetless unnamed agy root after relaunch on same-home or cross-home moves without recording ? resets', async () => {
   const hostHome = { variable: 'GEMINI_HOME', path: '/homes/agy' }
-  const orcaHome = { variable: 'GEMINI_HOME', path: '/homes/agy-orca' }
+  const whaleHome = { variable: 'GEMINI_HOME', path: '/homes/agy-whale' }
   const root = {
     ...CUT,
     chain: 0,
@@ -110,7 +110,7 @@ it('releases a resetless unnamed agy root after relaunch on same-home or cross-h
 
   // Cross-home switch (e.g. failed first turn moving to Gemini API key home) also releases.
   selected = 'auth:gemini-api-key'
-  launchHome = orcaHome
+  launchHome = whaleHome
   holds.beginPass(SWITCHED + 30_000)
   await holds.attribute('chat', host, root, SWITCHED + 30_000)
   const crossHomeCut = holds.withSwitchReset('chat', root)

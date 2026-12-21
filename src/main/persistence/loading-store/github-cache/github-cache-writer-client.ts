@@ -14,7 +14,7 @@ import { commitGitHubCacheRows } from './github-cache-writer-commit'
 
 const WORKER_FILENAME = 'github-cache-writer-worker-entry.js'
 // Tests run from src/, where the worker entry (build output) is absent; they commit in-process.
-const INLINE_ENV = 'ORCA_GITHUB_CACHE_WRITER_INLINE'
+const INLINE_ENV = 'WHALE_GITHUB_CACHE_WRITER_INLINE'
 // Saves run every few minutes; the thread is gone between them.
 const IDLE_TEARDOWN_MS = 30_000
 const WRITE_TIMEOUT_MS = 60_000
@@ -36,7 +36,7 @@ let queue: WorkerThreadRequestQueue<GitHubCacheWriterRequest, GitHubCacheWriterR
 function createWorker(): Worker {
   return spawnWorkerThread(
     resolveWorkerThreadEntryPath(currentWorkerEntryLayout(__dirname), WORKER_FILENAME),
-    { name: 'orca-github-cache-writer' }
+    { name: 'whale-github-cache-writer' }
   )
 }
 

@@ -4,14 +4,14 @@ import type { SshRemotePtyLease } from '../../../../shared/remote-runtime/ssh/ss
 import { normalizeFeatureInteractionTelemetryBuckets } from '../../../../shared/feature-education/interactions/feature-interactions'
 import { normalizeFolderWorkspaceDiffComments } from '../../../workspaces/catalog/folder-workspace-diff-comments'
 import { normalizeFolderWorkspaces } from '../../../../shared/folder-workspaces/folder-workspaces'
-import { normalizeOrcadMigrationEvictedReceipts } from '../../../../shared/orcad-migration/orcad-migration-evicted-receipts'
-import { normalizeOrcadMigrationImportReceipts } from '../../../../shared/orcad-migration/orcad-migration-manifest-validation'
-import { normalizeOrcadMigrationStagedCatalogs } from '../../../../shared/orcad-migration/orcad-migration-staged-catalog-validation'
+import { normalizeWhaledMigrationEvictedReceipts } from '../../../../shared/whaled-migration/whaled-migration-evicted-receipts'
+import { normalizeWhaledMigrationImportReceipts } from '../../../../shared/whaled-migration/whaled-migration-manifest-validation'
+import { normalizeWhaledMigrationStagedCatalogs } from '../../../../shared/whaled-migration/whaled-migration-staged-catalog-validation'
 import { normalizeWorkspaceLineageByChildKey } from '../../applying-settings/ui-interaction-merge'
 import { dropInferredParentsOverFolderParents } from '../workspace-lineage/folder-parent-lineage-persistence'
 import { normalizeCrossStoreLineageByChildKey } from '../../../../shared/worktree/lineage/cross-store-lineage-records'
 import { partitionPersistedBots } from '../../../../shared/bot-types'
-import { isRecord } from '../../../../shared/orcad-migration/orcad-migration-manifest-fields'
+import { isRecord } from '../../../../shared/whaled-migration/whaled-migration-manifest-fields'
 import { splitBotsByOlderBuildSupport } from '../../../../shared/bots/bot-older-build-support'
 import {
   moveRecordSharesToStore,
@@ -34,7 +34,7 @@ import {
   normalizeLegacyPaneKeyAliasEntries,
   normalizeMigrationUnsupportedPtyEntries
 } from '../../restoring-sessions/pane-alias-normalization'
-import type { PersistedState } from '../../../../shared/orca-profiles/persisted-state-types'
+import type { PersistedState } from '../../../../shared/whale-profiles/persisted-state-types'
 import type { PreparedLoadedTerminalSettings } from './prepare-loaded-terminal-settings'
 import type { PreparedLoadedProfileSettings } from './prepare-loaded-profile-settings'
 import { normalizeLoadedGlobalSettings } from './normalize-loaded-global-settings'
@@ -247,14 +247,14 @@ export function normalizeLoadedProfileState(
               }
             : {})
         }),
-    orcadMigrationImportReceipts: normalizeOrcadMigrationImportReceipts(
-      parsed.orcadMigrationImportReceipts
+    whaledMigrationImportReceipts: normalizeWhaledMigrationImportReceipts(
+      parsed.whaledMigrationImportReceipts
     ),
-    orcadMigrationEvictedReceipts: normalizeOrcadMigrationEvictedReceipts(
-      parsed.orcadMigrationEvictedReceipts
+    whaledMigrationEvictedReceipts: normalizeWhaledMigrationEvictedReceipts(
+      parsed.whaledMigrationEvictedReceipts
     ),
-    orcadMigrationStagedCatalogs: normalizeOrcadMigrationStagedCatalogs(
-      parsed.orcadMigrationStagedCatalogs
+    whaledMigrationStagedCatalogs: normalizeWhaledMigrationStagedCatalogs(
+      parsed.whaledMigrationStagedCatalogs
     ),
     onboarding: normalizedOnboarding
   }

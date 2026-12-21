@@ -14,7 +14,7 @@ const execFileAsync = promisify(execFile)
 let root = ''
 
 beforeEach(async () => {
-  root = await realpath(await mkdtemp(path.join(tmpdir(), 'orca-ckpt-ancestor-')))
+  root = await realpath(await mkdtemp(path.join(tmpdir(), 'whale-ckpt-ancestor-')))
   await mkdir(path.join(root, 'real', 'dir'), { recursive: true })
   await writeFile(path.join(root, 'real', 'file'), 'x')
   await symlink(path.join(root, 'real'), path.join(root, 'link'), 'junction')

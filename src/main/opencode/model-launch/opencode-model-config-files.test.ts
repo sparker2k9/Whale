@@ -16,7 +16,7 @@ const accountHome: OpenCodeAgentSessionAccountHome = {
 it.each(['opencode', 'opencode2'])(
   're-stamps the %s catalog when an OpenCode config file it reads changes',
   async (agent) => {
-    const root = await mkdtemp(join(tmpdir(), 'orca-opencode-catalog-stamp-'))
+    const root = await mkdtemp(join(tmpdir(), 'whale-opencode-catalog-stamp-'))
     try {
       const home = join(root, 'home')
       const workspace = join(root, 'work', 'repo')
@@ -77,20 +77,20 @@ it.each(['opencode', 'opencode2'])(
 )
 
 it('resolves relative OPENCODE_CONFIG and OPENCODE_CONFIG_DIR against input.directory', () => {
-  const workspace = join(tmpdir(), 'orca-opencode-rel', 'work', 'repo')
+  const workspace = join(tmpdir(), 'whale-opencode-rel', 'work', 'repo')
   const files = openCodeModelConfigFiles({
     env: {
       OPENCODE_CONFIG: './custom/opencode.json',
       OPENCODE_CONFIG_DIR: '../shared-config'
     },
-    homePath: join(tmpdir(), 'orca-opencode-rel', 'home'),
+    homePath: join(tmpdir(), 'whale-opencode-rel', 'home'),
     directory: workspace
   })
   expect(files).toContain(join(workspace, 'custom', 'opencode.json'))
   expect(files).toContain(
-    join(tmpdir(), 'orca-opencode-rel', 'work', 'shared-config', 'opencode.json')
+    join(tmpdir(), 'whale-opencode-rel', 'work', 'shared-config', 'opencode.json')
   )
   expect(files).toContain(
-    join(tmpdir(), 'orca-opencode-rel', 'work', 'shared-config', 'opencode.jsonc')
+    join(tmpdir(), 'whale-opencode-rel', 'work', 'shared-config', 'opencode.jsonc')
   )
 })

@@ -6,7 +6,7 @@ import { findWorkspaceInterpreters } from './python-environments'
 const windows = process.platform === 'win32'
 
 it('stays inside the workspace root by whole segments, not by a ".." name prefix', () => {
-  const parent = resolve('/orca-notebook-fixture')
+  const parent = resolve('/whale-notebook-fixture')
   const root = join(parent, 'demo')
   const rootPython = join(root, '.venv', ...venvInterpreterSegments(windows))
   const parentPython = join(parent, '.venv', ...venvInterpreterSegments(windows))

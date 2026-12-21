@@ -23,7 +23,7 @@ type StartKeptAgent = (
   sessionId: string
 ) => Promise<StructuredAgentSessionResumeOutcome>
 
-/** Reattaches the agent the terminal host kept running for this chat while Orca was closed. */
+/** Reattaches the agent the terminal host kept running for this chat while Whale was closed. */
 export async function rebindKeptStructuredAgentSessionAgent(
   open: (sessionId: string) => Promise<unknown>,
   context: StructuredAgentSessionAttachContext,

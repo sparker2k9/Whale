@@ -11,7 +11,7 @@ const glmCfg = (effort: string[]) =>
 
 describe('readOpenCodeConfigModelEfforts', () => {
   it('merges 1.x variants and 2.x capabilities.reasoning in upstream precedence order and handles BOM/bad files', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'orca-opencode-efforts-'))
+    const root = await mkdtemp(join(tmpdir(), 'whale-opencode-efforts-'))
     try {
       const [home, workspace, configDir, explicit] = [
         join(root, 'home'),

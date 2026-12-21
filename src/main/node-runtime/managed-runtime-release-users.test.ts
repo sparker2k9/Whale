@@ -18,13 +18,13 @@ afterEach(async () => {
 })
 
 it('reclaims only releases no live process recorded itself in', async () => {
-  data = await mkdtemp(join(tmpdir(), 'orca-release-users-'))
+  data = await mkdtemp(join(tmpdir(), 'whale-release-users-'))
   const root = join(data, 'agent-runtimes', 'claude')
   const publish = async (version: string) => {
     await mkdir(join(root, version, 'bin'), { recursive: true })
     await writeFile(join(root, version, RUNTIME_RELEASE_RECEIPT), '{}')
   }
-  // 4.0.0 is present when Orca first records, so an older Orca's terminals may still run it.
+  // 4.0.0 is present when Whale first records, so an older Whale's terminals may still run it.
   await publish('4.0.0')
   await publish('5.0.0')
   expect(await reclaimRuntimeReleases(root, ['5.0.0'])).toEqual([])
@@ -51,7 +51,7 @@ it('reclaims only releases no live process recorded itself in', async () => {
 
 // Each reclaim scans every running process, which takes seconds on a loaded host.
 it('keeps a release a process runs from without having recorded itself', async () => {
-  data = await mkdtemp(join(tmpdir(), 'orca-release-users-'))
+  data = await mkdtemp(join(tmpdir(), 'whale-release-users-'))
   const root = join(data, 'agent-runtimes', 'claude')
   await mkdir(root, { recursive: true })
   expect(await reclaimRuntimeReleases(root, ['2.0.0'])).toEqual([])
@@ -61,7 +61,7 @@ it('keeps a release a process runs from without having recorded itself', async (
   }
   const script = join(root, '1.0.0', 'bin', 'agent.js')
   await writeFile(script, 'setInterval(() => {}, 1000)')
-  // Started outside Orca's launch paths, so 1.0.0 has no record of it.
+  // Started outside Whale's launch paths, so 1.0.0 has no record of it.
   const agent = spawn(process.execPath, [script], { stdio: 'ignore' })
   await once(agent, 'spawn')
   try {
@@ -77,7 +77,7 @@ it('keeps a release a process runs from without having recorded itself', async (
 }, 60_000)
 
 it('puts back a release a crash left retired while a process still uses it', async () => {
-  data = await mkdtemp(join(tmpdir(), 'orca-release-users-'))
+  data = await mkdtemp(join(tmpdir(), 'whale-release-users-'))
   const root = join(data, 'agent-runtimes', 'claude')
   await mkdir(root, { recursive: true })
   expect(await reclaimRuntimeReleases(root, ['2.0.0'])).toEqual([])
@@ -97,15 +97,15 @@ it('puts back a release a crash left retired while a process still uses it', asy
     await writeFile(join(folder, RUNTIME_RELEASE_RECEIPT), JSON.stringify(receipt))
   }
   // A live terminal's record, moved along with the folder.
-  await mkdir(join(retired, '.orca-users'), { recursive: true })
-  await writeFile(join(retired, '.orca-users', String(process.pid)), '')
+  await mkdir(join(retired, '.whale-users'), { recursive: true })
+  await writeFile(join(retired, '.whale-users', String(process.pid)), '')
 
   expect(await reclaimRuntimeReleases(root, ['2.0.0'])).toEqual([])
   expect((await readdir(root)).sort()).toEqual(['1.0.0', '2.0.0'])
 })
 
 it('rebuilds a baseline a failed write left empty, so later releases are still reclaimed', async () => {
-  data = await mkdtemp(join(tmpdir(), 'orca-release-users-'))
+  data = await mkdtemp(join(tmpdir(), 'whale-release-users-'))
   const root = join(data, 'agent-runtimes', 'claude')
   const publish = async (version: string) => {
     await mkdir(join(root, version, 'bin'), { recursive: true })

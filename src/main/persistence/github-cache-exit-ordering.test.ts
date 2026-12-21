@@ -26,7 +26,7 @@ vi.mock('../telemetry/client', () => ({ track: vi.fn() }))
 
 describe('profile exits freeze before draining GitHub cache saves', () => {
   beforeEach(() => {
-    testState.dir = mkdtempSync(join(tmpdir(), 'orca-test-'))
+    testState.dir = mkdtempSync(join(tmpdir(), 'whale-test-'))
     vi.useFakeTimers({ toFake: ['Date'] })
     resetSaveInFlightFixture()
   })

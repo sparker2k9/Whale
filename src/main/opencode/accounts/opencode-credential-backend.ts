@@ -1,4 +1,4 @@
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { resolveCommandOnLocalPath } from '../../ipc/command-path/command-path-resolver'
 import {
   installedManagedAgentVersion,
@@ -6,7 +6,7 @@ import {
   managedAgentCli
 } from '../../managed-agent-cli/managed-agent-cli-registry'
 import { resolveInstalledRuntimeReleaseAsync } from '../../node-runtime/managed-runtime-release-async'
-import { getProfileUserDataPath } from '../../orca-profiles/profile-storage-paths'
+import { getProfileUserDataPath } from '../../whale-profiles/profile-storage-paths'
 import { readInstalledManagedAgents } from '../../preflight/managed-agent-detection'
 import { createHash } from 'node:crypto'
 import { stat } from 'node:fs/promises'
@@ -31,7 +31,7 @@ export function resetOpenCodeCredentialBackendProbes(): void {
   probes.clear()
 }
 
-/** managedCopy: no CLI on this host's PATH, so Orca's own copy answered. */
+/** managedCopy: no CLI on this host's PATH, so Whale's own copy answered. */
 type OpenCodeCredentialBackendDetection = {
   backend: OpenCodeCredentialBackend
   managedCopy: boolean
@@ -51,7 +51,7 @@ export async function detectOpenCodeCredentialBackend(
   return backend && { backend, managedCopy: !program }
 }
 
-// Orca's copies serve hosts without one; only child launches get them on PATH. Install proved each
+// Whale's copies serve hosts without one; only child launches get them on PATH. Install proved each
 // release answers its folder's version, so nothing runs here.
 async function managedOpenCodeBackend(): Promise<OpenCodeCredentialBackend | null> {
   // Until launch reclaim records the releases, read the ones it will record instead of waiting.

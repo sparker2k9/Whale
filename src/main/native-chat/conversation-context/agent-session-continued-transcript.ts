@@ -85,7 +85,7 @@ export async function readMissingContinuedExcerpts(
 export class ContinuedTranscriptMarkers {
   private readonly id = randomUUID()
   private readonly pattern = new RegExp(
-    `\u0000orca-continued:${this.id}:(\\d+)\u0001([\\s\\S]*?)\u0000orca-continued-end:${this.id}\u0001`,
+    `\u0000whale-continued:${this.id}:(\\d+)\u0001([\\s\\S]*?)\u0000whale-continued-end:${this.id}\u0001`,
     'g'
   )
 
@@ -93,7 +93,7 @@ export class ContinuedTranscriptMarkers {
     return withContinuedTranscriptHead(
       item,
       (head) =>
-        `\u0000orca-continued:${this.id}:${index}\u0001${head}\u0000orca-continued-end:${this.id}\u0001`
+        `\u0000whale-continued:${this.id}:${index}\u0001${head}\u0000whale-continued-end:${this.id}\u0001`
     )
   }
 

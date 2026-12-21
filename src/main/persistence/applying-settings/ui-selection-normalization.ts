@@ -1,5 +1,5 @@
-import type { PersistedState } from '../../../shared/orca-profiles/persisted-state-types'
-import { getDefaultUIState } from '../../../shared/orca-profiles/constants'
+import type { PersistedState } from '../../../shared/whale-profiles/persisted-state-types'
+import { getDefaultUIState } from '../../../shared/whale-profiles/constants'
 import {
   parseRightSidebarExplorerView,
   parseRightSidebarTab

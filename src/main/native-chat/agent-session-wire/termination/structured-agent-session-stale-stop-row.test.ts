@@ -39,7 +39,7 @@ describe('stale stop row for a chat whose agent was kept', () => {
     // A chat whose agent really stopped at quit still says so.
     expect(
       staleStopRow({ sessionId: 'chat-cut', deathEvidence: null, replaced }, [turn], cutByLastRun)
-        ?.body.orcaStop
+        ?.body.whaleStop
     ).toEqual({ cause: 'quit' })
   })
 })

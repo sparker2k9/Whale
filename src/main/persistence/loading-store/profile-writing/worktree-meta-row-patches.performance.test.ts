@@ -22,7 +22,7 @@ afterEach(() => {
 
 it('saves one changed metadata row as one row, and the whole domains only after a failed write', async () => {
   vi.useFakeTimers({ toFake: ['Date'] })
-  appDir = mkdtempSync(join(tmpdir(), 'orca-meta-row-patches-perf-'))
+  appDir = mkdtempSync(join(tmpdir(), 'whale-meta-row-patches-perf-'))
   installFakeAppEnvironment({ getPath: () => appDir })
   const { store, authority } = await fixture()
   const local = hostWorktreeTarget({ id: LOCAL, hostId: 'local' })

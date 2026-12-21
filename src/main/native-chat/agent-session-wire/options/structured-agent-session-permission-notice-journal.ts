@@ -38,7 +38,7 @@ export function permissionNextMessageRow(
     tone: 'notice',
     presentation: AGENT_SESSION_TURN_NOTICE_PRESENTATION,
     providerFrame: {
-      provider: 'orca',
+      provider: 'whale',
       kind: AGENT_PERMISSION_NEXT_MESSAGE_FRAME_KIND,
       payload: boundPayload(JSON.stringify(notice), PROVIDER_FRAME_PAYLOAD_LIMITS)
     }
@@ -50,7 +50,7 @@ export async function hasDurablePermissionNotice(
   clientMessageId: string
 ): Promise<boolean> {
   const body = await journal.reads.itemBody(
-    agentJournalItemKey({ provider: 'orca', clientMessageId })
+    agentJournalItemKey({ provider: 'whale', clientMessageId })
   )
   return body?.kind === 'status' && readAgentPermissionNextMessageFrame(body.providerFrame) !== null
 }
@@ -60,7 +60,7 @@ export async function removePermissionNotice(
   clientMessageId: string,
   fence: number
 ): Promise<void> {
-  await journal.appendTombstone({ provider: 'orca', clientMessageId }, { fence })
+  await journal.appendTombstone({ provider: 'whale', clientMessageId }, { fence })
 }
 
 export async function writeGuardedPermissionNotice(input: {
@@ -72,7 +72,7 @@ export async function writeGuardedPermissionNotice(input: {
   activeTurn: ActivePermissionTurn
   stillValid: () => boolean
 }): Promise<boolean> {
-  const identity = { provider: 'orca' as const, clientMessageId: input.clientMessageId }
+  const identity = { provider: 'whale' as const, clientMessageId: input.clientMessageId }
   const body = permissionNextMessageRow({ mode: input.mode, agent: input.provider })
   const turnScope = { kind: 'turn' as const, turnItemId: input.activeTurn.item.itemId }
   const operation: Extract<JournalSqlStoreOperation, { kind: 'steps' }> = {

@@ -68,7 +68,7 @@ export type StructuredAgentSessionResumeSetInput = {
   supportsRecord: (record: AgentSessionRecord) => boolean
   latestPrompt: (sessionId: string) => string | Promise<string>
   movedOn: (marker: AgentSessionResumeMarker) => boolean | Promise<boolean>
-  savedByNewerOrca: (sessionId: string) => boolean
+  savedByNewerWhale: (sessionId: string) => boolean
   /** Explicitly closed non-background chats retire their restart offers instead of resuming headless. */
   isSessionClosed?: (sessionId: string) => boolean
   /** may-be-held relaxes ownership only, preserving all other eligibility checks. */
@@ -107,7 +107,7 @@ export async function structuredAgentSessionResumableSet(
       continue
     }
     // Preserve newer-chat offers for a build that can act on them.
-    if (input.savedByNewerOrca(marker.sessionId)) {
+    if (input.savedByNewerWhale(marker.sessionId)) {
       continue
     }
     // Hide explicitly closed non-background chats without deleting markers before per-chat reveal proves compatibility.

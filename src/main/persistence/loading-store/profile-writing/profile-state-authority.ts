@@ -1,4 +1,4 @@
-import type { LegacyPaneKeyAliasEntry } from '../../../../shared/orca-profiles/persisted-state-types'
+import type { LegacyPaneKeyAliasEntry } from '../../../../shared/whale-profiles/persisted-state-types'
 import type { AutomationRun } from '../../../../shared/automations/history/automation-run'
 import type { AutomationRunsPatchInput } from '../../profile-state/automation-runs/profile-state-automation-runs-model'
 import type { ProfileStateDatabaseQuarantine } from '../../profile-state/recovery/profile-state-database-quarantine'

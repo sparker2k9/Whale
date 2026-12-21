@@ -1,5 +1,5 @@
 import { createRequire } from 'node:module'
-import type * as WindowsNotifications from '@orca/windows-notifications'
+import type * as WindowsNotifications from '@whale/windows-notifications'
 import { loadWindowsNativeRegistry } from '../windows/windows-native-registry'
 
 const requireFromMain = createRequire(__filename)
@@ -21,7 +21,7 @@ export function isAppSilencedByWindowsFocusAssist(appUserModelId: string): boole
   }
   let profile: ReturnType<typeof WindowsNotifications.getFocusAssistState>
   try {
-    const native: typeof WindowsNotifications = requireFromMain('@orca/windows-notifications')
+    const native: typeof WindowsNotifications = requireFromMain('@whale/windows-notifications')
     profile = native.getFocusAssistState()
   } catch {
     return false

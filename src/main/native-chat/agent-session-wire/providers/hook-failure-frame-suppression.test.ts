@@ -198,7 +198,7 @@ describe('failed hook frame suppression across real adapters', () => {
       type: 'system',
       subtype: 'hook_response',
       uuid: 'h1',
-      hook_name: 'Stop:orca',
+      hook_name: 'Stop:whale',
       hook_event: 'Stop',
       exit_code: 127,
       outcome: 'error',

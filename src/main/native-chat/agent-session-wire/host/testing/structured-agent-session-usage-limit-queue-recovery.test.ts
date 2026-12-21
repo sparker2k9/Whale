@@ -52,8 +52,8 @@ function reading(usedPercent: number, updatedAt: number): ProviderRateLimits {
 async function relaunchedChat(reset: number | null = RESET) {
   let clock = NOW
   let enabled = true
-  let homePath = join(tmpdir(), 'orca-usage-fixture', 'a')
-  const nextHome = join(tmpdir(), 'orca-usage-fixture', 'b')
+  let homePath = join(tmpdir(), 'whale-usage-fixture', 'a')
+  const nextHome = join(tmpdir(), 'whale-usage-fixture', 'b')
   const readingSource = { home: nextHome, provenance: 'fixture' }
   const settings = {}
   let limits: ProviderRateLimits | null = null
@@ -241,7 +241,7 @@ async function autoContinueChat() {
       opener?: ReturnType<typeof structuredAgentSessionCompactBody>
       failure?: AgentSessionFailureFact
     } = {}) => {
-      await journal.appendItem({ provider: 'orca', clientMessageId: 'compact' }, opener, {
+      await journal.appendItem({ provider: 'whale', clientMessageId: 'compact' }, opener, {
         fence: fence(),
         turnScope: AGENT_JOURNAL_THREAD_SCOPE
       })

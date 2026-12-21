@@ -68,7 +68,7 @@ export function isUsageLimitCutStillBlocked(
   return hold.unknownReset || hold.resetsAt > now
 }
 
-/** Everything but a reset to wait for: Orca would continue this cut once it has one. */
+/** Everything but a reset to wait for: Whale would continue this cut once it has one. */
 export function usageLimitCutContinuable(
   host: Pick<
     UsageLimitContinueDeps['host'],

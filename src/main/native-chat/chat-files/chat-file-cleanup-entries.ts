@@ -1,4 +1,4 @@
-// Orca-data storage entries for per-chat file cleanup: chat-scratch, agy-sessions, acp-instructions,
+// Whale-data storage entries for per-chat file cleanup: chat-scratch, agy-sessions, acp-instructions,
 // hand-off snapshots, and rewind checkpoints.
 
 import type { Dirent } from 'node:fs'
@@ -61,7 +61,7 @@ async function mapDirentsYielding(
   return out
 }
 
-export function createOrcaDataChatFileEntries(deps: {
+export function createwhaledataChatFileEntries(deps: {
   stateDirectory: string
   deleteSessionCheckpoints: (sessionId: string) => Promise<unknown>
   remove?: (path: string) => Promise<void>

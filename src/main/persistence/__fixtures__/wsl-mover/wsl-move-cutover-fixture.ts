@@ -1,25 +1,25 @@
-import { ORCAD_MIGRATION_MANIFEST_VERSION } from '../../../../shared/orcad-migration/orcad-migration-manifest-validation'
-import type { OrcadMigrationDormantStatePayload } from '../../../../shared/orcad-migration/orcad-migration-manifest'
+import { WHALED_MIGRATION_MANIFEST_VERSION } from '../../../../shared/whaled-migration/whaled-migration-manifest-validation'
+import type { WhaledMigrationDormantStatePayload } from '../../../../shared/whaled-migration/whaled-migration-manifest'
 import {
   wslMoveCutoverVersionFor,
   wslMoveJournalKey,
   type WslMoveCutover,
   type WslMoveCutoverPhase
 } from '../../../../shared/wsl-move/wsl-move-cutover'
-import { computeOrcadMigrationManifestSha256 } from '../../../orcad/migration/orcad-migration-manifest-digest'
+import { computeWhaledMigrationManifestSha256 } from '../../../whaled/migration/whaled-migration-manifest-digest'
 
 export function wslMoveCutoverFixture(
   migrationId = 'move-1',
   phase: WslMoveCutoverPhase = 'prepared',
   extra: Partial<WslMoveCutover> = {},
   scope: { repoIds?: string[]; folderWorkspaceIds?: string[] } = {},
-  dormantState?: OrcadMigrationDormantStatePayload,
+  dormantState?: WhaledMigrationDormantStatePayload,
   distro = 'Ubuntu'
 ): WslMoveCutover {
   const repoIds = scope.repoIds ?? ['repo-1']
   const folderWorkspaceIds = scope.folderWorkspaceIds ?? []
   const unsigned = {
-    version: ORCAD_MIGRATION_MANIFEST_VERSION,
+    version: WHALED_MIGRATION_MANIFEST_VERSION,
     migrationId,
     createdAt: '2026-10-13T00:00:00.000Z',
     source: {
@@ -57,7 +57,7 @@ export function wslMoveCutoverFixture(
     },
     destinationEnvironmentId: `wsl:${distro}`
   }
-  const manifest = { ...unsigned, manifestSha256: computeOrcadMigrationManifestSha256(unsigned) }
+  const manifest = { ...unsigned, manifestSha256: computeWhaledMigrationManifestSha256(unsigned) }
   return {
     version: wslMoveCutoverVersionFor(extra.mappedDrives),
     migrationId,

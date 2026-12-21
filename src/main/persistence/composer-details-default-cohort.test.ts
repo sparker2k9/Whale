@@ -21,7 +21,7 @@ const legacyProfile = (settings: Record<string, unknown>) => ({
 
 describe('composer details default', () => {
   beforeEach(() => {
-    testState.dir = mkdtempSync(join(tmpdir(), 'orca-composer-details-default-'))
+    testState.dir = mkdtempSync(join(tmpdir(), 'whale-composer-details-default-'))
   })
 
   afterEach(async () => {

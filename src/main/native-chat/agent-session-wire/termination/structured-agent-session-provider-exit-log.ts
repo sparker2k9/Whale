@@ -12,7 +12,7 @@ export function logProviderChildExit(
   child: Pick<StructuredAgentSessionProviderChild, 'generation' | 'close'>,
   end: {
     expected: boolean
-    exit: Pick<StructuredAgentSessionChildExit, 'reason' | 'closedByOrca'>
+    exit: Pick<StructuredAgentSessionChildExit, 'reason' | 'closedByWhale'>
     failure: SubmissionRejectionFact | undefined
     duringStartup: boolean
   }
@@ -22,10 +22,10 @@ export function logProviderChildExit(
     scope: 'provider-exit',
     sessionId,
     generation: child.generation,
-    // A close Orca made after its own failure still reads as unexpected to the turn.
+    // A close Whale made after its own failure still reads as unexpected to the turn.
     endedBy:
-      end.expected || close || end.exit.closedByOrca || end.failure?.kind === 'hostFault'
-        ? 'orca'
+      end.expected || close || end.exit.closedByWhale || end.failure?.kind === 'hostFault'
+        ? 'whale'
         : 'agent',
     // The reason can carry the agent's stderr tail; the console line is not redacted downstream.
     reason: redactString(end.exit.reason),
@@ -44,7 +44,7 @@ export function logProviderChildExit(
   // A requested end is normal; record it without a failed span.
   try {
     startSpan('agentSession.provider-exit', { attributes: fields }).end()
-    console.info('[agent-session] provider-exit: agent process ended by Orca', fields)
+    console.info('[agent-session] provider-exit: agent process ended by Whale', fields)
   } catch {
     // Diagnostics never fail the exit they describe.
   }

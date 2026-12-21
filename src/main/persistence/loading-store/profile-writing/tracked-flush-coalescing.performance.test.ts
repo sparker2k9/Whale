@@ -22,7 +22,7 @@ afterEach(() => {
 it('saves a created and a committed automation run without re-saving the rest of the profile', async () => {
   vi.useFakeTimers({ toFake: ['Date'] })
   vi.setSystemTime(NOW)
-  appDir = mkdtempSync(join(tmpdir(), 'orca-tracked-flush-perf-'))
+  appDir = mkdtempSync(join(tmpdir(), 'whale-tracked-flush-perf-'))
   installFakeAppEnvironment({ getPath: () => appDir })
   const { store, authority } = await fixture()
   store.addRepo({

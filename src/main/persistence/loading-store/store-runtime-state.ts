@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto'
 import type { WorkspaceSessionPartitionId } from '../../../shared/workspace-session/teammate-homes-session-partition'
 import { removeStaleDurableWriteTempFiles } from '../../filesystem/durable-file-write'
 import type { GlobalSettings } from '../../../shared/settings/global-settings-types'
-import type { PersistedState } from '../../../shared/orca-profiles/persisted-state-types'
+import type { PersistedState } from '../../../shared/whale-profiles/persisted-state-types'
 import type {
   WorkspaceSessionOperationListener,
   WorkspaceSessionWriteListener
@@ -33,8 +33,8 @@ import type {
 } from '../scheduling-automations/automation-owner-projection'
 import type { ProfileStatePersistenceAuthority } from './profile-writing/profile-state-authority'
 import { AutomationRunsChangeTracker } from './automation-state/automation-runs-change-tracker'
-import { resolveNewPaneShellPath } from '../migrating-orcad-catalog/terminal-history/orcad-shell-history-installer'
-import { OrcadTerminalRestoreHintStore } from '../migrating-orcad-catalog/terminal-history/orcad-terminal-restore-hint-store'
+import { resolveNewPaneShellPath } from '../migrating-whaled-catalog/terminal-history/whaled-shell-history-installer'
+import { WhaledTerminalRestoreHintStore } from '../migrating-whaled-catalog/terminal-history/whaled-terminal-restore-hint-store'
 
 export type DurableProfileStateMutation<T> = {
   value: T
@@ -135,8 +135,8 @@ export class StoreRuntimeState {
   automationListProjectionCache: AutomationListProjectionCache | null = null
   activeViewPreference!: ActiveViewPreference
   readonly terminalScrollbackSnapshotStorage: TerminalScrollbackSnapshotStorage
-  readonly orcadMigrationBlobRoot: string
-  readonly orcadTerminalRestoreHints: OrcadTerminalRestoreHintStore
+  readonly whaledMigrationBlobRoot: string
+  readonly whaledTerminalRestoreHints: WhaledTerminalRestoreHintStore
   /** Retain exported scrollback blobs until their in-flight migrations finish reading. */
   readonly retainedScrollbackRefsByMigrationId = new Map<string, ReadonlySet<string>>()
   writeTimer: ReturnType<typeof setTimeout> | null = null
@@ -158,7 +158,7 @@ export class StoreRuntimeState {
   /** Highest writeGeneration touched by a non-layout-write-behind session edit. */
   lastNonLayoutSessionWriteGeneration = -1
   /** Required durable generation for locally committed migrations; disk-loaded receipts have no entry. */
-  readonly orcadMigrationCommitWriteGenerations = new Map<string, number>()
+  readonly whaledMigrationCommitWriteGenerations = new Map<string, number>()
   firstPendingSaveAt: number | null = null
   /** Null requests complete-document fallback. */
   dirtyProfileStateDomains: Set<string> | null = new Set()
@@ -228,7 +228,9 @@ export class StoreRuntimeState {
       snapshotRoot: profileSnapshotRoot,
       fallbackSnapshotRoot: legacySnapshotRoot === profileSnapshotRoot ? null : legacySnapshotRoot
     }
-    this.orcadMigrationBlobRoot = join(dirname(this.dataFile), 'orcad-migration-blobs')
-    this.orcadTerminalRestoreHints = new OrcadTerminalRestoreHintStore(this.orcadMigrationBlobRoot)
+    this.whaledMigrationBlobRoot = join(dirname(this.dataFile), 'whaled-migration-blobs')
+    this.whaledTerminalRestoreHints = new WhaledTerminalRestoreHintStore(
+      this.whaledMigrationBlobRoot
+    )
   }
 }

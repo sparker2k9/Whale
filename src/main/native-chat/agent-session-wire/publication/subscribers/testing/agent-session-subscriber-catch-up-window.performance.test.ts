@@ -49,7 +49,7 @@ type SeededJournal = {
 }
 
 function buildWorkHeavyJournal(turnCount: number, rowsPerTurn = 20): SeededJournal {
-  const directory = mkdtempSync(join(tmpdir(), 'orca-catch-up-window-perf-'))
+  const directory = mkdtempSync(join(tmpdir(), 'whale-catch-up-window-perf-'))
   directories.push(directory)
   const db = new Database(join(directory, 'journal.sqlite'))
   migrateJournalDomainSchema(db)

@@ -60,7 +60,7 @@ async function publishIfAbsent(dst: string, payload: Buffer, ctx: CopyCtx): Prom
   if (!(await lstat(dst).then(() => false, isDefinitiveAbsence))) {
     return true
   }
-  const tmpPath = join(dirname(dst), `.orca-copy-${randomUUID()}`)
+  const tmpPath = join(dirname(dst), `.whale-copy-${randomUUID()}`)
   let handle: FileHandle | null = null
   let createdDst = false
   try {

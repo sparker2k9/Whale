@@ -21,8 +21,8 @@ afterEach(async () => {
 })
 
 it('keeps a release while a live writer has an unfinished user record', async () => {
-  folder = await mkdtemp(join(tmpdir(), 'orca-release-liveness-'))
-  const users = join(folder, '.orca-users')
+  folder = await mkdtemp(join(tmpdir(), 'whale-release-liveness-'))
+  const users = join(folder, '.whale-users')
   await mkdir(users)
   const staged = join(users, `.staged-${process.pid}-unfinished`)
   await writeFile(staged, '')
@@ -34,8 +34,8 @@ it('keeps a release while a live writer has an unfinished user record', async ()
 
 it('keeps a fresh user record when its pid is reused inside the identity cache window', async () => {
   vi.spyOn(Date, 'now').mockReturnValue(1_000_000)
-  folder = await mkdtemp(join(tmpdir(), 'orca-release-liveness-'))
-  const users = join(folder, '.orca-users')
+  folder = await mkdtemp(join(tmpdir(), 'whale-release-liveness-'))
+  const users = join(folder, '.whale-users')
   await mkdir(users)
   const record = join(users, String(process.pid))
   await writeFile(record, 'clock-tick:100')

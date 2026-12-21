@@ -23,9 +23,9 @@ import { dropInvalidWorkspaceLayoutsAtLoad } from '../../restoring-sessions/inva
 import { RuntimeWorkspaceSessionController } from '../../../runtime/workspaces/session-hosts/runtime-workspace-session-controller'
 import { hostWorktreeTarget } from '../../../../shared/worktree/host-qualified-identity'
 import { registerSessionHandlers } from '../../../ipc/session'
-import type { OrcaRuntimeService } from '../../../runtime/orca-runtime'
-import { sessionPartitions } from '../../migrating-orcad-catalog/source/sessions/orcad-source-workspace-session-fragments'
-import { getDefaultWorkspaceSession } from '../../../../shared/orca-profiles/constants'
+import type { WhaleRuntimeService } from '../../../runtime/whale-runtime'
+import { sessionPartitions } from '../../migrating-whaled-catalog/source/sessions/whaled-source-workspace-session-fragments'
+import { getDefaultWorkspaceSession } from '../../../../shared/whale-profiles/constants'
 import { personWorkspaceKey } from '../../../../shared/workspace/identity/person-workspace-key'
 import { TEAMMATE_HOMES_SESSION_PARTITION as TEAM } from '../../../../shared/workspace-session/teammate-homes-session-partition'
 
@@ -40,7 +40,7 @@ async function storeWithTeammateTab() {
 }
 
 beforeEach(() => {
-  testState.dir = mkdtempSync(join(tmpdir(), 'orca-teammate-homes-'))
+  testState.dir = mkdtempSync(join(tmpdir(), 'whale-teammate-homes-'))
 })
 
 afterEach(async () => {
@@ -68,7 +68,7 @@ describe("the teammates' session partition", () => {
     const store = await storeWithTeammateTab()
     const team = structuredClone(store.getWorkspaceSession(TEAM))
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: only an unfenced main-owned save reads the runtime; every write here is fenced.
-    registerSessionHandlers(store, {} as OrcaRuntimeService)
+    registerSessionHandlers(store, {} as WhaleRuntimeService)
     const invoke = (channel: string, ...args: unknown[]) => handlers.get(channel)!({}, ...args)
 
     expect(await invoke('session:list-host-ids')).toEqual(['local'])
@@ -83,7 +83,7 @@ describe("the teammates' session partition", () => {
     expect(store.getWorkspaceSession(TEAM)).toEqual(team)
   })
 
-  it("stays behind when the profile's sessions migrate to orcad", async () => {
+  it("stays behind when the profile's sessions migrate to whaled", async () => {
     const store = await storeWithTeammateTab()
     const state = {
       workspaceSession: store.getWorkspaceSession('local'),

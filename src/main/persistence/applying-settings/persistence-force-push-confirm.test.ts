@@ -16,7 +16,7 @@ vi.mock('electron', () => ({
 vi.mock('../../telemetry/client', () => ({ track: vi.fn() }))
 
 beforeEach(() => {
-  testState.dir = mkdtempSync(join(tmpdir(), 'orca-force-push-confirm-'))
+  testState.dir = mkdtempSync(join(tmpdir(), 'whale-force-push-confirm-'))
 })
 
 afterEach(async () => {

@@ -36,7 +36,7 @@ export async function saveConvertedAgentImage(args: {
   const temporary = args.destination === 'temp'
   const folder = path.join(
     temporary ? getAppEnvironment().getPath('temp') : nativeChatPasteFolder(),
-    `orca-paste-${randomUUID()}`
+    `whale-paste-${randomUUID()}`
   )
   const filePath = path.join(folder, name)
   // A photo can be private and temp can be shared with other accounts.
@@ -56,7 +56,7 @@ export async function saveConvertedAgentImage(args: {
 export async function discardConvertedAgentImages(paths: unknown): Promise<void> {
   for (const filePath of Array.isArray(paths) ? paths : []) {
     if (typeof filePath === 'string' && temporaryCopies.delete(filePath)) {
-      // Only the file Orca wrote, then its folder if nothing else landed there.
+      // Only the file Whale wrote, then its folder if nothing else landed there.
       await rm(filePath, { force: true }).catch(() => {})
       await rmdir(path.dirname(filePath)).catch(() => {})
     }

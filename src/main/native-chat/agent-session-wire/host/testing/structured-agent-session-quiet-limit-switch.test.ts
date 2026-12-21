@@ -23,8 +23,8 @@ const RESET = NOW + 60 * 60_000
 async function setupQuietSwitchRig(agent: 'claude' | 'codex') {
   const home =
     agent === 'claude'
-      ? { variable: 'CLAUDE_CONFIG_DIR', path: '/tmp/orca-quiet-claude' }
-      : { variable: 'CODEX_HOME', path: '/tmp/orca-quiet-codex' }
+      ? { variable: 'CLAUDE_CONFIG_DIR', path: '/tmp/whale-quiet-claude' }
+      : { variable: 'CODEX_HOME', path: '/tmp/whale-quiet-codex' }
   let currentHome = home
   let moveCount = 0
   let after = 0
@@ -108,7 +108,7 @@ async function setupQuietSwitchRig(agent: 'claude' | 'codex') {
   }
   const startTurn = async (name: string) => {
     await journal.appendItem(
-      { provider: 'orca', clientMessageId: name },
+      { provider: 'whale', clientMessageId: name },
       { kind: 'turn', turnId: name, providerTurnId: name, state: 'running', startedAt: NOW },
       { fence: fence(), turnScope: AGENT_JOURNAL_THREAD_SCOPE }
     )
@@ -117,11 +117,11 @@ async function setupQuietSwitchRig(agent: 'claude' | 'codex') {
   }
 
   const failWithUsageLimit = async (name: string, at: number, reset = true) => {
-    const turn = { provider: 'orca' as const, clientMessageId: name }
+    const turn = { provider: 'whale' as const, clientMessageId: name }
     const turnItemId = agentJournalItemKey(turn)
     // Status row lands before turn completion, matching real provider failure commits.
     await journal.appendItem(
-      { provider: 'orca', clientMessageId: `${name}-limit` },
+      { provider: 'whale', clientMessageId: `${name}-limit` },
       {
         kind: 'status',
         tone: 'warning',
@@ -201,7 +201,7 @@ for (const agent of ['claude', 'codex'] as const) {
       // 2. Failed switch ('stays'): held until sweep settles, then announces the exact failure once.
       ctx.bumpState()
       await ctx.journal.appendItem(
-        { provider: 'orca', clientMessageId: 'user-stays' },
+        { provider: 'whale', clientMessageId: 'user-stays' },
         { kind: 'message', role: 'user', blocks: [{ type: 'text', text: 'next prompt' }] },
         { fence: ctx.fence(), turnScope: AGENT_JOURNAL_THREAD_SCOPE }
       )
@@ -334,11 +334,11 @@ it('resolves an in-flight committed switch to moved even if switching turns off 
 })
 
 it('keeps published status working while switching, folds Failed after into Moved to, and restores failure on stays', async () => {
-  const userKey = (id: string) => agentJournalItemKey({ provider: 'orca', clientMessageId: id })
+  const userKey = (id: string) => agentJournalItemKey({ provider: 'whale', clientMessageId: id })
   const ctx = await setupQuietSwitchRig('claude')
   const addUser = (id: string) =>
     ctx.rig.journal().appendItem(
-      { provider: 'orca', clientMessageId: id },
+      { provider: 'whale', clientMessageId: id },
       { kind: 'message', role: 'user', blocks: [{ type: 'text', text: 'check files' }] },
       {
         fence: ctx.rig.store.getRecord(SESSION)!.lease.runtimeFence,
@@ -424,7 +424,7 @@ it('releases a switched verdict to stays when new work or a provider switch supe
       entered1()
       await gate1
       await ctx.journal.appendItem(
-        { provider: 'orca', clientMessageId: 'user-supersedes-sweep' },
+        { provider: 'whale', clientMessageId: 'user-supersedes-sweep' },
         { kind: 'message', role: 'user', blocks: [{ type: 'text', text: 'new work' }] },
         { fence: ctx.fence(), turnScope: AGENT_JOURNAL_THREAD_SCOPE }
       )
@@ -462,7 +462,7 @@ it('releases a switched verdict to stays when new work or a provider switch supe
       queueHold = ctx.rig.host.collaboratorsForTests().serialize(SESSION, async () => {
         await gate2
         await ctx.journal.appendItem(
-          { provider: 'orca', clientMessageId: 'user-supersedes-inflight' },
+          { provider: 'whale', clientMessageId: 'user-supersedes-inflight' },
           { kind: 'message', role: 'user', blocks: [{ type: 'text', text: 'new work in flight' }] },
           { fence: ctx.fence(), turnScope: AGENT_JOURNAL_THREAD_SCOPE }
         )
@@ -496,7 +496,7 @@ it('releases a switched verdict to stays when new work or a provider switch supe
         kind: 'commit-provider-switch',
         commit: {
           provider: 'codex',
-          accountHome: { variable: 'CODEX_HOME', path: '/tmp/orca-quiet-codex' },
+          accountHome: { variable: 'CODEX_HOME', path: '/tmp/whale-quiet-codex' },
           now: NOW + 35
         }
       })

@@ -8,8 +8,8 @@ type ManagedXdgHelpers = {
   registerManagedDataAccountShellXdgHook: (shell: unknown) => Promise<unknown>
 }
 
-const MANAGED_DATA = '/orca/managed/opencode/uuid/data'
-const MANAGED_STATE = '/orca/managed/opencode/uuid/state'
+const MANAGED_DATA = '/whale/managed/opencode/uuid/data'
+const MANAGED_STATE = '/whale/managed/opencode/uuid/state'
 
 function loadHelpers(env: Environment = {}, platform = 'linux'): ManagedXdgHelpers {
   const evaluate = new Function(
@@ -30,10 +30,10 @@ function managedEnvironment(host: { data: string | null; state: string | null })
     HOME: '/home/user',
     XDG_DATA_HOME: MANAGED_DATA,
     XDG_STATE_HOME: MANAGED_STATE,
-    ORCA_DATA_ACCOUNT_DATA_HOME: MANAGED_DATA,
-    ORCA_DATA_ACCOUNT_STATE_HOME: MANAGED_STATE,
-    ORCA_DATA_ACCOUNT_PROVIDER: 'opencode',
-    ORCA_DATA_ACCOUNT_ORIGINAL_ENV: JSON.stringify({
+    WHALE_DATA_ACCOUNT_DATA_HOME: MANAGED_DATA,
+    WHALE_DATA_ACCOUNT_STATE_HOME: MANAGED_STATE,
+    WHALE_DATA_ACCOUNT_PROVIDER: 'opencode',
+    WHALE_DATA_ACCOUNT_ORIGINAL_ENV: JSON.stringify({
       XDG_DATA_HOME: host.data,
       XDG_STATE_HOME: host.state,
       OPENCODE_AUTH_CONTENT: null,
@@ -109,7 +109,7 @@ describe('OpenCode 2 shell create.before', () => {
 
     expect(env.XDG_DATA_HOME).toBe('/host/share')
     expect('XDG_STATE_HOME' in env).toBe(false)
-    expect(env.ORCA_DATA_ACCOUNT_DATA_HOME).toBe(MANAGED_DATA)
+    expect(env.WHALE_DATA_ACCOUNT_DATA_HOME).toBe(MANAGED_DATA)
   })
 
   it('registers the restore on the shell create.before hook', async () => {

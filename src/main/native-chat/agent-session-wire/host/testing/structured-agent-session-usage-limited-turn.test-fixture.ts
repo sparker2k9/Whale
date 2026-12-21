@@ -35,7 +35,7 @@ export async function appendFailedTurn(
   { fence, name, at = HOST_TEST_NOW, userItemId }: FailedTurn,
   failure: AgentSessionFailureFact
 ): Promise<void> {
-  const turn = { provider: 'orca' as const, clientMessageId: name }
+  const turn = { provider: 'whale' as const, clientMessageId: name }
   await journal.appendItem(
     turn,
     {
@@ -51,7 +51,7 @@ export async function appendFailedTurn(
     { fence, turnScope: AGENT_JOURNAL_THREAD_SCOPE }
   )
   await journal.appendItem(
-    { provider: 'orca', clientMessageId: `${name}-limit` },
+    { provider: 'whale', clientMessageId: `${name}-limit` },
     { kind: 'status', ...agentSessionFailureWords(failure, { surface: 'row' }) },
     { fence, turnScope: { kind: 'turn', turnItemId: agentJournalItemKey(turn) } }
   )

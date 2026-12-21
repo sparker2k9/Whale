@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import type { PersistedState } from '../../../../shared/orca-profiles/persisted-state-types'
+import type { PersistedState } from '../../../../shared/whale-profiles/persisted-state-types'
 import type { ProjectGroup } from '../../../../shared/project/groups/project-group-types'
 import type {
   Project,
@@ -45,7 +45,7 @@ export type FolderScanGroupMigrationState = Pick<
   'repos' | 'projects' | 'projectHostSetups' | 'projectGroups' | 'folderWorkspaces' | 'worktreeMeta'
 > &
   FolderWorkspaceMigrationState & {
-    ui?: Pick<PersistedState['ui'], 'trustedOrcaHooks'>
+    ui?: Pick<PersistedState['ui'], 'trustedWhaleHooks'>
   }
 
 export type FolderScanGroupUpgradeResult = {
@@ -57,18 +57,18 @@ export type FolderScanGroupUpgradeResult = {
 
 /**
  * Returns true if the folder-scan group has user-authored setup/archive hooks
- * in persisted hookSettings or has trusted orca.yaml hooks recorded on this host.
+ * in persisted hookSettings or has trusted whale.yaml hooks recorded on this host.
  */
 export function folderScanGroupHasCustomHooks(
   group: ProjectGroup,
-  trustedOrcaHooks?: PersistedState['ui']['trustedOrcaHooks']
+  trustedWhaleHooks?: PersistedState['ui']['trustedWhaleHooks']
 ): boolean {
   const inlineSetup = group.hookSettings?.scripts?.setup?.trim()
   const inlineArchive = group.hookSettings?.scripts?.archive?.trim()
   if (inlineSetup || inlineArchive) {
     return true
   }
-  const trusted = trustedOrcaHooks?.[projectGroupHookTrustKey(group)]
+  const trusted = trustedWhaleHooks?.[projectGroupHookTrustKey(group)]
   return Boolean(trusted?.setup || trusted?.archive || trusted?.all)
 }
 
@@ -93,7 +93,7 @@ export function upgradeFolderScanGroupToMultiRepoProject(
     return { upgraded: false }
   }
 
-  const trustedOrcaHooks = state.ui?.trustedOrcaHooks
+  const trustedWhaleHooks = state.ui?.trustedWhaleHooks
   const subtreeIds = getProjectGroupSubtreeIds(localGroups, group.id)
   const hasNonLocalSubtreeRepo = state.repos.some(
     (repo) =>
@@ -111,7 +111,7 @@ export function upgradeFolderScanGroupToMultiRepoProject(
   }
   if (!options.allowCustomHooks) {
     const subtreeGroups = localGroups.filter((entry) => subtreeIds.has(entry.id))
-    if (subtreeGroups.some((entry) => folderScanGroupHasCustomHooks(entry, trustedOrcaHooks))) {
+    if (subtreeGroups.some((entry) => folderScanGroupHasCustomHooks(entry, trustedWhaleHooks))) {
       return { upgraded: false }
     }
   }
@@ -156,11 +156,11 @@ export function upgradeFolderScanGroupToMultiRepoProject(
   }
 
   const groupTrustKey = projectGroupHookTrustKey(group)
-  if (trustedOrcaHooks?.[groupTrustKey]) {
-    if (!trustedOrcaHooks[anchorRepo.id]) {
-      trustedOrcaHooks[anchorRepo.id] = trustedOrcaHooks[groupTrustKey]
+  if (trustedWhaleHooks?.[groupTrustKey]) {
+    if (!trustedWhaleHooks[anchorRepo.id]) {
+      trustedWhaleHooks[anchorRepo.id] = trustedWhaleHooks[groupTrustKey]
     }
-    delete trustedOrcaHooks[groupTrustKey]
+    delete trustedWhaleHooks[groupTrustKey]
   }
 
   const projects = state.projects ?? []

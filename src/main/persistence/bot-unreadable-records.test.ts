@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { makeTestBot } from '../../shared/bots/bot.test-fixture'
-import { getDefaultPersistedState } from '../../shared/orca-profiles/constants'
+import { getDefaultPersistedState } from '../../shared/whale-profiles/constants'
 import {
   closeTestStores,
   createStore,
@@ -19,7 +19,7 @@ vi.mock('electron', () => ({
 
 describe('unreadable bot records', () => {
   beforeEach(() => {
-    testState.dir = mkdtempSync(join(tmpdir(), 'orca-unreadable-bots-'))
+    testState.dir = mkdtempSync(join(tmpdir(), 'whale-unreadable-bots-'))
   })
 
   afterEach(async () => {

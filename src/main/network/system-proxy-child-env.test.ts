@@ -327,7 +327,7 @@ describe('resolveConfiguredOrSystemProxyEnv', () => {
 
   it('stays safe in headless hosts, coalesces stalled lookups across cancellations, and waits for session transitions', async () => {
     const callerEnv = { PATH: '/usr/bin' }
-    // Headless orcad: no proxy session registered.
+    // Headless whaled: no proxy session registered.
     expect(
       await resolveConfiguredOrSystemProxyEnv(callerEnv, { settings: {}, targetUrls: TARGET_URLS })
     ).toEqual({ env: callerEnv, fallbackEnvs: [], source: 'none' })

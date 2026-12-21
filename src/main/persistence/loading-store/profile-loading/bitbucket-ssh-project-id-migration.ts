@@ -1,4 +1,4 @@
-import type { PersistedState } from '../../../../shared/orca-profiles/persisted-state-types'
+import type { PersistedState } from '../../../../shared/whale-profiles/persisted-state-types'
 import type { Project } from '../../../../shared/project/project-types'
 import {
   foldBitbucketSshProjectId,

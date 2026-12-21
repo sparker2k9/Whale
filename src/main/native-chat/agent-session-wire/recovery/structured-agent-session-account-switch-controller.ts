@@ -16,7 +16,7 @@ import type {
   AutomaticSwitchAdapter,
   AutomaticSwitchProvider
 } from '../../../providers/accounts/automatic-switch-adapter'
-import { createAutomaticSwitchNoteWriter } from '../structured-agent-session-orca-note'
+import { createAutomaticSwitchNoteWriter } from '../structured-agent-session-whale-note'
 import {
   createAccountSwitchVerdicts,
   eligibleAccountSwitchCut

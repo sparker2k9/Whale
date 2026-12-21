@@ -1,4 +1,4 @@
-import { readProcessReportHeader } from '../orcad/native-runtime/native-host-abi'
+import { readProcessReportHeader } from '../whaled/native-runtime/native-host-abi'
 
 export type GlibcVersion = { major: number; minor: number }
 export type LinuxLibcFacts = { libc: 'glibc' | 'musl'; glibc: GlibcVersion | null }
@@ -6,7 +6,7 @@ export type LinuxLibcFacts = { libc: 'glibc' | 'musl'; glibc: GlibcVersion | nul
 /** The host answered, but with no recognizable library evidence. */
 export class UnidentifiedHostLibcError extends Error {
   constructor() {
-    super('Could not identify the host C library for the bundled Orca runtime')
+    super('Could not identify the host C library for the bundled Whale runtime')
     this.name = 'UnidentifiedHostLibcError'
   }
 }

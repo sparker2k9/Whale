@@ -93,7 +93,7 @@ describe('restart resume bounded post-handover deadline invariants', () => {
   })
 
   it('moves durable dispatchState pending -> unknown only when handedOverAt is set, leaving host-held sends untouched', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'orca-restart-held-'))
+    const root = await mkdtemp(join(tmpdir(), 'whale-restart-held-'))
     roots.push(root)
     let clock = BASE_TIME
     const now = () => {

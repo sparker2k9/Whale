@@ -65,7 +65,7 @@ const MAX_CATCH_UP_BYTES = 16 * 1024 * 1024
 const MAX_CATCH_UP_FAILURES = 3
 const MAX_TRACKED_FAILED_LINKS = 1_024
 const CATCH_UP_SKIPPED_WARNING_TEXT =
-  'Earlier messages could not be included right now. Restart Orca to retry loading them.'
+  'Earlier messages could not be included right now. Restart Whale to retry loading them.'
 
 export function createReplacementCatchUpFailureTracker(): BoundedMap<string, number> {
   return new BoundedMap<string, number>({ maxEntries: MAX_TRACKED_FAILED_LINKS })
@@ -223,7 +223,7 @@ export async function markReplacementCaughtUp(
       }
       await journal
         .appendItem(
-          { provider: 'orca', clientMessageId: `history-catch-up-skipped:${catchUp.linkId}` },
+          { provider: 'whale', clientMessageId: `history-catch-up-skipped:${catchUp.linkId}` },
           warning,
           { fence, turnScope: AGENT_JOURNAL_THREAD_SCOPE }
         )
@@ -242,7 +242,7 @@ export async function markReplacementCaughtUp(
           readWith
         }
       : { kind: 'status', text: '', presentation: 'history-catch-up', readWith }
-  await journal.appendItem({ provider: 'orca', clientMessageId: catchUp.clientMessageId }, body, {
+  await journal.appendItem({ provider: 'whale', clientMessageId: catchUp.clientMessageId }, body, {
     fence,
     turnScope: AGENT_JOURNAL_THREAD_SCOPE
   })

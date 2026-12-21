@@ -4,7 +4,7 @@ import type {
   OnboardingState
 } from '../../../shared/onboarding/onboarding-state-types'
 import type { NotificationSettings } from '../../../shared/notifications/notification-settings-types'
-import type { PersistedState } from '../../../shared/orca-profiles/persisted-state-types'
+import type { PersistedState } from '../../../shared/whale-profiles/persisted-state-types'
 import { getDefaultNotificationSettings } from '../../../shared/notifications/notification-settings-defaults'
 import { normalizeVisibleExecutionHostIds } from '../../../shared/execution-host/execution-host'
 import {
@@ -32,7 +32,7 @@ export function normalizeNotificationSettings(value: unknown): NotificationSetti
     rawSoundId === 'beep' ||
     rawSoundId === 'custom'
       ? rawSoundId
-      : rawSoundId === 'orca' || rawSoundId === 'chime'
+      : rawSoundId === 'whale' || rawSoundId === 'chime'
         ? 'two-tone'
         : rawSoundId === 'pop'
           ? 'blop'

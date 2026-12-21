@@ -4,7 +4,7 @@ import {
 } from '../../../../shared/workspace-session/teammate-homes-session-partition'
 import type { WorkspaceSessionState } from '../../../../shared/workspace-session/workspace-session-state-types'
 import { isPersonWorkspaceKey } from '../../../../shared/workspace/identity/person-workspace-key'
-import type { PersistedState } from '../../../../shared/orca-profiles/persisted-state-types'
+import type { PersistedState } from '../../../../shared/whale-profiles/persisted-state-types'
 
 function tabIdsOf(session: WorkspaceSessionState | undefined, worktreeId: string): string {
   if (!session) {

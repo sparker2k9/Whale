@@ -14,7 +14,7 @@ import {
 } from './opencode-credential-backend'
 
 const profile = vi.hoisted(() => ({ directory: '' }))
-vi.mock('../../orca-profiles/profile-storage-paths', () => ({
+vi.mock('../../whale-profiles/profile-storage-paths', () => ({
   getProfileUserDataPath: () => profile.directory
 }))
 
@@ -53,7 +53,7 @@ describe.skipIf(process.platform === 'win32')('detectOpenCodeCredentialBackend',
     })
   })
 
-  it("reads the backend from Orca's copies without running them, before and after launch reclaim", async () => {
+  it("reads the backend from Whale's copies without running them, before and after launch reclaim", async () => {
     profile.directory = root
     const runs = path.join(root, 'runs')
     const installManagedCopy = async (agent: string, version: string): Promise<string> => {

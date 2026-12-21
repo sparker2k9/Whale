@@ -15,7 +15,7 @@ import {
 
 export type { CaptureIndexLocation }
 
-const DIRECTORY = 'orca-checkpoint-indexes'
+const DIRECTORY = 'whale-checkpoint-indexes'
 const IDLE_MS = 14 * 24 * 60 * 60 * 1000
 const MAX_INDEXES = 256
 const LIST_MAX_BUFFER = 16 * 1024 * 1024

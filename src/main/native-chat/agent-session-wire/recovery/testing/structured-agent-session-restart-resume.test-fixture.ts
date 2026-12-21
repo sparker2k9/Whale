@@ -179,7 +179,7 @@ export function resumableSet(input: {
   markers: AgentSessionResumeMarker[]
   items?: AgentJournalRenderItem[]
   chain?: AgentSessionRecord['providerHandleChain']
-  savedByNewerOrca?: string[]
+  savedByNewerWhale?: string[]
 }) {
   return structuredAgentSessionResumableSet({
     markers: input.markers,
@@ -187,6 +187,6 @@ export function resumableSet(input: {
     supportsRecord: () => true,
     latestPrompt: () => 'fix the auth bug',
     movedOn: () => false,
-    savedByNewerOrca: (sessionId) => input.savedByNewerOrca?.includes(sessionId) === true
+    savedByNewerWhale: (sessionId) => input.savedByNewerWhale?.includes(sessionId) === true
   })
 }

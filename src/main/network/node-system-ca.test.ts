@@ -13,10 +13,10 @@ const HELPER_URL = pathToFileURL(join(import.meta.dirname, 'node-system-ca.ts'))
 
 const PROBE_SCRIPT = `
 import * as tls from 'node:tls'
-import { enableOsTrustForOrcaRequests, getOsTrustCa } from ${JSON.stringify(HELPER_URL)}
+import { enableOsTrustForWhaleRequests, getOsTrustCa } from ${JSON.stringify(HELPER_URL)}
 const before = [...tls.getCACertificates('default')]
 const system = [...tls.getCACertificates('system')]
-enableOsTrustForOrcaRequests()
+enableOsTrustForWhaleRequests()
 const ca = await getOsTrustCa()
 const after = [...tls.getCACertificates('default')]
 process.stdout.write(JSON.stringify({ ca: ca ?? null, before, after, systemCount: system.length }))
@@ -27,7 +27,7 @@ import { createRequire } from 'node:module'
 import * as tls from 'node:tls'
 import {
   directFetchWithOsTrust,
-  enableOsTrustForOrcaRequests,
+  enableOsTrustForWhaleRequests,
   getOsTrustCa
 } from ${JSON.stringify(HELPER_URL)}
 
@@ -35,7 +35,7 @@ const mode = process.argv[2]
 const url = process.argv[3]
 const certB = process.env.TEST_CERT_B ?? ''
 if (mode !== 'sync-throwing-fetch' && mode !== 'async-rejecting-fetch') {
-  enableOsTrustForOrcaRequests()
+  enableOsTrustForWhaleRequests()
 }
 
 if (mode === 'global-dispatcher') {
@@ -77,7 +77,7 @@ if (mode === 'global-dispatcher') {
   }
   let threw = false
   try {
-    enableOsTrustForOrcaRequests()
+    enableOsTrustForWhaleRequests()
   } catch {
     threw = true
   }
@@ -85,7 +85,7 @@ if (mode === 'global-dispatcher') {
   process.stdout.write(JSON.stringify({ threw, ca: ca ?? null }))
 } else if (mode === 'async-rejecting-fetch') {
   globalThis.fetch = () => Promise.reject(new Error('custom fetch async rejection'))
-  enableOsTrustForOrcaRequests()
+  enableOsTrustForWhaleRequests()
   await new Promise((resolve) => setTimeout(resolve, 10))
   const ca = await getOsTrustCa()
   process.stdout.write(JSON.stringify({ ca: ca ?? null }))
@@ -138,7 +138,7 @@ describe('node-system-ca security boundary', () => {
   let httpsPort: number
 
   beforeAll(async () => {
-    workDir = mkdtempSync(join(tmpdir(), 'orca-system-ca-'))
+    workDir = mkdtempSync(join(tmpdir(), 'whale-system-ca-'))
     const fixture = createSelfSignedCertForHost('127.0.0.1')
     const fixtureB = createSelfSignedCertForHost('127.0.0.1')
     fixtureCert = fixture.cert
@@ -202,8 +202,8 @@ setGlobalDispatcher(
       'NODE_USE_SYSTEM_CA',
       'NODE_EXTRA_CA_CERTS',
       'NODE_OPTIONS',
-      'ORCA_NODE_OPTIONS',
-      'ORCA_OS_CA_POLICY_SET',
+      'WHALE_NODE_OPTIONS',
+      'WHALE_OS_CA_POLICY_SET',
       'BUN_OPTIONS',
       'SSL_CERT_FILE',
       'SSL_CERT_DIR'
@@ -258,12 +258,12 @@ setGlobalDispatcher(
       { name: 'NODE_USE_SYSTEM_CA=0', env: { NODE_USE_SYSTEM_CA: '0' } },
       { name: 'NODE_USE_SYSTEM_CA=1', env: { NODE_USE_SYSTEM_CA: '1' } },
       { name: 'NODE_EXTRA_CA_CERTS', env: { NODE_EXTRA_CA_CERTS: fixtureCaPath } },
-      { name: 'ORCA_OS_CA_POLICY_SET=1', env: { ORCA_OS_CA_POLICY_SET: '1' } },
+      { name: 'WHALE_OS_CA_POLICY_SET=1', env: { WHALE_OS_CA_POLICY_SET: '1' } },
       ...cliFlags.map((flag) => ({ name: `execArgv ${flag}`, nodeArgs: [flag] })),
       ...cliFlags.map((flag) => ({ name: `NODE_OPTIONS ${flag}`, env: { NODE_OPTIONS: flag } })),
       ...cliFlags.map((flag) => ({
-        name: `ORCA_NODE_OPTIONS ${flag}`,
-        env: { ORCA_NODE_OPTIONS: flag }
+        name: `WHALE_NODE_OPTIONS ${flag}`,
+        env: { WHALE_NODE_OPTIONS: flag }
       })),
       {
         name: 'config file use-bundled-ca (execArgv)',

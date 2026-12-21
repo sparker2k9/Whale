@@ -21,7 +21,7 @@ const execFileAsync = promisify(execFile)
 let repo = ''
 
 beforeEach(async () => {
-  repo = await realpath(await mkdtemp(path.join(tmpdir(), 'orca-ckpt-preflight-')))
+  repo = await realpath(await mkdtemp(path.join(tmpdir(), 'whale-ckpt-preflight-')))
   await execFileAsync('git', ['init', '-q'], { cwd: repo })
   await writeFile(path.join(repo, '.gitignore'), 'nested\n')
   await mkdir(path.join(repo, 'dir'))

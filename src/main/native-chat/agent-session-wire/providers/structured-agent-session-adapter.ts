@@ -81,7 +81,7 @@ export type StructuredAgentSessionCommandRun = {
   running: AgentJournalTurnItem
   /** Only agents declaring `compactInstructions` receive this. */
   instructions?: string
-  /** Orca compacts an idle chat on its own. */
+  /** Whale compacts an idle chat on its own. */
   idle?: true
 }
 
@@ -95,8 +95,8 @@ export type StructuredAgentSessionEndedEvent = {
   /** Absent means provider exit without extra detail; host faults retain their own classification. */
   failure?: SubmissionRejectionFact
   cause: 'unexpected-exit' | 'requested-close'
-  /** An unexpected exit Orca caused by stopping the agent after its own failure; log only. */
-  closedByOrca?: true
+  /** An unexpected exit Whale caused by stopping the agent after its own failure; log only. */
+  closedByWhale?: true
   deathEvidenceKind?: 'kill-delivered'
   /** Relay connection dropped before exit was observed; exit was not proven from the agent itself. */
   outcomeLost?: true
@@ -304,7 +304,7 @@ export type StructuredAgentSessionAdapter = AdapterControls & {
     response: AgentSessionPromptResponse
     fence: number
     commit: () => Promise<void>
-    /** Called once Orca handed a reply to the agent's input, with the items whose answers it
+    /** Called once Whale handed a reply to the agent's input, with the items whose answers it
      *  carried; a write that fails after that is not seen here. */
     handedOff?: (itemIds: readonly string[]) => void
   }): Promise<void>

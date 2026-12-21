@@ -59,7 +59,7 @@ async function git(cwd: string, args: string[], envOverrides?: NodeJS.ProcessEnv
 }
 
 async function createTempRepo(): Promise<string> {
-  const dir = await mkdtemp(path.join(tmpdir(), 'orca-ckpt-symlink-attrs-'))
+  const dir = await mkdtemp(path.join(tmpdir(), 'whale-ckpt-symlink-attrs-'))
   cleanupDirs.push(dir)
   await git(dir, ['init', '-b', 'main'])
   return dir
@@ -102,7 +102,7 @@ async function installMockLfsFilter(repo: string): Promise<{ filterLogPath: stri
 
 async function listTempRestoreFiles(gitDir: string): Promise<string[]> {
   const entries = await readdir(gitDir)
-  return entries.filter((name) => name.startsWith('orca-restore-'))
+  return entries.filter((name) => name.startsWith('whale-restore-'))
 }
 
 describe('git-checkpoint symlinked core.attributesFile rewind safety (STA-23486)', () => {
@@ -123,7 +123,7 @@ describe('git-checkpoint symlinked core.attributesFile rewind safety (STA-23486)
       expect((await readFile(filterLogPath, 'utf8')).trim().length).toBeGreaterThan(0)
       await writeFile(filterLogPath, '', 'utf8')
 
-      const ref = 'refs/orca/checkpoints/sta23486/retargeted'
+      const ref = 'refs/whale/checkpoints/sta23486/retargeted'
       await captureGitCheckpoint({ cwd: repo }, ref)
 
       await rm(path.join(repo, 'attrs-link'))
@@ -170,7 +170,7 @@ describe('git-checkpoint symlinked core.attributesFile rewind safety (STA-23486)
       await git(regRepo, ['add', '.'])
       await git(regRepo, ['commit', '-m', 'init'])
 
-      const regRef = 'refs/orca/checkpoints/sta23486/reg-to-symlink'
+      const regRef = 'refs/whale/checkpoints/sta23486/reg-to-symlink'
       await captureGitCheckpoint({ cwd: regRepo }, regRef)
 
       await rm(path.join(regRepo, 'attrs'))
@@ -203,7 +203,7 @@ describe('git-checkpoint symlinked core.attributesFile rewind safety (STA-23486)
       await git(starRepo, ['add', '.'])
       await git(starRepo, ['commit', '-m', 'init star'])
 
-      const starRef = 'refs/orca/checkpoints/sta23486/star-retarget'
+      const starRef = 'refs/whale/checkpoints/sta23486/star-retarget'
       await captureGitCheckpoint({ cwd: starRepo }, starRef)
 
       await rm(path.join(starRepo, 'attrs-link'))
@@ -238,7 +238,7 @@ describe('git-checkpoint symlinked core.attributesFile rewind safety (STA-23486)
       await git(dirRepo, ['add', '.'])
       await git(dirRepo, ['commit', '-m', 'init dir-link'])
 
-      const dirRef = 'refs/orca/checkpoints/sta23486/dir-link'
+      const dirRef = 'refs/whale/checkpoints/sta23486/dir-link'
       await captureGitCheckpoint({ cwd: dirRepo }, dirRef)
 
       await rm(path.join(dirRepo, 'dir-link'))
@@ -262,7 +262,7 @@ describe('git-checkpoint symlinked core.attributesFile rewind safety (STA-23486)
       // Case 2: chained symlinks in checkpoint + external symlink into worktree + external dir symlink into worktree
       const chainRepo = await createTempRepo()
       await installMockLfsFilter(chainRepo)
-      const extDir = await mkdtemp(path.join(tmpdir(), 'orca-sta23486-ext-'))
+      const extDir = await mkdtemp(path.join(tmpdir(), 'whale-sta23486-ext-'))
       cleanupDirs.push(extDir)
       const extLink = path.join(extDir, 'ext-link')
       await writeFile(path.join(chainRepo, 'rules-lfs.attrs'), '*.bin filter=lfs\n', 'utf8')
@@ -276,7 +276,7 @@ describe('git-checkpoint symlinked core.attributesFile rewind safety (STA-23486)
       await git(chainRepo, ['add', '.'])
       await git(chainRepo, ['commit', '-m', 'init chain'])
 
-      const chainRef = 'refs/orca/checkpoints/sta23486/chain-ext'
+      const chainRef = 'refs/whale/checkpoints/sta23486/chain-ext'
       await captureGitCheckpoint({ cwd: chainRepo }, chainRef)
 
       await rm(path.join(chainRepo, 'attrs-link'))
@@ -322,7 +322,7 @@ describe('git-checkpoint symlinked core.attributesFile rewind safety (STA-23486)
       await git(revRepo, ['add', '.'])
       await git(revRepo, ['commit', '-m', 'init rev'])
 
-      const revRef = 'refs/orca/checkpoints/sta23486/live-protects-untracked'
+      const revRef = 'refs/whale/checkpoints/sta23486/live-protects-untracked'
       await captureGitCheckpoint({ cwd: revRepo }, revRef)
 
       await rm(path.join(revRepo, 'attrs-link'))
@@ -346,7 +346,7 @@ describe('git-checkpoint symlinked core.attributesFile rewind safety (STA-23486)
     'follows checkpoint symlinks escaping to external files, re-entering worktree, or targeting gitignored files, and fails closed on loops and submodule boundaries',
     async () => {
       // Case 1: checkpoint symlink escapes to external regular attributes file (../external-lfs.attrs)
-      const parentDir = await mkdtemp(path.join(tmpdir(), 'orca-sta23486-escape-'))
+      const parentDir = await mkdtemp(path.join(tmpdir(), 'whale-sta23486-escape-'))
       cleanupDirs.push(parentDir)
       const extAttrs = path.join(parentDir, 'external-lfs.attrs')
       await writeFile(extAttrs, '*.bin filter=lfs\n', 'utf8')
@@ -363,7 +363,7 @@ describe('git-checkpoint symlinked core.attributesFile rewind safety (STA-23486)
       await git(repo, ['add', '.'])
       await git(repo, ['commit', '-m', 'init ext escape'])
 
-      const extRef = 'refs/orca/checkpoints/sta23486/ext-escape'
+      const extRef = 'refs/whale/checkpoints/sta23486/ext-escape'
       await captureGitCheckpoint({ cwd: repo }, extRef)
 
       await rm(path.join(repo, 'attrs-link'))
@@ -386,7 +386,7 @@ describe('git-checkpoint symlinked core.attributesFile rewind safety (STA-23486)
       await git(repo, ['add', 'attrs-link'])
       await git(repo, ['commit', '-m', 'bounce through external symlink'])
 
-      const bounceRef = 'refs/orca/checkpoints/sta23486/ext-bounce'
+      const bounceRef = 'refs/whale/checkpoints/sta23486/ext-bounce'
       await captureGitCheckpoint({ cwd: repo }, bounceRef)
 
       await writeFile(path.join(repo, 'reentry-lfs.attrs'), '', 'utf8')
@@ -408,7 +408,7 @@ describe('git-checkpoint symlinked core.attributesFile rewind safety (STA-23486)
       await git(repo, ['add', '.gitignore', 'attrs-link'])
       await git(repo, ['commit', '-m', 'point attrs-link to gitignored file'])
 
-      const ignRef = 'refs/orca/checkpoints/sta23486/ignored-target'
+      const ignRef = 'refs/whale/checkpoints/sta23486/ignored-target'
       await captureGitCheckpoint({ cwd: repo }, ignRef)
 
       await rm(path.join(repo, 'attrs-link'))
@@ -433,7 +433,7 @@ describe('git-checkpoint symlinked core.attributesFile rewind safety (STA-23486)
       await git(loopRepo, ['add', '.'])
       await git(loopRepo, ['commit', '-m', 'init loop'])
 
-      const loopRef = 'refs/orca/checkpoints/sta23486/loop'
+      const loopRef = 'refs/whale/checkpoints/sta23486/loop'
       await captureGitCheckpoint({ cwd: loopRepo }, loopRef)
 
       await rm(path.join(loopRepo, 'a'))
@@ -469,7 +469,7 @@ describe('git-checkpoint symlinked core.attributesFile rewind safety (STA-23486)
       await git(superRepo, ['add', '.'])
       await git(superRepo, ['commit', '-m', 'super with symlink into submodule'])
 
-      const subBoundaryRef = 'refs/orca/checkpoints/sta23486/sub-boundary'
+      const subBoundaryRef = 'refs/whale/checkpoints/sta23486/sub-boundary'
       await captureGitCheckpoint({ cwd: superRepo }, subBoundaryRef)
 
       await rm(path.join(superRepo, 'attrs-link'))
@@ -495,7 +495,7 @@ describe('git-checkpoint symlinked core.attributesFile rewind safety (STA-23486)
       await git(superRepo, ['add', '-A'])
       await git(superRepo, ['commit', '-m', 'update sub'])
 
-      const subEscapeRef = 'refs/orca/checkpoints/sta23486/sub-escape-super'
+      const subEscapeRef = 'refs/whale/checkpoints/sta23486/sub-escape-super'
       await captureGitCheckpoint({ cwd: superRepo }, subEscapeRef)
 
       await rm(path.join(subDir, 'sub-attrs-link'))
@@ -529,7 +529,7 @@ describe('git-checkpoint symlinked core.attributesFile rewind safety (STA-23486)
       await git(repo, ['add', '.'])
       await git(repo, ['commit', '-m', 'init ignored entry symlink'])
 
-      const ref1 = 'refs/orca/checkpoints/sta23486/ignored-entry-symlink'
+      const ref1 = 'refs/whale/checkpoints/sta23486/ignored-entry-symlink'
       await captureGitCheckpoint({ cwd: repo }, ref1)
 
       await writeFile(path.join(repo, '.gitignore'), 'ignored-mid\ncache/\n', 'utf8')
@@ -552,7 +552,7 @@ describe('git-checkpoint symlinked core.attributesFile rewind safety (STA-23486)
       // Case 1b: untracked empty directory in core.attributesFile path (empty-dir/../config/lfs.attrs)
       await mkdir(path.join(repo, 'empty-dir'), { recursive: true })
       await git(repo, ['config', 'core.attributesFile', 'empty-dir/../config/lfs.attrs'])
-      const ref1b = 'refs/orca/checkpoints/sta23486/untracked-empty-dir-dotdot'
+      const ref1b = 'refs/whale/checkpoints/sta23486/untracked-empty-dir-dotdot'
       await captureGitCheckpoint({ cwd: repo }, ref1b)
 
       await writeFile(path.join(repo, 'config', 'lfs.attrs'), '', 'utf8')
@@ -572,7 +572,7 @@ describe('git-checkpoint symlinked core.attributesFile rewind safety (STA-23486)
       await git(repo, ['add', 'tracked-entry'])
       await git(repo, ['commit', '-m', 'track symlink to ignored symlink'])
 
-      const ref2 = 'refs/orca/checkpoints/sta23486/tracked-ignored-tracked'
+      const ref2 = 'refs/whale/checkpoints/sta23486/tracked-ignored-tracked'
       await captureGitCheckpoint({ cwd: repo }, ref2)
 
       await writeFile(path.join(repo, 'config', 'lfs.attrs'), '', 'utf8')
@@ -596,7 +596,7 @@ describe('git-checkpoint symlinked core.attributesFile rewind safety (STA-23486)
       await git(repo, ['add', 'tracked-entry'])
       await git(repo, ['commit', '-m', 'point tracked-entry into ignored cache dir'])
 
-      const ref3 = 'refs/orca/checkpoints/sta23486/cache-symlink-fail-closed'
+      const ref3 = 'refs/whale/checkpoints/sta23486/cache-symlink-fail-closed'
       await captureGitCheckpoint({ cwd: repo }, ref3)
 
       const otherDir = path.join(repo, 'other-dir')
@@ -627,7 +627,7 @@ describe('git-checkpoint symlinked core.attributesFile rewind safety (STA-23486)
       await git(repo, ['add', 'tracked-entry'])
       await git(repo, ['commit', '-m', 'point tracked-entry into .git/custom-attrs'])
 
-      const ref4 = 'refs/orca/checkpoints/sta23486/dotgit-escape'
+      const ref4 = 'refs/whale/checkpoints/sta23486/dotgit-escape'
       await captureGitCheckpoint({ cwd: repo }, ref4)
 
       await rm(path.join(repo, 'tracked-entry'))
@@ -646,7 +646,7 @@ describe('git-checkpoint symlinked core.attributesFile rewind safety (STA-23486)
       await git(repo, ['add', '.gitignore', 'tracked-entry'])
       await git(repo, ['commit', '-m', 'point tracked-entry to unsafe wsl name'])
 
-      const ref5 = 'refs/orca/checkpoints/sta23486/wsl-unsafe-ignored'
+      const ref5 = 'refs/whale/checkpoints/sta23486/wsl-unsafe-ignored'
       await captureGitCheckpoint({ cwd: repo }, ref5)
 
       await rm(path.join(repo, 'tracked-entry'))
@@ -671,7 +671,7 @@ describe('git-checkpoint symlinked core.attributesFile rewind safety (STA-23486)
       await git(icRepo, ['commit', '-m', 'init ic'])
       await rm(path.join(icRepo, 'attrs-link'))
       await symlink('RULES-LFS.ATTRS', path.join(icRepo, 'attrs-link'))
-      const icRef = 'refs/orca/checkpoints/sta23486/ignorecase'
+      const icRef = 'refs/whale/checkpoints/sta23486/ignorecase'
       await captureGitCheckpoint({ cwd: icRepo }, icRef)
 
       await rm(path.join(icRepo, 'attrs-link'))
@@ -691,7 +691,7 @@ describe('git-checkpoint symlinked core.attributesFile rewind safety (STA-23486)
       await writeFile(path.join(slashRepo, 'note.txt'), 'v1\n', 'utf8')
       await git(slashRepo, ['add', '.'])
       await git(slashRepo, ['commit', '-m', 'init trailing slash'])
-      const slashRef = 'refs/orca/checkpoints/sta23486/trailing-slash'
+      const slashRef = 'refs/whale/checkpoints/sta23486/trailing-slash'
       await captureGitCheckpoint({ cwd: slashRepo }, slashRef)
       await writeFile(path.join(slashRepo, 'note.txt'), 'v2\n', 'utf8')
       expect(await restoreGitCheckpoint({ cwd: slashRepo }, slashRef)).toBe(true)

@@ -93,7 +93,7 @@ async function answerLookup(): Promise<void> {
 
 describe('a new project on a drive other than C: under a WSL default', () => {
   beforeEach(() => {
-    testState.dir = mkdtempSync(join(tmpdir(), 'orca-wsl-new-drive-'))
+    testState.dir = mkdtempSync(join(tmpdir(), 'whale-wsl-new-drive-'))
     drives.answer = { letter: 'D', share: null }
     drives.release = null
   })

@@ -19,7 +19,7 @@ afterEach(() => {
 
 describe('Grok session file resolution tiers', () => {
   it('finds Grok 2.0 agent-host transcripts unless a 1.x grokSessionsDir is pinned', async () => {
-    const grokHome = mkdtempSync(join(tmpdir(), 'orca-grok-tiers-'))
+    const grokHome = mkdtempSync(join(tmpdir(), 'whale-grok-tiers-'))
     tempDirs.push(grokHome)
     const sessionsDir = join(grokHome, 'sessions')
     mkdirSync(sessionsDir, { recursive: true })
@@ -30,7 +30,7 @@ describe('Grok session file resolution tiers', () => {
       grokHome,
       'agent-host',
       'projects',
-      'Users-yohan-orca-workspaces-orca-ci-run',
+      'Users-yohan-whale-workspaces-whale-ci-run',
       'agent-transcripts',
       sessionId
     )
@@ -48,7 +48,7 @@ describe('Grok session file resolution tiers', () => {
   })
 
   it("probes the cwd's session group first, then scans other groups by id", async () => {
-    const grokHome = mkdtempSync(join(tmpdir(), 'orca-grok-cwd-'))
+    const grokHome = mkdtempSync(join(tmpdir(), 'whale-grok-cwd-'))
     tempDirs.push(grokHome)
     vi.stubEnv('GROK_HOME', grokHome)
     const writeChatHistory = (cwd: string, sessionId: string): string => {

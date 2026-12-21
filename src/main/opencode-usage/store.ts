@@ -49,7 +49,7 @@ export class OpenCodeUsageStore extends UsageProviderStoreLifecycle<
         selectDays: (state) => codexOpenCodeTokenDays(state.dailyAggregates)
       },
       logTag: '[opencode-usage]',
-      resolveCacheFile: () => join(host.userDataPath, 'orca-opencode-usage.json'),
+      resolveCacheFile: () => join(host.userDataPath, 'whale-opencode-usage.json'),
       createDefaultState: getDefaultState,
       normalizeState: normalizePersistedState,
       sourceKey: 'processedDatabases',
@@ -109,7 +109,7 @@ export class OpenCodeUsageStore extends UsageProviderStoreLifecycle<
       tokens += row.totalTokens
       estimatedCostUsd = addCost(estimatedCostUsd, row.estimatedCostUsd)
     }
-    // OpenCode records each message's cost itself, so no row is unpriced by Orca.
+    // OpenCode records each message's cost itself, so no row is unpriced by Whale.
     return { day, tokens, estimatedCostUsd, hasUnpricedModels: false }
   }
 
