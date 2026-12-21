@@ -31,7 +31,7 @@ describe('RichMarkdownAnnotationOverlay quote preview', () => {
     )
 
     expect(screen.getByText('Selected text')).not.toBeNull()
-    expect(container.querySelector('.orca-diff-comment-quote-text')?.textContent).toBe(
+    expect(container.querySelector('.whale-diff-comment-quote-text')?.textContent).toBe(
       'First line second line'
     )
   })

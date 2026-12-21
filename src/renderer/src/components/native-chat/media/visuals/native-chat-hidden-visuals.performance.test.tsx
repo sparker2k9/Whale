@@ -5,7 +5,7 @@
 import { Activity } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, render, waitFor } from '@testing-library/react'
-import { ORCA_EDITOR_FILE_SAVED_EVENT } from '@/components/editor/autosave/editor-autosave'
+import { WHALE_EDITOR_FILE_SAVED_EVENT } from '@/components/editor/autosave/editor-autosave'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { NativeChatPaneLifetime } from '../../pane/ownership/native-chat-pane-lifetime'
 import { NativeChatInlineVisual } from './NativeChatInlineVisual'
@@ -110,21 +110,21 @@ describe('hidden native-chat visuals perf contract', () => {
   it.each([2, 20])(
     'detaches all iframes and message/save listeners when hidden for %i visuals',
     async (count) => {
-      const tracked = trackWindowListeners(['message', ORCA_EDITOR_FILE_SAVED_EVENT])
+      const tracked = trackWindowListeners(['message', WHALE_EDITOR_FILE_SAVED_EVENT])
       try {
         const { container, rerender } = render(<VisualBatch count={count} isVisible={true} />)
         await waitFor(() => {
           expect(container.querySelectorAll('iframe').length).toBe(count)
         })
         expect(tracked.active('message')).toBe(count)
-        expect(tracked.active(ORCA_EDITOR_FILE_SAVED_EVENT)).toBe(count)
+        expect(tracked.active(WHALE_EDITOR_FILE_SAVED_EVENT)).toBe(count)
 
         rerender(<VisualBatch count={count} isVisible={false} />)
         await waitFor(() => {
           expect(container.querySelectorAll('iframe').length).toBe(0)
         })
         expect(tracked.active('message')).toBe(0)
-        expect(tracked.active(ORCA_EDITOR_FILE_SAVED_EVENT)).toBe(0)
+        expect(tracked.active(WHALE_EDITOR_FILE_SAVED_EVENT)).toBe(0)
       } finally {
         tracked.restore()
       }

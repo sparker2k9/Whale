@@ -44,13 +44,13 @@ import { useCrossHostSenderBot } from './use-cross-host-sender-bot'
 export function systemSenderDisplayLabel(address: string, t: Translate = translate): string | null {
   const { own, suffix } = pairedLabelParts(address)
   switch (own) {
-    case 'orca:automations':
+    case 'whale:automations':
       return `${t('components.native-chat.agentMessage.automationsSender', 'Automations')}${suffix}`
-    case 'orca:items':
+    case 'whale:items':
       return `${t('components.native-chat.agentMessage.itemsSender', 'Items')}${suffix}`
-    case 'orca:background-tasks':
+    case 'whale:background-tasks':
       return `${t('components.native-chat.agentMessage.backgroundTasksSender', 'Background tasks')}${suffix}`
-    case 'orca:side-chat':
+    case 'whale:side-chat':
       return `${t('components.native-chat.agentMessage.sideChatSender', 'Side chat')}${suffix}`
     default:
       return null
@@ -148,7 +148,7 @@ function labelSourceSelector(
   dispatchId: string | undefined
 ): (state: AppState) => LabelSource {
   const identity = party ? { party, name: null } : undefined
-  const { address, orcaSessionId } = party ?? {}
+  const { address, whaleSessionId } = party ?? {}
   let previous: LabelSource = { host: null, worktreeId: null }
   return (state) => {
     const owner = agentMessageSenderOwner(state, chatWorktreeId, target)
@@ -158,11 +158,11 @@ function labelSourceSelector(
         : undefined
     const legacyTab =
       owner &&
-      orcaSessionId &&
+      whaleSessionId &&
       address !== undefined &&
       !address.startsWith('dispatch:') &&
       !hasAgentSenderPublication(state, owner)
-        ? findAgentMessageSenderChatTab(state, orcaSessionId, owner)
+        ? findAgentMessageSenderChatTab(state, whaleSessionId, owner)
         : undefined
     const sessionId = association?.sessionId ?? legacyTab?.entityId
     const next = {
@@ -191,7 +191,7 @@ function useAgentMessageSenderChat(
 ): LabelSource {
   // A peer label can name an attached chat and change which host cross-host lookup excludes.
   const party = sender?.bot && !isLocalBotSender(sender) ? undefined : sender?.party
-  const { address, orcaSessionId, terminalHandle } = party ?? {}
+  const { address, whaleSessionId, terminalHandle } = party ?? {}
   const stableTarget = useStableSenderTarget(target)
   const select = useMemo(
     () =>
@@ -199,7 +199,7 @@ function useAgentMessageSenderChat(
         address !== undefined
           ? {
               address,
-              orcaSessionId: orcaSessionId ?? null,
+              whaleSessionId: whaleSessionId ?? null,
               terminalHandle: terminalHandle ?? null
             }
           : undefined,
@@ -207,7 +207,7 @@ function useAgentMessageSenderChat(
         stableTarget,
         dispatchId
       ),
-    [address, orcaSessionId, terminalHandle, chatWorktreeId, stableTarget, dispatchId]
+    [address, whaleSessionId, terminalHandle, chatWorktreeId, stableTarget, dispatchId]
   )
   return useLeasedSenderSelector(NO_ROWS, select)
 }

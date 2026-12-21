@@ -58,7 +58,7 @@ function makeStatus(
 
 function makeSender(overrides: Partial<AgentMessageSender> = {}): AgentMessageSender {
   return {
-    party: { address: 'bot:pixel on Studio Mac', terminalHandle: null, orcaSessionId: null },
+    party: { address: 'bot:pixel on Studio Mac', terminalHandle: null, whaleSessionId: null },
     name: 'Pixel',
     bot: true,
     host: 'Studio Mac',

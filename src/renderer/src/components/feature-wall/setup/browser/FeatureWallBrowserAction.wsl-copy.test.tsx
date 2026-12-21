@@ -35,7 +35,7 @@ vi.mock('../../../skills/setup/BundledSkillReplaceHint', () => ({
 }))
 vi.mock('../../../onboarding/onboarding-feature-setup', () => ({
   onboardingFeatureSetupRunTelemetry: () => null,
-  runOnboardingFeatureSetup: async () => ({ skillNames: ['orca-cli'], warnings: [] })
+  runOnboardingFeatureSetup: async () => ({ skillNames: ['whale-cli'], warnings: [] })
 }))
 vi.mock('../../../onboarding/FeatureSetupInlineTerminal', () => ({
   FeatureSetupInlineTerminal: ({ command }: { command: string }) => (
@@ -74,7 +74,7 @@ describe('Feature Wall browser skill install under WSL', () => {
     writeClipboardText.mockResolvedValue()
     await install()
     expect(writeClipboardText).toHaveBeenCalledTimes(1)
-    expect(screen.getByTestId('wsl-setup-terminal').textContent).toContain('orca-cli')
+    expect(screen.getByTestId('wsl-setup-terminal').textContent).toContain('whale-cli')
     expect(toast.error).not.toHaveBeenCalled()
   })
 

@@ -7,7 +7,7 @@ import {
 } from './native-chat-file-link-context'
 import { resolveNativeChatFileLink } from './native-chat-file-link'
 
-const WORKTREE_ID = 'repo-1::/tasks/improve-mobile-chat-ui/orca'
+const WORKTREE_ID = 'repo-1::/tasks/improve-mobile-chat-ui/whale'
 const TAB_ID = 'agent-session-tab-1'
 const SESSION_ID = 'session-1'
 
@@ -18,7 +18,7 @@ function makeState(
   const worktree: Worktree = {
     id: WORKTREE_ID,
     repoId: 'repo-1',
-    path: '/tasks/improve-mobile-chat-ui/orca',
+    path: '/tasks/improve-mobile-chat-ui/whale',
     head: 'abc123',
     branch: 'refs/heads/feat',
     isBare: false,
@@ -75,7 +75,7 @@ describe('resolveNativeChatFileLinkContextForOwner', () => {
     )
     expect(context).toMatchObject({
       worktreeId: WORKTREE_ID,
-      worktreePath: '/tasks/improve-mobile-chat-ui/orca',
+      worktreePath: '/tasks/improve-mobile-chat-ui/whale',
       pathBase: '/tasks/improve-mobile-chat-ui'
     })
     expect(
@@ -84,8 +84,8 @@ describe('resolveNativeChatFileLinkContextForOwner', () => {
     expect(
       resolveNativeChatFileLink('./mobile-chat-review/grouping.png', context)?.absolutePath
     ).toBe('/tasks/improve-mobile-chat-ui/mobile-chat-review/grouping.png')
-    expect(resolveNativeChatFileLink('./orca/src/index.ts', context)?.absolutePath).toBe(
-      '/tasks/improve-mobile-chat-ui/orca/src/index.ts'
+    expect(resolveNativeChatFileLink('./whale/src/index.ts', context)?.absolutePath).toBe(
+      '/tasks/improve-mobile-chat-ui/whale/src/index.ts'
     )
   })
 
@@ -93,14 +93,14 @@ describe('resolveNativeChatFileLinkContextForOwner', () => {
     const context = resolveNativeChatFileLinkContextForOwner(
       makeState(
         { taskFolderRoot: '/tasks/improve-mobile-chat-ui' },
-        '/tasks/improve-mobile-chat-ui/orca-cloud/web'
+        '/tasks/improve-mobile-chat-ui/whale-cloud/web'
       ),
       TAB_ID,
       WORKTREE_ID
     )
-    expect(context?.pathBase).toBe('/tasks/improve-mobile-chat-ui/orca-cloud/web')
+    expect(context?.pathBase).toBe('/tasks/improve-mobile-chat-ui/whale-cloud/web')
     expect(resolveNativeChatFileLink('./index.html', context)?.absolutePath).toBe(
-      '/tasks/improve-mobile-chat-ui/orca-cloud/web/index.html'
+      '/tasks/improve-mobile-chat-ui/whale-cloud/web/index.html'
     )
   })
 
@@ -108,7 +108,7 @@ describe('resolveNativeChatFileLinkContextForOwner', () => {
     const context = resolveNativeChatFileLinkContextForOwner(makeState(), TAB_ID, WORKTREE_ID)
     expect(context).toMatchObject({
       worktreeId: WORKTREE_ID,
-      worktreePath: '/tasks/improve-mobile-chat-ui/orca'
+      worktreePath: '/tasks/improve-mobile-chat-ui/whale'
     })
     expect(context?.pathBase).toBeUndefined()
   })

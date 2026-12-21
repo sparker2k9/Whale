@@ -10,9 +10,9 @@ import { readWholeAgentSessionFailureFact } from '../../../../../shared/agent-se
 import type { NativeChatTextBlock } from '../../../../../shared/native-chat/native-chat-types'
 import { nativeChatNoticeLook } from '../../../../../shared/native-chat/transcript/notices/native-chat-notice'
 import {
-  useNativeChatOrcaStopView,
-  type NativeChatOrcaStopView
-} from '../messages/notices/native-chat-orca-stop-context'
+  useNativeChatWhaleStopView,
+  type NativeChatWhaleStopView
+} from '../messages/notices/native-chat-whale-stop-context'
 import { useUsageLimitContinueClock } from '../usage/use-usage-limit-continue-clock'
 import {
   useNativeChatAntigravityAuth,
@@ -70,7 +70,7 @@ function resolveAuthRecoveryDecision(
 }
 
 type UsageLimitRecoveryStopView = Pick<
-  NativeChatOrcaStopView,
+  NativeChatWhaleStopView,
   | 'usageLimitCut'
   | 'usageLimitTurnItemId'
   | 'currentTurnItemId'
@@ -118,7 +118,7 @@ export function antigravityNoticeOffersAuthRecovery(
   stopView?: UsageLimitRecoveryStopView | null,
   now?: number
 ): boolean {
-  if (block.orcaStop !== undefined) {
+  if (block.whaleStop !== undefined) {
     return false
   }
   const failure = readWholeAgentSessionFailureFact(block.failure)
@@ -143,7 +143,7 @@ export function antigravityNoticeOffersAuthRecovery(
   )
 }
 
-/** A transcript notice's offer: Orca's own stop rows never offer one. */
+/** A transcript notice's offer: Whale's own stop rows never offer one. */
 export function NativeChatNoticeAuthRecovery({
   block,
   agentName,
@@ -155,7 +155,7 @@ export function NativeChatNoticeAuthRecovery({
   standalone?: boolean
 }): React.JSX.Element | null {
   const t = useTranslate()
-  const stopView = useNativeChatOrcaStopView()
+  const stopView = useNativeChatWhaleStopView()
   const continueClockAt =
     stopView.usageLimitLimitedAccount === undefined &&
     stopView.usageLimitContinueAt !== undefined &&
@@ -163,7 +163,7 @@ export function NativeChatNoticeAuthRecovery({
       ? stopView.usageLimitContinueAt
       : undefined
   const continueAtPassed = useUsageLimitContinueClock(continueClockAt)
-  if (block.orcaStop !== undefined) {
+  if (block.whaleStop !== undefined) {
     return null
   }
   const failure = readWholeAgentSessionFailureFact(block.failure)

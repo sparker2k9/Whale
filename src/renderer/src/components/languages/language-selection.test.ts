@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { act, cleanup, renderHook } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { getDefaultSettings } from '../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../shared/whale-profiles/constants'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 import type { UiLanguage } from '../../../../shared/i18n/ui-language'
 import { useAppStore } from '@/store'
@@ -53,14 +53,14 @@ function seedSettings(
 
 function setWebClientEnvironment(enabled: boolean, readLanguage?: () => UiLanguage): void {
   if (enabled && readLanguage) {
-    Reflect.set(window, '__ORCA_WEB_CLIENT__', true)
+    Reflect.set(window, '__WHALE_WEB_CLIENT__', true)
     Reflect.set(window, 'api', {
       settings: {
         getSync: () => ({ ...getDefaultSettings('/tmp'), uiLanguage: readLanguage() })
       }
     })
   } else {
-    Reflect.deleteProperty(window, '__ORCA_WEB_CLIENT__')
+    Reflect.deleteProperty(window, '__WHALE_WEB_CLIENT__')
     Reflect.deleteProperty(window, 'api')
   }
 }

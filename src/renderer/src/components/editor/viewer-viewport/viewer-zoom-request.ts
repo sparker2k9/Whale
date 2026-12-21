@@ -3,7 +3,7 @@ import { getFrontOpenDialog } from '@/lib/overlay-interaction/visible-overlay'
 
 export type ViewerZoomDirection = 'in' | 'out' | 'reset'
 
-const VIEWER_ZOOM_REQUEST_EVENT = 'orca:viewer-zoom-request'
+const VIEWER_ZOOM_REQUEST_EVENT = 'whale:viewer-zoom-request'
 
 function dispatchViewerZoomRequest(
   direction: ViewerZoomDirection,

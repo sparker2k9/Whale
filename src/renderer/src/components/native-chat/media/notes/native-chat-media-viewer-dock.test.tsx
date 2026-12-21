@@ -19,7 +19,7 @@ function dock(video: boolean, onFreezeTop: (top: number | null) => void) {
   return render(
     <NativeChatMediaViewerDock
       title="clip"
-      src="orca-media://clip"
+      src="whale-media://clip"
       panZoom={PAN_ZOOM}
       annotating={false}
       canAnnotate

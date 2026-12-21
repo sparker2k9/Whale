@@ -47,8 +47,8 @@ const flush = async (): Promise<void> => {
 const initialState = useAppStore.getState()
 const originalWindow = globalThis.window
 
-const remoteWorktreePath = '/home/dev/.local/share/orca/bots/helper'
-const localWorktreePath = '/Users/dev/projects/orca'
+const remoteWorktreePath = '/home/dev/.local/share/whale/bots/helper'
+const localWorktreePath = '/Users/dev/projects/whale'
 
 function linkFor(text: string) {
   const [link] = extractTerminalFileLinks(text)
@@ -391,7 +391,7 @@ describe('createNativeChatFileLinkExistence', () => {
       {
         cwd: '/remote/task',
         worktreeId: 'wt-1',
-        worktreePath: '/remote/task/orca',
+        worktreePath: '/remote/task/whale',
         runtimeEnvironmentId: 'env-1',
         connectionId: null
       },
@@ -399,7 +399,7 @@ describe('createNativeChatFileLinkExistence', () => {
     )
     const watcher = existence.watch()
     const [outsideLink] = extractTerminalFileLinks('mobile-chat-review/grouping.html')
-    const [insideLink] = extractTerminalFileLinks('orca/src/index.ts')
+    const [insideLink] = extractTerminalFileLinks('whale/src/index.ts')
 
     expect(watcher.getSnapshot().check(outsideLink!)).toBe(false)
     expect(pathExists).not.toHaveBeenCalled()
@@ -422,9 +422,9 @@ describe('createNativeChatFileLinkExistence', () => {
       expect.objectContaining({
         target: { kind: 'environment', environmentId: 'env-1' },
         worktreeId: 'wt-1',
-        worktreePath: '/remote/task/orca'
+        worktreePath: '/remote/task/whale'
       }),
-      '/remote/task/orca/src/index.ts',
+      '/remote/task/whale/src/index.ts',
       true
     )
   })
@@ -434,8 +434,8 @@ describe('createNativeChatFileLinkExistence', () => {
       repos: [
         {
           id: 'repo-1',
-          path: '/local/task/orca',
-          displayName: 'orca',
+          path: '/local/task/whale',
+          displayName: 'whale',
           badgeColor: '#000000',
           addedAt: 0
         }
@@ -443,9 +443,9 @@ describe('createNativeChatFileLinkExistence', () => {
       worktreesByRepo: {
         'repo-1': [
           {
-            id: 'repo-1::/local/task/orca',
+            id: 'repo-1::/local/task/whale',
             repoId: 'repo-1',
-            path: '/local/task/orca',
+            path: '/local/task/whale',
             head: 'abc123',
             branch: 'refs/heads/feat',
             isBare: false,
@@ -469,8 +469,8 @@ describe('createNativeChatFileLinkExistence', () => {
     const existence = createNativeChatFileLinkExistence(
       {
         cwd: '/local/task',
-        worktreeId: 'repo-1::/local/task/orca',
-        worktreePath: '/local/task/orca',
+        worktreeId: 'repo-1::/local/task/whale',
+        worktreePath: '/local/task/whale',
         runtimeEnvironmentId: null,
         connectionId: null
       },
@@ -484,8 +484,8 @@ describe('createNativeChatFileLinkExistence', () => {
     expect(pathExists).toHaveBeenCalledWith(
       expect.objectContaining({
         target: { kind: 'local' },
-        worktreeId: 'repo-1::/local/task/orca',
-        worktreePath: '/local/task/orca'
+        worktreeId: 'repo-1::/local/task/whale',
+        worktreePath: '/local/task/whale'
       }),
       '/local/task/mobile-chat-review/grouping.html',
       false

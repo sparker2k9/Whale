@@ -17,7 +17,7 @@ import {
   type DetailsHtmlToken,
   type ToggleHeadingVariant
 } from './details-markdown-html'
-import { wrapOrcaDetailsNodeView } from './rich-markdown-details-node-view'
+import { wrapwhaledetailsNodeView } from './rich-markdown-details-node-view'
 
 const TOGGLE_HEADING_PLACEHOLDERS: Record<ToggleHeadingVariant, readonly [string, string]> = {
   'heading-1': ['auto.components.editor.rich.markdown.slash.commands.e66e7f04c6', 'Heading 1'],
@@ -204,7 +204,7 @@ export function exitEmptyDetailsBody(editor: Editor): boolean {
   return true
 }
 
-const OrcaDetails = Details.extend({
+const whaledetails = Details.extend({
   // Handle summary Enter before StarterKit splits paragraphs so titles lead into the toggle body.
   priority: 1000,
 
@@ -213,17 +213,18 @@ const OrcaDetails = Details.extend({
       ...this.parent?.(),
       variant: {
         default: null,
-        parseHTML: (element) => parseToggleHeadingVariant(element.getAttribute('data-orca-toggle')),
+        parseHTML: (element) =>
+          parseToggleHeadingVariant(element.getAttribute('data-whale-toggle')),
         renderHTML: ({ variant }) => {
           const parsed = parseToggleHeadingVariant(variant)
-          return parsed ? { 'data-orca-toggle': parsed } : {}
+          return parsed ? { 'data-whale-toggle': parsed } : {}
         }
       }
     }
   },
   addNodeView() {
     const createParentView = this.parent?.()
-    return createParentView ? wrapOrcaDetailsNodeView(createParentView) : null
+    return createParentView ? wrapwhaledetailsNodeView(createParentView) : null
   },
   addKeyboardShortcuts() {
     const parentShortcuts = this.parent?.() ?? {}
@@ -300,7 +301,7 @@ const OrcaDetails = Details.extend({
   }
 })
 
-const OrcaDetailsSummary = DetailsSummary.extend({
+const whaledetailsSummary = DetailsSummary.extend({
   markdownTokenizer: guardMarkdownDirectiveTokenizer(
     DetailsSummary.config.markdownTokenizer,
     'detailsSummary'
@@ -309,7 +310,7 @@ const OrcaDetailsSummary = DetailsSummary.extend({
   content: 'inline*'
 })
 
-const OrcaDetailsContent = DetailsContent.extend({
+const whaledetailsContent = DetailsContent.extend({
   markdownTokenizer: guardMarkdownDirectiveTokenizer(
     DetailsContent.config.markdownTokenizer,
     'detailsContent'
@@ -332,15 +333,15 @@ const OrcaDetailsContent = DetailsContent.extend({
   }
 })
 
-export function createOrcaDetailsExtensions(): AnyExtension[] {
+export function createwhaledetailsExtensions(): AnyExtension[] {
   return [
-    OrcaDetails.configure({
+    whaledetails.configure({
       persist: true,
       HTMLAttributes: {
-        class: 'orca-details'
+        class: 'whale-details'
       }
     }),
-    OrcaDetailsSummary,
-    OrcaDetailsContent
+    whaledetailsSummary,
+    whaledetailsContent
   ]
 }

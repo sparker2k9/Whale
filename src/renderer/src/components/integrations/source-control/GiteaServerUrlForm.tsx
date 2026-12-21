@@ -18,7 +18,7 @@ import {
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import { appStoreActions } from '@/store/actions'
 
-const GITEA_BASE_URL_ENV = { baseUrlEnv: 'ORCA_GITEA_API_BASE_URL' }
+const GITEA_BASE_URL_ENV = { baseUrlEnv: 'WHALE_GITEA_API_BASE_URL' }
 const GITEA_BASE_URL_ENV_COMPONENTS = {
   baseUrlEnv: <span className="font-mono text-[11px]" />
 }
@@ -192,7 +192,7 @@ export function GiteaServerUrlForm({
             i18n={i18n}
             defaults={t(
               'settings.integrations.gitea.remoteHostUnsupported',
-              'Update Orca on this host or set <baseUrlEnv>{{baseUrlEnv}}</baseUrlEnv> to configure the Gitea server URL.',
+              'Update Whale on this host or set <baseUrlEnv>{{baseUrlEnv}}</baseUrlEnv> to configure the Gitea server URL.',
               GITEA_BASE_URL_ENV
             )}
             values={GITEA_BASE_URL_ENV}

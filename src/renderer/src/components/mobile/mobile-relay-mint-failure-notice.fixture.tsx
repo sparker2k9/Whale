@@ -7,7 +7,7 @@ const noop = (): void => {}
 export const signedOutNotice = defineFixture({
   width: 560,
   store: {
-    orcaProfileAuthStatus: {
+    whaleProfileAuthStatus: {
       activeProfileId: 'default',
       configured: true,
       state: 'reconnect-required',
@@ -33,7 +33,7 @@ export const signedOutNotice = defineFixture({
 export const settingsSignedOutSelectRelay = defineFixture({
   width: 640,
   store: {
-    orcaProfileAuthStatus: {
+    whaleProfileAuthStatus: {
       activeProfileId: 'default',
       configured: true,
       state: 'local',
@@ -46,7 +46,7 @@ export const settingsSignedOutSelectRelay = defineFixture({
     })
     window.api.mobile.listDevices = async () => ({ devices: [] })
     window.api.mobile.getRelayStatus = async () => ({ status: 'offline' })
-    window.api.orcaProfiles.authStatus = async () => ({
+    window.api.whaleProfiles.authStatus = async () => ({
       activeProfileId: 'default',
       configured: true,
       state: 'local',

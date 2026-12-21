@@ -3,7 +3,7 @@ import type { AppState } from '@/store/types'
 import type { OpenFile } from '@/store/slices/editor/types/open-file'
 import { getConnectionIdForFile } from '@/lib/workspace/ownership/connection-context'
 import { getDiskBaselineSignature } from '../../../../../../shared/file-write/disk-baseline-signature'
-import { ORCA_EDITOR_EXTERNAL_FILE_CHANGE_EVENT } from '../../autosave/editor-autosave'
+import { WHALE_EDITOR_EXTERNAL_FILE_CHANGE_EVENT } from '../../autosave/editor-autosave'
 import {
   editorModelSiblingTabs,
   isEditorModelDirty
@@ -32,7 +32,7 @@ import { flushEditorFrames } from '../../save/flush/editor-pending-flush'
 // Every external-change notification for a file counts as a report for it; a conflict may only be
 // cleared by a read that no report for its file overtook. Marks and refused saves count in the same tally.
 if (typeof window !== 'undefined') {
-  window.addEventListener(ORCA_EDITOR_EXTERNAL_FILE_CHANGE_EVENT, (event) => {
+  window.addEventListener(WHALE_EDITOR_EXTERNAL_FILE_CHANGE_EVENT, (event) => {
     const detail: unknown = event instanceof CustomEvent ? event.detail : undefined
     noteEditorConflictReport(externalChangePath(detail))
   })

@@ -1,7 +1,7 @@
 import { defineFixture } from '../../../../component-fixtures/component-fixture'
 import type { Repo } from '../../../../../../shared/repository/repo-types'
 import type { Worktree } from '../../../../../../shared/worktree/types'
-import { getDefaultSettings } from '../../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../../shared/whale-profiles/constants'
 import { NativeChatComposerWorkspace } from './NativeChatComposerWorkspace'
 import { nativeChatAppearanceStyle } from '../../appearance/native-chat-appearance-style'
 import { useAppStore } from '@/store'
@@ -11,7 +11,7 @@ function workspaceFixture({
   width = 640,
   hostId = 'local',
   folder = false,
-  checkout = 'orca',
+  checkout = 'whale',
   expectedCheckout = checkout,
   isMainWorktree = true,
   openBranchPicker = false,
@@ -33,8 +33,8 @@ function workspaceFixture({
 } = {}) {
   const repo: Repo = {
     id: 'composer-preview',
-    path: '/preview/orca',
-    displayName: 'orca',
+    path: '/preview/whale',
+    displayName: 'whale',
     badgeColor: '',
     addedAt: 1,
     kind: folder ? 'folder' : 'git',
@@ -228,19 +228,19 @@ export const shortBranch = workspaceFixture()
 export const branchNamedWorktree = workspaceFixture({
   branch: 'worktree-branch-name',
   checkout: 'worktree-branch-name',
-  expectedCheckout: 'orca',
+  expectedCheckout: 'whale',
   isMainWorktree: false
 })
 export const branchNamedMainCheckout = workspaceFixture({
   branch: 'main',
   checkout: 'main',
-  expectedCheckout: 'orca',
+  expectedCheckout: 'whale',
   isMainWorktree: true
 })
 export const branchNamedWorktreePicker = workspaceFixture({
   branch: 'worktree-branch-name',
   checkout: 'worktree-branch-name',
-  expectedCheckout: 'orca',
+  expectedCheckout: 'whale',
   isMainWorktree: false,
   openBranchPicker: true
 })

@@ -175,7 +175,7 @@ export function UpdateCard(): React.JSX.Element | null {
       })
   }
   const handleInstallRetry = (): void => requestInstall(installTarget)
-  const errorCard = buildUpdateCardErrorModel(
+  const errWhalerd = buildUpdateCardErrorModel(
     {
       status,
       isLocalBuild,
@@ -246,7 +246,7 @@ export function UpdateCard(): React.JSX.Element | null {
     <UpdateCardStateContent
       status={status}
       changelog={changelog}
-      errorCard={errorCard}
+      errWhalerd={errWhalerd}
       linuxPackageRecovery={linuxPackageRecovery}
       isLocalBuild={isLocalBuild}
       hasStartedDownload={hasStartedDownload.current}

@@ -114,17 +114,17 @@ describe('rich markdown round trip', () => {
         'Switch'
       )
     ).toBe(
-      '<details class="orca-details">\n<summary>Switch ![i](x.png)</summary>\n\nBody\n\n</details>'
+      '<details class="whale-details">\n<summary>Switch ![i](x.png)</summary>\n\nBody\n\n</details>'
     )
   })
 
   it('keeps nested toggle bodies editable rather than inert raw html', () => {
     const markdown = markdownAfterTextReplace(
       [
-        '<details class="orca-details" open>',
+        '<details class="whale-details" open>',
         '<summary>Outer</summary>',
         '',
-        '<details class="orca-details" open>',
+        '<details class="whale-details" open>',
         '<summary>Inner</summary>',
         '',
         'Body',

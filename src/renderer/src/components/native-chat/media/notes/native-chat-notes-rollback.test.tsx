@@ -167,7 +167,7 @@ it('rollback on a whitespace-only draft with editor chip insertion keeps both wh
       updateNativeChatComposerDraft(
         A,
         {
-          text: '   [Image](orca-image:marked) ',
+          text: '   [Image](whale-image:marked) ',
           document: {
             type: 'doc',
             content: [

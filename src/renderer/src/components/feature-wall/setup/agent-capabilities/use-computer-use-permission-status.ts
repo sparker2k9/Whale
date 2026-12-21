@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-export const COMPUTER_USE_PERMISSION_REFRESH_EVENT = 'orca:refresh-computer-use-permissions'
+export const COMPUTER_USE_PERMISSION_REFRESH_EVENT = 'whale:refresh-computer-use-permissions'
 
 export type ComputerUsePermissionSetupStatus = {
   ready: boolean

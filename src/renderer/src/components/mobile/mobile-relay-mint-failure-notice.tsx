@@ -5,7 +5,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import type { MobileRelayMintFailure } from '../../../../shared/remote-runtime/relay/mobile-relay-mint-failure'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { cn } from '@/lib/class-names'
-import { OrcaSignInButton, OrcaSignInWaitNotice } from '../orca-profiles/OrcaSignInProgress'
+import { WhaleSignInButton, WhaleSignInWaitNotice } from '../whale-profiles/WhaleSignInProgress'
 import { relayClockSkewMessage } from './relay-clock-skew-message'
 import { relaySignInPrompt } from './relay-sign-in-prompt'
 
@@ -27,9 +27,10 @@ export function MobileRelayMintFailureNotice({
   busy?: boolean
 }): React.JSX.Element {
   const t = useTranslate()
-  const authStatus = useAppStoreKey('orcaProfileAuthStatus')
-  const browserWaiting = useAppStoreKey('orcaProfileSignInProgress', (orcaProfileSignInProgress) =>
-    Boolean(orcaProfileSignInProgress?.link)
+  const authStatus = useAppStoreKey('whaleProfileAuthStatus')
+  const browserWaiting = useAppStoreKey(
+    'whaleProfileSignInProgress',
+    (whaleProfileSignInProgress) => Boolean(whaleProfileSignInProgress?.link)
   )
   const providerMissing = failure.stage === 'provider_missing'
   // Why: a signed-out Relay fails every mint; "retry or use LAN" hides the one action that works.
@@ -48,26 +49,29 @@ export function MobileRelayMintFailureNotice({
   }, [busy])
   const visibleBusy = busy && showBusyFeedback
   const title = visibleBusy
-    ? t('auto.components.mobile.MobileRelayMintFailureNotice.retryingTitle', 'Retrying Orca Relay…')
+    ? t(
+        'auto.components.mobile.MobileRelayMintFailureNotice.retryingTitle',
+        'Retrying Whale Relay…'
+      )
     : providerMissing
       ? t(
           'auto.components.mobile.MobileRelayMintFailureNotice.unavailableTitle',
-          'Orca Relay isn’t available on this desktop.'
+          'Whale Relay isn’t available on this desktop.'
         )
       : signInPrompt === 'expired'
         ? t(
             'auto.components.mobile.MobileRelayMintFailureNotice.reconnectTitle',
-            'Your Orca account session expired.'
+            'Your Whale account session expired.'
           )
         : signInPrompt === 'sign-in'
           ? t(
               'auto.components.mobile.MobileRelayMintFailureNotice.signInTitle',
-              'Orca Relay needs an Orca account.'
+              'Whale Relay needs an Whale account.'
             )
           : notEntitled
             ? t(
                 'auto.components.mobile.MobileRelayMintFailureNotice.notEntitledTitle',
-                'Orca Relay isn’t included with this Orca account.'
+                'Whale Relay isn’t included with this Whale account.'
               )
             : t(
                 'auto.components.mobile.MobileRelayMintFailureNotice.title',
@@ -86,12 +90,12 @@ export function MobileRelayMintFailureNotice({
       : signInPrompt === 'expired'
         ? t(
             'auto.components.mobile.MobileRelayMintFailureNotice.reconnectBody',
-            'Sign in again to use Orca Relay, or use LAN to pair over Tailscale or the same Wi‑Fi.'
+            'Sign in again to use Whale Relay, or use LAN to pair over Tailscale or the same Wi‑Fi.'
           )
         : signInPrompt === 'sign-in'
           ? t(
               'auto.components.mobile.MobileRelayMintFailureNotice.signInBody',
-              'Sign in under Settings > Orca Account to use Orca Relay, or use LAN to pair over Tailscale or the same Wi‑Fi.'
+              'Sign in under Settings > Whale Account to use Whale Relay, or use LAN to pair over Tailscale or the same Wi‑Fi.'
             )
           : notEntitled
             ? t(
@@ -101,14 +105,14 @@ export function MobileRelayMintFailureNotice({
             : failure.code === 'relay_rate_limited'
               ? t(
                   'auto.components.mobile.MobileRelayMintFailureNotice.rateLimitedBody',
-                  'Orca Relay is busy. Wait a minute and retry, or use LAN to pair over Tailscale or the same Wi‑Fi.'
+                  'Whale Relay is busy. Wait a minute and retry, or use LAN to pair over Tailscale or the same Wi‑Fi.'
                 )
               : failure.code === 'relay_clock_skew' && failure.clockOffsetMs !== undefined
                 ? relayClockSkewMessage(failure.clockOffsetMs, t)
                 : failure.code === 'relay_tls_untrusted'
                   ? t(
                       'auto.components.mobile.MobileRelayMintFailureNotice.certificateBody',
-                      'Orca couldn’t verify the server’s certificate. Try another network or use LAN to pair over Tailscale or the same Wi‑Fi.'
+                      'Whale couldn’t verify the server’s certificate. Try another network or use LAN to pair over Tailscale or the same Wi‑Fi.'
                     )
                   : t(
                       'auto.components.mobile.MobileRelayMintFailureNotice.body',
@@ -141,7 +145,7 @@ export function MobileRelayMintFailureNotice({
         </p>
         <div className="flex flex-wrap gap-2">
           {canSignIn ? (
-            <OrcaSignInButton size={compact ? 'xs' : 'sm'} onConnected={onRetry} disabled={busy}>
+            <WhaleSignInButton size={compact ? 'xs' : 'sm'} onConnected={onRetry} disabled={busy}>
               {signInPrompt === 'expired'
                 ? t(
                     'auto.components.settings.MobilePairingConnectionOptions.signInAgain',
@@ -151,7 +155,7 @@ export function MobileRelayMintFailureNotice({
                     'auto.components.settings.MobilePairingConnectionOptions.signIn',
                     'Sign in for Relay'
                   )}
-            </OrcaSignInButton>
+            </WhaleSignInButton>
           ) : null}
           <Button
             type="button"
@@ -188,7 +192,7 @@ export function MobileRelayMintFailureNotice({
             )}
           </Button>
         </div>
-        {canSignIn && browserWaiting ? <OrcaSignInWaitNotice /> : null}
+        {canSignIn && browserWaiting ? <WhaleSignInWaitNotice /> : null}
       </div>
     </div>
   )

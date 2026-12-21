@@ -1,8 +1,8 @@
 import { useCallback, useEffect } from 'react'
 import { usePluginViewCaptureStore } from '@/store/plugins/capture/plugin-view-capture'
 
-/** What `orca plugin shot --editor` waits on, per open file: the frame's load and its document. */
-export type PluginEditorCaptureStatus = {
+/** What `whale plugin shot --editor` waits on, per open file: the frame's load and its document. */
+export type PluginEditWhaleptureStatus = {
   frame: 'loading' | 'ready' | 'error' | 'unresponsive'
   /** The isolated guest's URL, so main captures that guest; null for an in-page frame. */
   guestUrl: string | null
@@ -12,10 +12,10 @@ export type PluginEditorCaptureStatus = {
   subscribed: boolean
 }
 
-const statuses = new Map<string, PluginEditorCaptureStatus>()
+const statuses = new Map<string, PluginEditWhaleptureStatus>()
 const listeners = new Set<() => void>()
 
-function update(fileId: string, patch: Partial<PluginEditorCaptureStatus>): void {
+function update(fileId: string, patch: Partial<PluginEditWhaleptureStatus>): void {
   const current = statuses.get(fileId) ?? {
     frame: 'loading',
     guestUrl: null,
@@ -27,19 +27,19 @@ function update(fileId: string, patch: Partial<PluginEditorCaptureStatus>): void
   listeners.forEach((listener) => listener())
 }
 
-export function pluginEditorCaptureStatus(fileId: string): PluginEditorCaptureStatus | null {
+export function pluginEditWhaleptureStatus(fileId: string): PluginEditWhaleptureStatus | null {
   return statuses.get(fileId) ?? null
 }
 
-export function subscribePluginEditorCapture(listener: () => void): () => void {
+export function subscribePluginEditWhalepture(listener: () => void): () => void {
   listeners.add(listener)
   return () => listeners.delete(listener)
 }
 
 /** Reports one editor frame's state while it is mounted; returns the host's progress callback. */
-export function usePluginEditorCaptureReport(
+export function usePluginEditWhaleptureReport(
   fileId: string | undefined,
-  frame: PluginEditorCaptureStatus['frame'],
+  frame: PluginEditWhaleptureStatus['frame'],
   guestUrl: string | null,
   frameKey: string | null
 ): (step: 'delivered' | 'subscribed') => void {
@@ -69,7 +69,7 @@ export function usePluginEditorCaptureReport(
 
 /** What a running `plugin shot --editor` asks of this file's frame: a fresh load (so the errors it
  *  reports are this load's) and, with --width/--height, its size for the capture only. */
-export function usePluginEditorCaptureView(fileId: string | undefined): {
+export function usePluginEditWhaleptureView(fileId: string | undefined): {
   captureLoad: number
   captureSize: { width: number; height: number } | null
 } {

@@ -6,12 +6,12 @@ import { createRichMarkdownExtensions } from '../schema/rich-markdown-extensions
 import { createRichMarkdownEditorCodec } from '../document/rich-markdown-source-transport'
 
 const HEADING_TOGGLES = [
-  '<details class="orca-details" data-orca-toggle="heading-2">',
+  '<details class="whale-details" data-whale-toggle="heading-2">',
   '<summary>Outer section</summary>',
   '',
   'Outer body.',
   '',
-  '<details class="orca-details" data-orca-toggle="heading-3">',
+  '<details class="whale-details" data-whale-toggle="heading-3">',
   '<summary>Inner section</summary>',
   '',
   'Inner body.',
@@ -45,7 +45,7 @@ function mountEditor(markdown: string): { editor: Editor; root: HTMLElement } {
 
 function renderedToggleVariants(root: HTMLElement): (string | null)[] {
   return [...root.querySelectorAll('[data-type="details"]')].map((element) =>
-    element.getAttribute('data-orca-toggle')
+    element.getAttribute('data-whale-toggle')
   )
 }
 
@@ -63,13 +63,13 @@ function clickToggle(root: HTMLElement, index: number): void {
 
 describe('rich markdown details node view', () => {
   it('keeps the heading variant when a toggle is opened or closed', () => {
-    // Upstream's toggle rewrites the node with only `open`, which dropped data-orca-toggle on save.
+    // Upstream's toggle rewrites the node with only `open`, which dropped data-whale-toggle on save.
     const { editor, root } = mountEditor(HEADING_TOGGLES)
 
     const outer = root.querySelector('[data-type="details"]')
     clickToggle(root, 0)
     expect(editor.getMarkdown()).toContain(
-      '<details class="orca-details" data-orca-toggle="heading-2" open>'
+      '<details class="whale-details" data-whale-toggle="heading-2" open>'
     )
     expect(outer?.classList.contains('is-open')).toBe(true)
 
@@ -81,7 +81,7 @@ describe('rich markdown details node view', () => {
 
   it('updates heading sizes when reloaded content changes only the variant', () => {
     const { editor, root } = mountEditor(HEADING_TOGGLES)
-    const withoutVariants = HEADING_TOGGLES.replace(/ data-orca-toggle="heading-\d"/g, '')
+    const withoutVariants = HEADING_TOGGLES.replace(/ data-whale-toggle="heading-\d"/g, '')
 
     reloadContent(editor, withoutVariants)
 
@@ -93,8 +93,8 @@ describe('rich markdown details node view', () => {
     // Upstream opens a newly created view on a timer, so flush timers after mount and reload.
     vi.useFakeTimers()
     const openToggle = HEADING_TOGGLES.replace(
-      'data-orca-toggle="heading-2">',
-      'data-orca-toggle="heading-2" open>'
+      'data-whale-toggle="heading-2">',
+      'data-whale-toggle="heading-2" open>'
     )
     const { editor, root } = mountEditor(openToggle)
     vi.runAllTimers()
@@ -103,7 +103,7 @@ describe('rich markdown details node view', () => {
     expect(outer?.classList.contains('is-open')).toBe(true)
     expect(outerContent?.hasAttribute('hidden')).toBe(false)
 
-    reloadContent(editor, openToggle.replace('data-orca-toggle="heading-2" ', ''))
+    reloadContent(editor, openToggle.replace('data-whale-toggle="heading-2" ', ''))
     vi.runAllTimers()
 
     const reloadedOuter = root.querySelector('[data-type="details"]')

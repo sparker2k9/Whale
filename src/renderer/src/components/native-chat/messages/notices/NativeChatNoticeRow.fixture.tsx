@@ -176,7 +176,7 @@ function AccountSwitchNote({ notice }: { notice: AgentAccountSwitchNotice }): Re
     tone: 'notice',
     presentation: AGENT_SESSION_TURN_NOTICE_PRESENTATION,
     providerFrame: {
-      provider: 'orca',
+      provider: 'whale',
       kind: AGENT_ACCOUNT_SWITCH_FRAME_KIND,
       payload: { head, byteLength: head.length, digest: 'synthetic', truncated: false }
     }
@@ -222,7 +222,7 @@ export const permissionNextMessage = defineFixture({
       tone: 'notice',
       presentation: AGENT_SESSION_TURN_NOTICE_PRESENTATION,
       providerFrame: {
-        provider: 'orca',
+        provider: 'whale',
         kind: AGENT_PERMISSION_NEXT_MESSAGE_FRAME_KIND,
         payload: { head, byteLength: head.length, digest: 'synthetic', truncated: false }
       }

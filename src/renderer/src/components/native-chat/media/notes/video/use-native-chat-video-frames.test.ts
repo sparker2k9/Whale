@@ -99,7 +99,7 @@ function setup({
   // HAVE_ENOUGH_DATA: decoded and playable.
   let readyState = 4
   Object.defineProperty(video, 'readyState', { get: () => readyState })
-  let currentSrc = 'orca-media://grant/demo.mp4'
+  let currentSrc = 'whale-media://grant/demo.mp4'
   Object.defineProperty(video, 'currentSrc', { get: () => currentSrc })
   const waiting = new Map<number, VideoFrameRequestCallback>()
   let handles = 0
@@ -497,7 +497,7 @@ it('keeps no capture when the video moved, played, emptied or changed file while
   await expect(hook.result.current.frame(1)).rejects.toThrow('not held')
   // Another file loaded into the element mid-read: its picture isn't this video's frame.
   video.currentTime = 3
-  readThen(() => swapSource('orca-media://grant/other.mp4'))
+  readThen(() => swapSource('whale-media://grant/other.mp4'))
   expect(await captureAt(hook, video)).toEqual({ result: 'failed' })
   await expect(hook.result.current.frame(3)).rejects.toThrow('not held')
   video.currentTime = 1
@@ -506,7 +506,7 @@ it('keeps no capture when the video moved, played, emptied or changed file while
   await expect(hook.result.current.frame(1)).rejects.toThrow('not held')
   // Paused on its own file again, the next capture is held, drawn from its own picture.
   pause()
-  swapSource('orca-media://grant/demo.mp4')
+  swapSource('whale-media://grant/demo.mp4')
   video.currentTime = 5
   expect(await captureAt(hook, video)).toEqual(held(5))
   expect(await drawnFrom(hook, 5)).toBe(5)

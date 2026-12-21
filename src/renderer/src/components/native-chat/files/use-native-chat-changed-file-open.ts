@@ -26,7 +26,7 @@ export function useNativeChatChangedFileOpen(
     return null
   }
   const label = changedFileOpenLabel(
-    page && canShowPage(absolutePath) ? 'orca-browser' : 'editor',
+    page && canShowPage(absolutePath) ? 'whale-browser' : 'editor',
     t
   )
   return {

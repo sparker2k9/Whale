@@ -114,7 +114,7 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
       disabled ||
       (structuredTransport?.runtime === 'remote' && structuredTransport.sessionPending === true)
 
-    const { picker, orcaCommands, sideChat, sideChatOpening, sideChatSent } =
+    const { picker, whaleCommands, sideChat, sideChatOpening, sideChatSent } =
       useNativeChatComposerCommandPicker({
         mode: editSession ? 'edit' : launchPrompt || pending ? 'launch' : undefined,
         agent,
@@ -273,7 +273,7 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
       sendPty,
       sendStructured,
       submitEmpty: launchPrompt?.onEmptySubmit,
-      orcaCommands: pending || launchPrompt ? undefined : orcaCommands,
+      whaleCommands: pending || launchPrompt ? undefined : whaleCommands,
       setDraft,
       setCaret
     })
@@ -289,7 +289,7 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
       editSession,
       isWorking,
       canStop: hasPty && onStop !== undefined,
-      orcaCommand: submission.orcaCommand,
+      whaleCommand: submission.whaleCommand,
       goalMode: goalMode.active,
       ...mentions.sendHold,
       sideChatOpening: !pending && !launchPrompt && sideChatOpening(draft),
@@ -339,7 +339,7 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
       completePickerItem: editSession ? chooseEditItem : goalMode.interceptPick(completeItem),
       dispatchPickerCommand: editSession
         ? chooseEditItem
-        : goalMode.interceptPick(orcaCommands.interceptPick(dispatchPickerCommand)),
+        : goalMode.interceptPick(whaleCommands.interceptPick(dispatchPickerCommand)),
       dismissPicker: picker.dismiss,
       interrupt: editSession?.cancel ?? (escapeStops ? interrupt : undefined),
       send: sendDraft,
@@ -358,7 +358,7 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
       setDraft,
       setCaret,
       setActiveSuggestion,
-      handleDraftOrCaretChange: picker.handleDraftOrCaretChange,
+      handleDraftWhaleretChange: picker.handleDraftWhaleretChange,
       flushDraftAppends,
       flushPendingAttachments: attachments.flushPendingAttachments
     })
@@ -401,7 +401,7 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
             onKeyDown={handleKeyDown}
             onPaste={handlePasteEvent}
             pickerListboxId={picker.listboxId}
-            onChoosePickerItem={goalMode.interceptPick(orcaCommands.interceptPick(completeItem))}
+            onChoosePickerItem={goalMode.interceptPick(whaleCommands.interceptPick(completeItem))}
             goalMode={goalMode}
             onRetrySkills={picker.retrySkills}
             onChooseMentionFile={mentions.chooseMention}

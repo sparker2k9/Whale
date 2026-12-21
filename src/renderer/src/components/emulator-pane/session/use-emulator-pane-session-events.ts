@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import type { EmulatorPaneSession, SimulatorDeviceRow } from './emulator-pane-types'
 
 /** The pane's own Shut down, or main's word that a CLI shutdown or kill ended the session. */
-export const EMULATOR_SESSION_ENDED_EVENT = 'orca:emulator-session-ended'
+export const EMULATOR_SESSION_ENDED_EVENT = 'whale:emulator-session-ended'
 
 function readEventDetailField(ev: Event, key: string): unknown {
   const detail: unknown = ev instanceof CustomEvent ? ev.detail : undefined
@@ -37,8 +37,8 @@ export function useEmulatorPaneSessionEvents({
       applySession(detail.info, true)
       void refreshDevices(detail.info.deviceUdid || detail.info.device)
     }
-    window.addEventListener('orca:emulator-auto-attach', onAuto)
-    return () => window.removeEventListener('orca:emulator-auto-attach', onAuto)
+    window.addEventListener('whale:emulator-auto-attach', onAuto)
+    return () => window.removeEventListener('whale:emulator-auto-attach', onAuto)
   }, [applySession, refreshDevices, worktreeId])
 
   useEffect(() => {

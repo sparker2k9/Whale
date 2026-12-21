@@ -32,7 +32,7 @@ export const snippet = defineFixture({
 })
 
 const longPath =
-  "Error: Cannot find module '/Users/someone/Documents/projects/orca/centralized-notification/out/cli/index.js'\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1145:15)"
+  "Error: Cannot find module '/Users/someone/Documents/projects/whale/centralized-notification/out/cli/index.js'\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1145:15)"
 const unlabeled = (code: string) => (
   <div className="native-chat-appearance bg-background p-4">
     <NativeChatCodeBlock>{code}</NativeChatCodeBlock>

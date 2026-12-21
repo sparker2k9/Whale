@@ -15,9 +15,9 @@ import {
 } from '@/components/bots/bot-host-twins.test-fixture'
 import type { AgentMessageSender } from '../../../../../../shared/agent-session/journal/agent-session-message-source'
 import {
-  createOrcaSessionId,
-  formatOrcaSessionAddress
-} from '../../../../../../shared/agent-session/identity/orca-session-address'
+  createWhaleSessionId,
+  formatWhaleSessionAddress
+} from '../../../../../../shared/agent-session/identity/whale-session-address'
 import {
   useAgentMessageSenderBot,
   useAgentMessageSenderName
@@ -25,7 +25,7 @@ import {
 
 const HOME = 'folder:home'
 const TARGET = { kind: 'environment', environmentId: 'env-1' } as const
-const WORKER = createOrcaSessionId(() => '11111111-1111-4111-8111-111111111111')
+const WORKER = createWhaleSessionId(() => '11111111-1111-4111-8111-111111111111')
 
 const workerTab = makeUnifiedTab({
   id: 'worker-tab',
@@ -37,7 +37,11 @@ const workerTab = makeUnifiedTab({
 })
 
 const sender: AgentMessageSender = {
-  party: { address: formatOrcaSessionAddress(WORKER), terminalHandle: null, orcaSessionId: WORKER },
+  party: {
+    address: formatWhaleSessionAddress(WORKER),
+    terminalHandle: null,
+    whaleSessionId: WORKER
+  },
   name: 'Saved Bot',
   bot: true
 }
@@ -113,7 +117,7 @@ it('resolves a cross-machine bot sender from the paired host catalog without sub
   })
 
   const crossHostSender: AgentMessageSender = {
-    party: { address: 'bot:moved on Studio Mac', terminalHandle: null, orcaSessionId: null },
+    party: { address: 'bot:moved on Studio Mac', terminalHandle: null, whaleSessionId: null },
     name: 'Bot',
     bot: true,
     botId: movedBot.id,
@@ -183,7 +187,7 @@ it('resolves a cross-machine bot sender from the paired host catalog without sub
   // Non-bot rows must not subscribe to the bot catalog at all.
   const subscribeSpy = vi.spyOn(botCatalogSnapshot, 'subscribeToBotChanges')
   const plainSender: AgentMessageSender = {
-    party: { address: 'term_1 on Studio Mac', terminalHandle: null, orcaSessionId: null },
+    party: { address: 'term_1 on Studio Mac', terminalHandle: null, whaleSessionId: null },
     name: 'Worker',
     host: 'Studio Mac'
   }
@@ -192,20 +196,20 @@ it('resolves a cross-machine bot sender from the paired host catalog without sub
   expect(subscribeSpy).not.toHaveBeenCalled()
 })
 
-it('maps internal orca:* system sender addresses to plain labels locally and across paired hosts', () => {
+it('maps internal whale:* system sender addresses to plain labels locally and across paired hosts', () => {
   const cases = [
-    ['orca:automations', 'Automations'],
-    ['orca:items', 'Items'],
-    ['orca:background-tasks', 'Background tasks'],
-    ['orca:side-chat', 'Side chat']
+    ['whale:automations', 'Automations'],
+    ['whale:items', 'Items'],
+    ['whale:background-tasks', 'Background tasks'],
+    ['whale:side-chat', 'Side chat']
   ] as const
   for (const [address, expected] of cases) {
     const localSender: AgentMessageSender = {
-      party: { address, terminalHandle: null, orcaSessionId: null },
+      party: { address, terminalHandle: null, whaleSessionId: null },
       name: null
     }
     const pairedSender: AgentMessageSender = {
-      party: { address: `${address} on Studio Mac`, terminalHandle: null, orcaSessionId: null },
+      party: { address: `${address} on Studio Mac`, terminalHandle: null, whaleSessionId: null },
       name: null
     }
     expect(renderHook(() => useAgentMessageSenderName(localSender, HOME)).result.current).toBe(
@@ -218,14 +222,14 @@ it('maps internal orca:* system sender addresses to plain labels locally and acr
 })
 
 it('resolves a same-host bot from closed side chats via shared fallback and fails closed on duplicates', () => {
-  const closedSession = createOrcaSessionId(() => '22222222-2222-4222-8222-222222222222')
+  const closedSession = createWhaleSessionId(() => '22222222-2222-4222-8222-222222222222')
   const twin = { ...movedBot, id: 'moved-2', folderWorkspaceId: 'home-2' }
   listTwinBots([movedBot])
   const closedSender: AgentMessageSender = {
     party: {
-      address: formatOrcaSessionAddress(closedSession),
+      address: formatWhaleSessionAddress(closedSession),
       terminalHandle: null,
-      orcaSessionId: closedSession
+      whaleSessionId: closedSession
     },
     name: movedBot.name,
     bot: true
@@ -272,7 +276,7 @@ it('requires local session evidence before taking a live bot name or avatar', ()
       bot: useAgentMessageSenderBot(value, HOME, TARGET, dispatchId),
       name: useAgentMessageSenderName(value, HOME, TARGET, dispatchId)
     })).result.current
-  const peer = { ...sender, party: { ...sender.party, orcaSessionId: null } }
+  const peer = { ...sender, party: { ...sender.party, whaleSessionId: null } }
   for (const value of [
     peer,
     { ...peer, teammate: true } as const,
@@ -282,9 +286,12 @@ it('requires local session evidence before taking a live bot name or avatar', ()
   }
   expect(resolve({ ...sender, bot: undefined }).bot).toBe(movedBot)
   expect(resolve({ ...peer, bot: undefined }, 'missing').bot).toBeNull()
-  const start = (id: string, orcaSessionId: typeof WORKER | null) =>
+  const start = (id: string, whaleSessionId: typeof WORKER | null) =>
     resolve(
-      { name: 'Worker', party: { address: `dispatch:${id}`, terminalHandle: null, orcaSessionId } },
+      {
+        name: 'Worker',
+        party: { address: `dispatch:${id}`, terminalHandle: null, whaleSessionId }
+      },
       id
     )
   expect(start('terminal', null).bot).toBeNull()
@@ -320,7 +327,7 @@ it('excludes the receiving host even when a peer label names an attached chat', 
   )
   const peer = {
     ...sender,
-    party: { ...sender.party, orcaSessionId: null },
+    party: { ...sender.party, whaleSessionId: null },
     botId: localBackupBot.id
   }
   const { result } = renderHook(() => useAgentMessageSenderBot(peer, HOME, { kind: 'local' }))

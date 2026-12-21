@@ -72,7 +72,7 @@ async function fetchImageBlob(src: string): Promise<Blob | null> {
   }
 }
 
-async function readOrcaMediaBlob(src: string): Promise<Blob> {
+async function readWhaleMediaBlob(src: string): Promise<Blob> {
   const chunks: Uint8Array<ArrayBuffer>[] = []
   let total = 0
   for (;;) {
@@ -104,9 +104,9 @@ export async function imageClipboardPngDataUrl(
   size: PanZoomSize,
   background: string | null
 ): Promise<string> {
-  // orca-media has no fetch/CORS privileges, so canvas draw taints it; read grant bytes over IPC.
+  // whale-media has no fetch/CORS privileges, so canvas draw taints it; read grant bytes over IPC.
   if (src.toLowerCase().startsWith(`${MEDIA_PREVIEW_SCHEME}://`)) {
-    const blob = await readOrcaMediaBlob(src)
+    const blob = await readWhaleMediaBlob(src)
     return `data:image/png;base64,${await blobToBase64(await convertImageBlobToPng(blob))}`
   }
   const blob = await fetchImageBlob(src)

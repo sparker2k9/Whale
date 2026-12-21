@@ -25,8 +25,8 @@ import { registerEditorFrameFlush } from '../save/flush/editor-pending-flush'
 import { useCustomEditorReloadFlush } from './use-custom-editor-reload-flush'
 import { PluginEditorNeedsDesktopNotice } from './PluginEditorNeedsDesktopNotice'
 import {
-  usePluginEditorCaptureReport,
-  usePluginEditorCaptureView
+  usePluginEditWhaleptureReport,
+  usePluginEditWhaleptureView
 } from './plugin-editor-capture-status'
 import { createCustomEditorHost } from './plugin-custom-editor-host'
 import type {
@@ -156,7 +156,7 @@ export default function PluginCustomEditorFrame({
   }, [isBinary])
 
   const entry = useCustomEditorReloadFlush(liveEntry, host.flush)
-  const { captureLoad, captureSize } = usePluginEditorCaptureView(fileId)
+  const { captureLoad, captureSize } = usePluginEditWhaleptureView(fileId)
   const frameKey =
     entry.status === 'ready' ? `${editor.key}:${entry.revision}:${captureLoad}` : null
   const guest = usablePluginFrameGuest(entry.status === 'ready' ? entry.guest : undefined)
@@ -167,7 +167,7 @@ export default function PluginCustomEditorFrame({
     [entryHtml]
   )
 
-  const reportProgress = usePluginEditorCaptureReport(
+  const reportProgress = usePluginEditWhaleptureReport(
     fileId,
     entry.status,
     guest?.url ?? null,
@@ -290,7 +290,7 @@ export default function PluginCustomEditorFrame({
               )
             : t(
                 'auto.components.editor.PluginCustomEditorFrame.editsHeld',
-                '{{value0}} is sending changes too quickly; Orca applies the latest one shortly.',
+                '{{value0}} is sending changes too quickly; Whale applies the latest one shortly.',
                 { value0: editor.title }
               )}
         </div>

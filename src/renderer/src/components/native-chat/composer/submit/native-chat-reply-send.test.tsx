@@ -576,7 +576,7 @@ describe('sent replies keep no record of the message they answered', () => {
       await send('Why blue? ')
     })
     const sent = vi.mocked(transport.send).mock.calls[0]![0]
-    expect(storedKeys().filter((key) => key.startsWith('orca.nativeChat.reply'))).toEqual([])
+    expect(storedKeys().filter((key) => key.startsWith('whale.nativeChat.reply'))).toEqual([])
     expect(nativeChatReplyTargetFromSentText(sent).target).toMatchObject({
       messageId: '',
       excerpt: target.excerpt
@@ -615,6 +615,6 @@ describe('sent replies keep no record of the message they answered', () => {
       result.current()
     })
     expect(readNativeChatReplyTarget('pane:unsent')?.messageId).toBe('m-original')
-    expect(storedKeys().filter((key) => key.startsWith('orca.nativeChat.reply'))).toEqual([])
+    expect(storedKeys().filter((key) => key.startsWith('whale.nativeChat.reply'))).toEqual([])
   })
 })

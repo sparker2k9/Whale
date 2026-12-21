@@ -263,7 +263,7 @@ it('quotes the name the image was stored under when the host names it itself', a
   // A host that predates names saves the image under its own.
   attachGeneratedImage.mockImplementation(async () => {
     appendToNativeChatComposerDraft(SCOPE, {
-      images: [{ id: 'chip-x', path: '/orca-paste-7.png' }]
+      images: [{ id: 'chip-x', path: '/whale-paste-7.png' }]
     })
     insertImageReferences(SCOPE, null, ['chip-x'])
     return 'chip-x'
@@ -275,7 +275,7 @@ it('quotes the name the image was stored under when the host names it itself', a
     frame
   })
   const { text } = readNativeChatComposerDraft(SCOPE)
-  expect(text).toContain('At 0:01 (orca-paste-7.png):\n1. first')
+  expect(text).toContain('At 0:01 (whale-paste-7.png):\n1. first')
   // Numbering still goes on after it.
   expect(nativeChatSentNotesNumberMax(text)).toBe(1)
 })

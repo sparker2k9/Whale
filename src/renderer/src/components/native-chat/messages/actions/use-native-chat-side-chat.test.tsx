@@ -124,7 +124,7 @@ function sendButtonFor(draft: string, sideChatOpening: boolean, sideChatSent = s
     editSession: undefined,
     isWorking: true,
     canStop: true,
-    orcaCommand: true,
+    whaleCommand: true,
     sideChatOpening,
     sideChatSent
   })
@@ -396,7 +396,7 @@ it('persists quote-prefixed skill origin across separator edits and restart, and
 
   // 2b. Paste-projected draft text still resolves persisted skill origin for classification.
   const pasteId = '11111111-1111-4111-8111-111111111111'
-  const withPaste = `/btw [Pasted text](orca-paste:${pasteId})`
+  const withPaste = `/btw [Pasted text](whale-paste:${pasteId})`
   const pastedTextFiles = { [pasteId]: '/tmp/paste.txt' }
   updateNativeChatComposerDraft(
     scope,

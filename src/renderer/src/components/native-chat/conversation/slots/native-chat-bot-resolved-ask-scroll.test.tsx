@@ -32,7 +32,7 @@ const mail = (id: string, sender = 'Quill'): NativeChatMessage => ({
     kind: 'agent',
     senders: [
       {
-        party: { address: `term_${id}`, terminalHandle: `term_${id}`, orcaSessionId: null },
+        party: { address: `term_${id}`, terminalHandle: `term_${id}`, whaleSessionId: null },
         name: sender,
         relation: 'worker'
       }

@@ -23,7 +23,7 @@ const originalApi = window.api
 const originalAgent = navigator.userAgent
 const WSL_HOST = {
   id: 'wsl-ubuntu',
-  orcadDeployment: { kind: 'wsl' as const, distro: 'Ubuntu', localPort: 7000, remotePort: 7001 }
+  whaledDeployment: { kind: 'wsl' as const, distro: 'Ubuntu', localPort: 7000, remotePort: 7001 }
 }
 const source = {
   target: { kind: 'environment' as const, environmentId: 'wsl-ubuntu' },
@@ -40,7 +40,7 @@ beforeEach(() => {
   openFilePath.mockClear()
   statRemoteRuntimeFile.mockReset()
   toastError.mockReset()
-  setUserAgent('Mozilla/5.0 (Windows NT 10.0; Win64; x64) Orca')
+  setUserAgent('Mozilla/5.0 (Windows NT 10.0; Win64; x64) Whale')
   registerWindowsPathAccessEnvironments(() => [WSL_HOST])
   Object.defineProperty(window, 'api', {
     value: { ...originalApi, shell: { ...originalApi?.shell, openFilePath } },
@@ -72,7 +72,7 @@ it('refuses before the share is touched when the stopped host cannot answer (E9)
   fireEvent.click(screen.getByRole('button', { name: 'Open with default app' }))
   await waitFor(() =>
     expect(toastError).toHaveBeenCalledWith("Failed to open 'report.pdf'.", {
-      description: "Orca couldn't check whether Ubuntu is running",
+      description: "Whale couldn't check whether Ubuntu is running",
       action: undefined
     })
   )

@@ -2,7 +2,7 @@ import type { NodeViewRenderer } from '@tiptap/core'
 import { parseToggleHeadingVariant } from './details-markdown-html'
 
 /** Upstream's details node view with the toggle's heading variant kept in sync. */
-export function wrapOrcaDetailsNodeView(createParentView: NodeViewRenderer): NodeViewRenderer {
+export function wrapwhaledetailsNodeView(createParentView: NodeViewRenderer): NodeViewRenderer {
   return (props) => {
     const view = createParentView(props)
     const { dom } = view
@@ -19,9 +19,9 @@ export function wrapOrcaDetailsNodeView(createParentView: NodeViewRenderer): Nod
         }
         const variant = parseToggleHeadingVariant(node.attrs.variant)
         if (variant) {
-          dom.setAttribute('data-orca-toggle', variant)
+          dom.setAttribute('data-whale-toggle', variant)
         } else {
-          dom.removeAttribute('data-orca-toggle')
+          dom.removeAttribute('data-whale-toggle')
         }
         return true
       }

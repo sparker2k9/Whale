@@ -40,7 +40,7 @@ import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { nativeChatImageNumberLabel } from '../../composer/editor/NativeChatImageReferencePill'
 
 // Named annotations keep their filename and put the paste ID on the parent folder.
-const NAMED_PASTE_FOLDER = /^orca-paste-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
+const NAMED_PASTE_FOLDER = /^whale-paste-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
 
 type Props = {
   attachment: NativeChatComposerImageAttachment

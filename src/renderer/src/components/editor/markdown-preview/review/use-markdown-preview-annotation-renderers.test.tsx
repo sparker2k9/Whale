@@ -100,7 +100,7 @@ describe('useMarkdownPreviewAnnotationRenderers composer quote', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Add note' }))
 
     expect(screen.getByText('Selected text')).not.toBeNull()
-    expect(container.querySelector('.orca-diff-comment-quote-text')?.textContent).toBe(
+    expect(container.querySelector('.whale-diff-comment-quote-text')?.textContent).toBe(
       'Second sentence.'
     )
 
@@ -127,7 +127,7 @@ describe('useMarkdownPreviewAnnotationRenderers composer quote', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Add note' }))
 
-    expect(container.querySelector('.orca-diff-comment-quote-text')?.textContent).toBe(
+    expect(container.querySelector('.whale-diff-comment-quote-text')?.textContent).toBe(
       'Short block fallback.'
     )
   })
@@ -142,7 +142,7 @@ describe('useMarkdownPreviewAnnotationRenderers composer quote', () => {
       />
     )
 
-    expect(container.querySelector('.orca-diff-comment-quote-text')?.textContent).toBe(
+    expect(container.querySelector('.whale-diff-comment-quote-text')?.textContent).toBe(
       'Alpha beta gamma delta epsilon zeta eta theta iota kappa...'
     )
 
@@ -150,7 +150,7 @@ describe('useMarkdownPreviewAnnotationRenderers composer quote', () => {
     expect(container.querySelector('.markdown-annotation-composer')).toBeNull()
 
     fireEvent.click(screen.getByRole('button', { name: 'Add note' }))
-    expect(container.querySelector('.orca-diff-comment-quote-text')?.textContent).toBe(
+    expect(container.querySelector('.whale-diff-comment-quote-text')?.textContent).toBe(
       'Whole block quote'
     )
   })

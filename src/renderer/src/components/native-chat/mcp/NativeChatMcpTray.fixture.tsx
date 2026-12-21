@@ -248,27 +248,27 @@ export const failedLongRussian360 = fixture(
 
 export const underGoal = fixture({ servers: SIGN_IN_SERVERS }, { underGoal: true })
 
-// A host with MCP servers on: Orca's group first, and the link to its settings.
-export const orcaServers = fixture(
+// A host with MCP servers on: Whale's group first, and the link to its settings.
+export const whaleServers = fixture(
   {
     servers: [
       server('claude.ai Notion', 'connected', { source: 'claudeai', toolCount: 77 }),
-      server('Linear', 'connected', { source: 'orca', toolCount: 23 }),
-      server('Sentry', 'needs-auth', { source: 'orca', canSignIn: true }),
-      server('Postgres', 'connected', { source: 'orca', toolCount: 8 }),
-      server('Context7', 'connected', { source: 'orca', toolCount: 2 })
+      server('Linear', 'connected', { source: 'whale', toolCount: 23 }),
+      server('Sentry', 'needs-auth', { source: 'whale', canSignIn: true }),
+      server('Postgres', 'connected', { source: 'whale', toolCount: 8 }),
+      server('Context7', 'connected', { source: 'whale', toolCount: 2 })
     ]
   },
   { manageable: true }
 )
 
 // Before the first message: the servers its next start gets, under the line saying so.
-export const orcaServersAtRest = fixture(
+export const whaleServersAtRest = fixture(
   {
     result: { status: 'not-running' },
     servers: [
-      server('Linear', 'not-started', { source: 'orca', canToggle: false }),
-      server('Sentry', 'needs-auth', { source: 'orca', canToggle: false }),
+      server('Linear', 'not-started', { source: 'whale', canToggle: false }),
+      server('Sentry', 'needs-auth', { source: 'whale', canToggle: false }),
       server('github', 'not-started', { source: 'project', canToggle: false }),
       server('playwright', 'disabled', { source: 'user', canToggle: false })
     ]
@@ -280,8 +280,8 @@ export const orcaServersAtRest = fixture(
 export const unreportedServers = fixture(
   {
     servers: [
-      server('Linear', 'unreported', { source: 'orca', canToggle: false }),
-      server('Context7', 'unreported', { source: 'orca', canToggle: false }),
+      server('Linear', 'unreported', { source: 'whale', canToggle: false }),
+      server('Context7', 'unreported', { source: 'whale', canToggle: false }),
       server('figma', 'unreported', { source: 'user', canToggle: false })
     ]
   },

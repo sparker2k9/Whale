@@ -107,15 +107,15 @@ describe('markdown-preview-document.worker', () => {
     if (settled.ok && settled.value.type === 'blocks') {
       const json = JSON.stringify(settled.value.blocks)
       expect(json).toContain('const answer: number = 42')
-      expect(json).not.toContain('orca-hl')
+      expect(json).not.toContain('whale-hl')
     }
 
     const highlightedResponse = await client.request({ type: 'blocks', indices: [0] })
     expect(highlightedResponse.type).toBe('blocks')
     if (highlightedResponse.type === 'blocks') {
       const json = JSON.stringify(highlightedResponse.blocks)
-      expect(json).toContain('orca-hl')
-      expect(json).toContain('--orca-hl-light:#0000ff;--orca-hl-dark:#569cd6')
+      expect(json).toContain('whale-hl')
+      expect(json).toContain('--whale-hl-light:#0000ff;--whale-hl-dark:#569cd6')
     }
     expect(fetchCalls).toBe(2)
 

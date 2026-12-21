@@ -48,7 +48,7 @@ export function openNativeChatWebLink(
   destination: HttpLinkDestination | undefined,
   openInSourceGroup = false
 ): void {
-  if (destination === 'orca' && !openInSourceGroup && deps.openWebInOwnerWindow?.(url)) {
+  if (destination === 'whale' && !openInSourceGroup && deps.openWebInOwnerWindow?.(url)) {
     beginLinkOpenRequest()
     return
   }
@@ -99,7 +99,7 @@ export function handleNativeChatWebLink(
     ...buildHttpLinkActions(deps.destinations, open, {
       ...deps,
       url,
-      openInSourceGroup: () => openNativeChatWebLink(url, deps, 'orca', true)
+      openInSourceGroup: () => openNativeChatWebLink(url, deps, 'whale', true)
     })
   })
   return true

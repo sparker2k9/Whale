@@ -42,7 +42,7 @@ export function useNativeChatComposerCommandPicker(
     }
 ): {
   picker: NativeChatPickerState
-  orcaCommands: NativeChatResumeCommand
+  whaleCommands: NativeChatResumeCommand
   /** Send opens a `/btw` or `/side` draft as a side chat, so the editor shows it as one. */
   sideChat: boolean
   /** The draft is a side question whose fork is still opening. */
@@ -111,7 +111,7 @@ export function useNativeChatComposerCommandPicker(
   const completeItem = useCallback(
     (item: NativeChatPickerItem) => {
       complete(item)
-      if (item.kind === 'command' && item.orcaOwned && isNativeChatSideChatCommand(item.name)) {
+      if (item.kind === 'command' && item.whaleOwned && isNativeChatSideChatCommand(item.name)) {
         textareaRef.current?.pillSideChatCommand?.()
       }
     },
@@ -134,7 +134,7 @@ export function useNativeChatComposerCommandPicker(
     matchesDraft: resumeMatches,
     interceptPick: resumeIntercept
   } = resume
-  const orcaCommands = useMemo(
+  const whaleCommands = useMemo(
     (): NativeChatResumeCommand => ({
       matchesDraft: (draft) => sideMatches(draft) || resumeMatches(draft),
       consume: (draft) => sideConsume(draft) || resumeConsume(draft),
@@ -144,7 +144,7 @@ export function useNativeChatComposerCommandPicker(
   )
   return {
     picker,
-    orcaCommands,
+    whaleCommands,
     sideChat: mode === undefined && structuredTransport?.sideChat !== undefined,
     sideChatOpening: side.opening,
     sideChatSent: side.sent

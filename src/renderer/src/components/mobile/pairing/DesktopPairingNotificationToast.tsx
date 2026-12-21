@@ -150,7 +150,7 @@ export function DesktopPairingNotificationCard({
         i18n={i18n}
         defaults={t(
           'auto.components.mobile.DesktopPairingNotificationToast.cliBody',
-          'Created from the command line on this computer. Revoke it if you did not run <code>orca pair</code>.'
+          'Created from the command line on this computer. Revoke it if you did not run <code>whale pair</code>.'
         )}
         components={{
           code: (
@@ -173,7 +173,7 @@ export function DesktopPairingNotificationCard({
     ) : notification.source === 'relay' ? (
       t(
         'auto.components.mobile.DesktopPairingNotificationToast.pairedRelayBody',
-        '{{deviceName}} connected via Orca Relay.',
+        '{{deviceName}} connected via Whale Relay.',
         { deviceName }
       )
     ) : notification.source === 'tailnet' ? (

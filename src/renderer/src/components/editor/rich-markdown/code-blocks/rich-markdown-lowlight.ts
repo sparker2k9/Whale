@@ -36,7 +36,7 @@ function highlightBlock(
   for (const span of spans) {
     const to = from + span.text.length
     if (span.style) {
-      decorations.push(Decoration.inline(from, to, { class: 'orca-hl', style: span.style }))
+      decorations.push(Decoration.inline(from, to, { class: 'whale-hl', style: span.style }))
     }
     from = to
   }
@@ -235,7 +235,7 @@ export const RichMarkdownCodeBlockLowlight = CodeBlock.extend<RichMarkdownCodeBl
     }
   },
   addKeyboardShortcuts() {
-    // Why: Tiptap's Mod-Alt-c conflicts with Orca keybindings (editor.copyContext, fileExplorer.copyPath) and AltGr+C.
+    // Why: Tiptap's Mod-Alt-c conflicts with Whale keybindings (editor.copyContext, fileExplorer.copyPath) and AltGr+C.
     const addBaseShortcuts = getExtensionField<
       NonNullable<typeof CodeBlock.config.addKeyboardShortcuts>
     >(CodeBlock, 'addKeyboardShortcuts', this)

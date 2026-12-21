@@ -6,7 +6,7 @@ import {
   type LocalAgentRuntime
 } from '../../../../lib/skills/runtime/skill-runtime-command'
 
-// COMPAT(wsl-bridge): removed when WSL runs as an orcad host.
+// COMPAT(wsl-bridge): removed when WSL runs as an whaled host.
 /** Copy the WSL skill-install command; returns the unwrapped command, or null after a failure toast. */
 export async function copyWslCapabilitySkillCommand(
   skillNames: readonly string[],

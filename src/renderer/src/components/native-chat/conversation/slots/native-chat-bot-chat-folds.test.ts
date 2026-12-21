@@ -33,7 +33,7 @@ const mail = (id: string, sender = 'Quill', dispatchId: string | null = null): N
       kind: 'agent',
       senders: [
         {
-          party: { address: `term_${id}`, terminalHandle: `term_${id}`, orcaSessionId: null },
+          party: { address: `term_${id}`, terminalHandle: `term_${id}`, whaleSessionId: null },
           name: sender,
           relation: 'worker'
         }
@@ -731,7 +731,7 @@ it('folds a bot-chat wait turn that ran only tools with no text, while keeping v
   expect(errorResultSlots[1]?.kind === 'message' && errorResultSlots[1].status).toEqual(SUCCEEDED)
 
   // A brand-new chat's first turn that only ran tools keeps its turn bar (matching nativeChatBotIntroTurn).
-  const kickoff = row('intro', 'user', '', { orcaNotice: 'bot-created' })
+  const kickoff = row('intro', 'user', '', { whaleNotice: 'bot-created' })
   const kickoffSlots = buildNativeChatTranscriptSlots({
     ...slotInput([kickoff, toolOnly('t-import')]),
     turnKeys: ['intro', 'intro'],

@@ -28,7 +28,7 @@ export function BitbucketCardNote(props: {
             )
           : t(
               'auto.components.settings.token.source.control.integration.cards.6154b02093',
-              'Bitbucket credentials are configured but could not authenticate. Check the token and repository permissions, then restart Orca if environment variables changed.'
+              'Bitbucket credentials are configured but could not authenticate. Check the token and repository permissions, then restart Whale if environment variables changed.'
             )}
       </p>
     )
@@ -36,12 +36,12 @@ export function BitbucketCardNote(props: {
   return null
 }
 
-/** Why Edit credentials is missing while ORCA_BITBUCKET_* variables supply the login. */
+/** Why Edit credentials is missing while WHALE_BITBUCKET_* variables supply the login. */
 export function BitbucketEnvHelp(): React.JSX.Element {
   const t = useTranslate()
   const text = t(
     'components.settings.bitbucket.credentials.dialog.environmentManagedLine',
-    'Set by ORCA_BITBUCKET_* environment variables. Unset them to save one here.'
+    'Set by WHALE_BITBUCKET_* environment variables. Unset them to save one here.'
   )
   return (
     <HoverCard>

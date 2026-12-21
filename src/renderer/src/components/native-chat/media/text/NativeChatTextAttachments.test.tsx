@@ -84,7 +84,7 @@ describe('sent user bubble attachment token hiding', () => {
       kind: 'agent',
       senders: [
         {
-          party: { address: 'term_sender', terminalHandle: 'term_sender', orcaSessionId: null },
+          party: { address: 'term_sender', terminalHandle: 'term_sender', whaleSessionId: null },
           name: 'Worker'
         }
       ],

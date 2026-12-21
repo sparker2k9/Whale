@@ -23,7 +23,7 @@ vi.mock('@/runtime/rpc/compatibility/runtime-capability-proof', () => ({
 vi.mock('./use-native-chat-file-link-context', () => ({
   useNativeChatFileLinkContext: () => ({
     worktreeId: 'folder:fw-remote',
-    worktreePath: '/home/dev/.local/share/orca/bots/helper',
+    worktreePath: '/home/dev/.local/share/whale/bots/helper',
     runtimeEnvironmentId: 'env-remote',
     sourceTabId: 'tab-1'
   })
@@ -55,7 +55,7 @@ describe('useNativeChatTabFileLinkExistence hidden-tab gating', () => {
         makeFolderWorkspace({
           id: 'fw-remote',
           name: 'Remote Bot',
-          folderPath: '/home/dev/.local/share/orca/bots/helper',
+          folderPath: '/home/dev/.local/share/whale/bots/helper',
           executionHostId: 'runtime:env-remote'
         })
       ]

@@ -219,6 +219,6 @@ it('a marked image never takes the place of words selected in the message box', 
   const id = await attached
   const { text } = readNativeChatComposerDraft(scope)
   expect(text).toContain('please check')
-  expect(text).toContain(`[Image](orca-image:${id})`)
+  expect(text).toContain(`[Image](whale-image:${id})`)
   expect(text.indexOf('check')).toBeLessThan(text.indexOf('[Image]'))
 })

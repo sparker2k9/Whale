@@ -35,7 +35,7 @@ function chatWithHost(fs: { readFile: () => Promise<unknown>; stat: () => Promis
 it('a folder named like a video opens as a folder, never showing the viewer first', async () => {
   const stat = Promise.withResolvers<{ size: number; isDirectory: boolean; mtime: number }>()
   // A range preview is minted from the name alone: the read answers with a URL for a folder too.
-  const readFile = vi.fn(async () => ({ mediaUrl: 'orca-media://assets' }))
+  const readFile = vi.fn(async () => ({ mediaUrl: 'whale-media://assets' }))
   const { root, anchor } = chatWithHost({ readFile, stat: () => stat.promise })
   const openInEditor = vi.fn()
   act(() => {
@@ -102,10 +102,10 @@ it('a video opens in the viewer, loading, once it is known not to be a folder', 
     expect(root.querySelector('[data-viewer]')?.getAttribute('data-src')).toBe('')
   )
   await act(async () => {
-    read.resolve({ mediaUrl: 'orca-media://demo' })
+    read.resolve({ mediaUrl: 'whale-media://demo' })
     await read.promise
   })
   await vi.waitFor(() =>
-    expect(root.querySelector('[data-viewer]')?.getAttribute('data-src')).toBe('orca-media://demo')
+    expect(root.querySelector('[data-viewer]')?.getAttribute('data-src')).toBe('whale-media://demo')
   )
 })

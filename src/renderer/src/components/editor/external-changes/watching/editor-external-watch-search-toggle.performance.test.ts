@@ -9,7 +9,7 @@ import type { Repo } from '../../../../../../shared/repository/repo-types'
 import type { Worktree } from '../../../../../../shared/worktree/types'
 import {
   isWorktreeCatchUpPayload,
-  ORCA_WORKTREE_FILE_CHANGE_EVENT
+  WHALE_WORKTREE_FILE_CHANGE_EVENT
 } from '@/runtime/files/watching/worktree-file-change-event'
 import { useEditorExternalWatch } from '@/hooks/useEditorExternalWatch'
 
@@ -17,7 +17,7 @@ type StreamHandlers = { onResponse: (response: unknown) => void }
 
 const initial = useAppStore.getState()
 const counts = { watch: 0, unwatch: 0, streamOpened: 0, streamClosed: 0, catchUps: 0 }
-const countCatchUp = (event: WindowEventMap[typeof ORCA_WORKTREE_FILE_CHANGE_EVENT]): void => {
+const countCatchUp = (event: WindowEventMap[typeof WHALE_WORKTREE_FILE_CHANGE_EVENT]): void => {
   if (isWorktreeCatchUpPayload(event.detail.payload)) {
     counts.catchUps++
   }
@@ -61,12 +61,12 @@ beforeEach(() => {
       }
     }
   })
-  window.addEventListener(ORCA_WORKTREE_FILE_CHANGE_EVENT, countCatchUp)
+  window.addEventListener(WHALE_WORKTREE_FILE_CHANGE_EVENT, countCatchUp)
 })
 
 afterEach(() => {
   cleanup()
-  window.removeEventListener(ORCA_WORKTREE_FILE_CHANGE_EVENT, countCatchUp)
+  window.removeEventListener(WHALE_WORKTREE_FILE_CHANGE_EVENT, countCatchUp)
   vi.useRealTimers()
   useAppStore.setState(initial, true)
 })

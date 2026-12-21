@@ -44,7 +44,7 @@ export type NativeChatSideChatCommand = {
   opening: (draft: string) => boolean
   /** The draft is the side question whose Send is opening that fork: Send shows it going out. */
   sent: (draft: string) => boolean
-  /** Starts a side chat for a `/side` or `/btw` draft; false means the draft is not Orca's. */
+  /** Starts a side chat for a `/side` or `/btw` draft; false means the draft is not Whale's. */
   consume: (draft: string) => boolean
   /** Choosing the row completes `/btw ` for the question; only Send runs it. */
   interceptPick: <TItem extends NativeChatPickerItem>(
@@ -147,7 +147,7 @@ export function useNativeChatSideChatCommand(args: {
     <TItem extends NativeChatPickerItem>(pick: (item: TItem) => void) =>
       (item: TItem) => {
         const leading = autocomplete.mode === 'slash' && autocomplete.dispatchable === true
-        const name = item.kind === 'command' && item.orcaOwned ? item.name : null
+        const name = item.kind === 'command' && item.whaleOwned ? item.name : null
         if (leading && sideChat && isNativeChatSideChatCommand(name)) {
           // An unavailable row says why; picking it does nothing.
           if (sideChat.notReadyReason === null) {

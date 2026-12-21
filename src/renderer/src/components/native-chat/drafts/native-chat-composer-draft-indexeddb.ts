@@ -10,7 +10,7 @@ import type {
   StoredNativeChatComposerDraft
 } from './native-chat-composer-draft-storage'
 
-const DATABASE_NAME = 'orca-native-chat-composer-drafts'
+const DATABASE_NAME = 'whale-native-chat-composer-drafts'
 const DATABASE_VERSION = 1
 const DRAFTS = 'drafts'
 

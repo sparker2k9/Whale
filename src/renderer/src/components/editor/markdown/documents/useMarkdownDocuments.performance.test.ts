@@ -6,7 +6,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import type { MarkdownDocument } from '../../../../../../shared/file-listing/file-document'
 import type { FsChangeEvent } from '../../../../../../shared/file-watch/filesystem-change-event'
 import type { OpenFile } from '@/store/slices/editor/types/open-file'
-import { ORCA_WORKTREE_FILE_CHANGE_EVENT } from '@/runtime/files/watching/worktree-file-change-event'
+import { WHALE_WORKTREE_FILE_CHANGE_EVENT } from '@/runtime/files/watching/worktree-file-change-event'
 import { getLatestMarkdownMembershipChangeAt } from './use-markdown-document-watch-refresh'
 import { useMarkdownDocuments } from './useMarkdownDocuments'
 
@@ -74,7 +74,7 @@ async function mount(filePath: string) {
 function dispatchWatchEvent(...events: FsChangeEvent[]): void {
   act(() => {
     window.dispatchEvent(
-      new CustomEvent(ORCA_WORKTREE_FILE_CHANGE_EVENT, {
+      new CustomEvent(WHALE_WORKTREE_FILE_CHANGE_EVENT, {
         detail: { runtimeEnvironmentId: null, payload: { worktreePath: ROOT, events } }
       })
     )
@@ -102,7 +102,7 @@ it('lists nothing when a listed document is saved and its write arrives as a cre
     await result.current.mdSave('# a')
   })
   await watchEvent(
-    { kind: 'delete', absolutePath: '/repo/docs/.orca-save-1' },
+    { kind: 'delete', absolutePath: '/repo/docs/.whale-save-1' },
     { kind: 'create', absolutePath: '/repo/docs/a.md' }
   )
 

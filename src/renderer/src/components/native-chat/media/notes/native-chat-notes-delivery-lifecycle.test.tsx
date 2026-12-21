@@ -152,7 +152,7 @@ it('Close puts the marked copy and the numbered notes in the message box, to sen
   })
   expect(onOpenChange).toHaveBeenCalledWith(false)
   expect(draft()).toEqual({
-    text: `please check\n\n[Image](orca-image:marked)\n\n${NOTES_TEXT}`,
+    text: `please check\n\n[Image](whale-image:marked)\n\n${NOTES_TEXT}`,
     ids: ['marked']
   })
 })
@@ -256,7 +256,7 @@ it('Close hands the notes to the message box as it is now, after it remounted fo
   expect(first.handle.attachGeneratedImage).not.toHaveBeenCalled()
   expect(remounted.attachGeneratedImage).toHaveBeenCalledTimes(1)
   expect(draft()).toEqual({
-    text: `[Image](orca-image:marked)\n\n${NOTES_TEXT}`,
+    text: `[Image](whale-image:marked)\n\n${NOTES_TEXT}`,
     ids: ['marked']
   })
 })

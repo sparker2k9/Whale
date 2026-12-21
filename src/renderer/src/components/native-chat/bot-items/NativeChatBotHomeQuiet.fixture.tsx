@@ -60,7 +60,7 @@ function update(id: string, sender: string, text: string): NativeChatMessage {
       kind: 'agent',
       senders: [
         {
-          party: { address: `term_${sender}`, terminalHandle: null, orcaSessionId: null },
+          party: { address: `term_${sender}`, terminalHandle: null, whaleSessionId: null },
           name: sender,
           relation: 'none',
           agent: 'claude'

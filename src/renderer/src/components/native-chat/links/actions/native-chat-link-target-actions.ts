@@ -104,7 +104,7 @@ export function nativeChatLinkActions(
       {
         ...source,
         url: route.url,
-        openInSourceGroup: () => openNativeChatWebLink(route.url, source, 'orca', true)
+        openInSourceGroup: () => openNativeChatWebLink(route.url, source, 'whale', true)
       },
       t
     )

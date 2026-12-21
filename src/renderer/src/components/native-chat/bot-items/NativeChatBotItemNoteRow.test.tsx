@@ -39,7 +39,7 @@ it("draws the owner's item comment as chat draws their message: mention chips an
       </NativeChatMentionNamesContext.Provider>
     </TooltipProvider>
   )
-  const chips = [...container.querySelectorAll('[data-orca-mention]')].map(
+  const chips = [...container.querySelectorAll('[data-whale-mention]')].map(
     (chip) => chip.textContent
   )
   expect(chips).toEqual(['@Layout owner', '@Maya'])

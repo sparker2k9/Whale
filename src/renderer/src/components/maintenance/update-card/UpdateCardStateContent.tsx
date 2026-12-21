@@ -5,7 +5,7 @@ import type {
   UpdateStatus
 } from '../../../../../shared/updater/update-status-types'
 import { getReleaseNotesUrlForVersion } from '../../../../../shared/updater/release-channel'
-import { UpdateErrorCardContent, type UpdateErrorCardModel } from './UpdateErrorCardContent'
+import { UpdateErrWhalerdContent, type UpdateErrWhalerdModel } from './UpdateErrWhalerdContent'
 import { LinuxPackageInstallRecoveryCard } from './LinuxPackageInstallRecoveryCard'
 import { useTranslate } from '@/i18n/use-translate'
 import { UpdateCheckFeedback } from './UpdateCheckFeedback'
@@ -19,7 +19,7 @@ import { RequiredUpdateRestartContent } from './RequiredUpdateRestartContent'
 export function UpdateCardStateContent({
   status,
   changelog,
-  errorCard,
+  errWhalerd,
   linuxPackageRecovery,
   isLocalBuild,
   hasStartedDownload,
@@ -35,7 +35,7 @@ export function UpdateCardStateContent({
 }: {
   status: UpdateStatus
   changelog: ChangelogData | null
-  errorCard: UpdateErrorCardModel | null
+  errWhalerd: UpdateErrWhalerdModel | null
   linuxPackageRecovery: {
     recovery: LinuxPackageInstallRecovery
     diagnostic: string
@@ -70,7 +70,7 @@ export function UpdateCardStateContent({
           unsupported
             ? t(
                 'macosUpdateRequirement.settingsStatus',
-                'Orca {{version}} requires macOS {{macos}} or later. This is the latest version for this Mac.',
+                'Whale {{version}} requires macOS {{macos}} or later. This is the latest version for this Mac.',
                 { version: unsupported.version, macos: unsupported.minimumMacosVersion }
               )
             : t('auto.components.UpdateCard.ea2a41adbe', "You're on the latest version.")
@@ -93,8 +93,8 @@ export function UpdateCardStateContent({
       />
     )
   }
-  if (errorCard) {
-    return <UpdateErrorCardContent {...errorCard} onClose={onCollapse} />
+  if (errWhalerd) {
+    return <UpdateErrWhalerdContent {...errWhalerd} onClose={onCollapse} />
   }
   if (status.state === 'downloaded') {
     if (status.installing) {
@@ -109,7 +109,7 @@ export function UpdateCardStateContent({
           <p className="text-sm text-muted-foreground">
             {t(
               'updates.installBlock.preparingSummary',
-              'Checking running Orca instances before restarting.'
+              'Checking running Whale instances before restarting.'
             )}
           </p>
         </div>
@@ -120,7 +120,7 @@ export function UpdateCardStateContent({
         <RequiredUpdateRestartContent
           version={status.version}
           restart={status.teamRestart}
-          requiredByOrca={status.requiredByOrca}
+          requiredByWhale={status.requiredByWhale}
           onRestart={onInstallRetry}
         />
       )
@@ -133,7 +133,7 @@ export function UpdateCardStateContent({
       <UpdateReadyToInstallContent
         version={status.version}
         requiredByTeam={status.requiredByTeam}
-        requiredByOrca={status.requiredByOrca}
+        requiredByWhale={status.requiredByWhale}
         automaticInstallHeld={status.automaticInstallHeld}
         onRestart={onInstallRetry}
         onClose={onCollapse}

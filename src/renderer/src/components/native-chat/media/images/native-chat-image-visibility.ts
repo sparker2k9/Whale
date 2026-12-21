@@ -115,7 +115,7 @@ function syncGroupVisibility(group: RootObserver): void {
     return
   }
   // Batch every layout read before notifying listeners so mounting a row of tiles cannot thrash layout.
-  const ancestorCache = new Map<Element, AncestorClipInfo>()
+  const ancestWhaleche = new Map<Element, AncestorClipInfo>()
   const updates: [ObservedEntry, boolean][] = []
   for (const element of targets) {
     const entry = group.entries.get(element)
@@ -133,7 +133,7 @@ function syncGroupVisibility(group: RootObserver): void {
       box.left <= rootRect.right + VISIBILITY_MARGIN_PX
     // Skip ancestor style/layout reads for tiles already outside the root margin (clipping only shrinks rects).
     const clipped = withinRoot(rect)
-      ? visibleRectInRoot(element, rect, group.root, ancestorCache)
+      ? visibleRectInRoot(element, rect, group.root, ancestWhaleche)
       : null
     const near = clipped !== null && withinRoot(clipped)
     updates.push([entry, near])

@@ -1,8 +1,8 @@
 import { translate } from '@/i18n/i18n'
 import {
-  getManagedOrcadSshTargetId,
-  type ManagedOrcadEnvironmentSummary
-} from '../../../../../../shared/execution-host/managed-orcad-execution-host'
+  getManagedWhaledSshTargetId,
+  type ManagedWhaledEnvironmentSummary
+} from '../../../../../../shared/execution-host/managed-whaled-execution-host'
 import {
   toRuntimeExecutionHostId,
   type ExecutionHostId
@@ -24,7 +24,7 @@ export type ServedSshRuntimeChannelState = Omit<
   WorktreeRuntimeOwnerState,
   'runtimeEnvironments' | 'repos' | 'worktreesByRepo' | 'projectGroups' | 'folderWorkspaces'
 > & {
-  runtimeEnvironments?: readonly ManagedOrcadEnvironmentSummary[]
+  runtimeEnvironments?: readonly ManagedWhaledEnvironmentSummary[]
   repos: readonly Pick<Repo, 'id' | 'connectionId' | 'executionHostId'>[]
   worktreesByRepo: Record<
     string,
@@ -45,21 +45,21 @@ export type ServedSshRuntimeChannel = {
   worktreePath: string | null
 }
 
-type AnchorCandidate = {
+type AnchWhalendidate = {
   worktreeId: string
   worktreePath: string
 }
 
 type AnchorSearch = {
-  bestContaining: (AnchorCandidate & { length: number }) | null
-  rootMatch: AnchorCandidate | null
-  fallbackAnchor: AnchorCandidate | null
+  bestContaining: (AnchWhalendidate & { length: number }) | null
+  rootMatch: AnchWhalendidate | null
+  fallbackAnchor: AnchWhalendidate | null
 }
 
 export function sshFileChannelUnavailableMessage(): string {
   return translate(
     'auto.components.editor.MarkdownPreview.sshChannelUnavailable',
-    'This device cannot open files on that SSH host without a connected Orca server.'
+    'This device cannot open files on that SSH host without a connected Whale server.'
   )
 }
 
@@ -67,7 +67,7 @@ function normalizedPathLength(path: string): number {
   return path.replaceAll('\\', '/').length
 }
 
-function recordAnchorCandidate(
+function recordAnchWhalendidate(
   search: AnchorSearch,
   worktreeId: string,
   worktreePath: string,
@@ -88,7 +88,7 @@ function recordAnchorCandidate(
   }
 }
 
-/** Resolve the managed Orca server serving an SSH host and a local workspace anchor on it; null if unserved. */
+/** Resolve the managed Whale server serving an SSH host and a local workspace anchor on it; null if unserved. */
 export function resolveServedSshRuntimeChannel(
   state: ServedSshRuntimeChannelState | undefined,
   connectionId: string,
@@ -100,7 +100,7 @@ export function resolveServedSshRuntimeChannel(
     return null
   }
   const server = state.runtimeEnvironments?.find(
-    (environment) => getManagedOrcadSshTargetId(environment) === connectionId
+    (environment) => getManagedWhaledSshTargetId(environment) === connectionId
   )
   const runtimeEnvironmentId = server?.id.trim() || null
   if (!runtimeEnvironmentId) {
@@ -173,7 +173,13 @@ export function resolveServedSshRuntimeChannel(
         worktreeHost === runtimeHostId ||
         (!worktreeHost && (worktreeRuntimeEnv === runtimeEnvironmentId || repoOwnedByRuntime))
       if (ownedByRuntimeHost) {
-        recordAnchorCandidate(search, worktree.id, worktree.path, preferredWorktreeRoot, targetPath)
+        recordAnchWhalendidate(
+          search,
+          worktree.id,
+          worktree.path,
+          preferredWorktreeRoot,
+          targetPath
+        )
       }
     }
   }
@@ -186,7 +192,7 @@ export function resolveServedSshRuntimeChannel(
     const ownedByRuntimeHost =
       folderHost === runtimeHostId || (!folderHost && runtimeGroupIds.has(folder.projectGroupId))
     if (ownedByRuntimeHost) {
-      recordAnchorCandidate(
+      recordAnchWhalendidate(
         search,
         folderWorkspaceKey(folder.id),
         folder.folderPath,

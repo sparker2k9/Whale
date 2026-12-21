@@ -179,7 +179,7 @@ it('animates Tasks, Goal, and Queue disclosures, keeps queue mounted while colla
   const queueList = stack.querySelector('ul[aria-label="Queued messages"]')!
   const queueCollapse = queueList.closest<HTMLElement>('[data-slot="collapse"]')!
   expect(queueCollapse).not.toBeNull()
-  expect(queueCollapse.classList.contains('orca-collapse-mounted')).toBe(true)
+  expect(queueCollapse.classList.contains('whale-collapse-mounted')).toBe(true)
   fireEvent.click(screen.getByRole('button', { name: /^Queued/i }))
   expect(queueCollapse.hidden).toBe(true)
   expect(stack.querySelector('ul[aria-label="Queued messages"]')).toBe(queueList)

@@ -28,9 +28,9 @@ describe('copyWslCapabilitySkillCommand', () => {
   it('returns the command once the clipboard write resolves', async () => {
     writeClipboardText.mockResolvedValue()
 
-    const command = await copyWslCapabilitySkillCommand(['orca-cli'], wslRuntime)
+    const command = await copyWslCapabilitySkillCommand(['whale-cli'], wslRuntime)
 
-    expect(command).toEqual(expect.stringContaining('orca-cli'))
+    expect(command).toEqual(expect.stringContaining('whale-cli'))
     expect(writeClipboardText).toHaveBeenCalledTimes(1)
     expect(toastError).not.toHaveBeenCalled()
   })
@@ -42,7 +42,7 @@ describe('copyWslCapabilitySkillCommand', () => {
       )
     )
 
-    await expect(copyWslCapabilitySkillCommand(['orca-cli'], wslRuntime)).resolves.toBeNull()
+    await expect(copyWslCapabilitySkillCommand(['whale-cli'], wslRuntime)).resolves.toBeNull()
 
     expect(toastError).toHaveBeenCalledWith("Couldn't copy", {
       description: 'The text is too large to copy.'
@@ -53,7 +53,7 @@ describe('copyWslCapabilitySkillCommand', () => {
   it('shows the failure toast without a description for an unknown failure', async () => {
     writeClipboardText.mockRejectedValue(new Error('native clipboard unavailable'))
 
-    await expect(copyWslCapabilitySkillCommand(['orca-cli'], wslRuntime)).resolves.toBeNull()
+    await expect(copyWslCapabilitySkillCommand(['whale-cli'], wslRuntime)).resolves.toBeNull()
 
     expect(toastError).toHaveBeenCalledWith("Couldn't copy", { description: undefined })
   })

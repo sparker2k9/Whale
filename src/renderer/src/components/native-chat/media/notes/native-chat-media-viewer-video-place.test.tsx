@@ -20,7 +20,7 @@ vi.mock('./video/use-native-chat-video-notes', () => ({
       capturing: false,
       picture: {},
       loaded: {
-        src: 'orca-media://clip.mp4',
+        src: 'whale-media://clip.mp4',
         size: { width: 10, height: 10 },
         frame: async () => {
           throw new Error('not drawn here')
@@ -53,7 +53,7 @@ function Viewer(): React.JSX.Element {
         open
         onOpenChange={() => {}}
         kind="video"
-        src="orca-media://clip.mp4"
+        src="whale-media://clip.mp4"
         title="clip.mp4"
         source={{ path: '/clip.mp4' }}
         opener={opener}

@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { NativeChatPullRequestEventLine } from './NativeChatPullRequestEventLine'
 
-const MESSAGE_ID = 'orca:pr-event%3Agithub.com%2Fstablyai%2Forca%233%3A8d5f74b3c0e1d2f3%3A1'
+const MESSAGE_ID = 'whale:pr-event%3Agithub.com%2Fsparker2k9%2Fwhale%233%3A8d5f74b3c0e1d2f3%3A1'
 
 afterEach(() => {
   cleanup()
@@ -15,7 +15,7 @@ describe('NativeChatPullRequestEventLine', () => {
     const { container } = render(
       <TooltipProvider>
         <NativeChatPullRequestEventLine
-          block={{ type: 'text', text: 'CI green on orca#3 at 8d5f74b', tone: 'success' }}
+          block={{ type: 'text', text: 'CI green on whale#3 at 8d5f74b', tone: 'success' }}
           messageId={MESSAGE_ID}
         />
       </TooltipProvider>
@@ -31,7 +31,7 @@ describe('NativeChatPullRequestEventLine', () => {
     const { container } = render(
       <TooltipProvider>
         <NativeChatPullRequestEventLine
-          block={{ type: 'text', text: 'CI failing on orca#3 at 8d5f74b', tone: 'failure' }}
+          block={{ type: 'text', text: 'CI failing on whale#3 at 8d5f74b', tone: 'failure' }}
           messageId={MESSAGE_ID}
         />
       </TooltipProvider>

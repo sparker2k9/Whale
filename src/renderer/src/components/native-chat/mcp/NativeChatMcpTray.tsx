@@ -18,9 +18,9 @@ import type {
 import type { AgentSessionMcpPanelState } from '../../../../../shared/agent-session/view/use-agent-session-mcp-panel'
 import {
   groupAgentSessionMcpServers,
-  uncheckedOrcaMcpServerIds,
-  ORCA_MCP_SOURCE,
-  withOrcaMcpProblems
+  uncheckedWhaleMcpServerIds,
+  WHALE_MCP_SOURCE,
+  withWhaleMcpProblems
 } from '../../../../../shared/agent-session/view/agent-session-mcp-server-presentation'
 import { MCP_SERVERS_RUNTIME_CAPABILITY } from '../../../../../shared/mcp-servers/mcp-servers'
 import { useStructuredAgentSessionHostCapability } from '@/runtime/native-chat/host-capabilities/structured-agent-session-host-capability'
@@ -45,7 +45,7 @@ import {
   type McpServerAction
 } from './NativeChatMcpServerRow'
 import { useDeferredPending } from './use-deferred-pending'
-import { useOrcaMcpProblems } from './use-orca-mcp-problems'
+import { useWhaleMcpProblems } from './use-whale-mcp-problems'
 import { useDesktopAgentSessionMcpPanel } from './use-remote-agent-mcp-loopback'
 
 // Sign-in belongs in the user's browser, where their accounts are.
@@ -107,22 +107,22 @@ export function NativeChatMcpTray({
     setRetries((count) => count + 1)
     void readAgain().finally(() => setRetrying(false))
   }, [readAgain])
-  // Before the agent starts, Orca checks its own servers and signs in to them itself.
-  const { problems, checking } = useOrcaMcpProblems(
+  // Before the agent starts, Whale checks its own servers and signs in to them itself.
+  const { problems, checking } = useWhaleMcpProblems(
     host,
     agent,
-    managed ? uncheckedOrcaMcpServerIds(panel.servers) : '',
+    managed ? uncheckedWhaleMcpServerIds(panel.servers) : '',
     `${opens}:${retries}:${listChanges}`
   )
   const servers = useMemo(
-    () => withOrcaMcpProblems(panel.servers, problems, agent),
+    () => withWhaleMcpProblems(panel.servers, problems, agent),
     [agent, panel.servers, problems]
   )
   const hostName = useSettingsHostLabel(host)
   const [signingIn, setSigningIn] = useState<McpSignInServer | null>(null)
-  const signInWithOrca = useCallback((server: AgentSessionMcpServer) => {
-    if (server.orca?.url) {
-      setSigningIn({ id: server.orca.id, name: server.name, detail: server.orca.url })
+  const signInWithWhale = useCallback((server: AgentSessionMcpServer) => {
+    if (server.whale?.url) {
+      setSigningIn({ id: server.whale.id, name: server.name, detail: server.whale.url })
     }
   }, [])
   return (
@@ -130,7 +130,7 @@ export function NativeChatMcpTray({
       <NativeChatMcpTrayView
         state={servers === panel.servers ? panel : { ...panel, servers }}
         hostName={hostName}
-        signInWithOrca={signInWithOrca}
+        signInWithWhale={signInWithWhale}
         agentLabel={agentLabel}
         runtime={panel.runtime}
         run={(operation) => void panel.run(operation)}
@@ -161,8 +161,8 @@ type McpTrayViewProps = {
   runtime: 'local' | 'remote'
   /** The chat's host, as a command that won't start names it. */
   hostName?: string
-  /** Opens Orca's own sign-in to a server it signs in to itself. */
-  signInWithOrca?: (server: AgentSessionMcpServer) => void
+  /** Opens Whale's own sign-in to a server it signs in to itself. */
+  signInWithWhale?: (server: AgentSessionMcpServer) => void
   run: (operation: McpServerAction) => void
   retry: () => void
   retrying: boolean
@@ -357,7 +357,7 @@ function McpTrayList({
   agentLabel,
   runtime,
   hostName,
-  signInWithOrca,
+  signInWithWhale,
   run,
   dismissSignIn,
   openUrl
@@ -366,8 +366,8 @@ function McpTrayList({
   const pending = state.pending
   const atRest = isTrayAtRest(state)
   const groups = groupAgentSessionMcpServers(state.servers)
-  // Orca's group sits above the agent's own, so the list grows to keep them in view.
-  const tall = groups.some((group) => group.source === ORCA_MCP_SOURCE)
+  // Whale's group sits above the agent's own, so the list grows to keep them in view.
+  const tall = groups.some((group) => group.source === WHALE_MCP_SOURCE)
   return (
     <div
       className={cn(
@@ -376,7 +376,7 @@ function McpTrayList({
       )}
     >
       {groups.map((group) => {
-        // Servers the agent reports no source for are its own; under Orca's, say whose.
+        // Servers the agent reports no source for are its own; under Whale's, say whose.
         const label =
           group.source !== null ? mcpSourceLabel(group.source, t) : tall ? agentLabel : undefined
         return (
@@ -393,8 +393,8 @@ function McpTrayList({
                   server={server}
                   runtime={runtime}
                   hostName={hostName}
-                  {...(signInWithOrca && server.orca?.signsIn && server.orca.url !== null
-                    ? { signInWithOrca: () => signInWithOrca(server) }
+                  {...(signInWithWhale && server.whale?.signsIn && server.whale.url !== null
+                    ? { signInWithWhale: () => signInWithWhale(server) }
                     : {})}
                   signIn={state.signIn?.server === server.name ? state.signIn : null}
                   pending={pending?.server === server.name ? pending : null}

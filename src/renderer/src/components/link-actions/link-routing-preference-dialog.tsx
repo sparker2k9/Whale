@@ -16,7 +16,7 @@ const LazyLinkRoutingPreferenceDialogSurface = lazyWithRetry(
   { reloadKey: 'link-routing-preference-dialog-surface' }
 )
 
-const PREVIEW_STORAGE_KEY = 'orca.previewLinkRoutingPreferenceDialog'
+const PREVIEW_STORAGE_KEY = 'whale.previewLinkRoutingPreferenceDialog'
 const PREVIEW_DEFAULT_STORAGE_KEY = `${PREVIEW_STORAGE_KEY}.default`
 
 export function LinkRoutingPreferenceDialogProvider({
@@ -59,15 +59,15 @@ export function LinkRoutingPreferenceDialogProvider({
     window.sessionStorage.removeItem(PREVIEW_STORAGE_KEY)
     window.sessionStorage.removeItem(PREVIEW_DEFAULT_STORAGE_KEY)
     void requestPreference({
-      openLinksInAppDefault: previewDefault === 'orca',
+      openLinksInAppDefault: previewDefault === 'whale',
       preview: true,
-      url: 'https://github.com/stablyai/orca/pull/1234'
+      url: 'https://github.com/sparker2k9/Whale/pull/1234'
     })
   }, [requestPreference])
 
   const settleRequest = useCallback(
-    (request: LinkRoutingPreferenceDialogRequest, openInOrca: boolean) => {
-      request.resolve(openInOrca)
+    (request: LinkRoutingPreferenceDialogRequest, openInWhale: boolean) => {
+      request.resolve(openInWhale)
       setQueue((currentQueue) => {
         if (currentQueue[0]?.id === request.id) {
           return currentQueue.slice(1)

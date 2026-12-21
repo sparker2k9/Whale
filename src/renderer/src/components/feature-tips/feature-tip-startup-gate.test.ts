@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { getDefaultSettings } from '../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../shared/whale-profiles/constants'
 import { getDefaultOnboardingState } from '../../../../shared/onboarding/onboarding-defaults'
 import { getFeatureTipsAppOpenDecision } from './feature-tip-startup-gate'
 

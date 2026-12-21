@@ -40,7 +40,7 @@ export function nativeChatNotSignedInSentence(
     if (setup?.switchedToSignInAccount) {
       return t(
         'components.native-chat.signInNotice.switchedAccountNotSignedIn',
-        "Orca switched this chat to {{account}}, which isn't signed in.",
+        "Whale switched this chat to {{account}}, which isn't signed in.",
         { account }
       )
     }
@@ -208,7 +208,7 @@ function signInDescription(
   }
   // Claude's system login is a wrapper script; name the command the user would recognize if raw.
   const command =
-    entry?.agent === 'claude' && signIn.loginCommand.includes('ORCA_CLAUDE_INJECTED_CONFIG_DIR')
+    entry?.agent === 'claude' && signIn.loginCommand.includes('WHALE_CLAUDE_INJECTED_CONFIG_DIR')
       ? entry.loginCommand.join(' ')
       : signIn.loginCommand
   return t('components.native-chat.signInNotice.runsCommand', 'Runs {{command}} in a terminal', {

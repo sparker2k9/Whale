@@ -9,7 +9,7 @@ import { nativeChatAttachmentOwnerUnchanged } from './native-chat-resolved-path-
 
 const relayedId = toRelayedWslHostEnvironmentId({
   pairedEnvironmentId: 'q10',
-  hostEnvironmentId: 'wsl:orca-qa-bots1'
+  hostEnvironmentId: 'wsl:whale-qa-bots1'
 })
 
 afterEach(() => replaceRuntimeEnvironmentRevisions([]))

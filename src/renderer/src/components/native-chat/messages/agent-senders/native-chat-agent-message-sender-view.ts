@@ -41,7 +41,7 @@ function useSenderLocation(
   dispatchId: string | undefined
 ) {
   const address = sender?.party.address
-  const sessionId = sender?.party.orcaSessionId
+  const sessionId = sender?.party.whaleSessionId
   const handle = sender?.party.terminalHandle
   const savedAgent = agentMessageSavedKind(sender)
   const stableTarget = useStableSenderTarget(target)
@@ -49,7 +49,7 @@ function useSenderLocation(
     () =>
       address
         ? {
-            party: { address, orcaSessionId: sessionId ?? null, terminalHandle: handle ?? null },
+            party: { address, whaleSessionId: sessionId ?? null, terminalHandle: handle ?? null },
             name: null,
             ...(savedAgent ? { agent: savedAgent } : {})
           }

@@ -1,4 +1,4 @@
-// The Sign in card a bot asks for with `orca bot connectors --offer <source> --sign-in` (and a webhook
+// The Sign in card a bot asks for with `whale bot connectors --offer <source> --sign-in` (and a webhook
 // offer): this computer's own sign-in, or a paired server's, and Continue once the bot's events can
 // reach it.
 import { Check } from 'lucide-react'
@@ -15,9 +15,9 @@ import {
 } from '@/lib/bot-host-link-read'
 import { useBotHostVerified } from '@/lib/bot-host-status'
 import {
-  useBotHostOrcaAccountReading,
-  useBotHostOrcaAccountSettled
-} from '@/lib/bot-host-orca-account'
+  useBotHostWhaleAccountReading,
+  useBotHostWhaleAccountSettled
+} from '@/lib/bot-host-whale-account'
 import { useBotHostOffline } from '@/lib/bot-host-views'
 import type { Bot } from '../../../../shared/bot-types'
 import {
@@ -25,9 +25,9 @@ import {
   type ConnectorOffer
 } from '../../../../shared/bots/bot-connector-offer'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../shared/execution-host/execution-host'
-import { OrcaCloudSignInLine } from '../bots/orca-cloud-sign-in'
-import { readOrcaCloudSignedOut, useOrcaCloudNeedsSignIn } from '../bots/orca-cloud-signed-out'
-import type { OrcaProfileAuthStatus } from '../../../../shared/orca-profiles/orca-profiles'
+import { WhaleCloudSignInLine } from '../bots/whale-cloud-sign-in'
+import { readWhaleCloudSignedOut, useWhaleCloudNeedsSignIn } from '../bots/whale-cloud-signed-out'
+import type { WhaleProfileAuthStatus } from '../../../../shared/whale-profiles/whale-profiles'
 import { BotConnectorsHostNotice, useServerNoticeState } from '../bots/BotConnectorsHostNotice'
 import { useBotHostLabel } from '../bots/use-bot-host-label'
 import { useNativeChatOffer } from './NativeChatOfferActions'
@@ -39,11 +39,11 @@ function signInReason(offer: ConnectorOffer, t: Translate): string {
   return offer.source === 'webhook'
     ? t(
         'bots.cloudSignIn.webhooksChat',
-        'Webhooks need Orca Cloud sign-in. I’ll make it once you’re in.'
+        'Webhooks need Whale Cloud sign-in. I’ll make it once you’re in.'
       )
     : t(
         'bots.cloudSignIn.eventsChat',
-        '{{source}} events need Orca Cloud sign-in. I’ll save this rule once you’re in.',
+        '{{source}} events need Whale Cloud sign-in. I’ll save this rule once you’re in.',
         { source: CONNECTOR_OFFER_NAMES[offer.source] }
       )
 }
@@ -59,7 +59,7 @@ function SignedInRow({
     <div className="flex items-center gap-2 text-xs text-muted-foreground">
       <p className="flex min-w-0 flex-1 items-center gap-1">
         <Check className="size-3" aria-hidden />
-        {t('bots.cloudSignIn.signedIn', 'Signed in to Orca')}
+        {t('bots.cloudSignIn.signedIn', 'Signed in to Whale')}
       </p>
       {answering.sent ? null : (
         <Button type="button" variant="outline" size="xs" onClick={() => tellBot(answering)}>
@@ -71,13 +71,13 @@ function SignedInRow({
 }
 
 function tellBot(answering: ReturnType<typeof useNativeChatOffer>): void {
-  answering.send(translate('bots.cloudSignIn.toldBot', 'I’m signed in to Orca Cloud now.'), [])
+  answering.send(translate('bots.cloudSignIn.toldBot', 'I’m signed in to Whale Cloud now.'), [])
 }
 
 // This computer's sign-in as far as its link goes: who, and whether signed in. A change starts the
 // link's count again, so nothing acts on a read from before it.
-function localSignInKey(state: { orcaProfileAuthStatus: OrcaProfileAuthStatus | null }): string {
-  const status = state.orcaProfileAuthStatus
+function localSignInKey(state: { whaleProfileAuthStatus: WhaleProfileAuthStatus | null }): string {
+  const status = state.whaleProfileAuthStatus
   return `${status?.state ?? ''}|${status?.cloud?.userId ?? ''}`
 }
 
@@ -100,7 +100,7 @@ async function tellOnceLinked(
     await refreshBotHost(LOCAL_EXECUTION_HOST_ID)
     if (
       !signInChanged &&
-      !readOrcaCloudSignedOut() &&
+      !readWhaleCloudSignedOut() &&
       botHostLinkReadSince(LOCAL_EXECUTION_HOST_ID, mark) &&
       readBotHostConnectorStatus(LOCAL_EXECUTION_HOST_ID) === 'ok'
     ) {
@@ -112,15 +112,15 @@ async function tellOnceLinked(
 }
 
 /**
- * This computer's Sign in card. Signed out of Orca Cloud: one line with Sign in, which tells the bot once
+ * This computer's Sign in card. Signed out of Whale Cloud: one line with Sign in, which tells the bot once
  * this computer's link reads ok. Continue shows only once a read since the card opened, and since this
  * computer's sign-in last changed, says the link is ok; the automatic reply needs the same.
  */
 export function SignInOffer({ bot, offer, messageId }: SignInOfferProps): React.JSX.Element {
   const t = useTranslate()
   const answering = useNativeChatOffer(bot.id, messageId)
-  // Signed in only while Orca Cloud takes this computer's sign-in, not merely while it has one.
-  const needsSignIn = useOrcaCloudNeedsSignIn()
+  // Signed in only while Whale Cloud takes this computer's sign-in, not merely while it has one.
+  const needsSignIn = useWhaleCloudNeedsSignIn()
   const link = useBotHostLinkReadSinceOpen(
     LOCAL_EXECUTION_HOST_ID,
     refreshBotHost,
@@ -129,7 +129,7 @@ export function SignInOffer({ bot, offer, messageId }: SignInOfferProps): React.
   const connector = useBotHostConnectorStatus(LOCAL_EXECUTION_HOST_ID)
   if (needsSignIn) {
     return (
-      <OrcaCloudSignInLine
+      <WhaleCloudSignInLine
         text={signInReason(offer, t)}
         onSignedIn={() => tellOnceLinked(link.mark, answering)}
       />
@@ -138,14 +138,14 @@ export function SignInOffer({ bot, offer, messageId }: SignInOfferProps): React.
   if (link.fresh && connector === 'ok') {
     return <SignedInRow answering={answering} />
   }
-  // Signed in, but the link is down (refused, or can't reach Orca Cloud): nothing to tell the bot yet.
+  // Signed in, but the link is down (refused, or can't reach Whale Cloud): nothing to tell the bot yet.
   if (link.fresh && (connector === 'refused' || connector === 'unreachable')) {
     return (
       <p className="text-xs text-muted-foreground">
         {offer.source === 'webhook'
           ? t(
               'bots.cloudSignIn.webhooksNotReaching',
-              'Orca Cloud isn’t reaching {{name}}, so it can’t make webhooks yet.',
+              'Whale Cloud isn’t reaching {{name}}, so it can’t make webhooks yet.',
               { name: bot.name }
             )
           : notReaching(bot.name, t)}
@@ -167,19 +167,19 @@ function serverSignInReason(offer: ConnectorOffer, host: string, t: Translate): 
   return offer.source === 'webhook'
     ? t(
         'bots.cloudSignIn.webhooksHostChat',
-        'Webhooks need {{host}} signed in to Orca Cloud. I’ll make it once it is.',
+        'Webhooks need {{host}} signed in to Whale Cloud. I’ll make it once it is.',
         { host }
       )
     : t(
         'bots.cloudSignIn.eventsHostChat',
-        '{{source}} events need {{host}} signed in to Orca Cloud. I’ll save this rule once it is.',
+        '{{source}} events need {{host}} signed in to Whale Cloud. I’ll save this rule once it is.',
         { source: CONNECTOR_OFFER_NAMES[offer.source], host }
       )
 }
 
 /**
  * A server bot's Sign in card: the server's own sign-in, never this desktop's. Signed in only once the
- * verified server says so and its link to Orca Cloud takes it; a server whose state isn't known yet
+ * verified server says so and its link to Whale Cloud takes it; a server whose state isn't known yet
  * keeps its own line.
  */
 export function ServerSignInOffer({
@@ -191,13 +191,13 @@ export function ServerSignInOffer({
   const t = useTranslate()
   const host = useBotHostLabel(bot.hostId)
   const verified = useBotHostVerified(bot.hostId)
-  const settled = useBotHostOrcaAccountSettled(bot.hostId)
+  const settled = useBotHostWhaleAccountSettled(bot.hostId)
   const { state, account, connector } = useServerNoticeState(bot.hostId, bot)
   const answering = useNativeChatOffer(bot.id, messageId)
   const offline = useBotHostOffline(bot.hostId)
-  const reading = useBotHostOrcaAccountReading(bot.hostId)
+  const reading = useBotHostWhaleAccountReading(bot.hostId)
   const linkRead = useBotHostLinkReadSinceOpen(bot.hostId, refreshBotHost).fresh
-  // Only positive proof, read now: a live, verified server signed in, and its link to Orca Cloud read
+  // Only positive proof, read now: a live, verified server signed in, and its link to Whale Cloud read
   // since this card opened and saying ok. Having told the bot once proves nothing about it since.
   const ready =
     verified &&

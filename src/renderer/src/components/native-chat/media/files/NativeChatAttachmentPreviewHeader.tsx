@@ -41,7 +41,7 @@ export type NativeChatAttachmentPreviewSaveAction = {
 
 function menuActionIcon(id: NativeChatAttachmentPreviewMenuAction['id']): React.JSX.Element {
   switch (id) {
-    case 'orca-browser':
+    case 'whale-browser':
       return <Globe className="size-3.5" />
     case 'system-browser':
       return <ExternalLink className="size-3.5" />

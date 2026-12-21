@@ -18,7 +18,7 @@ import type { NativeChatFileLinkContext } from './native-chat-file-link-context'
 import { nativeChatPlainLinkClickBehavior } from './native-chat-link-click-behavior'
 import {
   showFileLinkUnresolvedToast,
-  showFileOrcaBrowserOpenFailureToast
+  showFileWhaleBrowserOpenFailureToast
 } from './native-chat-file-link-toasts'
 import {
   nativeChatFileLinkActions,
@@ -38,7 +38,7 @@ export type NativeChatFileOpener = {
   worktreePath: string
   /** The href's absolute path in this chat's workspace, or null when it does not resolve. */
   resolvePath: (href: string) => string | null
-  /** Where an explicit open of the href goes right now: a page the Orca Browser can show, else the editor. */
+  /** Where an explicit open of the href goes right now: a page the Whale Browser can show, else the editor. */
   destinationFor: (href: string) => ExplicitFileOpenDestination
   /** Opens at exactly `destination`, ignoring link-click settings; a browser failure toasts, never the editor. */
   open: (href: string, options: { destination: ExplicitFileOpenDestination }) => void
@@ -54,7 +54,7 @@ export function nativeChatExplicitFileDestination(
     isHtmlFilePath(absolutePath) &&
     canShowWorkspaceFileBrowserAction(state, worktreeId, absolutePath)
   ) {
-    return 'orca-browser'
+    return 'whale-browser'
   }
   // Markdown opens in the user's own editor view, where review notes can quote a selection.
   return 'editor'
@@ -111,13 +111,13 @@ function openNativeChatFileHref(
     ...(options.explicitDestination
       ? {
           explicitDestination: options.explicitDestination,
-          onBrowserOpenFailure: () => showFileOrcaBrowserOpenFailureToast(target.absolutePath)
+          onBrowserOpenFailure: () => showFileWhaleBrowserOpenFailureToast(target.absolutePath)
         }
       : {})
   })
 }
 
-/** Honor terminal link-click settings: plain-click popover, modifier opens in Orca, Shift uses the default app. */
+/** Honor terminal link-click settings: plain-click popover, modifier opens in Whale, Shift uses the default app. */
 export function useNativeChatFileLinkClick(
   context: NativeChatFileLinkContext | null,
   request?: (request: LinkActionRequest) => void,

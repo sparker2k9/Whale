@@ -7,7 +7,7 @@ import { useAppStore } from '@/store'
 import { getLocalPreflightContext } from '@/runtime/hosts/preflight/local-preflight-context'
 import { localPreflightContextKey } from '@/runtime/hosts/preflight/local-preflight-context-key'
 import { replaceRuntimeEnvironmentRevisions } from '@/runtime/rpc/environment-revisions/runtime-environment-revision'
-import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../shared/whale-profiles/constants'
 import type { SettingsHostScope } from '../../settings/host-scope/settings-host-scope'
 import { IntegrationsPane } from '../../settings/integrations/IntegrationsPane'
 import { BitbucketIntegrationCard } from './bitbucket-integration-card'
@@ -157,7 +157,7 @@ it('uses same-host store preflight status while gating Bitbucket writes on the p
     </TooltipProvider>
   )
   await screen.findByText('store-account · Pull requests and build statuses')
-  expect(screen.getByText(/Update Orca on .* to change its Bitbucket credentials/)).toBeTruthy()
+  expect(screen.getByText(/Update Whale on .* to change its Bitbucket credentials/)).toBeTruthy()
   expect(screen.queryByRole('button', { name: 'Disconnect Bitbucket' })).toBeNull()
   expect(screen.queryByRole('button', { name: 'Edit credentials' })).toBeNull()
   expect(call.mock.calls.map(([, method]) => method)).not.toContain('preflight.check')

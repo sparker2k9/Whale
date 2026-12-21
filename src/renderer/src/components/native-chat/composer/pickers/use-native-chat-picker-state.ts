@@ -56,7 +56,7 @@ export type NativeChatPickerState = {
    *  `from` to the caret wherever the menu is (a bot's chats filter on text with spaces). */
   completeMention: (path: string, token?: Parameters<typeof applyMention>[4], from?: number) => void
   dismiss: (triggerKey: string) => void
-  handleDraftOrCaretChange: (value: string, caret: number) => void
+  handleDraftWhaleretChange: (value: string, caret: number) => void
   /** Arrow-key highlight moves; a catalog refresh keeps the row they land on until the next edit. */
   navigateSuggestion: Dispatch<SetStateAction<number>>
 }
@@ -232,7 +232,7 @@ export function useNativeChatPickerState(args: {
     clearDismissed
   })
 
-  const handleDraftOrCaretChange = useCallback(
+  const handleDraftWhaleretChange = useCallback(
     (value: string, nextCaret: number) => {
       if (
         skillOriginRef.current &&
@@ -312,7 +312,7 @@ export function useNativeChatPickerState(args: {
     completeItem,
     completeMention,
     dismiss,
-    handleDraftOrCaretChange,
+    handleDraftWhaleretChange,
     navigateSuggestion
   }
 }

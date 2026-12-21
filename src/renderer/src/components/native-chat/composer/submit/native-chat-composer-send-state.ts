@@ -56,8 +56,8 @@ export function nativeChatComposerSendState(
     editSession: { canSave: boolean } | undefined
     isWorking: boolean
     canStop: boolean
-    /** The draft is an Orca command such as /resume, which runs without the agent. */
-    orcaCommand?: boolean
+    /** The draft is an Whale command such as /resume, which runs without the agent. */
+    whaleCommand?: boolean
     /** Goal mode submits the draft as an objective, which starts work. */
     goalMode?: boolean
     /** A picked bot chat that can't take the message, or isn't checked yet: Send waits. */
@@ -85,7 +85,7 @@ export function nativeChatComposerSendState(
   const sendHeld = localHold || hostHold
   // Like Enter, a held host still takes commands that start no turn.
   const runsWhileHostHolds =
-    input.orcaCommand === true ||
+    input.whaleCommand === true ||
     (transport !== undefined &&
       !input.messageDelivery &&
       input.goalMode !== true &&
