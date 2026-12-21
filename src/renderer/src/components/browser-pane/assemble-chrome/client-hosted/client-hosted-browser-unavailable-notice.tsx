@@ -32,7 +32,7 @@ export function ClientHostedBrowserUnavailableNotice({
   const t = useTranslate()
   const [detailsOpen, setDetailsOpen] = useState(false)
   const detailsId = useId()
-  // Why: a runtime known to have no browser of its own (orcad) cannot take the page back.
+  // Why: a runtime known to have no browser of its own (whaled) cannot take the page back.
   const runtimeCanHostPage = useRuntimeHostStatusSelector(runtimeEnvironmentId, (entry) => {
     const capabilities = entry?.status?.capabilities
     return !capabilities || capabilities.includes(BROWSER_SCREENCAST_RUNTIME_CAPABILITY)

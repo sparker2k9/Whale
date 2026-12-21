@@ -47,8 +47,8 @@ export function reloadBrowserPageWebview(
   { ignoreCache }: { ignoreCache: boolean }
 ): BrowserPageWebviewReloadResult {
   // No page yet while it waits for its profile's extensions; it loads once they are ready.
-  if (webview.dataset.orcaAttachWaiting) {
-    return webview.dataset.orcaAttachWaiting === 'failed' ? 'guest-missing' : 'not-ready'
+  if (webview.dataset.whaleAttachWaiting) {
+    return webview.dataset.whaleAttachWaiting === 'failed' ? 'guest-missing' : 'not-ready'
   }
   try {
     webview.getWebContentsId()

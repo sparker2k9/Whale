@@ -1,5 +1,5 @@
 import { useAppStoreKey } from '@/store/use-app-store-keys'
-import '../../../../../../shared/orca-profiles/constants'
+import '../../../../../../shared/whale-profiles/constants'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../../../shared/execution-host/execution-host'
 import { resolveBrowserPagePartition } from '../browser-page-partition'
 
@@ -16,12 +16,12 @@ export function useBrowserPageWebviewPartition({
     (byId) => byId[LOCAL_EXECUTION_HOST_ID]
   )
   const mirroredProfiles = useAppStoreKey('browserSessionProfiles')
-  const activeOrcaProfileId = useAppStoreKey('activeOrcaProfileId')
+  const activeWhaleProfileId = useAppStoreKey('activeWhaleProfileId')
   return resolveBrowserPagePartition({
     sessionProfileId,
     sessionPartition,
     localProfiles,
     mirroredProfiles,
-    activeOrcaProfileId
+    activeWhaleProfileId
   })
 }

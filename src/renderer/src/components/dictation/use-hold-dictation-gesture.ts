@@ -141,7 +141,7 @@ export function useHoldDictationGesture({
     })
   )
   const notifyTerminalCapture = useEffectEvent(() => {
-    if (normalizeTerminalShortcutPolicy(terminalShortcutPolicy) === 'orca-first') {
+    if (normalizeTerminalShortcutPolicy(terminalShortcutPolicy) === 'whale-first') {
       showTerminalShortcutCaptureNotification({
         actionId: 'voice.dictation',
         platform: getShortcutPlatform(),

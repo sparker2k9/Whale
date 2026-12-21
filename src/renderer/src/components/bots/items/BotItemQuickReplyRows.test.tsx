@@ -7,7 +7,7 @@ import { useAppStore } from '@/store'
 import {
   getDefaultSettings,
   getDefaultVoiceSettings
-} from '../../../../../shared/orca-profiles/constants'
+} from '../../../../../shared/whale-profiles/constants'
 import { captureInsertionTarget, insertText } from '../../dictation/dictation-insertion-target'
 import { DICTATION_CONTROL_EVENT } from '../../dictation/dictation-control-events'
 import { BotItemQuickReplyRows } from './BotItemQuickReplyRows'

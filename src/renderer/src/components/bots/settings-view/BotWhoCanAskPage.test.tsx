@@ -113,7 +113,7 @@ function Harness({ showCards }: { showCards?: boolean }): React.JSX.Element {
 
 describe('BotWhoCanAskPage with Feishu/Lark and Telegram', () => {
   const originalApi = window.api
-  const originalAuth = useAppStore.getState().orcaProfileAuthStatus
+  const originalAuth = useAppStore.getState().whaleProfileAuthStatus
   let currentBot: Bot
   let liveLarkApp: ConnectorLarkAppStatus
   let liveTelegramBot: ConnectorTelegramBotStatus
@@ -134,7 +134,7 @@ describe('BotWhoCanAskPage with Feishu/Lark and Telegram', () => {
       canReadAllGroupMessages: true
     }
     useAppStore.setState({
-      orcaProfileAuthStatus: {
+      whaleProfileAuthStatus: {
         activeProfileId: 'local',
         configured: true,
         state: 'local',
@@ -202,11 +202,11 @@ describe('BotWhoCanAskPage with Feishu/Lark and Telegram', () => {
   afterEach(() => {
     cleanup()
     publishBots([])
-    useAppStore.setState({ orcaProfileAuthStatus: originalAuth })
+    useAppStore.setState({ whaleProfileAuthStatus: originalAuth })
     Reflect.set(window, 'api', originalApi)
   })
 
-  it('lists Feishu/Lark and Telegram with the same members as their cards and no Orca sign-in banner when signed out', async () => {
+  it('lists Feishu/Lark and Telegram with the same members as their cards and no Whale sign-in banner when signed out', async () => {
     await refreshBotLark(LOCAL_EXECUTION_HOST_ID)
     await refreshBotTelegram(LOCAL_EXECUTION_HOST_ID)
 
@@ -223,8 +223,8 @@ describe('BotWhoCanAskPage with Feishu/Lark and Telegram', () => {
     expect(within(page).getByText('Jordan Lee')).toBeTruthy()
     expect(within(telegramCard).getByText('Jordan Lee')).toBeTruthy()
 
-    // Signed-out Orca Cloud must not show a false sign-in banner on local connectors.
-    expect(screen.queryByText('Access requests need Orca sign-in.')).toBeNull()
+    // Signed-out Whale Cloud must not show a false sign-in banner on local connectors.
+    expect(screen.queryByText('Access requests need Whale sign-in.')).toBeNull()
   })
 
   it('disables Add and renders notYet when Lark or Telegram is not ready', async () => {

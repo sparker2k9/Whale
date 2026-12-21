@@ -39,7 +39,7 @@ afterEach(() => {
 })
 
 function page(pageHostGeneration: number) {
-  return { partition: 'persist:orca-browser', browserPageId: 'page-a', pageHostGeneration }
+  return { partition: 'persist:whale-browser', browserPageId: 'page-a', pageHostGeneration }
 }
 
 async function mountAndPublish(
@@ -200,7 +200,7 @@ describe('BrowserClientPageRetainedRegistry hidden layout', () => {
     const registry = new BrowserClientPageRetainedRegistry({ document, createWebview: createGuest })
     registries.push(registry)
     const id = {
-      partition: 'persist:orca-browser',
+      partition: 'persist:whale-browser',
       browserPageId: 'page-layout',
       pageHostGeneration: 1
     }

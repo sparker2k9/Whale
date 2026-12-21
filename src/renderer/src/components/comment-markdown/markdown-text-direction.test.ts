@@ -34,10 +34,10 @@ afterEach(cleanup)
 
 describe('markdown-text-direction', () => {
   it('detects RTL for Arabic, Hebrew, and Persian prose including mixed technical terms and paths', () => {
-    expect(detectMarkdownTextDirection('افتح ملف index.html ثم أعد تشغيل Orca.')).toBe('rtl')
+    expect(detectMarkdownTextDirection('افتح ملف index.html ثم أعد تشغيل Whale.')).toBe('rtl')
     expect(detectMarkdownTextDirection('React هو إطار عمل لبناء واجهات المستخدم.')).toBe('rtl')
     expect(
-      detectMarkdownTextDirection('افتح https://github.com/stablyai/orca/issues/44278 الآن')
+      detectMarkdownTextDirection('افتح https://github.com/sparker2k9/Whale/issues/44278 الآن')
     ).toBe('rtl')
     expect(detectMarkdownTextDirection('ב-TypeScript זה עובד מצוין.')).toBe('rtl')
     expect(detectMarkdownTextDirection('سلام، لطفاً این فایل را بررسی کن.')).toBe('rtl')

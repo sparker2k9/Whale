@@ -7,7 +7,7 @@ export type BrowserCookieImportSiteScope =
   | { mode: 'chosen'; sites: string[] }
 
 // A page's import remembers "only this site" across pages, as the source profile is remembered.
-const PAGE_SITE_SCOPE_KEY = 'orca.browser.cookieImport.onlyPageSite'
+const PAGE_SITE_SCOPE_KEY = 'whale.browser.cookieImport.onlyPageSite'
 
 function initialScope(pageSite: string | null): BrowserCookieImportSiteScope {
   try {

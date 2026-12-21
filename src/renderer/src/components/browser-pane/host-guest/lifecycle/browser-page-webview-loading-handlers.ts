@@ -5,8 +5,8 @@ import {
   redactKagiSessionToken
 } from '../../../../../../shared/browser/navigation/browser-url'
 import type { BrowserLoadError } from '../../../../../../shared/browser/workspaces/browser-workspace-types'
-import '../../../../../../shared/orca-profiles/constants'
-import { ORCA_BROWSER_BLANK_URL } from '../../../../../../shared/browser/browser-blank-page'
+import '../../../../../../shared/whale-profiles/constants'
+import { WHALE_BROWSER_BLANK_URL } from '../../../../../../shared/browser/browser-blank-page'
 import { translate } from '@/i18n/i18n'
 import { BROWSER_GUEST_RECOVERY_ERROR_CODE } from '../recovery/browser-page-guest-recovery'
 import { releaseBrowserPageMount } from '../retention/browser-page-mount-admission'
@@ -123,7 +123,7 @@ export function createBrowserPageWebviewLoadingHandlers({
     if (urlChanged) {
       onSetUrlRef.current(browserTabId, browserModelUrl)
     }
-    if (keepAddressBarFocusRef.current && currentUrl === ORCA_BROWSER_BLANK_URL) {
+    if (keepAddressBarFocusRef.current && currentUrl === WHALE_BROWSER_BLANK_URL) {
       focusAddressBarNow()
     } else {
       keepAddressBarFocusRef.current = false

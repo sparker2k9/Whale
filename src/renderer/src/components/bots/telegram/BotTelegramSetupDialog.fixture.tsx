@@ -10,7 +10,7 @@ const BOT = { ...base, id: 'bot-scout', name: 'Scout' }
 const PAIRING = {
   pairingId: 'pair-fixture-1',
   suggestedUsername: 'scout_a8f29c10fe_bot',
-  deepLink: 'https://t.me/newbot/OrcaSetupBot/scout_a8f29c10fe_bot?name=Scout',
+  deepLink: 'https://t.me/newbot/WhaleSetupBot/scout_a8f29c10fe_bot?name=Scout',
   expiresAt: Date.now() + 580_000
 }
 const CONNECTED = {

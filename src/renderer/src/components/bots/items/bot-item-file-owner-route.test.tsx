@@ -130,7 +130,7 @@ it.each(['other window', 'owned', 'tab share', 'visible workspace', 'system'])(
         url,
         expect.objectContaining({
           worktreeId: visible ? 'folder:other' : home,
-          forceDestination: scenario === 'system' ? 'system' : 'orca'
+          forceDestination: scenario === 'system' ? 'system' : 'whale'
         })
       )
     }

@@ -169,7 +169,7 @@ function replying(
       folderWorkspaces: [
         makeFolderWorkspace({
           id: sampleBot.folderWorkspaceId,
-          folderPath: '/home/me/.orca/bots/sample-bot'
+          folderPath: '/home/me/.whale/bots/sample-bot'
         })
       ]
     },

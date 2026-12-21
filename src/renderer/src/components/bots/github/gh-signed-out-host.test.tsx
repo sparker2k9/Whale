@@ -9,7 +9,7 @@ import { useGhSignedOutHost } from './GhSignedOutLine'
 const signedOut: BotGitHubView = {
   status: 'ready',
   github: {
-    installUrl: 'https://github.com/apps/orca/installations/new',
+    installUrl: 'https://github.com/apps/whale/installations/new',
     account: { userId: '1', login: 'owner' },
     installations: [],
     defaultBotId: null,
@@ -23,7 +23,7 @@ const pairedServer = [
 ] as unknown as AppState['runtimeEnvironments']
 
 afterEach(() => {
-  Reflect.deleteProperty(globalThis, '__ORCA_WEB_CLIENT__')
+  Reflect.deleteProperty(globalThis, '__WHALE_WEB_CLIENT__')
 })
 
 describe('where gh is signed out', () => {
@@ -32,7 +32,7 @@ describe('where gh is signed out', () => {
     expect(renderHook(() => useGhSignedOutHost('local', signedOut)).result.current).toBe(
       'this computer'
     )
-    Reflect.set(globalThis, '__ORCA_WEB_CLIENT__', true)
+    Reflect.set(globalThis, '__WHALE_WEB_CLIENT__', true)
     expect(renderHook(() => useGhSignedOutHost('local', signedOut)).result.current).toBe('m4 air')
     expect(renderHook(() => useGhSignedOutHost('runtime:env_m4', signedOut)).result.current).toBe(
       'm4 air'

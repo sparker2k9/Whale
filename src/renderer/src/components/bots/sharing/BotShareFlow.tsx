@@ -7,7 +7,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import { copyLinkText } from '@/lib/clipboard/copy-link-text'
 import type { Bot } from '../../../../../shared/bot-types'
 import { BOT_SHARE_ERRORS } from '../../../../../shared/bots/bot-share-errors'
-import { useOrcaCloudSignedOut } from '../orca-cloud-signed-out'
+import { useWhaleCloudSignedOut } from '../whale-cloud-signed-out'
 import { botShareFlagPage } from './bot-share-flags'
 import {
   botShareFlagSpot,
@@ -42,7 +42,7 @@ export function BotShareFlow({
   shareId,
   ...props
 }: BotShareFlowProps & { link?: BotShareLink | null; shareId?: string }): React.JSX.Element {
-  const signedOut = useOrcaCloudSignedOut()
+  const signedOut = useWhaleCloudSignedOut()
   const linkState = useBotShareLink(props.bot, link, signedOut, shareId)
   return <BotSharePreview {...props} linkState={linkState} />
 }
@@ -123,7 +123,7 @@ function ShareBody({
       if (openBotHomeFileAtLine(bot, spot.homePath, spot.flag.line)) {
         onClose()
       } else {
-        toast.error(t('bots.share.openFailed', 'Orca could not open this file.'))
+        toast.error(t('bots.share.openFailed', 'Whale could not open this file.'))
       }
     }
   }

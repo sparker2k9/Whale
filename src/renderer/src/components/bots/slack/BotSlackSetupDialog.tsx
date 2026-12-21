@@ -51,7 +51,7 @@ import {
   slackReconnectOffer,
   slackReconnectTitle
 } from './SlackReconnectStep'
-import { OrcaCloudSignInDialogBody, orcaCloudSignInReason } from '../orca-cloud-sign-in'
+import { WhaleCloudSignInDialogBody, whaleCloudSignInReason } from '../whale-cloud-sign-in'
 
 const SLACK = { id: 'slack', Icon: SlackIcon } as const
 
@@ -119,7 +119,7 @@ function BotSlackSetupFlow({
   const offer = useSlackHandOffOffer(bot, step)
   const outage = useResumeWhenHostReturns(step, useBotHostOutage(bot.hostId), retry)
   const problem = slackSetupProblem(step, outage)
-  // Back from Slack's page in Orca's browser once the install ends, or needs the owner. Stepping aside
+  // Back from Slack's page in Whale's browser once the install ends, or needs the owner. Stepping aside
   // mounts this flow anew, which checks again before it waits again: that is not an end.
   const settled =
     step.kind === 'installed' ||
@@ -135,7 +135,7 @@ function BotSlackSetupFlow({
       comeBack()
     }
   }, [away, settled, comeBack])
-  const ownEmail = useAppStoreKey('orcaProfileAuthStatus', (auth) => auth?.cloud?.email) ?? null
+  const ownEmail = useAppStoreKey('whaleProfileAuthStatus', (auth) => auth?.cloud?.email) ?? null
   const [checkedSlack, setCheckedSlack] = useState(false)
   // The token form instead of this computer's offered sign-in: chosen, or already in use when the
   // offer arrives, so a late offer never takes away a token being typed (it shows above the form).
@@ -148,9 +148,9 @@ function BotSlackSetupFlow({
   // step signs in that server instead.
   if (step.kind === 'failed' && signedOutHere(step, hostName)) {
     return (
-      <OrcaCloudSignInDialogBody
+      <WhaleCloudSignInDialogBody
         title={title}
-        reason={orcaCloudSignInReason('slack')}
+        reason={whaleCloudSignInReason('slack')}
         onCancel={onClose}
         onSignedIn={retry}
       />
@@ -334,7 +334,7 @@ function BotSlackSetupFlow({
             <p className="text-sm">
               {t(
                 'bots.slack.setup.uncertain',
-                'Slack may have created an app named {{name}} that Orca cannot use. Delete it in Slack app settings if it is there, then set up again.',
+                'Slack may have created an app named {{name}} that Whale cannot use. Delete it in Slack app settings if it is there, then set up again.',
                 { name: bot.name }
               )}
             </p>

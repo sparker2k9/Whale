@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { readHostBots } from '@/lib/bot-catalog'
-import { readSharedBotHostAccount } from '@/lib/bot-host-orca-account'
+import { readSharedBotHostAccount } from '@/lib/bot-host-whale-account'
 import {
   readBotSlack,
   readBotSlackOnDemand,

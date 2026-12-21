@@ -32,10 +32,10 @@ import { signedOutHere } from '../bot-host-copy'
 import { BOT_SLACK_DESKTOP_ERRORS } from '../../../../../shared/connector-bot-slack-contract'
 import { botErrorMessage } from '../bot-presentation'
 import {
-  OrcaCloudSignInDialogBody,
-  OrcaCloudSignInGate,
-  orcaCloudSignInReason
-} from '../orca-cloud-sign-in'
+  WhaleCloudSignInDialogBody,
+  WhaleCloudSignInGate,
+  whaleCloudSignInReason
+} from '../whale-cloud-sign-in'
 import { ConnectWaiting, ConnectorSetupHeader, connectorSetupFor } from '../connector-connect-parts'
 import { useConfirmConnectorSignOut } from '../connector-sign-out-confirm'
 import { botGitHubErrorMessage, gitHubInstallMessage, gitHubPushesAs } from './bot-github-copy'
@@ -67,7 +67,7 @@ function BotGitHubSetupFlow({
 }): React.JSX.Element {
   const t = useTranslate()
   const view = useBotGitHub(bot.hostId)
-  // The sign-in this setup starts was for turning the bot on: once it links where Orca is installed,
+  // The sign-in this setup starts was for turning the bot on: once it links where Whale is installed,
   // the bot turns on with no second click. A link from any other surface or setup doesn't count.
   const signIn = useResumeAfterConnect(bot.hostId, 'github', {
     owner: gitHubSetupOwner(record.bot),
@@ -161,9 +161,9 @@ function BotGitHubSetupFlow({
   // step signs in that server instead.
   if (step.kind === 'failed' && signedOutHere(step, hostName)) {
     return (
-      <OrcaCloudSignInDialogBody
+      <WhaleCloudSignInDialogBody
         title={title}
-        reason={orcaCloudSignInReason('github')}
+        reason={whaleCloudSignInReason('github')}
         onCancel={closeGitHubInstall}
         onSignedIn={() => refreshBotGitHub(bot.hostId)}
         onSignInStart={onSignInStart}
@@ -195,7 +195,7 @@ function BotGitHubSetupFlow({
             step.kind === 'connect' ||
             step.kind === 'waiting' ||
             step.kind === 'install' ||
-            // Still following a trip to GitHub (Orca's browser or the system one): × must not drop it.
+            // Still following a trip to GitHub (Whale's browser or the system one): × must not drop it.
             record.waiting ||
             awaiting
           }
@@ -251,7 +251,10 @@ function BotGitHubSetupFlow({
               </p>
               <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
                 <Lock className="size-3.5 shrink-0" />
-                {t('bots.github.connect.readsOnly', 'Orca only reads your GitHub username and id.')}
+                {t(
+                  'bots.github.connect.readsOnly',
+                  'Whale only reads your GitHub username and id.'
+                )}
               </p>
             </div>
             {step.error ? (
@@ -358,7 +361,7 @@ function BotGitHubSetupFlow({
   )
 }
 
-/** "Add connector → GitHub": one browser trip signs in and installs the Orca app, then the bot is turned on.
+/** "Add connector → GitHub": one browser trip signs in and installs the Whale app, then the bot is turned on.
  *  Rendered from the saved record: minimizing closes it, overlay and all, and Expand builds it again. */
 export function BotGitHubSetupDialog({
   bot,
@@ -369,7 +372,7 @@ export function BotGitHubSetupDialog({
 }): React.JSX.Element {
   const t = useTranslate()
   const open = record.surface === 'dialog'
-  const { dismiss, ...orcaSignIn } = useGitHubInstallDismiss(record)
+  const { dismiss, ...whaleSignIn } = useGitHubInstallDismiss(record)
   const title = record.wasOn
     ? t('bots.github.setup.titleOn', '{{name}} in GitHub', { name: bot.name })
     : t('bots.github.setup.addTitle', 'Add {{name}}', { name: bot.name })
@@ -391,11 +394,11 @@ export function BotGitHubSetupDialog({
       >
         {open ? (
           <div className="flex min-w-0 flex-col gap-4">
-            <OrcaCloudSignInGate
-              {...orcaSignIn}
+            <WhaleCloudSignInGate
+              {...whaleSignIn}
               hostId={bot.hostId}
               title={title}
-              reason={orcaCloudSignInReason('github')}
+              reason={whaleCloudSignInReason('github')}
               onCancel={closeGitHubInstall}
               resume={() => refreshBotGitHub(bot.hostId)}
               corner={
@@ -404,8 +407,8 @@ export function BotGitHubSetupDialog({
                 ) : undefined
               }
             >
-              <BotGitHubSetupFlow bot={bot} record={record} title={title} {...orcaSignIn} />
-            </OrcaCloudSignInGate>
+              <BotGitHubSetupFlow bot={bot} record={record} title={title} {...whaleSignIn} />
+            </WhaleCloudSignInGate>
           </div>
         ) : null}
       </DialogContent>

@@ -21,15 +21,15 @@ vi.mock('../team-share/bot-team-share-rpc', () => ({
   removeBotTeamShare,
   resendBotTeamShare
 }))
-vi.mock('@/lib/bot-host-orca-account', () => ({
-  useBotHostOrcaAccount: () => ({ state: 'signed-in', email: 'jo@acme.co', displayName: 'Jo' })
+vi.mock('@/lib/bot-host-whale-account', () => ({
+  useBotHostWhaleAccount: () => ({ state: 'signed-in', email: 'jo@acme.co', displayName: 'Jo' })
 }))
 vi.mock('@/runtime/hosts/shared-bot-hosts/shared-bot-host-catalog', () => ({
   useTeamSharingOffered: () => true
 }))
 vi.mock('../bot-connector-entries', () => ({ useBotConnectorEntries: () => [] }))
 vi.mock('../use-bot-host-label', () => ({ useBotHostLabel: () => null }))
-vi.mock('../orca-cloud-signed-out', () => ({ useOrcaCloudSignedOut: () => false }))
+vi.mock('../whale-cloud-signed-out', () => ({ useWhaleCloudSignedOut: () => false }))
 const linkRead = vi.hoisted(() => {
   const read: { current: LinkRead } = { current: { kind: 'read', link: null } }
   return read

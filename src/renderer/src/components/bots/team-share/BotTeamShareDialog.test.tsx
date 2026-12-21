@@ -17,8 +17,8 @@ vi.mock('./bot-team-share-rpc', () => ({
   removeBotTeamShare: vi.fn(async () => ({})),
   resendBotTeamShare: vi.fn(async () => ({ emailed: true }))
 }))
-vi.mock('@/lib/bot-host-orca-account', () => ({
-  useBotHostOrcaAccount: () => ({ state: 'signed-in', email: 'jo@acme.co', displayName: 'Jo' }),
+vi.mock('@/lib/bot-host-whale-account', () => ({
+  useBotHostWhaleAccount: () => ({ state: 'signed-in', email: 'jo@acme.co', displayName: 'Jo' }),
   useBotHostOnOwnAccount: () => true
 }))
 // A Slack workspace with a member and a search that finds people: none of it may reach the dialog.
@@ -40,7 +40,7 @@ vi.mock('../slack/use-slack-who-can-ask', () => ({
   })
 }))
 vi.mock('../use-bot-host-label', () => ({ useBotHostLabel: () => 'Jo’s Mac' }))
-vi.mock('../orca-cloud-signed-out', () => ({ useOrcaCloudSignedOut: () => false }))
+vi.mock('../whale-cloud-signed-out', () => ({ useWhaleCloudSignedOut: () => false }))
 vi.mock('../sharing/use-shared-bot-request-answer', () => ({
   useSharedBotRequestAnswer: () => ({ answering: false, answer: async () => {} })
 }))
@@ -141,9 +141,9 @@ afterEach(() => {
 })
 
 describe('the Share dialog', () => {
-  it('adds Orca people only: no Slack or GitHub people, search or link marks', async () => {
+  it('adds Whale people only: no Slack or GitHub people, search or link marks', async () => {
     await open()
-    expect(field().getAttribute('placeholder')).toBe('Email or Orca account')
+    expect(field().getAttribute('placeholder')).toBe('Email or Whale account')
     expect(screen.queryByText('Sam Slack')).toBeNull()
     expect(screen.queryByRole('img', { name: 'Slack' })).toBeNull()
     await act(async () => {

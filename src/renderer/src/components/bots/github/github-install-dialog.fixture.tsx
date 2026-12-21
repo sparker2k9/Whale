@@ -4,19 +4,19 @@ import type { ConnectorGitHubInstallation } from '../../../../../shared/connecto
 import {
   Setup,
   clickAddRepositories,
-  inOrcaStore,
+  inWhaleStore,
   marketing,
   settle,
   setGitHubInstallations,
-  stablyai,
+  sparker2k9,
   stubGitHub
 } from './github-setup-dialog.test-fixture'
 
 // What GitHub's install page saved: a repository on the first install, and a new organization.
 const afterGitHub: ConnectorGitHubInstallation[] = [
   {
-    ...stablyai,
-    repositories: [...(stablyai.repositories ?? []), { fullName: 'stablyai/handbook' }]
+    ...sparker2k9,
+    repositories: [...(sparker2k9.repositories ?? []), { fullName: 'sparker2k9/handbook' }]
   },
   {
     installationId: '2',
@@ -32,7 +32,7 @@ const triage: Bot = {
   folder: 'github-issue-triage'
 }
 
-/** Stand-ins for the bot's chat and Orca's browser pane beside it, under the pill. */
+/** Stand-ins for the bot's chat and Whale's browser pane beside it, under the pill. */
 function Scene({ chatWidth = 300 }: { chatWidth?: number }): React.JSX.Element {
   return (
     <div className="fixed inset-0 flex flex-col bg-background">
@@ -62,10 +62,10 @@ function Scene({ chatWidth = 300 }: { chatWidth?: number }): React.JSX.Element {
         </div>
         <div className="flex min-w-0 flex-1 flex-col">
           <div className="border-b border-border px-3 py-2.5 text-xs text-muted-foreground">
-            github.com/organizations/stablyai/settings/installations
+            github.com/organizations/sparker2k9/settings/installations
           </div>
           <div className="grid flex-1 place-items-center text-sm text-muted-foreground">
-            GitHub&apos;s install page (Orca browser pane)
+            GitHub&apos;s install page (Whale browser pane)
           </div>
         </div>
       </div>
@@ -79,7 +79,7 @@ function Scene({ chatWidth = 300 }: { chatWidth?: number }): React.JSX.Element {
 
 export const before = defineFixture({
   width: 1100,
-  store: inOrcaStore,
+  store: inWhaleStore,
   setup: () => stubGitHub(),
   render: () => <Scene />
 })
@@ -99,9 +99,9 @@ export const done = defineFixture({
       with: [
         {
           installationId: '1',
-          accountLogin: 'stablyai',
-          repositories: ['orca', 'website', 'handbook', 'api', 'plugins', 'devex', 'widgets'].map(
-            (name) => ({ fullName: `stablyai/${name}` })
+          accountLogin: 'sparker2k9',
+          repositories: ['whale', 'website', 'handbook', 'api', 'plugins', 'devex', 'widgets'].map(
+            (name) => ({ fullName: `sparker2k9/${name}` })
           )
         }
       ]
@@ -109,19 +109,19 @@ export const done = defineFixture({
   render: () => <Scene />
 })
 
-// GitHub's page opened in Orca's browser: setup minimized to the pill by itself.
-export const inOrcaMinimized = defineFixture({
+// GitHub's page opened in Whale's browser: setup minimized to the pill by itself.
+export const inWhaleMinimized = defineFixture({
   width: 1100,
-  store: inOrcaStore,
+  store: inWhaleStore,
   setup: () => stubGitHub(),
   render: () => <Scene />,
   interact: () => clickAddRepositories()
 })
 
 // GitHub reported the save: the pill says what was added, before it expands.
-export const inOrcaDone = defineFixture({
+export const inwhaledone = defineFixture({
   width: 1100,
-  store: inOrcaStore,
+  store: inWhaleStore,
   setup: () => stubGitHub(),
   render: () => <Scene />,
   interact: async () => {
@@ -133,9 +133,9 @@ export const inOrcaDone = defineFixture({
 })
 
 // Then the dialog opens again on the new repositories.
-export const inOrcaExpanded = defineFixture({
+export const inWhaleExpanded = defineFixture({
   width: 1100,
-  store: inOrcaStore,
+  store: inWhaleStore,
   setup: () => stubGitHub(),
   render: () => <Scene />,
   interact: async () => {

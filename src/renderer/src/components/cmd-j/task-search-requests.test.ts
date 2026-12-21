@@ -8,7 +8,7 @@ import {
 } from '@/store/github/requests/request-coordination'
 import type { ExecutionHostId } from '../../../../shared/execution-host/execution-host'
 import type { Repo } from '../../../../shared/repository/repo-types'
-import { getDefaultSettings } from '../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../shared/whale-profiles/constants'
 import { getTaskPageRepoSourceContext } from '../../lib/work-items/task-repo-source-context'
 import { EMPTY_PALETTE_FILTER } from './palette-filter'
 import { createCmdJTaskSearchRequests } from './task-search-requests'

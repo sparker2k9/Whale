@@ -11,7 +11,7 @@ import {
   DialogTitle
 } from '@/components/ui/dialog'
 import { useAppStore } from '@/store/index'
-import { resolveActiveOrcaProfileAccountEmail } from './browser-data-import-model'
+import { resolveActiveWhaleProfileAccountEmail } from './browser-data-import-model'
 import { BrowserDataImportCategoryList } from './BrowserDataImportCategoryList'
 import { BrowserDataImportResultsCard } from './BrowserDataImportResultsCard'
 import { BrowserDataImportSourceSelect } from './BrowserDataImportSourceSelect'
@@ -35,7 +35,7 @@ function BrowserDataImportDialogOpen(props: BrowserDataImportDialogProps): React
     document.activeElement instanceof HTMLElement ? document.activeElement : null
   )
 
-  const activeProfileAccount = useAppStore(resolveActiveOrcaProfileAccountEmail)
+  const activeProfileAccount = useAppStore(resolveActiveWhaleProfileAccountEmail)
   const {
     closeIfIdle,
     phase,

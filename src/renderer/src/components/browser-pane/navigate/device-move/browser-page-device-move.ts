@@ -18,7 +18,7 @@ import {
 import { isDesktopCreatedTabInFrameDrawnServerWorkspace } from '@/store/workspace-layout/frames/frame-drawn-desktop-created-tabs'
 import type { Tab } from '../../../../../../shared/workspace-layout/tab-groups/tab-types'
 import { normalizeBrowserNavigationUrl } from '../../../../../../shared/browser/navigation/browser-url'
-import { ORCA_BROWSER_BLANK_URL } from '../../../../../../shared/browser/browser-blank-page'
+import { WHALE_BROWSER_BLANK_URL } from '../../../../../../shared/browser/browser-blank-page'
 
 /** Where the page renders after the move: this desktop ('client') or the paired server ('server'). */
 export type BrowserPageMoveDestination = 'client' | 'server'
@@ -34,7 +34,7 @@ export function resolveBrowserPageMoveUrl(url: string | null | undefined): strin
   } catch {
     return undefined
   }
-  if (!normalized || normalized === ORCA_BROWSER_BLANK_URL || normalized.startsWith('file:')) {
+  if (!normalized || normalized === WHALE_BROWSER_BLANK_URL || normalized.startsWith('file:')) {
     return undefined
   }
   return normalized
@@ -46,7 +46,7 @@ function addressSurvivesMove(url: string | null | undefined): boolean {
     return true
   }
   try {
-    return normalizeBrowserNavigationUrl(url) === ORCA_BROWSER_BLANK_URL
+    return normalizeBrowserNavigationUrl(url) === WHALE_BROWSER_BLANK_URL
   } catch {
     return false
   }

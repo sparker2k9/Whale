@@ -161,7 +161,7 @@ export function useMonacoGitBlame(params: {
               showIfCollapsed: true,
               after: {
                 content: INLINE_BLAME_GAP + formatLineBlameSummary(line),
-                inlineClassName: 'orca-git-blame-inline',
+                inlineClassName: 'whale-git-blame-inline',
                 // End and clicks past the line end would otherwise put the caret after the blame.
                 cursorStops: monaco.editor.InjectedTextCursorStops.Left
               },

@@ -2,7 +2,7 @@
 import { act, cleanup, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { useAppStore } from '@/store'
-import type { PersistedUIState } from '../../../../shared/orca-profiles/persisted-ui-state-types'
+import type { PersistedUIState } from '../../../../shared/whale-profiles/persisted-ui-state-types'
 import {
   capturePersistedUIWriteBaseline,
   diffPersistedUIWriteFields,
@@ -95,7 +95,7 @@ describe('useBotPanelMemory', () => {
         .hydratePersistedUI(makePersistedUI({ rightSidebarOpen: false }), 'sync')
     )
     expect(useAppStore.getState().rightSidebarOpen).toBe(true)
-    expect(window.localStorage.getItem('orca.bots.panelClosed')).toBeNull()
+    expect(window.localStorage.getItem('whale.bots.panelClosed')).toBeNull()
 
     navigate('ws')
     expect(useAppStore.getState().rightSidebarOpen).toBe(false)
@@ -129,7 +129,7 @@ describe('useBotPanelMemory', () => {
     act(() => useAppStore.getState().toggleRightSidebar())
     expect(useAppStore.getState().rightSidebarOpen).toBe(true)
     expect(pendingWrite()).toEqual({ rightSidebarOpen: true })
-    expect(window.localStorage.getItem('orca.bots.panelClosed')).toBeNull()
+    expect(window.localStorage.getItem('whale.bots.panelClosed')).toBeNull()
   })
 
   it('keeps the workspace tab when a bot page tab is picked', () => {
@@ -169,7 +169,7 @@ describe('useBotPanelMemory', () => {
     act(() => useAppStore.setState({ activeWorktreeId: 'ws', activePendingCreationId: null }))
     expect(selectRightSidebarOwnerWorktreeId(useAppStore.getState())).toBe('ws')
     expect(useAppStore.getState().rightSidebarOpen).toBe(false)
-    expect(window.localStorage.getItem('orca.bots.panelClosed')).toBeNull()
+    expect(window.localStorage.getItem('whale.bots.panelClosed')).toBeNull()
     expect(pendingWrite()).toEqual({})
   })
 
@@ -183,7 +183,7 @@ describe('useBotPanelMemory', () => {
 
     expect(selectRightSidebarOwnerWorktreeId(useAppStore.getState())).toBe(BOT_HOME)
     expect(useAppStore.getState().rightSidebarOpen).toBe(true)
-    expect(window.localStorage.getItem('orca.bots.panelClosed')).toBeNull()
+    expect(window.localStorage.getItem('whale.bots.panelClosed')).toBeNull()
     expect(pendingWrite()).toEqual({})
   })
 })

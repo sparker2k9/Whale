@@ -12,7 +12,7 @@ import {
   type HostAccessRequest
 } from '@/lib/bot-access-requests'
 import { updateBot } from '@/lib/bot-catalog'
-import { useBotHostOnOwnAccount } from '@/lib/bot-host-orca-account'
+import { useBotHostOnOwnAccount } from '@/lib/bot-host-whale-account'
 import {
   BOT_MAX_MEMBERS,
   botMemberSource,
@@ -31,7 +31,7 @@ import {
 import { useConfirmBotAccess } from './bot-access-confirm'
 import { botErrorMessage } from './bot-presentation'
 import type { BotWhoCanAskService } from './BotWhoCanAskList'
-import { useOrcaCloudSignedOut } from './orca-cloud-signed-out'
+import { useWhaleCloudSignedOut } from './whale-cloud-signed-out'
 import { useBotHostLabel } from './use-bot-host-label'
 
 // A request's row repeats no name: Slack's real name often equals the display name.
@@ -95,7 +95,7 @@ export function useBotWhoCanAsk(bot: Bot, service: BotWhoCanAskService) {
   const takes = service.accessRequests
   const forThisList = (request: HostAccessRequest): boolean => forList(bot, takes, request)
   const requests = useWhoCanAskRequests(bot, service)
-  const requestsWaitOnSignIn = useOrcaCloudSignedOut(bot.hostId) && takes !== undefined
+  const requestsWaitOnSignIn = useWhaleCloudSignedOut(bot.hostId) && takes !== undefined
 
   // An add past a limit saves nobody; say who and which limit.
   const fullMessage = (error: unknown): string | null => {
@@ -214,7 +214,7 @@ export function useBotWhoCanAsk(bot: Bot, service: BotWhoCanAskService) {
     )
   }
 
-  // The owner's "Review in Orca" link opens straight onto its confirmation.
+  // The owner's "Review in Whale" link opens straight onto its confirmation.
   const linked = useAccessReview()
   const reviewLinked = useEffectEvent(() => {
     const request = takeAccessReview(forThisList)

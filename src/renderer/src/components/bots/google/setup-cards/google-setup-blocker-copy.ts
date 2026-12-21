@@ -1,5 +1,5 @@
 // The card's words for where a setup is stuck and its buttons. They match the host's English
-// (google-setup-blocker.ts), which `orca bot google-setup show` prints, so the bot names the same.
+// (google-setup-blocker.ts), which `whale bot google-setup show` prints, so the bot names the same.
 import { translate } from '@/i18n/i18n'
 import {
   GOOGLE_SETUP_ALLOW_NAMES_UP_TO,
@@ -69,7 +69,7 @@ export function googleSetupBlockerText(blocker: GoogleSetupBlocker): string {
         })
       )
     case 'no-key':
-      return translate('bots.googleSetup.blocker.noKey', 'Orca needs the app’s key first.')
+      return translate('bots.googleSetup.blocker.noKey', 'Whale needs the app’s key first.')
     case 'key-gone':
       return translate(
         'bots.googleSetup.blocker.keyGone',
@@ -112,7 +112,7 @@ export function googleSetupBlockerText(blocker: GoogleSetupBlocker): string {
     case 'check-failed':
       return translate(
         'bots.googleSetup.blocker.checkFailed',
-        'Orca couldn’t check {{services}}.',
+        'Whale couldn’t check {{services}}.',
         { services: googleSetupServicesList(blocker.services) }
       )
   }

@@ -12,8 +12,8 @@ import {
   redactKagiSessionToken
 } from '../../../../../shared/browser/navigation/browser-url'
 import type { BrowserLoadError } from '../../../../../shared/browser/workspaces/browser-workspace-types'
-import '../../../../../shared/orca-profiles/constants'
-import { ORCA_BROWSER_BLANK_URL } from '../../../../../shared/browser/browser-blank-page'
+import '../../../../../shared/whale-profiles/constants'
+import { WHALE_BROWSER_BLANK_URL } from '../../../../../shared/browser/browser-blank-page'
 import { BROWSER_GUEST_RECOVERY_ERROR_CODE } from '../host-guest/recovery/browser-page-guest-recovery'
 import {
   getBrowserDisplayTitle,
@@ -83,20 +83,20 @@ export function navigateBrowserPageToUrl({
     recoveryNavigationValidationRef.current = recoveryLoadError
       ? { committed: false, started: false, targetUrl: normalizedBrowserModelUrl }
       : null
-    if (webview.dataset.orcaAttachWaiting) {
+    if (webview.dataset.whaleAttachWaiting) {
       queueKagiPrivateInitialNavigation(
         browserTabId,
         targetUrl,
         webview.getAttribute('partition') ?? ''
       )
       if (!restartStoppedAttach(webview, normalizedBrowserModelUrl)) {
-        webview.dataset.orcaAttachRequestedUrl = normalizedBrowserModelUrl
+        webview.dataset.whaleAttachRequestedUrl = normalizedBrowserModelUrl
       }
     }
     issueBrowserGuestNavigation(webview, () => {
       webview.src = targetUrl
     })
-    if (targetUrl !== ORCA_BROWSER_BLANK_URL) {
+    if (targetUrl !== WHALE_BROWSER_BLANK_URL) {
       focusWebviewNow()
     }
   }

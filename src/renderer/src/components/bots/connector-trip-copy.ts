@@ -21,7 +21,7 @@ function slackTripErrorMessage(code: string, hostName: string | null): string {
     case 'wrong_account':
       return translate(
         'bots.slack.errors.wrongAccount',
-        'This sign-in was started from another Orca account. Sign in with Slack again from this one.'
+        'This sign-in was started from another Whale account. Sign in with Slack again from this one.'
       )
     default:
       return botSlackErrorMessage(code, hostName)
@@ -63,6 +63,6 @@ export function connectorConnectedMessage(source: ConnectorConnectSource): strin
 export const CONNECTOR_SETTINGS_PANE = {
   linear: 'bots',
   github: 'bots',
-  slack: 'orca-account',
+  slack: 'whale-account',
   discord: 'bots'
 } as const satisfies Record<ConnectorConnectSource, string>

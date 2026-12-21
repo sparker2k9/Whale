@@ -3,10 +3,12 @@ import { splitUnfocusedBrowserAddress } from './browser-address-display'
 
 describe('splitUnfocusedBrowserAddress', () => {
   it('strips https always and splits host from path, query, and hash', () => {
-    expect(splitUnfocusedBrowserAddress('https://github.com/stablyai/orca?tab=prs#top')).toEqual({
-      host: 'github.com',
-      rest: '/stablyai/orca?tab=prs#top'
-    })
+    expect(splitUnfocusedBrowserAddress('https://github.com/sparker2k9/Whale?tab=prs#top')).toEqual(
+      {
+        host: 'github.com',
+        rest: '/sparker2k9/Whale?tab=prs#top'
+      }
+    )
     expect(splitUnfocusedBrowserAddress('https://bank.example.com/login')).toEqual({
       host: 'bank.example.com',
       rest: '/login'

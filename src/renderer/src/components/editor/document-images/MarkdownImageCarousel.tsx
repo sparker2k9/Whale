@@ -63,7 +63,7 @@ export function MarkdownImageCarousel({
             }
           : undefined
       }
-      data-orca-image-carousel={exportContext ? 'true' : undefined}
+      data-whale-image-carousel={exportContext ? 'true' : undefined}
       role="region"
       aria-roledescription={t(
         'auto.components.editor.MarkdownImageCarousel.roledescription',
@@ -95,7 +95,7 @@ export function MarkdownImageCarousel({
     >
       {overlayAction ? (
         <div
-          data-orca-export-hide="true"
+          data-whale-export-hide="true"
           className="absolute top-2 right-2 z-10 opacity-0 transition-opacity group-hover/carousel:opacity-100 group-focus-within/carousel:opacity-100"
         >
           {overlayAction}
@@ -110,7 +110,7 @@ export function MarkdownImageCarousel({
         </p>
       ) : null}
       {images.length > 1 ? (
-        <div className="flex items-center gap-2" data-orca-export-hide="true">
+        <div className="flex items-center gap-2" data-whale-export-hide="true">
           <Button
             type="button"
             variant="ghost"

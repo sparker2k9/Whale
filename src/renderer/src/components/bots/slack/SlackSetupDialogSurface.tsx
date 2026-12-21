@@ -7,7 +7,7 @@ import { focusOpenedBrowserLink } from '@/lib/browser/navigation/browser-link-fo
 import type { BrowserOpenResult } from '@/lib/browser/navigation/browser-link-destination'
 import { botSlackApps, type Bot } from '../../../../../shared/bot-types'
 import { ConnectorSetupDialog, useSetupStepAside } from '../connector-setup-surface'
-import { OrcaCloudSignInGate, orcaCloudSignInReason } from '../orca-cloud-sign-in'
+import { WhaleCloudSignInGate, whaleCloudSignInReason } from '../whale-cloud-sign-in'
 import type { SlackBrowserHandoff, SlackConfigTokenForm } from './SlackConfigTokenForm'
 import { forgetOpenedSlackPages } from './slack-opened-pages'
 
@@ -86,7 +86,7 @@ export function SlackSetupDialogSurface({
     teamId === undefined && botSlackApps(bot).length > 0
       ? t('bots.slack.setup.connectAnother', 'Connect another Slack workspace')
       : t('bots.slack.setup.connect', 'Connect Slack')
-  // Away while Slack's page is in Orca's browser; the flow says when to come back.
+  // Away while Slack's page is in Whale's browser; the flow says when to come back.
   const aside = useSetupStepAside()
   const tokenBrowser = {
     bot: { hostId, id },
@@ -123,10 +123,10 @@ export function SlackSetupDialogSurface({
       waiting
     >
       {tokenPageOpen ? null : (
-        <OrcaCloudSignInGate
+        <WhaleCloudSignInGate
           hostId={bot.hostId}
           title={title}
-          reason={orcaCloudSignInReason('slack')}
+          reason={whaleCloudSignInReason('slack')}
           onCancel={close}
         >
           <Flow
@@ -138,7 +138,7 @@ export function SlackSetupDialogSurface({
             tokenBrowser={tokenBrowser}
             forgetTokenDraft={() => setTokenDraft(undefined)}
           />
-        </OrcaCloudSignInGate>
+        </WhaleCloudSignInGate>
       )}
     </ConnectorSetupDialog>
   )

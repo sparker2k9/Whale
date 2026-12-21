@@ -40,7 +40,7 @@ vi.mock('./use-bot-host-label', () => ({
   selectBotComputerLabel: () => null
 }))
 
-vi.mock('@/lib/bot-host-orca-account', () => ({
+vi.mock('@/lib/bot-host-whale-account', () => ({
   useBotHostOnOwnAccount: () => true
 }))
 

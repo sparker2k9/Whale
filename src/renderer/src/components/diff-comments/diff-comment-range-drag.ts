@@ -100,8 +100,8 @@ export function installDiffCommentRangeDrag({
         range: new Range(range.startLine, 1, range.endLine, 1),
         options: {
           isWholeLine: true,
-          className: 'orca-diff-comment-range-highlight',
-          marginClassName: 'orca-diff-comment-range-margin'
+          className: 'whale-diff-comment-range-highlight',
+          marginClassName: 'whale-diff-comment-range-margin'
         }
       }
     ])

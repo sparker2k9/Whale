@@ -148,9 +148,9 @@ export function createDiffCommentDraftZoneEntry(
   restore?: DraftFocusRestore
 ): DraftZoneEntry {
   const dom = document.createElement('div')
-  dom.className = 'orca-diff-comment-inline'
+  dom.className = 'whale-diff-comment-inline'
   const marginDom = document.createElement('div')
-  marginDom.className = 'orca-diff-comment-draft-margin'
+  marginDom.className = 'whale-diff-comment-draft-margin'
   const disposeDomMouseDownStopper = installDiffCommentZoneMouseDownStopper(dom)
   const disposeMarginMouseDownStopper = installDiffCommentZoneMouseDownStopper(marginDom)
   const root = createRoot(dom)

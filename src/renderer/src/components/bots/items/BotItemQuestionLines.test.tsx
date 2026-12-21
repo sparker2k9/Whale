@@ -29,7 +29,7 @@ it('draws a saved free-text answer as Markdown, its bot mention as a chip', () =
   expect(container.textContent).toContain('Merge it now? →')
   expect(container.querySelector('strong')?.textContent).toBe('bold')
   expect(container.querySelector('code')?.textContent).toBe('code')
-  expect(container.querySelector('[data-orca-mention]')?.textContent).toContain('Reviewer')
+  expect(container.querySelector('[data-whale-mention]')?.textContent).toContain('Reviewer')
   expect(container.textContent).not.toMatch(/\*\*|`|bot:bot-2/)
   // The line holds the answer's Markdown blocks, so it is no <p>.
   expect(container.querySelector('p p, p div')).toBeNull()

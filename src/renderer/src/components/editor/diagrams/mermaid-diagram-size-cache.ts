@@ -4,9 +4,9 @@ import { setWithLRU } from '../model-lifetime/retention/editor-view-state-cache'
 
 export type MermaidDiagramSize = { width: number; height: number }
 
-const STORAGE_KEY = 'orca.mermaid.peleDiagramSizes'
+const STORAGE_KEY = 'whale.mermaid.peleDiagramSizes'
 // Sizes the previous renderer drew; they no longer match.
-const RETIRED_STORAGE_KEY = 'orca.mermaid.diagramSizes'
+const RETIRED_STORAGE_KEY = 'whale.mermaid.diagramSizes'
 const MAX_ENTRIES = 2000
 const PERSIST_DELAY_MS = 1000
 

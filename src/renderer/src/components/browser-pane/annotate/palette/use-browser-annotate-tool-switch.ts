@@ -212,7 +212,7 @@ export function useBrowserAnnotateToolSwitch({
           // No clean page to freeze; leave the mode rather than draw over the picker's overlay.
           toast.error(
             translate(
-              'auto.components.browser-pane.markup.errorCapture',
+              'auto.components.browser-pane.markup.errWhalepture',
               'Could not capture the page to draw on.'
             )
           )

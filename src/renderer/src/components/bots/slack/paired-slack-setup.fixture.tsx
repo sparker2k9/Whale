@@ -6,10 +6,10 @@ import { useAppStore } from '@/store'
 import type { Bot } from '../../../../../shared/bot-types'
 import type { ConnectorBotSlackState } from '../../../../../shared/connector-bot-slack-contract'
 import type { PublicKnownRuntimeEnvironment } from '../../../../../shared/remote-runtime/host-catalog/runtime-environments'
-import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../shared/whale-profiles/constants'
 import { BotSlackSetupDialog } from './BotSlackSetupDialog'
 
-// A bot on build-box (its own Orca account), set up from a desktop signed in as alex@example.com,
+// A bot on build-box (its own Whale account), set up from a desktop signed in as alex@example.com,
 // whose own Release bot is already in Acme.
 const base: Bot = {
   id: 'bot-release',
@@ -54,7 +54,7 @@ type Scene = {
   server: ConnectorBotSlackState
   /** setUpApp's link lives this long from now; negative is already past. */
   expiresInMs?: number
-  /** The server's Orca account; the hand-off line shows only for another one. */
+  /** The server's Whale account; the hand-off line shows only for another one. */
   serverEmail?: string
   mineInLabs?: boolean
   handOffPending?: boolean
@@ -62,7 +62,7 @@ type Scene = {
   long?: boolean
   /** This desktop's own account is read only after the step shows, so its offer arrives late. */
   signedInLate?: boolean
-  /** The server's hand-off refusal, from its Orca Cloud. */
+  /** The server's hand-off refusal, from its Whale Cloud. */
   handOffError?: string
   /** The server dropped: every call to it fails, and its status says it is reconnecting, or gave up. */
   reconnecting?: 'retrying' | 'stopped'
@@ -112,7 +112,7 @@ function stub(scene: Scene): void {
           return createCompatibleRuntimeStatusResponse('build-box')
         case 'bots.list':
           return answered({ bots: [scene.long ? longBot : base] })
-        case 'orcaAccount.status':
+        case 'whaleAccount.status':
           return answered({
             state: 'signed-in',
             email: scene.serverEmail ?? 'builder@example.com',
@@ -145,8 +145,8 @@ function stub(scene: Scene): void {
   Reflect.set(window.api, 'slackHandOff', {
     redeem: async () => ({ ok: true, value: { appId: 'A1', authorizeUrl: AUTHORIZE } })
   })
-  Reflect.set(window.api, 'orcaProfiles', {
-    authStatus: async () => store.orcaProfileAuthStatus
+  Reflect.set(window.api, 'whaleProfiles', {
+    authStatus: async () => store.whaleProfileAuthStatus
   })
 }
 
@@ -159,7 +159,7 @@ const store = {
       { status: createCompatibleRuntimeStatusResponse('build-box').result, checkedAt: 1 }
     ]
   ]),
-  orcaProfileAuthStatus: {
+  whaleProfileAuthStatus: {
     activeProfileId: 'p1',
     configured: true,
     state: 'connected' as const,
@@ -204,16 +204,16 @@ async function fromMenu(item?: string): Promise<void> {
 const longStore = {
   ...store,
   runtimeEnvironments: [{ ...buildBox, name: 'build-box-with-a-very-long-made-up-example-name' }],
-  orcaProfileAuthStatus: {
-    ...store.orcaProfileAuthStatus,
-    cloud: { ...store.orcaProfileAuthStatus.cloud, email: LONG_EMAIL }
+  whaleProfileAuthStatus: {
+    ...store.whaleProfileAuthStatus,
+    cloud: { ...store.whaleProfileAuthStatus.cloud, email: LONG_EMAIL }
   }
 }
 
 // Signed in, with the account not read yet: nothing to offer until it is.
 const lateStore = {
   ...store,
-  orcaProfileAuthStatus: { ...store.orcaProfileAuthStatus, cloud: undefined }
+  whaleProfileAuthStatus: { ...store.whaleProfileAuthStatus, cloud: undefined }
 }
 
 const droppedStore = (state: 'reconnecting' | 'closed') => ({
@@ -315,7 +315,7 @@ export const offerLateWhileTyping = scene(
       )
       field.dispatchEvent(new Event('input', { bubbles: true }))
     }
-    useAppStore.setState({ orcaProfileAuthStatus: store.orcaProfileAuthStatus })
+    useAppStore.setState({ whaleProfileAuthStatus: store.whaleProfileAuthStatus })
     await new Promise((resolve) => setTimeout(resolve, 500))
   }
 )
@@ -436,7 +436,7 @@ async function typeThenSignIn(): Promise<void> {
     )
     field.dispatchEvent(new Event('input', { bubbles: true }))
   }
-  useAppStore.setState({ orcaProfileAuthStatus: store.orcaProfileAuthStatus })
+  useAppStore.setState({ whaleProfileAuthStatus: store.whaleProfileAuthStatus })
   await whenShown(USE_HERE)
 }
 export const reconnectLateOffer340 = scene(lapsedLate, typeThenSignIn, 340)

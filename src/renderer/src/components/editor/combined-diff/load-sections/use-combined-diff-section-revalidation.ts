@@ -2,10 +2,10 @@ import React, { useEffect, useRef } from 'react'
 import type { OpenFile } from '@/store/slices/editor/types/open-file'
 import type { GitStatusEntry } from '../../../../../../shared/git/status/git-status-types'
 import {
-  ORCA_EDITOR_EXTERNAL_FILE_CHANGE_EVENT,
+  WHALE_EDITOR_EXTERNAL_FILE_CHANGE_EVENT,
   type EditorPathMutationTarget
 } from '../../autosave/editor-autosave'
-import { ORCA_WORKTREE_FILE_CHANGE_EVENT } from '@/runtime/files/watching/worktree-file-change-event'
+import { WHALE_WORKTREE_FILE_CHANGE_EVENT } from '@/runtime/files/watching/worktree-file-change-event'
 import { normalizeRuntimePathForComparison } from '../../../../../../shared/file-access/cross-platform-path'
 import { buildCombinedGitStatusSnapshot } from '../resolve-changes/combined-diff-git-status-signature'
 import {
@@ -159,9 +159,9 @@ export function useCombinedDiffSectionRevalidation({
         }
       }
     }
-    window.addEventListener(ORCA_EDITOR_EXTERNAL_FILE_CHANGE_EVENT, handler as EventListener)
+    window.addEventListener(WHALE_EDITOR_EXTERNAL_FILE_CHANGE_EVENT, handler as EventListener)
     return () =>
-      window.removeEventListener(ORCA_EDITOR_EXTERNAL_FILE_CHANGE_EVENT, handler as EventListener)
+      window.removeEventListener(WHALE_EDITOR_EXTERNAL_FILE_CHANGE_EVENT, handler as EventListener)
   }, [
     file.runtimeEnvironmentId,
     file.worktreeId,
@@ -175,7 +175,7 @@ export function useCombinedDiffSectionRevalidation({
       return
     }
     // Watch-gap resync has no paths and must refresh loaded snapshot-backed sections too; storm overflow only refreshes status.
-    const handler = (event: WindowEventMap[typeof ORCA_WORKTREE_FILE_CHANGE_EVENT]): void => {
+    const handler = (event: WindowEventMap[typeof WHALE_WORKTREE_FILE_CHANGE_EVENT]): void => {
       const { payload, runtimeEnvironmentId } = event.detail
       if (
         (runtimeEnvironmentId?.trim() || null) !== (file.runtimeEnvironmentId?.trim() || null) ||
@@ -190,8 +190,8 @@ export function useCombinedDiffSectionRevalidation({
         requestSectionReload(index)
       }
     }
-    window.addEventListener(ORCA_WORKTREE_FILE_CHANGE_EVENT, handler)
-    return () => window.removeEventListener(ORCA_WORKTREE_FILE_CHANGE_EVENT, handler)
+    window.addEventListener(WHALE_WORKTREE_FILE_CHANGE_EVENT, handler)
+    return () => window.removeEventListener(WHALE_WORKTREE_FILE_CHANGE_EVENT, handler)
   }, [
     file.filePath,
     file.runtimeEnvironmentId,

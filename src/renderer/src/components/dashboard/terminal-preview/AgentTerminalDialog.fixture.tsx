@@ -17,7 +17,7 @@ const textOnlyCard: DashboardCard = {
   worktreeId: 'worktree-1',
   tabId: 'tab-1',
   leafId: null,
-  repoName: 'orca',
+  repoName: 'whale',
   worktreeName: 'fix-dialog-width',
   hostKind: 'remote',
   startedAt: 1,

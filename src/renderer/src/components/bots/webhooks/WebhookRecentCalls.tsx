@@ -5,7 +5,7 @@ import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/h
 import type { AutomationBotResultsTo } from '../../../../../shared/automations/automation-definition'
 import type { WebhookCallRow } from '../../../../../shared/rpc-contract/webhooks-params'
 import { NativeChatMessageTimestamp } from '../../native-chat/messages/rows/NativeChatMessageTimestamp'
-import { BotConnectorCaption } from '../bot-connector-people'
+import { BotConnectWhaleption } from '../bot-connector-people'
 import { useWebhookCalls } from './use-webhook-data'
 import { webhookCallLine } from './webhook-call-copy'
 import { webhookErrorMessage } from './webhook-copy'
@@ -42,7 +42,7 @@ export function WebhookRecentCalls({
   const shown = showAll ? calls : collapsed.visible
   return (
     <div className="mt-3">
-      <BotConnectorCaption
+      <BotConnectWhaleption
         title={t('bots.webhooks.recentCalls', 'Recent calls')}
         count={read.status === 'ready' ? calls.length : undefined}
         action={

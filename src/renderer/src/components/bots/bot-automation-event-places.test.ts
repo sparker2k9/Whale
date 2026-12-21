@@ -25,8 +25,8 @@ describe('placesPhrase', () => {
       placesPhrase({
         source: 'github',
         in: ['github:111:repo-1', 'github:111:workspace'],
-        names: { 'github:111:workspace': 'stablyai' }
+        names: { 'github:111:workspace': 'sparker2k9' }
       })
-    ).toBe('in stablyai and 1 more')
+    ).toBe('in sparker2k9 and 1 more')
   })
 })

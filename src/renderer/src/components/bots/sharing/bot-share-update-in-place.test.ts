@@ -18,7 +18,7 @@ vi.mock('./bot-share-rpc', async (original) => ({
 const bot = { id: 'b1', hostId: 'local' } as const
 const LINK: BotShareLink = {
   shareId: 'share-1',
-  url: 'https://orca.example/s/1',
+  url: 'https://whale.example/s/1',
   versionId: 'v1',
   updatedAt: '2026-11-20T00:00:00.000Z',
   digest: 'digest-v1'

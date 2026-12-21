@@ -16,14 +16,14 @@ const PROFILES: BrowserSessionProfile[] = [
   {
     id: 'default',
     scope: 'default',
-    partition: 'persist:orca-browser',
+    partition: 'persist:whale-browser',
     label: 'Default',
     source: null
   },
   {
     id: 'fixture-work',
     scope: 'isolated',
-    partition: 'persist:orca-browser-fixture-work',
+    partition: 'persist:whale-browser-fixture-work',
     label: 'Work',
     source: null
   }
@@ -36,7 +36,7 @@ const PROFILES_WITH_LONG: BrowserSessionProfile[] = [
   {
     id: LONG_PROFILE_ID,
     scope: 'isolated',
-    partition: 'persist:orca-browser-fixture-long',
+    partition: 'persist:whale-browser-fixture-long',
     label: 'Work — Engineering Staging Account 2026-long',
     source: null
   }
@@ -47,7 +47,7 @@ const MANY_PROFILES: BrowserSessionProfile[] = [
   ...Array.from({ length: 24 }, (_, index) => ({
     id: `fixture-profile-${index + 1}`,
     scope: 'isolated' as const,
-    partition: `persist:orca-browser-fixture-profile-${index + 1}`,
+    partition: `persist:whale-browser-fixture-profile-${index + 1}`,
     label:
       index === 11
         ? 'Work — Engineering Staging Account 2026-long'
@@ -118,7 +118,7 @@ function seedLastUsed(source: BrowserCookieImportSource | null): void {
   if (source) {
     rememberBrowserCookieImportLastUsed(source)
   } else {
-    window.localStorage.removeItem('orca.browser.cookieImport.lastUsedSource')
+    window.localStorage.removeItem('whale.browser.cookieImport.lastUsedSource')
   }
 }
 

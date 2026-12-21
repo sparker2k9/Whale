@@ -16,7 +16,7 @@ import type { Bot } from '../../../../shared/bot-types'
 import { botChatFoldKey, type BotChatTreeRead } from '../../../../shared/bots/bot-chat-tree'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../shared/execution-host/execution-host'
 import { getFolderWorkspaceHostIdentity } from '../../../../shared/folder-workspaces/folder-workspace-worktree'
-import { getDefaultSettings } from '../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../shared/whale-profiles/constants'
 import type { Repo } from '../../../../shared/repository/repo-types'
 import {
   getLineageGroupKey,

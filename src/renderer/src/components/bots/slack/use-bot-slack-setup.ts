@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useBots } from '@/lib/bot-catalog'
 import { botSlackCalls } from '@/lib/bot-connector-host-calls'
-import { refreshBotHostOrcaAccount } from '@/lib/bot-host-orca-account'
+import { refreshBotHostWhaleAccount } from '@/lib/bot-host-whale-account'
 import { openConnectorPageByDefault } from '@/lib/connector-page-browser-open'
 import type { ConnectorBrowser } from '@/lib/connector-page-browser-policy'
 import { refreshBotSlack, slackReturnUrl } from '@/lib/bot-slack-state'
@@ -43,7 +43,7 @@ type SetupMount = {
 export function useBotSlackSetup(
   bot: Bot,
   teamId: string | undefined,
-  /** Slack's page opened in Orca's browser, behind the dialog. */
+  /** Slack's page opened in Whale's browser, behind the dialog. */
   onStepAside?: () => void,
   returningToTokenForm = false
 ) {
@@ -136,7 +136,7 @@ export function useBotSlackSetup(
         return
       }
       if (sharedAccountId && result.error === CONNECT_ACCOUNT_CHANGED) {
-        void refreshBotHostOrcaAccount(bot.hostId, { fresh: true, signal: mount.admission.signal })
+        void refreshBotHostWhaleAccount(bot.hostId, { fresh: true, signal: mount.admission.signal })
         setStep({ kind: 'token', reconnect: false, error: null })
         return
       }
@@ -154,7 +154,7 @@ export function useBotSlackSetup(
       setStep({ kind: 'setting-up', handOff: true })
       const host = botSlackCalls(bot.hostId)
       const code = await host.handOff({ botId: bot.id, teamId })
-      // Spent by this desktop's own Orca account, from this window only.
+      // Spent by this desktop's own Whale account, from this window only.
       // A rejected bridge call is a plain failure, so the spinner always ends.
       const app = code.ok
         ? await window.api.slackHandOff

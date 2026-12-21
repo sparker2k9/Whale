@@ -17,8 +17,8 @@ import {
 // Keep guest coordination outside React to break the store/slices → components → store cleanup cycle.
 export const webviewRegistry = new Map<string, Electron.WebviewTag>()
 export const registeredWebContentsIds = new Map<string, number>()
-export const BROWSER_GUEST_DISCARDED = 'orca-browser-guest-discarded'
-export const BROWSER_GUEST_LOST_DURING_DISCARD = 'orca-browser-guest-lost-during-discard'
+export const BROWSER_GUEST_DISCARDED = 'whale-browser-guest-discarded'
+export const BROWSER_GUEST_LOST_DURING_DISCARD = 'whale-browser-guest-lost-during-discard'
 const pendingDiscards = new WeakSet<Electron.WebviewTag>()
 
 export type BrowserWebviewMemoryProfile = {
@@ -26,7 +26,7 @@ export type BrowserWebviewMemoryProfile = {
   registeredBrowserGuestCount: number
 }
 
-const DRAG_LISTENER_KEY = '__orcaBrowserPaneDragListeners'
+const DRAG_LISTENER_KEY = '__whaleBrowserPaneDragListeners'
 let dragListenersAttached = false
 // Retained client-page hosts are not registry webviews but still need native drags to pass through them.
 let dragListenerRetainers = 0

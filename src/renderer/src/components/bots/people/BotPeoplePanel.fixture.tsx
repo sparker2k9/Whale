@@ -85,7 +85,7 @@ function showPanelOf(bot: Bot, hostId: ExecutionHostId): void {
       makeFolderWorkspace({
         id: bot.folderWorkspaceId,
         name: bot.name,
-        folderPath: '/Users/sam/.orca/bots/cos',
+        folderPath: '/Users/sam/.whale/bots/cos',
         executionHostId: hostId
       })
     ]

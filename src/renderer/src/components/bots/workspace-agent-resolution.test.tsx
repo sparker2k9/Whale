@@ -519,7 +519,7 @@ describe('workspace-scoped agent resolution', () => {
             typeof request.params.address === 'string'
               ? request.params.address
               : ''
-          const sessionId = address.replace(/^orca_session_id:/, '')
+          const sessionId = address.replace(/^whale_session_id:/, '')
           return {
             ok: true,
             result: { location: { kind: 'chat', sessionId, worktreeId: VIEW } }

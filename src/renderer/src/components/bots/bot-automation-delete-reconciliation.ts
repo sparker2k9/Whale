@@ -13,7 +13,7 @@ import type { BotActivityWithAuthority } from './use-bot-activity'
 
 type QualifiedRegistration = ReturnType<typeof getRuntimeEnvironmentRegistration>
 
-function waitForCatalog(
+function waitFWhaletalog(
   authority: Extract<BotReadAuthority, { kind: 'environment' }>,
   pairingChanged: boolean,
   deadline: number,
@@ -87,7 +87,7 @@ export async function reconcileBotAutomationDelete(
     error instanceof RuntimeRpcCallError &&
     error.code === 'runtime_environment_changed'
   ) {
-    const qualified = await waitForCatalog(
+    const qualified = await waitFWhaletalog(
       authority,
       isRuntimeEnvironmentPairingChangedError(error),
       deadline,

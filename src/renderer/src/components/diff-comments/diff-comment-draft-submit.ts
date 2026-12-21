@@ -7,7 +7,7 @@ import {
   type DraftZoneEntry
 } from './diff-comment-view-zone-entry'
 
-export const FAILED_DRAFT_TOAST_ACTION_CLASS = 'orca-failed-draft-toast-action'
+export const FAILED_DRAFT_TOAST_ACTION_CLASS = 'whale-failed-draft-toast-action'
 
 export type InFlightDiffCommentSubmission = {
   entry: DraftZoneEntry

@@ -8,7 +8,7 @@ import type { WebhookAdapterId } from '../../../../../shared/connector-webhook-c
 import type { AutomationBotResultsTo } from '../../../../../shared/automations/automation-definition'
 import type { WebhookSummary } from '../../../../../shared/rpc-contract/webhooks-params'
 import type { WebhookErrorCode } from './webhook-host-client'
-import { readOrcaCloudSignedOut } from '../orca-cloud-signed-out'
+import { readWhaleCloudSignedOut } from '../whale-cloud-signed-out'
 import { getRuntimeTargetHostId } from '@/runtime/rpc/targets/runtime-client-target'
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import {
@@ -104,7 +104,7 @@ export function webhookHostLine(
   if (host === 'host_needs_update') {
     return translate(
       'bots.webhooks.hostNeedsUpdate',
-      'Your Orca needs an update before {{bot}} can do this.',
+      'Your Whale needs an update before {{bot}} can do this.',
       { bot: botName }
     )
   }
@@ -143,12 +143,12 @@ export function webhookFallbackText(
   return names
     ? translate(
         'bots.webhooks.fallbackNamed',
-        'Webhook “{{automation}}” is live. Copy its URL from Orca on a computer: Settings › Bots › {{bot}} › Webhooks. To pause or delete it, ask {{bot}} here.',
+        'Webhook “{{automation}}” is live. Copy its URL from Whale on a computer: Settings › Bots › {{bot}} › Webhooks. To pause or delete it, ask {{bot}} here.',
         { automation: names.automationName, bot: names.botName }
       )
     : translate(
         'bots.webhooks.fallback',
-        'This webhook is live. Copy its URL from Orca on a computer, in the bot’s settings under Webhooks. To pause or delete it, ask the bot here.'
+        'This webhook is live. Copy its URL from Whale on a computer, in the bot’s settings under Webhooks. To pause or delete it, ask the bot here.'
       )
 }
 
@@ -164,8 +164,8 @@ export function webhookErrorMessage(
       return translate('bots.webhooks.errors.notFound', 'This webhook was deleted.')
     case 'webhooks_unavailable':
       // Signed out, the cloud that takes the calls can't be reached; that is the reason, not support.
-      return readOrcaCloudSignedOut(getRuntimeTargetHostId(target))
-        ? translate('bots.webhooks.errors.signedOut', 'Paused while signed out of Orca.')
+      return readWhaleCloudSignedOut(getRuntimeTargetHostId(target))
+        ? translate('bots.webhooks.errors.signedOut', 'Paused while signed out of Whale.')
         : translate('bots.webhooks.errors.unavailable', 'Webhooks aren’t available right now.')
     case 'host_offline':
     case 'host_needs_update':

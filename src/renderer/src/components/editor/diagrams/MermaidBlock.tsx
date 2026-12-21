@@ -53,7 +53,7 @@ export default function MermaidBlock({
 }: MermaidBlockProps): React.JSX.Element {
   const t = useTranslate()
   // Pele IDs may only hold letters, digits, - and _.
-  const idPrefix = `orca-mermaid-${useId().replace(/[^\w-]/g, '')}`
+  const idPrefix = `whale-mermaid-${useId().replace(/[^\w-]/g, '')}`
   const [loadError, setLoadError] = useState<string | null>(null)
   // While disabled (a streaming fence), skip type detection on every growing revision.
   const renderer = useSyncExternalStore(mermaidRenderer.subscribe, () =>
@@ -216,7 +216,7 @@ function ExpandableDiagram({
       <button
         ref={buttonRef}
         type="button"
-        data-orca-export-hide="true"
+        data-whale-export-hide="true"
         aria-label={label}
         title={label}
         onClick={(event) => {

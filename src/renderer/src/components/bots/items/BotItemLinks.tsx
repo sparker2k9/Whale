@@ -132,7 +132,7 @@ function linearTitles(cache: AppState['linearIssueCache']): ReadonlyMap<string, 
   return titles
 }
 
-/** A Linear issue's title, when Orca's Linear cache has read it; never a fetch of its own. */
+/** A Linear issue's title, when Whale's Linear cache has read it; never a fetch of its own. */
 export function useLinearTitle(identifier: string | null): string | null {
   return useAppStoreKey('linearIssueCache', (linearIssueCache) =>
     identifier ? (linearTitles(linearIssueCache).get(identifier) ?? null) : null

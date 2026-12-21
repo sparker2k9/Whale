@@ -31,8 +31,8 @@ const hostAccount = vi.hoisted(
     current: { state: 'signed-in', email: 'jo@acme.co', displayName: 'Jo Kim' }
   })
 )
-vi.mock('@/lib/bot-host-orca-account', () => ({
-  useBotHostOrcaAccount: () => hostAccount.current,
+vi.mock('@/lib/bot-host-whale-account', () => ({
+  useBotHostWhaleAccount: () => hostAccount.current,
   useBotHostOnOwnAccount: () => true
 }))
 vi.mock('../team-share/use-bot-panel-sharing', () => ({

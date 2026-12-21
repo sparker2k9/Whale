@@ -3,7 +3,7 @@ import { translate } from '@/i18n/i18n'
 import type { BotGitHubView } from '@/lib/bot-github-state'
 import type { ConnectorGitHubInstallation } from '../../../../../shared/connector-bot-github-contract'
 import { BOT_SLACK_DESKTOP_ERRORS } from '../../../../../shared/connector-bot-slack-contract'
-import { signedOutConnectorFace } from '../orca-cloud-sign-in'
+import { signedOutConnectorFace } from '../whale-cloud-sign-in'
 import {
   botGitHubErrorMessage,
   gitHubInstallationLabel,
@@ -96,11 +96,11 @@ function gitHubStateFace(
         ? gitHubIpAllowListMessage()
         : translate(
             'bots.github.connection.notInstalled',
-            'Signed in as @{{login}}. Install the Orca app on the repositories it may work in.',
+            'Signed in as @{{login}}. Install the Whale app on the repositories it may work in.',
             { login: account.login }
           ),
       status: {
-        label: translate('settings.bots.githubStatus.notInstalled', 'Orca not installed'),
+        label: translate('settings.bots.githubStatus.notInstalled', 'Whale not installed'),
         tone: 'attention'
       },
       ready: false

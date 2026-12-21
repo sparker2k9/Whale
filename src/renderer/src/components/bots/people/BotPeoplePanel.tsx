@@ -8,7 +8,7 @@ import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { useBotHostOrcaAccount } from '@/lib/bot-host-orca-account'
+import { useBotHostWhaleAccount } from '@/lib/bot-host-whale-account'
 import { botTarget } from '@/lib/bot-hosts'
 import type { Bot } from '../../../../../shared/bot-types'
 import { botAccountDisplayName } from '../../../../../shared/bots/bot-home-of'
@@ -115,7 +115,7 @@ function OwnersPeople({ bot }: { bot: Bot }): React.JSX.Element {
     [bot, lastActive]
   )
   const list = useBotTeamShareList(bot)
-  const account = useBotHostOrcaAccount(bot.hostId)
+  const account = useBotHostWhaleAccount(bot.hostId)
   const ownName = account?.state === 'signed-in' ? (botAccountDisplayName(account) ?? '') : ''
   return (
     <PeopleList

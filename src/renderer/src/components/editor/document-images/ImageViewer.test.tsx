@@ -7,7 +7,7 @@ import ImageViewer from './ImageViewer'
 const ONE_BY_ONE_PNG_BASE64 =
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='
 const ONE_BY_ONE_PNG_BYTES = Uint8Array.from(atob(ONE_BY_ONE_PNG_BASE64), (c) => c.charCodeAt(0))
-const MEDIA_URL = 'orca-media://file/grant-token?revision=1'
+const MEDIA_URL = 'whale-media://file/grant-token?revision=1'
 
 const writeClipboardImage = vi.fn(async () => {})
 const readPreviewRange = vi.fn(
@@ -34,7 +34,7 @@ beforeEach(() => {
       fs: { readPreviewRange }
     }
   })
-  // Chromium refuses fetch() on orca-media:// because the scheme has no fetch/CORS privileges.
+  // Chromium refuses fetch() on whale-media:// because the scheme has no fetch/CORS privileges.
   vi.stubGlobal(
     'fetch',
     vi.fn(async () => {
@@ -75,7 +75,7 @@ afterEach(() => {
   }
 })
 
-it('copies an orca-media PNG from the editor viewer’s right-click menu', async () => {
+it('copies an whale-media PNG from the editor viewer’s right-click menu', async () => {
   render(<ImageViewer src={MEDIA_URL} filePath="/workspace/logo.png" mimeType="image/png" />)
 
   fireEvent.load(screen.getByAltText('logo.png'))
@@ -93,7 +93,7 @@ it('copies an orca-media PNG from the editor viewer’s right-click menu', async
   expect(globalThis.fetch).not.toHaveBeenCalled()
 })
 
-it('refuses an oversized orca-media PNG without writing to the clipboard', async () => {
+it('refuses an oversized whale-media PNG without writing to the clipboard', async () => {
   const oversized = new Uint8Array(4 * 1024 * 1024)
   readPreviewRange.mockImplementation(async ({ length }) =>
     oversized.subarray(0, Math.min(length, oversized.byteLength))

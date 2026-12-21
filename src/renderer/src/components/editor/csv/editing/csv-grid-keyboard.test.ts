@@ -33,14 +33,14 @@ describe('csvGridKeyDown', () => {
   const originalNavigator = Object.getOwnPropertyDescriptor(globalThis, 'navigator')
 
   afterEach(() => {
-    Reflect.deleteProperty(globalThis, '__ORCA_WEB_CLIENT__')
+    Reflect.deleteProperty(globalThis, '__WHALE_WEB_CLIENT__')
     if (originalNavigator) {
       Object.defineProperty(globalThis, 'navigator', originalNavigator)
     }
   })
 
   it('defers Ctrl+V (Latin and non-Latin) to native paste on plain-HTTP paired web without clipboard.readText', () => {
-    Reflect.set(globalThis, '__ORCA_WEB_CLIENT__', true)
+    Reflect.set(globalThis, '__WHALE_WEB_CLIENT__', true)
     Object.defineProperty(globalThis, 'navigator', {
       configurable: true,
       value: { platform: 'Win32', userAgent: 'Mozilla/5.0 (Windows NT 10.0)', clipboard: undefined }
@@ -83,7 +83,7 @@ describe('csvGridKeyDown', () => {
   })
 
   it('handles non-Latin Ctrl+V programmatically when desktop Electron clipboard read is available', () => {
-    Reflect.deleteProperty(globalThis, '__ORCA_WEB_CLIENT__')
+    Reflect.deleteProperty(globalThis, '__WHALE_WEB_CLIENT__')
     Object.defineProperty(globalThis, 'navigator', {
       configurable: true,
       value: { platform: 'Win32', userAgent: 'Mozilla/5.0 (Windows NT 10.0)' }

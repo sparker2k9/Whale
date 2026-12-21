@@ -181,7 +181,7 @@ export function issueBrowserGuestNavigation<T>(
   webview: Electron.WebviewTag | null | undefined,
   issue: (guest: Electron.WebviewTag) => T
 ): T | undefined {
-  if (!webview || webview.dataset.orcaAttachWaiting) {
+  if (!webview || webview.dataset.whaleAttachWaiting) {
     return undefined
   }
   const id = readBrowserGuestId(webview)

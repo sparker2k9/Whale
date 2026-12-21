@@ -52,7 +52,7 @@ function stub(bot: Bot, link: boolean): void {
   installSharedBotHostCatalog()
   stubBots([bot], undefined, {
     results: {
-      'orcaAccount.status': {
+      'whaleAccount.status': {
         state: 'signed-in',
         email: 'jinwoo@stably.ai',
         displayName: 'Jinwoo'
@@ -63,7 +63,7 @@ function stub(bot: Bot, link: boolean): void {
           ? [
               {
                 id: 'k7Qm2xR9vTb4',
-                url: 'https://app.onorca.dev/bots/share/k7Qm2xR9vTb4',
+                url: 'https://app.onwhale.dev/bots/share/k7Qm2xR9vTb4',
                 packageId: 'package-1',
                 name: botPackageName(builder.id),
                 createdAt: '2026-10-30T15:00:00.000Z',

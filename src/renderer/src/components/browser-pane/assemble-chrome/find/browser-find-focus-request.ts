@@ -1,4 +1,4 @@
-const BROWSER_FIND_FOCUS_REQUEST_EVENT = 'orca:browser-find-focus-request'
+const BROWSER_FIND_FOCUS_REQUEST_EVENT = 'whale:browser-find-focus-request'
 
 /** Refocuses an already-mounted find bar for this page; a closed bar takes focus when it mounts. */
 export function requestBrowserFindFocus(browserPageId: string): void {

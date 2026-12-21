@@ -302,7 +302,7 @@ export default function BrowserAddressBar({
         <PopoverAnchor asChild>
           <form
             ref={setAddressBarFormRef}
-            data-orca-browser-address-bar-overlay={overlay ? 'true' : undefined}
+            data-whale-browser-address-bar-overlay={overlay ? 'true' : undefined}
             className={cn(
               'flex items-center gap-1.5 rounded-lg border border-transparent px-2 transition-colors focus-within:border-border',
               // Position against the toolbar row so the overlay spans it, not the squeezed slot.
@@ -341,7 +341,7 @@ export default function BrowserAddressBar({
                   onBlur={handleBlur}
                   onKeyDown={handleKeyDown}
                   onSelect={acceptOnCaretMove}
-                  data-orca-browser-address-bar="true"
+                  data-whale-browser-address-bar="true"
                   surface="embedded"
                   spellCheck={false}
                   autoCapitalize="none"
@@ -370,7 +370,7 @@ export default function BrowserAddressBar({
               {unfocusedAddress ? (
                 <span
                   aria-hidden
-                  data-orca-browser-address-display="true"
+                  data-whale-browser-address-display="true"
                   className="pointer-events-none absolute inset-0 flex items-center text-sm"
                 >
                   <span className="truncate">

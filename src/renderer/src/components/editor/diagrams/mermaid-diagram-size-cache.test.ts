@@ -2,7 +2,7 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-const STORAGE_KEY = 'orca.mermaid.peleDiagramSizes'
+const STORAGE_KEY = 'whale.mermaid.peleDiagramSizes'
 
 describe('mermaid-diagram-size-cache', () => {
   beforeEach(() => {
@@ -27,13 +27,13 @@ describe('mermaid-diagram-size-cache', () => {
         [123, 200, 100]
       ])
     )
-    window.localStorage.setItem('orca.mermaid.diagramSizes', '[]')
+    window.localStorage.setItem('whale.mermaid.diagramSizes', '[]')
 
     const mod = await import('./mermaid-diagram-size-cache')
     const diagram = 'flowchart LR\n  A --> B'
 
     expect(mod.readMermaidDiagramSize(diagram)).toBeNull()
-    expect(window.localStorage.getItem('orca.mermaid.diagramSizes')).toBeNull()
+    expect(window.localStorage.getItem('whale.mermaid.diagramSizes')).toBeNull()
 
     mod.rememberMermaidDiagramSize(diagram, { width: 0, height: 40 })
     expect(mod.readMermaidDiagramSize(diagram)).toBeNull()

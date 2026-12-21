@@ -216,7 +216,7 @@ describe('BrowserPagePrompts', () => {
     expect(hasHeldBrowserPagePrompt('hidden')).toBe(true)
     expect(hasHeldWorktreeBrowserPrompt('wt-hidden')).toBe(true)
 
-    // e.g. `orca dialog accept`, page navigation, or tab close while hidden.
+    // e.g. `whale dialog accept`, page navigation, or tab close while hidden.
     sendClosed('request-hidden')
     expect(hasHeldBrowserPagePrompt('hidden')).toBe(false)
     expect(hasHeldWorktreeBrowserPrompt('wt-hidden')).toBe(false)

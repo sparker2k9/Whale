@@ -89,7 +89,7 @@ export function useMarkupKeyboardShortcuts(params: MarkupKeyboardParams): void {
       }
       const inMarkupOverlay =
         event.target instanceof Element &&
-        Boolean(event.target.closest('[data-orca-markup-overlay]'))
+        Boolean(event.target.closest('[data-whale-markup-overlay]'))
       if (isEditableKeyboardTarget(event.target) && !(pendingText && inMarkupOverlay)) {
         return
       }

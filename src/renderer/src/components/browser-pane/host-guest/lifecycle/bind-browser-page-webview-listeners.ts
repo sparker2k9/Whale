@@ -6,8 +6,8 @@ import {
 import { getBrowserDisplayTitle } from '../../../../../../shared/browser/browser-display-title'
 import { publishNativeChatVisualGuestTheme } from '@/components/native-chat/media/visuals/NativeChatVisualGuestThemePublisher'
 import { normalizeBrowserGuestSrc } from '../../../../../../shared/browser/extensions/browser-extension-url'
-import '../../../../../../shared/orca-profiles/constants'
-import { ORCA_BROWSER_BLANK_URL } from '../../../../../../shared/browser/browser-blank-page'
+import '../../../../../../shared/whale-profiles/constants'
+import { WHALE_BROWSER_BLANK_URL } from '../../../../../../shared/browser/browser-blank-page'
 import { parkBrowserPageViewport } from '../viewport/browser-page-viewport'
 import { subscribeBrowserSystemResume } from '../recovery/browser-system-resume'
 import {
@@ -149,7 +149,7 @@ export function bindBrowserPageWebviewListeners({
 
   webview.addEventListener('did-attach', handleDidAttach)
   const attachedNavigationReady = (): void => {
-    delete webview.dataset.orcaAttachPending
+    delete webview.dataset.whaleAttachPending
   }
   webview.addEventListener('did-finish-load', attachedNavigationReady)
   webview.addEventListener('did-fail-load', attachedNavigationReady)
@@ -250,7 +250,7 @@ export function bindBrowserPageWebviewListeners({
     failedBrowserPageAttachments.delete(browserTabId)
     publishNativeChatVisualGuestTheme()
     const initialUrl =
-      normalizeBrowserGuestSrc(initialBrowserUrlRef.current) ?? ORCA_BROWSER_BLANK_URL
+      normalizeBrowserGuestSrc(initialBrowserUrlRef.current) ?? WHALE_BROWSER_BLANK_URL
     const requestedUrl = retry && failure.requestedUrl === initialUrl ? initialUrl : undefined
     lastKnownWebviewUrlRef.current = initialUrl
     startBrowserPageDeferredAttach({

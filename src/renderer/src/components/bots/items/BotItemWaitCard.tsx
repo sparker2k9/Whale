@@ -31,8 +31,8 @@ export function BotItemWaitCard({
 }): React.JSX.Element {
   const t = useTranslate()
   const viewerAccountId = useAppStoreKey(
-    'orcaProfileAuthStatus',
-    (orcaProfileAuthStatus) => orcaProfileAuthStatus?.cloud?.userId
+    'whaleProfileAuthStatus',
+    (whaleProfileAuthStatus) => whaleProfileAuthStatus?.cloud?.userId
   )
   const title = t('bots.items.activity.waitingOn', 'Waiting on')
   const attributed = event && showsBotItemSenderHeader(event.actor) ? event : undefined

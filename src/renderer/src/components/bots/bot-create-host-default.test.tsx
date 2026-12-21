@@ -49,14 +49,14 @@ beforeEach(() => {
   hoisted.statuses = new Map([[WSL, connected]])
   hoisted.wake.mockClear()
   useAppStore.setState({
-    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: botCreateHosts reads only id, name and orcadDeployment here
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: botCreateHosts reads only id, name and whaledDeployment here
     runtimeEnvironments: [
       {
         id: WSL,
         name: 'Ubuntu (WSL)',
         endpoints: [],
         preferredEndpointId: null,
-        orcadDeployment: { kind: 'wsl', distro: 'Ubuntu' }
+        whaledDeployment: { kind: 'wsl', distro: 'Ubuntu' }
       }
     ] as never
   })
@@ -104,7 +104,7 @@ it('opens on this computer when the default host is stopped or offline', () => {
 })
 
 it('keeps this computer in a paired web window', () => {
-  vi.stubGlobal('__ORCA_WEB_CLIENT__', true)
+  vi.stubGlobal('__WHALE_WEB_CLIENT__', true)
   const { result } = renderHook(() => useBotCreateHost(true))
   expect(result.current.host.hostId).toBe(LOCAL_EXECUTION_HOST_ID)
 })

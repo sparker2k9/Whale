@@ -196,14 +196,14 @@ export const startedWorkersNarrow = defineFixture({
 
 // A PR watch re-armed after its deadline, a second wait cancelled, and the live one: each link reads
 // "set wait <name>" and each end one line with the chat it woke.
-const PR = 'stablyai/orca#48061'
+const PR = 'sparker2k9/Whale#48061'
 const watchFacts = (id: string) => ({
   id,
   name: `PR ${PR}`,
   on: ['ci_finished', 'review'].map((event) => ({ source: 'github', event, subject: PR }))
 })
 const recheck = { id: 'w3', name: 'Light recheck', on: [] }
-const orca = { kind: 'orca' as const, why: 'wait' }
+const whale = { kind: 'whale' as const, why: 'wait' }
 const waitEvents: BotItemEvent[] = [
   { id: 'w1', kind: 'made', actor: by, data: {}, at: minutes(0) },
   {
@@ -216,7 +216,7 @@ const waitEvents: BotItemEvent[] = [
   {
     id: 'w3',
     kind: 'wait_ended',
-    actor: orca,
+    actor: whale,
     data: { ...watchFacts('w-a'), ending: { kind: 'deadline', at: minutes(120) }, chatId: 'c1' },
     at: minutes(120)
   },
@@ -230,7 +230,7 @@ const waitEvents: BotItemEvent[] = [
   {
     id: 'w5',
     kind: 'wait_ended',
-    actor: orca,
+    actor: whale,
     data: {
       ...watchFacts('w-b'),
       ending: {
@@ -252,7 +252,7 @@ const waitEvents: BotItemEvent[] = [
   {
     id: 'w7',
     kind: 'wait_ended',
-    actor: orca,
+    actor: whale,
     data: { ...recheck, ending: { kind: 'cancelled', at: minutes(160) } },
     at: minutes(160)
   }
@@ -370,12 +370,12 @@ const everyKindEvents: BotItemEvent[] = [
   {
     id: 'k5',
     kind: 'wait_ended',
-    actor: orca,
+    actor: whale,
     data: { ...watchFacts('w-a'), ending: { kind: 'deadline', at: minutes(10) }, chatId: 'c1' },
     at: minutes(10)
   },
   { id: 'k6', kind: 'snoozed', actor: by, data: { until: minutes(90) }, at: minutes(11) },
-  { id: 'k7', kind: 'unsnoozed', actor: orca, data: { early: true }, at: minutes(12) },
+  { id: 'k7', kind: 'unsnoozed', actor: whale, data: { early: true }, at: minutes(12) },
   { id: 'k8', kind: 'snoozed', actor: { kind: 'owner' }, data: {}, at: minutes(13) },
   { id: 'k9', kind: 'unsnoozed', actor: { kind: 'owner' }, data: {}, at: minutes(14) },
   {

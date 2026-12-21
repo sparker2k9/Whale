@@ -1,4 +1,4 @@
-// A bot's page opens with its panel showing until the owner closes it there; Orca then remembers, per bot.
+// A bot's page opens with its panel showing until the owner closes it there; Whale then remembers, per bot.
 // Leaving bots puts back how the panel was before, so other workspaces keep their own choice; that choice
 // lives in the store (and is what persists), so a restart or an unmounted sidebar cannot lose it.
 import { useEffect, useRef } from 'react'
@@ -11,7 +11,7 @@ import type { ActiveRightSidebarTab } from '../../../../shared/ui-chrome/ui-chro
 
 import { useResetOtherBotConnectorPage } from './bot-connector-page'
 
-const CLOSED_KEY = 'orca.bots.panelClosed'
+const CLOSED_KEY = 'whale.bots.panelClosed'
 
 function readClosed(): Set<string> {
   try {

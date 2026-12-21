@@ -1,6 +1,6 @@
 // One event in an item's Activity as its card: the sentence, its actor first, heads it (each locale's
 // words are written around the actor); a status note and an edit's before and after go in its body.
-// Orca's own events stay one muted line on the rail, with no card.
+// Whale's own events stay one muted line on the rail, with no card.
 import { useContext, useState } from 'react'
 import {
   AlarmClock,
@@ -319,8 +319,8 @@ function EditDiffs({
   })
 }
 
-/** Orca's own event: its glyph on the rail, the sentence and the time on one muted line. */
-function OrcaEventRow({
+/** Whale's own event: its glyph on the rail, the sentence and the time on one muted line. */
+function WhaleEventRow({
   event,
   sentence,
   openFields
@@ -372,14 +372,14 @@ export function BotItemEventCard({
   const t = useTranslate()
   const botNames = useContext(BotItemBotNamesContext)
   const [openFields, setOpenFields] = useState<ReadonlySet<string>>(() => new Set())
-  const viewerAccountId = useAppStoreKey('orcaProfileAuthStatus', (s) => s?.cloud?.userId)
+  const viewerAccountId = useAppStoreKey('whaleProfileAuthStatus', (s) => s?.cloud?.userId)
   // The Activity list leaves out a wait's end it can't read.
   if (event.kind === 'wait_ended' && !itemWaitEnded(event.data)) {
     return null
   }
   const name =
     otherBotName(event, item, botNames) ?? botItemActorName(event, item, t, bot, viewerAccountId)
-  const orca = !showsBotItemSenderHeader(event.actor)
+  const whale = !showsBotItemSenderHeader(event.actor)
   const card = {
     avatar: <BotItemActorAvatar bot={bot} actor={event.actor} name={name} />,
     name,
@@ -392,7 +392,7 @@ export function BotItemEventCard({
       actorName={name}
       event={event}
       openFields={openFields}
-      statusGlyph={!orca}
+      statusGlyph={!whale}
       onToggleField={(field) => {
         const next = new Set(openFields)
         if (!next.delete(field)) {
@@ -402,8 +402,8 @@ export function BotItemEventCard({
       }}
     />
   )
-  if (orca) {
-    return <OrcaEventRow event={event} sentence={sentence} openFields={openFields} />
+  if (whale) {
+    return <WhaleEventRow event={event} sentence={sentence} openFields={openFields} />
   }
   // A wait's end and an early return from snooze are whole sentences without their actor: it heads the card.
   if (event.kind === 'wait_ended' || (event.kind === 'unsnoozed' && event.data.early)) {

@@ -3,7 +3,7 @@
 // so turning that switch on always brings the sidebar's Bots section back.
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { getDefaultSettings } from '../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../shared/whale-profiles/constants'
 import { ConfirmationDialogContext } from '@/components/dismiss/confirmation/confirmation-dialog-context'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { selectBotsEnabled } from '@/lib/bots-enabled'
@@ -117,7 +117,7 @@ it.each(['skip', 'hide'] as const)(
 )
 
 it('offers no Skip or Hide on a web client, which has no Bots settings page to turn bots back on', async () => {
-  vi.stubGlobal('__ORCA_WEB_CLIENT__', true)
+  vi.stubGlobal('__WHALE_WEB_CLIENT__', true)
   try {
     renderSidebarBots()
     await screen.findByText('Your AI teammate')

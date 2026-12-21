@@ -13,7 +13,7 @@ const completed: DashboardCard = {
   worktreeId: 'workspace',
   tabId: 'tab',
   leafId: null,
-  repoName: 'orca',
+  repoName: 'whale',
   worktreeName: 'Read completion',
   hostKind: 'remote',
   startedAt: 1,

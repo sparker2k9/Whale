@@ -1,5 +1,5 @@
 // A tool's sign-in as every surface shows it (the Connectors row, Settings › Tools, the chat's
-// tool-added card): one status, one line and one action, whether Orca signs in or the agent's CLI.
+// tool-added card): one status, one line and one action, whether Whale signs in or the agent's CLI.
 import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrome'
 import type { BotRef } from '@/lib/bot-hosts'
 import { openBotHostPageOrSay } from '@/lib/bot-host-page'
@@ -36,7 +36,7 @@ export function botToolSignInWords(
   face: BotToolSignInFace | null,
   t: Translate,
   name: string,
-  /** The computer the bot runs on, for "Update Orca on …". */
+  /** The computer the bot runs on, for "Update Whale on …". */
   hostName: string | null = null
 ): { line: string | null; need: string | null } {
   switch (face) {
@@ -100,7 +100,7 @@ export function botToolSignInBrowserChoices(
   if (!owned && hostId === LOCAL_EXECUTION_HOST_ID && windowsDesktop && agent !== 'codex') {
     return undefined
   }
-  // The paired web client has no Orca browser and always signs in via the regular browser.
+  // The paired web client has no Whale browser and always signs in via the regular browser.
   if (owned && pairedWebClient) {
     return ['regular']
   }
@@ -162,7 +162,7 @@ export function useBotToolSignInAction(
     : undefined
   const { line } = botToolSignInWords(face, t, tool.name, hostName)
   // On a single-browser paste row (web/phone), the page opens again beside its paste field; keep
-  // the picker when the user can switch to another browser (e.g. paired Orca browser).
+  // the picker when the user can switch to another browser (e.g. paired Whale browser).
   const hideForPaste = face === 'waiting' && hostedUrl !== null && (choices?.length ?? 0) <= 1
   return {
     face,
@@ -186,16 +186,16 @@ export function useBotToolSignInAction(
   }
 }
 
-/** A row's short "Update Orca on <host>". */
+/** A row's short "Update Whale on <host>". */
 function updateRowLine(t: Translate, host: string | null): string {
   return host
-    ? t('bots.toolApp.updateHostShort', 'Update Orca on {{host}}', { host })
-    : t('bots.toolApp.updateServerShort', 'Update Orca on the server')
+    ? t('bots.toolApp.updateHostShort', 'Update Whale on {{host}}', { host })
+    : t('bots.toolApp.updateServerShort', 'Update Whale on the server')
 }
 
-/** "Update Orca on <host> to sign in to apps", for a host whose Orca can't sign in for this device. */
+/** "Update Whale on <host> to sign in to apps", for a host whose Whale can't sign in for this device. */
 export function updateLine(t: Translate, host: string | null): string {
   return host
-    ? t('bots.toolApp.updateHost', 'Update Orca on {{host}} to sign in to apps', { host })
-    : t('bots.toolApp.updateServer', 'Update Orca on the server to sign in to apps')
+    ? t('bots.toolApp.updateHost', 'Update Whale on {{host}} to sign in to apps', { host })
+    : t('bots.toolApp.updateServer', 'Update Whale on the server to sign in to apps')
 }

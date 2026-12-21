@@ -12,14 +12,14 @@ const PROFILES: BrowserSessionProfile[] = [
   {
     id: 'default',
     scope: 'default',
-    partition: 'persist:orca-browser',
+    partition: 'persist:whale-browser',
     label: 'Default',
     source: null
   },
   {
     id: 'long',
     scope: 'isolated',
-    partition: 'persist:orca-browser-long',
+    partition: 'persist:whale-browser-long',
     label: 'Work — Engineering Staging Account 2026-long',
     source: null
   }

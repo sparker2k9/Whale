@@ -150,7 +150,7 @@ export const BotItemActivityCard = forwardRef<HTMLDivElement, CardProps>(
           ) : (
             <div className="flex min-w-0 flex-wrap items-start gap-x-2 gap-y-0.5">
               <div className="min-w-0 flex-1">{children}</div>
-              {/* A narrow list puts the time under the body, matching OrcaEventRow. */}
+              {/* A narrow list puts the time under the body, matching WhaleEventRow. */}
               <span className="ml-auto flex shrink-0 @max-[380px]/item-activity:ml-0 @max-[380px]/item-activity:basis-full">
                 <NativeChatMessageTimestamp
                   timestamp={at}

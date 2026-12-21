@@ -140,14 +140,14 @@ export function useBotChatPicker(
           why: hostLabel
             ? t(
                 'bots.chat.mentionChatOlderHost',
-                "The Orca on {{host}} can't send to a specific chat yet.",
+                "The Whale on {{host}} can't send to a specific chat yet.",
                 {
                   host: hostLabel
                 }
               )
             : t(
                 'bots.chat.mentionChatOlderHostHere',
-                "This Orca can't send to a specific chat yet."
+                "This Whale can't send to a specific chat yet."
               )
         }
       }
@@ -331,7 +331,7 @@ function chatPick(
         state: 'unavailable',
         why: t(
           'bots.chat.mentionChatUnverifiable',
-          "Orca can't confirm this chat can take messages."
+          "Whale can't confirm this chat can take messages."
         )
       }
   }

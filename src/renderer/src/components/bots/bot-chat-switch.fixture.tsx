@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { defineFixture } from '../../component-fixtures/component-fixture'
-import { getDefaultSettings } from '../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../shared/whale-profiles/constants'
 import { AGENT_SESSION_HARNESS_SWITCHED_PRESENTATION } from '../../../../shared/agent-session/lifecycle/provider-switch/agent-session-provider-switch'
 import { ConfirmationDialogProvider } from '../dismiss/confirmation/confirmation-dialog'
 import { NativeChatNoticeRow } from '../native-chat/messages/notices/NativeChatNoticeRow'

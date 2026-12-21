@@ -54,7 +54,7 @@ function DefaultBotPicker({
 }
 
 /**
- * Settings › Bots › Linear: the Linear accounts a host's Orca account is linked as, and each one's
+ * Settings › Bots › Linear: the Linear accounts a host's Whale account is linked as, and each one's
  * default bot. `hostName` names a paired server; null is this computer.
  */
 export function LinearAccountSettings({
@@ -169,12 +169,12 @@ export function LinearAccountSettings({
         {isPairedWebClientWindow()
           ? t(
               'bots.linear.account.linkFromApp',
-              'Link Linear from Orca on a computer paired to {{host}}.',
+              'Link Linear from Whale on a computer paired to {{host}}.',
               { host: hostName ?? '' }
             )
           : t(
               'bots.linear.account.linkHelp',
-              'To link your Linear account, or move it here from another Orca account, connect Linear from a bot’s Connectors.'
+              'To link your Linear account, or move it here from another Whale account, connect Linear from a bot’s Connectors.'
             )}
       </p>
     </section>

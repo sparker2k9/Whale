@@ -27,7 +27,7 @@ const matches = (target: DashboardCard, search: string): boolean =>
 
 describe('matchesDashboardCard search', () => {
   it('matches names across composed and decomposed Unicode forms', () => {
-    const decomposed = card('orca', 'Café-한글'.normalize('NFD'))
+    const decomposed = card('whale', 'Café-한글'.normalize('NFD'))
     const composed = card('Café-한글'.normalize('NFC'), 'main')
 
     expect(matches(decomposed, 'CAFÉ-한글'.normalize('NFC'))).toBe(true)

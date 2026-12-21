@@ -7,10 +7,10 @@ import { ConnectorSetupDialog, useSetupStepAside } from '../connector-setup-surf
 import { useConnectorSetupOpen } from '@/lib/connector-setup-open'
 import { botLinearWorkspaces, type Bot } from '../../../../../shared/bot-types'
 import { useReadOnOpen } from '../connector-connect-parts'
-import { OrcaCloudSignInGate, orcaCloudSignInReason } from '../orca-cloud-sign-in'
+import { WhaleCloudSignInGate, whaleCloudSignInReason } from '../whale-cloud-sign-in'
 import { BotLinearSetupFlow, LINEAR } from './BotLinearSetupFlow'
 
-/** "Add connector → Linear": one browser trip signs in (installing Orca on the way), then the bot is turned on. */
+/** "Add connector → Linear": one browser trip signs in (installing Whale on the way), then the bot is turned on. */
 export function BotLinearSetupDialog({
   bot,
   workspaceId,
@@ -27,7 +27,7 @@ export function BotLinearSetupDialog({
   const on = useReadOnOpen(open, () =>
     botLinearWorkspaces(bot).some((entry) => entry.workspaceId === workspaceId)
   )
-  // An "Open Orca" return lands here instead of sending the owner to Settings.
+  // An "Open Whale" return lands here instead of sending the owner to Settings.
   useConnectorSetupOpen(open)
   const setOpen = (next: boolean): void => {
     // Closing stops listening for a trip still in the browser.
@@ -39,7 +39,7 @@ export function BotLinearSetupDialog({
   const title = on
     ? t('bots.linear.setup.titleOn', '{{name}} in Linear', { name: bot.name })
     : t('bots.linear.setup.title', 'Add {{name}} to Linear', { name: bot.name })
-  // Away while Linear's page is in Orca's browser; the flow comes back once the sign-in ends.
+  // Away while Linear's page is in Whale's browser; the flow comes back once the sign-in ends.
   const waiting = useConnectorConnect(bot.hostId, 'linear').status === 'waiting'
   const aside = useSetupStepAside()
   return (
@@ -53,10 +53,10 @@ export function BotLinearSetupDialog({
       waiting={waiting}
       pillAboveWorkspace
     >
-      <OrcaCloudSignInGate
+      <WhaleCloudSignInGate
         hostId={bot.hostId}
         title={title}
-        reason={orcaCloudSignInReason('linear')}
+        reason={whaleCloudSignInReason('linear')}
         onCancel={() => setOpen(false)}
         resume={() => refreshBotLinear(bot.hostId)}
       >
@@ -68,7 +68,7 @@ export function BotLinearSetupDialog({
           onClose={() => setOpen(false)}
           aside={aside}
         />
-      </OrcaCloudSignInGate>
+      </WhaleCloudSignInGate>
     </ConnectorSetupDialog>
   )
 }

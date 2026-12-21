@@ -1,8 +1,9 @@
 import { useSyncExternalStore } from 'react'
 
 // One app-wide position: people slide the palette off their own site's header, which sits in the same place on every page.
-export const ANNOTATE_PALETTE_POSITION_STORAGE_KEY = 'orca.browser.annotate-palette-position-v2'
-export const LEGACY_ANNOTATE_PALETTE_POSITION_STORAGE_KEY = 'orca.browser.annotate-palette-position'
+export const ANNOTATE_PALETTE_POSITION_STORAGE_KEY = 'whale.browser.annotate-palette-position-v2'
+export const LEGACY_ANNOTATE_PALETTE_POSITION_STORAGE_KEY =
+  'whale.browser.annotate-palette-position'
 
 /** Each axis is a 0–1 fraction of the palette's free travel in the page area. */
 export type AnnotatePalettePosition = { x: number; y: number }

@@ -78,7 +78,7 @@ export function useBrowserPageResourceNotices(browserTabId: string): {
       if (event.browserPageId !== browserTabId) {
         return
       }
-      if (event.action !== 'opened-in-orca') {
+      if (event.action !== 'opened-in-whale') {
         setNotice({ kind: 'popup', event })
       }
     })

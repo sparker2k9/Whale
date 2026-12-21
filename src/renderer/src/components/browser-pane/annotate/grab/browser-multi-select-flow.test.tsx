@@ -498,7 +498,7 @@ describe('host grab shortcuts across keyboard layouts', () => {
 
 describe('pending annotation card continuity across retargeting and anchor chip removal', () => {
   it('keeps pasted images, comment, and intent intact across parent retarget and anchor removal without leaving orphaned drafts', async () => {
-    const savedImagePath = '/tmp/orca-pasted-annotation.png'
+    const savedImagePath = '/tmp/whale-pasted-annotation.png'
     Object.defineProperty(window, 'api', {
       configurable: true,
       value: {

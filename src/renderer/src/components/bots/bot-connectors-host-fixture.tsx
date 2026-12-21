@@ -90,11 +90,11 @@ export type StubOptions = {
   connectionsFail?: boolean
   /** Vercel and a server added by URL, as the bot's tools; Vercel needs sign-in on Codex. */
   tools?: boolean
-  /** The bot's tools, when Orca signs in to them (in place of `tools`). */
+  /** The bot's tools, when Whale signs in to them (in place of `tools`). */
   owned?: BotOwnTool[]
   /** What each read of the tools' problems answers; none by default. */
   problems?: () => Promise<Record<string, BotToolProblem>>
-  /** How a Connect goes: the browser opens and waits, or the app refuses Orca's registration. */
+  /** How a Connect goes: the browser opens and waits, or the app refuses Whale's registration. */
   connect?: 'waiting' | 'unsupported'
   /** The host refuses a new address with this message (Add by URL's sorting). */
   addRefused?: string
@@ -103,7 +103,7 @@ export type StubOptions = {
   /** The tool the host answers an add with; Vercel, signed out, by default. */
   added?: BotOwnTool
   /** A web or phone window, whose bots run on its paired server: `paste` signs in there by paste;
-   *  `finishing` has the pasted address being exchanged; `old-host` runs an Orca that can't. */
+   *  `finishing` has the pasted address being exchanged; `old-host` runs an Whale that can't. */
   host?: 'paste' | 'finishing' | 'old-host'
   /** A Google setup run the host still has open for every bot. */
   googleSetupRunning?: boolean
@@ -113,7 +113,7 @@ export type StubOptions = {
   webhooks?: { hooks: WebhookSummary[]; calls: WebhookCallRow[] }
 }
 
-const HOST_PAGE = 'https://mcp.acme-notes.example/authorize?client_id=orca&state=fixture'
+const HOST_PAGE = 'https://mcp.acme-notes.example/authorize?client_id=whale&state=fixture'
 
 export function stub(options: StubOptions): void {
   const bots = options.bots ?? [base, empty, slackOnly, switchedToCodex, twoOfEach]
@@ -123,9 +123,9 @@ export function stub(options: StubOptions): void {
   resetComposioClientForTest()
   resetBotToolSignInsForTest()
   if (options.host) {
-    Reflect.set(window, '__ORCA_WEB_CLIENT__', true)
+    Reflect.set(window, '__WHALE_WEB_CLIENT__', true)
   } else {
-    Reflect.deleteProperty(window, '__ORCA_WEB_CLIENT__')
+    Reflect.deleteProperty(window, '__WHALE_WEB_CLIENT__')
   }
   const keys = options.keys ?? ['ok']
   let statusReads = 0
@@ -182,8 +182,8 @@ export function stub(options: StubOptions): void {
     state: async () => ({
       ok: true,
       value: {
-        installUrl: 'https://github.com/apps/orca-ide/installations/new',
-        account: { userId: '42', login: 'cos-orca' },
+        installUrl: 'https://github.com/apps/whale-ide/installations/new',
+        account: { userId: '42', login: 'cos-whale' },
         installations: [
           ...(options.sameService
             ? [
@@ -194,13 +194,13 @@ export function stub(options: StubOptions): void {
                 }
               ]
             : []),
-          { installationId: '1', accountLogin: 'stablyai', repositories: null }
+          { installationId: '1', accountLogin: 'sparker2k9', repositories: null }
         ],
         defaultBotId: null,
         accounts: [
           {
             userId: '42',
-            login: 'cos-orca',
+            login: 'cos-whale',
             installations: [...(options.sameService ? ['2'] : []), '1'],
             defaultBotId: null,
             linkedAccounts: []
@@ -324,7 +324,7 @@ export function stub(options: StubOptions): void {
             expiresAt: Date.now() + 300_000,
             state: 'waiting',
             authorizationUrl: HOST_PAGE,
-            redirectUri: 'http://127.0.0.1:41234/orca/app-callback'
+            redirectUri: 'http://127.0.0.1:41234/whale/app-callback'
           },
     // Like the host's long poll: the change once, then nothing until it settles.
     'bots.tools.signIn.wait': () =>

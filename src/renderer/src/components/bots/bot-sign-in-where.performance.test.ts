@@ -29,7 +29,7 @@ function countedCatalog(wslLast: boolean): { catalog: never; visits: () => numbe
     endpoints: [],
     preferredEndpointId: null,
     ...(wslLast && index === HOSTS - 1
-      ? { orcadDeployment: { kind: 'wsl', distro: 'Ubuntu' } }
+      ? { whaledDeployment: { kind: 'wsl', distro: 'Ubuntu' } }
       : {})
   }))
   let visits = 0
@@ -43,7 +43,7 @@ function countedCatalog(wslLast: boolean): { catalog: never; visits: () => numbe
       }
     })
   })
-  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the selectors read only id, name and orcadDeployment
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the selectors read only id, name and whaledDeployment
   return { catalog: catalog as never, visits: () => visits }
 }
 

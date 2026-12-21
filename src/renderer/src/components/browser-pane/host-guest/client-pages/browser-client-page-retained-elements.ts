@@ -1,4 +1,4 @@
-import { ORCA_BROWSER_PAGE_GUEST_WEB_PREFERENCES_ATTRIBUTE } from '../../../../../../shared/browser/guest-lifecycle/browser-guest-web-preferences'
+import { WHALE_BROWSER_PAGE_GUEST_WEB_PREFERENCES_ATTRIBUTE } from '../../../../../../shared/browser/guest-lifecycle/browser-guest-web-preferences'
 import { isBlankBrowserUrl } from '../../../../../../shared/browser/browser-blank-page'
 
 export function createBrowserClientPageRetainedRoot(document: Document): HTMLDivElement {
@@ -68,7 +68,7 @@ export function createBrowserClientPageWebview(options: {
     options.createWebview?.() ?? (options.document.createElement('webview') as Electron.WebviewTag)
   webview.setAttribute('partition', options.identity.partition)
   webview.setAttribute('allowpopups', '')
-  webview.setAttribute('webpreferences', ORCA_BROWSER_PAGE_GUEST_WEB_PREFERENCES_ATTRIBUTE)
+  webview.setAttribute('webpreferences', WHALE_BROWSER_PAGE_GUEST_WEB_PREFERENCES_ATTRIBUTE)
   webview.setAttribute('src', 'about:blank')
   Object.assign(webview.style, { display: 'flex', width: '100%', height: '100%' })
   webview.addEventListener('ipc-message', (event) =>
