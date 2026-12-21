@@ -5,7 +5,7 @@ import { useContext, useState } from 'react'
 import { Pressable, Text, View } from 'react-native'
 import { ListTodo, MessageSquare } from 'lucide-react-native'
 import type { NativeChatMessage } from '../../../../../../src/shared/native-chat/native-chat-types'
-import { isNativeChatOrcaCard } from '../../../../../../src/shared/native-chat/native-chat-orca-card'
+import { isNativeChatWhaleCard } from '../../../../../../src/shared/native-chat/native-chat-whale-card'
 import { stripSentImagePromptMarkers } from '../../../../../../src/shared/native-chat/transcript/images/native-chat-sent-image-prompt-markers'
 import { isBotItemMail } from '../../../../../../src/shared/bots/bot-item-note-runs'
 import { resolveBotItemOwnerName } from '../../../../../../src/shared/bots/bot-item-owner'
@@ -409,6 +409,6 @@ export function mobileNativeChatBotItemRow(
     )
   }
   const folded =
-    message.role === 'system' && message.blocks.length === 0 && !isNativeChatOrcaCard(message)
+    message.role === 'system' && message.blocks.length === 0 && !isNativeChatWhaleCard(message)
   return isBotItemMail(message) || folded ? <View testID={mobileNativeChatRowId(rowId)} /> : null
 }

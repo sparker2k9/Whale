@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import {
-  createOrcaSessionId,
-  type OrcaSessionId
-} from '../../../../../../src/shared/agent-session/identity/orca-session-address'
+  createWhaleSessionId,
+  type WhaleSessionId
+} from '../../../../../../src/shared/agent-session/identity/whale-session-address'
 import type { AgentMessageSender } from '../../../../../../src/shared/agent-session/journal/agent-session-message-source'
 import { chatPaneKey } from '../../../../../../src/shared/agent-session/view/structured-agent-session-projection'
 import type {
@@ -22,7 +22,7 @@ const HOST_C = 'host-c\nlocal'
 const WT = 'repo::/wt'
 const NOW = 10_000
 
-const sessionId = (id: string) => createOrcaSessionId(() => id)
+const sessionId = (id: string) => createWhaleSessionId(() => id)
 const SESSION_OLD = sessionId('11111111-1111-4111-8111-111111111111')
 const SESSION_NEW = sessionId('22222222-2222-4222-8222-222222222222')
 
@@ -50,7 +50,7 @@ function pub(
 }
 
 function chatTab(
-  id: OrcaSessionId,
+  id: WhaleSessionId,
   title: string,
   agent: 'claude' | 'codex' | 'gemini' = 'claude',
   state: 'working' | 'done' | 'waiting' | 'blocked' = 'working'
@@ -107,14 +107,14 @@ function senderOf(
   options: {
     name?: string | null
     agent?: 'claude' | 'codex' | 'gemini' | 'pi'
-    orcaSessionId?: OrcaSessionId | null
+    whaleSessionId?: WhaleSessionId | null
     terminalHandle?: string | null
   } = {}
 ): AgentMessageSender {
   return {
     party: {
       address,
-      orcaSessionId: options.orcaSessionId ?? null,
+      whaleSessionId: options.whaleSessionId ?? null,
       terminalHandle: options.terminalHandle ?? null
     },
     name: options.name ?? null,
@@ -126,16 +126,16 @@ describe('mobile agent message host-published sender identity', () => {
   it('follows /clear canonical successor chat for live name, icon, and status dot', () => {
     const store = createMobileAgentSenderStore()
     const source = createMobileAgentMessageSource(HOST_A, WT, store)
-    const oldSender = senderOf(`orca_session_id:${SESSION_OLD}`, {
+    const oldSender = senderOf(`whale_session_id:${SESSION_OLD}`, {
       name: 'Old Name',
-      orcaSessionId: SESSION_OLD
+      whaleSessionId: SESSION_OLD
     })
     source.update([chatTab(SESSION_NEW, 'Fresh After Clear', 'gemini', 'working')], [], NOW)
     store.applySessionTabsResult(HOST_A, {
       worktree: WT,
       agentSenderAssociations: pub([
         {
-          identity: `orca_session_id:${SESSION_OLD}`,
+          identity: `whale_session_id:${SESSION_OLD}`,
           paneKey: chatPaneKey(SESSION_NEW),
           worktreeId: WT,
           sessionId: SESSION_NEW
@@ -226,10 +226,10 @@ describe('mobile agent message host-published sender identity', () => {
   it('distinguishes absent old-host fallback from authoritative empty/miss and vetoes replaced kinds', () => {
     const store = createMobileAgentSenderStore()
     const source = createMobileAgentMessageSource(HOST_A, WT, store)
-    const chatSender = senderOf(`orca_session_id:${SESSION_OLD}`, {
+    const chatSender = senderOf(`whale_session_id:${SESSION_OLD}`, {
       name: 'Saved Chat',
       agent: 'gemini',
-      orcaSessionId: SESSION_OLD
+      whaleSessionId: SESSION_OLD
     })
     const termSender = senderOf('term_1', {
       name: 'Saved Codex',
@@ -279,9 +279,9 @@ describe('mobile agent message host-published sender identity', () => {
     const store = createMobileAgentSenderStore()
     const sourceA = createMobileAgentMessageSource(HOST_A, WT, store)
     const sourceB = createMobileAgentMessageSource(HOST_B, WT, store)
-    const twinSender = senderOf(`orca_session_id:${SESSION_OLD}`, {
+    const twinSender = senderOf(`whale_session_id:${SESSION_OLD}`, {
       name: 'Saved Twin',
-      orcaSessionId: SESSION_OLD
+      whaleSessionId: SESSION_OLD
     })
 
     // Host twins: identical worktreeId, sessionId, paneKey, and different live titles/statuses.
@@ -291,7 +291,7 @@ describe('mobile agent message host-published sender identity', () => {
       worktree: WT,
       agentSenderAssociations: pub([
         {
-          identity: `orca_session_id:${SESSION_OLD}`,
+          identity: `whale_session_id:${SESSION_OLD}`,
           paneKey: chatPaneKey(SESSION_OLD),
           worktreeId: WT,
           sessionId: SESSION_OLD
@@ -302,7 +302,7 @@ describe('mobile agent message host-published sender identity', () => {
       worktree: WT,
       agentSenderAssociations: pub([
         {
-          identity: `orca_session_id:${SESSION_OLD}`,
+          identity: `whale_session_id:${SESSION_OLD}`,
           paneKey: chatPaneKey(SESSION_OLD),
           worktreeId: WT,
           sessionId: SESSION_OLD
@@ -411,15 +411,15 @@ describe('mobile agent message host-published sender identity', () => {
   it('orders publications by epoch/revision, keeps delta-omitted frames, and handles scope removal', () => {
     const store = createMobileAgentSenderStore()
     const source = createMobileAgentMessageSource(HOST_A, WT, store)
-    const sender = senderOf(`orca_session_id:${SESSION_OLD}`, {
+    const sender = senderOf(`whale_session_id:${SESSION_OLD}`, {
       name: 'Saved',
       agent: 'claude',
-      orcaSessionId: SESSION_OLD
+      whaleSessionId: SESSION_OLD
     })
     source.update([chatTab(SESSION_OLD, 'Live Chat', 'claude', 'working')], [], NOW)
 
     const row: AgentSenderAssociation = {
-      identity: `orca_session_id:${SESSION_OLD}`,
+      identity: `whale_session_id:${SESSION_OLD}`,
       paneKey: chatPaneKey(SESSION_OLD),
       worktreeId: WT,
       sessionId: SESSION_OLD
@@ -470,15 +470,15 @@ describe('mobile agent message host-published sender identity', () => {
   it('keeps senders during pending stream omission sync, blocks stale replies, and reconciles via poll despite racing ticks', async () => {
     const store = createMobileAgentSenderStore()
     const source = createMobileAgentMessageSource(HOST_A, WT, store)
-    const senderOld = senderOf(`orca_session_id:${SESSION_OLD}`, {
+    const senderOld = senderOf(`whale_session_id:${SESSION_OLD}`, {
       name: 'Old Chat',
       agent: 'claude',
-      orcaSessionId: SESSION_OLD
+      whaleSessionId: SESSION_OLD
     })
-    const senderNew = senderOf(`orca_session_id:${SESSION_NEW}`, {
+    const senderNew = senderOf(`whale_session_id:${SESSION_NEW}`, {
       name: 'New Chat',
       agent: 'gemini',
-      orcaSessionId: SESSION_NEW
+      whaleSessionId: SESSION_NEW
     })
     const liveTabs = [
       chatTab(SESSION_OLD, 'Old Live', 'claude', 'working'),
@@ -489,7 +489,7 @@ describe('mobile agent message host-published sender identity', () => {
     const rev1 = pub(
       [
         {
-          identity: `orca_session_id:${SESSION_OLD}`,
+          identity: `whale_session_id:${SESSION_OLD}`,
           paneKey: chatPaneKey(SESSION_OLD),
           worktreeId: WT,
           sessionId: SESSION_OLD
@@ -500,7 +500,7 @@ describe('mobile agent message host-published sender identity', () => {
     const rev2 = pub(
       [
         {
-          identity: `orca_session_id:${SESSION_NEW}`,
+          identity: `whale_session_id:${SESSION_NEW}`,
           paneKey: chatPaneKey(SESSION_NEW),
           worktreeId: WT,
           sessionId: SESSION_NEW
@@ -616,10 +616,10 @@ describe('mobile agent message host-published sender identity', () => {
   it('clears stale senders and stops retrying when list also omits or fails repeatedly on a quiet stream', async () => {
     const store = createMobileAgentSenderStore()
     const source = createMobileAgentMessageSource(HOST_A, WT, store)
-    const sender = senderOf(`orca_session_id:${SESSION_OLD}`, {
+    const sender = senderOf(`whale_session_id:${SESSION_OLD}`, {
       name: 'Old Chat',
       agent: 'claude',
-      orcaSessionId: SESSION_OLD
+      whaleSessionId: SESSION_OLD
     })
     const liveTabs = [chatTab(SESSION_OLD, 'Old Live', 'claude', 'working')]
     source.update(liveTabs, [], NOW)
@@ -627,7 +627,7 @@ describe('mobile agent message host-published sender identity', () => {
     const rev1 = pub(
       [
         {
-          identity: `orca_session_id:${SESSION_OLD}`,
+          identity: `whale_session_id:${SESSION_OLD}`,
           paneKey: chatPaneKey(SESSION_OLD),
           worktreeId: WT,
           sessionId: SESSION_OLD
@@ -747,15 +747,15 @@ describe('mobile agent message host-published sender identity', () => {
   it('clears stale senders on markerless near-cap list replies without letting superseded or activate replies wipe fresh senders', () => {
     const store = createMobileAgentSenderStore()
     const source = createMobileAgentMessageSource(HOST_A, WT, store)
-    const senderOld = senderOf(`orca_session_id:${SESSION_OLD}`, {
+    const senderOld = senderOf(`whale_session_id:${SESSION_OLD}`, {
       name: 'Old Chat',
       agent: 'claude',
-      orcaSessionId: SESSION_OLD
+      whaleSessionId: SESSION_OLD
     })
-    const senderNew = senderOf(`orca_session_id:${SESSION_NEW}`, {
+    const senderNew = senderOf(`whale_session_id:${SESSION_NEW}`, {
       name: 'New Chat',
       agent: 'gemini',
-      orcaSessionId: SESSION_NEW
+      whaleSessionId: SESSION_NEW
     })
     const liveTabs = [
       chatTab(SESSION_OLD, 'Old Live', 'claude', 'working'),
@@ -766,7 +766,7 @@ describe('mobile agent message host-published sender identity', () => {
     const rev1 = pub(
       [
         {
-          identity: `orca_session_id:${SESSION_OLD}`,
+          identity: `whale_session_id:${SESSION_OLD}`,
           paneKey: chatPaneKey(SESSION_OLD),
           worktreeId: WT,
           sessionId: SESSION_OLD
@@ -777,7 +777,7 @@ describe('mobile agent message host-published sender identity', () => {
     const rev2 = pub(
       [
         {
-          identity: `orca_session_id:${SESSION_NEW}`,
+          identity: `whale_session_id:${SESSION_NEW}`,
           paneKey: chatPaneKey(SESSION_NEW),
           worktreeId: WT,
           sessionId: SESSION_NEW

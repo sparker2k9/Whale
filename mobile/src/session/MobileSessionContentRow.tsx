@@ -65,7 +65,7 @@ export const MobileSessionContentRow = memo(function MobileSessionContentRow({
               <HostUpdateNotice
                 variant="row"
                 feature={t(
-                  'session.contentRow.setupNeedsNewerOrca',
+                  'session.contentRow.setupNeedsNewerWhale',
                   'Setup was approved. Running it here needs a newer version.'
                 )}
               />

@@ -51,15 +51,15 @@ export function createDocumentPredictiveEchoOverlay(
     const doc = screen.ownerDocument || document
     if (!layer) {
       const root = doc.createElement('div')
-      root.className = 'orca-mobile-predictive-echo-layer'
+      root.className = 'whale-mobile-predictive-echo-layer'
       root.setAttribute('aria-hidden', 'true')
       root.style.cssText =
         'position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;overflow:hidden;z-index:4;display:none'
       const mask = doc.createElement('span')
-      mask.className = 'orca-mobile-predictive-echo-cursor-mask'
+      mask.className = 'whale-mobile-predictive-echo-cursor-mask'
       mask.style.display = 'none'
       const cursor = doc.createElement('span')
-      cursor.className = 'orca-mobile-predictive-echo-cursor'
+      cursor.className = 'whale-mobile-predictive-echo-cursor'
       cursor.style.cssText =
         'position:absolute;pointer-events:none;top:0;left:0;white-space:pre;overflow:hidden;box-sizing:border-box;z-index:1;text-decoration:none;display:none'
       root.appendChild(mask)
@@ -220,7 +220,7 @@ export function createDocumentPredictiveEchoOverlay(
         let el = cellPool[i]
         if (!el) {
           el = doc.createElement('span')
-          el.className = 'orca-mobile-predictive-echo-cell'
+          el.className = 'whale-mobile-predictive-echo-cell'
           root.appendChild(el)
           cellPool.push(el)
         }

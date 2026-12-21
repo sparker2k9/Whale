@@ -322,7 +322,7 @@ export function selectItemRow(
         key={item.value}
         variant="row"
         feature={t(
-          'chat.sessionOptionRows.permissionModesNeedNewerOrca',
+          'chat.sessionOptionRows.permissionModesNeedNewerWhale',
           'Every chat here uses the same permissions. Choosing a mode per chat needs a newer version.'
         )}
       />

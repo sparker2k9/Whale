@@ -141,8 +141,11 @@ export function MobileNativeChatPermissionContext({
         </Pressable>
       ) : null}
       {newerSubject ? (
-        <Text testID="native-chat-approval-needs-newer-orca" style={styles.description}>
-          {t('chat.permission.newerVersionRequired', 'This request needs a newer version of Orca.')}
+        <Text testID="native-chat-approval-needs-newer-whale" style={styles.description}>
+          {t(
+            'chat.permission.newerVersionRequired',
+            'This request needs a newer version of Whale.'
+          )}
         </Text>
       ) : null}
     </View>

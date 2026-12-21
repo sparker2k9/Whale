@@ -2,7 +2,7 @@ import { translate } from '../../../i18n/mobile-i18n'
 import { getMobilePalette, spacing, typography } from '../../../theme/mobile-theme'
 
 // app.json's ios.deploymentTarget, which the page build defines; verify holds every route to it.
-const IOS_MINIMUM = String(process.env.ORCA_IOS_MINIMUM)
+const IOS_MINIMUM = String(process.env.WHALE_IOS_MINIMUM)
 
 /** Lookbehind is what WebKit added in iOS 16.4; without it the routes cannot even parse. Raising
  *  app.json's minimum past 16.4 needs a probe for that version (verify refuses it until then). */
@@ -34,12 +34,12 @@ export function iosTooOldCopy(userAgent: string): IosTooOldCopy {
     message: cannotUpdate
       ? translate(
           'webShell.iosTooOld.cannotUpdate',
-          'Orca needs iOS {{version}} or newer, which this device can’t install.',
+          'Whale needs iOS {{version}} or newer, which this device can’t install.',
           { version: IOS_MINIMUM }
         )
       : translate(
           'webShell.iosTooOld.update',
-          'Orca needs iOS {{version}} or newer. Update it in Settings > General > Software Update.',
+          'Whale needs iOS {{version}} or newer. Update it in Settings > General > Software Update.',
           { version: IOS_MINIMUM }
         ),
     detail: version
@@ -53,7 +53,7 @@ export function iosTooOldCopy(userAgent: string): IosTooOldCopy {
         )
       : translate(
           'webShell.iosTooOld.noUpdateOffered',
-          'If no update is offered, Orca can’t run on this device.'
+          'If no update is offered, Whale can’t run on this device.'
         )
   }
 }

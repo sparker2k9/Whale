@@ -1,9 +1,9 @@
 import { useRef, useState, type Dispatch, type SetStateAction } from 'react'
 import { translate } from '../../../i18n/mobile-i18n'
 import type { CreatedWorkspaceWarning } from '../../../host-new-worktree-session-route'
-import type { PersistedTrustedOrcaHooks } from '../../../../../src/shared/workspace-setup/orca-yaml-hook-types'
+import type { PersistedTrustedWhaleHooks } from '../../../../../src/shared/workspace-setup/whale-yaml-hook-types'
 import type { SetupDecision } from '../../../../../src/shared/worktree/create-types'
-import type { OrcaHookTrustPrompt } from '../../../components/hook-trust/OrcaHookTrustDrawer'
+import type { WhaleHookTrustPrompt } from '../../../components/hook-trust/WhaleHookTrustDrawer'
 import type { RpcClient } from '../../../transport/rpc/rpc-client-contract'
 import type { MobileComposerCreateSelection } from '../../source-selection/mobile-composer-source-types'
 import type { NewWorktreeDrawerView } from '../modal/use-new-worktree-drawer-navigation'
@@ -23,7 +23,7 @@ export type CreateOptions = {
 
 export type CreatedWorkspace = { worktreeId: string; name: string; warning?: string }
 
-export type SheetSetupTrustPrompt = OrcaHookTrustPrompt & {
+export type SheetSetupTrustPrompt = WhaleHookTrustPrompt & {
   selection?: MobileComposerCreateSelection
   /** The workspace exists; only its skipped setup is under review. */
   created?: CreatedWorkspace
@@ -32,8 +32,8 @@ export type SheetSetupTrustPrompt = OrcaHookTrustPrompt & {
 export function useNewWorkspaceSetupTrust(args: {
   client: RpcClient | null
   repos: readonly { id: string }[]
-  trustedOrcaHooks: PersistedTrustedOrcaHooks
-  setTrustedOrcaHooks: (trust: PersistedTrustedOrcaHooks) => void
+  trustedWhaleHooks: PersistedTrustedWhaleHooks
+  setTrustedWhaleHooks: (trust: PersistedTrustedWhaleHooks) => void
   transitionDrawer: (view: Exclude<NewWorktreeDrawerView, 'transition'>) => void
   setError: Dispatch<SetStateAction<string>>
   createInFlight: () => boolean
@@ -58,13 +58,13 @@ export function useNewWorkspaceSetupTrust(args: {
     try {
       const nextTrust = await persistSetupHookTrustApproval({
         client: args.client,
-        trust: args.trustedOrcaHooks,
+        trust: args.trustedWhaleHooks,
         repos: args.repos,
         repoId: prompt.repoId,
         contentHash: prompt.contentHash,
         alwaysTrust
       })
-      args.setTrustedOrcaHooks(nextTrust)
+      args.setTrustedWhaleHooks(nextTrust)
       setPrompt(null)
       if (prompt.created) {
         const notice = await runReviewedCreatedSetup(

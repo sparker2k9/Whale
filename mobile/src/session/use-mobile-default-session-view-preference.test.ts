@@ -14,8 +14,8 @@ import { writeMirroredStorage } from '../storage/mirrored-storage-keys'
 import { resolveNewTabAgentSurfaces } from './agent-launch/new-tab-agent-surface'
 import { useMobileDefaultSessionViewPreference } from './use-mobile-default-session-view-preference'
 
-const viewKey = 'orca:defaultSessionView'
-const pickKey = 'orca:newAgentSurface'
+const viewKey = 'whale:defaultSessionView'
+const pickKey = 'whale:newAgentSurface'
 const stored = new Map<string, string>()
 vi.mock('@react-native-async-storage/async-storage', () => ({
   default: {

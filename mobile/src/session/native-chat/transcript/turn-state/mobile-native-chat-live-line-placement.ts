@@ -75,7 +75,7 @@ export function mobileNativeChatLiveLinePlacement(
     !barRow ||
     barRow.id !== lastDrawn?.id ||
     barRow.role !== 'user' ||
-    barRow.orcaNotice ||
+    barRow.whaleNotice ||
     barRow.automationRun ||
     barRow.automationRunNotStarted ||
     barRow.automationSaved ||

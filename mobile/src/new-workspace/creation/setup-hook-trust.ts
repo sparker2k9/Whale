@@ -1,16 +1,16 @@
-import type { PersistedTrustedOrcaHooks } from '../../../../src/shared/workspace-setup/orca-yaml-hook-types'
+import type { PersistedTrustedWhaleHooks } from '../../../../src/shared/workspace-setup/whale-yaml-hook-types'
 import {
-  isOrcaHookContentApproved,
-  isOrcaHookRepoIdOnSeveralHosts,
-  isOrcaHookRepoTrusted,
-  type OrcaHookTrustKind,
-  withOrcaHookRepoAlwaysTrusted,
-  withOrcaHookScriptConfirmed
-} from '../../../../src/shared/workspace-setup/hooks/orca-hook-trust-entries'
-import { EMPTY_ORCA_HOOK_CONTENT_HASH } from '../../../../src/shared/hashing/orca-hook-content-hash'
+  isWhaleHookContentApproved,
+  isWhaleHookRepoIdOnSeveralHosts,
+  isWhaleHookRepoTrusted,
+  type WhaleHookTrustKind,
+  withWhaleHookRepoAlwaysTrusted,
+  withWhaleHookScriptConfirmed
+} from '../../../../src/shared/workspace-setup/hooks/whale-hook-trust-entries'
+import { EMPTY_WHALE_HOOK_CONTENT_HASH } from '../../../../src/shared/hashing/whale-hook-content-hash'
 import type { SetupHooksCreateSource } from '../../../../src/shared/worktree/setup-hooks-create-source'
 import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
-import type { OrcaHookTrustPrompt } from '../../components/hook-trust/OrcaHookTrustDrawer'
+import type { WhaleHookTrustPrompt } from '../../components/hook-trust/WhaleHookTrustDrawer'
 import { taskUiStateWrite } from '../../tasks/screen-state/mobile-task-runtime-operations'
 import { repoSetupHooksRead } from './mobile-workspace-source-operations'
 
@@ -20,31 +20,31 @@ export type SetupHookTrust = {
 }
 
 /** Same-id repos on several hosts keep per-version approvals; an unknown repo list can't rule that out. */
-export function usesVersionedOrcaHookTrust(
+export function usesVersionedWhaleHookTrust(
   repos: readonly { id: string }[] | null,
   repoId: string
 ): boolean {
-  return !repos || isOrcaHookRepoIdOnSeveralHosts(repos, repoId)
+  return !repos || isWhaleHookRepoIdOnSeveralHosts(repos, repoId)
 }
 
-export function isOrcaHookTrusted(
-  trust: PersistedTrustedOrcaHooks,
+export function isWhaleHookTrusted(
+  trust: PersistedTrustedWhaleHooks,
   repos: readonly { id: string }[] | null,
   repoId: string,
-  kind: OrcaHookTrustKind,
+  kind: WhaleHookTrustKind,
   contentHash: string,
   options: { sharedFolderArchive?: boolean } = {}
 ): boolean {
   return (
-    (repos !== null && isOrcaHookRepoTrusted(trust, repos, repoId, options)) ||
-    isOrcaHookContentApproved(trust, repoId, kind, contentHash)
+    (repos !== null && isWhaleHookRepoTrusted(trust, repos, repoId, options)) ||
+    isWhaleHookContentApproved(trust, repoId, kind, contentHash)
   )
 }
 
-export function wasOrcaHookPreviouslyApproved(
-  trust: PersistedTrustedOrcaHooks,
+export function wasWhaleHookPreviouslyApproved(
+  trust: PersistedTrustedWhaleHooks,
   repoId: string,
-  kind: OrcaHookTrustKind
+  kind: WhaleHookTrustKind
 ): boolean {
   return Boolean(trust[repoId]?.[kind]?.contentHash)
 }
@@ -72,13 +72,13 @@ export type CreateSetupApproval = { approvedSetupHash?: string }
 /** Approves a create's setup without asking, or returns a prompt with the setup of the ref it checks out. */
 export async function resolveCreateSetupApproval(args: {
   client: RpcClient
-  trust: PersistedTrustedOrcaHooks
+  trust: PersistedTrustedWhaleHooks
   repos: readonly { id: string }[]
   repo: { id: string; displayName: string }
   createSource: SetupHooksCreateSource
-}): Promise<{ approved: CreateSetupApproval } | { ask: OrcaHookTrustPrompt }> {
+}): Promise<{ approved: CreateSetupApproval } | { ask: WhaleHookTrustPrompt }> {
   const repoId = args.repo.id
-  if (isOrcaHookRepoTrusted(args.trust, args.repos, repoId)) {
+  if (isWhaleHookRepoTrusted(args.trust, args.repos, repoId)) {
     return { approved: {} }
   }
   // Older hosts ignore createSource and report the project checkout's setup.
@@ -94,10 +94,10 @@ export async function resolveCreateSetupApproval(args: {
     // Hosts that didn't read hooks here (SSH, another host's folder) omit setupConfig and can't recover it.
     return {
       approved:
-        reply.setupConfig === undefined ? {} : { approvedSetupHash: EMPTY_ORCA_HOOK_CONTENT_HASH }
+        reply.setupConfig === undefined ? {} : { approvedSetupHash: EMPTY_WHALE_HOOK_CONTENT_HASH }
     }
   }
-  if (isOrcaHookContentApproved(args.trust, repoId, 'setup', setupTrust.contentHash)) {
+  if (isWhaleHookContentApproved(args.trust, repoId, 'setup', setupTrust.contentHash)) {
     return { approved: { approvedSetupHash: setupTrust.contentHash } }
   }
   return {
@@ -107,8 +107,8 @@ export async function resolveCreateSetupApproval(args: {
       repoName: args.repo.displayName,
       scriptContent: setupTrust.scriptContent,
       contentHash: setupTrust.contentHash,
-      previouslyApproved: wasOrcaHookPreviouslyApproved(args.trust, repoId, 'setup'),
-      versionOnly: usesVersionedOrcaHookTrust(args.repos, repoId)
+      previouslyApproved: wasWhaleHookPreviouslyApproved(args.trust, repoId, 'setup'),
+      versionOnly: usesVersionedWhaleHookTrust(args.repos, repoId)
     }
   }
 }
@@ -116,17 +116,17 @@ export async function resolveCreateSetupApproval(args: {
 /** Repo trust runs any content; otherwise the host runs only the shown content. */
 export function approvedCreateSetup(
   repos: readonly { id: string }[] | null,
-  prompt: Pick<OrcaHookTrustPrompt, 'repoId' | 'contentHash'>,
+  prompt: Pick<WhaleHookTrustPrompt, 'repoId' | 'contentHash'>,
   alwaysTrust: boolean
 ): CreateSetupApproval {
-  return alwaysTrust && !usesVersionedOrcaHookTrust(repos, prompt.repoId)
+  return alwaysTrust && !usesVersionedWhaleHookTrust(repos, prompt.repoId)
     ? {}
     : { approvedSetupHash: prompt.contentHash }
 }
 
 type HookTrustApproval = {
   client: RpcClient
-  trust: PersistedTrustedOrcaHooks
+  trust: PersistedTrustedWhaleHooks
   repos: readonly { id: string }[] | null
   repoId: string
   contentHash: string
@@ -134,16 +134,16 @@ type HookTrustApproval = {
 }
 
 /** Run once stores nothing and Always trust stores repo trust; same-id repos also keep this version. */
-export async function persistOrcaHookTrustApproval(
-  args: HookTrustApproval & { kind: OrcaHookTrustKind }
-): Promise<PersistedTrustedOrcaHooks> {
-  const confirmed = usesVersionedOrcaHookTrust(args.repos, args.repoId)
-    ? withOrcaHookScriptConfirmed(args.trust, args.repoId, args.kind, args.contentHash)
+export async function persistWhaleHookTrustApproval(
+  args: HookTrustApproval & { kind: WhaleHookTrustKind }
+): Promise<PersistedTrustedWhaleHooks> {
+  const confirmed = usesVersionedWhaleHookTrust(args.repos, args.repoId)
+    ? withWhaleHookScriptConfirmed(args.trust, args.repoId, args.kind, args.contentHash)
     : args.trust
-  const next = args.alwaysTrust ? withOrcaHookRepoAlwaysTrusted(confirmed, args.repoId) : confirmed
+  const next = args.alwaysTrust ? withWhaleHookRepoAlwaysTrusted(confirmed, args.repoId) : confirmed
   if (next !== args.trust) {
     taskUiStateWrite.interpret(
-      await taskUiStateWrite.request(args.client, { trustedOrcaHooks: next })
+      await taskUiStateWrite.request(args.client, { trustedWhaleHooks: next })
     )
   }
   return next
@@ -151,8 +151,8 @@ export async function persistOrcaHookTrustApproval(
 
 export function persistSetupHookTrustApproval(
   args: HookTrustApproval
-): Promise<PersistedTrustedOrcaHooks> {
-  return persistOrcaHookTrustApproval({ ...args, kind: 'setup' })
+): Promise<PersistedTrustedWhaleHooks> {
+  return persistWhaleHookTrustApproval({ ...args, kind: 'setup' })
 }
 
 // Hooks may omit setupTrust; validate the pair here while preserving other host fields.
@@ -167,7 +167,7 @@ export function normalizeSetupHookTrust(
   return { ...setupTrust, contentHash, scriptContent }
 }
 
-// New hosts send setupConfig (orca.yaml setup plus defaultTabs commands); older ones only the effective setup script.
+// New hosts send setupConfig (whale.yaml setup plus defaultTabs commands); older ones only the effective setup script.
 export function readRepoHooksSetupCommand(reply: {
   hooks?: { scripts?: { setup?: string } } | null
   setupConfig?: { command: string } | null

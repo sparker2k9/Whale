@@ -4,7 +4,7 @@ import type {
   AgentJournalSubmission
 } from '../../../../../../src/shared/agent-session/journal/agent-session-journal-types'
 import type { AgentSessionLatestTurn } from '../../../../../../src/shared/agent-session/agent-session-wire'
-import { latestNativeChatOrcaStopCut } from '../../../../../../src/shared/native-chat/transcript/continuation/native-chat-orca-stop-cut'
+import { latestNativeChatWhaleStopCut } from '../../../../../../src/shared/native-chat/transcript/continuation/native-chat-whale-stop-cut'
 import {
   failNativeChatInterruptedContinue,
   nativeChatInterruptedContinueState,
@@ -26,7 +26,7 @@ export type MobileStructuredInterruptedContinue = {
   dismissFailure: () => void
 }
 
-// Desktop's Continue on an Orca-stopped turn; the host rechecks the cut before it sends anything.
+// Desktop's Continue on an Whale-stopped turn; the host rechecks the cut before it sends anything.
 export function useMobileStructuredInterruptedContinue(
   input: {
     client: RpcClient | null
@@ -53,7 +53,7 @@ export function useMobileStructuredInterruptedContinue(
     AGENT_SESSION_PHONE_CONTINUE_INTERRUPTED_RUNTIME_CAPABILITY
   )
   const cut = useMemo(
-    () => latestNativeChatOrcaStopCut(items, submissions, undefined, latestTurn),
+    () => latestNativeChatWhaleStopCut(items, submissions, undefined, latestTurn),
     [items, submissions, latestTurn]
   )
   const { continueAvailable, offeredTurnItemId, failed } = nativeChatInterruptedContinueState({

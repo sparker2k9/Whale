@@ -9,7 +9,7 @@ import {
   WORKSPACE_ROW_FILTER_UI_FIELDS
 } from '../../../../src/shared/workspace-view/workspace-row-filters'
 import { resolveVisibleWorkspaceHostIds } from '../../../../src/shared/workspace-view/workspace-host-visibility'
-import type { PersistedUIState } from '../../../../src/shared/orca-profiles/persisted-ui-state-types'
+import type { PersistedUIState } from '../../../../src/shared/whale-profiles/persisted-ui-state-types'
 import type { WORKSPACE_VIEW_UI_FIELDS } from '../../../../src/shared/workspace-view/workspace-view-ui-fields'
 import type { FilterState } from './workspace-list-types'
 import type {

@@ -96,7 +96,7 @@ export function useNewWorkspaceAddProject(args: {
       }
       // The host list's projects; a relayed server's list has no change signal to reread it.
       if (hostId) {
-        void queryClient.invalidateQueries({ queryKey: ['orca', hostId, 'repo.list'] })
+        void queryClient.invalidateQueries({ queryKey: ['whale', hostId, 'repo.list'] })
       }
       // Lands on the form with the project picked; a clone that lands later leaves other views alone.
       if (current && isAddProjectView(drawerView)) {

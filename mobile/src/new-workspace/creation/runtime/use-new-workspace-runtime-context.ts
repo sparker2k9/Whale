@@ -1,6 +1,6 @@
 import { optionalSettingsRead } from '../../../settings/mobile-settings-read-operations'
 import { useCallback, useEffect, useState } from 'react'
-import type { PersistedTrustedOrcaHooks } from '../../../../../src/shared/workspace-setup/orca-yaml-hook-types'
+import type { PersistedTrustedWhaleHooks } from '../../../../../src/shared/workspace-setup/whale-yaml-hook-types'
 import type { RpcAcceptedResult } from '../../../transport/rpc/rpc-accepted-result'
 import type { RpcClient } from '../../../transport/rpc/rpc-client-contract'
 import type { RpcResponse } from '../../../transport/rpc/rpc-wire-types'
@@ -46,7 +46,7 @@ type OwnedRuntimeContext = {
   runtimeSettings: NewWorktreeRuntimeSettings | null
   defaultWorktreeHostId: NewWorktreeRuntimeSettings['defaultWorktreeHostId']
   defaultWorktreeHostAccepted: boolean
-  trustedOrcaHooks: PersistedTrustedOrcaHooks
+  trustedWhaleHooks: PersistedTrustedWhaleHooks
   availableProviders: TaskProvider[]
 }
 
@@ -60,8 +60,8 @@ export function useNewWorkspaceRuntimeContext(
   defaultWorktreeHostId: NewWorktreeRuntimeSettings['defaultWorktreeHostId']
   defaultWorktreeHostAccepted: boolean
   setRuntimeSettings: (settings: NewWorktreeRuntimeSettings) => void
-  trustedOrcaHooks: PersistedTrustedOrcaHooks
-  setTrustedOrcaHooks: (trust: PersistedTrustedOrcaHooks) => void
+  trustedWhaleHooks: PersistedTrustedWhaleHooks
+  setTrustedWhaleHooks: (trust: PersistedTrustedWhaleHooks) => void
   availableProviders: TaskProvider[]
   jiraConnection: MobileJiraConnection
 } {
@@ -72,7 +72,7 @@ export function useNewWorkspaceRuntimeContext(
     runtimeSettings: null,
     defaultWorktreeHostId: null,
     defaultWorktreeHostAccepted: false,
-    trustedOrcaHooks: {},
+    trustedWhaleHooks: {},
     availableProviders: []
   }))
   const { owner } = context
@@ -83,14 +83,14 @@ export function useNewWorkspaceRuntimeContext(
       runtimeSettings: null,
       defaultWorktreeHostId: null,
       defaultWorktreeHostAccepted: false,
-      trustedOrcaHooks: {},
+      trustedWhaleHooks: {},
       availableProviders: []
     })
   }
   const runtimeSettings = matchesOwner ? context.runtimeSettings : null
   const defaultWorktreeHostId = matchesOwner ? context.defaultWorktreeHostId : null
   const defaultWorktreeHostAccepted = matchesOwner ? context.defaultWorktreeHostAccepted : false
-  const trustedOrcaHooks = matchesOwner ? context.trustedOrcaHooks : {}
+  const trustedWhaleHooks = matchesOwner ? context.trustedWhaleHooks : {}
   const availableProviders = matchesOwner ? context.availableProviders : []
   const publish = useCallback(
     (patch: Partial<Omit<OwnedRuntimeContext, 'owner'>>) => {
@@ -102,8 +102,8 @@ export function useNewWorkspaceRuntimeContext(
     (settings: NewWorktreeRuntimeSettings) => publish({ runtimeSettings: settings }),
     [publish]
   )
-  const setTrustedOrcaHooks = useCallback(
-    (trust: PersistedTrustedOrcaHooks) => publish({ trustedOrcaHooks: trust }),
+  const setTrustedWhaleHooks = useCallback(
+    (trust: PersistedTrustedWhaleHooks) => publish({ trustedWhaleHooks: trust }),
     [publish]
   )
   // Tasks can offer Jira setup; the composer requires a connected site.
@@ -169,7 +169,7 @@ export function useNewWorkspaceRuntimeContext(
       if (uiRes.status === 'fulfilled') {
         const ui = newWorkspaceUiStateRead.interpret(uiRes.value)
         if (ui.accepted) {
-          setTrustedOrcaHooks(ui.value?.trustedOrcaHooks ?? {})
+          setTrustedWhaleHooks(ui.value?.trustedWhaleHooks ?? {})
         }
       }
 
@@ -201,15 +201,15 @@ export function useNewWorkspaceRuntimeContext(
     return () => {
       stale = true
     }
-  }, [visible, client, hostId, serverId, publish, setRuntimeSettings, setTrustedOrcaHooks])
+  }, [visible, client, hostId, serverId, publish, setRuntimeSettings, setTrustedWhaleHooks])
 
   return {
     runtimeSettings,
     defaultWorktreeHostId,
     defaultWorktreeHostAccepted,
     setRuntimeSettings,
-    trustedOrcaHooks,
-    setTrustedOrcaHooks,
+    trustedWhaleHooks,
+    setTrustedWhaleHooks,
     availableProviders,
     jiraConnection
   }

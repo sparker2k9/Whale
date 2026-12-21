@@ -3,7 +3,7 @@ import { QueryClientProvider, type QueryClient } from '@tanstack/react-query'
 
 // One client per page document, made at boot so stored data is in it before the first render.
 // TanStack's own visibilitychange listener drives foreground revalidation.
-export function OrcaQueryProvider({
+export function WhaleQueryProvider({
   client,
   children
 }: {

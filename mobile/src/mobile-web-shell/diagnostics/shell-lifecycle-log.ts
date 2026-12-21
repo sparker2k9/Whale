@@ -1,4 +1,4 @@
-import type { BridgeErrorCapture } from '../bridge/protocol/bridge-error-capture'
+import type { BridgeErrWhalepture } from '../bridge/protocol/bridge-error-capture'
 import { gateVerdict } from '../host-gates/mobile-web-shell-gates'
 import type {
   MobileWebShellSession,
@@ -131,7 +131,7 @@ export function shellStallLine(
   }
 }
 
-export function pageFaultSummary(error: BridgeErrorCapture): string {
+export function pageFaultSummary(error: BridgeErrWhalepture): string {
   const firstLine = (error.message.split(/\r?\n/, 1)[0] ?? '').trim()
   const category = error.category.trim()
   if (firstLine === '') {
@@ -144,7 +144,7 @@ export function pageFaultSummary(error: BridgeErrorCapture): string {
   return maskUserText(summary)
 }
 
-export function pageFaultLine(error: BridgeErrorCapture): ShellLifecycleLine {
+export function pageFaultLine(error: BridgeErrWhalepture): ShellLifecycleLine {
   return pageLine('warn', 'Web shell: page faulted', pageFaultSummary(error))
 }
 

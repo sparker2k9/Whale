@@ -28,7 +28,7 @@ export function JiraConnectPrompt({
     return (
       <HostUpdateNotice
         variant="screen"
-        feature={t('components.jiraConnectPrompt.needsNewerOrca', 'Jira needs a newer version.')}
+        feature={t('components.jiraConnectPrompt.needsNewerWhale', 'Jira needs a newer version.')}
         recheck={
           disabled
             ? null
@@ -66,7 +66,7 @@ export function JiraConnectPrompt({
             )
           : t(
               'components.jiraConnectPrompt.connectHint',
-              'Add your Jira site in Orca desktop under Settings → Integrations, then check again.'
+              'Add your Jira site in Whale desktop under Settings → Integrations, then check again.'
             ))
       }
       action={

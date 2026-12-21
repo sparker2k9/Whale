@@ -5,7 +5,7 @@ import {
   TERMINAL_KITTY_ALT_ENTER_INPUT
 } from '../../../../src/shared/terminal/protocol/input-modes/terminal-modified-enter-encoding'
 
-const CUSTOM_ACCESSORY_KEYS_STORAGE_KEY = 'orca:custom-accessory-keys'
+const CUSTOM_ACCESSORY_KEYS_STORAGE_KEY = 'whale:custom-accessory-keys'
 
 export type CustomKey = {
   id: string

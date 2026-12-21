@@ -34,7 +34,7 @@ vi.mock('react-native', () => ({
 }))
 // The update line reads routes and the host catalog; the card only shows its text.
 vi.mock('../../../../host-update-notice/HostUpdateNotice', () => ({
-  useHostUpdateToast: () => ({ message: 'Needs a newer Orca on Mac', action: null })
+  useHostUpdateToast: () => ({ message: 'Needs a newer Whale on Mac', action: null })
 }))
 // Every icon as a host element named after it.
 vi.mock(
@@ -43,7 +43,7 @@ vi.mock(
 )
 
 const HOOK = 'wh_PhoneCardTest001'
-const URL = `https://connector.orca.dev/hooks/${HOOK}/secret-key`
+const URL = `https://connector.whale.dev/hooks/${HOOK}/secret-key`
 
 let tree: ReactTestRenderer | null = null
 afterEach(() => {

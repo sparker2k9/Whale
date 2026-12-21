@@ -12,8 +12,8 @@ import type { BridgePageGeometry } from '../bridge/page-geometry/bridge-page-geo
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type {
   MobileWebShellBridgeMessagePayload,
-  OrcaMobileWebShellViewHandle
-} from '../../../modules/orca-mobile-web-shell/src/index'
+  WhaleMobileWebShellViewHandle
+} from '../../../modules/whale-mobile-web-shell/src/index'
 import { useHostClient } from '../../transport/connection/host-client-hooks'
 import { createBridgeDiagnosticReporter } from '../diagnostics/bridge-diagnostic-log'
 import { bridgeDiagnosticLine } from '../diagnostics/shell-bridge-log-lines'
@@ -32,7 +32,7 @@ import { usePageAppPresence } from './use-page-app-presence'
 import type { BridgeHost, BridgeNavigateBackOutcome } from '../host-bridge/bridge-host-contract'
 import type { BridgeSessionBack } from '../host-bridge/bridge-host-back'
 import type { BridgeNativeVerb } from '../bridge/native-capabilities/bridge-native-verbs'
-import type { BridgeErrorCapture } from '../bridge/protocol/bridge-error-capture'
+import type { BridgeErrWhalepture } from '../bridge/protocol/bridge-error-capture'
 import type { MobileWebShellSessionState } from '../session/mobile-web-shell-session-contract'
 import type { PageHostSnapshot } from '../host-gates/use-page-host-snapshot'
 import type { PageStorageForInit } from '../page-storage/page-storage-keys'
@@ -47,7 +47,7 @@ class BridgeViewGoneError extends Error {
 }
 
 // Stamp both refs with their session: React attaches replacement refs before retired cleanup, which must not post teardown frames into the new page.
-type MountedView = { sessionId: string; handle: OrcaMobileWebShellViewHandle }
+type MountedView = { sessionId: string; handle: WhaleMobileWebShellViewHandle }
 type MountedHost = { sessionId: string; host: BridgeHost }
 type EstablishedBack = { sessionId: string; back: BridgeSessionBack }
 
@@ -58,7 +58,7 @@ export type MobileWebShellBridgeMessageEvent = {
 export type MobileWebShellBridgeView = {
   // Keep bridgeEnabled tied to ready, not client arrival: toggling it reloads native. Without a client, let the page retry ready until a host can answer.
   readonly bridgeEnabled: boolean
-  readonly viewRef: (handle: OrcaMobileWebShellViewHandle | null) => void
+  readonly viewRef: (handle: WhaleMobileWebShellViewHandle | null) => void
   readonly onBridgeMessage: (event: MobileWebShellBridgeMessageEvent) => void
   /**
    * Hands the mounted host a rewritten route for the screen it is already serving. Dropped when
@@ -79,7 +79,7 @@ export type MobileWebShellBridgeView = {
    * serves never said it takes one — the caller then leaves the key to the navigator.
    */
   readonly sendBack: () => boolean
-  /** Hands the mounted host one "Open Orca" connector return link. False with no host or an older page. */
+  /** Hands the mounted host one "Open Whale" connector return link. False with no host or an older page. */
   readonly sendConnectorReturn: (link: ConnectorLinkDeepLink) => boolean
 }
 
@@ -115,7 +115,7 @@ export type MobileWebShellBridgeArgs = {
   snapshot: PageHostSnapshot | null
   readStorage: () => PageStorageForInit
   onStorageWrite: (key: string, value: string | null) => void
-  onPageFault: (error: BridgeErrorCapture) => void
+  onPageFault: (error: BridgeErrWhalepture) => void
   onPageReady: () => void
   onPagePainted: () => void
   // Document resets explicitly publish false so retired pages cannot retain Back.
@@ -285,7 +285,7 @@ export function useMobileWebShellBridge(args: MobileWebShellBridgeArgs): MobileW
   return {
     bridgeEnabled: ready !== null,
     viewRef: useCallback(
-      (handle: OrcaMobileWebShellViewHandle | null) => {
+      (handle: WhaleMobileWebShellViewHandle | null) => {
         viewRef.current = handle === null || sessionId === null ? null : { sessionId, handle }
       },
       [sessionId]

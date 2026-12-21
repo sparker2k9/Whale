@@ -22,7 +22,7 @@ vi.mock('../../platform/haptics/haptics', () => ({
   triggerSuccess: () => {}
 }))
 
-const TASK_URL = 'https://github.com/stablyai/orca/issues/57398'
+const TASK_URL = 'https://github.com/sparker2k9/Whale/issues/57398'
 const HOST_ID = 'host-1'
 
 const DRAFT_LAUNCH_CAPABILITIES = [
@@ -50,7 +50,7 @@ const taskItem: Extract<ActionableTaskItem, { provider: 'github' }> = {
     updatedAt: '2026-12-05T00:00:00Z',
     author: null,
     repoId: 'repo-1',
-    repoName: 'orca'
+    repoName: 'whale'
   }
 }
 
@@ -95,7 +95,7 @@ function mountCreateActions(overrides: {
   const noop = () => {}
   const repo = {
     id: 'repo-1',
-    displayName: 'orca',
+    displayName: 'whale',
     ...(overrides.executionHostId ? { executionHostId: overrides.executionHostId } : {})
   }
   let actions!: ReturnType<typeof useMobileTasksWorkspaceCreateActions>
@@ -108,7 +108,7 @@ function mountCreateActions(overrides: {
     tasksSupported: true,
     taskStateHydrated: true,
     runtimeTaskSettings: { defaultTuiAgent: 'pi', disabledTuiAgents: [] },
-    trustedOrcaHooks: {},
+    trustedWhaleHooks: {},
     workspaceDetectedAgentIds: new Set(['pi']),
     workspaceLastAutoName: '',
     ensureWorkspaceSshReady: async () => {},
@@ -121,7 +121,7 @@ function mountCreateActions(overrides: {
     setActionItem: noop,
     setCreatingKey: noop,
     setError: overrides.onError ?? noop,
-    setOrcaYamlTrustPrompt: noop,
+    setWhaleYamlTrustPrompt: noop,
     setRuntimeTaskSettings: noop,
     setSetupPrompt: noop,
     setWorkspaceAgent: noop,
@@ -375,7 +375,7 @@ describe('useMobileTasksWorkspaceCreateActions hosted review start point', () =>
     updatedAt: '2026-12-05T00:00:00Z',
     author: null,
     repoId: 'repo-1',
-    repoName: 'orca',
+    repoName: 'whale',
     branchName: 'feature/login-fix',
     baseRefName: 'develop',
     isCrossRepository: false

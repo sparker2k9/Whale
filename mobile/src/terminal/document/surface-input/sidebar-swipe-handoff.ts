@@ -27,7 +27,7 @@ export function isLeftwardSwipe(dx: number, dy: number): boolean | null {
 export const SIDEBAR_SWIPE_OWNER_ATTRIBUTE = 'data-hands-sidebar-swipes'
 
 /** The DOM event the terminal dispatches (bubbling) for each phase of a swipe it hands to the page. */
-export const SIDEBAR_SWIPE_EVENT = 'orca-sidebar-swipe'
+export const SIDEBAR_SWIPE_EVENT = 'whale-sidebar-swipe'
 
 export type SidebarSwipeDetail =
   | { phase: 'start'; x: number; y: number; at: number }

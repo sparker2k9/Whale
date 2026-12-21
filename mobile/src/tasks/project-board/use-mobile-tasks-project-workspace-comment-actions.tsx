@@ -35,7 +35,7 @@ export function useMobileTasksProjectWorkspaceCommentActions(model: WorkspaceCre
     setProjectEditingCommentDraft,
     setProjectEditingCommentId,
     setProjectMutating,
-    setProjectRepoNotInOrca,
+    setProjectRepoNotInWhale,
     setProjectRowDetailError,
     setProjectRowItem,
     tasksSupported
@@ -51,14 +51,14 @@ export function useMobileTasksProjectWorkspaceCommentActions(model: WorkspaceCre
         setError(
           translate(
             'tasks.projectBoard.addRepoBeforeCreateWorkspace',
-            'Add the project item repository to Orca before creating a workspace.'
+            'Add the project item repository to Whale before creating a workspace.'
           )
         )
         return
       }
       if (!repo) {
         const slug = splitRepositorySlug(row.content.repository)
-        setProjectRepoNotInOrca({
+        setProjectRepoNotInWhale({
           owner: slug?.owner ?? 'Unknown',
           repo: slug?.repo ?? row.content.repository ?? 'repository',
           url: row.content.url ?? null,

@@ -5,7 +5,7 @@ import type { TerminalAccessoryKey } from './terminal-accessory-keys'
 import { TERMINAL_ACCESSORY_KEY_DEFINITIONS as TERMINAL_ACCESSORY_KEYS } from './terminal-key-definitions'
 import { normalizeTerminalToolbarItemIds } from './terminal-toolbar-items'
 
-export const TERMINAL_ACCESSORY_LAYOUT_STORAGE_KEY = 'orca:terminal-accessory-layout'
+export const TERMINAL_ACCESSORY_LAYOUT_STORAGE_KEY = 'whale:terminal-accessory-layout'
 
 /** Built-in keys the phone's key row always shows, so ⋯ and its Settings list leave them out. */
 export const TERMINAL_RAIL_KEY_IDS: ReadonlySet<string> = new Set([

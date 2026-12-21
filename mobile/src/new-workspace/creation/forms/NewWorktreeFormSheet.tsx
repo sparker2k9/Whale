@@ -237,7 +237,7 @@ function NewWorktreeFormContent(props: Parameters<typeof NewWorktreeFormSheet>[0
               <HostUpdateNotice
                 variant="row"
                 feature={t(
-                  'components.newWorktreeFormSheet.branchChoiceNeedsNewerOrca',
+                  'components.newWorktreeFormSheet.branchChoiceNeedsNewerWhale',
                   'Choosing a branch needs a newer version.'
                 )}
                 {...(props.runTarget &&

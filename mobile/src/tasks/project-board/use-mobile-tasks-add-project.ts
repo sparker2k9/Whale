@@ -25,7 +25,7 @@ type PendingCreate = AddFor & {
 }
 
 /**
- * "Not in Orca": clone the item's repository or pick the copy already on the computer, then run the
+ * "Not in Whale": clone the item's repository or pick the copy already on the computer, then run the
  * item's Create Workspace again. It goes on only if the added project is that repository; otherwise the
  * same sheet comes back, since a folder that isn't the repository can't take the item.
  */
@@ -34,8 +34,8 @@ export function useMobileTasksAddProject(model: ConnectionPresentationModel) {
     hostId,
     desktopClient,
     hostCapabilities,
-    projectRepoNotInOrca,
-    setProjectRepoNotInOrca,
+    projectRepoNotInWhale,
+    setProjectRepoNotInWhale,
     repoListReload,
     repos,
     githubProjectRepoSlugReady,
@@ -60,10 +60,10 @@ export function useMobileTasksAddProject(model: ConnectionPresentationModel) {
     hosts,
     // `tag` is the item that started this add, even when a clone left running lands after another opens.
     onAdded: (repo, host, tag, current) => {
-      // Added: the Not in Orca drawer closes, and the item's create runs once the project lists.
+      // Added: the Not in Whale drawer closes, and the item's create runs once the project lists.
       // Only the prompt for the item that started this add closes; a later item's stays.
       if (current) {
-        setProjectRepoNotInOrca((prompt) =>
+        setProjectRepoNotInWhale((prompt) =>
           prompt && prompt.row?.id === tag?.row.id ? null : prompt
         )
       }
@@ -82,7 +82,7 @@ export function useMobileTasksAddProject(model: ConnectionPresentationModel) {
         )
         .catch(() => undefined)
     },
-    // Back from the first view shows the Not in Orca prompt again, in the same drawer.
+    // Back from the first view shows the Not in Whale prompt again, in the same drawer.
     onExit: () => undefined
   })
 
@@ -118,7 +118,7 @@ export function useMobileTasksAddProject(model: ConnectionPresentationModel) {
   ])
 
   function start(way: 'clone' | 'folder'): void {
-    const prompt = projectRepoNotInOrca
+    const prompt = projectRepoNotInWhale
     if (!prompt) {
       return
     }

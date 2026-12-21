@@ -239,7 +239,7 @@ describe('createNativeHostFileHandoff cache reuse, invalidation and failure hand
     let nextPresentError: Error | null = null
     const makeViewer = () =>
       createNativeHostFileHandoff({
-        folder: 'orca-document',
+        folder: 'whale-document',
         noun: 'document',
         outdatedHostCode: 'native_file_host_outdated',
         allowEmpty: false,
@@ -260,16 +260,16 @@ describe('createNativeHostFileHandoff cache reuse, invalidation and failure hand
     // Cold open downloads once.
     await makeViewer().open(request)
     expect(chunkReads).toBe(1)
-    expect(presented).toEqual(['file:///cache/orca-document/run-1/report.docx'])
+    expect(presented).toEqual(['file:///cache/whale-document/run-1/report.docx'])
 
     // Recreated viewer (new page session) reuses the cached file with zero chunk reads.
     await makeViewer().open(request)
     expect(chunkReads).toBe(1)
 
-    // Sharing the just-viewed file copies locally into orca-file-share with zero chunk reads so preview eviction cannot break Share.
+    // Sharing the just-viewed file copies locally into whale-file-share with zero chunk reads so preview eviction cannot break Share.
     const shared: string[] = []
     await createNativeHostFileHandoff({
-      folder: 'orca-file-share',
+      folder: 'whale-file-share',
       noun: 'file',
       outdatedHostCode: 'native_file_host_outdated',
       allowEmpty: true,
@@ -280,17 +280,17 @@ describe('createNativeHostFileHandoff cache reuse, invalidation and failure hand
       }
     }).open(request)
     expect(chunkReads).toBe(1)
-    expect(shared).toEqual(['file:///cache/orca-file-share/run-2/report.docx'])
+    expect(shared).toEqual(['file:///cache/whale-file-share/run-2/report.docx'])
 
-    // Opening another document evicts orca-document, while the Share copy retains the original bytes.
+    // Opening another document evicts whale-document, while the Share copy retains the original bytes.
     await makeViewer().open({ worktreeId: 'wt-1', relativePath: 'docs/other.docx' })
-    expect(fsState.files.has('file:///cache/orca-document/run-1/report.docx')).toBe(false)
+    expect(fsState.files.has('file:///cache/whale-document/run-1/report.docx')).toBe(false)
     expect(
       Buffer.concat(
-        fsState.files.get('file:///cache/orca-file-share/run-2/report.docx') ?? []
+        fsState.files.get('file:///cache/whale-file-share/run-2/report.docx') ?? []
       ).toString()
     ).toBe('0123456789')
-    // Restore report.docx in orca-document from orca-file-share with zero additional chunk reads.
+    // Restore report.docx in whale-document from whale-file-share with zero additional chunk reads.
     await makeViewer().open(request)
     expect(chunkReads).toBe(2)
 
@@ -308,7 +308,7 @@ describe('createNativeHostFileHandoff cache reuse, invalidation and failure hand
     body = rev2
     await makeViewer().open(request)
     expect(chunkReads).toBe(3)
-    expect(presented.at(-1)).toBe('file:///cache/orca-document/run-5/report.docx')
+    expect(presented.at(-1)).toBe('file:///cache/whale-document/run-5/report.docx')
 
     // Viewer refusal leaves the verified bytes in cache so Share can copy locally without re-downloading.
     nextPresentError = new BridgeNativeVerbRefusedError(
@@ -331,7 +331,7 @@ describe('createNativeHostFileHandoff cache reuse, invalidation and failure hand
       )
     )
     const noCtimeViewer = createNativeHostFileHandoff({
-      folder: 'orca-document',
+      folder: 'whale-document',
       noun: 'document',
       outdatedHostCode: 'native_file_host_outdated',
       allowEmpty: false,

@@ -332,8 +332,8 @@ describe('MobileNativeChatComposerAttachments', () => {
       .mockReturnValueOnce(secondRead.promise)
 
     const images: PendingNativeChatImage[] = [
-      { id: 'img-1', path: '/tmp/orca-pasted-1.png', previewUri: '' },
-      { id: 'img-2', path: '/tmp/orca-pasted-2.jpg', previewUri: '/tmp/orca-pasted-2.jpg' }
+      { id: 'img-1', path: '/tmp/whale-pasted-1.png', previewUri: '' },
+      { id: 'img-2', path: '/tmp/whale-pasted-2.jpg', previewUri: '/tmp/whale-pasted-2.jpg' }
     ]
     const overlays = overlaysWith(openImage, { client, worktreeId: 'wt-home' })
 
@@ -371,11 +371,11 @@ describe('MobileNativeChatComposerAttachments', () => {
     expect(imgs[0]!.props.source).toEqual({ uri: DATA_URI_A })
     expect(imgs[1]!.props.source).toEqual({ uri: DATA_URI_B })
 
-    const firstButton = findButtonByLabel(renderer!.root, 'orca-pasted-1.png')
+    const firstButton = findButtonByLabel(renderer!.root, 'whale-pasted-1.png')
     act(() => {
       firstButton.props.onPress()
     })
-    expect(openImage).toHaveBeenCalledWith({ uri: DATA_URI_A, label: 'orca-pasted-1.png' })
+    expect(openImage).toHaveBeenCalledWith({ uri: DATA_URI_A, label: 'whale-pasted-1.png' })
   })
 
   it('restores thumbnails via explicit imageSource prop and opens MobileImageViewer with the resolved URI', async () => {
@@ -411,7 +411,7 @@ describe('MobileNativeChatComposerAttachments', () => {
     readHostChatImageMock.mockResolvedValueOnce(DATA_URI_B)
     const image: PendingNativeChatImage = {
       id: 'img-stale-file',
-      path: '/tmp/orca-pasted-stale.png',
+      path: '/tmp/whale-pasted-stale.png',
       previewUri: 'file:///var/mobile/Caches/purged.png'
     }
 

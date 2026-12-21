@@ -6,7 +6,7 @@ import {
 } from '../../../../storage/mirrored-storage-keys'
 
 // The last few bots picked from `@` in any chat or item comment box on this device, newest first.
-const STORAGE_KEY = 'orca:nativeChat:recentMentions'
+const STORAGE_KEY = 'whale:nativeChat:recentMentions'
 const LIMIT = 5
 const EMPTY: readonly string[] = []
 

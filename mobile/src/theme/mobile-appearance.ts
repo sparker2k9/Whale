@@ -6,7 +6,7 @@ import { applyMobileColorScheme } from './mobile-theme'
 // Same choices as desktop's theme setting; System follows the phone.
 export type MobileAppearancePreference = 'system' | 'light' | 'dark'
 
-export const APPEARANCE_STORAGE_KEY = 'orca:appearance'
+export const APPEARANCE_STORAGE_KEY = 'whale:appearance'
 
 let preference: MobileAppearancePreference = 'system'
 // A choice made while the saved one is still loading wins over the stale read.

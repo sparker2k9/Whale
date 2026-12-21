@@ -1,4 +1,4 @@
-import type { MobileWebShellFailureReason } from '../../../modules/orca-mobile-web-shell/src/load-state'
+import type { MobileWebShellFailureReason } from '../../../modules/whale-mobile-web-shell/src/load-state'
 import type { MobileWebPageRoute, PageRouteRefusalVerdict } from '../routing/page-route-policy'
 import type {
   MobileWebBundleCompatManifest,
@@ -169,7 +169,7 @@ export type MobileWebShellSessionEvent =
   | {
       readonly type: 'shell-failed'
       readonly reason: MobileWebShellReportedFailure
-      // The OS took the renderer while Orca was off screen or for memory; the page is not at fault.
+      // The OS took the renderer while Whale was off screen or for memory; the page is not at fault.
       readonly reclaimed?: boolean
       // Short, path-masked diagnostic detail (for example a page fault error summary).
       readonly detail?: string

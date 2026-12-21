@@ -25,7 +25,7 @@ export function clientToken(client: RpcClient): number {
   return nextClientToken
 }
 
-// Bounded to one latest staged file per verb folder (orca-pdf, orca-document, orca-file-share).
+// Bounded to one latest staged file per verb folder (whale-pdf, whale-document, whale-file-share).
 const lastCachedByFolder = new Map<string, CachedHandoff>()
 
 function matchesCachedHandoff(

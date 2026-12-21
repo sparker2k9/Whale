@@ -9,7 +9,7 @@ import type { BridgeNativeVerb } from '../native-capabilities/bridge-native-verb
 import type { FakeRpcClient } from '../../test-support/bridge-host-test-fakes'
 import type { BridgeClientMessage, BridgeHostMessage } from '../protocol/bridge-envelope'
 import type { BridgeInitRoute } from '../protocol/bridge-init-route'
-import type { BridgeErrorCapture } from '../protocol/bridge-error-capture'
+import type { BridgeErrWhalepture } from '../protocol/bridge-error-capture'
 import type { BridgeSafeAreaInsets } from '../page-geometry/bridge-safe-area-insets'
 import type { BridgeFoldDivision } from '../page-geometry/bridge-fold-division'
 import type { BridgeTerminalKeyRail } from '../native-capabilities/bridge-terminal-key'
@@ -31,7 +31,7 @@ export type BridgePortPair<TRpc extends RpcClient = FakeRpcClient> = {
   haptics: BridgeHapticsKind[]
   backPops: BridgeNavigateBackOutcome[]
   storageWrites: { key: string; value: string | null }[]
-  pageFaults: BridgeErrorCapture[]
+  pageFaults: BridgeErrWhalepture[]
   readonly pageReadyCount: () => number
   readonly pagePaintCount: () => number
   readonly backClaims: boolean[]

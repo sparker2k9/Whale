@@ -5,14 +5,14 @@ import type {
 import {
   agentSessionMcpServerDisplayName,
   agentSessionMcpShownStatus,
-  ORCA_MCP_SOURCE
+  WHALE_MCP_SOURCE
 } from '../../../../../src/shared/agent-session/view/agent-session-mcp-server-presentation'
 import type { Translate } from '../../../i18n/mobile-i18n'
 
 export function mobileMcpSourceLabel(source: string, t: Translate): string {
   switch (source) {
-    case 'orca':
-      return 'Orca'
+    case 'whale':
+      return 'Whale'
     case 'claudeai':
       return 'claude.ai'
     case 'project':
@@ -31,12 +31,12 @@ export function mobileMcpSourceLabel(source: string, t: Translate): string {
 }
 
 export function mobileMcpServerStatusLine(server: AgentSessionMcpServer, t: Translate): string {
-  // The chat keeps its launch copy of a server Orca changed until the next message restarts it.
-  if (server.orcaChange === 'removed') {
-    return t('chat.mcp.status.orcaRemoved', 'Removed: restarts on next message')
+  // The chat keeps its launch copy of a server Whale changed until the next message restarts it.
+  if (server.whaleChange === 'removed') {
+    return t('chat.mcp.status.whaleRemoved', 'Removed: restarts on next message')
   }
-  if (server.orcaChange === 'changed' && server.status !== 'connected') {
-    return t('chat.mcp.status.orcaChanged', 'Changed: restarts on next message')
+  if (server.whaleChange === 'changed' && server.status !== 'connected') {
+    return t('chat.mcp.status.whaleChanged', 'Changed: restarts on next message')
   }
   switch (server.status) {
     case 'connected':
@@ -49,17 +49,17 @@ export function mobileMcpServerStatusLine(server: AgentSessionMcpServer, t: Tran
     case 'pending':
       return t('chat.mcp.status.pending', 'Connecting…')
     case 'needs-auth':
-      // Orca signs in to its own servers, from its MCP servers page.
-      return server.canSignIn || server.source === ORCA_MCP_SOURCE
+      // Whale signs in to its own servers, from its MCP servers page.
+      return server.canSignIn || server.source === WHALE_MCP_SOURCE
         ? t('chat.mcp.status.needsAuth', 'Needs sign-in')
         : t('chat.mcp.status.needsAuthAfterSend', 'Needs sign-in. Send a message to sign in here.')
     case 'failed':
-      // Orca's own check found it before the agent started, with the reason desktop gives.
-      if (server.orca && !server.error) {
-        return server.orca.url === null
+      // Whale's own check found it before the agent started, with the reason desktop gives.
+      if (server.whale && !server.error) {
+        return server.whale.url === null
           ? t('chat.mcp.status.commandNotFound', 'Command not found')
           : t('chat.mcp.status.unreachable', 'Can’t reach {{host}}', {
-              host: urlHost(server.orca.url)
+              host: urlHost(server.whale.url)
             })
       }
       return server.error

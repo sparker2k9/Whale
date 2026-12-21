@@ -2,7 +2,7 @@ import type { MobileComposerCreateSelection } from '../../source-selection/mobil
 import { useEffect, useMemo, useState } from 'react'
 import { ActivityIndicator, View, Text, TextInput } from 'react-native'
 import { useQuery } from '@tanstack/react-query'
-import { createOrcaQueryClient } from '../../../query/orca-query-client'
+import { createWhaleQueryClient } from '../../../query/whale-query-client'
 import * as z from 'zod'
 import {
   getRepoExecutionHostId,
@@ -70,7 +70,7 @@ export function useWorkspaceRepos(
         (source.item.provider !== 'linear' &&
           (source.item.type === 'pr' || source.item.type === 'mr'))))
   // The form remounts on each opening. Keep visited hosts and edits until then, even across group switches.
-  const [catalogs] = useState(createOrcaQueryClient)
+  const [catalogs] = useState(createWhaleQueryClient)
   useEffect(() => {
     if (!visible) {
       catalogs.clear()

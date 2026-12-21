@@ -11,7 +11,7 @@ import type {
   GitHubProjectViewSummary
 } from './github-project-reference'
 import type { GitHubProjectIdentity as GitHubProjectRef } from '../../../../src/shared/github/projects/project-identity'
-import type { PersistedTrustedOrcaHooks } from '../../../../src/shared/workspace-setup/orca-yaml-hook-types'
+import type { PersistedTrustedWhaleHooks } from '../../../../src/shared/workspace-setup/whale-yaml-hook-types'
 import type { SparsePreset } from '../../../../src/shared/worktree/create-types'
 import type { WorkspaceAgentChoice } from '../../new-workspace/creation/workspace-agent-selection'
 import type {
@@ -31,8 +31,8 @@ import type {
   RuntimeTaskSettings
 } from '../mobile-tasks-view-state-types'
 import type {
-  OrcaYamlTrustPrompt,
-  ProjectRepoNotInOrcaPrompt,
+  WhaleYamlTrustPrompt,
+  ProjectRepoNotInWhalePrompt,
   SetupPrompt,
   TaskItem,
   WorkspaceCreateDraft,
@@ -99,8 +99,10 @@ export function useMobileTasksWorkspaceAndProjectState(model: RouteAndItemStateM
   const [linearSubIssueTitle, setLinearSubIssueTitle] = useState('')
   const [taskStateHydrated, setTaskStateHydrated] = useState(false)
   const [runtimeTaskSettings, setRuntimeTaskSettings] = useState<RuntimeTaskSettings>({})
-  const [trustedOrcaHooks, setTrustedOrcaHooks] = useState<PersistedTrustedOrcaHooks>({})
-  const [orcaYamlTrustPrompt, setOrcaYamlTrustPrompt] = useState<OrcaYamlTrustPrompt | null>(null)
+  const [trustedWhaleHooks, setTrustedWhaleHooks] = useState<PersistedTrustedWhaleHooks>({})
+  const [whaleYamlTrustPrompt, setWhaleYamlTrustPrompt] = useState<WhaleYamlTrustPrompt | null>(
+    null
+  )
   const [githubProjectSettings, setGithubProjectSettings] = useState<GitHubProjectSettings>(
     EMPTY_GITHUB_PROJECT_SETTINGS
   )
@@ -157,8 +159,8 @@ export function useMobileTasksWorkspaceAndProjectState(model: RouteAndItemStateM
   const [projectIssueTypesLoading, setProjectIssueTypesLoading] = useState(false)
   const [projectIssueTypesError, setProjectIssueTypesError] = useState('')
   const [projectMutating, setProjectMutating] = useState(false)
-  const [projectRepoNotInOrca, setProjectRepoNotInOrca] =
-    useState<ProjectRepoNotInOrcaPrompt | null>(null)
+  const [projectRepoNotInWhale, setProjectRepoNotInWhale] =
+    useState<ProjectRepoNotInWhalePrompt | null>(null)
   const openProjectRowId = useRef<string | null>(null)
   const leftProjectRowError = useRef('')
   const { setError } = model
@@ -269,7 +271,7 @@ export function useMobileTasksWorkspaceAndProjectState(model: RouteAndItemStateM
     setSetupPrompt,
     // A created workspace's review, including its approved run, keeps its item busy until it settles.
     creatingKey:
-      creatingKey ?? (orcaYamlTrustPrompt?.created ? orcaYamlTrustPrompt.item.key : null),
+      creatingKey ?? (whaleYamlTrustPrompt?.created ? whaleYamlTrustPrompt.item.key : null),
     setCreatingKey,
     mutatingStatus,
     tryBeginMutation,
@@ -287,10 +289,10 @@ export function useMobileTasksWorkspaceAndProjectState(model: RouteAndItemStateM
     setTaskStateHydrated,
     runtimeTaskSettings,
     setRuntimeTaskSettings,
-    trustedOrcaHooks,
-    setTrustedOrcaHooks,
-    orcaYamlTrustPrompt,
-    setOrcaYamlTrustPrompt,
+    trustedWhaleHooks,
+    setTrustedWhaleHooks,
+    whaleYamlTrustPrompt,
+    setWhaleYamlTrustPrompt,
     githubProjectSettings,
     setGithubProjectSettings,
     githubProjects,
@@ -376,8 +378,8 @@ export function useMobileTasksWorkspaceAndProjectState(model: RouteAndItemStateM
     setProjectIssueTypesError,
     projectMutating,
     setProjectMutating,
-    projectRepoNotInOrca,
-    setProjectRepoNotInOrca
+    projectRepoNotInWhale,
+    setProjectRepoNotInWhale
   }
 }
 

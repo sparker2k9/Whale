@@ -5,7 +5,7 @@ import { nativeChatBotChatRowKind } from '../../../../../../src/shared/native-ch
 import { nativeChatNoticeBlock } from '../../../../../../src/shared/native-chat/transcript/notices/native-chat-notice'
 import { isAgentOwnItemStatusNote } from '../../../../../../src/shared/bots/bot-item-note'
 import { mailNoticeMessageIds } from '../../../../../../src/shared/bots/bot-request-card-view'
-import { isNativeChatOrcaCard } from '../../../../../../src/shared/native-chat/native-chat-orca-card'
+import { isNativeChatWhaleCard } from '../../../../../../src/shared/native-chat/native-chat-whale-card'
 import { isBotItemMail } from '../../../../../../src/shared/bots/bot-item-note-runs'
 import { agentSenderIdentities } from '../../../../../../src/shared/orchestration/mailbox/agent-sender-resolution'
 import {
@@ -95,7 +95,7 @@ export function mobileBotUpdateGroups(
     }
     const hidden =
       isBotItemMail(row) ||
-      (row.role === 'system' && row.blocks.length === 0 && !isNativeChatOrcaCard(row))
+      (row.role === 'system' && row.blocks.length === 0 && !isNativeChatWhaleCard(row))
     if (!hidden && nativeChatBotChatRowKind(row) !== 'update') {
       flush()
       return

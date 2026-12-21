@@ -3,7 +3,7 @@ import { isPathTitle } from './mobile-session-tab-rows'
 
 describe('isPathTitle', () => {
   it('treats paths as paths, so their tail stays visible', () => {
-    expect(isPathTitle('~/projects/orca')).toBe(true)
+    expect(isPathTitle('~/projects/whale')).toBe(true)
     expect(isPathTitle('/Users/me/My Folder/app')).toBe(true)
     expect(isPathTitle('./src/index.ts')).toBe(true)
     expect(isPathTitle('C:\\Users\\me')).toBe(true)
@@ -11,7 +11,7 @@ describe('isPathTitle', () => {
   })
 
   it('keeps the head of page titles that merely contain a slash', () => {
-    expect(isPathTitle('Pull Request #66393 · stablyai/orca')).toBe(false)
-    expect(isPathTitle('orca')).toBe(false)
+    expect(isPathTitle('Pull Request #66393 · sparker2k9/Whale')).toBe(false)
+    expect(isPathTitle('whale')).toBe(false)
   })
 })

@@ -22,8 +22,8 @@ import type {
 import { structuredSessionSlashCommands } from '../../../../../../src/shared/agent-session/view/structured-agent-session-slash-menu'
 import {
   NATIVE_CHAT_RESUME_COMMAND,
-  withNativeChatOrcaCommands
-} from '../../../../../../src/shared/native-chat/input/commands/native-chat-orca-commands'
+  withNativeChatWhaleCommands
+} from '../../../../../../src/shared/native-chat/input/commands/native-chat-whale-commands'
 import {
   isNativeChatSideChatCommand,
   withNativeChatSideChatCommands
@@ -43,7 +43,7 @@ export type MobileComposerStructuredCatalog = {
   compactInstructions?: boolean
   /** `/mcp` opens the chat's MCP tray. */
   mcpPanel?: boolean
-  /** `/fork` forks the chat, and `/side` and `/btw` are Orca's, as on desktop. */
+  /** `/fork` forks the chat, and `/side` and `/btw` are Whale's, as on desktop. */
   fork?: boolean
   /** `/usage` opens the chat's account usage. */
   accountUsage?: boolean
@@ -89,7 +89,7 @@ export function mobileComposerCatalog({
     discovery.skills
   )
   const commands = structured
-    ? withMobileOrcaCommands(
+    ? withMobileWhaleCommands(
         localizeMobileStructuredSlashCommands(
           classified,
           t,
@@ -108,14 +108,14 @@ export function mobileComposerCatalog({
   }
 }
 
-/** Desktop's Orca rows: `/fork` and `/usage` run here; `/resume`, `/side` and `/btw` say they are desktop-only. */
-function withMobileOrcaCommands(
+/** Desktop's Whale rows: `/fork` and `/usage` run here; `/resume`, `/side` and `/btw` say they are desktop-only. */
+function withMobileWhaleCommands(
   commands: readonly SlashCommandSuggestion[],
   structured: MobileComposerStructuredCatalog,
   t: Translate
 ): SlashCommandSuggestion[] {
   const desktopOnly = mobileDesktopOnlyCommandNotice(t)
-  const rows = withNativeChatOrcaCommands(commands, {
+  const rows = withNativeChatWhaleCommands(commands, {
     resume: desktopOnly,
     ...(structured.accountUsage
       ? {
@@ -144,15 +144,15 @@ function withMobileOrcaCommands(
     unavailableReason: desktopOnly
   })
   // Desktop puts its working rows first; rows that only explain themselves go last here.
-  const own = sideRows.filter((row) => row.orcaOwned && isNativeChatSideChatCommand(row.name))
+  const own = sideRows.filter((row) => row.whaleOwned && isNativeChatSideChatCommand(row.name))
   return [...sideRows.filter((row) => !own.includes(row)), ...own]
 }
 
 export function mobileDesktopOnlyCommandNotice(t: Translate): string {
-  return t('session.orcaCommands.desktopOnly', 'Available in the desktop app')
+  return t('session.whaleCommands.desktopOnly', 'Available in the desktop app')
 }
 
-/** Orca commands the phone lists but leaves to the desktop app, never sending them as text. */
+/** Whale commands the phone lists but leaves to the desktop app, never sending them as text. */
 export function isMobileDesktopOnlyCommand(
   name: string,
   structured: MobileComposerStructuredCatalog | undefined

@@ -94,7 +94,7 @@ export function renderMobileTasksSupportState(
       <HostUpdateNotice
         hostId={model.hostId || undefined}
         variant="screen"
-        feature={t('tasks.listSurface.needsNewerOrca', 'Tasks needs a newer version.')}
+        feature={t('tasks.listSurface.needsNewerWhale', 'Tasks needs a newer version.')}
         bottomInset={bottomBarHeight}
       />
     )

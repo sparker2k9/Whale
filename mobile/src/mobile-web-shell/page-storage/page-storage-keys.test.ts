@@ -17,20 +17,20 @@ const SESSION_ROUTE = '/h/host-1/session/wt-1'
 
 describe('the keys a page may read and write', () => {
   it('refuses the rest of the namespace', () => {
-    // A broad orca: prefix would let pages rewrite native pairings and push registrations.
+    // A broad whale: prefix would let pages rewrite native pairings and push registrations.
     for (const key of [
-      'orca:remotePushHostRegistrations',
-      'orca:pushServiceNotificationsEnabled',
-      'orca:home-snapshot:v1',
-      'orca:hosts'
+      'whale:remotePushHostRegistrations',
+      'whale:pushServiceNotificationsEnabled',
+      'whale:home-snapshot:v1',
+      'whale:hosts'
     ]) {
       expect(isPageStorageKey(key), key).toBe(false)
     }
   })
 
   it('refuses a key that only starts like an allowlisted one', () => {
-    expect(isPageStorageKey('orca:last-visited-worktree:other')).toBe(false)
-    expect(isPageStorageKey('not-orca:pins:host-1')).toBe(false)
+    expect(isPageStorageKey('whale:last-visited-worktree:other')).toBe(false)
+    expect(isPageStorageKey('not-whale:pins:host-1')).toBe(false)
   })
 })
 
@@ -68,23 +68,23 @@ describe('the workspace a route names', () => {
 
 describe('the allowlist narrowed to one session', () => {
   it("refuses another host's pinned list, which the shape check alone admits", () => {
-    expect(isPageStorageKey('orca:pins:host-2')).toBe(true)
-    expect(isPageStorageKeyForRoute('orca:pins:host-2', 'host-1', SESSION_ROUTE)).toBe(false)
+    expect(isPageStorageKey('whale:pins:host-2')).toBe(true)
+    expect(isPageStorageKeyForRoute('whale:pins:host-2', 'host-1', SESSION_ROUTE)).toBe(false)
   })
 
   it("refuses another workspace's chat tabs, which the shape check alone admits", () => {
     // Scope workspace keys so a page cannot rewrite its neighbor’s chat tabs.
-    expect(isPageStorageKey('orca:nativeChatTabs:host-1:wt-2')).toBe(true)
+    expect(isPageStorageKey('whale:nativeChatTabs:host-1:wt-2')).toBe(true)
     expect(
-      isPageStorageKeyForRoute('orca:nativeChatTabs:host-1:wt-2', 'host-1', SESSION_ROUTE)
+      isPageStorageKeyForRoute('whale:nativeChatTabs:host-1:wt-2', 'host-1', SESSION_ROUTE)
     ).toBe(false)
     expect(
-      isPageStorageKeyForRoute('orca:nativeChatTabs:host-1:wt-1', 'host-1', SESSION_ROUTE)
+      isPageStorageKeyForRoute('whale:nativeChatTabs:host-1:wt-1', 'host-1', SESSION_ROUTE)
     ).toBe(true)
   })
 
   it('refuses a workspace key on a route that names no workspace', () => {
-    expect(isPageStorageKeyForRoute('orca:nativeChatTabs:host-1:wt-1', 'host-1', HOST_ROUTE)).toBe(
+    expect(isPageStorageKeyForRoute('whale:nativeChatTabs:host-1:wt-1', 'host-1', HOST_ROUTE)).toBe(
       false
     )
   })
@@ -111,40 +111,40 @@ describe('closed bot group thread preferences', () => {
 
   it('withholds the key from older web pages', () => {
     expect(pageReadsStorageKey(key, null)).toBe(false)
-    expect(pageReadsStorageKey(key, ['orca:closedBotGroupThreads:'])).toBe(true)
+    expect(pageReadsStorageKey(key, ['whale:closedBotGroupThreads:'])).toBe(true)
   })
 })
 
 it('refreshes both agent preferences in a mounted session page', async () => {
   const page = await import('../bridge/page-storage/page-async-storage')
-  const keys = ['orca:newAgentSurface', 'orca:defaultSessionView']
+  const keys = ['whale:newAgentSurface', 'whale:defaultSessionView']
   page.publishPageStorage(
-    { 'orca:newAgentSurface': 'terminal' },
+    { 'whale:newAgentSurface': 'terminal' },
     () => true,
     'host-1',
     SESSION_ROUTE
   )
   page.refreshPageTerminalSettings(
-    { 'orca:newAgentSurface': 'chat', 'orca:defaultSessionView': 'chat' },
+    { 'whale:newAgentSurface': 'chat', 'whale:defaultSessionView': 'chat' },
     []
   )
   expect(await page.default.multiGet(keys)).toEqual([
-    ['orca:newAgentSurface', 'chat'],
-    ['orca:defaultSessionView', 'chat']
+    ['whale:newAgentSurface', 'chat'],
+    ['whale:defaultSessionView', 'chat']
   ])
 })
 
 describe('persisted browser view mode storage key', () => {
-  it('allows session pages to read/write orca:browserViewModes only when negotiated', () => {
-    expect(isPageStorageKey('orca:browserViewModes')).toBe(true)
-    expect(isPageStorageKeyForRoute('orca:browserViewModes', 'host-1', SESSION_ROUTE)).toBe(true)
-    expect(pageReadsStorageKey('orca:browserViewModes', null)).toBe(false)
-    expect(pageReadsStorageKey('orca:browserViewModes', ['orca:browserViewModes'])).toBe(true)
+  it('allows session pages to read/write whale:browserViewModes only when negotiated', () => {
+    expect(isPageStorageKey('whale:browserViewModes')).toBe(true)
+    expect(isPageStorageKeyForRoute('whale:browserViewModes', 'host-1', SESSION_ROUTE)).toBe(true)
+    expect(pageReadsStorageKey('whale:browserViewModes', null)).toBe(false)
+    expect(pageReadsStorageKey('whale:browserViewModes', ['whale:browserViewModes'])).toBe(true)
   })
 
-  it('refreshes orca:browserViewModes across two mounted WebViews with separate caches so saving in A preserves B', async () => {
+  it('refreshes whale:browserViewModes across two mounted WebViews with separate caches so saving in A preserves B', async () => {
     const nativeStorage: Record<string, string> = {
-      'orca:browserViewModes': JSON.stringify([['wt-a:page-a', 'web']])
+      'whale:browserViewModes': JSON.stringify([['wt-a:page-a', 'web']])
     }
     const makeInit = (pathname: string, refreshTerminalShortcuts = false) =>
       createBridgeInitFrame({
@@ -187,12 +187,12 @@ describe('persisted browser view mode storage key', () => {
         return true
       }
       pageStorage.publishPageStorage(initStorage, writeNative, 'host-1', pathname)
-      viewMode.adoptShellBrowserViewModesSnapshot(initStorage['orca:browserViewModes'] ?? null)
+      viewMode.adoptShellBrowserViewModesSnapshot(initStorage['whale:browserViewModes'] ?? null)
       session.onStorageUpdate(() => {
         const cur = session.current()
         if (cur) {
           pageStorage.refreshPageTerminalSettings(cur.storage, cur.storageOversize)
-          viewMode.adoptShellBrowserViewModesSnapshot(cur.storage['orca:browserViewModes'] ?? null)
+          viewMode.adoptShellBrowserViewModesSnapshot(cur.storage['whale:browserViewModes'] ?? null)
         }
       })
       return { pageStorage: pageStorage.default, save: viewMode.saveMobileBrowserViewMode, session }
@@ -202,12 +202,12 @@ describe('persisted browser view mode storage key', () => {
       const pageA = await mountPage('/h/host-1/session/wt-a')
       const pageB = await mountPage('/h/host-1/session/wt-b')
       await pageB.save('wt-b', 'page-b', 'mobile')
-      expect(await pageA.pageStorage.getItem('orca:browserViewModes')).toBe(
+      expect(await pageA.pageStorage.getItem('whale:browserViewModes')).toBe(
         JSON.stringify([['wt-a:page-a', 'web']])
       )
       pageA.session.accept(makeInit('/h/host-1/session/wt-a', true))
       await pageA.save('wt-a', 'page-a', 'mobile')
-      expect(JSON.parse(nativeStorage['orca:browserViewModes'] ?? '[]')).toEqual([
+      expect(JSON.parse(nativeStorage['whale:browserViewModes'] ?? '[]')).toEqual([
         ['wt-b:page-b', 'mobile'],
         ['wt-a:page-a', 'mobile']
       ])
@@ -221,16 +221,16 @@ describe('persisted browser view mode storage key', () => {
 describe('what init may carry', () => {
   it('keeps an ordinary value and names the oversized value it drops', () => {
     const held = {
-      'orca:terminalTextScale': '1',
-      'orca:mobileStructuredSendOperations:v1': 'x'.repeat(PAGE_STORAGE_MAX_VALUE_CHARS + 1)
+      'whale:terminalTextScale': '1',
+      'whale:mobileStructuredSendOperations:v1': 'x'.repeat(PAGE_STORAGE_MAX_VALUE_CHARS + 1)
     }
     const { entries, dropped } = pageStorageEntriesForInit(held)
-    expect(Object.keys(entries)).toEqual(['orca:terminalTextScale'])
-    expect(dropped).toEqual(['orca:mobileStructuredSendOperations:v1'])
+    expect(Object.keys(entries)).toEqual(['whale:terminalTextScale'])
+    expect(dropped).toEqual(['whale:mobileStructuredSendOperations:v1'])
   })
 
   it('keeps a value of exactly the bound, so the drop above discriminates', () => {
-    const at = { 'orca:custom-accessory-keys': 'x'.repeat(PAGE_STORAGE_MAX_VALUE_CHARS) }
+    const at = { 'whale:custom-accessory-keys': 'x'.repeat(PAGE_STORAGE_MAX_VALUE_CHARS) }
     expect(pageStorageEntriesForInit(at)).toEqual({ entries: at, dropped: [], oversize: [] })
   })
 })

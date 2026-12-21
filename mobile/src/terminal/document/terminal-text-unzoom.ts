@@ -7,7 +7,7 @@ import type { TerminalDocumentCore, TerminalDocumentTerminal } from './document-
 // Android WebView's default minimum font size; Blink raises smaller specified sizes to it before text zoom.
 const WEBVIEW_MINIMUM_FONT_PX = 8
 
-const UNZOOMED_CLASS = 'orca-text-unzoomed'
+const UNZOOMED_CLASS = 'whale-text-unzoomed'
 
 type TerminalTextUnzoom = { fontSize: number; lineHeight: number; zoom: number }
 
@@ -35,12 +35,12 @@ export function terminalTextUnzoom(
 // overlay layer's inline font, so they need the same sizes to match the committed text they stand in for.
 export function unzoomedTerminalTextStyle(prefix: string) {
   const unzoomed = `${prefix} .xterm.${UNZOOMED_CLASS}`
-  return `${unzoomed} .xterm-rows span, ${unzoomed} .orca-mobile-predictive-echo-layer > span { font-size: var(--orca-unzoomed-font-size); line-height: var(--orca-unzoomed-line-height); zoom: var(--orca-unzoomed-zoom); }`
+  return `${unzoomed} .xterm-rows span, ${unzoomed} .whale-mobile-predictive-echo-layer > span { font-size: var(--whale-unzoomed-font-size); line-height: var(--whale-unzoomed-line-height); zoom: var(--whale-unzoomed-zoom); }`
 }
 
 // CSS zoom also scales a box's own px geometry, so boxes that take the text zoom divide it back out to stay on the cell grid.
 export function unzoomedBoxPx(px: number) {
-  return `calc(${px}px / var(--orca-unzoomed-zoom, 1))`
+  return `calc(${px}px / var(--whale-unzoomed-zoom, 1))`
 }
 
 export function pageTextZoom(document: Document) {
@@ -68,9 +68,9 @@ export function unzoomTerminalText<T extends UnzoomableTerminal>(term: T, textZo
     fontPx = font
     cellHeightPx = height
     const unzoom = terminalTextUnzoom(font, height, textZoom)
-    element.style.setProperty('--orca-unzoomed-font-size', `${unzoom.fontSize}px`)
-    element.style.setProperty('--orca-unzoomed-line-height', `${unzoom.lineHeight}px`)
-    element.style.setProperty('--orca-unzoomed-zoom', String(unzoom.zoom))
+    element.style.setProperty('--whale-unzoomed-font-size', `${unzoom.fontSize}px`)
+    element.style.setProperty('--whale-unzoomed-line-height', `${unzoom.lineHeight}px`)
+    element.style.setProperty('--whale-unzoomed-zoom', String(unzoom.zoom))
     element.classList.add(UNZOOMED_CLASS)
   })
   return term

@@ -16,7 +16,7 @@ vi.mock('@react-native-async-storage/async-storage', async () => {
   return { default: createInMemoryAsyncStorage() }
 })
 
-const KEY = 'orca:nativeChatText'
+const KEY = 'whale:nativeChatText'
 
 beforeEach(async () => {
   const { default: storage } = await import('@react-native-async-storage/async-storage')

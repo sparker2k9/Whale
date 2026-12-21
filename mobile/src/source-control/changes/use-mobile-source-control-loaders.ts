@@ -236,7 +236,7 @@ export function useMobileSourceControlLoaders(params: Params): MobileSourceContr
     if (statusRead?.kind === 'unavailable') {
       return {
         kind: 'unavailable',
-        message: t('sourceControl.loaders.needsNewerOrca', 'Source control needs a newer version.')
+        message: t('sourceControl.loaders.needsNewerWhale', 'Source control needs a newer version.')
       }
     }
     if (!statusEnabled) {

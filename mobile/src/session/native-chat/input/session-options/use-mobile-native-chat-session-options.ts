@@ -180,7 +180,7 @@ export function useMobileNativeChatSessionOptions(
     args
   const catalog = agent ? getAgentSessionOptionCatalog(agent) : null
   const identity = agent && scopeKey && catalog ? `${scopeKey}\0${agent}` : null
-  const canSwitchOmpModel = args.modelSwitchCommand === 'orca-model'
+  const canSwitchOmpModel = args.modelSwitchCommand === 'whale-model'
   const t = useMobileTranslation()
   const latest = useRef(args)
   const activeIdentityRef = useRef(identity)

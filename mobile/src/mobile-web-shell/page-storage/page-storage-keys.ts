@@ -6,7 +6,7 @@
  * again on the next remount. A pin that silently forgets itself is worse than one that cannot be
  * set, so the page's store is the app's, reached over the `storage` grant.
  *
- * An allowlist and not a passthrough. Everything the app keeps under `orca:` is in one namespace —
+ * An allowlist and not a passthrough. Everything the app keeps under `whale:` is in one namespace —
  * paired hosts, push registrations — and a page that could write any of them could rewrite state
  * the native app owns. A prefix is listed only where the key carries an id the desktop chooses; the
  * rest are exact.
@@ -16,70 +16,70 @@
  * inside the page and keeps working outside it, which is the failure the grant exists to end
  * (rulings-ota-c7.md ruling 7).
  */
-const CLOSED_BOT_GROUP_THREADS_PREFIX = 'orca:closedBotGroupThreads:'
+const CLOSED_BOT_GROUP_THREADS_PREFIX = 'whale:closedBotGroupThreads:'
 
 export const TERMINAL_SHORTCUT_STORAGE_KEYS = [
-  'orca:terminal-accessory-layout',
-  'orca:custom-accessory-keys'
+  'whale:terminal-accessory-layout',
+  'whale:custom-accessory-keys'
 ] as const
 
 export const TERMINAL_SETTINGS_STORAGE_KEYS = [
   ...TERMINAL_SHORTCUT_STORAGE_KEYS,
-  'orca:defaultSessionView',
-  'orca:newAgentSurface',
-  'orca:terminalTextScale',
-  'orca:terminalFontStyle',
-  'orca:terminalAutocompleteEnabled',
-  'orca:terminalLinkOpenMode',
+  'whale:defaultSessionView',
+  'whale:newAgentSurface',
+  'whale:terminalTextScale',
+  'whale:terminalFontStyle',
+  'whale:terminalAutocompleteEnabled',
+  'whale:terminalLinkOpenMode',
   /** Chat text size, font and spacing, so an open chat follows Settings too. */
-  'orca:nativeChatText',
+  'whale:nativeChatText',
   /** Used or remaining on usage bars, so an open Accounts page follows Settings. */
-  'orca:usagePercentageDisplay',
-  'orca:fileExplorerCompactFolders',
+  'whale:usagePercentageDisplay',
+  'whale:fileExplorerCompactFolders',
   /** Dictation and chat sends from other pages, so an open terminal's History shows them. */
-  'orca:terminal-input-history',
+  'whale:terminal-input-history',
   /** Predictive local echo mode and style, so an open terminal follows Settings. */
-  'orca:terminalPredictiveEchoMode',
-  'orca:terminalPredictiveEchoStyle',
+  'whale:terminalPredictiveEchoMode',
+  'whale:terminalPredictiveEchoStyle',
   /** Per-page browser view mode choices from other pages, so mounted pages merge current choices. */
-  'orca:browserViewModes'
+  'whale:browserViewModes'
 ] as const
 
 export const PAGE_STORAGE_EXACT_KEYS = [
-  'orca:last-visited-worktree',
-  'orca:hostSidebarWidth',
-  'orca:hostDockWidth',
-  'orca:terminal-accessory-layout',
-  'orca:custom-accessory-keys',
-  'orca:defaultSessionView',
+  'whale:last-visited-worktree',
+  'whale:hostSidebarWidth',
+  'whale:hostDockWidth',
+  'whale:terminal-accessory-layout',
+  'whale:custom-accessory-keys',
+  'whale:defaultSessionView',
   /** Legacy journal access for embedded pages served by older hosts. */
-  'orca:mobileStructuredSendOperations:v1',
-  'orca:terminalTextScale',
-  'orca:terminalAutocompleteEnabled',
-  /** Whether a terminal link opens in Orca's browser or the phone's. */
-  'orca:terminalLinkOpenMode',
+  'whale:mobileStructuredSendOperations:v1',
+  'whale:terminalTextScale',
+  'whale:terminalAutocompleteEnabled',
+  /** Whether a terminal link opens in Whale's browser or the phone's. */
+  'whale:terminalLinkOpenMode',
   /** The split terminal's chosen direction. */
-  'orca:terminalSplitLayout',
+  'whale:terminalSplitLayout',
   /** Terminal font, line spacing and weight. */
-  'orca:terminalFontStyle',
+  'whale:terminalFontStyle',
   /** Chat text size, font and spacing; a pinch in a chat saves here. */
-  'orca:nativeChatText',
+  'whale:nativeChatText',
   /** The New Tab sheet's Chat or CLI pick. */
-  'orca:newAgentSurface',
+  'whale:newAgentSurface',
   /** Whether usage bars show the percentage used or remaining. */
-  'orca:usagePercentageDisplay',
-  'orca:fileExplorerCompactFolders',
+  'whale:usagePercentageDisplay',
+  'whale:fileExplorerCompactFolders',
   /** Dictation and sent chat messages, for the terminal toolbar's History. */
-  'orca:terminal-input-history',
+  'whale:terminal-input-history',
   /** Where the terminal toolbar's D-pad floats, and whether it's locked there. */
-  'orca:terminal-direction-pad',
+  'whale:terminal-direction-pad',
   /** Predictive local echo mode and predicted text style. */
-  'orca:terminalPredictiveEchoMode',
-  'orca:terminalPredictiveEchoStyle',
+  'whale:terminalPredictiveEchoMode',
+  'whale:terminalPredictiveEchoStyle',
   /** Explicit per-page Desktop site / Mobile view choices in the browser pane. */
-  'orca:browserViewModes',
+  'whale:browserViewModes',
   /** Recently `@`-mentioned bots on this device, shared by chat and item comment boxes. */
-  'orca:nativeChat:recentMentions'
+  'whale:nativeChat:recentMentions'
 ] as const
 
 /**
@@ -88,18 +88,18 @@ export const PAGE_STORAGE_EXACT_KEYS = [
  * the host sends these only to a page whose `ready` named them in `storageKeys`.
  */
 export const NEGOTIATED_PAGE_STORAGE_KEYS = [
-  'orca:terminalSplitLayout',
-  'orca:terminalFontStyle',
-  'orca:nativeChatText',
-  'orca:newAgentSurface',
-  'orca:usagePercentageDisplay',
-  'orca:fileExplorerCompactFolders',
-  'orca:terminal-input-history',
-  'orca:terminal-direction-pad',
-  'orca:terminalPredictiveEchoMode',
-  'orca:terminalPredictiveEchoStyle',
-  'orca:browserViewModes',
-  'orca:nativeChat:recentMentions',
+  'whale:terminalSplitLayout',
+  'whale:terminalFontStyle',
+  'whale:nativeChatText',
+  'whale:newAgentSurface',
+  'whale:usagePercentageDisplay',
+  'whale:fileExplorerCompactFolders',
+  'whale:terminal-input-history',
+  'whale:terminal-direction-pad',
+  'whale:terminalPredictiveEchoMode',
+  'whale:terminalPredictiveEchoStyle',
+  'whale:browserViewModes',
+  'whale:nativeChat:recentMentions',
   CLOSED_BOT_GROUP_THREADS_PREFIX
 ] as const
 
@@ -128,10 +128,10 @@ export function pageStorageForReader(
 }
 
 export const PAGE_STORAGE_KEY_PREFIXES = [
-  'orca:pins:',
-  'orca:nativeChatTabs:',
-  'orca:terminalLiveInputDisabled:',
-  'orca:terminalDrafts:',
+  'whale:pins:',
+  'whale:nativeChatTabs:',
+  'whale:terminalLiveInputDisabled:',
+  'whale:terminalDrafts:',
   CLOSED_BOT_GROUP_THREADS_PREFIX
 ] as const
 
@@ -179,9 +179,9 @@ function pageRouteScope(
 }
 
 const WORKSPACE_KEY_PREFIXES = [
-  'orca:nativeChatTabs:',
-  'orca:terminalLiveInputDisabled:',
-  'orca:terminalDrafts:'
+  'whale:nativeChatTabs:',
+  'whale:terminalLiveInputDisabled:',
+  'whale:terminalDrafts:'
 ] as const
 
 const HOST_SCOPED_KEY_PREFIXES = [
@@ -222,7 +222,7 @@ export function pageStorageKeysForRoute(hostId: string, routePathname: string): 
       ? []
       : [closedBotGroupThreadsStorageKey(hostId, group.id)])
   ]
-  return [...PAGE_STORAGE_EXACT_KEYS, `orca:pins:${hostId}`, ...scoped].filter(isPageStorageKey)
+  return [...PAGE_STORAGE_EXACT_KEYS, `whale:pins:${hostId}`, ...scoped].filter(isPageStorageKey)
 }
 
 // Narrow key shapes to this host/workspace; host-area pages additionally reach this host’s other workspaces.

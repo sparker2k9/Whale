@@ -25,12 +25,12 @@ export function xtermWebViewSource(start: {
   selectionLabels?: TerminalSelectionMenuLabels
 }) {
   const startValues =
-    `window.__orcaTerminalTextScale = ${JSON.stringify(start.textScale)};\n` +
-    `window.__orcaTerminalFontStyle = ${JSON.stringify(start.fontStyle)};\n` +
-    `window.__orcaTerminalShown = ${JSON.stringify(start.shown)};\n`
+    `window.__whaleTerminalTextScale = ${JSON.stringify(start.textScale)};\n` +
+    `window.__whaleTerminalFontStyle = ${JSON.stringify(start.fontStyle)};\n` +
+    `window.__whaleTerminalShown = ${JSON.stringify(start.shown)};\n`
   const webglInit =
     typeof start.webgl === 'boolean'
-      ? `window.__orcaTerminalWebgl = ${JSON.stringify(start.webgl)};\n`
+      ? `window.__whaleTerminalWebgl = ${JSON.stringify(start.webgl)};\n`
       : ''
   const selectionLabels = start.selectionLabels ?? {
     copy: translate('common.copy', 'Copy'),
@@ -41,7 +41,8 @@ export function xtermWebViewSource(start: {
   const shell = fontCss
     ? baseShell.replace(
         '</head>',
-        () => `<style data-orca-terminal-font="${start.fontStyle.font}">${fontCss}</style>\n</head>`
+        () =>
+          `<style data-whale-terminal-font="${start.fontStyle.font}">${fontCss}</style>\n</head>`
       )
     : baseShell
   const headValues = `${startValues}${webglInit}`

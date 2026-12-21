@@ -220,7 +220,7 @@ export function startFailureCopy(t: Translate) {
     agentCommandNotRunnable: (values) =>
       t(
         'session.failure.agentCommandNotRunnable',
-        "{{agent}}'s Command in Settings → Agents must be a program path or name Orca can find, with no arguments or variables. Change it or reset it.",
+        "{{agent}}'s Command in Settings → Agents must be a program path or name Whale can find, with no arguments or variables. Change it or reset it.",
         values
       ),
     agentCommandFailed: (values) =>
@@ -232,7 +232,7 @@ export function startFailureCopy(t: Translate) {
     runtimeNotInstalled: (values) =>
       t(
         'session.failure.runtimeNotInstalled',
-        "{{agent}} isn't installed on the computer running this chat. Install it from the chat in a current version of Orca.",
+        "{{agent}} isn't installed on the computer running this chat. Install it from the chat in a current version of Whale.",
         values
       ),
     autoPermissionUnavailable: (values) =>
@@ -262,7 +262,7 @@ export function startFailureCopy(t: Translate) {
     launchPreparationFailed: (values) =>
       t(
         'session.failure.launchPreparationFailed',
-        "Orca couldn't prepare {{agent}} to start on the computer running this chat.",
+        "Whale couldn't prepare {{agent}} to start on the computer running this chat.",
         values
       ),
     conversationOpenElsewhere: (values) =>

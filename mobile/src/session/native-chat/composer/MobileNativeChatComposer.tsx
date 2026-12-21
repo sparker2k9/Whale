@@ -43,7 +43,7 @@ import {
 import { useMobileNativeChatComposerCollapse } from './field/use-mobile-native-chat-composer-collapse'
 import { useMobileNativeChatSteerChordPreview } from './field/use-mobile-native-chat-steer-chord-preview'
 import { useMobileNativeChatComposerGoalMode } from './commands/use-mobile-native-chat-composer-goal-mode'
-import { useMobileNativeChatOrcaCommands } from './commands/use-mobile-native-chat-orca-commands'
+import { useMobileNativeChatWhaleCommands } from './commands/use-mobile-native-chat-whale-commands'
 import type { MobileNativeChatComposerProps } from './mobile-native-chat-composer-props'
 import { MobileNativeChatMcpTray } from '../mcp/MobileNativeChatMcpTray'
 import { MobileNativeChatEdgeTabs } from './hidden-characters/MobileNativeChatEdgeTabs'
@@ -127,7 +127,7 @@ export function MobileNativeChatComposer({
   // Only a structured chat's sends reach the host's mention context, as on the desktop.
   const mentionBots = useMobileNativeChatMentionBots(!roomMentions && structured !== null)
   const goal = useMobileNativeChatComposerGoalMode(structured, !!editSession, sendSurfaceId)
-  const orca = useMobileNativeChatOrcaCommands({
+  const whale = useMobileNativeChatWhaleCommands({
     structured,
     agent,
     sendSurfaceId,
@@ -152,12 +152,12 @@ export function MobileNativeChatComposer({
         recordMobileNativeChatSkillPick(sendSurfaceId, skill, atCommandPosition)
       }
     },
-    refuseCommand: editSession?.refuseCommand ?? orca.refusesPick,
-    onPickOrcaCommand: editSession ? undefined : orca.onPickCommand,
+    refuseCommand: editSession?.refuseCommand ?? whale.refusesPick,
+    onPickWhaleCommand: editSession ? undefined : whale.onPickCommand,
     editing: editSession !== undefined,
     goalMode: goal.menu,
     agent,
-    structuredCatalog: orca.catalog,
+    structuredCatalog: whale.catalog,
     interactionModeSupported:
       editSession?.interactionModeSupported ??
       sessionOptions?.controller.snapshot.some((entry) => entry.id === 'interactionMode'),
@@ -209,8 +209,8 @@ export function MobileNativeChatComposer({
     if (
       !canSend ||
       delivery.inFlight() ||
-      // Before goal mode too, so an Orca command never becomes an objective.
-      orca.consume(value) ||
+      // Before goal mode too, so an Whale command never becomes an objective.
+      whale.consume(value) ||
       goal.consumeBareGoal(value, () => onChangeText(''))
     ) {
       return
@@ -296,7 +296,7 @@ export function MobileNativeChatComposer({
       />
       <View style={styles.composerInset} testID="native-chat-composer-inset">
         {editSession ? null : <MobileNativeChatMcpTray panel={structured?.mcpPanel} />}
-        {orca.usageSheet}
+        {whale.usageSheet}
         {goal.strip}
         <MobileNativeChatEdgeTabs {...{ value, onChangeText, fieldRef, hidden, editSession }} />
         <Animated.View style={[styles.bar, collapse.frame]} testID="native-chat-composer">

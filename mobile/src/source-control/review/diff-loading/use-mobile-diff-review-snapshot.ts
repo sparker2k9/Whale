@@ -103,7 +103,7 @@ export function useMobileDiffReviewSnapshot(input: SnapshotInput) {
           kind: 'unavailable',
           message: translate(
             'session.useDiffReviewController.commitMissing',
-            'Update the Orca app to open commit files here.'
+            'Update the Whale app to open commit files here.'
           )
         })
         return
@@ -288,7 +288,7 @@ export function useMobileDiffReviewSnapshot(input: SnapshotInput) {
   // A diff that failed (or fell back to `deleted`) is read again; a branch or commit diff's key would not change on its own.
   const retryFailedDiff = useCallback(() => {
     void queryClient.refetchQueries({
-      queryKey: ['orca', hostId, 'git.diff', target],
+      queryKey: ['whale', hostId, 'git.diff', target],
       type: 'active',
       // A worktree diff is re-keyed by the rebuild's status read instead.
       predicate: (query) => {

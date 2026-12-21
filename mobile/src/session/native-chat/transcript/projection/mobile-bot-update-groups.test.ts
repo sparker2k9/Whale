@@ -15,7 +15,7 @@ const mail = (id: string): NativeChatMessage => ({
     kind: 'agent',
     senders: [
       {
-        party: { address: `term_${id}`, terminalHandle: null, orcaSessionId: null },
+        party: { address: `term_${id}`, terminalHandle: null, whaleSessionId: null },
         name: 'Quill',
         relation: 'worker'
       }
@@ -221,7 +221,7 @@ describe('mobileBotUpdateGroups', () => {
       source: 'transcript',
       timestamp: 1,
       blocks: [{ type: 'text', text: '' }],
-      orcaNotice: 'bot-created'
+      whaleNotice: 'bot-created'
     }
     expect(
       mobileNativeChatQuietTurns(

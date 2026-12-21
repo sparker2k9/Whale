@@ -1,6 +1,6 @@
 import { persistMirrored, readMirroredKeyOrStore } from '../../storage/mirrored-storage-keys'
 
-const DIRECTION_PAD_STORAGE_KEY = 'orca:terminal-direction-pad'
+const DIRECTION_PAD_STORAGE_KEY = 'whale:terminal-direction-pad'
 
 /** Where the floating D-pad sits over the terminal; null `left` means above its toolbar button. */
 export type TerminalDirectionPadPlacement = {

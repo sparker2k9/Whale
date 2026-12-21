@@ -17,7 +17,7 @@ export function MobileNativeChatSheetLinks({
   onClose: () => void
   children: ReactNode
 }): React.JSX.Element {
-  const { routeLink, openLinkInOrca } = useContext(MobileNativeChatRowOverlaysContext)
+  const { routeLink, openLinkInWhale } = useContext(MobileNativeChatRowOverlaysContext)
   const outer = useContext(MarkdownLinkHandlerContext)
   const [link, setLink] = useState<string | null>(null)
   const openLink = useCallback(
@@ -46,7 +46,7 @@ export function MobileNativeChatSheetLinks({
         <MobileLinkActionSheet
           url={link}
           onClose={() => setLink(null)}
-          openInOrca={openLinkInOrca}
+          openInWhale={openLinkInWhale}
         />
       ) : null}
     </BottomDrawerModalHost>

@@ -94,7 +94,7 @@ describe('settled turn finished-work report visibility on mobile', () => {
         label: 'pnpm build',
         state: 'done',
         summary: 'Build completed cleanly in 12s',
-        outputFile: '/tmp/orca/tasks/task-bg-1.output',
+        outputFile: '/tmp/whale/tasks/task-bg-1.output',
         startedAt: 1_000,
         settledAt: 13_000
       }

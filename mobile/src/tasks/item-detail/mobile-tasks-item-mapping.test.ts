@@ -16,8 +16,8 @@ const taggedTranslate: Translate = (key) => `[${key}]`
 
 const REPO = {
   id: 'repo-1',
-  displayName: 'orca',
-  path: '/repo/orca',
+  displayName: 'whale',
+  path: '/repo/whale',
   provider: 'github' as const
 }
 

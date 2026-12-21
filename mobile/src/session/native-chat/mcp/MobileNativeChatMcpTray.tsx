@@ -5,9 +5,9 @@ import type { BotToolProblem } from '../../../../../src/shared/bot-tools'
 import { createAgentSessionMcpPanelHook } from '../../../../../src/shared/agent-session/view/use-agent-session-mcp-panel'
 import {
   newMcpProblemsRequestId,
-  ORCA_MCP_SOURCE,
-  uncheckedOrcaMcpServerIds,
-  withOrcaMcpProblems
+  WHALE_MCP_SOURCE,
+  uncheckedWhaleMcpServerIds,
+  withWhaleMcpProblems
 } from '../../../../../src/shared/agent-session/view/agent-session-mcp-server-presentation'
 import {
   MobileMcpSignInSheet,
@@ -31,10 +31,10 @@ const useAgentSessionMcpPanel = createAgentSessionMcpPanelHook({
   useState
 })
 
-// Of the chat's visible height, which shrinks while the keyboard is up; Orca's group above the
+// Of the chat's visible height, which shrinks while the keyboard is up; Whale's group above the
 // agent's own gets more of it.
 const LIST_SHARE = 0.4
-const LIST_SHARE_WITH_ORCA = 0.5
+const LIST_SHARE_WITH_WHALE = 0.5
 // The host's check starts every server in its list; Settings waits as long.
 const PROBLEMS_TIMEOUT_MS = 120_000
 const NO_PROBLEMS: Readonly<Record<string, BotToolProblem>> = {}
@@ -49,12 +49,12 @@ export function MobileNativeChatMcpTray({
 }
 
 /**
- * The problems of an at-rest chat's Orca servers (`ids`, a comma-joined key; none when empty) by
+ * The problems of an at-rest chat's Whale servers (`ids`, a comma-joined key; none when empty) by
  * server id, from the check its MCP servers page runs over just those; one run per tray opening,
  * ended when the tray closes or the agent starts.
  */
-function useOrcaMcpProblems(
-  orca: MobileStructuredMcpPanel['orca'],
+function useWhaleMcpProblems(
+  whale: MobileStructuredMcpPanel['whale'],
   ids: string,
   refreshKey: string
 ): Readonly<Record<string, BotToolProblem>> {
@@ -62,8 +62,8 @@ function useOrcaMcpProblems(
     runKey: string
     problems: Readonly<Record<string, BotToolProblem>>
   }>({ runKey: '', problems: NO_PROBLEMS })
-  const client = orca?.client
-  const agent = orca?.agent
+  const client = whale?.client
+  const agent = whale?.agent
   const runKey = client && ids ? `${ids}\0${refreshKey}` : ''
   useEffect(() => {
     if (!client || !ids || !runKey) {
@@ -100,26 +100,26 @@ function McpTrayContent({ panel }: { panel: MobileStructuredMcpPanel }) {
     reconnectFeedback: panel.manage !== null
   })
   const [recheck, setRecheck] = useState(0)
-  // Before the agent starts, Orca checks its own servers and signs in to them itself.
-  const problems = useOrcaMcpProblems(
-    panel.orca,
-    panel.orca ? uncheckedOrcaMcpServerIds(state.servers) : '',
+  // Before the agent starts, Whale checks its own servers and signs in to them itself.
+  const problems = useWhaleMcpProblems(
+    panel.whale,
+    panel.whale ? uncheckedWhaleMcpServerIds(state.servers) : '',
     `${panel.refreshKey}:${recheck}`
   )
   const servers = useMemo(
-    () => withOrcaMcpProblems(state.servers, problems, panel.orca?.agent ?? ''),
-    [panel.orca?.agent, state.servers, problems]
+    () => withWhaleMcpProblems(state.servers, problems, panel.whale?.agent ?? ''),
+    [panel.whale?.agent, state.servers, problems]
   )
   const [signingIn, setSigningIn] = useState<McpSignInTarget | null>(null)
   // On a remote workspace server, name that server in the sign-in sheet instead of the paired desktop.
   const workspaceServer = useContext(WorkspaceServerContext)
   const serverName = workspaceServer?.name?.trim() ?? ''
-  const pairedHostName = useMcpHostName(signingIn && !serverName ? (panel.orca?.hostId ?? '') : '')
+  const pairedHostName = useMcpHostName(signingIn && !serverName ? (panel.whale?.hostId ?? '') : '')
   const hostName = serverName || pairedHostName
   const readAgain = state.retry
-  const signInWithOrca = useCallback((server: AgentSessionMcpServer) => {
-    if (server.orca?.url) {
-      setSigningIn({ id: server.orca.id, name: server.name, detail: server.orca.url })
+  const signInWithWhale = useCallback((server: AgentSessionMcpServer) => {
+    if (server.whale?.url) {
+      setSigningIn({ id: server.whale.id, name: server.name, detail: server.whale.url })
     }
   }, [])
   const window = useWindowDimensions()
@@ -130,7 +130,7 @@ function McpTrayContent({ panel }: { panel: MobileStructuredMcpPanel }) {
       <MobileNativeChatMcpPanel
         {...state}
         servers={servers}
-        {...(panel.orca ? { signInWithOrca } : {})}
+        {...(panel.whale ? { signInWithWhale } : {})}
         run={(operation) => void state.run(operation)}
         retry={() => void state.retry()}
         openUrl={openExternalLink}
@@ -139,16 +139,16 @@ function McpTrayContent({ panel }: { panel: MobileStructuredMcpPanel }) {
         agentLabel={panel.agentLabel}
         listMaxHeight={Math.round(
           visibleHeight *
-            (servers.some((server) => server.source === ORCA_MCP_SOURCE)
-              ? LIST_SHARE_WITH_ORCA
+            (servers.some((server) => server.source === WHALE_MCP_SOURCE)
+              ? LIST_SHARE_WITH_WHALE
               : LIST_SHARE)
         )}
       />
       <MobileMcpSignInSheet
-        client={panel.orca?.client ?? null}
+        client={panel.whale?.client ?? null}
         server={signingIn}
         hostName={hostName}
-        online={panel.orca?.online ?? false}
+        online={panel.whale?.online ?? false}
         onClose={() => setSigningIn(null)}
         onSignedIn={() => {
           setSigningIn(null)

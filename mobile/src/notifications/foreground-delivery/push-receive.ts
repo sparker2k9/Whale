@@ -5,7 +5,7 @@ import { shouldSuppressNotificationWhileViewing } from '../delivery-policy/notif
 import { loadPushNotificationsEnabled } from '../../storage/preferences'
 import { loadHostCatalog } from '../../host-catalog/host-store'
 import { resolveHostIdForFingerprint } from '../payload-identity/push-host-fingerprint'
-import { readOrcaPushPayload, type OrcaPushPayload } from '../payload-identity/push-payload'
+import { readWhalePushPayload, type WhalePushPayload } from '../payload-identity/push-payload'
 import type { NotificationBehavior } from 'expo-notifications'
 import { Platform } from 'react-native'
 import { readNativeNotificationData } from '../payload-identity/native-notification-data'
@@ -18,7 +18,7 @@ import { allowsMobilePushAlertKind } from '../../../../src/shared/notifications/
 const RECENT_FOREGROUND_PUSH_CAP = 512
 const recentForegroundPushes = new Set<string>()
 
-function claimForegroundPush(payload: OrcaPushPayload): boolean {
+function claimForegroundPush(payload: WhalePushPayload): boolean {
   const seq = payload.notificationSeq
   if (
     !payload.notificationEpoch ||
@@ -68,7 +68,7 @@ export async function foregroundNotificationBehavior(notification: {
     }
   }
   const data = readNativeNotificationData(request)
-  const payload = readOrcaPushPayload(data)
+  const payload = readWhalePushPayload(data)
   const preferences = await loadNotificationDeliveryPreferences()
   // Preserve unknown notifications; recognized pushes fail closed when eligibility/dismissal checks cannot complete.
   const ineligible = await shouldSuppressForegroundPush(payload, preferences).catch(
@@ -83,18 +83,18 @@ export async function foregroundNotificationBehavior(notification: {
   }
 }
 
-export async function canPresentForegroundPush(payload: OrcaPushPayload): Promise<boolean> {
+export async function canPresentForegroundPush(payload: WhalePushPayload): Promise<boolean> {
   const preferences = await loadNotificationDeliveryPreferences()
   return !(await shouldSuppressForegroundPush(payload, preferences))
 }
 
-async function resolvePushHostId(payload: OrcaPushPayload): Promise<string | null> {
+async function resolvePushHostId(payload: WhalePushPayload): Promise<string | null> {
   const hosts = await loadHostCatalog().catch(() => [])
   return resolveHostIdForFingerprint(payload.hostFingerprint, hosts)
 }
 
 async function shouldSuppressForegroundPush(
-  payload: OrcaPushPayload | null,
+  payload: WhalePushPayload | null,
   preferences: NotificationDeliveryPreferences
 ): Promise<boolean> {
   if (!payload) {
@@ -144,7 +144,7 @@ export function pushNotificationRouteData(
   hosts: readonly { readonly id: string; readonly publicKeyB64: string }[],
   remote = false
 ): unknown {
-  const payload = readOrcaPushPayload(data)
+  const payload = readWhalePushPayload(data)
   if (!payload) {
     return remote ? null : data
   }

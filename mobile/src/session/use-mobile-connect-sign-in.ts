@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import type { ConnectSignInPage } from '../bots/connectors/connect-host-trip'
 import { usePhoneConnectTrips } from '../bots/connectors/use-phone-connect-trip'
-import { useOpenUrlInOrca } from '../browser/tab-navigation/use-open-url-in-orca'
+import { useOpenUrlInWhale } from '../browser/tab-navigation/use-open-url-in-whale'
 import { sessionTabsListRead } from './tabs/mobile-session-tab-read-operations'
 import type { MobileBrowserTab, MobileSessionTab } from './tabs/mobile-session-tabs'
 import type { AuthoritativeBrowserSnapshot } from './tabs/authoritative-browser-snapshot-store'
@@ -149,7 +149,7 @@ export function useMobileConnectSignIn(
     getAuthoritativeBrowserSnapshot,
     subscribeAuthoritativeBrowserSnapshot
   } = controller
-  const openInOrca = useOpenUrlInOrca(controller)
+  const openInWhale = useOpenUrlInWhale(controller)
   // A Connect's sign-in shows in a sheet of its own, or as a new tab when the computer closed the trip's.
   const [signInPageId, setSignInPageId] = useState<string | null>(null)
   const [signInFallback, setSignInFallback] = useState<SignInFallbackState | null>(null)
@@ -169,7 +169,7 @@ export function useMobileConnectSignIn(
     if (!page.browserPageId) {
       setSignInPageId(null)
       setSignInFallback(null)
-      openInOrca?.(page.url)
+      openInWhale?.(page.url)
       return
     }
     setSignInFallback((prev) => (prev?.tab.browserPageId === page.browserPageId ? prev : null))
@@ -236,11 +236,11 @@ export function useMobileConnectSignIn(
     }
     setSignInPageId(null)
     setSignInFallback(null)
-    openInOrca?.(page.url)
+    openInWhale?.(page.url)
   }
 
   const connectTrips = usePhoneConnectTrips(client, worktreeId, {
-    show: openInOrca ? (page) => void showSignIn(page) : null,
+    show: openInWhale ? (page) => void showSignIn(page) : null,
     reopen: (back) => {
       showSignInRequestRef.current += 1
       setSignInPageId(null)

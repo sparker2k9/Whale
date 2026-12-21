@@ -47,7 +47,7 @@ export function nativeChatUsageLimitTitle(
   }
 }
 
-/** The card's muted time: the reset Orca waits for, on the account the chat moved to when that
+/** The card's muted time: the reset Whale waits for, on the account the chat moved to when that
  *  one is out too, or "Reset" once it passed. Null when the host gave no time. */
 export function nativeChatUsageLimitMeta(
   status: { at: number | undefined; passed: boolean; limitedAccount: string | undefined },

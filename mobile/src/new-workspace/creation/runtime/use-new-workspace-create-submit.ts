@@ -2,7 +2,7 @@ import type { RepoChoices } from '../workspace-create-params'
 import { settingsRead } from '../../../settings/mobile-settings-read-operations'
 import { createdWorkspaceWarning } from '../../../host-new-worktree-session-route'
 import { useRef, useState, type Dispatch, type SetStateAction } from 'react'
-import type { PersistedTrustedOrcaHooks } from '../../../../../src/shared/workspace-setup/orca-yaml-hook-types'
+import type { PersistedTrustedWhaleHooks } from '../../../../../src/shared/workspace-setup/whale-yaml-hook-types'
 import type { RetiredNameRegistry } from '../../../../../src/shared/worktree/naming/retired-name-registry'
 import type { RpcClient } from '../../../transport/rpc/rpc-client-contract'
 import * as createCopy from './new-workspace-create-copy'
@@ -74,8 +74,8 @@ export function useNewWorkspaceCreateSubmit(args: {
   setupDecisionChoice: Exclude<WorkspaceCreateSetupDecision, 'inherit'> | null
   runSetup: boolean
   setupWait: boolean | null
-  trustedOrcaHooks: PersistedTrustedOrcaHooks
-  setTrustedOrcaHooks: (trust: PersistedTrustedOrcaHooks) => void
+  trustedWhaleHooks: PersistedTrustedWhaleHooks
+  setTrustedWhaleHooks: (trust: PersistedTrustedWhaleHooks) => void
   getWorktreeCreateCutoverSupport: () => Promise<WorktreeCreateIdempotencySupport | false>
   getAgentLaunchSupport: () => Promise<AgentLaunchSupport | false>
   getBranchIntentSupport: (intent: 'open-existing-v2' | 'create-new') => Promise<boolean>
@@ -206,7 +206,7 @@ export function useNewWorkspaceCreateSubmit(args: {
       if (needsTrustCheck && !setupApproval) {
         const resolved = await resolveCreateSetupApproval({
           client,
-          trust: args.trustedOrcaHooks,
+          trust: args.trustedWhaleHooks,
           repos: args.repos,
           repo: setupRepo,
           createSource: selection ? composerSetupHooksCreateSource(selection) : { kind: 'base' }
@@ -278,7 +278,7 @@ export function useNewWorkspaceCreateSubmit(args: {
           ...createdSetupReviewPrompt({
             repo: setupRepo,
             repos: args.repos,
-            trust: args.trustedOrcaHooks,
+            trust: args.trustedWhaleHooks,
             mismatch
           }),
           created

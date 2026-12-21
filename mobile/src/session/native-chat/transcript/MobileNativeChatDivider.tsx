@@ -70,7 +70,7 @@ export function MobileNativeChatCompactionDivider({
   )
 }
 
-/** Where Orca moved a limited chat to another saved account. */
+/** Where Whale moved a limited chat to another saved account. */
 export function MobileNativeChatAutomaticSwitchDivider({
   look,
   fontScale

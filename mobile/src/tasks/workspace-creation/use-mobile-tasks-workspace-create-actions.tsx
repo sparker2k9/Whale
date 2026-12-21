@@ -53,7 +53,7 @@ export function useMobileTasksWorkspaceCreateActions(model: WorkspaceSshStateMod
     setActionItem,
     setCreatingKey,
     setError,
-    setOrcaYamlTrustPrompt,
+    setWhaleYamlTrustPrompt,
     setRuntimeTaskSettings,
     setSetupPrompt,
     setWorkspaceAgent,
@@ -61,7 +61,7 @@ export function useMobileTasksWorkspaceCreateActions(model: WorkspaceSshStateMod
     setWorkspaceCreateDraft,
     taskStateHydrated,
     tasksSupported,
-    trustedOrcaHooks,
+    trustedWhaleHooks,
     workspaceDetectedAgentIds,
     workspaceLastAutoName
   } = model
@@ -189,14 +189,14 @@ export function useMobileTasksWorkspaceCreateActions(model: WorkspaceSshStateMod
         if (createMayRunSetup(setupDecision, setupResolution.runPolicy) && !approvedSetup) {
           const resolved = await resolveCreateSetupApproval({
             client,
-            trust: trustedOrcaHooks,
+            trust: trustedWhaleHooks,
             repos,
             repo: targetRepo,
             createSource: setupHooksCreateSource(params) ?? { kind: 'base' }
           })
           if ('ask' in resolved) {
             setSetupPrompt(null)
-            setOrcaYamlTrustPrompt({
+            setWhaleYamlTrustPrompt({
               item,
               ...(repoIdOverride ? { repoIdOverride } : {}),
               setupOverride: 'run',
@@ -283,12 +283,12 @@ export function useMobileTasksWorkspaceCreateActions(model: WorkspaceSshStateMod
           return
         }
         // The host skipped setup because the created branch's differs from what was approved.
-        setOrcaYamlTrustPrompt({
+        setWhaleYamlTrustPrompt({
           item,
           ...createdSetupReviewPrompt({
             repo: targetRepo,
             repos,
-            trust: trustedOrcaHooks,
+            trust: trustedWhaleHooks,
             mismatch
           }),
           created: { worktreeId: created.worktreeId, executionHost: targetServer, open }
@@ -316,7 +316,7 @@ export function useMobileTasksWorkspaceCreateActions(model: WorkspaceSshStateMod
       runtimeTaskSettings,
       taskStateHydrated,
       tasksSupported,
-      trustedOrcaHooks,
+      trustedWhaleHooks,
       workspaceDetectedAgentIds,
       workspaceLastAutoName
     ]

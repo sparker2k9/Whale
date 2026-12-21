@@ -37,9 +37,9 @@ const linearItem: Extract<ActionableTaskItem, { provider: 'linear' }> = {
     identifier: 'ORC-970',
     title: 'Folder task',
     branchName: 'neil/orc-970-folder-task',
-    url: 'https://linear.app/orca/issue/ORC-970/folder-task',
+    url: 'https://linear.app/whale/issue/ORC-970/folder-task',
     state: { name: 'Todo', type: 'unstarted', color: '#ccc' },
-    team: { id: 'team-1', name: 'Orca', key: 'ORC' },
+    team: { id: 'team-1', name: 'Whale', key: 'ORC' },
     labels: [],
     labelIds: [],
     priority: 0,
@@ -47,7 +47,7 @@ const linearItem: Extract<ActionableTaskItem, { provider: 'linear' }> = {
   }
 }
 
-const gitRepo: RepoSummary = { id: 'repo-git', displayName: 'orca', path: '/r/orca', kind: 'git' }
+const gitRepo: RepoSummary = { id: 'repo-git', displayName: 'whale', path: '/r/whale', kind: 'git' }
 const folderProject: RepoSummary = {
   id: 'project-folder',
   displayName: 'Multi-Repo Project',

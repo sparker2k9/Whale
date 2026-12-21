@@ -102,7 +102,7 @@ export function NativeNotificationDeliverySettings({ enabled }: { enabled: boole
               hostId={hostId}
               variant="row"
               feature={t(
-                'settings.nativeNotificationDeliverySettings.needsNewerOrca',
+                'settings.nativeNotificationDeliverySettings.needsNewerWhale',
                 'Notifications on this phone need a newer version.'
               )}
             />

@@ -182,7 +182,7 @@ describe('Relay credential recovery', () => {
     expect(pending).toBeDefined()
 
     vi.useFakeTimers()
-    const moved = { ...relay, cellUrl: 'https://relay-c2.onorca.dev', assignmentEpoch: 8 }
+    const moved = { ...relay, cellUrl: 'https://relay-c2.onwhale.dev', assignmentEpoch: 8 }
     const openRelay = vi.fn((cell: typeof relay, credential: { token: string }) => {
       if (cell.cellUrl !== moved.cellUrl || credential.token !== pending?.token) {
         return new FakeRelaySession('disconnected', new RelayOuterError(4409))
@@ -275,7 +275,7 @@ describe('Relay credential recovery', () => {
       ...bundle,
       pending: { token: 'C'.repeat(43), hash: 'D'.repeat(43), reqId: 'rotate-lost' }
     }
-    const moved = { ...relay, cellUrl: 'https://relay-c2.onorca.dev', assignmentEpoch: 8 }
+    const moved = { ...relay, cellUrl: 'https://relay-c2.onwhale.dev', assignmentEpoch: 8 }
     const openRelay = vi.fn((cell: typeof relay, credential: { token: string }) => {
       if (cell.cellUrl !== moved.cellUrl || credential.token !== withPending.pending?.token) {
         return new FakeRelaySession('disconnected', new RelayOuterError(4409))

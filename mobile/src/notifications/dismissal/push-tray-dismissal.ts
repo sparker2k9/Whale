@@ -2,7 +2,7 @@ import { sha256 } from '@noble/hashes/sha256'
 import { bytesToHex } from '@noble/hashes/utils'
 import { readNativeNotificationData } from '../payload-identity/native-notification-data'
 import * as Notifications from 'expo-notifications'
-import { readOrcaPushPayload, type OrcaPushPayload } from '../payload-identity/push-payload'
+import { readWhalePushPayload, type WhalePushPayload } from '../payload-identity/push-payload'
 import { rememberPushDismissals, wasPushDismissed } from './push-dismissal-watermarks'
 
 const REDACTED_PUSH_ID_PATTERN = /^redacted:[0-9a-f]{64}$/
@@ -15,12 +15,12 @@ function dismissNotificationIds(notificationId: string): readonly string[] {
 }
 
 async function dismissMatchingPresentedPushes(
-  matches: (payload: OrcaPushPayload) => boolean | Promise<boolean>
+  matches: (payload: WhalePushPayload) => boolean | Promise<boolean>
 ): Promise<void> {
   const presented = await Notifications.getPresentedNotificationsAsync()
   await Promise.all(
     presented.map(async (notification) => {
-      const payload = readOrcaPushPayload(readNativeNotificationData(notification.request))
+      const payload = readWhalePushPayload(readNativeNotificationData(notification.request))
       if (payload && (await matches(payload))) {
         await Notifications.dismissNotificationAsync(notification.request.identifier)
       }
@@ -30,7 +30,7 @@ async function dismissMatchingPresentedPushes(
 
 export function dismissRememberedPushNotifications(
   hostFingerprint: string,
-  confirmed: readonly OrcaPushPayload[]
+  confirmed: readonly WhalePushPayload[]
 ): Promise<void> {
   return dismissMatchingPresentedPushes(async (payload) => {
     if (payload.hostFingerprint !== hostFingerprint) {
@@ -49,7 +49,7 @@ export function dismissRememberedPushNotifications(
   })
 }
 
-// Pushes shown while Orca was closed are absent from the local scheduling registry.
+// Pushes shown while Whale was closed are absent from the local scheduling registry.
 export async function dismissPresentedPushNotification(
   notificationId: string,
   hostFingerprint: string,

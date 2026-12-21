@@ -10,7 +10,7 @@ const wireCard = {
   botId: 'agent-1',
   botName: 'helper',
   botChatSessionId: 'chat-1',
-  rootSession: 'orca_session_id:root',
+  rootSession: 'whale_session_id:root',
   from: { label: 'Release runner', sender: null },
   subject: 'Deploy notes',
   body: 'Please read this first',

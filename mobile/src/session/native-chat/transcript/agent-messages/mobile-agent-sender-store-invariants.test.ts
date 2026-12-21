@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import {
-  createOrcaSessionId,
-  type OrcaSessionId
-} from '../../../../../../src/shared/agent-session/identity/orca-session-address'
+  createWhaleSessionId,
+  type WhaleSessionId
+} from '../../../../../../src/shared/agent-session/identity/whale-session-address'
 import type { AgentMessageSender } from '../../../../../../src/shared/agent-session/journal/agent-session-message-source'
 import { chatPaneKey } from '../../../../../../src/shared/agent-session/view/structured-agent-session-projection'
 import type {
@@ -18,8 +18,8 @@ const HOST_B = 'host-b\nlocal'
 const WT = 'repo::/wt'
 const NOW = 10_000
 
-const SESSION_OLD = createOrcaSessionId(() => '11111111-1111-4111-8111-111111111111')
-const SESSION_NEW = createOrcaSessionId(() => '22222222-2222-4222-8222-222222222222')
+const SESSION_OLD = createWhaleSessionId(() => '11111111-1111-4111-8111-111111111111')
+const SESSION_NEW = createWhaleSessionId(() => '22222222-2222-4222-8222-222222222222')
 
 let revisionCounter = 1
 function pub(
@@ -45,7 +45,7 @@ function pub(
 }
 
 function chatTab(
-  id: OrcaSessionId,
+  id: WhaleSessionId,
   title: string,
   agent: 'claude' | 'codex' | 'gemini' = 'claude',
   state: 'working' | 'done' | 'waiting' | 'blocked' = 'working'
@@ -69,14 +69,14 @@ function senderOf(
   options: {
     name?: string | null
     agent?: 'claude' | 'codex' | 'gemini' | 'pi'
-    orcaSessionId?: OrcaSessionId | null
+    whaleSessionId?: WhaleSessionId | null
     terminalHandle?: string | null
   } = {}
 ): AgentMessageSender {
   return {
     party: {
       address,
-      orcaSessionId: options.orcaSessionId ?? null,
+      whaleSessionId: options.whaleSessionId ?? null,
       terminalHandle: options.terminalHandle ?? null
     },
     name: options.name ?? null,
@@ -88,16 +88,16 @@ describe('mobile agent sender store invariants', () => {
   it('rejects malformed association, principal, and attachment rows without throwing or mutating state', () => {
     const store = createMobileAgentSenderStore()
     const source = createMobileAgentMessageSource(HOST_A, WT, store)
-    const sender = senderOf(`orca_session_id:${SESSION_OLD}`, {
+    const sender = senderOf(`whale_session_id:${SESSION_OLD}`, {
       name: 'Saved Chat',
       agent: 'claude',
-      orcaSessionId: SESSION_OLD
+      whaleSessionId: SESSION_OLD
     })
     source.update([chatTab(SESSION_OLD, 'Live Chat', 'claude', 'working')], [], NOW)
     const unsubscribe = source.subscribeFor(sender, undefined, () => {})
 
     const validRow: AgentSenderAssociation = {
-      identity: `orca_session_id:${SESSION_OLD}`,
+      identity: `whale_session_id:${SESSION_OLD}`,
       paneKey: chatPaneKey(SESSION_OLD),
       worktreeId: WT,
       sessionId: SESSION_OLD
@@ -254,10 +254,10 @@ describe('mobile agent sender store invariants', () => {
     const cardSource = createMobileAgentMessageSource(HOST_A, wtCard, store)
     const senderSource = createMobileAgentMessageSource(HOST_A, wtSender, store)
     const otherSource = createMobileAgentMessageSource(HOST_A, wtOther, store)
-    const sender = senderOf(`orca_session_id:${SESSION_OLD}`, {
+    const sender = senderOf(`whale_session_id:${SESSION_OLD}`, {
       name: 'Saved Cross-Worktree',
       agent: 'claude',
-      orcaSessionId: SESSION_OLD
+      whaleSessionId: SESSION_OLD
     })
 
     let cardNotifications = 0
@@ -271,7 +271,7 @@ describe('mobile agent sender store invariants', () => {
       agentSenderAssociations: pub(
         [
           {
-            identity: `orca_session_id:${SESSION_OLD}`,
+            identity: `whale_session_id:${SESSION_OLD}`,
             paneKey: chatPaneKey(SESSION_OLD),
             worktreeId: wtSender,
             sessionId: SESSION_OLD
@@ -314,15 +314,15 @@ describe('mobile agent sender store invariants', () => {
     const owner1 = Symbol('route-1')
     const owner1Duplicate = Symbol('route-1-dup')
     const owner2 = Symbol('route-2')
-    const sender1 = senderOf(`orca_session_id:${SESSION_OLD}`, {
+    const sender1 = senderOf(`whale_session_id:${SESSION_OLD}`, {
       name: 'Saved 1',
       agent: 'claude',
-      orcaSessionId: SESSION_OLD
+      whaleSessionId: SESSION_OLD
     })
-    const sender2 = senderOf(`orca_session_id:${SESSION_NEW}`, {
+    const sender2 = senderOf(`whale_session_id:${SESSION_NEW}`, {
       name: 'Saved 2',
       agent: 'gemini',
-      orcaSessionId: SESSION_NEW
+      whaleSessionId: SESSION_NEW
     })
 
     // Shared ownership keeps scope alive until its last route owner releases it.
@@ -334,7 +334,7 @@ describe('mobile agent sender store invariants', () => {
       agentSenderAssociations: pub(
         [
           {
-            identity: `orca_session_id:${SESSION_OLD}`,
+            identity: `whale_session_id:${SESSION_OLD}`,
             paneKey: chatPaneKey(SESSION_OLD),
             worktreeId: wt1,
             sessionId: SESSION_OLD
@@ -353,7 +353,7 @@ describe('mobile agent sender store invariants', () => {
       agentSenderAssociations: pub(
         [
           {
-            identity: `orca_session_id:${SESSION_NEW}`,
+            identity: `whale_session_id:${SESSION_NEW}`,
             paneKey: chatPaneKey(SESSION_NEW),
             worktreeId: wt2,
             sessionId: SESSION_NEW
@@ -379,7 +379,7 @@ describe('mobile agent sender store invariants', () => {
       worktree: 'repo::/unowned',
       agentSenderAssociations: pub([
         {
-          identity: `orca_session_id:${SESSION_OLD}`,
+          identity: `whale_session_id:${SESSION_OLD}`,
           paneKey: chatPaneKey(SESSION_OLD),
           worktreeId: 'repo::/unowned',
           sessionId: SESSION_OLD
@@ -429,7 +429,7 @@ describe('mobile agent sender store invariants', () => {
       worktree: wt2,
       agentSenderAssociations: pub([
         {
-          identity: `orca_session_id:${SESSION_NEW}`,
+          identity: `whale_session_id:${SESSION_NEW}`,
           paneKey: chatPaneKey(SESSION_NEW),
           worktreeId: wt2,
           sessionId: SESSION_NEW
@@ -461,7 +461,7 @@ describe('mobile agent sender store invariants', () => {
       worktree: wt1,
       agentSenderAssociations: pub([
         {
-          identity: `orca_session_id:${SESSION_OLD}`,
+          identity: `whale_session_id:${SESSION_OLD}`,
           paneKey: chatPaneKey(SESSION_OLD),
           worktreeId: wt1,
           sessionId: SESSION_OLD

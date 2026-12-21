@@ -1,6 +1,6 @@
 import { Platform, StyleSheet } from 'react-native'
 
-// Orca Mobile foundations, copied from the Paper file "Orca Mobile" (Foundations page).
+// Whale Mobile foundations, copied from the Paper file "Whale Mobile" (Foundations page).
 // Values are Paper's as drawn; the board each group comes from is named above it.
 
 // Color: semantic tokens on Radix Colors 3.0 slate, iris, green, amber, red and blue.

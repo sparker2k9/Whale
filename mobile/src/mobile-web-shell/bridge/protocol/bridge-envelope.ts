@@ -9,7 +9,7 @@ import { RpcEnvelopeFieldsSchema } from '../../../transport/rpc/rpc-envelope-fie
 import { isRpcResponse } from '../../../../../src/shared/remote-runtime/rpc/rpc-response-shape'
 import type { RpcResponse } from '../../../transport/rpc/rpc-wire-types'
 import { BridgeConnectionSnapshotSchema } from './bridge-connection-snapshot'
-import { BridgeErrorCaptureSchema } from './bridge-error-capture'
+import { BridgeErrWhaleptureSchema } from './bridge-error-capture'
 import { BridgeInitRouteSchema } from './bridge-init-route'
 import { BridgePageRouteGrantsSchema } from './bridge-page-route-grants'
 import { BridgeSafeAreaInsetsSchema } from '../page-geometry/bridge-safe-area-insets'
@@ -246,7 +246,7 @@ const BridgeHostMessageSchema = z.union([
     // A newer build waits on this round's answers: only then does a safe answer owe a retraction.
     reloading: z.literal(true).optional()
   }),
-  // One "Open Orca" connector return link forwarded from the native app to the claiming document.
+  // One "Open Whale" connector return link forwarded from the native app to the claiming document.
   z.object({ v: versionSchema, ...BRIDGE_CONNECTOR_RETURN_FRAME_FIELDS }),
   // One press on the shell's key rail. Sent only to a page granted the rail, which knows the frame.
   z.object({
@@ -265,7 +265,7 @@ const BridgeHostMessageSchema = z.union([
     v: versionSchema,
     type: z.literal('error'),
     id: idSchema,
-    error: BridgeErrorCaptureSchema
+    error: BridgeErrWhaleptureSchema
   }),
   z.object({
     v: versionSchema,

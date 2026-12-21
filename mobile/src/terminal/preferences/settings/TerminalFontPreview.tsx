@@ -50,7 +50,7 @@ export function TerminalFontPreview({ textScale, fontStyle, columnsWidth, height
     }
     appliedLookJsonRef.current = nextLookJson
     webViewRef.current?.injectJavaScript(
-      `window.__orcaPreview && window.__orcaPreview(${nextLookJson});true;`
+      `window.__whalePreview && window.__whalePreview(${nextLookJson});true;`
     )
   }
   useEffect(() => {

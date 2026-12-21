@@ -50,8 +50,8 @@ describe('useMobileTasksProjectProjection workspaceRepos', () => {
   it('offers folder projects as task workspace targets and keeps hidden projects out', () => {
     const gitRepo: RepoSummary = {
       id: 'repo-git',
-      displayName: 'orca',
-      path: '/r/orca',
+      displayName: 'whale',
+      path: '/r/whale',
       kind: 'git'
     }
     const folderProject: RepoSummary = {

@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { View, Text } from 'react-native'
 import { Globe } from 'lucide-react-native'
 import Svg, { Path } from 'react-native-svg'
-import { OrcaLogo } from '../components/icons/OrcaLogo'
+import { WhaleLogo } from '../components/icons/WhaleLogo'
 import { LIST_LEADING_INSET, ListRow } from '../components/list/ListGroup'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
 import { spacing, type, typography } from '../theme/mobile-theme'
@@ -52,8 +52,8 @@ export default function AboutScreen({
   return (
     <SettingsScreen title={t('settings.aboutScreen.title', 'About')} onBack={onBack}>
       <View style={styles.brand}>
-        <OrcaLogo size={28} />
-        <Text style={styles.brandName}>Orca</Text>
+        <WhaleLogo size={28} />
+        <Text style={styles.brandName}>Whale</Text>
         <Text style={styles.brandSub}>
           {t('settings.aboutScreen.tagline', 'Open-source agent IDE for 100x builders')}
         </Text>
@@ -62,24 +62,24 @@ export default function AboutScreen({
       <SettingsSection first separatorInset={LIST_LEADING_INSET}>
         <ListRow
           key="website"
-          title="orca.dev"
+          title="whale.dev"
           leading={<Globe size={18} color={colors.textSecondary} />}
-          accessibilityLabel={t('settings.aboutScreen.website', 'Orca website')}
-          onPress={() => openLink('https://orca.dev')}
+          accessibilityLabel={t('settings.aboutScreen.website', 'Whale website')}
+          onPress={() => openLink('https://whale.dev')}
         />
         <ListRow
           key="source"
-          title="stablyai/orca"
+          title="sparker2k9/Whale"
           leading={<GithubIcon size={18} />}
-          accessibilityLabel={t('settings.aboutScreen.sourceCode', 'Orca source code')}
-          onPress={() => openLink('https://github.com/stablyai/orca')}
+          accessibilityLabel={t('settings.aboutScreen.sourceCode', 'Whale source code')}
+          onPress={() => openLink('https://github.com/sparker2k9/Whale')}
         />
         <ListRow
           key="social"
-          title="@orca_build"
+          title="@whale_build"
           leading={<XIcon size={18} />}
-          accessibilityLabel={t('settings.aboutScreen.socialProfile', 'Orca on X')}
-          onPress={() => openLink('https://x.com/orca_build')}
+          accessibilityLabel={t('settings.aboutScreen.socialProfile', 'Whale on X')}
+          onPress={() => openLink('https://x.com/whale_build')}
         />
       </SettingsSection>
 

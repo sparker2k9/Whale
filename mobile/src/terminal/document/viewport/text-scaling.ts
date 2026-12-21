@@ -96,11 +96,11 @@ function installFontFaceCss(font: TerminalFontStyle['font'], css: unknown) {
   if (typeof css !== 'string' || css === '' || typeof document === 'undefined') {
     return
   }
-  if (document.head.querySelector(`style[data-orca-terminal-font="${font}"]`)) {
+  if (document.head.querySelector(`style[data-whale-terminal-font="${font}"]`)) {
     return
   }
   const style = document.createElement('style')
-  style.setAttribute('data-orca-terminal-font', font)
+  style.setAttribute('data-whale-terminal-font', font)
   style.textContent = css
   document.head.appendChild(style)
 }

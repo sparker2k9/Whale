@@ -54,13 +54,13 @@ describe('unzoomTerminalText', () => {
     expect(stub.classes.size).toBe(0)
 
     stub.render()
-    expect([...stub.classes]).toEqual(['orca-text-unzoomed'])
-    expect(stub.properties.get('--orca-unzoomed-font-size')).toBe('10px')
-    expect(stub.properties.get('--orca-unzoomed-zoom')).toBe('1')
+    expect([...stub.classes]).toEqual(['whale-text-unzoomed'])
+    expect(stub.properties.get('--whale-unzoomed-font-size')).toBe('10px')
+    expect(stub.properties.get('--whale-unzoomed-zoom')).toBe('1')
 
     stub.term.options.fontSize = 26
     stub.cell.height = 30
     stub.render()
-    expect(stub.properties.get('--orca-unzoomed-font-size')).toBe('20px')
+    expect(stub.properties.get('--whale-unzoomed-font-size')).toBe('20px')
   })
 })

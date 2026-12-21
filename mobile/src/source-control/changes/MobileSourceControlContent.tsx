@@ -185,7 +185,7 @@ export function MobileSourceControlContent({
             <HostUpdateNotice
               variant="row"
               feature={t(
-                'sourceControl.content.stageAllNeedsNewerOrca',
+                'sourceControl.content.stageAllNeedsNewerWhale',
                 'Staging all changes needs a newer version. Nothing was staged.'
               )}
             />

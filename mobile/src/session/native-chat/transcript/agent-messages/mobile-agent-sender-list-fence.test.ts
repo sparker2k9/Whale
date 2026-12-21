@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import {
-  createOrcaSessionId,
-  type OrcaSessionId
-} from '../../../../../../src/shared/agent-session/identity/orca-session-address'
+  createWhaleSessionId,
+  type WhaleSessionId
+} from '../../../../../../src/shared/agent-session/identity/whale-session-address'
 import type { AgentMessageSender } from '../../../../../../src/shared/agent-session/journal/agent-session-message-source'
 import { chatPaneKey } from '../../../../../../src/shared/agent-session/view/structured-agent-session-projection'
 import type {
@@ -20,8 +20,8 @@ const HOST_A = 'host-a\nlocal'
 const WT = 'repo::/wt'
 const NOW = 10_000
 
-const SESSION_OLD = createOrcaSessionId(() => '11111111-1111-4111-8111-111111111111')
-const SESSION_NEW = createOrcaSessionId(() => '22222222-2222-4222-8222-222222222222')
+const SESSION_OLD = createWhaleSessionId(() => '11111111-1111-4111-8111-111111111111')
+const SESSION_NEW = createWhaleSessionId(() => '22222222-2222-4222-8222-222222222222')
 
 type StreamFrame = {
   type?: 'snapshot' | 'updated'
@@ -38,7 +38,7 @@ function pub(
   return { associations, principals: [], attachments: [], revision }
 }
 
-function chatTab(id: OrcaSessionId, title: string, agent: 'claude' | 'gemini'): MobileSessionTab {
+function chatTab(id: WhaleSessionId, title: string, agent: 'claude' | 'gemini'): MobileSessionTab {
   return {
     type: 'agent-session',
     id: `chat-${id}`,
@@ -56,12 +56,12 @@ function chatTab(id: OrcaSessionId, title: string, agent: 'claude' | 'gemini'): 
 function senderOf(
   address: string,
   agent: 'claude' | 'gemini',
-  orcaSessionId: OrcaSessionId
+  whaleSessionId: WhaleSessionId
 ): AgentMessageSender {
   return {
     party: {
       address,
-      orcaSessionId,
+      whaleSessionId,
       terminalHandle: null
     },
     name: 'Chat',
@@ -73,8 +73,8 @@ describe('mobile agent sender request-start list fence', () => {
   it('fences markerless list replies to request start across superseded, advancing-omission, and tab-gate races', async () => {
     const store = createMobileAgentSenderStore()
     const source = createMobileAgentMessageSource(HOST_A, WT, store)
-    const senderOld = senderOf(`orca_session_id:${SESSION_OLD}`, 'claude', SESSION_OLD)
-    const senderNew = senderOf(`orca_session_id:${SESSION_NEW}`, 'gemini', SESSION_NEW)
+    const senderOld = senderOf(`whale_session_id:${SESSION_OLD}`, 'claude', SESSION_OLD)
+    const senderNew = senderOf(`whale_session_id:${SESSION_NEW}`, 'gemini', SESSION_NEW)
     const liveTabs = [
       chatTab(SESSION_OLD, 'Old Live', 'claude'),
       chatTab(SESSION_NEW, 'New Live', 'gemini')
@@ -82,13 +82,13 @@ describe('mobile agent sender request-start list fence', () => {
     source.update(liveTabs, [], NOW)
 
     const oldAssoc: AgentSenderAssociation = {
-      identity: `orca_session_id:${SESSION_OLD}`,
+      identity: `whale_session_id:${SESSION_OLD}`,
       paneKey: chatPaneKey(SESSION_OLD),
       worktreeId: WT,
       sessionId: SESSION_OLD
     }
     const newAssoc: AgentSenderAssociation = {
-      identity: `orca_session_id:${SESSION_NEW}`,
+      identity: `whale_session_id:${SESSION_NEW}`,
       paneKey: chatPaneKey(SESSION_NEW),
       worktreeId: WT,
       sessionId: SESSION_NEW

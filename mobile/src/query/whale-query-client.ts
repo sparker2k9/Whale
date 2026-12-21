@@ -2,7 +2,7 @@ import { QueryClient } from '@tanstack/react-query'
 import { hostQueryRetryDelay, shouldRetryHostQuery } from './host-query-errors'
 
 // One per JS world (the native heap, each page document); families override the freshness defaults.
-export function createOrcaQueryClient(): QueryClient {
+export function createWhaleQueryClient(): QueryClient {
   return new QueryClient({
     defaultOptions: {
       queries: {

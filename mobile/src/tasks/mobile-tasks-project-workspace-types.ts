@@ -1,4 +1,4 @@
-import type { OrcaHookTrustPrompt } from '../components/hook-trust/OrcaHookTrustDrawer'
+import type { WhaleHookTrustPrompt } from '../components/hook-trust/WhaleHookTrustDrawer'
 import type { CreatedWorkspaceWarning } from '../host-new-worktree-session-route'
 import type {
   GitHubWorkItem,
@@ -119,8 +119,8 @@ export type WorkspaceCreateArgs = {
   hostedStartPoint?: ComposerHostedBase
 }
 
-export type OrcaYamlTrustPrompt = WorkspaceCreateArgs &
-  OrcaHookTrustPrompt & {
+export type WhaleYamlTrustPrompt = WorkspaceCreateArgs &
+  WhaleHookTrustPrompt & {
     /** The workspace exists; only its skipped setup is under review. Opening it ends the review. */
     created?: {
       worktreeId: string
@@ -151,7 +151,7 @@ export function workspaceAgentIconId(agent: WorkspaceAgentChoice): string {
   return agent === 'blank' ? '__blank__' : agent
 }
 
-export type ProjectRepoNotInOrcaPrompt = {
+export type ProjectRepoNotInWhalePrompt = {
   owner: string
   repo: string
   url: string | null

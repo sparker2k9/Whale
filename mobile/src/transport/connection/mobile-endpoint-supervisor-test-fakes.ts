@@ -178,8 +178,8 @@ export class FakeLogicalClient extends FakeSession implements StableLogicalRpcCl
 
 export const relay = {
   v: 1 as const,
-  directorUrl: 'https://relay.onorca.dev',
-  cellUrl: 'https://relay-c1.onorca.dev',
+  directorUrl: 'https://relay.onwhale.dev',
+  cellUrl: 'https://relay-c1.onwhale.dev',
   assignmentEpoch: 7,
   relayHostId: 'AbCdEf0123_-xyZ9',
   e2eeFraming: 2 as const

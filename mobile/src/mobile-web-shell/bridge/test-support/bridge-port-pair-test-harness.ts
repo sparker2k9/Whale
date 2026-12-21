@@ -9,7 +9,7 @@ import { BRIDGE_MAX_PENDING_REQUESTS } from '../protocol/bridge-caps'
 import type { BridgeHapticsKind } from '../native-capabilities/bridge-haptics-notify'
 import { MOBILE_WEB_SHELL_GRANTS } from '../../routing/page-route-policy'
 import { readBridgeClientMessage, readBridgeHostMessage } from '../protocol/bridge-envelope'
-import type { BridgeErrorCapture } from '../protocol/bridge-error-capture'
+import type { BridgeErrWhalepture } from '../protocol/bridge-error-capture'
 import { createBridgeRpcClient } from '../bridge-rpc-client'
 import type { BridgeRpcClient } from '../client-state/bridge-rpc-client-contract'
 import type { BridgeRpcClientDiagnostic } from '../client-state/bridge-client-diagnostics'
@@ -33,7 +33,7 @@ export function createBridgePortPair<TRpc extends RpcClient>(
   const haptics: BridgeHapticsKind[] = []
   const backPops: BridgeNavigateBackOutcome[] = []
   const storageWrites: { key: string; value: string | null }[] = []
-  const pageFaults: BridgeErrorCapture[] = []
+  const pageFaults: BridgeErrWhalepture[] = []
   const backClaims: boolean[] = []
   const terminalKeyRailClaims: boolean[] = []
   let pageReadies = 0

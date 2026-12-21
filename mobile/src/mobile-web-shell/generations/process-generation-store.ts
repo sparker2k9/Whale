@@ -1,5 +1,5 @@
 import { Directory, Paths } from 'expo-file-system'
-import { generationStoreDirectory } from '../../../modules/orca-mobile-web-shell/src/generation-store-directory'
+import { generationStoreDirectory } from '../../../modules/whale-mobile-web-shell/src/generation-store-directory'
 import { createGenerationStore, type GenerationStore } from './generation-store'
 import { createExpoGenerationFileSystem } from './generation-store-file-system'
 import { dropHomeSparePage } from '../page-document/home-spare-page'

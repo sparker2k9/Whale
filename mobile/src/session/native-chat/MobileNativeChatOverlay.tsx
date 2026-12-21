@@ -68,15 +68,15 @@ export type MobileNativeChatOverlayProps = {
   sessionId: string | null
   getSendCompletionGeneration: () => number
   keyboardInset: number
-  /** The Orca host that runs this chat, named for notices; null when unnamed. */
+  /** The Whale host that runs this chat, named for notices; null when unnamed. */
   hostName: string | null
   /** Opens the accounts of the host that runs this chat; absent when the phone can't reach them. */
   onOpenAccounts?: () => void
   /** Signs the chat's managed account in again on its host; absent where the phone can't. */
   accountSignIn?: ChatAccountSignIn
   onToast?: (message: string, durationMs?: number) => void
-  /** Opens tapped links in Orca's browser; absent where the host can't open a browser tab. */
-  onOpenUrlInOrca?: (url: string) => void
+  /** Opens tapped links in Whale's browser; absent where the host can't open a browser tab. */
+  onOpenUrlInWhale?: (url: string) => void
   linkOpenMode: MobileLinkOpenMode
   /** Opens a host terminal tab in this chat's workspace running `command`. */
   onRunInTerminal: (command: string) => void
@@ -110,7 +110,7 @@ export function MobileNativeChatOverlayContent({
   getSendCompletionGeneration,
   keyboardInset,
   hostName,
-  onOpenUrlInOrca,
+  onOpenUrlInWhale,
   linkOpenMode,
   onRunInTerminal,
   hostOutage = null,
@@ -248,7 +248,7 @@ export function MobileNativeChatOverlayContent({
     <MobileNativeChatRowOverlaysHost
       conversation={{ surfaceId: sendSurfaceId, sessionId }}
       imageSource={imageSource}
-      onOpenUrlInOrca={onOpenUrlInOrca}
+      onOpenUrlInWhale={onOpenUrlInWhale}
       linkOpenMode={linkOpenMode}
       rewind={controller.nativeChatRewind}
       rewindUnavailable={controller.nativeChatRewindUnavailable}

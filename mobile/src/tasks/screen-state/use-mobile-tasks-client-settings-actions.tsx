@@ -5,7 +5,7 @@ import {
   persistSetupHookTrustApproval,
   type CreateSetupApproval
 } from '../../new-workspace/creation/setup-hook-trust'
-import type { OrcaHookTrustPrompt } from '../../components/hook-trust/OrcaHookTrustDrawer'
+import type { WhaleHookTrustPrompt } from '../../components/hook-trust/WhaleHookTrustDrawer'
 import { useCallback, useLayoutEffect, useState } from 'react'
 import type { TaskProvider } from '../../../../src/shared/work-items/task-providers'
 import type { GitHubPreset, TaskResumeState } from '../mobile-tasks-view-state-types'
@@ -31,14 +31,14 @@ export function useMobileTasksClientSettingsActions(model: ProjectRepositoryReso
     setGithubSourceFallbacks,
     setGithubCountedTotalPages,
     setItems,
-    setOrcaYamlTrustPrompt,
+    setWhaleYamlTrustPrompt,
     setSetupPrompt,
     setShowWorkspaceAdvanced,
     setShowWorkspaceAgentPicker,
     setShowWorkspaceBaseBranchPicker,
     setShowWorkspaceCreateRepoPicker,
     setShowWorkspaceSparsePicker,
-    setTrustedOrcaHooks,
+    setTrustedWhaleHooks,
     setWorkspaceAgent,
     setWorkspaceAgentOverridden,
     setWorkspaceBaseBranch,
@@ -65,7 +65,7 @@ export function useMobileTasksClientSettingsActions(model: ProjectRepositoryReso
     setWorkspaceSshState,
     taskResumeRef,
     taskUiReady,
-    trustedOrcaHooks
+    trustedWhaleHooks
   } = model
   const queryClient = useQueryClient()
   // Each write also lands in the kept hydration, so the next visit opens where this one left.
@@ -208,7 +208,7 @@ export function useMobileTasksClientSettingsActions(model: ProjectRepositoryReso
 
   const persistSetupHookTrust = useCallback(
     async (
-      prompt: Pick<OrcaHookTrustPrompt, 'repoId' | 'contentHash'>,
+      prompt: Pick<WhaleHookTrustPrompt, 'repoId' | 'contentHash'>,
       alwaysTrust: boolean
     ): Promise<CreateSetupApproval | null> => {
       if (!client) {
@@ -216,17 +216,17 @@ export function useMobileTasksClientSettingsActions(model: ProjectRepositoryReso
       }
       const trusted = await persistSetupHookTrustApproval({
         client,
-        trust: trustedOrcaHooks,
+        trust: trustedWhaleHooks,
         repos,
         repoId: prompt.repoId,
         contentHash: prompt.contentHash,
         alwaysTrust
       })
-      setTrustedOrcaHooks(trusted)
-      keepUi({ trustedOrcaHooks: trusted })
+      setTrustedWhaleHooks(trusted)
+      keepUi({ trustedWhaleHooks: trusted })
       return approvedCreateSetup(repos, prompt, alwaysTrust)
     },
-    [client, keepUi, repos, trustedOrcaHooks]
+    [client, keepUi, repos, trustedWhaleHooks]
   )
 
   const resetWorkspaceCreateState = useCallback((): void => {
@@ -260,7 +260,7 @@ export function useMobileTasksClientSettingsActions(model: ProjectRepositoryReso
     setShowWorkspaceBaseBranchPicker(false)
     setShowWorkspaceSparsePicker(false)
     setSetupPrompt(null)
-    setOrcaYamlTrustPrompt(null)
+    setWhaleYamlTrustPrompt(null)
   }, [])
   return {
     ...model,

@@ -3,7 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage'
 import { persistMirrored, subscribeMirroredKey } from '../../storage/mirrored-storage-keys'
 import { PAGE_STORAGE_MAX_VALUE_CHARS } from '../../mobile-web-shell/page-storage/page-storage-keys'
 
-const TERMINAL_INPUT_HISTORY_STORAGE_KEY = 'orca:terminal-input-history'
+const TERMINAL_INPUT_HISTORY_STORAGE_KEY = 'whale:terminal-input-history'
 const HISTORY_LIMIT = 50
 // The page store refuses a longer value, which would stop History saving; one long message may not crowd out the rest.
 const MAX_ENTRY_CHARS = PAGE_STORAGE_MAX_VALUE_CHARS / 4

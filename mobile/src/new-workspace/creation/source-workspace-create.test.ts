@@ -11,7 +11,7 @@ import {
   resolveComposerSelectionBase
 } from './source-workspace-create'
 
-const TASK_URL = 'https://github.com/stablyai/orca/issues/57398'
+const TASK_URL = 'https://github.com/sparker2k9/Whale/issues/57398'
 const HOST_ID = 'host-pi'
 
 afterEach(() => {

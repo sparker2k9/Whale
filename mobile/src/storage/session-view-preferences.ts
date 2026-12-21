@@ -6,8 +6,8 @@ import { PAGE_STORAGE_MAX_VALUE_CHARS } from '../mobile-web-shell/page-storage/p
 
 export type MobileSessionView = 'terminal' | 'chat'
 
-export const DEFAULT_SESSION_VIEW_KEY = 'orca:defaultSessionView'
-const NATIVE_CHAT_TABS_PREFIX = 'orca:nativeChatTabs:'
+export const DEFAULT_SESSION_VIEW_KEY = 'whale:defaultSessionView'
+const NATIVE_CHAT_TABS_PREFIX = 'whale:nativeChatTabs:'
 const MAX_SESSION_VIEW_OVERRIDES = 100
 
 // Default to terminal; native chat is opt-in.
@@ -64,7 +64,7 @@ export function saveDefaultSessionView(view: MobileSessionView): Promise<void> {
   return enqueueDefaultViewWrite(() => persistMirrored(DEFAULT_SESSION_VIEW_KEY, view))
 }
 
-export const NEW_AGENT_SURFACE_KEY = 'orca:newAgentSurface'
+export const NEW_AGENT_SURFACE_KEY = 'whale:newAgentSurface'
 
 /** An unset launch pick inherits the host's defaults. */
 export async function loadNewAgentSurface(): Promise<AgentLaunchSurface | null> {

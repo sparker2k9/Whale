@@ -35,7 +35,7 @@ export function useMobileAgentMessageNavigation(
     | 'pendingSelectionRef'
   >
 ) {
-  // A chat only a newer Orca on this computer reopens says so as the shared update line.
+  // A chat only a newer Whale on this computer reopens says so as the shared update line.
   const hostUpdate = useHostUpdateToast()
   const scope = useRef<{ active: boolean; attempt?: { key: string } }>({ active: false })
   useFocusEffect(
@@ -112,7 +112,7 @@ export function useMobileAgentMessageNavigation(
           return
         }
         const known = sessionTabsRef.current.find(
-          (tab) => tab.type === 'agent-session' && tab.sessionId === sender.party.orcaSessionId
+          (tab) => tab.type === 'agent-session' && tab.sessionId === sender.party.whaleSessionId
         )
         const result = await openMobileStructuredSession({
           client,

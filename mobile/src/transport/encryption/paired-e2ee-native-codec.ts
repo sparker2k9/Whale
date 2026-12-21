@@ -10,7 +10,7 @@ export type PairedE2EENativeCodec = {
   sealSecretbox(message: Uint8Array, nonce: Uint8Array, key: Uint8Array): Uint8Array
   /** Native Curve25519 keypair generation; avoids interpreted JS scalar mult on Hermes. */
   generateBoxKeyPair?: () => { publicKey: Uint8Array; secretKey: Uint8Array }
-  /** Throws on a body that is not one well-formed gzip member. See orca-gzip-utf8-codec. */
+  /** Throws on a body that is not one well-formed gzip member. See whale-gzip-utf8-codec. */
   gunzip(input: Uint8Array, outputLimit: number): Uint8Array
   /** Off the JS thread; Hermes has no brotli, so there is no JS fallback. */
   brotliDecompress(input: Uint8Array, outputLimit: number): Promise<Uint8Array<ArrayBuffer>>

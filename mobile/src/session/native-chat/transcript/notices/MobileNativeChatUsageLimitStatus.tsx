@@ -82,7 +82,7 @@ export function MobileNativeChatUsageLimitCard({
         : Math.min(resetsAt, actions.continueAt)
       : resetsAt
   )
-  // The card names the reset Orca waits for.
+  // The card names the reset Whale waits for.
   const shownAt =
     actions?.autoContinue || movedOutOfQuota ? (actions?.continueAt ?? resetsAt) : resetsAt
   const shownPassed = useResetPassed(shownAt)

@@ -28,16 +28,16 @@ import { themedStyleSheet, useThemedStyles } from '../../../theme/themed-styles'
 import { useMobileColors } from '../../../theme/use-mobile-color-scheme'
 import { scaledType } from './messages/mobile-native-chat-message-styles'
 
-type ConnectorCardOffer = ConnectorOffer & { source: ConnectorOfferSource }
+type ConnectWhalerdOffer = ConnectorOffer & { source: ConnectorOfferSource }
 
 /** A card for a connector; a sign-in or webhook offer is painted as its plain text line. */
-export function isConnectorCardOffer(offer: ConnectorOffer): offer is ConnectorCardOffer {
+export function isConnectWhalerdOffer(offer: ConnectorOffer): offer is ConnectWhalerdOffer {
   return !offer.signIn && offer.source !== 'webhook'
 }
 
 /** As the desktop's card: an offer naming a workspace is connected once the bot is in that one. The
  *  phone knows only Linear's workspace names; Slack's and GitHub's are read on the computer. */
-export function connectorOfferConnected(bot: PhoneBot | null, offer: ConnectorCardOffer): boolean {
+export function connectorOfferConnected(bot: PhoneBot | null, offer: ConnectWhalerdOffer): boolean {
   // The phone can't see the computer's Google sign-in, so the owner's toggle is all it reads.
   if (offer.source === 'google') {
     return bot?.google === true
@@ -108,7 +108,7 @@ export function MobileNativeChatConnectorOfferRow({
   cardId,
   fontScale
 }: {
-  offer: ConnectorCardOffer
+  offer: ConnectWhalerdOffer
   cardId: string
   fontScale: number
 }): React.JSX.Element {
@@ -119,7 +119,7 @@ export function MobileNativeChatConnectorOfferRow({
   const answer = useMobileBotOfferAnswer(offer.botId, cardId)
   const name = CONNECTOR_OFFER_NAMES[offer.source]
   const connected = connectorOfferConnected(bot, offer)
-  // The offer is in the bot's own chat, so the chat's host runs it. Google events don't go through Orca Cloud.
+  // The offer is in the bot's own chat, so the chat's host runs it. Google events don't go through Whale Cloud.
   const host = useMobileBotCardHost()
   const cloudStatus = useHostBotsEntry(host?.hostKey ?? null)?.connectorStatus
   const paused = connected && offer.source !== 'google' && cloudStatus === 'signed-out'
@@ -158,7 +158,7 @@ export function MobileNativeChatConnectorOfferRow({
     >
       {paused ? (
         meta(
-          t('bots.connectorOffer.paused', 'Paused until {{host}} signs in to Orca.', {
+          t('bots.connectorOffer.paused', 'Paused until {{host}} signs in to Whale.', {
             host: host?.hostLabel
           })
         )
@@ -191,11 +191,11 @@ export function MobileNativeChatConnectorOfferRow({
                 offer.source === 'github'
                   ? t(
                       'bots.connectorOffer.addGitHubAccess',
-                      'Add repositories or organizations in Orca on your computer, from the card in this chat.'
+                      'Add repositories or organizations in Whale on your computer, from the card in this chat.'
                     )
                   : t(
                       'bots.connectorOffer.addWorkspace',
-                      'Add another workspace in Orca on your computer, from the card in this chat.'
+                      'Add another workspace in Whale on your computer, from the card in this chat.'
                     )
               )
             )
@@ -208,7 +208,7 @@ export function MobileNativeChatConnectorOfferRow({
             : meta(
                 t(
                   'bots.connectorOffer.onComputer',
-                  'Connect it in Orca on your computer, from the card in this chat.'
+                  'Connect it in Whale on your computer, from the card in this chat.'
                 )
               )}
           {answer.error ? (

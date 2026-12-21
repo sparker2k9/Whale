@@ -266,7 +266,7 @@ export const queuedMessageStylesSheet = themedStyleSheet((colors) => ({
   lit: {
     backgroundColor: colors.translucentFill
   },
-  // The lit row's Send fills like the composer's primary (orca #40820).
+  // The lit row's Send fills like the composer's primary (whale #40820).
   litAction: {
     backgroundColor: colors.surfaceBright
   }
