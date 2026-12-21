@@ -70,7 +70,7 @@ function resolveDocFilePath(relativePath: string): string {
 }
 
 export function getDocGithubEditUrl(relativePath: string): string {
-  return `https://github.com/stablyai/orca/blob/main/docs/site/${docsVersioning.current.sourceDir}/${relativePath}`
+  return `https://github.com/sparker2k9/Whale/blob/main/docs/site/${docsVersioning.current.sourceDir}/${relativePath}`
 }
 
 export function getDocRawMarkdownPath(slug?: string[]): string {
@@ -112,7 +112,7 @@ export function readCleanDocMarkdown(relativePath: string, title: string, url: s
     .replace(/\n{3,}/g, '\n\n')
     .trim()
 
-  return `# ${title}\n\nSource: https://orca.dev${url}\n\n${cleaned}\n`
+  return `# ${title}\n\nSource: https://whale.dev${url}\n\n${cleaned}\n`
 }
 
 export type FaqItem = {

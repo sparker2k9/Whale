@@ -8,12 +8,12 @@ import pluginsLinkStyles from './plugins-link.module.css'
 import siteChrome from './site-chrome.json'
 
 // Chrome links are shared via `./site-chrome.json` with
-// `stablyai/orca-marketing-website/src/components/layout/site-chrome.json`.
+// `sparker2k9/Whale-marketing-website/src/components/layout/site-chrome.json`.
 const SITE_ORIGIN = siteChrome.brand.siteOrigin
 
 async function getGithubStars(): Promise<number | undefined> {
   try {
-    const response = await fetch('https://api.github.com/repos/stablyai/orca', {
+    const response = await fetch('https://api.github.com/repos/sparker2k9/Whale', {
       headers: { Accept: 'application/vnd.github+json' },
       next: { revalidate: 3600 }
     })
@@ -48,7 +48,7 @@ export async function DocsHeader() {
             className="flex items-center gap-2.5 text-white transition-opacity hover:opacity-80"
           >
             <Image src="/docs/logo.svg" alt="" width={32} height={20} preload />
-            <span className="text-[15px] font-semibold tracking-[-0.02em]">Orca</span>
+            <span className="text-[15px] font-semibold tracking-[-0.02em]">Whale</span>
           </a>
 
           <nav className="hidden items-center gap-1 sm:flex" aria-label="Primary">
@@ -81,22 +81,22 @@ export async function DocsHeader() {
               href="https://discord.gg/fzjDKHxv8Q"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Join the Orca Discord"
+              aria-label="Join the Whale Discord"
               className="flex size-8 items-center justify-center rounded-md text-white/60 transition-colors hover:bg-white/[0.05] hover:text-white"
             >
               <DiscordIcon className="size-4" />
             </a>
             <a
-              href="https://x.com/orca_build"
+              href="https://x.com/whale_build"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Follow Orca on X"
+              aria-label="Follow Whale on X"
               className="flex size-8 items-center justify-center rounded-md text-white/60 transition-colors hover:bg-white/[0.05] hover:text-white"
             >
               <XIcon className="size-3.5" />
             </a>
             <a
-              href="https://github.com/stablyai/orca"
+              href="https://github.com/sparker2k9/Whale"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-[13px] font-medium text-white/90 transition-colors hover:bg-white/[0.05] hover:text-white"

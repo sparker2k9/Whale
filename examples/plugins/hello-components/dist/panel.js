@@ -20,8 +20,8 @@ import {
   Switch,
   Text,
   update
-} from "orca";
-import { jsx, jsxs } from "orca/jsx-runtime";
+} from "whale";
+import { jsx, jsxs } from "whale/jsx-runtime";
 var todos = atom(
   "todos",
   [
@@ -113,7 +113,7 @@ function Panel() {
       }
     ) }),
     /* @__PURE__ */ jsxs(Text, { muted: true, size: "xs", children: [
-      "Runs isolated with no network; Orca draws every control. Theme changes seen:",
+      "Runs isolated with no network; Whale draws every control. Theme changes seen:",
       " ",
       read(seenThemes),
       "."

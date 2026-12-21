@@ -21,9 +21,9 @@ import { APPEARANCE_STORAGE_KEY, startMobileAppearance } from '../src/theme/mobi
 import { themedStyleSheet, useThemedStyles } from '../src/theme/themed-styles'
 import { useMobileColorScheme, useMobileColors } from '../src/theme/use-mobile-color-scheme'
 import { navigationThemeForScheme } from '../src/theme/navigation-theme'
-import { OrcaLogo } from '../src/components/icons/OrcaLogo'
+import { WhaleLogo } from '../src/components/icons/WhaleLogo'
 import { RpcClientProvider } from '../src/transport/connection/client-context'
-import { OrcaQueryProvider } from '../src/query/orca-query-provider'
+import { WhaleQueryProvider } from '../src/query/whale-query-provider'
 import { getNotificationNavigationTarget } from '../src/notifications/navigation/notification-routing'
 import { useOpenNotificationRoute } from '../src/notifications/navigation/use-open-notification-route'
 import {
@@ -81,7 +81,7 @@ const languageReady = startMobileUiLanguage(bootPreferences.then(([, language = 
 seedFeedPreviewLayout(bootPreferences.then(([, , layout = null]) => layout))
 seedHomeTabOrder(bootPreferences.then(([, , , tabOrder = null]) => tabOrder))
 
-// Create orca-desktop channel at boot: background FCM can arrive before socket subscription, and Android drops unknown-channel pushes.
+// Create whale-desktop channel at boot: background FCM can arrive before socket subscription, and Android drops unknown-channel pushes.
 void ensureDesktopNotificationChannel().catch(() => {})
 // Channel names show in Android settings; rename them in the active language.
 subscribeMobileUiLanguage(() => {
@@ -254,7 +254,7 @@ export default function RootLayout() {
 
   return (
     <RpcClientProvider>
-      <OrcaQueryProvider>
+      <WhaleQueryProvider>
         <NotificationViewingTracker />
         <View style={styles.root} onLayout={onNavigatorLayout}>
           <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
@@ -276,7 +276,7 @@ export default function RootLayout() {
                       name="index"
                       options={{
                         headerShown: false,
-                        headerTitle: () => <OrcaLogo size={22} />
+                        headerTitle: () => <WhaleLogo size={22} />
                       }}
                     />
                     <Stack.Screen name="pair-scan" options={{ headerShown: false }} />
@@ -324,7 +324,7 @@ export default function RootLayout() {
             {isRetiredGithubAndroidApp ? <AppMoveScreen /> : null}
           </NativeScreenErrorBoundary>
         </View>
-      </OrcaQueryProvider>
+      </WhaleQueryProvider>
     </RpcClientProvider>
   )
 }

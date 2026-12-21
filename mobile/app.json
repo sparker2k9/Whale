@@ -1,12 +1,12 @@
 {
   "expo": {
-    "name": "Orca",
-    "slug": "orca-mobile",
+    "name": "Whale",
+    "slug": "whale-mobile",
     "version": "0.0.79",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
-    "scheme": "orca",
+    "scheme": "whale",
     "newArchEnabled": true,
     "experiments": {
       "reactCompiler": true
@@ -32,14 +32,14 @@
     "ios": {
       "deploymentTarget": "16.4",
       "supportsTablet": true,
-      "bundleIdentifier": "com.stably.orca.mobile",
+      "bundleIdentifier": "com.stably.whale.mobile",
       "buildNumber": "1",
       "infoPlist": {
         "CFBundleAllowMixedLocalizations": true,
-        "NSLocalNetworkUsageDescription": "Orca connects to the desktop app on your LAN.",
-        "NSMicrophoneUsageDescription": "Allow Orca to use your microphone for voice dictation, transcribed on this phone or on your paired computer.",
-        "NSPhotoLibraryUsageDescription": "Allow Orca to attach photos from your library to a terminal session on your paired desktop.",
-        "NSPhotoLibraryAddUsageDescription": "Allow Orca to save images from your sessions to Photos.",
+        "NSLocalNetworkUsageDescription": "Whale connects to the desktop app on your LAN.",
+        "NSMicrophoneUsageDescription": "Allow Whale to use your microphone for voice dictation, transcribed on this phone or on your paired computer.",
+        "NSPhotoLibraryUsageDescription": "Allow Whale to attach photos from your library to a terminal session on your paired desktop.",
+        "NSPhotoLibraryAddUsageDescription": "Allow Whale to save images from your sessions to Photos.",
         "NSAppTransportSecurity": {
           "NSAllowsLocalNetworking": true
         },
@@ -90,7 +90,7 @@
         "android.permission.USE_BIOMETRIC",
         "android.permission.USE_FINGERPRINT"
       ],
-      "package": "dev.orca.app",
+      "package": "dev.whale.app",
       "versionCode": 43,
       "googleServicesFile": "./google-services.json"
     },
@@ -132,15 +132,15 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Allow Orca to use the camera for QR code scanning.",
-          "microphonePermission": "Allow Orca to use your microphone for voice dictation sent to your paired desktop for transcription.",
+          "cameraPermission": "Allow Whale to use the camera for QR code scanning.",
+          "microphonePermission": "Allow Whale to use your microphone for voice dictation sent to your paired desktop for transcription.",
           "recordAudioAndroid": false
         }
       ],
       [
         "expo-image-picker",
         {
-          "photosPermission": "Allow Orca to attach photos from your library to a terminal session on your paired desktop."
+          "photosPermission": "Allow Whale to attach photos from your library to a terminal session on your paired desktop."
         }
       ],
       [
@@ -154,7 +154,7 @@
             "enableMinifyInReleaseBuilds": true,
             "enableShrinkResourcesInReleaseBuilds": true,
             "enablePngCrunchInReleaseBuilds": true,
-            "extraProguardRules": "-keep class expo.modules.orcamobilewebshell.** { *; }\n-keep class expo.modules.orcagziputf8codec.** { *; }\n-keep class expo.modules.orcaplaystorepresence.** { *; }\n-keep class expo.modules.twowayaudio.** { *; }"
+            "extraProguardRules": "-keep class expo.modules.whalemobilewebshell.** { *; }\n-keep class expo.modules.whalegziputf8codec.** { *; }\n-keep class expo.modules.whaleplaystorepresence.** { *; }\n-keep class expo.modules.twowayaudio.** { *; }"
           }
         }
       ]

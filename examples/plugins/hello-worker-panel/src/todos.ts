@@ -1,4 +1,4 @@
-import { atom, derived, read, set, update } from 'orca'
+import { atom, derived, read, set, update } from 'whale'
 
 export type Todo = { id: number; title: string; done: boolean }
 

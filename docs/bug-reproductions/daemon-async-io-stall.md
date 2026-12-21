@@ -43,8 +43,8 @@ this daemon; it does not explain what first stopped its asynchronous work.
 On macOS/Linux, with dependencies prepared for the Node runtime:
 
 ```sh
-ORCA_BACKGROUND_LAUNCH=1 node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=node
-ORCA_BACKGROUND_LAUNCH=1 UV_THREADPOOL_SIZE=1 node config/scripts/diagnostics/runtime-lifecycle/repro-daemon-async-io-stall.mjs
+WHALE_BACKGROUND_LAUNCH=1 node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=node
+WHALE_BACKGROUND_LAUNCH=1 UV_THREADPOOL_SIZE=1 node config/scripts/diagnostics/runtime-lifecycle/repro-daemon-async-io-stall.mjs
 ```
 
 The script owns two isolated real PTYs and blocks its one filesystem worker

@@ -1,0 +1,21 @@
+apply plugin: 'com.android.library'
+
+group = 'expo.modules.whalemobilewebshell'
+version = '0.0.1'
+
+def expoModulesCorePlugin = new File(project(':expo-modules-core').projectDir.absolutePath, 'ExpoModulesCorePlugin.gradle')
+apply from: expoModulesCorePlugin
+applyKotlinExpoModulesCorePlugin()
+useCoreDependencies()
+useExpoPublishing()
+useDefaultAndroidSdkVersions()
+
+android {
+  namespace 'expo.modules.whalemobilewebshell'
+}
+
+dependencies {
+  // react-native-webview already ships this exact version; no new APK artifact.
+  implementation 'androidx.webkit:webkit:1.14.0'
+  testImplementation 'junit:junit:4.13.2'
+}

@@ -44,7 +44,7 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  /* Fumadocs consumes Orca's semantic palette for seamless transition with orca.dev. */
+  /* Fumadocs consumes Whale's semantic palette for seamless transition with whale.dev. */
   --color-fd-background: var(--background);
   --color-fd-foreground: var(--foreground);
   --color-fd-muted: var(--muted);
@@ -111,7 +111,7 @@
 }
 
 .dark {
-  /* Matches orca.dev near-black layered surfaces and hairline borders. */
+  /* Matches whale.dev near-black layered surfaces and hairline borders. */
   --background: #08090a;
   --foreground: #f7f8f8;
   --card: #0e0f11;
@@ -240,7 +240,7 @@
   color: var(--popover-foreground);
 }
 
-/* Preserve Fumadocs structure while matching orca.dev sidebar styling. */
+/* Preserve Fumadocs structure while matching whale.dev sidebar styling. */
 #nd-sidebar {
   --color-fd-background: var(--sidebar);
   --color-fd-foreground: var(--sidebar-foreground);

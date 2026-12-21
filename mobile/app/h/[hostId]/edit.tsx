@@ -308,7 +308,7 @@ export default function EditHostScreen() {
               client={hostConnection.client}
               online={hostConnection.state === 'connected'}
               showToast={showToast}
-              openUpdate={update === 'orca'}
+              openUpdate={update === 'whale'}
             />
 
             <SettingsSection>

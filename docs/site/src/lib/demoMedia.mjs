@@ -1,8 +1,8 @@
 /**
- * Demo animations resolve from Cloudflare R2 (https://media.orca.dev/docs by default,
+ * Demo animations resolve from Cloudflare R2 (https://media.whale.dev/docs by default,
  * overridable via NEXT_PUBLIC_DOCS_MEDIA_BASE) so heavy video binaries stay out of git.
  */
-const DEFAULT_DEMO_MEDIA_BASE = 'https://media.orca.dev/docs'
+const DEFAULT_DEMO_MEDIA_BASE = 'https://media.whale.dev/docs'
 
 function getMediaBase() {
   const configured = process.env.NEXT_PUBLIC_DOCS_MEDIA_BASE?.trim()

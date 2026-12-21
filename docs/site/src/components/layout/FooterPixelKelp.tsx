@@ -8,7 +8,7 @@ const { pixelSize: PIXEL_SIZE, stalks: STALKS, palettes: PALETTES } = siteChrome
 /**
  * Retro 16-bit swaying pixel-art kelp framing the footer edges.
  * Shared chrome config lives in `./site-chrome.json` (kept in sync with
- * `stablyai/orca-marketing-website/src/components/layout/site-chrome.json`).
+ * `sparker2k9/Whale-marketing-website/src/components/layout/site-chrome.json`).
  * Only animates while the footer is visible in the viewport (and the tab is
  * active), and renders a single static frame for `prefers-reduced-motion`.
  */

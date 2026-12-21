@@ -1,13 +1,13 @@
 <h1 align="center">
-  <a href="https://orca.dev"><img src="../../resources/build/icon.png" alt="Orca" width="64" valign="middle" /></a> Orca
+  <a href="https://whale.dev"><img src="../../resources/build/icon.png" alt="Whale" width="64" valign="middle" /></a> Whale
 </h1>
 
 <p align="center">
-  <a href="https://github.com/stablyai/orca"><img src="https://img.shields.io/github/stars/stablyai/orca?style=flat&amp;label=%E2%98%85&amp;color=08C" alt="Зірки на GitHub" /></a>
-  <a href="https://github.com/stablyai/orca/releases"><img src="../assets/readme-downloads.svg" alt="Загальна кількість завантажень усіх випусків" /></a>
+  <a href="https://github.com/sparker2k9/Whale"><img src="https://img.shields.io/github/stars/sparker2k9/Whale?style=flat&amp;label=%E2%98%85&amp;color=08C" alt="Зірки на GitHub" /></a>
+  <a href="https://github.com/sparker2k9/Whale/releases"><img src="../assets/readme-downloads.svg" alt="Загальна кількість завантажень усіх випусків" /></a>
   <img src="https://img.shields.io/badge/license-MIT-08C?style=flat" alt="Ліцензія: MIT" />
-  <a href="https://discord.gg/fzjDKHxv8Q"><img src="https://img.shields.io/badge/Discord-5865F2?logo=discord&logoColor=white" alt="Приєднатися до спільноти Orca в Discord" /></a>
-  <a href="https://x.com/orca_build"><img src="https://img.shields.io/badge/X-000000?logo=x&logoColor=white" alt="Підписатися на Orca в X" /></a>
+  <a href="https://discord.gg/fzjDKHxv8Q"><img src="https://img.shields.io/badge/Discord-5865F2?logo=discord&logoColor=white" alt="Приєднатися до спільноти Whale в Discord" /></a>
+  <a href="https://x.com/whale_build"><img src="https://img.shields.io/badge/X-000000?logo=x&logoColor=white" alt="Підписатися на Whale в X" /></a>
   <img src="https://img.shields.io/badge/macOS%20%7C%20Windows%20%7C%20Linux-4493F8?style=flat-square" alt="Підтримувані платформи: macOS, Windows і Linux" />
 </p>
 
@@ -21,10 +21,10 @@
   Відкритий код. Користуйтеся власними Claude Code чи Codex, локальними чи віддаленими машинами та звичними інструментами. Давайте завдання зі Slack або з телефона. Коли боту потрібна ваша участь, достатньо відкрити його вкладку.
 </p>
 
-<h3 align="center"><a href="https://orca.dev/download"><ins>Завантажити Orca</ins></a> &nbsp;·&nbsp; <a href="https://orca.dev/bots"><ins>Дізнатися про ботів →</ins></a></h3>
+<h3 align="center"><a href="https://whale.dev/download"><ins>Завантажити Whale</ins></a> &nbsp;·&nbsp; <a href="https://whale.dev/bots"><ins>Дізнатися про ботів →</ins></a></h3>
 
 <p align="center">
-  <img src="../assets/readme-hero.jpg" alt="Настільний застосунок Orca: агент-координатор запускає агентів-виконавців у паралельних робочих просторах; у куті — мобільний застосунок Orca" width="960" />
+  <img src="../assets/readme-hero.jpg" alt="Настільний застосунок Whale: агент-координатор запускає агентів-виконавців у паралельних робочих просторах; у куті — мобільний застосунок Whale" width="960" />
 </p>
 
 ## Можливості
@@ -33,15 +33,15 @@
 <tr>
 <td width="50%" valign="middle">
 
-### Боти Orca
+### Боти Whale
 
-Попросіть бота в Slack, Linear або GitHub виправити помилку, а згодом отримайте перевірений тестами пул-реквест. Бот працює у вашому Claude Code чи Codex. Відкрийте результати його роботи в Orca, щоб переглянути їх або втрутитися.
+Попросіть бота в Slack, Linear або GitHub виправити помилку, а згодом отримайте перевірений тестами пул-реквест. Бот працює у вашому Claude Code чи Codex. Відкрийте результати його роботи в Whale, щоб переглянути їх або втрутитися.
 
-[Огляд](https://orca.dev/bots) · [Безпека](https://orca.dev/docs/bots/security) · [Документація →](https://orca.dev/docs/bots)
+[Огляд](https://whale.dev/bots) · [Безпека](https://whale.dev/docs/bots/security) · [Документація →](https://whale.dev/docs/bots)
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/bots"><picture><source srcset="../assets/readme-features/bots.webp" type="image/webp"><img src="../assets/readme-features/bots.poster.jpg" alt="Бот в Orca разом із двома агентами-виконавцями виправив помилку оформлення замовлення, додав посилання на пул-реквест і чекає відповіді на запитання в розділі «Needs you»" width="100%" /></picture></a>
+  <a href="https://whale.dev/bots"><picture><source srcset="../assets/readme-features/bots.webp" type="image/webp"><img src="../assets/readme-features/bots.poster.jpg" alt="Бот в Whale разом із двома агентами-виконавцями виправив помилку оформлення замовлення, додав посилання на пул-реквест і чекає відповіді на запитання в розділі «Needs you»" width="100%" /></picture></a>
 </td>
 </tr>
 <tr>
@@ -51,11 +51,11 @@
 
 Запускайте будь-якого агента в інтерфейсі чату або безпосередньо в CLI й переносьте розмову між ними без втрати контексту.
 
-[Документація →](https://orca.dev/docs/agents/native-chat)
+[Документація →](https://whale.dev/docs/agents/native-chat)
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/docs/agents/native-chat"><picture><source srcset="../assets/readme-features/chat-or-terminal.webp" type="image/webp"><img src="../assets/readme-features/chat-or-terminal.poster.jpg" alt="Та сама розмова з агентом у чаті й терміналі поруч" width="100%" /></picture></a>
+  <a href="https://whale.dev/docs/agents/native-chat"><picture><source srcset="../assets/readme-features/chat-or-terminal.webp" type="image/webp"><img src="../assets/readme-features/chat-or-terminal.poster.jpg" alt="Та сама розмова з агентом у чаті й терміналі поруч" width="100%" /></picture></a>
 </td>
 </tr>
 <tr>
@@ -65,11 +65,11 @@
 
 Доручіть велике завдання одному агенту. Він розподілить роботу, запустить агентів-виконавців у їхніх власних робочих просторах і поверне вам результати.
 
-[Документація →](https://orca.dev/docs/cli/orchestration)
+[Документація →](https://whale.dev/docs/cli/orchestration)
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/docs/cli/orchestration"><picture><source srcset="../assets/readme-features/orchestration.webp" type="image/webp"><img src="../assets/readme-features/orchestration.poster.jpg" alt="Агент-координатор ділить завдання між двома агентами-виконавцями й повідомляє про їхні результати" width="100%" /></picture></a>
+  <a href="https://whale.dev/docs/cli/orchestration"><picture><source srcset="../assets/readme-features/orchestration.webp" type="image/webp"><img src="../assets/readme-features/orchestration.poster.jpg" alt="Агент-координатор ділить завдання між двома агентами-виконавцями й повідомляє про їхні результати" width="100%" /></picture></a>
 </td>
 </tr>
 <tr>
@@ -77,13 +77,13 @@
 
 ### Робота будь-де
 
-Під’єднайте Remote Orca Server, працюйте на будь-якому хості через SSH або виділіть робочому дереву Git окрему хмарну віртуальну машину. Агенти продовжать працювати, навіть коли ноутбук перейде в режим сну.
+Під’єднайте Remote Whale Server, працюйте на будь-якому хості через SSH або виділіть робочому дереву Git окрему хмарну віртуальну машину. Агенти продовжать працювати, навіть коли ноутбук перейде в режим сну.
 
-[Документація →](https://orca.dev/docs/ways-to-run)
+[Документація →](https://whale.dev/docs/ways-to-run)
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/docs/ways-to-run"><picture><source srcset="../assets/readme-features/remote.webp" type="image/webp"><img src="../assets/readme-features/remote.poster.jpg" alt="Вибір машини для нового робочого дерева Git: цей комп’ютер, SSH-хост або окреме середовище для робочого простору" width="100%" /></picture></a>
+  <a href="https://whale.dev/docs/ways-to-run"><picture><source srcset="../assets/readme-features/remote.webp" type="image/webp"><img src="../assets/readme-features/remote.poster.jpg" alt="Вибір машини для нового робочого дерева Git: цей комп’ютер, SSH-хост або окреме середовище для робочого простору" width="100%" /></picture></a>
 </td>
 </tr>
 <tr>
@@ -91,13 +91,13 @@
 
 ### Мобільний застосунок
 
-З’єднайте Orca з мобільним застосунком, щоб отримувати сповіщення, коли агент потребує вашої участі, відповідати в чаті й продовжувати роботу на будь-якій зі своїх машин, навіть коли ви не за комп’ютером.
+З’єднайте Whale з мобільним застосунком, щоб отримувати сповіщення, коли агент потребує вашої участі, відповідати в чаті й продовжувати роботу на будь-якій зі своїх машин, навіть коли ви не за комп’ютером.
 
-[iOS App Store](https://apps.apple.com/us/app/orca-ide/id6766130217) · [Google Play](https://play.google.com/store/apps/details?id=dev.orca.app) · [Android APK 0.0.78](https://github.com/stablyai/orca/releases/download/android-v0.0.78/app-release.apk) · [Документація →](https://orca.dev/docs/mobile)
+[iOS App Store](https://apps.apple.com/us/app/whale-ide/id6766130217) · [Google Play](https://play.google.com/store/apps/details?id=dev.whale.app) · [Android APK 0.0.78](https://github.com/sparker2k9/Whale/releases/download/android-v0.0.78/app-release.apk) · [Документація →](https://whale.dev/docs/mobile)
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/docs/mobile"><picture><source srcset="../assets/readme-features/mobile-companion.webp" type="image/webp"><img src="../assets/readme-features/mobile-companion.poster.jpg" alt="Мобільний застосунок Orca отримує сповіщення, що Claude потребує відповіді; користувач відкриває сеанс і відповідає, після чого агент відкриває пул-реквест" width="100%" /></picture></a>
+  <a href="https://whale.dev/docs/mobile"><picture><source srcset="../assets/readme-features/mobile-companion.webp" type="image/webp"><img src="../assets/readme-features/mobile-companion.poster.jpg" alt="Мобільний застосунок Whale отримує сповіщення, що Claude потребує відповіді; користувач відкриває сеанс і відповідає, після чого агент відкриває пул-реквест" width="100%" /></picture></a>
 </td>
 </tr>
 <tr>
@@ -107,11 +107,11 @@
 
 Переглядайте зміни, залишайте примітки до конкретних змінених рядків і надсилайте агенту точні зауваження.
 
-[Документація →](https://orca.dev/docs/review/annotate-ai-diff)
+[Документація →](https://whale.dev/docs/review/annotate-ai-diff)
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/docs/review/annotate-ai-diff"><picture><source srcset="../assets/readme-features/annotate-ai-diffs.webp" type="image/webp"><img src="../assets/readme-features/annotate-ai-diffs.poster.jpg" alt="Примітку до зміненого рядка надіслано агенту" width="100%" /></picture></a>
+  <a href="https://whale.dev/docs/review/annotate-ai-diff"><picture><source srcset="../assets/readme-features/annotate-ai-diffs.webp" type="image/webp"><img src="../assets/readme-features/annotate-ai-diffs.poster.jpg" alt="Примітку до зміненого рядка надіслано агенту" width="100%" /></picture></a>
 </td>
 </tr>
 <tr>
@@ -121,11 +121,11 @@
 
 Готуйте чернетки повідомлень комітів і пул-реквестів на основі змін, а результати невдалих перевірок чи зауваження до пул-реквестів передавайте агенту на виправлення.
 
-[Документація →](https://orca.dev/docs/review/commit-push)
+[Документація →](https://whale.dev/docs/review/commit-push)
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/docs/review/commit-push"><picture><source srcset="../assets/readme-features/git-integration.webp" type="image/webp"><img src="../assets/readme-features/git-integration.poster.jpg" alt="Підготовка чернеток коміту й пул-реквесту та передавання агенту зауваження з рецензії" width="100%" /></picture></a>
+  <a href="https://whale.dev/docs/review/commit-push"><picture><source srcset="../assets/readme-features/git-integration.webp" type="image/webp"><img src="../assets/readme-features/git-integration.poster.jpg" alt="Підготовка чернеток коміту й пул-реквесту та передавання агенту зауваження з рецензії" width="100%" /></picture></a>
 </td>
 </tr>
 <tr>
@@ -135,11 +135,11 @@
 
 Швидко розподіляйте завдання між ізольованими середовищами, щоб кілька агентів могли працювати паралельно й не заважати одне одному.
 
-[Документація →](https://orca.dev/docs/model/worktrees)
+[Документація →](https://whale.dev/docs/model/worktrees)
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/docs/model/worktrees"><picture><source srcset="../assets/readme-features/parallel-worktrees.webp" type="image/webp"><img src="../assets/readme-features/parallel-worktrees.poster.jpg" alt="Створення нового робочого дерева Git з окремим агентом поруч з іншими активними робочими деревами Git" width="100%" /></picture></a>
+  <a href="https://whale.dev/docs/model/worktrees"><picture><source srcset="../assets/readme-features/parallel-worktrees.webp" type="image/webp"><img src="../assets/readme-features/parallel-worktrees.poster.jpg" alt="Створення нового робочого дерева Git з окремим агентом поруч з іншими активними робочими деревами Git" width="100%" /></picture></a>
 </td>
 </tr>
 <tr>
@@ -147,13 +147,13 @@
 
 ### Режим дизайну
 
-Натисніть будь-який елемент у браузері Orca, щоб скопіювати його HTML, стилі й селектор, а потім вставте їх у чат з агентом.
+Натисніть будь-який елемент у браузері Whale, щоб скопіювати його HTML, стилі й селектор, а потім вставте їх у чат з агентом.
 
-[Документація →](https://orca.dev/docs/browser/design-mode)
+[Документація →](https://whale.dev/docs/browser/design-mode)
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/docs/browser/design-mode"><picture><source srcset="../assets/readme-features/design-mode.webp" type="image/webp"><img src="../assets/readme-features/design-mode.poster.jpg" alt="Вибір кнопки в браузері Orca й надсилання її до чату з агентом" width="100%" /></picture></a>
+  <a href="https://whale.dev/docs/browser/design-mode"><picture><source srcset="../assets/readme-features/design-mode.webp" type="image/webp"><img src="../assets/readme-features/design-mode.poster.jpg" alt="Вибір кнопки в браузері Whale й надсилання її до чату з агентом" width="100%" /></picture></a>
 </td>
 </tr>
 <tr>
@@ -163,25 +163,25 @@
 
 Переглядайте завдання з GitHub і Linear в одному місці та створюйте окремий робочий простір для кожного, коли будете готові взятися за роботу.
 
-[Документація →](https://orca.dev/docs/review/linear)
+[Документація →](https://whale.dev/docs/review/linear)
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/docs/review/linear"><picture><source srcset="../assets/readme-features/github-linear-tasks.webp" type="image/webp"><img src="../assets/readme-features/github-linear-tasks.poster.jpg" alt="Завдання GitHub і Linear в Orca; з одного із завдань Linear створено робочий простір" width="100%" /></picture></a>
+  <a href="https://whale.dev/docs/review/linear"><picture><source srcset="../assets/readme-features/github-linear-tasks.webp" type="image/webp"><img src="../assets/readme-features/github-linear-tasks.poster.jpg" alt="Завдання GitHub і Linear в Whale; з одного із завдань Linear створено робочий простір" width="100%" /></picture></a>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="middle">
 
-### Orca CLI
+### Whale CLI
 
-Агенти можуть робити все, що й ви в Orca: створювати робочі дерева Git, запускати агентів-виконавців, керувати браузером і настільними застосунками та планувати автоматизації — усе з командного рядка.
+Агенти можуть робити все, що й ви в Whale: створювати робочі дерева Git, запускати агентів-виконавців, керувати браузером і настільними застосунками та планувати автоматизації — усе з командного рядка.
 
-[Документація →](https://orca.dev/docs/cli/overview)
+[Документація →](https://whale.dev/docs/cli/overview)
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/docs/cli/overview"><picture><source srcset="../assets/readme-features/orca-cli.webp" type="image/webp"><img src="../assets/readme-features/orca-cli.poster.jpg" alt="Агент виконує команду orca worktree create, щоб запустити агента-виконавця в новому робочому дереві Git" width="100%" /></picture></a>
+  <a href="https://whale.dev/docs/cli/overview"><picture><source srcset="../assets/readme-features/whale-cli.webp" type="image/webp"><img src="../assets/readme-features/whale-cli.poster.jpg" alt="Агент виконує команду whale worktree create, щоб запустити агента-виконавця в новому робочому дереві Git" width="100%" /></picture></a>
 </td>
 </tr>
 <tr>
@@ -191,11 +191,11 @@
 
 Теми, редактори, мови й панелі від спільноти — встановлюйте одним натисканням.
 
-[Переглянути плагіни →](https://orca.dev/plugins)
+[Переглянути плагіни →](https://whale.dev/plugins)
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/plugins"><picture><source srcset="../assets/readme-features/plugins.webp" type="image/webp"><img src="../assets/readme-features/plugins.poster.jpg" alt="Встановлення теми Orca Midnight з каталогу плагінів" width="100%" /></picture></a>
+  <a href="https://whale.dev/plugins"><picture><source srcset="../assets/readme-features/plugins.webp" type="image/webp"><img src="../assets/readme-features/plugins.poster.jpg" alt="Встановлення теми Whale Midnight з каталогу плагінів" width="100%" /></picture></a>
 </td>
 </tr>
 <tr>
@@ -205,34 +205,34 @@
 
 Розміщуйте агентів, термінали, браузери й перегляди змін поруч на окремих панелях, як зручно для завдання.
 
-[Документація →](https://orca.dev/docs/model/tabs-panes-splits)
+[Документація →](https://whale.dev/docs/model/tabs-panes-splits)
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/docs/model/tabs-panes-splits"><picture><source srcset="../assets/readme-features/split-anything.webp" type="image/webp"><img src="../assets/readme-features/split-anything.poster.jpg" alt="Перетягування вкладок на окремі панелі з агентом, браузером, терміналом і переглядом змін" width="100%" /></picture></a>
+  <a href="https://whale.dev/docs/model/tabs-panes-splits"><picture><source srcset="../assets/readme-features/split-anything.webp" type="image/webp"><img src="../assets/readme-features/split-anything.poster.jpg" alt="Перетягування вкладок на окремі панелі з агентом, браузером, терміналом і переглядом змін" width="100%" /></picture></a>
 </td>
 </tr>
 </table>
 
 **Також доступні:**
 
-- **[Розклади й тригери для ботів](https://orca.dev/docs/bots#put-it-on-a-schedule)**: запускайте бота о 9:00 у будні або коли відкривається пул-реквест, перевірка завершується невдало чи спрацьовує вебхук.
-- **[Пам’ять бота в Markdown](https://orca.dev/docs/bots/security#what-you-can-review)**: характер і пам’ять бота зберігаються у звичайних файлах Markdown (`SOUL.md`, `MEMORY.md`), які можна читати й редагувати.
-- **[Перетягування файлів до агентів](https://orca.dev/docs/editing/file-explorer)**: перетягуйте файли з провідника або зображення з робочого столу прямо в поле запиту агента.
-- **[Швидкий перехід](https://orca.dev/docs/model/quick-open)**: однією комбінацією клавіш переходьте до будь-якого робочого простору чи вкладки в усіх репозиторіях і на всіх хостах.
-- **[Вбудований попередній перегляд](https://orca.dev/docs/editing/viewers)**: відкривайте зображення, PDF і Markdown прямо в робочому просторі поруч з агентом, який їх створив.
-- **[Емуляція мобільних пристроїв](https://orca.dev/docs/cli/overview#mobile-emulator)**: запускайте iOS Simulator або емулятор Android поруч з агентом і дозвольте йому натискати елементи, вводити текст і перевіряти результати своєї роботи.
-- **[Диктування](https://orca.dev/docs/settings#voice)**: натисніть комбінацію клавіш і говоріть. Orca введе сказане в поле запиту агента або в термінал.
-- **[Використання й облікові записи](https://orca.dev/docs/agents/usage-tracking)**: дізнавайтеся, яку частину лімітів використали агенти й коли ліміти оновляться, та перемикайте облікові записи без виходу з них.
-- **[Автоматизації](https://orca.dev/docs/cli/automations)**: плануйте виконання запитів у будь-якому репозиторії: нічне оновлення залежностей, щотижневе сортування завдань, пошук нестабільних тестів.
-- **[Керування комп’ютером](https://orca.dev/docs/cli/computer-use)**: якщо немає CLI чи API, агенти можуть бачити й керувати настільними застосунками та зовнішніми браузерами.
-- **І багато іншого**: ми випускаємо оновлення щодня, тож цей список не встигає за змінами. Актуальний перелік можливостей — у [журналі змін](https://github.com/stablyai/orca/releases).
+- **[Розклади й тригери для ботів](https://whale.dev/docs/bots#put-it-on-a-schedule)**: запускайте бота о 9:00 у будні або коли відкривається пул-реквест, перевірка завершується невдало чи спрацьовує вебхук.
+- **[Пам’ять бота в Markdown](https://whale.dev/docs/bots/security#what-you-can-review)**: характер і пам’ять бота зберігаються у звичайних файлах Markdown (`SOUL.md`, `MEMORY.md`), які можна читати й редагувати.
+- **[Перетягування файлів до агентів](https://whale.dev/docs/editing/file-explorer)**: перетягуйте файли з провідника або зображення з робочого столу прямо в поле запиту агента.
+- **[Швидкий перехід](https://whale.dev/docs/model/quick-open)**: однією комбінацією клавіш переходьте до будь-якого робочого простору чи вкладки в усіх репозиторіях і на всіх хостах.
+- **[Вбудований попередній перегляд](https://whale.dev/docs/editing/viewers)**: відкривайте зображення, PDF і Markdown прямо в робочому просторі поруч з агентом, який їх створив.
+- **[Емуляція мобільних пристроїв](https://whale.dev/docs/cli/overview#mobile-emulator)**: запускайте iOS Simulator або емулятор Android поруч з агентом і дозвольте йому натискати елементи, вводити текст і перевіряти результати своєї роботи.
+- **[Диктування](https://whale.dev/docs/settings#voice)**: натисніть комбінацію клавіш і говоріть. Whale введе сказане в поле запиту агента або в термінал.
+- **[Використання й облікові записи](https://whale.dev/docs/agents/usage-tracking)**: дізнавайтеся, яку частину лімітів використали агенти й коли ліміти оновляться, та перемикайте облікові записи без виходу з них.
+- **[Автоматизації](https://whale.dev/docs/cli/automations)**: плануйте виконання запитів у будь-якому репозиторії: нічне оновлення залежностей, щотижневе сортування завдань, пошук нестабільних тестів.
+- **[Керування комп’ютером](https://whale.dev/docs/cli/computer-use)**: якщо немає CLI чи API, агенти можуть бачити й керувати настільними застосунками та зовнішніми браузерами.
+- **І багато іншого**: ми випускаємо оновлення щодня, тож цей список не встигає за змінами. Актуальний перелік можливостей — у [журналі змін](https://github.com/sparker2k9/Whale/releases).
 
 ---
 
 ## Підтримувані агенти
 
-Працює з **будь-яким CLI-агентом**: якщо агент запускається в терміналі, він запускається і в Orca.
+Працює з **будь-яким CLI-агентом**: якщо агент запускається в терміналі, він запускається і в Whale.
 
 <p>
   <a href="https://docs.anthropic.com/claude/docs/claude-code"><kbd><img src="../assets/claude-logo.svg" alt="Логотип Claude Code" width="16" valign="middle" /> Claude Code</kbd></a> &nbsp;
@@ -278,60 +278,60 @@
 
 ### Настільний застосунок — macOS, Windows, Linux
 
-- **[Завантажити з orca.dev](https://orca.dev/download)**
-- Або завантажте збірку напряму: [macOS Apple Silicon](https://github.com/stablyai/orca/releases/latest/download/orca-macos-arm64.dmg) · [macOS Intel](https://github.com/stablyai/orca/releases/latest/download/orca-macos-x64.dmg) · [Windows (.exe)](https://github.com/stablyai/orca/releases/latest/download/orca-windows-setup.exe) · [Linux AppImage](https://github.com/stablyai/orca/releases/latest/download/orca-linux.AppImage) · [Усі збірки](https://github.com/stablyai/orca/releases/latest)
+- **[Завантажити з whale.dev](https://whale.dev/download)**
+- Або завантажте збірку напряму: [macOS Apple Silicon](https://github.com/sparker2k9/Whale/releases/latest/download/whale-macos-arm64.dmg) · [macOS Intel](https://github.com/sparker2k9/Whale/releases/latest/download/whale-macos-x64.dmg) · [Windows (.exe)](https://github.com/sparker2k9/Whale/releases/latest/download/whale-windows-setup.exe) · [Linux AppImage](https://github.com/sparker2k9/Whale/releases/latest/download/whale-linux.AppImage) · [Усі збірки](https://github.com/sparker2k9/Whale/releases/latest)
 
 _Або скористайтеся менеджером пакунків:_
 
 ```bash
 # macOS (Homebrew)
-# Завжди вказуйте повну назву: `orca` без префікса — інший пакет від Plotly.
-brew install --cask stablyai/orca/orca
+# Завжди вказуйте повну назву: `whale` без префікса — інший пакет від Plotly.
+brew install --cask sparker2k9/Whale/whale
 # Оновлення встановленого пакета
-brew upgrade --cask stablyai/orca/orca
+brew upgrade --cask sparker2k9/Whale/whale
 # Кандидат на випуск (RC): спочатку видаліть стабільний пакет, бо вони конфліктують.
-brew install --cask stablyai/orca/orca@rc
+brew install --cask sparker2k9/Whale/whale@rc
 
-# Arch Linux (AUR) — для збирання з вихідного коду скористайтеся stably-orca-git
-yay -S stably-orca-bin
+# Arch Linux (AUR) — для збирання з вихідного коду скористайтеся stably-whale-git
+yay -S stably-whale-bin
 ```
 
 ### Мобільний застосунок — iOS, Android
 
 З’єднайте мобільний застосунок із настільним, щоб стежити за агентами й керувати ними з телефона.
 
-- **iOS:** [Завантажити в App Store](https://apps.apple.com/us/app/orca-ide/id6766130217)
-- **Android:** [Google Play](https://play.google.com/store/apps/details?id=dev.orca.app) · [Завантажити APK 0.0.78](https://github.com/stablyai/orca/releases/download/android-v0.0.78/app-release.apk) · [Посібник зі встановлення](https://orca.dev/docs/android-apk)
+- **iOS:** [Завантажити в App Store](https://apps.apple.com/us/app/whale-ide/id6766130217)
+- **Android:** [Google Play](https://play.google.com/store/apps/details?id=dev.whale.app) · [Завантажити APK 0.0.78](https://github.com/sparker2k9/Whale/releases/download/android-v0.0.78/app-release.apk) · [Посібник зі встановлення](https://whale.dev/docs/android-apk)
 
 ---
 
 ## Спільнота й підтримка
 
 - **Discord:** Приєднуйтеся до спільноти в **[Discord](https://discord.gg/fzjDKHxv8Q)**.
-- **Twitter / X:** Підпишіться на **[@orca_build](https://x.com/orca_build)**, щоб отримувати новини й оголошення.
-- **WeChat:** Відскануйте QR-код, щоб приєднатися до групи спільноти Orca у WeChat.
+- **Twitter / X:** Підпишіться на **[@whale_build](https://x.com/whale_build)**, щоб отримувати новини й оголошення.
+- **WeChat:** Відскануйте QR-код, щоб приєднатися до групи спільноти Whale у WeChat.
 
-  <img src="../assets/wechat-qr.png" alt="QR-код WeChat для групи спільноти Orca" width="160" />
-  <img src="../assets/wechat-qr-2.png" alt="QR-код WeChat для групи спільноти Orca" width="160" />
+  <img src="../assets/wechat-qr.png" alt="QR-код WeChat для групи спільноти Whale" width="160" />
+  <img src="../assets/wechat-qr-2.png" alt="QR-код WeChat для групи спільноти Whale" width="160" />
 
   Якщо одна група заповнена, приєднайтеся до іншої.
 
-- **Відгуки й ідеї:** Ми швидко випускаємо оновлення. Чогось бракує? [Запропонуйте нову можливість](https://github.com/stablyai/orca/issues).
-- **Конфіденційність:** У [документації про конфіденційність і телеметрію](https://orca.dev/docs/telemetry) описано, які анонімні дані про використання збирає Orca та як вимкнути їх збирання.
-- **Підтримка проєкту:** [Поставте зірку репозиторію](https://github.com/stablyai/orca), щоб стежити за щоденними оновленнями.
+- **Відгуки й ідеї:** Ми швидко випускаємо оновлення. Чогось бракує? [Запропонуйте нову можливість](https://github.com/sparker2k9/Whale/issues).
+- **Конфіденційність:** У [документації про конфіденційність і телеметрію](https://whale.dev/docs/telemetry) описано, які анонімні дані про використання збирає Whale та як вимкнути їх збирання.
+- **Підтримка проєкту:** [Поставте зірку репозиторію](https://github.com/sparker2k9/Whale), щоб стежити за щоденними оновленнями.
 
 ---
 
 ## Розробка
 
-Хочете долучитися до розробки або запустити Orca локально? Див. посібник [CONTRIBUTING.md](../../.github/CONTRIBUTING.md).
+Хочете долучитися до розробки або запустити Whale локально? Див. посібник [CONTRIBUTING.md](../../.github/CONTRIBUTING.md).
 
-<a href="https://github.com/stablyai/orca/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=stablyai/orca&max=500&columns=30" alt="Учасники розробки Orca" />
+<a href="https://github.com/sparker2k9/Whale/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=sparker2k9/Whale&max=500&columns=30" alt="Учасники розробки Whale" />
 </a>
 
 <p align="center">
-  <img src="../assets/star-history.png" alt="Графік зміни кількості зірок репозиторію stablyai/orca на GitHub" width="880" />
+  <img src="../assets/star-history.png" alt="Графік зміни кількості зірок репозиторію sparker2k9/Whale на GitHub" width="880" />
 </p>
 
 ## Підписані збірки
@@ -340,4 +340,4 @@ yay -S stably-orca-bin
 
 ## Ліцензія
 
-Orca — безплатне програмне забезпечення з відкритим кодом під [ліцензією MIT](../../LICENSE).
+Whale — безплатне програмне забезпечення з відкритим кодом під [ліцензією MIT](../../LICENSE).

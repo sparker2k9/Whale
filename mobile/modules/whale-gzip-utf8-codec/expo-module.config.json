@@ -1,0 +1,9 @@
+{
+  "platforms": ["ios", "android"],
+  "ios": {
+    "modules": ["WhaleGzipUtf8CodecModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.whalegziputf8codec.WhaleGzipUtf8CodecModule"]
+  }
+}

@@ -4,7 +4,7 @@ import { FooterPixelKelp } from './FooterPixelKelp'
 import siteChrome from './site-chrome.json'
 
 // Chrome links, copy, and pixel kelp config are shared via `./site-chrome.json`
-// with `stablyai/orca-marketing-website/src/components/layout/site-chrome.json`.
+// with `sparker2k9/Whale-marketing-website/src/components/layout/site-chrome.json`.
 const SITE_ORIGIN = siteChrome.brand.siteOrigin
 const currentYear = new Date().getFullYear()
 

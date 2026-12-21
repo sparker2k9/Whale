@@ -47,7 +47,7 @@ created before tracking was added. A maintenance lock prevents cleanup racing wi
 Desktop and web caches are reclaimed together; the next dev launch regenerates them as needed.
 
 Use `--repo DIRECTORY` to choose another local repository. Git's worktree list determines scope,
-including registered worktrees outside Orca's workspace directory. Folder workspaces without Git
+including registered worktrees outside Whale's workspace directory. Folder workspaces without Git
 have no repository-wide sweep. These commands run on the local host: they do not inspect or delete
 anything on SSH hosts. Run maintenance on the execution host when maintaining remote repositories.
 
@@ -97,7 +97,7 @@ The worktree being launched is excluded from every pass except historical test c
 the idle-worktree rule. Existing bundle checks protect
 active sibling Electron bundles and bundles built or launched in the last 15 minutes from the bundle-specific pass;
 the generated-directory pass uses its 30-day age cutoff and filesystem/Git protections.
-Background sweep output is suppressed; worker start or exit failures are reported without stopping dev. Set `ORCA_SKIP_DEV_STORAGE_RECLAIM=1` to opt out.
+Background sweep output is suppressed; worker start or exit failures are reported without stopping dev. Set `WHALE_SKIP_DEV_STORAGE_RECLAIM=1` to opt out.
 The worker finishes independently if the dev app exits, and each cleanup operation has a ten-minute limit.
 
 Automatic invocations also run historical test cache cleanup with the idle-worktree rule; they

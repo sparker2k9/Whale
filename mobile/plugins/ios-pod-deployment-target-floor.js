@@ -4,7 +4,7 @@ const { withPodfile } = require('expo/config-plugins')
 // resource-bundle targets) still declare 9.0–13.4, which fails the build. The iOS 27 SDK
 // is what lets the app resize on iPhone Duo, so raise those targets to the app's own:
 // app.json's ios.deploymentTarget, the App Store minimum the paired web page is built for too.
-const MARKER = '# orca: pod deployment target floor'
+const MARKER = '# whale: pod deployment target floor'
 const POST_INSTALL = 'post_install do |installer|'
 
 const floorSnippet = (floor) => `

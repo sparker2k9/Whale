@@ -1,6 +1,6 @@
 # Components panels (TSX)
 
-A components panel describes its UI as data; Orca draws it with its own controls, so it matches the
+A components panel describes its UI as data; Whale draws it with its own controls, so it matches the
 app in light and dark, follows its keyboard and focus rules, and needs no HTML or CSS. Design contract:
 [plugin-isolated-frames.md](./plugin-isolated-frames.md).
 
@@ -9,7 +9,7 @@ app in light and dark, follows its keyboard and focus rules, and needs no HTML o
 ```json
 {
   "execution": "sandboxed-ui",
-  "engines": { "orca": ">=1.4.246" },
+  "engines": { "whale": ">=1.4.246" },
   "contributes": {
     "panels": [{ "id": "todos", "title": "Todos", "entry": "src/panel.tsx", "ui": "components" }]
   }
@@ -18,13 +18,13 @@ app in light and dark, follows its keyboard and focus rules, and needs no HTML o
 
 `ui` defaults to `html` (a web page in an isolated frame). With `components`, `entry` is an ES module:
 `.tsx`, `.ts`, `.jsx` or `.mts` with no build step, or a bundled `.js`/`.mjs`. `ui` and build-less
-entries arrived in Orca 1.4.246, so declare at least that in `engines.orca`; an older Orca then says
+entries arrived in Whale 1.4.246, so declare at least that in `engines.whale`; an older Whale then says
 which release the plugin needs.
 
 ## Writing a panel
 
 ```tsx
-import { atom, read, set, update, Stack, Text, Button } from 'orca'
+import { atom, read, set, update, Stack, Text, Button } from 'whale'
 
 const count = atom('count', 0, { persist: 'plugin' })
 
@@ -43,7 +43,7 @@ export default function Panel() {
 
 - The default export must be a component function; it is mounted as the panel. `mount(Component)` does
   the same explicitly.
-- Catalog components are imported from `orca` by name. They are JSX tags only, and lowercase tags such as
+- Catalog components are imported from `whale` by name. They are JSX tags only, and lowercase tags such as
   `<div>` do not exist.
 - Function components take props and `children` as in React. There are no hooks: keep state in atoms.
 - Props are plain JSON data (strings, finite numbers, booleans, null, arrays, plain objects) or event
@@ -56,13 +56,13 @@ export default function Panel() {
 - `atom(initial)` holds state for this panel run.
 - `atom(key, initial, { persist, version, migrate })` is named, unique per plugin, and may persist:
   `persist: 'memory'` (default; this panel run, plus [hot reloads](#hot-reload) in development),
-  `'plugin'` (every run of the plugin) or `'workspace'` (per Orca
+  `'plugin'` (every run of the plugin) or `'workspace'` (per Whale
   workspace; switching workspaces swaps the values). Persisted values must be plain JSON, load before the
   first render, are saved shortly after they change, and live in the plugin's own data folder; no
   capability is needed. When the stored shape changes, bump `version`; `migrate(stored, fromVersion)` turns
   an older value into the new shape, and without it the atom starts from `initial`.
 - `persist: 'storage'` keeps the atom in the plugin's own storage under its key (the `storage:own`
-  capability): the worker reads the same value with `orca.storage.get(key)`, and a write from the
+  capability): the worker reads the same value with `whale.storage.get(key)`, and a write from the
   worker or another panel updates the atom. Values are stored as they are, so `version` and
   `migrate` do not apply; atoms the module creates on load have their value before the first render.
 - `derived(() => ...)` computes from other atoms; it is read-only.
@@ -73,13 +73,13 @@ export default function Panel() {
 ## Lifetime
 
 The module runs while its panel is the open right-sidebar tab, including while the sidebar is collapsed or
-Orca's window is hidden. Switching to another tab, closing the panel, disabling the plugin or reloading it
+Whale's window is hidden. Switching to another tab, closing the panel, disabling the plugin or reloading it
 ends the run; only persisted atoms carry over to the next one.
 
 An optional `setup` export runs once, after persisted atoms load and before the first render:
 
 ```ts
-import { on, read, type PanelContext } from 'orca'
+import { on, read, type PanelContext } from 'whale'
 
 export function setup(ctx: PanelContext) {
   ctx.subscriptions.push(on('theme', ({ colorScheme }) => console.log(colorScheme)))
@@ -94,23 +94,23 @@ export function setup(ctx: PanelContext) {
 Cleanup runs when the panel reloads or navigates; when a panel is closed its process ends with it, so do
 not rely on cleanup to save anything: persist it in an atom.
 
-## Talking to Orca
+## Talking to Whale
 
-The `orca` module has the same facade as frame panels:
+The `whale` module has the same facade as frame panels:
 
 - `host.call(method, params, { signal, timeoutMs })`, typed from the host API (see
   [plugin-host-api.md](./plugin-host-api.md)); rejections carry a `code` such as `timeout` or
-  `capability_denied`. `host.has(method)` says whether this Orca offers a method to the panel.
+  `capability_denied`. `host.has(method)` says whether this Whale offers a method to the panel.
 - `api` is `{ major, minor }` of the host API.
-- `env.locale` is Orca's UI language, `env.theme` is `{ colorScheme }` (reading it while rendering
+- `env.locale` is Whale's UI language, `env.theme` is `{ colorScheme }` (reading it while rendering
   re-renders on a switch) and `env.client` is `'desktop'`.
 - `shell.openExternal(url)` and `files.saveAs({ suggestedName, mimeType, data })` are shorthands for
   `host.call('shell.openExternal' | 'files.saveAs', ...)` and resolve with the same result. They follow
-  the user-gesture rule below; the hidden module has no `window.orca.shell` or `window.orca.files`.
-- `on(event, handler)` returns a `Disposable`. Events are typed (`OrcaEvents`); Orca's own panel messages
+  the user-gesture rule below; the hidden module has no `window.whale.shell` or `window.whale.files`.
+- `on(event, handler)` returns a `Disposable`. Events are typed (`WhaleEvents`); Whale's own panel messages
   are not events and `on()` refuses them.
 - `ui.catalog` is a number that grows with the component catalog; `ui.has(component, prop?)` says
-  whether this Orca draws a component or accepts a prop on it.
+  whether this Whale draws a component or accepts a prop on it.
 - `plugin.request(name, input)` and `plugin.on(event)` talk to the plugin's own worker;
   `storage`, `settings` and `secrets` are the plugin's own data; `on('agent.status.changed')` and
   the workspace events arrive with their read capability. See
@@ -126,9 +126,9 @@ In a development folder, saving a file reloads the panel in place:
   other than plain JSON (a function, a `Map`). Unkeyed `atom(initial)` state, module variables and
   `setup` start over; `setup`'s cleanup runs for the old module.
 - A brief **Reloaded** mark shows in the panel's corner.
-- A save that fails to load (a syntax error, an import Orca refuses, or a module that throws before
+- A save that fails to load (a syntax error, an import Whale refuses, or a module that throws before
   its first render) keeps the last version that loaded on screen, with an inline error naming
-  `file:line:column` and the message; the same line is in `orca plugin logs`. Until the next save
+  `file:line:column` and the message; the same line is in `whale plugin logs`. Until the next save
   loads, that last tree does not respond to clicks. The next save that loads replaces it and clears
   the error. Lines are your source's; a column can be off on a line that had types or JSX.
 
@@ -136,56 +136,56 @@ Installed plugins remount from scratch on an update; only persisted atoms carry 
 
 ## No build step
 
-Orca transpiles `.tsx`, `.ts`, `.jsx` and `.mts` files when the panel loads, so a plugin ships its
+Whale transpiles `.tsx`, `.ts`, `.jsx` and `.mts` files when the panel loads, so a plugin ships its
 source and no `dist/` folder: edit, save, and the panel [hot reloads](#hot-reload).
 
-- Types are stripped and JSX compiles for `orca` (automatic runtime). Lines are kept and an inline
-  source map covers columns, so an error's `file:line:column` in the panel, `orca plugin logs` and
-  `orca plugin check` is the same position in your source (`orca plugin logs` leaves out Orca's own
+- Types are stripped and JSX compiles for `whale` (automatic runtime). Lines are kept and an inline
+  source map covers columns, so an error's `file:line:column` in the panel, `whale plugin logs` and
+  `whale plugin check` is the same position in your source (`whale plugin logs` leaves out Whale's own
   runtime frames). A file that does not transpile reports `src/panel.tsx:4:7: Unexpected token`.
 - Relative imports resolve to exact files: `./todos` finds `todos.tsx`, `todos.ts`, `todos.jsx`,
   `todos.js`, then `todos/index.*`, and `./todos.js` finds `todos.ts` as TypeScript expects.
-- Only `orca`, `orca/*` and relative files can be imported. A bare package such as `react` fails with
+- Only `whale`, `whale/*` and relative files can be imported. A bare package such as `react` fails with
   an error naming the file and the import: copy the package's ESM files into the plugin and import
   them by relative path, or bundle (below).
 - Transpiling is syntax only: it never type-checks. Each source file is capped at 1 MiB and
-  2 s of transpiling, which runs off Orca's main thread.
+  2 s of transpiling, which runs off Whale's main thread.
 - TypeScript features that need type information to compile, such as `const enum` across files and
   `export =`, are not supported; `isolatedModules` in the generated tsconfig flags them.
 
-Types: `orca plugin types .` writes Orca's typings and a tsconfig to `.orca/types/` (`orca plugin
-dev load` refreshes them), and `.orca/` ignores itself in Git. Extend it:
+Types: `whale plugin types .` writes Whale's typings and a tsconfig to `.whale/types/` (`whale plugin
+dev load` refreshes them), and `.whale/` ignores itself in Git. Extend it:
 
 ```json
-{ "extends": "./.orca/types/tsconfig.json", "include": ["src"] }
+{ "extends": "./.whale/types/tsconfig.json", "include": ["src"] }
 ```
 
-Then `npx tsc -p .` type-checks. `orca plugin create <dir> --template components` scaffolds all of
+Then `npx tsc -p .` type-checks. `whale plugin create <dir> --template components` scaffolds all of
 this. [`examples/plugins/hello-tsx`](../../examples/plugins/hello-tsx) is a complete sample.
 
 ### Bundling instead
 
-A bundled `.js` entry still works, for example to use npm packages. `orca` is provided by Orca at
+A bundled `.js` entry still works, for example to use npm packages. `whale` is provided by Whale at
 runtime, so leave it out of the bundle:
 
 ```sh
-esbuild src/panel.tsx --bundle --format=esm --jsx=automatic --jsx-import-source=orca \
-  --external:orca --external:'orca/*' --outfile=dist/panel.js
+esbuild src/panel.tsx --bundle --format=esm --jsx=automatic --jsx-import-source=whale \
+  --external:whale --external:'whale/*' --outfile=dist/panel.js
 ```
 
-`/** @jsx h */` with `import { h, Fragment } from 'orca'` (classic `jsxFactory`) also works when you
+`/** @jsx h */` with `import { h, Fragment } from 'whale'` (classic `jsxFactory`) also works when you
 bundle. [`examples/plugins/hello-components`](../../examples/plugins/hello-components) has a build
 script.
 
 ## Testing
 
-`orca plugin test [dir]` runs the plugin's `*.test.ts(x)` files in plain Node, with no Orca window:
-Node's built-in runner (`node:test`), or the plugin's own vitest when it has one installed. `orca` and
-`orca/testing` resolve to the files this Orca ships, and the plugin's sources are transpiled and
-resolved exactly as Orca loads them, so a test runs the code Orca runs. The exit code is the runner's.
+`whale plugin test [dir]` runs the plugin's `*.test.ts(x)` files in plain Node, with no Whale window:
+Node's built-in runner (`node:test`), or the plugin's own vitest when it has one installed. `whale` and
+`whale/testing` resolve to the files this Whale ships, and the plugin's sources are transpiled and
+resolved exactly as Whale loads them, so a test runs the code Whale runs. The exit code is the runner's.
 
 ```tsx
-import { assert, mount, test } from 'orca/testing'
+import { assert, mount, test } from 'whale/testing'
 import * as panel from './panel'
 
 test('adds a task', async () => {
@@ -200,7 +200,7 @@ test('adds a task', async () => {
 })
 ```
 
-- `orca/testing` also exports Node's `test`, `describe`, `beforeEach`, `afterEach` and strict `assert`,
+- `whale/testing` also exports Node's `test`, `describe`, `beforeEach`, `afterEach` and strict `assert`,
   so tests type-check without `@types/node`. With vitest, use vitest's own `test` and `expect`.
 - `mount(module | Component, options)` boots the panel with the real runtime (persisted atoms, `setup`,
   then the first render) and resolves once it has drawn. Options: `host`, `theme`, `locale`,
@@ -215,18 +215,18 @@ test('adds a task', async () => {
   (Slider), on an element or a query. Tables take `sort(el, column)`, `selectRows(el, keys)`,
   `activateRow(el, key)` and `loadMore(el)`; Trees take `expand`/`collapse(el, key)`,
   `selectItem(el, key)` and `activateItem(el, key)`. Each act resolves once the panel has settled: its
-  renders, its host calls and its persisted writes. `valueOf(el)` is what Orca shows in a value control,
-  with the same edit protocol as Orca; `rowsOf(table)` and `expandedOf(tree)` read a Table's row order
+  renders, its host calls and its persisted writes. `valueOf(el)` is what Whale shows in a value control,
+  with the same edit protocol as Whale; `rowsOf(table)` and `expandedOf(tree)` read a Table's row order
   and a Tree's open items.
-- Finders see what Orca draws: the content of an unselected tab or a closed `Collapsible` is not
+- Finders see what Whale draws: the content of an unselected tab or a closed `Collapsible` is not
   there until a `select` or `toggle` shows it.
 - Inspect `tree()` (plain data for snapshots, handlers shown as `[handler]`), `errors` (what the panel
-  threw, with its stack, and renders Orca would refuse), `warnings` (props and components Orca would
+  threw, with its stack, and renders Whale would refuse), `warnings` (props and components Whale would
   drop) and `persisted` (`plugin`, `workspace`, and the plugin's `storage`). `emit(event, payload)`
   delivers `theme` or a workspace or agent event, `post(event, payload)` is the worker's
-  `orca.panels.post` (what `plugin.on` hears), and `setVisible`, `rerender` and `settled` drive the
+  `whale.panels.post` (what `plugin.on` hears), and `setVisible`, `rerender` and `settled` drive the
   rest; `unmount()` ends the run, running `setup` cleanup.
-- `mockHost({ capabilities, results })` stands in for Orca's host. It refuses what Orca refuses, with
+- `mockHost({ capabilities, results })` stands in for Whale's host. It refuses what Whale refuses, with
   the same error codes: a method panels cannot call, a capability the manifest does not declare
   (capabilities default to the manifest's), bad params, and `shell.openExternal` or `files.saveAs`
   without a press first (each `press` grants one). `results` maps a method to a value or to a function
@@ -235,23 +235,23 @@ test('adds a task', async () => {
 - The mock host keeps the plugin's storage, settings and secrets in memory (seed them with
   `mockHost({ storage, settings, secrets })`, read them with `host.data()`), so `storage`,
   `settings`, `secrets` and `persist: 'storage'` atoms work under `mount()`, and a write reaches
-  `onDidChange` as in Orca. `requests` stands in for the worker: each `plugin.request` name maps to
+  `onDidChange` as in Whale. `requests` stands in for the worker: each `plugin.request` name maps to
   its answer or a function of the input (which may throw `hostError(code)`); an unlisted name is
   `unknown_method`. Both follow your `PluginRequests` types.
-- `refusals` (on the mounted panel and on the host) lists every call Orca would refuse, as
+- `refusals` (on the mounted panel and on the host) lists every call Whale would refuse, as
   `{ method, code, message }`, even when the panel caught the error: a `.catch()` around a call
   that is missing its capability passes every other assertion, so assert `refusals` is empty.
 
 ### Testing a worker
 
-`mountWorker(module, { host, events, commands })` runs a worker's `main` the way Orca does: it calls
-the module's default-exported `activate(orca)` with a worker `orca` object backed by `mockHost`
+`mountWorker(module, { host, events, commands })` runs a worker's `main` the way Whale does: it calls
+the module's default-exported `activate(whale)` with a worker `whale` object backed by `mockHost`
 (worker methods and the manifest's capabilities). `.ts` and `.mts` mains, their relative imports
-and `node:` or package imports load as Orca's worker host loads them, and importing `orca` at run
-time fails with Orca's message (`orca/worker` is types only).
+and `node:` or package imports load as Whale's worker host loads them, and importing `whale` at run
+time fails with Whale's message (`whale/worker` is types only).
 
 ```ts
-import { assert, mountWorker, test } from 'orca/testing'
+import { assert, mountWorker, test } from 'whale/testing'
 import * as main from './worker'
 
 test('notifies when an agent is blocked', async () => {
@@ -269,31 +269,31 @@ test('notifies when an agent is blocked', async () => {
 ```
 
 - `emit(event, payload)` delivers an event only if `contributes.events` lists it (events default to
-  the manifest's), checks the payload against Orca's schema, and resolves once every handler and
+  the manifest's), checks the payload against Whale's schema, and resolves once every handler and
   host call has finished.
 - `command(id, args)` runs a registered command. Registering an id the manifest does not list fails
-  activation, as it stops the worker in Orca.
-- `logs` holds what the worker passed to `orca.log`; `refusals` and `host.calls` record host calls.
+  activation, as it stops the worker in Whale.
+- `logs` holds what the worker passed to `whale.log`; `refusals` and `host.calls` record host calls.
 - `deactivate()` runs the module's `deactivate` export and drops its handlers.
 - `request(name, input, { panel })` calls the handler the worker registered with
-  `orca.panels.handle(name, ...)`, as a panel's `plugin.request` reaches it (an unhandled name is
-  `unknown_method`); `posts` records `orca.panels.post` calls.
-- `orca.storage`, `settings` and `secrets` use the mock host's in-memory store, so seed them with
+  `whale.panels.handle(name, ...)`, as a panel's `plugin.request` reaches it (an unhandled name is
+  `unknown_method`); `posts` records `whale.panels.post` calls.
+- `whale.storage`, `settings` and `secrets` use the mock host's in-memory store, so seed them with
   `mockHost({ storage, settings, secrets })` and read them back with `host.data()`; a panel mounted
   on the same host sees the same data.
 
-`orca plugin check [dir]` validates the plugin like `orca plugin validate`, then renders every
+`whale plugin check [dir]` validates the plugin like `whale plugin validate`, then renders every
 components panel against `mockHost()` and reports what the panel threw (with `file:line`), layouts
-Orca would refuse, props it would drop, and host calls Orca would refuse (a warning even when the
+Whale would refuse, props it would drop, and host calls Whale would refuse (a warning even when the
 panel caught the error). Repeated identical issues are reported once. Each result says what the
 panel drew in a few lines (`summary`: headings, callouts, empty states, table and tree sizes, the
 selected tab, loading placeholders, danger or warning text and boxes), and `--json` adds the whole drawn
-`tree`, so a scenario can be read without opening Orca. When the plugin has a worker
+`tree`, so a scenario can be read without opening Whale. When the plugin has a worker
 (`main`), check mounts it on the same host first, so the panel's `plugin.request` reaches its
-`orca.panels.handle` handlers as in Orca; a worker that fails to activate is reported as an issue
+`whale.panels.handle` handlers as in Whale; a worker that fails to activate is reported as an issue
 named after its file. Both commands run the plugin's code on your machine with your full access,
-outside Orca's sandbox, so run them only on code you trust. They use the `node` on PATH when it is
-20.6 or newer (the first with `module.register`), else the Node built into Orca, so authors need no
+outside Whale's sandbox, so run them only on code you trust. They use the `node` on PATH when it is
+20.6 or newer (the first with `module.register`), else the Node built into Whale, so authors need no
 Node install.
 
 ### Check scenarios
@@ -303,7 +303,7 @@ the states that matter, put named scenarios beside the panel's entry (`src/panel
 `src/panel.tsx`); check renders the panel once per scenario and reports each under its name:
 
 ```ts
-import { defineCheck } from 'orca/testing'
+import { defineCheck } from 'whale/testing'
 
 export default defineCheck({
   empty: {},
@@ -336,8 +336,8 @@ export default defineCheck({
 A scenario takes everything `mockHost()` does (`results`, `requests`, `storage`, `settings`,
 `secrets`, `capabilities`), plus `persisted` and `theme` as `mount()` takes them and `events`,
 delivered in order after the first draw. `requests` stubs a request; any other name goes to the
-worker. The file is a plugin source like any other (it may import `orca/testing`) and is never
-loaded by Orca itself.
+worker. The file is a plugin source like any other (it may import `whale/testing`) and is never
+loaded by Whale itself.
 
 ## Catalog
 
@@ -369,9 +369,9 @@ vocabulary, `tone`: `neutral` `accent` `success` `warning` `danger`.
 `Button` and `IconButton` also take `tooltip` (since 1.4.247). A tooltip only names a control: an
 `IconButton`'s defaults to its `label`; on a `Button`, use it for a short hint its text leaves out.
 
-### Added in Orca 1.4.247 (`ui.catalog` 2)
+### Added in Whale 1.4.247 (`ui.catalog` 2)
 
-Check `ui.has('Table')` (or `ui.catalog >= 2`) when your `engines.orca` minimum is older; see
+Check `ui.has('Table')` (or `ui.catalog >= 2`) when your `engines.whale` minimum is older; see
 forward compatibility below. The same release ships catalog 3, which adds `RelativeTime` and relative
 Table cells (`ui.has('RelativeTime')`).
 
@@ -395,11 +395,11 @@ Table cells (`ui.has('RelativeTime')`).
 | `KeyValue`     | `items` (`{ label, value, tone?, code? }[]`, required), `label`                                                                                                                                                                                                                                                                                      | none       |
 | `Callout`      | `tone`, `title`, `icon`                                                                                                                                                                                                                                                                                                                              | any        |
 | `Skeleton`     | `shape` (`text` `block` `circle`), `lines` (1–10, for `text`), `label` (its screen-reader name; default "Loading")                                                                                                                                                                                                                                   | none       |
-| `RelativeTime` | `at` (required: ms since the epoch), `format` (`short` "5m ago", `long` "5 minutes ago", `duration` "5m"), `tone`, `muted`; Orca re-renders it as time passes, so the plugin never polls. Catalog 3; may sit inside `Text`                                                                                                                           | none       |
+| `RelativeTime` | `at` (required: ms since the epoch), `format` (`short` "5m ago", `long` "5 minutes ago", `duration` "5m"), `tone`, `muted`; Whale re-renders it as time passes, so the plugin never polls. Catalog 3; may sit inside `Text`                                                                                                                          | none       |
 
-### Added in Orca 1.4.248 (`ui.catalog` 4)
+### Added in Whale 1.4.248 (`ui.catalog` 4)
 
-Check `ui.has('Box')` (or `ui.catalog >= 4`) when your `engines.orca` minimum is older.
+Check `ui.has('Box')` (or `ui.catalog >= 4`) when your `engines.whale` minimum is older.
 
 | Component | Props                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Children |
 | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------- |
@@ -435,13 +435,13 @@ such as a hex colour, `'50px'` or `'120%'`, is dropped with a warning like any o
 default to `md`, a `Tree` to `none`.
 
 **Tables** draw only the rows in view, so thousands of rows stay cheap; rows scroll inside the table.
-Sorting is yours: `onSortChange({ column, direction })` reports a header click, and Orca draws `rows` in
+Sorting is yours: `onSortChange({ column, direction })` reports a header click, and Whale draws `rows` in
 the order you give. A click selects (Cmd/Ctrl-click and Shift-click extend a `multiple` selection, as
 do Space and Shift+arrows), `onSelectionChange({ keys })` reports it, and Enter or a double click calls
 `onRowAction({ key })`. Paging is pull-based: with `hasMore`, scrolling within ten rows of the end
-calls `onLoadMore()` once per length of `rows`; append the next page and Orca asks again when the
+calls `onLoadMore()` once per length of `rows`; append the next page and Whale asks again when the
 person nears the new end. Cells are strings, numbers, booleans (a check mark), `null`, or a relative
-time Orca keeps current: `{ type: 'relative', at, format? }` (see `RelativeTime`).
+time Whale keeps current: `{ type: 'relative', at, format? }` (see `RelativeTime`).
 
 In a narrow sidebar, give the main `auto` column a floor with `minWidth` (`xs` 4rem, `sm` 6rem, `md`
 9rem) and let secondary columns drop out with `hideBelow: 'sm'` (under 360px) or `'md'` (under
@@ -466,24 +466,24 @@ const sort = atom<TableSort>({ column: 'name', direction: 'asc' })
 
 **Trees** take their items as data. Up and Down move, Right expands (or moves to the first child), Left
 collapses (or moves to the parent), Home and End jump, Space selects and Enter calls `onAction({ key })`.
-Orca keeps which items are open (seeded by `defaultExpanded`) and reports each change as
+Whale keeps which items are open (seeded by `defaultExpanded`) and reports each change as
 `onToggle({ key, expanded })`; that record ends when the Tree unmounts (a tab switch), so to keep it,
 hold the open keys yourself and pass them as `expanded`. For lazy children, give an item `hasChildren` and no `children`: when it is
-expanded Orca shows a loading row until a render brings its `children`. Item keys are unique across the
+expanded Whale shows a loading row until a render brings its `children`. Item keys are unique across the
 whole tree.
 
-**Markdown** is GitHub-flavoured and runs through the same sanitizer as Orca's own Markdown. Links to
+**Markdown** is GitHub-flavoured and runs through the same sanitizer as Whale's own Markdown. Links to
 `https:`, `http:` and `mailto:` open in the OS browser like a `Link` with an `href` (the block must have
 been stationary for 500 ms; see User gestures); any other link is text. Images show only when their
 source is an image file in the plugin; anything else shows its alt text, so nothing is loaded from the
 network.
 
 **Images** come from the plugin's own folder (`assets/logo.png`): a static PNG, JPEG or WebP up to 8 MiB
-and 4096 pixels a side, read by Orca with the same containment checks as the plugin's other files and the
+and 4096 pixels a side, read by Whale with the same containment checks as the plugin's other files and the
 same header check as a manifest's images. A URL, an absolute path or `..` is refused; an image that
 cannot be shown draws a neutral placeholder.
 
-**CodeView** colours code with Orca's own highlighter, including languages a syntax plugin adds, when
+**CodeView** colours code with Whale's own highlighter, including languages a syntax plugin adds, when
 `language` names one; an unknown language stays plain.
 
 **Toasts** are a host call, not a component: `host.call('notifications.show', { title, body })` shows a
@@ -497,30 +497,30 @@ or act on.
 `play` `stop` `more` `filter` `branch` `file` `folder` `terminal` `agent` `link` `rocket` `database`; see
 `IconName` in the typings. Any other name shows a neutral fallback glyph.
 
-**Forward compatibility:** an unknown prop or enum value is dropped (Orca logs a warning once), and an
+**Forward compatibility:** an unknown prop or enum value is dropped (Whale logs a warning once), and an
 unknown component, or one missing a required prop, is drawn as a neutral placeholder, so a panel built for a
-newer Orca still shows the rest of its UI. Only structural problems (a `ListItem` outside a `List`, a
+newer Whale still shows the rest of its UI. Only structural problems (a `ListItem` outside a `List`, a
 `Stack` inside `Text`, duplicate keys, controls inside a pressable `ListItem`) and the limits below refuse a
 render.
 
-Import only the components your minimum supported Orca exports. `orca` is a real ES module, so a named
-import it lacks (`import { Carousel } from 'orca'` on an older Orca) is a link error: the whole panel
+Import only the components your minimum supported Whale exports. `whale` is a real ES module, so a named
+import it lacks (`import { Carousel } from 'whale'` on an older Whale) is a link error: the whole panel
 module fails to load, rather than getting `undefined`. For a component newer than your minimum, check
-`ui.has()` and create it by name with `h`; an Orca that does not know it draws the placeholder:
+`ui.has()` and create it by name with `h`; an Whale that does not know it draws the placeholder:
 
 ```tsx
-import { h, ui, Text } from 'orca'
+import { h, ui, Text } from 'whale'
 
 const gallery = ui.has('Carousel') ? (
   h('Carousel', { label: 'Shots' })
 ) : (
-  <Text muted>Update Orca to see the gallery.</Text>
+  <Text muted>Update Whale to see the gallery.</Text>
 )
 ```
 
 ## Inputs
 
-Orca owns what the person types, so a re-render never drops characters and Enter submits exactly what is on
+Whale owns what the person types, so a re-render never drops characters and Enter submits exactly what is on
 screen. `onChange(value)` reports each edit; `onSubmit(value)` fires on Enter.
 
 - `defaultValue` seeds an uncontrolled field.
@@ -548,7 +548,7 @@ of `Markdown` or `CodeView` text. Row, column and item keys must be unique.
 
 ## User gestures
 
-`host.call('shell.openExternal' | 'files.saveAs')` needs a user gesture, and only a press on Orca's own
+`host.call('shell.openExternal' | 'files.saveAs')` needs a user gesture, and only a press on Whale's own
 controls counts (the hidden module never has one of its own). A press on a `Button`, `IconButton`,
 `ListItem` or `Link` grants one call within 1 s, but only when that control has been stationary for 500 ms:
 the same place in the tree, the same label and target, and the same position on screen. Anything that
@@ -567,6 +567,6 @@ without granting a second gesture.
 
 The module runs in a hidden, sandboxed guest of the plugin's own partition, with the same isolation as frame
 panels: no network (requests outside the plugin's own files are cancelled), no Node, no popups, no DOM
-the person sees. It reaches Orca only through `host.call` (which `plugin`, `storage`, `settings` and
+the person sees. It reaches Whale only through `host.call` (which `plugin`, `storage`, `settings` and
 `secrets` use), `on`, and the UI it renders. Components panels need the desktop app: browser clients
-(`orca serve` in a web browser) show that instead of the panel.
+(`whale serve` in a web browser) show that instead of the panel.

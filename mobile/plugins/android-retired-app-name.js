@@ -1,9 +1,9 @@
 const { AndroidConfig, withStringsXml } = require('expo/config-plugins')
 
-// Why: the new app (dev.orca.app) installs next to this one, so the old GitHub app's launcher
+// Why: the new app (dev.whale.app) installs next to this one, so the old GitHub app's launcher
 // label says which icon the move screen's "Delete this app" step means. iOS keeps its name.
-const RETIRED_ANDROID_PACKAGE = 'com.stably.orca.mobile'
-const RETIRED_APP_LABEL = 'Orca (old)'
+const RETIRED_ANDROID_PACKAGE = 'com.stably.whale.mobile'
+const RETIRED_APP_LABEL = 'Whale (old)'
 
 module.exports = function withAndroidRetiredAppName(config) {
   if (config.android?.package !== RETIRED_ANDROID_PACKAGE) {

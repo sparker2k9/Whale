@@ -1,31 +1,31 @@
 ---
 title: Install and manage plugins
-description: Find Orca plugins, install a theme, add a plugin from Git or a local folder, review permissions, and manage updates or roll back a release.
+description: Find Whale plugins, install a theme, add a plugin from Git or a local folder, review permissions, and manage updates or roll back a release.
 ---
 
 import { ImagePlaceholder } from '@/components/docs/prose'
 
-Plugins can change how Orca looks, add syntax highlighting, or bring tools like a spreadsheet editor or a task panel into your workspace. Open **Settings → Plugins** to browse. If plugins are off, select **Turn on plugins**.
+Plugins can change how Whale looks, add syntax highlighting, or bring tools like a spreadsheet editor or a task panel into your workspace. Open **Settings → Plugins** to browse. If plugins are off, select **Turn on plugins**.
 
 <ImagePlaceholder
   src="/docs/plugins/browse.webp"
   width={2016}
   height={1220}
-  alt="Orca's Plugins page with search, install filters, and cards for Orca Midnight, Nord for Orca, and Orca OLED."
+  alt="Whale's Plugins page with search, install filters, and cards for Whale Midnight, Nord for Whale, and Whale OLED."
   caption="Search by name or select a category like Themes. Each card shows the publisher and an Install button."
 />
 
 ## Try an official theme
 
-1. Search for **Orca Midnight**. Select the card to see the theme previews and what the plugin adds.
-2. Check that the publisher is **stablyai** and the plugin is official. Select **Install**.
-3. Open **[Settings → Appearance](/docs/settings#appearance)** and choose **Orca Midnight** in the app theme picker. You can switch back to your previous theme there at any time.
+1. Search for **Whale Midnight**. Select the card to see the theme previews and what the plugin adds.
+2. Check that the publisher is **sparker2k9** and the plugin is official. Select **Install**.
+3. Open **[Settings → Appearance](/docs/settings#appearance)** and choose **Whale Midnight** in the app theme picker. You can switch back to your previous theme there at any time.
 
 For other plugins, check the plugin page to see where to use them. A syntax plugin takes effect when you open a matching file. A panel adds a new view to the sidebar.
 
 ## Install from a Git URL or folder
 
-If someone sent you a repository, check which file is at its root. A single plugin has `orca-plugin.json`. A repository with `orca-catalog.json` lists plugins you can [browse as a catalog](/docs/plugins/catalogs).
+If someone sent you a repository, check which file is at its root. A single plugin has `whale-plugin.json`. A repository with `whale-catalog.json` lists plugins you can [browse as a catalog](/docs/plugins/catalogs).
 
 ### From Git
 
@@ -44,19 +44,19 @@ If someone sent you a repository, check which file is at its root. A single plug
 
 ### From a folder
 
-Choose **Add plugin → From a folder…**, enter the path to the directory containing `orca-plugin.json`, and select **Install**. For a repository with several plugins, enter the individual plugin's folder.
+Choose **Add plugin → From a folder…**, enter the path to the directory containing `whale-plugin.json`, and select **Install**. For a repository with several plugins, enter the individual plugin's folder.
 
 If you're editing the plugin, use **⋯ → Development folders…** to load your working copy. See [Build a plugin and catalog](/docs/plugins/publish) for a starter project.
 
 ## Review plugin access
 
-Check the source and publisher before installing, especially for community plugins. A link from the [plugin directory](https://orca.dev/plugins) opens a plugin page in Orca. You still choose whether to install it.
+Check the source and publisher before installing, especially for community plugins. A link from the [plugin directory](https://whale.dev/plugins) opens a plugin page in Whale. You still choose whether to install it.
 
 | Plugin type                           | What to check                                                                                                         |
 | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | Themes, icons, syntaxes, translations | These supply data and run no plugin code.                                                                             |
 | Commands and shortcuts                | Review the actions they trigger and the keys they bind.                                                               |
-| Sandboxed panels and editors          | Check which Orca features the embedded interface can use.                                                             |
+| Sandboxed panels and editors          | Check which Whale features the embedded interface can use.                                                            |
 | Workers                               | A worker runs Node.js code with full access to your computer. Only approve one if you trust the publisher and source. |
 
 ## Manage installed plugins

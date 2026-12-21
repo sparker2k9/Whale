@@ -1,10 +1,10 @@
 {
-  "title": "The Orca Model",
+  "title": "The Whale Model",
   "defaultOpen": true,
   "pages": [
     "worktrees",
     "multi-repo-projects",
-    "orca-yaml",
+    "whale-yaml",
     "secrets-and-environment",
     "tabs-panes-splits",
     "agents-sessions",

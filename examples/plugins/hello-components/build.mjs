@@ -1,5 +1,5 @@
-// Bundles src/panel.tsx to dist/panel.js. `orca` is provided by Orca at runtime, so it stays external.
-// Run from an Orca checkout (`node examples/plugins/hello-components/build.mjs`) or with esbuild installed.
+// Bundles src/panel.tsx to dist/panel.js. `whale` is provided by Whale at runtime, so it stays external.
+// Run from an Whale checkout (`node examples/plugins/hello-components/build.mjs`) or with esbuild installed.
 import path from 'node:path'
 import { build } from 'esbuild'
 
@@ -11,8 +11,8 @@ await build({
   format: 'esm',
   target: 'es2022',
   jsx: 'automatic',
-  jsxImportSource: 'orca',
-  external: ['orca', 'orca/*'],
+  jsxImportSource: 'whale',
+  external: ['whale', 'whale/*'],
   legalComments: 'none',
   banner: { js: '// Built from src/panel.tsx by build.mjs.' }
 })

@@ -3,7 +3,7 @@ const { withAppBuildGradle } = require('expo/config-plugins')
 // Why: Expo SDK 58 modules still pull vulnerable transitive Gradle versions
 // (expo-document-picker -> commons-io:2.6, expo-file-system -> commons-io:1.4,
 // @expo/log-box -> gson:2.8.6). Constraints raise them only when present on the classpath.
-const MARKER = 'orca: dependency security constraints'
+const MARKER = 'whale: dependency security constraints'
 
 const DEPENDENCIES_OPEN = /^dependencies \{\n/m
 

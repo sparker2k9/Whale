@@ -1,0 +1,9 @@
+{
+  "platforms": ["ios", "android"],
+  "ios": {
+    "modules": ["WhaleMobileWebShellModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.whalemobilewebshell.WhaleMobileWebShellModule"]
+  }
+}

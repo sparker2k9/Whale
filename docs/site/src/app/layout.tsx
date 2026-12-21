@@ -3,14 +3,14 @@ import type { ReactNode } from 'react'
 import { RootProvider } from 'fumadocs-ui/provider/next'
 import './globals.css'
 
-const siteUrl = 'https://orca.dev'
+const siteUrl = 'https://whale.dev'
 
 export const metadata: Metadata = {
-  title: 'Orca Docs — Agent Development Environment Documentation',
+  title: 'Whale Docs — Agent Development Environment Documentation',
   description:
-    'Product documentation for Orca — the open-source Agent Development Environment (ADE) for running Claude Code, Codex, Gemini CLI, Cursor CLI, and other AI coding agents across isolated git worktrees.',
+    'Product documentation for Whale — the open-source Agent Development Environment (ADE) for running Claude Code, Codex, Gemini CLI, Cursor CLI, and other AI coding agents across isolated git worktrees.',
   metadataBase: new URL(siteUrl),
-  applicationName: 'Orca',
+  applicationName: 'Whale',
   authors: [{ name: 'Lovecast Inc. d/b/a Stably AI', url: 'https://stably.ai' }],
   creator: 'Lovecast Inc. d/b/a Stably AI',
   publisher: 'Lovecast Inc. d/b/a Stably AI',
@@ -23,26 +23,26 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: `${siteUrl}/docs`,
-    siteName: 'Orca',
-    title: 'Orca Docs',
+    siteName: 'Whale',
+    title: 'Whale Docs',
     description:
-      'Product documentation for Orca — the open-source Agent Development Environment (ADE) for AI coding agents.',
+      'Product documentation for Whale — the open-source Agent Development Environment (ADE) for AI coding agents.',
     images: [
       {
         url: '/docs/og',
         width: 1200,
         height: 630,
-        alt: 'Orca Docs'
+        alt: 'Whale Docs'
       }
     ]
   },
   twitter: {
     card: 'summary_large_image',
-    site: '@orca_build',
-    creator: '@orca_build',
-    title: 'Orca Docs',
+    site: '@whale_build',
+    creator: '@whale_build',
+    title: 'Whale Docs',
     description:
-      'Product documentation for Orca — the open-source Agent Development Environment (ADE) for AI coding agents.',
+      'Product documentation for Whale — the open-source Agent Development Environment (ADE) for AI coding agents.',
     images: ['/docs/og']
   },
   robots: {
