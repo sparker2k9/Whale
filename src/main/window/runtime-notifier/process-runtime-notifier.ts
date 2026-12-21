@@ -3,9 +3,9 @@ import type { WorktreeStartupLaunch } from '../../../shared/worktree/creation/la
 import type { RuntimeMobileSessionTabMove } from '../../../shared/remote-runtime/session-graph/runtime-session-contracts'
 import { MAIN_WINDOW_KEY } from '../../../shared/window-ownership/window-claims'
 import { OWNERSHIP_CREATED_ELSEWHERE_CHANNEL } from '../../../shared/window-ownership/window-ownership-contracts'
-import { ORCA_SIDEBAR_INPUTS_IS_MAIN } from '../../../shared/sidebar-list/feed/sidebar-inputs-switch'
+import { WHALE_SIDEBAR_INPUTS_IS_MAIN } from '../../../shared/sidebar-list/feed/sidebar-inputs-switch'
 import { runWorktreeChangeInvalidators } from '../../ipc/worktrees/listing/worktree-change-invalidators'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import type { ActivateWorktreeContext } from '../../runtime/client/events/runtime-notifier-contract'
 import {
   getRuntimeTrackedWindowSet,
@@ -26,10 +26,10 @@ import {
 
 export type { ProcessRuntimeNotifierState }
 
-const notifierStateByRuntime = new WeakMap<OrcaRuntimeService, ProcessRuntimeNotifierState>()
+const notifierStateByRuntime = new WeakMap<WhaleRuntimeService, ProcessRuntimeNotifierState>()
 
 export function ensureProcessRuntimeNotifier(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   trackedWindows: RuntimeTrackedWindowSet = getRuntimeTrackedWindowSet(runtime)
 ): ProcessRuntimeNotifierState {
   const existing = notifierStateByRuntime.get(runtime)
@@ -289,7 +289,7 @@ export function ensureProcessRuntimeNotifier(
     (event) => {
       if (event.type === 'linearLinkedIssueUpdated') {
         targets.sendToAllFull('linear:linkedIssueUpdated', event)
-      } else if (ORCA_SIDEBAR_INPUTS_IS_MAIN && event.type === 'sidebarInputsChanged') {
+      } else if (WHALE_SIDEBAR_INPUTS_IS_MAIN && event.type === 'sidebarInputsChanged') {
         targets.sendToAllFull('runtime:sidebarInputsChanged', event)
       }
     },
@@ -300,7 +300,7 @@ export function ensureProcessRuntimeNotifier(
 }
 
 /** Clear the runtime notifier when all tracked full windows have closed. */
-export function clearProcessRuntimeNotifier(runtime: OrcaRuntimeService): void {
+export function clearProcessRuntimeNotifier(runtime: WhaleRuntimeService): void {
   const existing = notifierStateByRuntime.get(runtime)
   if (!existing) {
     return

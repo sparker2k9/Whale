@@ -7,7 +7,7 @@ const { loadWindowsNativeRegistry, runProcess } = vi.hoisted(() => ({
 }))
 
 vi.mock('./windows-native-registry', () => ({ loadWindowsNativeRegistry }))
-vi.mock('@orca/process-host', () => ({ runProcess }))
+vi.mock('@whale/process-host', () => ({ runProcess }))
 
 const originalPlatform = process.platform
 const oemcp936 = {
@@ -23,7 +23,7 @@ beforeEach(() => {
   resetRegExeOutputDecodingForTests()
   // Server slots and the relay ship without the registry addon.
   loadWindowsNativeRegistry.mockImplementation(() => {
-    throw new Error("Cannot find module '@orca/windows-registry'")
+    throw new Error("Cannot find module '@whale/windows-registry'")
   })
   runProcess.mockReset()
 })

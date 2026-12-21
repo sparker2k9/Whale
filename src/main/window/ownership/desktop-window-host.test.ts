@@ -238,7 +238,7 @@ function createFakeCore() {
   return { core, closedKeys, unregisteredKeys, crashedEvents, lateHeldInputs, snapshot, otherTabs }
 }
 
-describe('createDesktopWindowHost without OrcaRuntimeService', () => {
+describe('createDesktopWindowHost without WhaleRuntimeService', () => {
   beforeEach(() => {
     resetAppWindowRegistryForTests()
     harness.ipcHandlers.clear()
@@ -283,7 +283,7 @@ describe('createDesktopWindowHost without OrcaRuntimeService', () => {
       expect(opened).toBe(true)
       expect(host.windows.isLive('win-sec-1')).toBe(true)
       expect(host.windows.listRegisteredWindowKeys()).toEqual([MAIN_WINDOW_KEY, 'win-sec-1'])
-      expect(harness.openedWindows.get('win-sec-1')?.title).toBe('Override Title — Orca')
+      expect(harness.openedWindows.get('win-sec-1')?.title).toBe('Override Title — Whale')
 
       const secWin = harness.openedWindows.get('win-sec-1')!.window
       const fakeEvent = asIpcInvokeEvent(mainWin.webContents)

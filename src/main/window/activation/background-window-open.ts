@@ -1,4 +1,4 @@
-// Registered by the desktop main process; orcad has no window to open and leaves it unset.
+// Registered by the desktop main process; whaled has no window to open and leaves it unset.
 let openWindowInBackground: (() => void) | null = null
 let openMobilePairingUi: ((environmentId?: string) => boolean) | null = null
 let pendingOpenMobilePairing: { webContentsId: number; environmentId?: string } | null = null
@@ -28,7 +28,7 @@ export function dispatchMobilePairingUiOpen(
     return false
   }
   pendingOpenMobilePairing = { webContentsId: win.webContents.id, environmentId }
-  if (!process.env.ORCA_BACKGROUND_LAUNCH) {
+  if (!process.env.WHALE_BACKGROUND_LAUNCH) {
     focusWindow()
   }
   if (!win.webContents.isLoadingMainFrame()) {
@@ -48,7 +48,7 @@ export function consumePendingOpenMobilePairing(
   return { environmentId: pending.environmentId }
 }
 
-/** Shows Orca's window without taking the foreground; false when this host has no desktop. */
+/** Shows Whale's window without taking the foreground; false when this host has no desktop. */
 export function requestBackgroundWindowOpen(): boolean {
   if (!openWindowInBackground) {
     return false

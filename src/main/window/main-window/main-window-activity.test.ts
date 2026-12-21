@@ -69,9 +69,9 @@ function createFakeActivityWindow(opts?: {
 
 describe('main-window-activity per-window first-show tracking', () => {
   beforeEach(() => {
-    vi.stubEnv('ORCA_BACKGROUND_LAUNCH', '')
-    vi.stubEnv('ORCA_ORCAD_SIDECAR', '')
-    vi.stubEnv('ORCA_E2E_HEADLESS', '')
+    vi.stubEnv('WHALE_BACKGROUND_LAUNCH', '')
+    vi.stubEnv('WHALE_WHALED_SIDECAR', '')
+    vi.stubEnv('WHALE_E2E_HEADLESS', '')
     vi.resetModules()
     handlers.clear()
     fromWebContents.mockReset()
@@ -82,7 +82,7 @@ describe('main-window-activity per-window first-show tracking', () => {
   })
 
   it('keeps windowless renderers live without focus until native visibility takes over', async () => {
-    vi.stubEnv('ORCA_BACKGROUND_LAUNCH', '1')
+    vi.stubEnv('WHALE_BACKGROUND_LAUNCH', '1')
     const { attachWindowActivityRelay } = await import('./main-window-activity')
     const win = createFakeActivityWindow({ visible: false })
     attachWindowActivityRelay(win, false)

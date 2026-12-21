@@ -26,7 +26,7 @@ const { snapshots, disconnected, relayed, direct, failCommit, answer } = vi.hois
         method === 'clipboard.startImageUpload'
           ? { uploadId: 'u1' }
           : method === 'clipboard.commitImageUpload'
-            ? '/tmp/orca-paste.png'
+            ? '/tmp/whale-paste.png'
             : {}
       return { id: 'r', ok: true, result, _meta: meta }
     }
@@ -127,7 +127,7 @@ describe('an image pasted into a terminal on a WSL host relayed through a paired
         idle: true
       }
     ])
-    await expect(paste()).resolves.toBe('/tmp/orca-paste.png')
+    await expect(paste()).resolves.toBe('/tmp/whale-paste.png')
     expect(relayed.map(({ method }) => method)).toEqual([
       'clipboard.startImageUpload',
       'clipboard.appendImageUploadChunk',

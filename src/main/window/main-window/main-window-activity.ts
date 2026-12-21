@@ -1,6 +1,6 @@
 import { BrowserWindow, ipcMain } from 'electron'
 import {
-  isOrcadSidecarLaunch,
+  isWhaledSidecarLaunch,
   isWindowlessLaunch
 } from '../activation/foreground-activation-policy'
 
@@ -48,7 +48,7 @@ function isWindowShown(window: ActivityWindow): boolean {
   // Windowless automation drives a live renderer off screen until the first native show.
   return hasWindowBeenShown(window)
     ? window.isVisible()
-    : isWindowlessLaunch() && !isOrcadSidecarLaunch()
+    : isWindowlessLaunch() && !isWhaledSidecarLaunch()
 }
 
 function resolveSenderWindow(

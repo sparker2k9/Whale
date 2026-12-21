@@ -13,9 +13,9 @@ export function createOrFocusWorkspaceSpaceWindow(
   return openAppWindow({
     kind: 'space',
     html: 'space.html',
-    partition: 'orca-workspace-space-window',
+    partition: 'whale-workspace-space-window',
     restore: 'none',
-    title: () => translateMain('native.dialog.spaceTitle', 'Orca Space Beta'),
+    title: () => translateMain('native.dialog.spaceTitle', 'Whale Space Beta'),
     size: { width: 1180, height: 820, minWidth: 700, minHeight: 520 },
     nativeSettings,
     getKeybindings,

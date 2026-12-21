@@ -3,7 +3,7 @@ import Module, { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { readWindowsManagedPolicy } from '../orca-profiles/managed-policy/managed-policy-reader'
+import { readWindowsManagedPolicy } from '../whale-profiles/managed-policy/managed-policy-reader'
 import {
   loadWindowsNativeRegistry,
   type WindowsNativeRegistryModule
@@ -82,12 +82,12 @@ afterEach(() => {
 })
 
 function loadRegistryPackageWithSeededAddon(addonExports: unknown): WindowsNativeRegistryModule {
-  const packageDir = mkdtempSync(join(tmpdir(), 'orca-win-reg-contract-'))
+  const packageDir = mkdtempSync(join(tmpdir(), 'whale-win-reg-contract-'))
   tempDirs.push(packageDir)
   copyFileSync(join(repoRoot, 'native/windows-registry/index.js'), join(packageDir, 'index.js'))
   const addonDir = join(packageDir, 'build', 'Release')
   mkdirSync(addonDir, { recursive: true })
-  const addonPath = join(addonDir, 'orca_windows_registry.node')
+  const addonPath = join(addonDir, 'whale_windows_registry.node')
   writeFileSync(addonPath, '')
   const resolvedAddonPath = nodeRequire.resolve(addonPath)
   const resolvedIndexPath = nodeRequire.resolve(join(packageDir, 'index.js'))
@@ -99,7 +99,7 @@ function loadRegistryPackageWithSeededAddon(addonExports: unknown): WindowsNativ
   nodeRequire.cache[resolvedAddonPath] = seededModule
   const loaded: unknown = nodeRequire(resolvedIndexPath)
   if (!isWindowsNativeRegistryModule(loaded)) {
-    throw new Error('Loaded @orca/windows-registry package does not match expected module shape')
+    throw new Error('Loaded @whale/windows-registry package does not match expected module shape')
   }
   return loaded
 }
@@ -108,7 +108,7 @@ describe('windows native registry addon error contract', () => {
   it.runIf(builtRegistry.status !== 'skip')('returns null only for an absent key', () => {
     const registry = requireBuiltRegistry()
     expect(
-      registry.getRegistryKey(registry.HK.LM, 'SOFTWARE\\OrcaAbsentKeyForContractTest\\Nope')
+      registry.getRegistryKey(registry.HK.LM, 'SOFTWARE\\WhaleAbsentKeyForContractTest\\Nope')
     ).toBeNull()
   })
 
@@ -131,7 +131,7 @@ describe('windows native registry addon error contract', () => {
     }
 
     expect(() => staleRegistry.getRegistryKey(staleRegistry.HK.LM, 'SECURITY')).toThrow(
-      /Stale @orca\/windows-registry native addon/
+      /Stale @whale\/windows-registry native addon/
     )
     // Repeat call must still fail closed (stale binary must never be cached).
     const policy = await readWindowsManagedPolicy(undefined, regExeBlocked, (path) =>
@@ -165,11 +165,11 @@ describe('windows native registry addon error contract', () => {
       await import('../../../config/scripts/native-build/windows/windows-pe-image-fixture.mjs')
 
     const makePackageWithBinary = (bytes: Buffer): string => {
-      const packageDir = mkdtempSync(join(tmpdir(), 'orca-win-reg-bin-'))
+      const packageDir = mkdtempSync(join(tmpdir(), 'whale-win-reg-bin-'))
       tempDirs.push(packageDir)
       const releaseDir = join(packageDir, 'build', 'Release')
       mkdirSync(releaseDir, { recursive: true })
-      writeFileSync(join(releaseDir, 'orca_windows_registry.node'), bytes)
+      writeFileSync(join(releaseDir, 'whale_windows_registry.node'), bytes)
       return packageDir
     }
 
@@ -205,18 +205,18 @@ describe('windows native registry addon error contract', () => {
       assertWindowsRegistryAddonBinary({ packageDir: preFailClosedDir, platform: 'linux' })
     ).not.toThrow()
 
-    const resourcesDir = mkdtempSync(join(tmpdir(), 'orca-win-reg-pkg-'))
+    const resourcesDir = mkdtempSync(join(tmpdir(), 'whale-win-reg-pkg-'))
     tempDirs.push(resourcesDir)
     const packagedReleaseDir = join(
       resourcesDir,
       'node_modules',
-      '@orca',
+      '@whale',
       'windows-registry',
       'build',
       'Release'
     )
     mkdirSync(packagedReleaseDir, { recursive: true })
-    writeFileSync(join(packagedReleaseDir, 'orca_windows_registry.node'), validX64Bytes)
+    writeFileSync(join(packagedReleaseDir, 'whale_windows_registry.node'), validX64Bytes)
     expect(() => assertPackagedWindowsRegistryAddon(resourcesDir, 1)).not.toThrow()
     expect(() => assertPackagedWindowsRegistryAddon(resourcesDir, 3)).toThrow(
       /expected win32-arm64/

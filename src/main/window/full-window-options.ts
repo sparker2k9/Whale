@@ -13,7 +13,7 @@ import {
   type PreloadWindowKind
 } from '../../shared/window-ownership/window-identity-arguments'
 import { getBrowserClientHostId } from '../browser/client-hosts/lifecycle/browser-client-host-id'
-import { isSignInRequiredByManagedPolicy } from '../orca-profiles/managed-policy/managed-policy-state'
+import { isSignInRequiredByManagedPolicy } from '../whale-profiles/managed-policy/managed-policy-state'
 import {
   TITLEBAR_CSS_CENTER,
   TRAFFIC_LIGHT_RADIUS,
@@ -60,8 +60,8 @@ export function fullWindowPreloadArguments(
     formatBrowserClientHostIdArgument(getBrowserClientHostId()),
     formatWindowKeyArgument(windowKey),
     formatWindowKindArgument(kind),
-    ...(isSignInRequiredByManagedPolicy() ? ['--orca-managed-device'] : []),
-    ...(hasNativeTitleBarOverlay ? ['--orca-title-bar-overlay'] : []),
+    ...(isSignInRequiredByManagedPolicy() ? ['--whale-managed-device'] : []),
+    ...(hasNativeTitleBarOverlay ? ['--whale-title-bar-overlay'] : []),
     ...(windowMaterial === 'off' ? [] : [formatWindowMaterialArgument(windowMaterial)]),
     ...(pumpHiddenFrames ? [formatHiddenWindowFramePumpArgument()] : []),
     ...sharedPreloadWindowArguments()

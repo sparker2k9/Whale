@@ -56,7 +56,7 @@ describe.runIf(process.platform === 'win32')('windows-process-tree command line 
   })
 
   it('recovers command lines byte-for-byte, quoting and trailing spaces included', async () => {
-    const marker = `orca-cmdline-${Date.now()}`
+    const marker = `whale-cmdline-${Date.now()}`
     // Quotes and trailing whitespace are exactly what a re-quoting bug eats.
     const child = spawn(process.execPath, ['-e', 'setTimeout(() => {}, 20000)', `"${marker}"  `], {
       windowsHide: true,
@@ -88,7 +88,7 @@ describe.runIf(process.platform === 'win32')('windows-process-tree command line 
   })
 
   // #57697: creation times come from the system snapshot, so a non-elevated
-  // Orca can prove a pid reused by a service account replaced.
+  // Whale can prove a pid reused by a service account replaced.
   it('reads creation times for every process, equal to the per-pid getter', async () => {
     const child = spawn(process.execPath, ['-e', 'setTimeout(() => {}, 20000)'], {
       windowsHide: true,

@@ -8,11 +8,11 @@ import { app, BrowserWindow, nativeImage } from 'electron'
 import classicIcon from '../../../../resources/icon.png?asset'
 import classicDevIcon from '../../../../resources/icon-dev.png?asset'
 import classicDevMacIcon from '../../../../resources/icon-dev-mac.png?asset'
-import watercolorIcon from '../../../../resources/app-icons/orca-watercolor.png?asset'
-import watercolorMacIcon from '../../../../resources/app-icons/orca-watercolor-mac.png?asset'
-import watercolorMacDockIcon from '../../../../resources/app-icons/orca-watercolor-mac.png?asset&asarUnpack'
-import blueIcon from '../../../../resources/app-icons/orca-blue.png?asset'
-import blueMacDockIcon from '../../../../resources/app-icons/orca-blue.png?asset&asarUnpack'
+import watercolorIcon from '../../../../resources/app-icons/whale-watercolor.png?asset'
+import watercolorMacIcon from '../../../../resources/app-icons/whale-watercolor-mac.png?asset'
+import watercolorMacDockIcon from '../../../../resources/app-icons/whale-watercolor-mac.png?asset&asarUnpack'
+import blueIcon from '../../../../resources/app-icons/whale-blue.png?asset'
+import blueMacDockIcon from '../../../../resources/app-icons/whale-blue.png?asset&asarUnpack'
 import {
   CUSTOM_APP_ICON_ID,
   normalizeAppIconId,
@@ -38,7 +38,7 @@ const MAC_DOCK_ICON_PATHS = {
 type ExecFile = (
   file: string,
   args: string[],
-  optionsOrCallback: ExecFileOptions | ((error: Error | null) => void),
+  optionsWhalellback: ExecFileOptions | ((error: Error | null) => void),
   callback?: (error: Error | null) => void
 ) => unknown
 
@@ -54,30 +54,30 @@ type PersistMacDockIconOptions = {
 const MAC_DOCK_ICON_SCRIPT = [
   'use framework "AppKit"',
   'use scripting additions',
-  'set appPath to system attribute "ORCA_APP_BUNDLE_PATH"',
-  'set iconPath to system attribute "ORCA_APP_ICON_PATH"',
+  'set appPath to system attribute "WHALE_APP_BUNDLE_PATH"',
+  'set iconPath to system attribute "WHALE_APP_ICON_PATH"',
   "set image to current application's NSImage's alloc()'s initWithContentsOfFile:iconPath",
-  'if image is missing value then error "Orca app icon image could not be loaded"',
+  'if image is missing value then error "Whale app icon image could not be loaded"',
   "set ok to current application's NSWorkspace's sharedWorkspace()'s setIcon:image forFile:appPath options:0",
-  'if ok is false then error "Orca app icon could not be persisted"'
+  'if ok is false then error "Whale app icon could not be persisted"'
 ]
 
 const MAC_DOCK_ICON_CLEAR_SCRIPT = [
   'use framework "AppKit"',
   'use scripting additions',
-  'set appPath to system attribute "ORCA_APP_BUNDLE_PATH"',
+  'set appPath to system attribute "WHALE_APP_BUNDLE_PATH"',
   "set ok to current application's NSWorkspace's sharedWorkspace()'s setIcon:(missing value) forFile:appPath options:0",
-  'if ok is false then error "Orca app icon could not be cleared"'
+  'if ok is false then error "Whale app icon could not be cleared"'
 ]
 
 const MAC_DOCK_ICON_COMMAND_TIMEOUT_MS = 10_000
 const MAC_DOCK_ICON_COMMAND_FALLBACK_MS = 1_000
 
-const defaultExecFile: ExecFile = (file, args, optionsOrCallback, callback) => {
-  if (typeof optionsOrCallback === 'function') {
-    return execFileChildProcess(file, args, optionsOrCallback)
+const defaultExecFile: ExecFile = (file, args, optionsWhalellback, callback) => {
+  if (typeof optionsWhalellback === 'function') {
+    return execFileChildProcess(file, args, optionsWhalellback)
   }
-  return execFileChildProcess(file, args, optionsOrCallback, callback ?? (() => {}))
+  return execFileChildProcess(file, args, optionsWhalellback, callback ?? (() => {}))
 }
 
 let macDockIconPersistenceGeneration = 0
@@ -129,8 +129,8 @@ function runMacCustomIconCommand(
     options: {
       env: {
         ...process.env,
-        ORCA_APP_BUNDLE_PATH: appBundlePath,
-        ORCA_APP_ICON_PATH: iconPath
+        WHALE_APP_BUNDLE_PATH: appBundlePath,
+        WHALE_APP_ICON_PATH: iconPath
       }
     },
     timeoutWarning: '[app-icon] timed out persisting macOS dock icon'
@@ -258,7 +258,7 @@ function clearMacCustomIconMetadata(execFile: ExecFile, appBundlePath: string): 
       options: {
         env: {
           ...process.env,
-          ORCA_APP_BUNDLE_PATH: appBundlePath
+          WHALE_APP_BUNDLE_PATH: appBundlePath
         }
       },
       timeoutWarning: '[app-icon] timed out clearing macOS dock icon'

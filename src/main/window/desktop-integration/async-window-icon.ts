@@ -3,9 +3,9 @@ import { app, type BrowserWindow } from 'electron'
 import classicIcon from '../../../../resources/icon.png?asset'
 import classicDevIcon from '../../../../resources/icon-dev.png?asset'
 import classicDevMacIcon from '../../../../resources/icon-dev-mac.png?asset'
-import watercolorIcon from '../../../../resources/app-icons/orca-watercolor.png?asset'
-import watercolorMacIcon from '../../../../resources/app-icons/orca-watercolor-mac.png?asset'
-import blueIcon from '../../../../resources/app-icons/orca-blue.png?asset'
+import watercolorIcon from '../../../../resources/app-icons/whale-watercolor.png?asset'
+import watercolorMacIcon from '../../../../resources/app-icons/whale-watercolor-mac.png?asset'
+import blueIcon from '../../../../resources/app-icons/whale-blue.png?asset'
 import {
   CUSTOM_APP_ICON_ID,
   normalizeAppIconId,

@@ -2,8 +2,8 @@ import { win32 } from 'node:path'
 import {
   isBareWindowsExecutable,
   resolveWindowsPathExecutableIfPresent
-} from '@orca/process-host/windows-path-executable'
-import { windowsSystemRoot } from '@orca/process-host/windows-system-binary'
+} from '@whale/process-host/windows-path-executable'
+import { windowsSystemRoot } from '@whale/process-host/windows-system-binary'
 
 /** Absolute path because service-launched Electron can omit System32 from PATH.
  * Blank or relative roots would resolve System32 binaries against the cwd. */

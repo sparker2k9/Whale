@@ -7,7 +7,7 @@ import {
   type MainHeldPtyInputSegment
 } from '../../ipc/pty/delivery/pty-window-holder'
 import { scheduleRebuildAppMenu } from '../../menu/app-menu-rebuild-scheduler'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { appWindowByKey } from '../app-window-registry'
 import { ownerWindow } from '../app-window-routing'
 import { setWorkspaceOwnerWindowResolver } from '../workspace-window-owner'
@@ -17,7 +17,7 @@ import { createInProcessDesktopWindowOwnershipCore } from './desktop-window-owne
 import { installDesktopWindowRehydrationLifecycle } from './desktop-window-rehydration-lifecycle'
 
 export type DesktopWindowOwnershipAdapterDeps = {
-  readonly runtime: OrcaRuntimeService
+  readonly runtime: WhaleRuntimeService
   readonly nativeSettings: NativeSettingsProjection | null
   readonly isQuitting: () => boolean
   readonly onQuitAborted?: () => void

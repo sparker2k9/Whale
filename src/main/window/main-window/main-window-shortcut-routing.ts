@@ -64,7 +64,7 @@ export function installMainWindowShortcutRouting(args: {
     }
     if (
       focusedShortcutContext.context === 'terminal' &&
-      focusedShortcutContext.terminalShortcutPolicy === 'orca-first' &&
+      focusedShortcutContext.terminalShortcutPolicy === 'whale-first' &&
       windowShortcutActionCapturesTerminal(action)
     ) {
       mainWindow.webContents.send('ui:terminalShortcutCaptured', {
@@ -107,7 +107,7 @@ export function installMainWindowShortcutRouting(args: {
     }
 
     if (isMacAppPasteInput(input)) {
-      // Chat/terminal panes are not native editable controls; route Cmd+V through Orca paste ownership.
+      // Chat/terminal panes are not native editable controls; route Cmd+V through Whale paste ownership.
       event.preventDefault()
       sendAppMenuPasteRequest(mainWindow.webContents)
       return

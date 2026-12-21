@@ -1,6 +1,6 @@
 import {
   DNS_PREFETCH_DISABLED_ARGUMENT,
-  ORCA_BROWSER_GUEST_WEB_PREFERENCES
+  WHALE_BROWSER_GUEST_WEB_PREFERENCES
 } from '../../../shared/browser/guest-lifecycle/browser-guest-web-preferences'
 
 // Derived by Electron from the embedder (zoom follows the host window); everything else is pinned.
@@ -20,7 +20,7 @@ export function hardenPluginFrameGuestPreferences(
   }
   // Why not a typed field: Electron derives it from `allowpopups` before this event.
   Object.assign(webPreferences, { disablePopups: true })
-  Object.assign(webPreferences, ORCA_BROWSER_GUEST_WEB_PREFERENCES, {
+  Object.assign(webPreferences, WHALE_BROWSER_GUEST_WEB_PREFERENCES, {
     partition,
     preload,
     additionalArguments: [DNS_PREFETCH_DISABLED_ARGUMENT],
@@ -36,7 +36,7 @@ export function hardenPluginFrameGuestPreferences(
     plugins: false,
     navigateOnDragDrop: false,
     spellcheck: false,
-    // Plugins have Orca's own UI for prompts; alert/confirm would block the guest silently.
+    // Plugins have Whale's own UI for prompts; alert/confirm would block the guest silently.
     disableDialogs: true,
     enableBlinkFeatures: '',
     disableBlinkFeatures: ''

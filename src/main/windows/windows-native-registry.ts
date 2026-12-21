@@ -1,10 +1,10 @@
 import { basename, dirname, isAbsolute, join, relative, sep } from 'node:path'
-import { ORCAD_WINDOWS_REGISTRY_FILENAME } from '../../shared/remote-runtime/orcad-distribution/orcad-artifacts'
+import { WHALED_WINDOWS_REGISTRY_FILENAME } from '../../shared/remote-runtime/whaled-distribution/whaled-artifacts'
 import { isBunCompiledExecutable } from '../../shared/runtime/bun-compiled-executable'
 import {
   installSiblingDir,
   installSiblingRequire,
-  ORCA_APP_RESOURCES_PATH_ENV
+  WHALE_APP_RESOURCES_PATH_ENV
 } from '../../shared/runtime/install-sibling-require'
 
 export type WindowsNativeRegistryValue = {
@@ -37,15 +37,15 @@ type RawWindowsRegistryBinding = {
   getKey?: (root: number, path: string) => (WindowsNativeRegistryValue & { name: string })[] | null
 }
 
-/** The package's own wrapper, for the raw binding an orcad slot stages beside its entry. */
+/** The package's own wrapper, for the raw binding an whaled slot stages beside its entry. */
 export function wrapStagedWindowsRegistry(
   raw: RawWindowsRegistryBinding
 ): WindowsNativeRegistryModule {
   const getKey = raw.getKey
   if (typeof getKey !== 'function' || raw.contractVersion !== WINDOWS_REGISTRY_CONTRACT_VERSION) {
     // A stale binding returns null for unreadable keys, which readers would take as absent.
-    throw Object.assign(new Error(`Stale staged ${ORCAD_WINDOWS_REGISTRY_FILENAME}: rebuild it`), {
-      code: 'ERR_ORCA_STALE_NATIVE_ADDON'
+    throw Object.assign(new Error(`Stale staged ${WHALED_WINDOWS_REGISTRY_FILENAME}: rebuild it`), {
+      code: 'ERR_WHALE_STALE_NATIVE_ADDON'
     })
   }
   return {
@@ -74,8 +74,8 @@ function isModuleNotFound(error: unknown): boolean {
 function loadStagedWindowsRegistry(): WindowsNativeRegistryModule | null {
   if (staged === undefined) {
     try {
-      // An orcad slot ships the binding beside its entry, and no node_modules/@orca package.
-      const path = join(installSiblingDir(__dirname), ORCAD_WINDOWS_REGISTRY_FILENAME)
+      // An whaled slot ships the binding beside its entry, and no node_modules/@whale package.
+      const path = join(installSiblingDir(__dirname), WHALED_WINDOWS_REGISTRY_FILENAME)
       staged = { registry: wrapStagedWindowsRegistry(requireFromMain(path)) }
     } catch (error) {
       staged = isModuleNotFound(error) ? { registry: null } : { error }
@@ -109,12 +109,12 @@ export function windowsRegistryAppRoots(
 }
 
 function appResourcesPathFromEnv(): string | undefined {
-  const resources = process.env[ORCA_APP_RESOURCES_PATH_ENV]?.trim()
+  const resources = process.env[WHALE_APP_RESOURCES_PATH_ENV]?.trim()
   return resources && isAbsolute(resources) ? resources : undefined
 }
 
 function appRoots(): string[] {
-  // Electron only, so not on Node's Process type; desktop Bun AOT passes ORCA_APP_RESOURCES_PATH.
+  // Electron only, so not on Node's Process type; desktop Bun AOT passes WHALE_APP_RESOURCES_PATH.
   const resources =
     'resourcesPath' in process && typeof process.resourcesPath === 'string'
       ? process.resourcesPath
@@ -136,7 +136,7 @@ export function trustedWindowsRegistryPackagePath(
       return resolved
     }
   }
-  throw new Error(`refusing @orca/windows-registry outside the app: ${resolved}`)
+  throw new Error(`refusing @whale/windows-registry outside the app: ${resolved}`)
 }
 
 let packaged: WindowsNativeRegistryModule | undefined
@@ -146,18 +146,18 @@ export function loadWindowsNativeRegistry(): WindowsNativeRegistryModule {
   if (registry) {
     return registry
   }
-  // Orcad slots always ship the raw binding beside the binary; desktop Bun AOT passes
-  // ORCA_APP_RESOURCES_PATH so packaged @orca/windows-registry stays pinned inside the app.
+  // Whaled slots always ship the raw binding beside the binary; desktop Bun AOT passes
+  // WHALE_APP_RESOURCES_PATH so packaged @whale/windows-registry stays pinned inside the app.
   if (
-    process.env.ORCA_ORCAD_SLOT_BUNDLE === '1' ||
+    process.env.WHALE_WHALED_SLOT_BUNDLE === '1' ||
     (isBunCompiledExecutable() && !appResourcesPathFromEnv())
   ) {
-    throw new Error(`This orcad slot is missing ${ORCAD_WINDOWS_REGISTRY_FILENAME}; reinstall it`)
+    throw new Error(`This whaled slot is missing ${WHALED_WINDOWS_REGISTRY_FILENAME}; reinstall it`)
   }
   // Non-Windows installs omit this optional dependency; resolve it only when called.
   if (!packaged) {
     const path = trustedWindowsRegistryPackagePath(
-      requireFromMain.resolve('@orca/windows-registry'),
+      requireFromMain.resolve('@whale/windows-registry'),
       appRoots()
     )
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the package's index.d.ts is this shape.

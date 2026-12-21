@@ -1,6 +1,6 @@
 import { ipcMain, type BrowserWindow } from 'electron'
 import type { AgentListVerdictUpdate } from '../../shared/agent-status/presentation/agent-list-status'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { addFanoutListener } from '../runtime/events/event-listener-fanout'
 import { registerSleepingMailAvailability } from './renderer-relays/sleeping-mail-window-relay'
 import {
@@ -15,7 +15,7 @@ let activeRuntimeNotifierToken: number | null = null
 
 export function registerRuntimeWindowLifecycle(
   mainWindow: BrowserWindow,
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
 ): void {
   const notifierToken = ++runtimeNotifierTokenCounter
   activeRuntimeNotifierToken = notifierToken

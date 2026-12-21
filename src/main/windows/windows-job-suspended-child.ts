@@ -2,9 +2,9 @@ import type { ChildProcess } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { EventEmitter } from 'node:events'
 import { connect, type Socket } from 'node:net'
-import { resolveSpawn } from '@orca/process-host/spawn-resolution'
-import { quoteWindowsArgumentLikeLibuv } from '@orca/process-host/windows-command-line'
-import type { ProcessSpec } from '@orca/process-host/process-spec'
+import { resolveSpawn } from '@whale/process-host/spawn-resolution'
+import { quoteWindowsArgumentLikeLibuv } from '@whale/process-host/windows-command-line'
+import type { ProcessSpec } from '@whale/process-host/process-spec'
 import { detachInheritedReadable } from '../provider-process/provider-child'
 import type { WindowsJobObjectApi } from './windows-job-object'
 
@@ -31,7 +31,7 @@ export type SuspendedJobSpawn = {
   handleReleasedAtMs: () => number | null
 }
 
-// Variables libuv copies from Orca's own environment when a child's omits them.
+// Variables libuv copies from Whale's own environment when a child's omits them.
 const REQUIRED_ENV = [
   'HOMEDRIVE',
   'HOMEPATH',
@@ -238,7 +238,7 @@ export function spawnSuspendedChildInJob(
   job: unknown,
   spec: ProcessSpec,
   {
-    pipePrefix = `\\\\.\\pipe\\orca-agent-${process.pid}-${randomUUID()}`,
+    pipePrefix = `\\\\.\\pipe\\whale-agent-${process.pid}-${randomUUID()}`,
     requireNestedJob = false
   }: { pipePrefix?: string; requireNestedJob?: boolean } = {}
 ): SuspendedJobSpawn | null {

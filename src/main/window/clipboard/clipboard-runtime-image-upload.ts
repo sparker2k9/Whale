@@ -13,7 +13,7 @@ function sendClipboardUploadCall(
   runtimeEnvironmentId: string,
   method: string,
   params: unknown,
-  /** Cleanup nobody asked for: it must never wake a host Orca stopped idle. */
+  /** Cleanup nobody asked for: it must never wake a host Whale stopped idle. */
   background = false
 ): ReturnType<typeof callRuntimeEnvironment> {
   return (

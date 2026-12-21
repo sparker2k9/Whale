@@ -27,7 +27,7 @@ import {
   makeRepo,
   testState
 } from '../../persistence/persistence-test-harness'
-import { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { getWindowOwnershipReader } from '../../runtime/window-ownership/window-ownership-reader'
 import { createBackendCoreIpcHost } from '../../backend/backend-core-ipc-host'
 import { installBackendWindowHost } from '../../backend/backend-window-host'
@@ -222,7 +222,7 @@ function attachBackendPeer(args: {
   }
   const markQuitPendingSpy = vi.spyOn(store, 'markQuitPending')
   const resumeQuitSpy = vi.spyOn(store, 'resumeAfterQuitAborted')
-  const runtime = new OrcaRuntimeService(store)
+  const runtime = new WhaleRuntimeService(store)
   const existingFolders = new Set(
     args.existingFolderWorkspaces.map((k) => workspaceIdentityOf(LOCAL_EXECUTION_HOST_ID, k))
   )

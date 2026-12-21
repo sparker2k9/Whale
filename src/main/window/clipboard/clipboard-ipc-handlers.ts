@@ -8,7 +8,7 @@ import type { IpcHandleRegistrar } from '../../ipc/lazy-ipc-handle-group'
 import { randomUUID } from 'node:crypto'
 import { stat } from 'node:fs/promises'
 import { saveRequestedClipboardImage } from './clipboard-image-save-request'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { PATH_ACCESS_DENIED_MESSAGE } from '../../ipc/filesystem/access/filesystem-auth'
 import { isENOENT } from '../../filesystem/local-file-io/filesystem-path-containment'
 import {

@@ -24,7 +24,7 @@ function broadcastPopoutOpenChanged(open: boolean): void {
 }
 
 const dashboardTitle = (): string =>
-  translateMain('native.dialog.dashboardTitle', 'Orca Agent Dashboard')
+  translateMain('native.dialog.dashboardTitle', 'Whale Agent Dashboard')
 
 /** Reuse a native-framed companion window with the main preload and its own popout.html renderer. */
 export function createOrFocusDashboardPopout(
@@ -34,7 +34,7 @@ export function createOrFocusDashboardPopout(
   return openAppWindow({
     kind: 'dashboard',
     html: 'popout.html',
-    partition: 'orca-dashboard-popout',
+    partition: 'whale-dashboard-popout',
     restore: 'own',
     title: dashboardTitle,
     size: { width: 960, height: 720, minWidth: 480, minHeight: 360 },

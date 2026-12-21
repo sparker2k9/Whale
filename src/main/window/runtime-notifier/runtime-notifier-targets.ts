@@ -6,7 +6,7 @@ import {
   type WorkspaceIdentity
 } from '../../../shared/window-ownership/window-claims'
 import { getLoadedBrowserHub } from '../../browser/hub/browser-hub-loader'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { appWindowByKey, fullAppWindows } from '../app-window-registry'
 import type { RuntimeTrackedWindowSet } from '../runtime-tracked-windows'
 
@@ -16,7 +16,7 @@ export type ProcessRuntimeNotifierState = {
 }
 
 export function createRuntimeNotifierTargets(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   state: ProcessRuntimeNotifierState
 ) {
   const resolveLiveWindow = (windowKey: string): BrowserWindow | null =>

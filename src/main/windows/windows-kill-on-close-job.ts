@@ -1,6 +1,6 @@
 import type { ChildProcess } from 'node:child_process'
-import { spawnProcess } from '@orca/process-host'
-import type { ProcessSpec } from '@orca/process-host/process-spec'
+import { spawnProcess } from '@whale/process-host'
+import type { ProcessSpec } from '@whale/process-host/process-spec'
 import type { ProviderProcessSpawner } from '../provider-process/provider-process-spawn'
 import { windowsJobObjectApi, type WindowsJobObjectApi } from './windows-job-object'
 import { spawnSuspendedChildInJob } from './windows-job-suspended-child'
@@ -22,9 +22,9 @@ export class WindowsKillOnCloseJob {
     private readonly outsideCallerJob: boolean
   ) {}
 
-  /** outsideCallerJob starts each root suspended and outside Orca's own jobs (so a daemon's
+  /** outsideCallerJob starts each root suspended and outside Whale's own jobs (so a daemon's
    *  kill-on-close host job never holds what a released tree left running), in a job that allows
-   *  breakaway, as outside Orca: installers keep working, and Git Bash's children (Git Bash asks
+   *  breakaway, as outside Whale: installers keep working, and Git Bash's children (Git Bash asks
    *  for breakaway for each one) leave the job and outlive its end. */
   static create(
     api: WindowsJobObjectApi | null = windowsJobObjectApi(),

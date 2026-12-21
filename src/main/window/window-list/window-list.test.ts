@@ -162,7 +162,7 @@ describe('window list persistence and sequenced restore', () => {
   beforeEach(() => {
     resetAppWindowRegistryForTests()
     screenState.displays = [DISPLAY_PRIMARY, DISPLAY_SECONDARY]
-    profileDir = mkdtempSync(join(tmpdir(), 'orca-window-list-'))
+    profileDir = mkdtempSync(join(tmpdir(), 'whale-window-list-'))
   })
 
   afterEach(() => {
