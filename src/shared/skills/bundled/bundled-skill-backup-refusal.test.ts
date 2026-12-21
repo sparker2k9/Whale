@@ -9,7 +9,7 @@ import type { BundledSkillOpOutcome } from './bundled-skill-plan'
 
 const SKILLS = '/home/u/.agents/skills'
 const op = (fields: Partial<BundledSkillOpOutcome>): BundledSkillOpOutcome => ({
-  path: `${SKILLS}/orca`,
+  path: `${SKILLS}/whale`,
   kind: 'update',
   status: 'failed',
   error: 'EXDEV',
@@ -19,25 +19,25 @@ const op = (fields: Partial<BundledSkillOpOutcome>): BundledSkillOpOutcome => ({
 describe('bundled skill backup refusal notices', () => {
   it('offers a moved-aside copy again unless the host marks this result its only notice', () => {
     const beside = bundledSkillOpRefusalNotice(
-      'orca',
+      'whale',
       op({
         contentApplied: true,
-        backupRefusal: { path: `${SKILLS}/.orca.orca-old-1`, source: 'moved-aside' }
+        backupRefusal: { path: `${SKILLS}/.whale.whale-old-1`, source: 'moved-aside' }
       })
     )
     expect(beside).toEqual({
-      skill: 'orca',
-      path: `${SKILLS}/.orca.orca-old-1`,
+      skill: 'whale',
+      path: `${SKILLS}/.whale.whale-old-1`,
       source: 'moved-aside',
       contentApplied: true,
       offeredAgain: true
     })
     const formerRoot = bundledSkillOpRefusalNotice(
-      'orca',
+      'whale',
       op({
         contentApplied: true,
         backupRefusal: {
-          path: '/home/u/.gemini/skills/.orca.orca-old-2',
+          path: '/home/u/.gemini/skills/.whale.whale-old-2',
           source: 'moved-aside',
           onlyNotice: true
         }
@@ -47,11 +47,11 @@ describe('bundled skill backup refusal notices', () => {
   })
 
   it('never infers a refusal from a generic EXDEV', () => {
-    expect(bundledSkillOpRefusalNotice('orca', op({}))).toBeNull()
+    expect(bundledSkillOpRefusalNotice('whale', op({}))).toBeNull()
     expect(
       bundledSkillRefusalNotices({
         scope: 'global',
-        skills: [{ name: 'orca', status: 'ran', ops: [op({})] }]
+        skills: [{ name: 'whale', status: 'ran', ops: [op({})] }]
       })
     ).toEqual([])
   })
@@ -64,7 +64,7 @@ describe('bundled skill backup refusal notices', () => {
     expect(bundledSkillOpBackupPaths(op({}))).toEqual([])
   })
 
-  // Notices say "Orca updated the skill" only from this; a refused or rechecked op published nothing.
+  // Notices say "Whale updated the skill" only from this; a refused or rechecked op published nothing.
   it('counts an op as published only when it put new content at its path', () => {
     expect(
       bundledSkillOpPublished(

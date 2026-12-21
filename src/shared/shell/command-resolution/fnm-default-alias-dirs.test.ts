@@ -17,14 +17,14 @@ function installFnmCli(platform: NodeJS.Platform, baseDir: string): string {
   const aliasDir = join(baseDir, 'aliases', 'default')
   const binDir = platform === 'win32' ? aliasDir : join(aliasDir, 'bin')
   mkdirSync(binDir, { recursive: true })
-  const cli = join(binDir, platform === 'win32' ? 'orca-fnm-cli.cmd' : 'orca-fnm-cli')
+  const cli = join(binDir, platform === 'win32' ? 'whale-fnm-cli.cmd' : 'whale-fnm-cli')
   writeFileSync(cli, '#!/bin/sh\n')
   chmodSync(cli, 0o755)
   return cli
 }
 
 function makeHome(): string {
-  const home = mkdtempSync(join(tmpdir(), 'orca-fnm-'))
+  const home = mkdtempSync(join(tmpdir(), 'whale-fnm-'))
   homes.push(home)
   vi.stubEnv('FNM_DIR', '')
   vi.stubEnv('XDG_DATA_HOME', '')
@@ -50,7 +50,7 @@ describe.skipIf(process.platform === 'win32')('fnm default alias fallback', () =
     }
     const [expected] = baseDirs.map((baseDir) => installFnmCli(platform, join(home, baseDir)))
 
-    expect(resolveCliCommand('orca-fnm-cli', { platform, homePath: home, pathEnv: '' })).toBe(
+    expect(resolveCliCommand('whale-fnm-cli', { platform, homePath: home, pathEnv: '' })).toBe(
       expected
     )
   })
@@ -67,7 +67,7 @@ describe.skipIf(process.platform === 'win32')('fnm default alias fallback', () =
     mkdirSync(join(home, activeDir, 'aliases', 'default', 'bin'), { recursive: true })
     const legacy = installFnmCli(platform, join(home, '.fnm'))
 
-    expect(resolveCliCommand('orca-fnm-cli', { platform, homePath: home, pathEnv: '' })).toBe(
+    expect(resolveCliCommand('whale-fnm-cli', { platform, homePath: home, pathEnv: '' })).toBe(
       legacy
     )
   })

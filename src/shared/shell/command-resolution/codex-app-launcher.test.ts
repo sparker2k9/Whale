@@ -31,7 +31,7 @@ const PKG_ARM = 'OpenAI.Codex_26.1209.5187.0_arm64__2p2nqsd0c76g0'
 const PKG_OLD = 'OpenAI.Codex_26.1201.5187.0_x64__2p2nqsd0c76g0'
 const tempDirs: string[] = []
 const makeTemp = () => {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-codex-app-'))
+  const dir = mkdtempSync(join(tmpdir(), 'whale-codex-app-'))
   return (tempDirs.push(dir), dir)
 }
 const writeExe = (p: string) => {

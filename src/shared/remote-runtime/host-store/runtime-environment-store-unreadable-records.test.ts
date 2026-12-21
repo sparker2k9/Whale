@@ -16,9 +16,9 @@ import {
   writeRuntimeEnvironmentSidecarEntry
 } from './runtime-environment-sidecar'
 import {
-  addManagedOrcadEnvironment,
-  removeManagedOrcadEnvironment
-} from './runtime-environment-managed-orcad-operations'
+  addManagedWhaledEnvironment,
+  removeManagedWhaledEnvironment
+} from './runtime-environment-managed-whaled-operations'
 import { readPersistedEnvironmentStore } from './runtime-environment-store-file'
 
 const pairing = {
@@ -37,7 +37,7 @@ function readJson(path: string): { environments?: unknown[]; entries?: Record<st
 describe('runtime environment store with records this build cannot read', () => {
   let userDataPath: string
   beforeEach(() => {
-    userDataPath = mkdtempSync(join(tmpdir(), 'orca-environment-unreadable-'))
+    userDataPath = mkdtempSync(join(tmpdir(), 'whale-environment-unreadable-'))
     vi.spyOn(console, 'warn').mockImplementation(() => {})
   })
   afterEach(async () => {
@@ -123,7 +123,7 @@ describe('runtime environment store with records this build cannot read', () => 
       userDataPath,
       readPersistedEnvironmentStore(userDataPath).environments,
       alpha,
-      { orcadMigratedAt: new Date(0).toISOString() }
+      { whaledMigratedAt: new Date(0).toISOString() }
     )
 
     expect(readJson(getRuntimeEnvironmentSidecarPath(userDataPath)).entries?.future).toEqual(
@@ -138,11 +138,11 @@ describe('runtime environment store with records this build cannot read', () => 
     }
 
     function setup() {
-      const pinned = addManagedOrcadEnvironment(userDataPath, {
+      const pinned = addManagedWhaledEnvironment(userDataPath, {
         id: 'pinned',
         name: 'Pinned',
         pairingCode: encodePairingOffer({ ...pairing, endpoint: 'ws://127.0.0.1:41000/runtime' }),
-        orcadDeployment: tunnel,
+        whaledDeployment: tunnel,
         now: 100
       })
       const other = add('Other')
@@ -159,8 +159,8 @@ describe('runtime environment store with records this build cannot read', () => 
       const { pinned, other, sidecarPath } = setup()
       const storeBefore = readFileSync(getEnvironmentStorePath(userDataPath), 'utf8')
 
-      expect(() => removeManagedOrcadEnvironment(userDataPath, pinned.id)).toThrow(
-        'newer version of Orca'
+      expect(() => removeManagedWhaledEnvironment(userDataPath, pinned.id)).toThrow(
+        'newer version of Whale'
       )
       expect(readFileSync(getEnvironmentStorePath(userDataPath), 'utf8')).toBe(storeBefore)
       expect(() =>
@@ -170,7 +170,7 @@ describe('runtime environment store with records this build cannot read', () => 
           pinned,
           null
         )
-      ).toThrow('newer version of Orca')
+      ).toThrow('newer version of Whale')
 
       removeEnvironment(userDataPath, other.id)
       expect(readJson(sidecarPath).entries?.pinned).toEqual(unreadableEntry)

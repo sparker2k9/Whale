@@ -37,7 +37,7 @@ it('never shows a Relay endpoint’s invite outside the main process', () => {
     ]
   }
   const shown = redactRuntimeEnvironment(environment)
-  expect(shown.endpoints[0].endpoint).toBe(`orca-relay:${'H'.repeat(16)}`)
+  expect(shown.endpoints[0].endpoint).toBe(`whale-relay:${'H'.repeat(16)}`)
   expect(JSON.stringify(shown)).not.toContain(invite)
   expect(JSON.stringify(shown)).not.toContain(
     btoa(JSON.stringify({ inviteToken: invite })).slice(0, 8)

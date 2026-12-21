@@ -22,7 +22,7 @@ describe.skipIf(process.platform === 'win32')('isRunnableWindowsAppExecutionAlia
   let dir: string
 
   beforeAll(async () => {
-    dir = await mkdtemp(path.join(tmpdir(), 'orca-app-alias-'))
+    dir = await mkdtemp(path.join(tmpdir(), 'whale-app-alias-'))
     await writeFile(path.join(dir, 'console.exe'), peImage(3))
     await writeFile(path.join(dir, 'gui.exe'), peImage(2))
     await symlink(path.join(dir, 'console.exe'), path.join(dir, 'console-alias.exe'))

@@ -105,7 +105,7 @@ describe('terminal path helpers', () => {
     it('does not treat regular URL hosts as local file paths', () => {
       expect(
         extractTerminalFileLinks(
-          'PR opened: https://github.com/stablyai/orca-marketing-website/pull/82'
+          'PR opened: https://github.com/sparker2k9/Whale-marketing-website/pull/82'
         )
       ).toEqual([])
     })
@@ -859,8 +859,8 @@ describe('terminal path helpers', () => {
 
   describe('plain-text file:// URIs', () => {
     it('does not also emit a bare-path link for the URI body', () => {
-      const links = extractTerminalFileLinks('file:///Users/dev/orca/report.html')
-      expect(links.map((link) => link.displayText)).toEqual(['file:///Users/dev/orca/report.html'])
+      const links = extractTerminalFileLinks('file:///Users/dev/whale/report.html')
+      expect(links.map((link) => link.displayText)).toEqual(['file:///Users/dev/whale/report.html'])
     })
   })
 })

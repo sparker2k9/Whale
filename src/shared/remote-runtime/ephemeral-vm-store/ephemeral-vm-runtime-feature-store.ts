@@ -14,7 +14,7 @@ import {
   type EphemeralVmRuntimeRecord
 } from './ephemeral-vm-runtimes'
 
-const EPHEMERAL_VM_RUNTIME_FEATURES_FILE = 'orca-ephemeral-vm-runtime-features.json'
+const EPHEMERAL_VM_RUNTIME_FEATURES_FILE = 'whale-ephemeral-vm-runtime-features.json'
 export const MAX_EPHEMERAL_VM_RUNTIME_FEATURE_STORE_FILE_BYTES = 1024 * 1024
 
 const EphemeralVmRuntimeFeatureEntrySchema = lazyZodSchema(() =>
@@ -23,7 +23,7 @@ const EphemeralVmRuntimeFeatureEntrySchema = lazyZodSchema(() =>
       id: z.string().min(1),
       recipeId: z.string().min(1),
       createdAt: z.number().finite(),
-      recipeCheckoutMode: z.enum(['orca-worktree', 'provisioned-root']).optional(),
+      recipeCheckoutMode: z.enum(['whale-worktree', 'provisioned-root']).optional(),
       resultCheckoutMode: z.literal('provisioned-root').optional()
     })
     .strict()

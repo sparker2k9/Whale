@@ -223,7 +223,7 @@ export const profileStateAuthoritySelectedSchema = lazyZodSchema(() =>
       backend: z.enum(['json', 'sqlite']),
       classification: z.enum(['neither', 'json-only', 'sqlite-only', 'both']),
       authority_mode: z.enum(['legacy', 'sqlite-candidate', 'sqlite-established']),
-      runtime: z.enum(['desktop', 'orcad']),
+      runtime: z.enum(['desktop', 'whaled']),
       migrated: z.boolean()
     })
     .strict()

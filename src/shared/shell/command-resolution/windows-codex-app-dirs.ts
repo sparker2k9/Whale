@@ -1,8 +1,8 @@
 import { readdir, readlink, stat } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { posix, win32 } from 'node:path'
-import { runProcess } from '@orca/process-host'
-import { windowsSystem32Binary } from '@orca/process-host/windows-system-binary'
+import { runProcess } from '@whale/process-host'
+import { windowsSystem32Binary } from '@whale/process-host/windows-system-binary'
 import {
   createBoundedAsyncCache,
   isLocalWindowsDrivePath,

@@ -37,7 +37,7 @@ export type AutomaticAccountSwitchFloors = Partial<Record<AutomaticAccountSwitch
 export type AutomaticAccountSwitchSettings = {
   automaticAccountSwitching?: AutomaticAccountSwitching
   accountCooldowns?: AccountCooldowns
-  // The cooldowns Orca guessed because the limit named no reset, each as the value it wrote.
+  // The cooldowns Whale guessed because the limit named no reset, each as the value it wrote.
   accountFallbackCooldowns?: AccountCooldowns
   automaticAccountSwitchHandledCuts?: AutomaticAccountSwitchHandledCuts
   // When a person last picked the host account or turned switching off; earlier quota stops never switch.
@@ -147,7 +147,7 @@ const HostOwnedSettingsSchema = z.object({
   automaticAccountSwitching: z.boolean(),
   pausedAccounts: PausedAccountsSchema,
   deleteChatHistoryWithWorkspace: z.boolean(),
-  deleteOrcaChatsWithWorkspace: z.boolean(),
+  deleteWhaleChatsWithWorkspace: z.boolean(),
   deleteAgentTranscriptsWithWorkspace: z.boolean(),
   nativeChatAutoName: z.boolean(),
   nativeChatAutoContinueAfterUsageLimit: z.boolean(),
@@ -165,8 +165,8 @@ const HostOwnedSettingsSchema = z.object({
   terminalThemeDark: z.string().max(TERMINAL_THEME_NAME_MAX_LENGTH),
   terminalThemeLight: z.string().max(TERMINAL_THEME_NAME_MAX_LENGTH),
   terminalUseSeparateLightTheme: z.boolean(),
-  // Retired with Orca's Antigravity server; still accepted so older clients' updates don't fail.
-  antigravityGoogleSignIn: z.enum(['auto', 'agy', 'orca']),
+  // Retired with Whale's Antigravity server; still accepted so older clients' updates don't fail.
+  antigravityGoogleSignIn: z.enum(['auto', 'agy', 'whale']),
   antigravityServerAutoUpdateEnabled: z.boolean(),
   artifactSharingEnabled: z.boolean(),
   agentSkillSharingEnabled: z.boolean(),
@@ -194,7 +194,7 @@ const HOST_OWNED_SETTING_FALLBACKS: HostOwnedSettings = {
   automaticAccountSwitching: false,
   pausedAccounts: {},
   deleteChatHistoryWithWorkspace: false,
-  deleteOrcaChatsWithWorkspace: false,
+  deleteWhaleChatsWithWorkspace: false,
   deleteAgentTranscriptsWithWorkspace: false,
   nativeChatAutoName: true,
   nativeChatAutoContinueAfterUsageLimit: true,
@@ -235,7 +235,7 @@ export type ReportedHostOwnedSettings = Omit<HostOwnedSettings, WithholdableHost
     hostSettingWrites: HostWriteKey[]
   }
 
-/** These limit what agents and the CLI may do, so only a person at a paired Orca desktop app may change them. */
+/** These limit what agents and the CLI may do, so only a person at a paired Whale desktop app may change them. */
 export const PAIRED_DESKTOP_ONLY_HOST_SETTING_KEYS: readonly HostOwnedSettingKey[] = [
   // Sharing shell history can expose commands from other workspaces.
   'terminalScopeHistoryByWorktree',
@@ -256,7 +256,7 @@ const HOST_SETTINGS_WRITABLE_WHEN_REPORTED: ReadonlySet<string> = new Set<HostOw
   'localBaseRefSuggestionDismissed',
   'codexShareHistoryAcrossAccounts',
   'deleteChatHistoryWithWorkspace',
-  'deleteOrcaChatsWithWorkspace',
+  'deleteWhaleChatsWithWorkspace',
   'deleteAgentTranscriptsWithWorkspace',
   'nativeChatAutoContinueAfterUsageLimit',
   'nativeChatIdleStopMinutes',

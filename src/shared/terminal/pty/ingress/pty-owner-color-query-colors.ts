@@ -4,8 +4,8 @@ import {
 } from '../../protocol/queries/terminal-osc-color-reply'
 import { resolveConfiguredTerminalColors } from '../../../terminal-themes/terminal-theme-selection'
 
-// Last resort before this process is told anything: Orca's default dark terminal theme.
-export const ORCA_DEFAULT_COLOR_QUERY_REPLY_COLORS: TerminalOscColorQueryReplyColors =
+// Last resort before this process is told anything: Whale's default dark terminal theme.
+export const WHALE_DEFAULT_COLOR_QUERY_REPLY_COLORS: TerminalOscColorQueryReplyColors =
   resolveConfiguredTerminalColors(
     {
       theme: 'dark',
@@ -64,5 +64,5 @@ export function resolvePtyOwnerColorQueryColors(
   spawn: TerminalOscColorQueryReplyColors | null | undefined,
   launcher?: TerminalOscColorQueryReplyColors | null
 ): TerminalOscColorQueryReplyColors {
-  return [launcher, host, spawn].find(answersBothSlots) ?? ORCA_DEFAULT_COLOR_QUERY_REPLY_COLORS
+  return [launcher, host, spawn].find(answersBothSlots) ?? WHALE_DEFAULT_COLOR_QUERY_REPLY_COLORS
 }

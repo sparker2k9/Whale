@@ -15,7 +15,7 @@ import {
   type RemoteServerPairingFailureFields
 } from '../pairing/remote-server-pairing-failure-copy'
 
-const ENVIRONMENTS_FILE = 'orca-environments.json'
+const ENVIRONMENTS_FILE = 'whale-environments.json'
 export const MAX_RUNTIME_ENVIRONMENT_STORE_FILE_BYTES = 1024 * 1024
 
 export type RuntimeEnvironmentStoreErrorCode = 'invalid_argument' | 'runtime_error'
@@ -42,7 +42,7 @@ export class RuntimeEnvironmentStoreError extends Error {
 /** Another process replaced the registry after this command read it, so it was not written. */
 export class EnvironmentStoreConflictError extends RuntimeEnvironmentStoreError {
   constructor() {
-    super('runtime_error', 'Another Orca process is changing the saved servers. Try again.')
+    super('runtime_error', 'Another Whale process is changing the saved servers. Try again.')
   }
 }
 
@@ -134,7 +134,7 @@ export function readEnvironmentStoreRecords(
 function invalidEnvironmentStoreError(path: string): RuntimeEnvironmentStoreError {
   return new RuntimeEnvironmentStoreError(
     'runtime_error',
-    `Could not read Orca environments at ${path}; the file is invalid.`
+    `Could not read Whale environments at ${path}; the file is invalid.`
   )
 }
 

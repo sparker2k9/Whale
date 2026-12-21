@@ -42,7 +42,7 @@ export function escapePowerShellNativeArgQuotesExpression(variable: string): str
  * For cmd/naive quote counting, double quotes; backslash-quote changes cmd parity
  * and could expose a later & as an operator. */
 export function getPowerShellEscapeNativeArgsFunction(): string {
-  return `function Global:__OrcaEscapeNativeArgs([string]$Program, [object[]]$Arguments) {
+  return `function Global:__WhaleEscapeNativeArgs([string]$Program, [object[]]$Arguments) {
     Set-StrictMode -Off
     $mode = $PSNativeCommandArgumentPassing
     $cmd = $Program -match '\\.(bat|cmd)$'

@@ -84,7 +84,7 @@ export const repoAddedSchema = lazyZodSchema(() =>
     .strict()
 )
 
-export const appStarredOrcaSchema = lazyZodSchema(() =>
+export const appStarredWhaleSchema = lazyZodSchema(() =>
   z
     .object({
       source: appStarSourceSchema,

@@ -49,7 +49,7 @@ export type ParseExternalPaletteOptions = {
 }
 
 /**
- * Parses a flat `key = "value"` TOML palette (e.g. `~/.config/orca/theme.toml` or Omarchy's
+ * Parses a flat `key = "value"` TOML palette (e.g. `~/.config/whale/theme.toml` or Omarchy's
  * `colors.toml`) into a `TerminalCustomTheme`. Returns null on syntax errors, unrendered
  * template placeholders (`{{ ... }}`), invalid hex colors on recognized keys, or incomplete palettes.
  */

@@ -5,7 +5,7 @@ export const PrepareCodexForWslPaneParams = lazyZodSchema(() =>
   z
     .object({
       codexHome: z.string().max(4_096),
-      orcaCodexHome: z.string().max(4_096),
+      whaleCodexHome: z.string().max(4_096),
       wslDistro: z
         .string()
         .trim()

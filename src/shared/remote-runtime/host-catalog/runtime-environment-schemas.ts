@@ -2,8 +2,8 @@ import { z } from 'zod'
 import { classifyRemotePairingHostname } from '../pairing/remote-pairing-address'
 import { RuntimeEnvironmentReconciliationRecordSchema } from './runtime-environment-reconciliation-record'
 import {
-  OrcadWslDeploymentLinkSchema,
-  type OrcadWslDeploymentLink
+  WhaledWslDeploymentLinkSchema,
+  type WhaledWslDeploymentLink
 } from './wsl-host-deployment-link'
 import { lazyZodSchema } from '../../schema/lazy-zod-schema'
 
@@ -43,20 +43,20 @@ export const RuntimeSshTunnelLinkSchema = lazyZodSchema(() =>
 
 export type RuntimeSshTunnelLink = z.infer<typeof RuntimeSshTunnelLinkSchema>
 
-/** A server Orca deployed and owns over SSH; unlike sshAccess, it grants lifecycle ownership. */
-export const OrcadSshDeploymentLinkSchema = lazyZodSchema(() =>
+/** A server Whale deployed and owns over SSH; unlike sshAccess, it grants lifecycle ownership. */
+export const WhaledSshDeploymentLinkSchema = lazyZodSchema(() =>
   RuntimeSshTunnelLinkSchema.extend({
     // Absent on disk: the sidecar persists SSH links without it, so older builds read them unchanged.
     kind: z.literal('ssh').optional()
   })
 )
-export type OrcadSshDeploymentLink = z.infer<typeof OrcadSshDeploymentLinkSchema>
+export type WhaledSshDeploymentLink = z.infer<typeof WhaledSshDeploymentLinkSchema>
 
-/** A server Orca deployed and owns; the WSL kind is persisted only in wsl-host-deployment-store. */
-export const OrcadDeploymentLinkSchema = lazyZodSchema(() =>
-  z.union([OrcadSshDeploymentLinkSchema, OrcadWslDeploymentLinkSchema])
+/** A server Whale deployed and owns; the WSL kind is persisted only in wsl-host-deployment-store. */
+export const WhaledDeploymentLinkSchema = lazyZodSchema(() =>
+  z.union([WhaledSshDeploymentLinkSchema, WhaledWslDeploymentLinkSchema])
 )
-export type OrcadDeploymentLink = z.infer<typeof OrcadDeploymentLinkSchema>
+export type WhaledDeploymentLink = z.infer<typeof WhaledDeploymentLinkSchema>
 
 export const RuntimeSshAccessLinkSchema = lazyZodSchema(() =>
   RuntimeSshTunnelLinkSchema.extend({
@@ -81,7 +81,7 @@ export const RuntimeSshAccessOperationSchema = lazyZodSchema(() =>
 
 export type RuntimeSshAccessOperation = z.infer<typeof RuntimeSshAccessOperationSchema>
 
-/** The fields shipped builds read and rewrite in orca-environments.json. */
+/** The fields shipped builds read and rewrite in whale-environments.json. */
 export const PersistedRuntimeEnvironmentSchema = lazyZodSchema(() =>
   z.object({
     id: z.string().min(1),
@@ -127,19 +127,19 @@ export function getPreferredLoopbackRuntimePort(environment: {
   }
 }
 
-/** Overlay sidecar-only state; never persist these fields in orca-environments.json, which shipped builds strip on rewrite. */
+/** Overlay sidecar-only state; never persist these fields in whale-environments.json, which shipped builds strip on rewrite. */
 export const KnownRuntimeEnvironmentSchema = lazyZodSchema(() =>
   PersistedRuntimeEnvironmentSchema.extend({
     sshAccess: RuntimeSshAccessLinkSchema.optional(),
     pendingSshAccessOperation: RuntimeSshAccessOperationSchema.optional(),
-    orcadDeployment: OrcadDeploymentLinkSchema.optional(),
+    whaledDeployment: WhaledDeploymentLinkSchema.optional(),
     /** When a migration into this managed server began committing; older snapshots predate it. */
-    orcadMigratedAt: z.string().datetime().optional(),
+    whaledMigratedAt: z.string().datetime().optional(),
     reconciliation: RuntimeEnvironmentReconciliationRecordSchema.optional()
   })
     .refine(
-      ({ pendingSshAccessOperation, sshAccess, orcadDeployment, connectionDependency }) =>
-        !pendingSshAccessOperation || (!sshAccess && !orcadDeployment && !connectionDependency),
+      ({ pendingSshAccessOperation, sshAccess, whaledDeployment, connectionDependency }) =>
+        !pendingSshAccessOperation || (!sshAccess && !whaledDeployment && !connectionDependency),
       {
         message: 'Pending SSH access operations cannot coexist with active SSH access.',
         path: ['pendingSshAccessOperation']
@@ -167,7 +167,7 @@ export const KnownRuntimeEnvironmentSchema = lazyZodSchema(() =>
     )
     .refine(
       (environment) => {
-        const deployment = environment.orcadDeployment
+        const deployment = environment.whaledDeployment
         // Keep WSL dependency in its own file: older environment schemas reject new connectionDependency values.
         const dependency = deployment?.kind === 'wsl' ? undefined : 'ssh-tunnel'
         return (
@@ -180,7 +180,7 @@ export const KnownRuntimeEnvironmentSchema = lazyZodSchema(() =>
       {
         message:
           'A managed deployment must prefer its own tunnel and exclude independent SSH access.',
-        path: ['orcadDeployment']
+        path: ['whaledDeployment']
       }
     )
 )
@@ -196,4 +196,4 @@ export const RuntimeEnvironmentStoreSchema = lazyZodSchema(() =>
 )
 
 export type RuntimeEnvironmentStore = z.infer<typeof RuntimeEnvironmentStoreSchema>
-export type { OrcadWslDeploymentLink }
+export type { WhaledWslDeploymentLink }

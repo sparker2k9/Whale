@@ -1,6 +1,6 @@
 import type { TerminalComposerDraft, TerminalCursorContext } from './terminal-composer-draft'
 
-// Why String.raw: the orcad bundle must stay ASCII, and the formatter unescapes regex literals.
+// Why String.raw: the whaled bundle must stay ASCII, and the formatter unescapes regex literals.
 // Why the label: dsh-tui 0.20 can show the session name as a ` name ` chip before `──╮`.
 const DSH_COMPOSER_TOP = new RegExp(
   String.raw`^\s*\u256D(?:\u2500{8,}|\u2500+ .+ \u2500{2})\u256E\s*$`

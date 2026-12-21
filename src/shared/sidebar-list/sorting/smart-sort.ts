@@ -21,7 +21,7 @@ import {
 } from './smart-attention'
 import { EMPTY_ATTENTION_MAP, buildSparseAttentionByWorktree } from './smart-attention-scan'
 import { smartSortPhase } from './smart-sort-phase'
-import { ORCA_SIDEBAR_INPUTS_IS_MAIN } from '../feed/sidebar-inputs-switch'
+import { WHALE_SIDEBAR_INPUTS_IS_MAIN } from '../feed/sidebar-inputs-switch'
 import { compareRecentStamps, compareSmartStamps, recentStamp } from './stamp-order'
 
 /** Recent-sort rank: `lastActivityAt`, floored at `createdAt + CREATE_GRACE_MS` while that window is open. */
@@ -138,7 +138,7 @@ export function buildWorktreeComparator(
   labels?: WorktreeSortLabels
 ): (a: Worktree, b: Worktree) => number {
   // Switch point: Recent and Smart read the owning host's stamps, with no clock.
-  if (ORCA_SIDEBAR_INPUTS_IS_MAIN) {
+  if (WHALE_SIDEBAR_INPUTS_IS_MAIN) {
     return buildStampComparator(sortBy, repoMap, labels)
   }
   return buildWorkspaceRowComparator<Worktree>(sortBy, {
@@ -266,7 +266,7 @@ export function rankWorktreesForSort<W extends Worktree>(args: {
 }): WorktreeSortRanking<W> {
   const { worktrees, sortBy, now, sources } = args
   // Switch point: stamps need no cold phase, latch or attention map.
-  if (ORCA_SIDEBAR_INPUTS_IS_MAIN) {
+  if (WHALE_SIDEBAR_INPUTS_IS_MAIN) {
     worktrees.sort(buildStampComparator(sortBy, args.repoMap, undefined))
     return { sorted: worktrees, detectedLiveSmartSignal: false }
   }

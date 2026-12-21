@@ -23,7 +23,7 @@ const ports = { localPort: 41000, remotePort: 6768 }
 describe('WSL host Linux user pin in the deployment record', () => {
   let userDataPath: string
   beforeEach(() => {
-    userDataPath = mkdtempSync(join(tmpdir(), 'orca-wsl-user-pin-'))
+    userDataPath = mkdtempSync(join(tmpdir(), 'whale-wsl-user-pin-'))
   })
   afterEach(async () => await removeTempDirs([userDataPath]))
 

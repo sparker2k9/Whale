@@ -10,7 +10,7 @@ import {
   type ProjectSectionSetup
 } from './project-grouping-index'
 
-const PROJECT = 'github:acme/orca'
+const PROJECT = 'github:acme/whale'
 const FOLDER_PROJECT = 'repo:notes'
 
 function setup(
@@ -30,9 +30,9 @@ function setup(
   }
 }
 
-const cloneA = setup('clone-a', '/Users/me/a/orca')
-const cloneB = setup('clone-b', '/Users/me/b/orca')
-const devbox = setup('devbox', '/home/me/orca', { hostId: 'ssh:devbox', connectionId: 'devbox' })
+const cloneA = setup('clone-a', '/Users/me/a/whale')
+const cloneB = setup('clone-b', '/Users/me/b/whale')
+const devbox = setup('devbox', '/home/me/whale', { hostId: 'ssh:devbox', connectionId: 'devbox' })
 const folder = setup('notes', '/Users/me/notes', { projectId: FOLDER_PROJECT, kind: 'folder' })
 
 function groupKeys(
@@ -41,7 +41,7 @@ function groupKeys(
 ): Record<string, string> {
   const model = {
     projects: [
-      { id: PROJECT, displayName: 'orca' },
+      { id: PROJECT, displayName: 'whale' },
       { id: FOLDER_PROJECT, displayName: 'notes' }
     ],
     projectHostSetups: setups,
@@ -82,7 +82,7 @@ describe('project grouping resolver', () => {
     })
     const keepCloneASeparate: ProjectGroupingSettings = {
       mode: 'repository',
-      overrides: { 'local\0/Users/me/a/orca': 'separate' }
+      overrides: { 'local\0/Users/me/a/whale': 'separate' }
     }
     expect(groupKeys(all, keepCloneASeparate)).toEqual({
       'clone-a': `project:${PROJECT}::setup:clone-a`,
@@ -91,19 +91,19 @@ describe('project grouping resolver', () => {
       notes: `project:${FOLDER_PROJECT}`
     })
     // With no mode, an override moves only its own checkout.
-    expect(groupKeys(all, { overrides: { 'local\0/Users/me/a/orca': 'repository' } })).toEqual({
+    expect(groupKeys(all, { overrides: { 'local\0/Users/me/a/whale': 'repository' } })).toEqual({
       'clone-a': `project:${PROJECT}`,
       'clone-b': `project:${PROJECT}::setup:clone-b`,
       devbox: `project:${PROJECT}`,
       notes: `project:${FOLDER_PROJECT}`
     })
     // One repo id seen on two hosts splits when either registration's override says so, as in Settings.
-    const runtimeTwin = setup('clone-a', '/Users/me/a/orca', { hostId: 'runtime:mac' })
+    const runtimeTwin = setup('clone-a', '/Users/me/a/whale', { hostId: 'runtime:mac' })
     expect(groupKeys([cloneA, runtimeTwin], keepCloneASeparate)['clone-a']).toBe(
       `project:${PROJECT}::setup:clone-a`
     )
     // Re-added under a new repo id at the same host and path, the override still applies.
-    const readded = setup('clone-a-readded', '/Users/me/a/orca/')
+    const readded = setup('clone-a-readded', '/Users/me/a/whale/')
     expect(groupKeys([readded, cloneB, devbox], keepCloneASeparate)['clone-a-readded']).toBe(
       `project:${PROJECT}::setup:clone-a-readded`
     )
@@ -117,14 +117,14 @@ describe('project grouping resolver', () => {
     ).toEqual({ mode: 'repository', overrides: undefined })
     expect(
       buildProjectGroupingIndex({
-        projects: [{ id: PROJECT, displayName: 'orca' }],
+        projects: [{ id: PROJECT, displayName: 'whale' }],
         projectHostSetups: all,
         groupingSettings: { overrides: {} }
       })?.groupingSettings
     ).toBeUndefined()
     expect(
       buildProjectGroupingIndex({
-        projects: [{ id: PROJECT, displayName: 'orca' }],
+        projects: [{ id: PROJECT, displayName: 'whale' }],
         projectHostSetups: all,
         groupingSettings: { mode: 'repository', overrides: {} }
       })?.groupingSettings
@@ -138,11 +138,11 @@ describe('project grouping resolver', () => {
   })
 
   it('keys checkouts by host and path, keeping Windows and WSL apart', () => {
-    expect(getProjectCheckoutKey(cloneA)).toBe('local\0/Users/me/a/orca')
-    expect(getProjectCheckoutKey(devbox)).toBe('ssh:devbox\0/home/me/orca')
-    expect(getProjectCheckoutKey(setup('win', 'C:\\Code\\Orca'))).toBe('local\0c:/code/orca')
-    expect(getProjectCheckoutKey(setup('wsl', '\\\\wsl$\\Ubuntu\\Code\\Orca'))).toBe(
-      'local\0//wsl/ubuntu/Code/Orca'
+    expect(getProjectCheckoutKey(cloneA)).toBe('local\0/Users/me/a/whale')
+    expect(getProjectCheckoutKey(devbox)).toBe('ssh:devbox\0/home/me/whale')
+    expect(getProjectCheckoutKey(setup('win', 'C:\\Code\\Whale'))).toBe('local\0c:/code/whale')
+    expect(getProjectCheckoutKey(setup('wsl', '\\\\wsl$\\Ubuntu\\Code\\Whale'))).toBe(
+      'local\0//wsl/ubuntu/Code/Whale'
     )
     expect(getProjectCheckoutKey(setup('no-path', ''))).toBe('local\0no-path')
   })

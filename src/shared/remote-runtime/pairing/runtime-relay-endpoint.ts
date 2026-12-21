@@ -6,12 +6,12 @@ import { encodePairingOffer, parsePairingCode } from './pairing'
 import { lazyZodSchema } from '../../schema/lazy-zod-schema'
 
 /**
- * Test-only Relay reach for a paired runtime (dev builds, `ORCA_TEST_RUNTIME_RELAY_PAIRING`): the
+ * Test-only Relay reach for a paired runtime (dev builds, `WHALE_TEST_RUNTIME_RELAY_PAIRING`): the
  * host's cell, Relay host id and first invite, kept where a paired server keeps its address. No
  * socket opener can dial it, so a host reached this way is reached only over its Relay link.
  */
-const RELAY_ENDPOINT_PREFIX = 'orca-relay:'
-const RUNTIME_RELAY_PAIRING_TEST_SWITCH = 'ORCA_TEST_RUNTIME_RELAY_PAIRING'
+const RELAY_ENDPOINT_PREFIX = 'whale-relay:'
+const RUNTIME_RELAY_PAIRING_TEST_SWITCH = 'WHALE_TEST_RUNTIME_RELAY_PAIRING'
 
 /** Both sides: a host mints runtime offers with a Relay invite, a client pairs over it. */
 export function runtimeRelayPairingTestSwitchOn(): boolean {

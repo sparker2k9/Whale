@@ -43,8 +43,8 @@ it('suppresses OSC color queries and relayed replies for agy/jcode while still a
   expect(conpty.writes).toEqual([])
   expect(conpty.emitted).toBe('\x1b]133;C\x07\x1b]10;#ffffff\x1b\\ready')
   expect(conpty.ingress.answerLiveQueryReply('\x1b]11;rgb:0a0a/0e0e/1414\x1b\\')).toBe(true)
-  expect(conpty.ingress.answerLiveQueryReply('\x1bP>|orca\x1b\\')).toBe(true)
-  expect(conpty.writes).toEqual(['\x1bP>|orca\x1b\\'])
+  expect(conpty.ingress.answerLiveQueryReply('\x1bP>|whale\x1b\\')).toBe(true)
+  expect(conpty.writes).toEqual(['\x1bP>|whale\x1b\\'])
 
   expect(
     runIngress({ suppressColorQueryReplies: true, ownerBackend: 'windows-conpty' }, '\x1b]11;?\x07')

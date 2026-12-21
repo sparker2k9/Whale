@@ -1,0 +1,69 @@
+import type { PtyProcessCeilingState } from '../../terminal/pty/native-process/pty-process-ceiling-state'
+import type { WhaledIdleStopRecord } from '../whaled-lifecycle/whaled-idle-exit'
+import type { WHALED_STOP_REQUESTS_CAPABILITY } from '../whaled-lifecycle/whaled-stop-request'
+import type { WhaledUnexpectedExit } from '../whaled-lifecycle/whaled-unexpected-exit'
+
+export type PairingOfferUnavailableReason =
+  | 'websocket_unavailable'
+  | 'device_registry_unavailable'
+  | 'revoked'
+  | 'e2ee_key_unavailable'
+  | 'invalid_advertised_endpoint'
+  | 'relay_mint_failed'
+  | 'network_exposure_failed'
+
+export type WhaledDaemonHealthVerdict =
+  | 'healthy'
+  | 'unreachable'
+  | 'rejected'
+  | 'pty-spawn-unhealthy'
+
+export type WhaledProfileStateAuthoritySelection = {
+  backend: 'sqlite'
+  classification: 'json-only' | 'sqlite-only' | 'both' | 'neither'
+  authority_mode: 'sqlite-established'
+  runtime: 'whaled'
+  migrated: boolean
+}
+
+export type TerminalDaemonHealth = {
+  /** Live requires a reply; silence cannot establish absence. */
+  state: 'live' | 'degraded' | 'absent'
+  /** New PTYs survive restart only while daemon-owned. */
+  ownsFreshSessions: boolean
+  pid: number | null
+  /** Live daemon build may predate whaled after an update. */
+  buildVersion: string | null
+  entryPath: string | null
+  protocolVersion: number | null
+  /** Null means unscoped; combined-unit systemctl restart may reap that daemon. */
+  cgroupUnit: string | null
+  /** Older daemons omit process ceilings; newer reports include on/off and a reason. */
+  processCeiling?: PtyProcessCeilingState | null
+  selfTest: {
+    ok: boolean
+    coverage: 'pty-spawn' | 'handshake'
+    verdict: WhaledDaemonHealthVerdict | 'no-daemon'
+    durationMs: number
+  }
+}
+
+export type WhaledHealth = {
+  /** Launcher hash understood by older clients; split launchers embed the server digest. */
+  buildHash: string
+  buildVersion: string
+  nodeVersion: string
+  nodeAbi: string
+  platform: NodeJS.Platform
+  arch: string
+  pid: number
+  terminalDaemon: TerminalDaemonHealth
+  profileStateAuthority?: WhaledProfileStateAuthoritySelection
+  /** Absent on old builds that still require SIGTERM stopping. */
+  stopRequests?: typeof WHALED_STOP_REQUESTS_CAPABILITY
+  fencedManagedStop?: true
+  /** Managed launches only; older/user-started builds omit prior idle-stop outcomes. */
+  previousIdleStop?: WhaledIdleStopRecord | null
+  /** Older builds omit it; null means the previous run stopped cleanly or its boot is unknown. */
+  previousUnexpectedExit?: WhaledUnexpectedExit | null
+}

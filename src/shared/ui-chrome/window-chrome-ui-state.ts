@@ -1,6 +1,6 @@
 import { DEFAULT_BOT_SIDEBAR_VIEW } from '../bots/bot-sidebar-view'
 import { persistedUIValuesEqual } from '../collections/persisted-ui-equality'
-import type { PersistedUIState } from '../orca-profiles/persisted-ui-state-types'
+import type { PersistedUIState } from '../whale-profiles/persisted-ui-state-types'
 import { DEFAULT_HIDE_SLEEPING_WORKSPACES } from '../workspace-view/sleeping-workspace-visibility'
 import { parseWindowChromeUIState } from './window-chrome-ui-state-parse'
 

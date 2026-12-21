@@ -56,8 +56,8 @@ import {
 } from '../browser/client-hosting/desktop-browser-bridge-protocol'
 import { MobileWebBundleChunkParamsSchema } from '../mobile-web-bundle/bundle-rpc-contract'
 import { MobileWebBundleLocaleCatalogParamsSchema } from '../mobile-web-bundle/locale-catalog-contract'
-import { OrcadMigrationBlobChunkRequestSchema } from '../orcad-migration/orcad-migration-blob-transfer'
-import { OrcadMigrationSnapshotChunkRequestSchema } from '../orcad-migration/orcad-migration-scrollback'
+import { WhaledMigrationBlobChunkRequestSchema } from '../whaled-migration/whaled-migration-blob-transfer'
+import { WhaledMigrationSnapshotChunkRequestSchema } from '../whaled-migration/whaled-migration-scrollback'
 import {
   WorkerDockAcknowledge,
   WorkerDockRead,
@@ -71,14 +71,14 @@ import {
 } from '../orchestration/orchestration-crew'
 import { PeerRunCancelParams } from '../orchestration/remote-owned-wire'
 import {
-  OrcadDeclareClientParamsSchema,
-  OrcadPeerDesktopsParamsSchema
-} from '../remote-runtime/orcad-lifecycle/orcad-peer-desktops-contract'
-import { OrcadTerminalCensusParamsSchema } from '../remote-runtime/orcad-lifecycle/orcad-terminal-census'
+  WhaledDeclareClientParamsSchema,
+  WhaledPeerDesktopsParamsSchema
+} from '../remote-runtime/whaled-lifecycle/whaled-peer-desktops-contract'
+import { WhaledTerminalCensusParamsSchema } from '../remote-runtime/whaled-lifecycle/whaled-terminal-census'
 import { DelegatedMobileDeviceSyncParamsSchema } from '../remote-runtime/pairing/delegated-mobile-device-contract'
 import { DelegatedPhoneServerOfferParamsSchema } from '../remote-runtime/pairing/delegated-phone-server-offer-contract'
 import { RegisterDeviceKeyParamsSchema } from '../remote-runtime/pairing/device-key-registration-contract'
-import { DeclareOrcaAccountParamsSchema } from '../remote-runtime/pairing/paired-desktop-account-contract'
+import { DeclareWhaleAccountParamsSchema } from '../remote-runtime/pairing/paired-desktop-account-contract'
 import {
   DesktopOpenMobilePairingParamsSchema,
   PairedDesktopCreateMobileOfferParamsSchema,
@@ -434,7 +434,7 @@ import {
   PRBotAuthorOverrideUpdate,
   SettingsUpdate
 } from './client-ui/client-settings-params'
-import { UiMutateOrcaHookTrust } from './client-ui/client-ui-hook-trust-params'
+import { UiMutateWhaleHookTrust } from './client-ui/client-ui-hook-trust-params'
 import { UiSetWorkspaceNotificationMuted } from './client-ui/client-ui-notification-mute-params'
 import { FeatureInteractionIdParam, UiUpdate } from './client-ui/client-ui-params'
 import { ClientWorkspaceViewParams } from './client-ui/client-workspace-view-params'
@@ -682,10 +682,10 @@ import {
   ManagedServerUpdate
 } from './host-management/managed-server-params'
 import {
-  OrcadMigrationCatalogParams,
-  OrcadMigrationCatalogReferenceParams,
-  OrcadMigrationCommitCatalogParams
-} from './host-management/orcad-migration-params'
+  WhaledMigrationCatalogParams,
+  WhaledMigrationCatalogReferenceParams,
+  WhaledMigrationCommitCatalogParams
+} from './host-management/whaled-migration-params'
 import { RecipeVmWakeParams } from './host-management/recipe-vm-wake-params'
 import { ClientCapabilitiesUpdate } from './host-management/runtime-client-capabilities-params'
 import { StatusGetParams } from './host-management/status-params'
@@ -785,13 +785,13 @@ import {
   NotificationsSubscribeParams
 } from './notifications/notifications-params'
 import {
-  OrcaAccountSelectOrgParams,
-  OrcaAccountSignInCompleteParams,
-  OrcaAccountSignInFlowParams,
-  OrcaAccountSignInStartParams,
-  OrcaAccountSignInWaitParams,
-  OrcaAccountUnsubscribeParams
-} from './orca-account-params'
+  WhaleAccountSelectOrgParams,
+  WhaleAccountSignInCompleteParams,
+  WhaleAccountSignInFlowParams,
+  WhaleAccountSignInStartParams,
+  WhaleAccountSignInWaitParams,
+  WhaleAccountUnsubscribeParams
+} from './whale-account-params'
 import { ApprovalAnswerParams } from './orchestration/orchestration-approval-answer-params'
 import {
   FederationDispatchParams,
@@ -1211,7 +1211,7 @@ import {
 import {
   WorkspaceCleanupApplyRulesParams,
   WorkspaceCleanupCodexHistoryDiskUsageParams,
-  WorkspaceCleanupDeleteOldOrcaChatsParams,
+  WorkspaceCleanupDeleteOldWhaleChatsParams,
   WorkspaceCleanupPreviewParams,
   WorkspaceCleanupReleaseCodexHistoryDiskUsageParams,
   WorkspaceCleanupReportUnsavedEditorsParams,
@@ -2102,10 +2102,10 @@ export const RPC_PARAMS_BY_METHOD = {
   'google.signIn.start': GoogleSignInStartParams,
   'google.signIn.wait': GoogleSignInWaitParams,
   'google.status': GoogleStatusParams,
-  'host.declareAccount': DeclareOrcaAccountParamsSchema,
-  'host.declareClient': OrcadDeclareClientParamsSchema,
+  'host.declareAccount': DeclareWhaleAccountParamsSchema,
+  'host.declareClient': WhaledDeclareClientParamsSchema,
   'host.gitBash.isAvailable': null,
-  'host.peerDesktops': OrcadPeerDesktopsParamsSchema,
+  'host.peerDesktops': WhaledPeerDesktopsParamsSchema,
   'host.platform': null,
   'host.pwsh.isAvailable': null,
   'host.wsl.isAvailable': null,
@@ -2253,23 +2253,23 @@ export const RPC_PARAMS_BY_METHOD = {
   'notifications.testPush': null,
   'notifications.unregisterPush': null,
   'notifications.unsubscribe': NotificationUnsubscribeParams,
-  'orcaAccount.selectOrg': OrcaAccountSelectOrgParams,
-  'orcaAccount.signIn.cancel': OrcaAccountSignInFlowParams,
-  'orcaAccount.signIn.complete': OrcaAccountSignInCompleteParams,
-  'orcaAccount.signIn.start': OrcaAccountSignInStartParams,
-  'orcaAccount.signIn.wait': OrcaAccountSignInWaitParams,
-  'orcaAccount.signOut': null,
-  'orcaAccount.status': null,
-  'orcaAccount.subscribe': null,
-  'orcaAccount.unsubscribe': OrcaAccountUnsubscribeParams,
-  'orcad.migration.abortCatalog': OrcadMigrationCatalogParams,
-  'orcad.migration.abortCatalogByReference': OrcadMigrationCatalogReferenceParams,
-  'orcad.migration.catalogState': OrcadMigrationCatalogParams,
-  'orcad.migration.commitCatalog': OrcadMigrationCommitCatalogParams,
-  'orcad.migration.stageBlobChunk': OrcadMigrationBlobChunkRequestSchema,
-  'orcad.migration.stageCatalog': OrcadMigrationCatalogParams,
-  'orcad.migration.stageSnapshotChunk': OrcadMigrationSnapshotChunkRequestSchema,
-  'orcad.terminalCensus': OrcadTerminalCensusParamsSchema,
+  'whaleAccount.selectOrg': WhaleAccountSelectOrgParams,
+  'whaleAccount.signIn.cancel': WhaleAccountSignInFlowParams,
+  'whaleAccount.signIn.complete': WhaleAccountSignInCompleteParams,
+  'whaleAccount.signIn.start': WhaleAccountSignInStartParams,
+  'whaleAccount.signIn.wait': WhaleAccountSignInWaitParams,
+  'whaleAccount.signOut': null,
+  'whaleAccount.status': null,
+  'whaleAccount.subscribe': null,
+  'whaleAccount.unsubscribe': WhaleAccountUnsubscribeParams,
+  'whaled.migration.abortCatalog': WhaledMigrationCatalogParams,
+  'whaled.migration.abortCatalogByReference': WhaledMigrationCatalogReferenceParams,
+  'whaled.migration.catalogState': WhaledMigrationCatalogParams,
+  'whaled.migration.commitCatalog': WhaledMigrationCommitCatalogParams,
+  'whaled.migration.stageBlobChunk': WhaledMigrationBlobChunkRequestSchema,
+  'whaled.migration.stageCatalog': WhaledMigrationCatalogParams,
+  'whaled.migration.stageSnapshotChunk': WhaledMigrationSnapshotChunkRequestSchema,
+  'whaled.terminalCensus': WhaledTerminalCensusParamsSchema,
   'orchestration.approvalAnswer': ApprovalAnswerParams,
   'orchestration.ask': AskParams,
   'orchestration.brief': BriefParams,
@@ -2483,19 +2483,19 @@ export const RPC_PARAMS_BY_METHOD = {
   'sidebarInputs.workspaceCreations': null,
   'sidebarInputs.workspaceRows': null,
   'sidebarSession.begin': SidebarSessionBeginParams,
-  'skills.autoUpdateBundledOrca': BundledSkillAutoUpdateRequestSchema,
+  'skills.autoUpdateBundledWhale': BundledSkillAutoUpdateRequestSchema,
   'skills.beginUpload': SkillUploadBeginRequestSchema,
   'skills.cancelInstall': SkillsCancelInstallParams,
   'skills.cancelUpload': SkillUploadCommitRequestSchema,
   'skills.commitUpload': SkillUploadCommitRequestSchema,
   'skills.delete': SkillDeleteRequestSchema,
   'skills.discover': SkillsDiscoverParams,
-  'skills.executeBundledOrca': BundledSkillExecuteRequestSchema,
+  'skills.executeBundledWhale': BundledSkillExecuteRequestSchema,
   'skills.getInstallProgress': SkillsGetInstallProgressParams,
   'skills.install': SkillInstallRequestSchema,
   'skills.installBundle': SkillBundleInstallRequestSchema,
   'skills.listManagedInstalls': null,
-  'skills.planBundledOrca': BundledSkillPlanRequestSchema,
+  'skills.planBundledWhale': BundledSkillPlanRequestSchema,
   'skills.previewDelete': SkillDeleteRequestSchema,
   'skills.previewInstall': SkillInstallPreviewRequestSchema,
   'skills.removeInstall': SkillRemoveRequestSchema,
@@ -2579,7 +2579,7 @@ export const RPC_PARAMS_BY_METHOD = {
   'ui.getJiraQuickFilters': null,
   'ui.getJiraSavedFilters': null,
   'ui.mutateJiraSavedFilters': JiraSavedFilterMutationParam,
-  'ui.mutateOrcaHookTrust': UiMutateOrcaHookTrust,
+  'ui.mutateWhaleHookTrust': UiMutateWhaleHookTrust,
   'ui.recordFeatureInteraction': FeatureInteractionIdParam,
   'ui.set': UiUpdate,
   'ui.setCollapsed': SetCollapsedParams,
@@ -2610,10 +2610,10 @@ export const RPC_PARAMS_BY_METHOD = {
   'window.release': WindowReleaseParams,
   'workspaceCleanup.applyRules': WorkspaceCleanupApplyRulesParams,
   'workspaceCleanup.codexHistoryDiskUsage': WorkspaceCleanupCodexHistoryDiskUsageParams,
-  'workspaceCleanup.deleteOldOrcaChats': WorkspaceCleanupDeleteOldOrcaChatsParams,
+  'workspaceCleanup.deleteOldWhaleChats': WorkspaceCleanupDeleteOldWhaleChatsParams,
   'workspaceCleanup.getCachedScan': null,
-  'workspaceCleanup.oldOrcaChats': null,
-  'workspaceCleanup.orcaChatHistoryDiskUsage': null,
+  'workspaceCleanup.oldWhaleChats': null,
+  'workspaceCleanup.whaleChatHistoryDiskUsage': null,
   'workspaceCleanup.preview': WorkspaceCleanupPreviewParams,
   'workspaceCleanup.releaseCodexHistoryDiskUsage':
     WorkspaceCleanupReleaseCodexHistoryDiskUsageParams,

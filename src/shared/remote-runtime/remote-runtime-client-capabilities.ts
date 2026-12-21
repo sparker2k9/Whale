@@ -23,7 +23,7 @@ import {
 } from '../terminal/quick-commands/terminal-quick-command-capabilities'
 import { AGENT_SESSION_BACKGROUND_TASK_CHILD_VIEWS_CAPABILITY } from '../agent-session/background-tasks/agent-session-background-task-child-views-capability'
 import { SKILL_INSTALL_RESULT_V2_CAPABILITY } from '../skills/capabilities/skill-install-capability'
-import { ORCA_SIDEBAR_INPUTS_IS_MAIN } from '../sidebar-list/feed/sidebar-inputs-switch'
+import { WHALE_SIDEBAR_INPUTS_IS_MAIN } from '../sidebar-list/feed/sidebar-inputs-switch'
 import { WORKSPACE_UNREAD_HOST_RAISES_CAPABILITY } from '../worktree/metadata/workspace-unread-raise-capability'
 import { GOOGLE_TRIGGERS_RUNTIME_CAPABILITY } from '../google/google-connect-types'
 import {
@@ -73,7 +73,7 @@ export function remoteRuntimeClientCapabilities(
       BOTS_CHAT_TREE_CONNECTOR_ORIGINS_CAPABILITY,
       // Switch point: every desktop socket, browser hosting's included, leaves the unread flag to
       // a host that raises it.
-      ...(ORCA_SIDEBAR_INPUTS_IS_MAIN ? [WORKSPACE_UNREAD_HOST_RAISES_CAPABILITY] : []),
+      ...(WHALE_SIDEBAR_INPUTS_IS_MAIN ? [WORKSPACE_UNREAD_HOST_RAISES_CAPABILITY] : []),
       // Every client sending this list inflates (desktop/CLI: remote-runtime-sealed-frame; mobile: its channel).
       ...(compressedFramesDisabled() ? [] : [COMPRESSED_FRAMES_CLIENT_CAPABILITY]),
       ...additionalCapabilities

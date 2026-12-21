@@ -30,7 +30,7 @@ describe('structured-json-codec', () => {
       pattern: /codex-\d+/gi,
       bytes: new Uint8Array([0, 127, 255]),
       floats: new Float64Array([1.5, -2.25]),
-      buf: Buffer.from('orca-bun-aot', 'utf8'),
+      buf: Buffer.from('whale-bun-aot', 'utf8'),
       view: new DataView(new Uint8Array([1, 2, 3, 4]).buffer),
       rawBuf: new Uint8Array([9, 8, 7]).buffer,
       big: 9007199254740993123456n,
@@ -99,7 +99,7 @@ describe('structured-json-codec', () => {
     }
     expect(Buffer.isBuffer(result.buf)).toBe(true)
     if (Buffer.isBuffer(result.buf)) {
-      expect(result.buf.toString('utf8')).toBe('orca-bun-aot')
+      expect(result.buf.toString('utf8')).toBe('whale-bun-aot')
     }
     expect(result.view).toBeInstanceOf(DataView)
     if (result.view instanceof DataView) {
@@ -135,9 +135,9 @@ describe('structured-json-codec', () => {
 
   it('escapes user objects containing the sentinel key without colliding with tagged types', () => {
     const spoofed = {
-      __orca_sc__: 'Map',
+      __whale_sc__: 'Map',
       v: 'not-a-map',
-      nested: { __orca_sc__: 'Undef', extra: new Set(['ok']) }
+      nested: { __whale_sc__: 'Undef', extra: new Set(['ok']) }
     }
     const roundTripped = parseStructuredJson(stringifyStructuredJson(spoofed))
     expect(roundTripped).toEqual(spoofed)
@@ -145,7 +145,7 @@ describe('structured-json-codec', () => {
   })
 
   it('preserves own __proto__ keys without mutating prototypes and rejects circular input', () => {
-    const withProto = JSON.parse('{"__proto__":{"polluted":1},"__orca_sc__":"ordinary"}')
+    const withProto = JSON.parse('{"__proto__":{"polluted":1},"__whale_sc__":"ordinary"}')
     const decoded = parseStructuredJson(stringifyStructuredJson(withProto))
     expect(typeof decoded).toBe('object')
     expect(decoded).not.toBeNull()
@@ -161,7 +161,7 @@ describe('structured-json-codec', () => {
   })
 
   it('decodes unicode-escaped sentinel keys instead of bypassing decoding on the fast path', () => {
-    const escaped = '{"\\u005f_orca_sc__":"Set","v":["a","b"]}'
+    const escaped = '{"\\u005f_whale_sc__":"Set","v":["a","b"]}'
     const decoded = parseStructuredJson(escaped)
     expect(decoded).toBeInstanceOf(Set)
     if (decoded instanceof Set) {

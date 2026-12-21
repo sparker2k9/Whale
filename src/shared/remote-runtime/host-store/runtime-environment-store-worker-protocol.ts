@@ -1,7 +1,7 @@
 import type { RemoteServerPairingFailureFields } from '../pairing/remote-server-pairing-failure-copy'
 import type { SecurePathHardeningReport } from '../../secure-storage/secure-path-hardening-report'
 import type * as core0 from './runtime-environment-store-operations'
-import type * as core1 from './runtime-environment-managed-orcad-operations'
+import type * as core1 from './runtime-environment-managed-whaled-operations'
 import type * as core2 from './runtime-environment-ssh-access-operations'
 import type * as core3 from './runtime-environment-wsl-host-operations'
 import type * as core4 from './runtime-environment-resume-pairing-operations'
@@ -35,24 +35,24 @@ export type EnvironmentStoreCommand =
     }
   | { operation: 'markEnvironmentUsed'; args: Parameters<typeof core0.markEnvironmentUsed> }
   | {
-      operation: 'addManagedOrcadEnvironment'
-      args: Parameters<typeof core1.addManagedOrcadEnvironment>
+      operation: 'addManagedWhaledEnvironment'
+      args: Parameters<typeof core1.addManagedWhaledEnvironment>
     }
   | {
-      operation: 'removeManagedOrcadEnvironment'
-      args: Parameters<typeof core1.removeManagedOrcadEnvironment>
+      operation: 'removeManagedWhaledEnvironment'
+      args: Parameters<typeof core1.removeManagedWhaledEnvironment>
     }
   | {
-      operation: 'refreshManagedOrcadPairing'
-      args: Parameters<typeof core1.refreshManagedOrcadPairing>
+      operation: 'refreshManagedWhaledPairing'
+      args: Parameters<typeof core1.refreshManagedWhaledPairing>
     }
   | {
-      operation: 'moveManagedOrcadLocalPort'
-      args: Parameters<typeof core1.moveManagedOrcadLocalPort>
+      operation: 'moveManagedWhaledLocalPort'
+      args: Parameters<typeof core1.moveManagedWhaledLocalPort>
     }
   | {
-      operation: 'recordManagedOrcadMigration'
-      args: Parameters<typeof core1.recordManagedOrcadMigration>
+      operation: 'recordManagedWhaledMigration'
+      args: Parameters<typeof core1.recordManagedWhaledMigration>
     }
   | {
       operation: 'prepareRuntimeEnvironmentSshAccessLink'
@@ -127,24 +127,24 @@ export type EnvironmentStoreSuccess =
     }
   | { operation: 'markEnvironmentUsed'; value: ReturnType<typeof core0.markEnvironmentUsed> }
   | {
-      operation: 'addManagedOrcadEnvironment'
-      value: ReturnType<typeof core1.addManagedOrcadEnvironment>
+      operation: 'addManagedWhaledEnvironment'
+      value: ReturnType<typeof core1.addManagedWhaledEnvironment>
     }
   | {
-      operation: 'removeManagedOrcadEnvironment'
-      value: ReturnType<typeof core1.removeManagedOrcadEnvironment>
+      operation: 'removeManagedWhaledEnvironment'
+      value: ReturnType<typeof core1.removeManagedWhaledEnvironment>
     }
   | {
-      operation: 'refreshManagedOrcadPairing'
-      value: ReturnType<typeof core1.refreshManagedOrcadPairing>
+      operation: 'refreshManagedWhaledPairing'
+      value: ReturnType<typeof core1.refreshManagedWhaledPairing>
     }
   | {
-      operation: 'moveManagedOrcadLocalPort'
-      value: ReturnType<typeof core1.moveManagedOrcadLocalPort>
+      operation: 'moveManagedWhaledLocalPort'
+      value: ReturnType<typeof core1.moveManagedWhaledLocalPort>
     }
   | {
-      operation: 'recordManagedOrcadMigration'
-      value: ReturnType<typeof core1.recordManagedOrcadMigration>
+      operation: 'recordManagedWhaledMigration'
+      value: ReturnType<typeof core1.recordManagedWhaledMigration>
     }
   | {
       operation: 'prepareRuntimeEnvironmentSshAccessLink'

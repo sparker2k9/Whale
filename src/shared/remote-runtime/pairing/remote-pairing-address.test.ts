@@ -47,7 +47,7 @@ describe('parseHostAccessLink', () => {
   })
 
   it('distinguishes copy/paste and payload failure modes instead of collapsing them to invalid-input', () => {
-    const bareValidCode = validLink.slice('orca://pair?code='.length)
+    const bareValidCode = validLink.slice('whale://pair?code='.length)
     expect(parseHostAccessLink(validLink)).toMatchObject({ ok: true })
     expect(parseHostAccessLink(bareValidCode)).toMatchObject({ ok: true })
     expect(parseHostAccessLink(`'${validLink}'`)).toMatchObject({
@@ -75,7 +75,7 @@ describe('parseHostAccessLink', () => {
       kind: 'incomplete-code'
     })
 
-    const expiredMobileLink = `orca://pair?code=${toBase64Url({
+    const expiredMobileLink = `whale://pair?code=${toBase64Url({
       v: 2,
       endpoint: 'ws://192.168.1.25:41000/runtime',
       deviceToken: 'tok-123',
@@ -97,7 +97,7 @@ describe('parseHostAccessLink', () => {
       kind: 'mobile-only'
     })
 
-    const expiredRelayLink = `orca://pair?code=${toBase64Url({
+    const expiredRelayLink = `whale://pair?code=${toBase64Url({
       v: 2,
       endpoint: 'ws://192.168.1.25:41000/runtime',
       deviceToken: 'tok-123',
@@ -118,7 +118,7 @@ describe('parseHostAccessLink', () => {
       kind: 'expired-link'
     })
 
-    const wrongVersionLink = `orca://pair?code=${toBase64Url({
+    const wrongVersionLink = `whale://pair?code=${toBase64Url({
       v: 99,
       endpoint: 'ws://192.168.1.25:41000/runtime',
       deviceToken: 'tok-123',
@@ -129,7 +129,7 @@ describe('parseHostAccessLink', () => {
       kind: 'unsupported-version'
     })
 
-    const missingFieldsLink = `orca://pair?code=${toBase64Url({
+    const missingFieldsLink = `whale://pair?code=${toBase64Url({
       v: 2,
       endpoint: 'ws://192.168.1.25:41000/runtime'
     })}`

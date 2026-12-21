@@ -3,8 +3,8 @@ import { monogramFontScale, monogramWidthEm, suggestRepoMonogram } from './repo-
 
 describe('suggestRepoMonogram', () => {
   it('abbreviates names the way people do', () => {
-    expect(suggestRepoMonogram('orca')).toBe('OR')
-    expect(suggestRepoMonogram('orca-internal')).toBe('OI')
+    expect(suggestRepoMonogram('whale')).toBe('OR')
+    expect(suggestRepoMonogram('whale-internal')).toBe('OI')
     expect(suggestRepoMonogram('myApp')).toBe('MA')
     expect(suggestRepoMonogram('terraform_modules')).toBe('TM')
     expect(suggestRepoMonogram('customer-onboarding-flow')).toBe('CO')
@@ -19,9 +19,9 @@ describe('suggestRepoMonogram', () => {
   })
 
   it('steps to another abbreviation when one is taken', () => {
-    expect(suggestRepoMonogram('orca', ['OR'])).toBe('OC')
-    expect(suggestRepoMonogram('orca-internal', ['OI'])).toBe('OR')
-    expect(suggestRepoMonogram('orca', ['or', 'OC'])).toBe('OA')
+    expect(suggestRepoMonogram('whale', ['OR'])).toBe('OC')
+    expect(suggestRepoMonogram('whale-internal', ['OI'])).toBe('OR')
+    expect(suggestRepoMonogram('whale', ['or', 'OC'])).toBe('OA')
   })
 
   it('always uses the first character for non-Latin scripts even when taken', () => {
@@ -31,7 +31,7 @@ describe('suggestRepoMonogram', () => {
     expect(suggestRepoMonogram('数据中台', ['数'])).toBe('数')
     expect(suggestRepoMonogram('数据看板', ['数'])).toBe('数')
     expect(suggestRepoMonogram('проект', ['П'])).toBe('П')
-    expect(suggestRepoMonogram('orca-東京')).toBe('OR')
+    expect(suggestRepoMonogram('whale-東京')).toBe('OR')
   })
 
   it('keeps the full first grapheme cluster for scripts with combining marks', () => {
@@ -48,7 +48,7 @@ describe('suggestRepoMonogram', () => {
     expect(suggestRepoMonogram('ＡＢＣツール')).toBe('Ａ')
     expect(suggestRepoMonogram('ａｂｃ')).toBe('Ａ')
     expect(suggestRepoMonogram('１２３-app')).toBe('１')
-    expect(suggestRepoMonogram('orca-ＡＢＣ')).toBe('OR')
+    expect(suggestRepoMonogram('whale-ＡＢＣ')).toBe('OR')
     expect(monogramFontScale('Ａ')).toBe(0.72)
   })
 

@@ -5,12 +5,12 @@ import {
   isBunCompiledExecutable,
   isBunStandaloneRuntime
 } from './bun-compiled-executable'
-import { ORCA_APP_RESOURCES_PATH_ENV } from './desktop-bun-aot-runtime'
+import { WHALE_APP_RESOURCES_PATH_ENV } from './desktop-bun-aot-runtime'
 
-export { ORCA_APP_RESOURCES_PATH_ENV }
+export { WHALE_APP_RESOURCES_PATH_ENV }
 
 function compiledSiblingBaseDir(): string {
-  const resourcesDir = process.env[ORCA_APP_RESOURCES_PATH_ENV]?.trim()
+  const resourcesDir = process.env[WHALE_APP_RESOURCES_PATH_ENV]?.trim()
   if (resourcesDir && isAbsolute(resourcesDir)) {
     return resourcesDir
   }

@@ -16,17 +16,17 @@ export const WslDistroIdSchema = lazyZodSchema(() =>
 
 const PortSchema = lazyZodSchema(() => z.number().int().min(1).max(65_535))
 
-/** A managed orcad Orca deployed into a WSL distro and reaches through a `wsl.exe` stdio bridge. */
-export const OrcadWslDeploymentLinkSchema = lazyZodSchema(() =>
+/** A managed whaled Whale deployed into a WSL distro and reaches through a `wsl.exe` stdio bridge. */
+export const WhaledWslDeploymentLinkSchema = lazyZodSchema(() =>
   z.object({
     kind: z.literal('wsl'),
     distro: WslDistroNameSchema,
     distroId: WslDistroIdSchema.optional(),
     /** The desktop loopback port the bridge listens on; the pairing endpoint points here. */
     localPort: PortSchema,
-    /** orcad's listen port inside the distro, which each bridge connection dials. */
+    /** whaled's listen port inside the distro, which each bridge connection dials. */
     remotePort: PortSchema
   })
 )
 
-export type OrcadWslDeploymentLink = z.infer<typeof OrcadWslDeploymentLinkSchema>
+export type WhaledWslDeploymentLink = z.infer<typeof WhaledWslDeploymentLinkSchema>

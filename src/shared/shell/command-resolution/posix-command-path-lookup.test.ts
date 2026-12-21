@@ -18,7 +18,7 @@ describe.skipIf(process.platform === 'win32')('POSIX command path lookup', () =>
     ['with awk', ''],
     ['without awk', 'awk() { return 127; };']
   ])('skips a Windows-mounted PATH entry for a later guest one %s', (_label, shadow) => {
-    const root = mkdtempSync(join(tmpdir(), 'orca-path-lookup-'))
+    const root = mkdtempSync(join(tmpdir(), 'whale-path-lookup-'))
     dirs.push(root)
     for (const dir of ['win/bin', 'share/bin', 'guest/bin']) {
       mkdirSync(join(root, dir), { recursive: true })

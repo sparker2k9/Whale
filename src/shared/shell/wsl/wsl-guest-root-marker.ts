@@ -5,7 +5,7 @@ import type { AgentProcessIdentity } from '../../agent-status/process/agent-proc
 export type WslGuestRoot = { pid: number; startTime: string }
 
 // oxlint-disable-next-line no-control-regex -- the marker is an OSC sequence: ESC ... BEL.
-const MARKER_RE = /\x1b\]777;orca-wsl-root:(\d{1,10}):([0-9a-f-]{36}):(\d{1,20})\x07/
+const MARKER_RE = /\x1b\]777;whale-wsl-root:(\d{1,10}):([0-9a-f-]{36}):(\d{1,20})\x07/
 const MARKER_MAX_LENGTH = 96
 // The bootstrap prints before exec'ing the login shell; later output is the user's, never trusted.
 const LAUNCH_WINDOW_BYTES = 64 * 1024
@@ -17,11 +17,11 @@ const LAUNCH_WINDOW_BYTES = 64 * 1024
  *  `procRoot` is a test seam. */
 export function wslGuestRootMarkerCommand(procRoot = '/proc'): string {
   return (
-    '{ _orca_root_start() { _orca_start=${20-}; }; _orca_start=; ' +
-    `IFS= read -r _orca_boot < ${procRoot}/sys/kernel/random/boot_id && ` +
-    `IFS= read -r _orca_stat < ${procRoot}/$$/stat && _orca_root_start \${_orca_stat##*") "} && ` +
-    '[ -n "$_orca_start" ] && ' +
-    'printf \'\\033]777;orca-wsl-root:%s:%s:%s\\007\' "$$" "$_orca_boot" "$_orca_start"; true; } 2>/dev/null'
+    '{ _whale_root_start() { _whale_start=${20-}; }; _whale_start=; ' +
+    `IFS= read -r _whale_boot < ${procRoot}/sys/kernel/random/boot_id && ` +
+    `IFS= read -r _whale_stat < ${procRoot}/$$/stat && _whale_root_start \${_whale_stat##*") "} && ` +
+    '[ -n "$_whale_start" ] && ' +
+    'printf \'\\033]777;whale-wsl-root:%s:%s:%s\\007\' "$$" "$_whale_boot" "$_whale_start"; true; } 2>/dev/null'
   )
 }
 

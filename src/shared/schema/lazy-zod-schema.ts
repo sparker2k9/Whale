@@ -1,6 +1,6 @@
 import type { ZodType } from 'zod'
 
-declare const __ORCA_BUN_AOT__: boolean | undefined
+declare const __WHALE_BUN_AOT__: boolean | undefined
 
 type GlobalWithZodInternals = typeof globalThis & {
   __zod_globalConfig?: Record<string, unknown>
@@ -20,7 +20,7 @@ export function enableZodJitlessForBunAot(): void {
   }
 }
 
-if (typeof __ORCA_BUN_AOT__ === 'boolean' && __ORCA_BUN_AOT__) {
+if (typeof __WHALE_BUN_AOT__ === 'boolean' && __WHALE_BUN_AOT__) {
   enableZodJitlessForBunAot()
 }
 

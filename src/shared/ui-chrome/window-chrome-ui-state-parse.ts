@@ -5,7 +5,7 @@ import { clampEditorFontZoomLevel } from '../editor/editor-font-zoom'
 import { clampMarkdownTocPanelWidth } from '../editor/markdown/markdown-toc-panel-width'
 import { normalizeVisibleExecutionHostIds } from '../execution-host/execution-host'
 import { clampNativeChatFontSize } from '../native-chat/settings/native-chat-appearance-settings'
-import type { PersistedUIState } from '../orca-profiles/persisted-ui-state-types'
+import type { PersistedUIState } from '../whale-profiles/persisted-ui-state-types'
 import { isPluginPanelTabKey } from '../plugins/frames/plugin-tab-key'
 import { clampCombinedDiffFileTreeWidth } from '../source-control/diff/combined-diff-file-tree-width'
 import {

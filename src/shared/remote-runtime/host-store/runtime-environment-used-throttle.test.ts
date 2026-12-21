@@ -21,7 +21,7 @@ type DeferredEnqueue = {
 
 const TOKEN_A = 'token-a'
 const TOKEN_B = 'token-b'
-const USER_DATA_PATH = '/tmp/orca-throttle-unit-test'
+const USER_DATA_PATH = '/tmp/whale-throttle-unit-test'
 const SELECTOR = 'env-1'
 const SUCCESS: EnvironmentStoreSuccess = { operation: 'markEnvironmentUsed', value: undefined }
 
@@ -220,9 +220,9 @@ describe('runtime-environment-used-throttle edge cases', () => {
     expect(clearReadCaches).not.toHaveBeenCalled()
 
     await submitEnvironmentStoreMutation(
-      { operation: 'removeManagedOrcadEnvironment', args: [USER_DATA_PATH, SELECTOR] },
+      { operation: 'removeManagedWhaledEnvironment', args: [USER_DATA_PATH, SELECTOR] },
       clearReadCaches,
-      () => Promise.resolve({ operation: 'removeManagedOrcadEnvironment', value: undefined })
+      () => Promise.resolve({ operation: 'removeManagedWhaledEnvironment', value: undefined })
     )
     expect(clearReadCaches).toHaveBeenCalledTimes(1)
 

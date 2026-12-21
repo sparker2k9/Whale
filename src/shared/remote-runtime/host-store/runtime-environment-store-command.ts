@@ -1,5 +1,5 @@
 import * as core0 from './runtime-environment-store-operations'
-import * as core1 from './runtime-environment-managed-orcad-operations'
+import * as core1 from './runtime-environment-managed-whaled-operations'
 import * as core2 from './runtime-environment-ssh-access-operations'
 import * as core3 from './runtime-environment-wsl-host-operations'
 import * as core4 from './runtime-environment-resume-pairing-operations'
@@ -48,30 +48,30 @@ export function executeEnvironmentStoreCommand(
       }
     case 'markEnvironmentUsed':
       return { operation: command.operation, value: core0.markEnvironmentUsed(...command.args) }
-    case 'addManagedOrcadEnvironment':
+    case 'addManagedWhaledEnvironment':
       return {
         operation: command.operation,
-        value: core1.addManagedOrcadEnvironment(...command.args)
+        value: core1.addManagedWhaledEnvironment(...command.args)
       }
-    case 'removeManagedOrcadEnvironment':
+    case 'removeManagedWhaledEnvironment':
       return {
         operation: command.operation,
-        value: core1.removeManagedOrcadEnvironment(...command.args)
+        value: core1.removeManagedWhaledEnvironment(...command.args)
       }
-    case 'refreshManagedOrcadPairing':
+    case 'refreshManagedWhaledPairing':
       return {
         operation: command.operation,
-        value: core1.refreshManagedOrcadPairing(...command.args)
+        value: core1.refreshManagedWhaledPairing(...command.args)
       }
-    case 'moveManagedOrcadLocalPort':
+    case 'moveManagedWhaledLocalPort':
       return {
         operation: command.operation,
-        value: core1.moveManagedOrcadLocalPort(...command.args)
+        value: core1.moveManagedWhaledLocalPort(...command.args)
       }
-    case 'recordManagedOrcadMigration':
+    case 'recordManagedWhaledMigration':
       return {
         operation: command.operation,
-        value: core1.recordManagedOrcadMigration(...command.args)
+        value: core1.recordManagedWhaledMigration(...command.args)
       }
     case 'prepareRuntimeEnvironmentSshAccessLink':
       return {

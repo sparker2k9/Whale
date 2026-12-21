@@ -1,4 +1,4 @@
-const TAG = '__orca_sc__'
+const TAG = '__whale_sc__'
 
 const TYPED_ARRAY_CTORS = new Map<string, new (buffer: ArrayBuffer) => ArrayBufferView>([
   ['Int8Array', Int8Array],

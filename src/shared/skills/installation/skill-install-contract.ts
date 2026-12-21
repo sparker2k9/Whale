@@ -190,7 +190,7 @@ export type SkillPlacementResult = {
   path: string
   topology: 'canonical-copy' | 'provider-alias' | 'independent-copy'
   status: 'installed' | 'unchanged' | 'removed' | 'skipped' | 'failed'
-  errorCategory?: string
+  errWhaletegory?: string
   failure?: SkillInstallFailure
 }
 
@@ -213,7 +213,7 @@ export type SkillInstallResult = {
     kind: 'modified' | 'unowned' | 'external-link' | 'name-collision'
     existingDigest?: string
   }
-  errorCategory?: string
+  errWhaletegory?: string
   failure?: SkillInstallFailure
 }
 
@@ -239,7 +239,7 @@ export const SkillInstallResultSchema: z.ZodType<SkillInstallResult> = lazyZodSc
         path: z.string(),
         topology: z.enum(['canonical-copy', 'provider-alias', 'independent-copy']),
         status: z.enum(['installed', 'unchanged', 'removed', 'skipped', 'failed']),
-        errorCategory: z.string().optional(),
+        errWhaletegory: z.string().optional(),
         failure: SkillInstallFailureSchema.optional()
       })
     ),
@@ -249,7 +249,7 @@ export const SkillInstallResultSchema: z.ZodType<SkillInstallResult> = lazyZodSc
         existingDigest: z.string().optional()
       })
       .optional(),
-    errorCategory: z.string().optional(),
+    errWhaletegory: z.string().optional(),
     failure: SkillInstallFailureSchema.optional()
   })
 )

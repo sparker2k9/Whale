@@ -13,7 +13,7 @@ const HookTrustKind = lazyZodSchema(() =>
   z.enum(['setup', 'initialize', 'refresh', 'commands', 'archive', 'issueCommand', 'vmRecipe'])
 )
 
-export const UiMutateOrcaHookTrust = lazyZodSchema(() =>
+export const UiMutateWhaleHookTrust = lazyZodSchema(() =>
   z.discriminatedUnion('action', [
     z.object({
       action: z.literal('confirm'),
@@ -32,4 +32,4 @@ export const UiMutateOrcaHookTrust = lazyZodSchema(() =>
   ])
 )
 
-export type UiMutateOrcaHookTrustParams = z.infer<typeof UiMutateOrcaHookTrust>
+export type UiMutateWhaleHookTrustParams = z.infer<typeof UiMutateWhaleHookTrust>

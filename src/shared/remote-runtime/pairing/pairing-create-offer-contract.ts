@@ -13,7 +13,7 @@ export const PairingCreateOfferParamsSchema = lazyZodSchema(() =>
       relay: z.boolean().optional(),
       grantDesktopControl: z.boolean().optional(),
       rotate: z.boolean().optional(),
-      /** The terminal `orca pair` ran in; one a paired client opened tags the offer with that client. */
+      /** The terminal `whale pair` ran in; one a paired client opened tags the offer with that client. */
       callerTerminalHandle: z.string().min(1).max(256).optional()
     })
     .strict()
@@ -44,6 +44,6 @@ export type PairingCreateOfferResult =
       available: false
       reason: string
       guidance: string
-      /** Why Orca Relay could not mint the invite, e.g. `relay_control_closed_4409`. */
+      /** Why Whale Relay could not mint the invite, e.g. `relay_control_closed_4409`. */
       relayFailure?: MobileRelayMintFailure
     }

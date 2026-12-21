@@ -9,7 +9,7 @@ export type BunAotRuntimeInstallState =
 
 export type BunAotRuntimeStatus = {
   state: BunAotRuntimeInstallState
-  /** True when the current Orca session is actively dispatching helpers through the AOT runtime. */
+  /** True when the current Whale session is actively dispatching helpers through the AOT runtime. */
   activeInSession: boolean
   supported: boolean
   downloadedBytes: number
@@ -20,7 +20,7 @@ export type BunAotRuntimeStatus = {
 }
 
 export const BUN_AOT_RUNTIME_PROGRESS_CHANNEL = 'bun-aot-runtime:progress'
-export const BUN_AOT_RUNTIME_ACTIVE_ARGUMENT = '--orca-bun-aot-runtime-active'
+export const BUN_AOT_RUNTIME_ACTIVE_ARGUMENT = '--whale-bun-aot-runtime-active'
 
 export function isSameBunAotRuntimeStatus(a: BunAotRuntimeStatus, b: BunAotRuntimeStatus): boolean {
   return (

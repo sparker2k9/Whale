@@ -12,7 +12,7 @@ import {
 import {
   indexExecutionHostsById,
   pickerExecutionHosts
-} from '../../execution-host/managed-orcad-execution-host'
+} from '../../execution-host/managed-whaled-execution-host'
 import { runtimeEnvironmentStatusFromSnapshot } from '../host-status/runtime-host-status'
 import type { RuntimeStatus } from '../session-graph/runtime-session-contracts'
 import type { ExecutionHostRegistryEntry } from '../../execution-host/execution-host-registry-entry'

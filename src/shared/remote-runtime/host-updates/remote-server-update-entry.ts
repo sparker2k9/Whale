@@ -6,11 +6,11 @@ import type {
 } from '../host-catalog/remote-server-update'
 import type { RuntimeStatus } from '../session-graph/runtime-session-contracts'
 import type {
-  OrcadManagedDeferral,
-  OrcadManagedDeployResult,
-  OrcadManagedPastLiveTerminals,
-  OrcadManagedRuntimeStatus
-} from '../orcad-lifecycle/orcad-managed-runtime'
+  WhaledManagedDeferral,
+  WhaledManagedDeployResult,
+  WhaledManagedPastLiveTerminals,
+  WhaledManagedRuntimeStatus
+} from '../whaled-lifecycle/whaled-managed-runtime'
 import type { UpdateCheckOptions } from '../../updater/update-status-types'
 
 export type RemoteServerUpdatePhase =
@@ -42,8 +42,8 @@ export type RemoteServerUpdateEntry = {
   error: string | null
   /** This desktop updates it over SSH, not through the host's own updater. */
   managedOverSsh?: boolean
-  /** True when the paired host reported Linux with no Electron desktop window (headless orcad). */
-  isLinuxOrcad?: boolean
+  /** True when the paired host reported Linux with no Electron desktop window (headless whaled). */
+  isLinuxWhaled?: boolean
   /** This app's version when it was compared; read through getRemoteServerNewerThanClientVersion. */
   clientVersion?: string | null
   /** The restart the host accepted, so a client can wait for it again. */
@@ -51,7 +51,7 @@ export type RemoteServerUpdateEntry = {
   /** True when a stale-runtime refusal requires a fresh check before retrying download. */
   needsRecheck?: boolean
   /** Held for running terminals; only this row's Update anyway sends it, never Update all. */
-  updateAnyway?: OrcadManagedPastLiveTerminals
+  updateAnyway?: WhaledManagedPastLiveTerminals
 }
 
 /** Rows Update all runs: offered or failed, and not held for the user's Update anyway. */
@@ -84,13 +84,13 @@ export type RemoteServerUpdateTransport = {
   /** True when check/download/install already enforce entry.runtimeId at the transport layer. */
   fencesRuntimeId?: boolean
   /** Servers this desktop runs over SSH; absent on clients that can't manage SSH hosts. */
-  getManagedStatus?: (environmentId: string) => Promise<OrcadManagedRuntimeStatus>
+  getManagedStatus?: (environmentId: string) => Promise<WhaledManagedRuntimeStatus>
   updateManaged?: (
     environmentId: string,
-    pastLiveTerminals?: OrcadManagedPastLiveTerminals
-  ) => Promise<OrcadManagedDeployResult>
+    pastLiveTerminals?: WhaledManagedPastLiveTerminals
+  ) => Promise<WhaledManagedDeployResult>
   /** Words a managed update that did not go through; `held` when Update anyway can pass it. */
-  describeManagedOutcome?: (result: OrcadManagedDeferral, held: boolean) => string
+  describeManagedOutcome?: (result: WhaledManagedDeferral, held: boolean) => string
 }
 
 /** A failure in the client's words, else the raw error message. */
@@ -116,5 +116,5 @@ export type RemoteServerUpdateRunOptions = {
   checkOptions?: UpdateCheckOptions
   timing?: RemoteServerUpdateTiming
   /** The row's Update anyway confirmation; Update all never passes it. */
-  pastLiveTerminals?: OrcadManagedPastLiveTerminals
+  pastLiveTerminals?: WhaledManagedPastLiveTerminals
 }

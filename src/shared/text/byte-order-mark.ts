@@ -1,5 +1,5 @@
 // Editors on Windows often save a BOM, which JSON and config parsers otherwise report as an error.
-// Char codes, not literals: bundlers emit those as a raw BOM, which the orcad bundle rejects.
+// Char codes, not literals: bundlers emit those as a raw BOM, which the whaled bundle rejects.
 export const BYTE_ORDER_MARK = String.fromCharCode(0xfeff)
 
 export function hasByteOrderMark(content: string): boolean {

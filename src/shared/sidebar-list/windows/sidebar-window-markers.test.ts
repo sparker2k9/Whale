@@ -133,7 +133,7 @@ function planRows(args: {
 }
 
 describe('applySidebarWindowMarkers', () => {
-  const repoA = makeRepo('repo-a', 'orca')
+  const repoA = makeRepo('repo-a', 'whale')
   const repoB = makeRepo('repo-b', 'acme-api')
   const wtA1 = makeWorktree('repo-a::wt1', 'repo-a', { status: 'in-progress' })
   const wtA2 = makeWorktree('repo-a::wt2', 'repo-a', { status: 'in-review' })

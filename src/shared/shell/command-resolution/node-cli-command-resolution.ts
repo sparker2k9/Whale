@@ -314,7 +314,7 @@ export function* cliRuntimePathPairing<T extends NodeJS.ProcessEnv>(
   }
   const pathKey = platform === 'win32' ? firstWindowsPathEnvKey(env) : 'PATH'
   const pathDelimiter = platform === 'win32' ? ';' : delimiter
-  // Missing child PATH inherits Orca’s; pair over that inherited value.
+  // Missing child PATH inherits Whale’s; pair over that inherited value.
   const segments = splitPath(env[pathKey] ?? process.env[pathKey], platform, pathDelimiter)
   const alternateCasePathKeys =
     platform === 'win32'

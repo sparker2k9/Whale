@@ -3,8 +3,8 @@ import { realpath } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { basename, dirname, isAbsolute, join, relative, toNamespacedPath } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import type * as WindowsSecurityModule from '@orca/windows-security'
-import { ORCAD_WINDOWS_SECURITY_FILENAME } from '../remote-runtime/orcad-distribution/orcad-artifacts'
+import type * as WindowsSecurityModule from '@whale/windows-security'
+import { WHALED_WINDOWS_SECURITY_FILENAME } from '../remote-runtime/whaled-distribution/whaled-artifacts'
 import { isBunCompiledExecutable } from '../runtime/bun-compiled-executable'
 import { installSiblingDir } from '../runtime/install-sibling-require'
 
@@ -54,7 +54,7 @@ const requireFromHere = createRequire(
 
 let loaded: WindowsSecurity | { error: string } | null = null
 
-/** Load orcad’s staged binary at its slot root; desktop/CLI packages must resolve inside the app.
+/** Load whaled’s staged binary at its slot root; desktop/CLI packages must resolve inside the app.
  * Bare package lookup could escape to C:\node_modules, which another local user can create. */
 export function loadWindowsSecurity(): WindowsSecurity | { error: string } {
   loaded ??= loadOnce()
@@ -83,11 +83,11 @@ async function loadOnceAsync(): Promise<WindowsSecurity | { error: string }> {
   }
   const failures: string[] = []
   const candidates = [
-    () => join(nativeLookupDirectory, ORCAD_WINDOWS_SECURITY_FILENAME),
+    () => join(nativeLookupDirectory, WHALED_WINDOWS_SECURITY_FILENAME),
     ...(compiledExecutable
       ? []
-      : [() => join(nativeLookupDirectory, '..', '..', ORCAD_WINDOWS_SECURITY_FILENAME)]),
-    () => trustedPackagePathAsync(requireFromHere.resolve('@orca/windows-security'), appRoots())
+      : [() => join(nativeLookupDirectory, '..', '..', WHALED_WINDOWS_SECURITY_FILENAME)]),
+    () => trustedPackagePathAsync(requireFromHere.resolve('@whale/windows-security'), appRoots())
   ]
   for (const candidate of candidates) {
     try {
@@ -110,7 +110,7 @@ export async function trustedPackagePathAsync(
       return real
     }
   }
-  throw new Error(`refusing @orca/windows-security outside the app: ${real}`)
+  throw new Error(`refusing @whale/windows-security outside the app: ${real}`)
 }
 
 function loadOnce(): WindowsSecurity | { error: string } {
@@ -119,11 +119,11 @@ function loadOnce(): WindowsSecurity | { error: string } {
   }
   const failures: string[] = []
   const candidates = [
-    () => join(nativeLookupDirectory, ORCAD_WINDOWS_SECURITY_FILENAME),
+    () => join(nativeLookupDirectory, WHALED_WINDOWS_SECURITY_FILENAME),
     ...(compiledExecutable
       ? []
-      : [() => join(nativeLookupDirectory, '..', '..', ORCAD_WINDOWS_SECURITY_FILENAME)]),
-    () => trustedPackagePath(requireFromHere.resolve('@orca/windows-security'), appRoots())
+      : [() => join(nativeLookupDirectory, '..', '..', WHALED_WINDOWS_SECURITY_FILENAME)]),
+    () => trustedPackagePath(requireFromHere.resolve('@whale/windows-security'), appRoots())
   ]
   for (const candidate of candidates) {
     try {
@@ -158,7 +158,7 @@ export function trustedPackagePath(resolved: string, roots: readonly string[]): 
   if (roots.some((root) => isInsidePackageRoot(real, realpathSync(root)))) {
     return real
   }
-  throw new Error(`refusing @orca/windows-security outside the app: ${real}`)
+  throw new Error(`refusing @whale/windows-security outside the app: ${real}`)
 }
 
 function isInsidePackageRoot(real: string, root: string): boolean {
@@ -235,7 +235,7 @@ function prepare(raw: RawWindowsSecurityBinding): WindowsSecurity {
         }
         return raw.dpapiProtectData(data)
       },
-      // Staged orcad binaries are loaded directly (.node) without index.js's hasNativeExport wrapper.
+      // Staged whaled binaries are loaded directly (.node) without index.js's hasNativeExport wrapper.
       hasNativeExport: (name) =>
         typeof raw.hasNativeExport === 'function'
           ? raw.hasNativeExport(name)

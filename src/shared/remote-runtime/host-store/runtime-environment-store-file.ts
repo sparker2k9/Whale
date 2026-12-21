@@ -61,7 +61,7 @@ function persistedStoreFromRecords(
 ): RuntimeEnvironmentStore {
   if (unreadable.length > 0) {
     warnUnreadableEnvironmentState(
-      `Skipping ${unreadable.length} unreadable server record(s) in ${getEnvironmentStorePath(userDataPath)} (ids: ${unreadable.map((record) => record.id ?? '<none>').join(', ')}); they may need a newer version of Orca and are kept on disk.`
+      `Skipping ${unreadable.length} unreadable server record(s) in ${getEnvironmentStorePath(userDataPath)} (ids: ${unreadable.map((record) => record.id ?? '<none>').join(', ')}); they may need a newer version of Whale and are kept on disk.`
     )
   }
   return {
@@ -187,7 +187,7 @@ function mergeEnvironmentStore(
   const hidden = store.environments.filter((environment) => isHidden(environment.id))
   if (hidden.length > 0) {
     warnUnreadableEnvironmentState(
-      `Hiding ${hidden.length} server(s) whose links cannot be read (ids: ${hidden.map((environment) => environment.id).join(', ')}); they may need a newer version of Orca.`
+      `Hiding ${hidden.length} server(s) whose links cannot be read (ids: ${hidden.map((environment) => environment.id).join(', ')}); they may need a newer version of Whale.`
     )
   }
   return {
@@ -214,7 +214,7 @@ export function writeEnvironmentStore(userDataPath: string, store: RuntimeEnviro
   const unreadableIds = new Set(onDisk.unreadable.map((record) => record.id))
   // A new readable record must not shadow one a newer build owns under the same id.
   if (environments.some(({ id }) => unreadableIds.has(id) && !readableIds.has(id))) {
-    throw remoteServerPairingStoreError('idNeedsNewerOrca')
+    throw remoteServerPairingStoreError('idNeedsNewerWhale')
   }
   let serialized: string
   try {
@@ -229,7 +229,7 @@ export function writeEnvironmentStore(userDataPath: string, store: RuntimeEnviro
     if (error instanceof JsonStringifyByteLimitError) {
       throw new RuntimeEnvironmentStoreError(
         'runtime_error',
-        `Could not write Orca environments at ${path}; the store exceeds its durable capacity.`
+        `Could not write Whale environments at ${path}; the store exceeds its durable capacity.`
       )
     }
     throw error

@@ -44,7 +44,7 @@ export const Screencast = lazyZodSchema(() =>
     prints: z.literal(1).optional(),
     // Hear async or dialog-interrupted clipboard writes this viewer's own input makes as `clipboardWrite` events. Old hosts strip it.
     clipboardWrites: z.literal(1).optional(),
-    // Sidecar-only: identifies the orcad viewer that owns this stream; non-sidecar hosts strip it.
+    // Sidecar-only: identifies the whaled viewer that owns this stream; non-sidecar hosts strip it.
     clipboardViewerId: z.string().min(1).max(128).optional()
   })
 )

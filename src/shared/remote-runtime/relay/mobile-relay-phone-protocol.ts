@@ -8,12 +8,12 @@ const EpochMsSchema = lazyZodSchema(() =>
 // Use standard Authorization Bearer so iOS/Android HTTP stacks strip credentials on cross-origin redirects.
 export const RELAY_PHONE_AUTH_HEADER = 'authorization'
 export const encodeRelayPhoneAuthHeader = (credential: string): string => `Bearer ${credential}`
-export const RELAY_PHONE_E2EE_HELLO_HEADER = 'x-orca-e2ee-hello'
-export const RELAY_HOST_DATA_TICKET_HEADER = 'x-orca-host-data-ticket'
-export const RELAY_HOST_DATA_GENERATION_HEADER = 'x-orca-host-data-generation'
-export const RELAY_HOST_DATA_E2EE_READY_HEADER = 'x-orca-e2ee-ready'
-export const RELAY_HOST_DATA_ATTACHED_HEADER = 'x-orca-data-attached'
-export const RELAY_HOST_DATA_E2EE_READY_FORWARDED_HEADER = 'x-orca-e2ee-ready-forwarded'
+export const RELAY_PHONE_E2EE_HELLO_HEADER = 'x-whale-e2ee-hello'
+export const RELAY_HOST_DATA_TICKET_HEADER = 'x-whale-host-data-ticket'
+export const RELAY_HOST_DATA_GENERATION_HEADER = 'x-whale-host-data-generation'
+export const RELAY_HOST_DATA_E2EE_READY_HEADER = 'x-whale-e2ee-ready'
+export const RELAY_HOST_DATA_ATTACHED_HEADER = 'x-whale-data-attached'
+export const RELAY_HOST_DATA_E2EE_READY_FORWARDED_HEADER = 'x-whale-e2ee-ready-forwarded'
 
 export const RelayPhoneHelloSchema = lazyZodSchema(() =>
   z.union([

@@ -1,5 +1,5 @@
 import 'smol-toml'
-import '../../orca-profiles/constants'
+import '../../whale-profiles/constants'
 import '../../source-control/ai/settings/source-control-ai-recipe-save'
 import '../../source-control/ai/source-control-ai-operation-policy'
 import '../../source-control/ai/recipes/source-control-action-launch-preferences'
@@ -10,7 +10,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import './agents/powershell-agent-wrappers'
 import { getPowerShellCodexShellLaunchPreflight } from './agents/codex-shell-function'
 import {
@@ -48,7 +48,7 @@ const isWindows = process.platform === 'win32'
 it.skipIf(!isWindows)(
   'runs npm Codex past a policy-blocked shim with its args, stdin and exit code',
   async () => {
-    const root = await mkdtemp(join(tmpdir(), 'orca npm codex '))
+    const root = await mkdtemp(join(tmpdir(), 'whale npm codex '))
     try {
       const bin = join(root, 'node_modules', '@openai', 'codex', 'bin')
       await mkdir(bin, { recursive: true })
@@ -77,14 +77,14 @@ it.skipIf(!isWindows)(
         cwd: root,
         env: {
           ...Object.fromEntries(
-            Object.entries(process.env).filter(([k]) => !k.startsWith('ORCA_'))
+            Object.entries(process.env).filter(([k]) => !k.startsWith('WHALE_'))
           ),
-          ORCA_PANE_KEY: 'pane'
+          WHALE_PANE_KEY: 'pane'
         }
       })
       expect(result.code, JSON.stringify(result)).toBe(17)
       expect(result.stdout.trim().split(/\r?\n/)).toEqual([
-        "--no-daemon|-c|shell_environment_policy.set.ORCA_PANE_KEY='pane'|arg & value",
+        "--no-daemon|-c|shell_environment_policy.set.WHALE_PANE_KEY='pane'|arg & value",
         'from stdin'
       ])
     } finally {
@@ -109,10 +109,10 @@ const POWERSHELLS = [
 ]
 
 describe.each(POWERSHELLS)(
-  '__OrcaEscapeNativeArgs under $name',
+  '__WhaleEscapeNativeArgs under $name',
   ({ powershell, prelude, available }) => {
     it.skipIf(!available)('delivers embedded quotes and backslashes exactly', async () => {
-      const root = await mkdtemp(join(tmpdir(), 'orca-ps-native-args-'))
+      const root = await mkdtemp(join(tmpdir(), 'whale-ps-native-args-'))
       try {
         for (const value of [
           'say "hi" to "bob"',
@@ -139,7 +139,7 @@ describe.each(POWERSHELLS)(
             powershell,
             (native) =>
               `${prelude}\n${getPowerShellEscapeNativeArgsFunction()}\n` +
-              `function agent { $a = @(__OrcaEscapeNativeArgs 'node.exe' $args); ${native} @a }\n` +
+              `function agent { $a = @(__WhaleEscapeNativeArgs 'node.exe' $args); ${native} @a }\n` +
               `agent ${quotePowerShellLiteral(value)}`
           )
           expect(argv).toEqual([value])

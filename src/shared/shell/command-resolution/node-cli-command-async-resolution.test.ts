@@ -34,7 +34,7 @@ import {
 const tempDirs: string[] = []
 
 function createTempDir(): string {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-cli-async-res-'))
+  const dir = mkdtempSync(join(tmpdir(), 'whale-cli-async-res-'))
   tempDirs.push(dir)
   return dir
 }

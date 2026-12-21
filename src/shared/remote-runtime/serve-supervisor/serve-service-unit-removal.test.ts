@@ -8,7 +8,7 @@ function managerReply(directory: string): string {
 }
 
 function fixture(): { root: string; home: string; fallback: string } {
-  const root = mkdtempSync(join('/var/tmp', 'orca-uninstall-units-'))
+  const root = mkdtempSync(join('/var/tmp', 'whale-uninstall-units-'))
   const home = join(root, 'home')
   return { root, home, fallback: join(home, '.config', 'systemd', 'user') }
 }
@@ -19,8 +19,8 @@ describe.skipIf(process.platform !== 'linux')('serve service unit discovery', ()
     try {
       const managerDir = join(root, 'manager config', 'systemd', 'user')
       mkdirSync(managerDir, { recursive: true })
-      writeFileSync(join(managerDir, 'orca-serve.service'), '[Unit]\n')
-      writeFileSync(join(managerDir, 'orca-serve-deadbeef.service'), '[Unit]\n')
+      writeFileSync(join(managerDir, 'whale-serve.service'), '[Unit]\n')
+      writeFileSync(join(managerDir, 'whale-serve-deadbeef.service'), '[Unit]\n')
       writeFileSync(join(managerDir, 'unrelated.service'), '[Unit]\n')
       const run: ServeServiceRun = async (program) => ({
         code: program === 'busctl' ? 0 : 1,
@@ -33,8 +33,8 @@ describe.skipIf(process.platform !== 'linux')('serve service unit discovery', ()
       })
 
       expect(units.map((unit) => unit.name).sort()).toEqual([
-        'orca-serve-deadbeef.service',
-        'orca-serve.service'
+        'whale-serve-deadbeef.service',
+        'whale-serve.service'
       ])
       expect(units.every((unit) => unit.unitPath.startsWith(managerDir))).toBe(true)
     } finally {
@@ -46,7 +46,7 @@ describe.skipIf(process.platform !== 'linux')('serve service unit discovery', ()
     const { root, home, fallback } = fixture()
     try {
       mkdirSync(fallback, { recursive: true })
-      writeFileSync(join(fallback, 'orca-serve.service'), '[Unit]\n')
+      writeFileSync(join(fallback, 'whale-serve.service'), '[Unit]\n')
 
       const units = await listInstalledServeServiceUnits('linux', home, {
         run: async () => ({ code: 1, out: 'No session bus' })
@@ -55,8 +55,8 @@ describe.skipIf(process.platform !== 'linux')('serve service unit discovery', ()
       expect(units).toEqual([
         {
           manager: 'systemd',
-          name: 'orca-serve.service',
-          unitPath: join(fallback, 'orca-serve.service')
+          name: 'whale-serve.service',
+          unitPath: join(fallback, 'whale-serve.service')
         }
       ])
     } finally {
@@ -71,15 +71,15 @@ describe.skipIf(process.platform !== 'linux')('serve service unit discovery', ()
       const nested = join(runtimeDir, 'config', 'systemd', 'user')
       mkdirSync(nested, { recursive: true })
       mkdirSync(fallback, { recursive: true })
-      writeFileSync(join(nested, 'orca-serve.service'), '[Unit]\n')
-      writeFileSync(join(fallback, 'orca-serve.service'), '[Unit]\n')
+      writeFileSync(join(nested, 'whale-serve.service'), '[Unit]\n')
+      writeFileSync(join(fallback, 'whale-serve.service'), '[Unit]\n')
 
       const units = await listInstalledServeServiceUnits('linux', home, {
         runtimeDir,
         run: async () => ({ code: 0, out: managerReply(nested) })
       })
 
-      expect(units.map((unit) => unit.unitPath)).toEqual([join(fallback, 'orca-serve.service')])
+      expect(units.map((unit) => unit.unitPath)).toEqual([join(fallback, 'whale-serve.service')])
     } finally {
       rmSync(root, { recursive: true, force: true })
     }
@@ -91,15 +91,15 @@ describe.skipIf(process.platform !== 'linux')('serve service unit discovery', ()
       const runtimeDir = join(root, 'session', 'systemd', 'user')
       mkdirSync(runtimeDir, { recursive: true })
       mkdirSync(fallback, { recursive: true })
-      writeFileSync(join(runtimeDir, 'orca-serve.service'), '[Unit]\n')
-      writeFileSync(join(fallback, 'orca-serve.service'), '[Unit]\n')
+      writeFileSync(join(runtimeDir, 'whale-serve.service'), '[Unit]\n')
+      writeFileSync(join(fallback, 'whale-serve.service'), '[Unit]\n')
 
       const units = await listInstalledServeServiceUnits('linux', home, {
         runtimeDir,
         run: async () => ({ code: 0, out: managerReply(runtimeDir) })
       })
 
-      expect(units.map((unit) => unit.unitPath)).toEqual([join(fallback, 'orca-serve.service')])
+      expect(units.map((unit) => unit.unitPath)).toEqual([join(fallback, 'whale-serve.service')])
     } finally {
       rmSync(root, { recursive: true, force: true })
     }

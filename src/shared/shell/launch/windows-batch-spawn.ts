@@ -1,4 +1,4 @@
-import { windowsComSpec } from '@orca/process-host/windows-system-binary'
+import { windowsComSpec } from '@whale/process-host/windows-system-binary'
 
 /** Full path to cmd.exe for GUI and service-launched processes. */
 export function getCmdExePath(): string {

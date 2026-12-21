@@ -3,7 +3,7 @@ import { z } from 'zod'
 import { lazyZodSchema } from '../../schema/lazy-zod-schema'
 
 export const SKILL_PACKAGE_SCHEMA_VERSION = 1 as const
-export const SKILL_PACKAGE_CONTENT_TYPE = 'application/vnd.orca.skill+tar+gzip'
+export const SKILL_PACKAGE_CONTENT_TYPE = 'application/vnd.whale.skill+tar+gzip'
 export const SKILL_PACKAGE_MAX_COMPRESSED_BYTES = 40 * 1024 * 1024
 export const SKILL_PACKAGE_MAX_MANIFEST_BYTES = 1024 * 1024
 

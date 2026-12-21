@@ -34,7 +34,7 @@ function runManagedLaunchCheck(
   ostype = '',
   shellMode = ''
 ): void {
-  const root = mkdtempSync(join(tmpdir(), 'orca-claude-shell-fn-'))
+  const root = mkdtempSync(join(tmpdir(), 'whale-claude-shell-fn-'))
   try {
     const binDir = join(root, 'bin')
     mkdirSync(binDir)
@@ -62,7 +62,7 @@ function runManagedLaunchCheck(
         '#!/bin/sh',
         '{',
         '  printf "CONFIG=%s\\n" "${CLAUDE_CONFIG_DIR-<unset>}"',
-        '  printf "INJECTED=%s\\n" "${ORCA_CLAUDE_INJECTED_CONFIG_DIR-<unset>}"',
+        '  printf "INJECTED=%s\\n" "${WHALE_CLAUDE_INJECTED_CONFIG_DIR-<unset>}"',
         '  printf "OAUTH=%s\\n" "${CLAUDE_CODE_OAUTH_TOKEN-<unset>}"',
         '  printf "ARG=%s\\n" "$@"',
         `} > "${captureFile}"`,
@@ -98,7 +98,7 @@ function runManagedLaunchCheck(
     ].join('\n')
 
     const run = spawnSync(shellPath, [...shellArgs, script], {
-      env: { HOME: root, PATH: binDir, ORCA_CLAUDE_PROFILE_POINTER: pointer },
+      env: { HOME: root, PATH: binDir, WHALE_CLAUDE_PROFILE_POINTER: pointer },
       encoding: 'utf8'
     })
     expect(run.status).toBe(0)
@@ -150,7 +150,7 @@ function runManagedLaunchCheck(
         env: {
           HOME: root,
           PATH: binDir,
-          ORCA_CLAUDE_PROFILE_POINTER: pointer,
+          WHALE_CLAUDE_PROFILE_POINTER: pointer,
           CLAUDE_CODE_OAUTH_TOKEN: 'ambient-token'
         },
         encoding: 'utf8'
@@ -175,10 +175,10 @@ function runManagedLaunchCheck(
       shellPath,
       [
         ...shellArgs,
-        [fnSource, 'readonly ORCA_CLAUDE_INJECTED_CONFIG_DIR', 'claude --ok'].join('\n')
+        [fnSource, 'readonly WHALE_CLAUDE_INJECTED_CONFIG_DIR', 'claude --ok'].join('\n')
       ],
       {
-        env: { HOME: root, PATH: binDir, ORCA_CLAUDE_PROFILE_POINTER: pointer },
+        env: { HOME: root, PATH: binDir, WHALE_CLAUDE_PROFILE_POINTER: pointer },
         encoding: 'utf8'
       }
     )

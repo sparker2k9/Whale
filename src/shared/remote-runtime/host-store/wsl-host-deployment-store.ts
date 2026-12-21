@@ -14,13 +14,13 @@ import {
   KnownRuntimeEnvironmentSchema,
   type KnownRuntimeEnvironment
 } from '../host-catalog/runtime-environments'
-import { OrcadWslDeploymentLinkSchema } from '../host-catalog/wsl-host-deployment-link'
+import { WhaledWslDeploymentLinkSchema } from '../host-catalog/wsl-host-deployment-link'
 
 // Isolate WSL records so older builds cannot reject the entire pairing store.
-const WSL_HOST_DEPLOYMENTS_FILE = 'orca-wsl-host-deployments.json'
+const WSL_HOST_DEPLOYMENTS_FILE = 'whale-wsl-host-deployments.json'
 export const MAX_WSL_HOST_DEPLOYMENTS_FILE_BYTES = 256 * 1024
 
-/** A managed orcad in a WSL distro. The environment's name is its label; runtime state lives elsewhere. */
+/** A managed whaled in a WSL distro. The environment's name is its label; runtime state lives elsewhere. */
 /** A Remove that could not prove the host's server stopped (E11); the host stays until one does. */
 export const WslHostPendingStopSchema = lazyZodSchema(() =>
   z.object({
@@ -50,17 +50,17 @@ export function pinnableWslLinuxUser(name: string | null | undefined): string | 
 }
 
 export const WslHostDeploymentRecordSchema = lazyZodSchema(() =>
-  OrcadWslDeploymentLinkSchema.extend({
+  WhaledWslDeploymentLinkSchema.extend({
     environmentId: z.string().min(1),
     createdAt: z.number().finite(),
     /**
-     * The paired orcad's host key, so a stale record cannot claim a server re-paired under the same
+     * The paired whaled's host key, so a stale record cannot claim a server re-paired under the same
      * id and bridge port. Optional: records written before it are bound by port only until refreshed.
      */
     pairingPublicKeyB64: z.string().min(1).optional(),
     /** The key a refresh replaced, accepted until the pairing write that follows it lands. */
     previousPairingPublicKeyB64: z.string().min(1).optional(),
-    /** orcad's pinned Linux account (`wsl -u`); older records are pinned on their next verified connect. */
+    /** whaled's pinned Linux account (`wsl -u`); older records are pinned on their next verified connect. */
     linuxUser: WslLinuxUserNameSchema.optional(),
     pendingStop: WslHostPendingStopSchema.optional(),
     /**
@@ -99,8 +99,8 @@ export class WslHostDeploymentStoreInvalidError extends Error {
   constructor(path: string, environmentId?: string) {
     super(
       environmentId === undefined
-        ? `Could not read Orca WSL host deployments at ${path}; the file is invalid.`
-        : `Could not read the Orca WSL host deployment for ${environmentId} at ${path}; it may need a newer version of Orca.`
+        ? `Could not read Whale WSL host deployments at ${path}; the file is invalid.`
+        : `Could not read the Whale WSL host deployment for ${environmentId} at ${path}; it may need a newer version of Whale.`
     )
     this.name = 'WslHostDeploymentStoreInvalidError'
   }
@@ -217,7 +217,7 @@ export function writeWslHostDeployment(
 
 export function hasNonWslOwner(environment: KnownRuntimeEnvironment): boolean {
   return Boolean(
-    environment.orcadDeployment ||
+    environment.whaledDeployment ||
     environment.sshAccess ||
     environment.pendingSshAccessOperation ||
     environment.connectionDependency
@@ -240,7 +240,7 @@ export function overlayWslHostDeployments(
   const hiddenIds = new Set(hidden.map((environment) => environment.id))
   if (hidden.length > 0) {
     warnUnreadableEnvironmentState(
-      `Hiding ${hidden.length} server(s) whose WSL deployment cannot be read (ids: ${hidden.map((environment) => environment.id).join(', ')}); they may need a newer version of Orca.`
+      `Hiding ${hidden.length} server(s) whose WSL deployment cannot be read (ids: ${hidden.map((environment) => environment.id).join(', ')}); they may need a newer version of Whale.`
     )
   }
   return environments
@@ -272,7 +272,7 @@ export function overlayWslHostDeployments(
       }
       const overlaid = hasNonWslOwner(environment)
         ? null
-        : KnownRuntimeEnvironmentSchema.safeParse({ ...environment, orcadDeployment: link })
+        : KnownRuntimeEnvironmentSchema.safeParse({ ...environment, whaledDeployment: link })
       if (!overlaid?.success) {
         warnUnreadableEnvironmentState(
           `Ignoring the WSL deployment for server ${environment.id}; it conflicts with the server's pairing or SSH link.`

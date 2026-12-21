@@ -1,7 +1,7 @@
 import type { TerminalCursorContext } from './terminal-composer-draft'
 
 // Why: Antigravity draws ASCII `>` between full-width `─` rules, which the shared `❯`/`›`/`»`
-// composer reader skips. Why String.raw: the orcad bundle must stay ASCII, and oxfmt unescapes \uXXXX in regex literals.
+// composer reader skips. Why String.raw: the whaled bundle must stay ASCII, and oxfmt unescapes \uXXXX in regex literals.
 const OFFICIAL_MODE_PLACEHOLDERS = [
   '> auto mode: edits & safe commands auto-approved (shift+tab to cycle)',
   '> accept-edits mode: file edits auto-approved (shift+tab to cycle)',

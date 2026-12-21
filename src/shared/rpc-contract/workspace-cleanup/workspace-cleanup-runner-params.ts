@@ -31,7 +31,7 @@ export const WorkspaceCleanupRunNowParams = lazyZodSchema(() =>
     .default({})
 )
 
-export const WorkspaceCleanupDeleteOldOrcaChatsParams = lazyZodSchema(() =>
+export const WorkspaceCleanupDeleteOldWhaleChatsParams = lazyZodSchema(() =>
   z.object({ previewId: z.uuid(), replyBy: z.number().int().positive() }).strict()
 )
 

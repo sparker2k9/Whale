@@ -1,5 +1,5 @@
 import {
-  getOrcadSshDeployment,
+  getWhaledSshDeployment,
   type PublicKnownRuntimeEnvironment
 } from '../host-catalog/runtime-environments'
 import type { RemoteServerUpdateEntry } from './remote-server-update-entry'
@@ -20,6 +20,6 @@ export function checkingRemoteServerUpdateEntry(
     liveLeafCount: 0,
     support: null,
     error: null,
-    managedOverSsh: Boolean(getOrcadSshDeployment(environment))
+    managedOverSsh: Boolean(getWhaledSshDeployment(environment))
   }
 }

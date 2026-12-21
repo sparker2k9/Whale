@@ -15,7 +15,7 @@ afterEach(() => {
 
 /** Runs the marker as the pane bootstrap does, with its own stat line, and reads the marker back. */
 function markerFor(comm: string, shadow: string): { root: unknown; args: string } {
-  const proc = mkdtempSync(join(tmpdir(), 'orca-guest-root-'))
+  const proc = mkdtempSync(join(tmpdir(), 'whale-guest-root-'))
   dirs.push(proc)
   mkdirSync(join(proc, 'sys', 'kernel', 'random'), { recursive: true })
   writeFileSync(join(proc, 'sys', 'kernel', 'random', 'boot_id'), `${BOOT_ID}\n`)

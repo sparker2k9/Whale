@@ -1,5 +1,5 @@
 import type { SshPendingPtyKill } from './ssh-pending-pty-kill'
-import type { OrcadSshProvisioningIntent } from '../orcad-lifecycle/orcad-ssh-provisioning'
+import type { WhaledSshProvisioningIntent } from '../whaled-lifecycle/whaled-ssh-provisioning'
 import type { NodeDistMirrorAttempt } from '../../node-runtime/node-dist-mirror'
 
 export const MIN_SSH_RELAY_GRACE_PERIOD_SECONDS = 60
@@ -14,16 +14,16 @@ export type SshRemoteRuntime = (typeof SSH_REMOTE_RUNTIMES)[number]
 export const SSH_REMOTE_RUNTIME_RUNGS = ['A', 'B', 'C', 'D', 'legacy'] as const
 export type SshRemoteRuntimeRung = (typeof SSH_REMOTE_RUNTIME_RUNGS)[number]
 
-/** Main-owned ladder cache; changes to glibc, pinned-runtime hash or Orca major invalidate it. */
+/** Main-owned ladder cache; changes to glibc, pinned-runtime hash or Whale major invalidate it. */
 export type SshRemoteRuntimeResolution = {
   rung: SshRemoteRuntimeRung
-  /** The classified refusal that stepped off Orca's pinned Node, when one did. */
+  /** The classified refusal that stepped off Whale's pinned Node, when one did. */
   pinnedRefusal?: string
   /** Epoch ms the refusal was proved; a refusal the host can lose expires from it. */
   refusedAt?: number
   glibc: string | null
   runtimeSha256: string
-  orcaMajor: number
+  whaleMajor: number
 }
 
 /** Who created a hidden target as an implementation detail, and so owns its lifecycle. */
@@ -82,8 +82,8 @@ export type SshTarget = {
   /** Main-owned registration incarnation fences automation reuse after create/re-create/re-adopt; connect state never advances it. */
   generation?: number
   /** Main-owned provisioning intent; never fall back to a relay while it exists. */
-  orcadProvisioning?: OrcadSshProvisioningIntent
-  /** Main-owned: managed orcad can't run on this host; retried once this app version changes. */
+  whaledProvisioning?: WhaledSshProvisioningIntent
+  /** Main-owned: managed whaled can't run on this host; retried once this app version changes. */
   managedServerUnavailable?: { reason: string; appVersion: string }
   /** Retired with the move offer (hosts convert on connect); kept so a downgraded build doesn't re-offer. */
   managedServerMoveOffered?: { appVersion: string }
@@ -93,7 +93,7 @@ export type SshTarget = {
   managedServerUpdateFailure?: { reason: string; appVersion: string }
   /** Main-owned: the user stopped and removed this host's server; only an explicit Connect deploys again. */
   managedServerRemoved?: { removedAt: string }
-  orcadFence?: {
+  whaledFence?: {
     environmentId: string
     /** The retained source holds projects no move took: the host is unserved until moved again. */
     sourceChangedAt?: string
@@ -105,8 +105,8 @@ export type SshTargetCreateInput = Omit<
   SshTarget,
   | 'id'
   | 'generation'
-  | 'orcadProvisioning'
-  | 'orcadFence'
+  | 'whaledProvisioning'
+  | 'whaledFence'
   | 'managedServerUnavailable'
   | 'managedServerMoveOffered'
   | 'managedServerLeaveBehind'
@@ -164,8 +164,8 @@ export type SshConfigHostSummary = {
   identityFile?: string
   proxyCommand?: string
   jumpHost?: string
-  /** True when an Orca SSH target already uses this config alias. */
-  alreadyInOrca: boolean
+  /** True when an Whale SSH target already uses this config alias. */
+  alreadyInWhale: boolean
   /** Deleted alias remains explicitly selectable; passive/Add all import excludes it until re-adoption or save. */
   previouslyRemoved?: boolean
 }
@@ -247,7 +247,7 @@ export type SshConnectionState = {
   supportsFolderDownload?: boolean
   /** Remote OS detected by the SSH relay once available. */
   remotePlatform?: SshRemotePlatform
-  /** Set while connected without the Orca remote server (runtime ladder rung D). */
+  /** Set while connected without the Whale remote server (runtime ladder rung D). */
   plainSsh?: SshPlainSshMode
   /** Set while the relay runs on the opt-in host-Node runtime, an unsupported configuration. */
   hostNodeRuntime?: boolean
@@ -287,11 +287,11 @@ export type SshManagedServerLinkedProject = {
   automations: number
 }
 
-/** A managed server that did not answer and was not proven serving, with why (and orcad.log's tail). */
+/** A managed server that did not answer and was not proven serving, with why (and whaled.log's tail). */
 export type SshManagedServerServingNote = { state: 'unverifiable'; detail: string }
 
 export const SSH_MANAGED_SERVER_RELAY_REASONS = [
-  'orcad_unavailable',
+  'whaled_unavailable',
   'relay_terminals_live',
   'relay_terminals_unverifiable',
   'source_changed',
@@ -320,7 +320,7 @@ export type SshManagedServerStatus =
       launchSessionEnded?: true
     }
   | { kind: 'setting-up'; phase: (typeof SSH_MANAGED_SERVER_PHASES)[number] }
-  /** `detail` names the blocker for a refusal, or why orcad can't run on the host. */
+  /** `detail` names the blocker for a refusal, or why whaled can't run on the host. */
   | {
       kind: 'relay'
       reason: SshManagedServerRelayReason
@@ -329,7 +329,7 @@ export type SshManagedServerStatus =
       code?: string
       /** Relay terminals still running, when that is what keeps the host on the relay. */
       terminals?: number
-      /** Those terminals belong to another Orca desktop or session, so this one offers no move. */
+      /** Those terminals belong to another Whale desktop or session, so this one offers no move. */
       terminalsElsewhere?: boolean
       /** The refusal is only saved state the user may leave on this desktop ("Move anyway"). */
       canLeaveBehind?: true
