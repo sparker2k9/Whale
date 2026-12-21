@@ -36,7 +36,7 @@ export type WorktreeVisibilityListSource = {
   row: WorktreeVisibilitySourceRow
   visibility: ExternalWorktreeVisibility
   provenance: WorktreeVisibilitySourceProvenance | null
-  /** Non-Orca worktrees discovered under this source, shown or hidden. */
+  /** Non-Whale worktrees discovered under this source, shown or hidden. */
   foundCount: number
   /** Added by this project, so this dialog may remove it. */
   removable: boolean
@@ -52,7 +52,7 @@ export type WorktreeVisibilitySourceModel = {
 }
 
 function isCountedWorktree(worktree: DetectedWorktree): boolean {
-  return !worktree.selectedCheckout && worktree.ownership !== 'orca-managed'
+  return !worktree.selectedCheckout && worktree.ownership !== 'whale-managed'
 }
 
 export function buildWorktreeVisibilitySourceModel(

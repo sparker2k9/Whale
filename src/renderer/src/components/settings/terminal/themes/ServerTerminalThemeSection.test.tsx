@@ -2,7 +2,7 @@
 
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { getDefaultSettings } from '../../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../../shared/whale-profiles/constants'
 import { useAppStore } from '@/store/index'
 import { TerminalAppearanceSection } from '../appearance/TerminalAppearanceSection'
 import type { UseTerminalConfigImportReturn } from '../configuration/useTerminalConfigImport'
@@ -200,7 +200,7 @@ describe('TerminalAppearanceSection remote host scoping', () => {
 
     await waitFor(() => {
       expect(
-        screen.getByText('Update Orca on Docker Server to change this setting there.')
+        screen.getByText('Update Whale on Docker Server to change this setting there.')
       ).toBeTruthy()
     })
     const picker = screen.getByRole('combobox', { name: 'Dark theme' })

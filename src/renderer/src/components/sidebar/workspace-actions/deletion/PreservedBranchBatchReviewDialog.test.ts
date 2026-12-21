@@ -26,8 +26,8 @@ describe('splitBranchNameForMiddleTruncation', () => {
 describe('formatPreservedBranchMeta', () => {
   it('omits the short SHA when the branch name already ends with it', () => {
     expect(
-      formatPreservedBranchMeta('orca', 'detached-agent-a11834fc8161cd0f1-821508b', '821508bc91a2')
-    ).toBe('orca')
+      formatPreservedBranchMeta('whale', 'detached-agent-a11834fc8161cd0f1-821508b', '821508bc91a2')
+    ).toBe('whale')
   })
 
   it('includes the 7-char SHA when distinct from the branch name suffix', () => {

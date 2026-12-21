@@ -20,7 +20,7 @@ describe('isStoredLinkForReview', () => {
         provider: 'github',
         projectId: 'project',
         hostId: LOCAL_EXECUTION_HOST_ID,
-        providerIdentity: { provider: 'github', owner: 'acme', repo: 'orca' }
+        providerIdentity: { provider: 'github', owner: 'acme', repo: 'whale' }
       }
     }
     const elsewhere = referenceReview(7, { url: 'https://github.com/acme/other/pull/7' })
@@ -62,7 +62,7 @@ describe('getWorkspaceLinkedItemRows', () => {
     const storedRow = rows.find((row) => row.item.type === 'pr')!
     const liveRow = getUnstoredLiveReviewRow(workspace.linkedItems, live, referenceDetails)!
 
-    expect(storedRow.url).toBe('https://github.com/acme/orca/pull/7')
+    expect(storedRow.url).toBe('https://github.com/acme/whale/pull/7')
     expect(storedRow.live).toBe(stored)
     expect(liveRow.url).toBe('https://github.com/acme/other/pull/7')
     expect(liveRow.key).not.toBe(storedRow.key)

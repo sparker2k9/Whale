@@ -124,7 +124,7 @@ export function ForgetSshWorkspaceDialog(): React.JSX.Element | null {
     }
   }
 
-  // Forget only Orca’s records; remote files, worktrees and branches survive.
+  // Forget only Whale’s records; remote files, worktrees and branches survive.
   const handleForget = async (): Promise<void> => {
     if (!isSelectedWorkspaceCurrent()) {
       refuseReplacedSelection()
@@ -162,8 +162,8 @@ export function ForgetSshWorkspaceDialog(): React.JSX.Element | null {
         <DialogHeader>
           <DialogTitle>
             {t(
-              'components.sidebar.ForgetSshWorkspaceDialog.removeFromOrcaTitle',
-              'Remove {{name}} from Orca?',
+              'components.sidebar.ForgetSshWorkspaceDialog.removeFromWhaleTitle',
+              'Remove {{name}} from Whale?',
               { name: displayName }
             )}
           </DialogTitle>
@@ -200,7 +200,7 @@ export function ForgetSshWorkspaceDialog(): React.JSX.Element | null {
           <Button size="sm" onClick={() => void handleForget()} disabled={busy}>
             {busy
               ? t('components.sidebar.ForgetSshWorkspaceDialog.removing', 'Removing…')
-              : t('auto.components.sidebar.ForgetSshWorkspaceDialog.forget', 'Remove from Orca')}
+              : t('auto.components.sidebar.ForgetSshWorkspaceDialog.forget', 'Remove from Whale')}
           </Button>
         </DialogFooter>
       </DialogContent>

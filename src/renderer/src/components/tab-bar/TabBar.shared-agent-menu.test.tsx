@@ -17,7 +17,7 @@ import { folderWorkspaceKey } from '../../../../shared/workspace/identity/worksp
 import { makeFolderWorkspace } from '@/store/folder-workspaces/folder-workspace.test-fixture'
 import { status } from '@/components/sidebar/worktree-list/listing/host-status-test-fixtures'
 import { EMULATOR_SHARED_WORKSPACE_STREAM_CAPABILITY } from '../../../../shared/remote-runtime/protocol/emulator-runtime-capabilities'
-import { getDefaultSettings } from '../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../shared/whale-profiles/constants'
 import TabBar from './TabBar'
 
 const SHARED_ENVIRONMENT = 'shared-ivy'

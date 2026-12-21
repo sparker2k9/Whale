@@ -2,7 +2,7 @@ import { useId, useState } from 'react'
 import { toast } from 'sonner'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
-import { getOrcaCloudTeamCapabilities } from '../../../../../shared/orca-profiles/orca-cloud-team-policy'
+import { getWhaleCloudTeamCapabilities } from '../../../../../shared/whale-profiles/whale-cloud-team-policy'
 import {
   AUTOMATIC_UPDATE_MODES,
   automaticUpdateSettingsForMode,
@@ -27,8 +27,8 @@ export function AutomaticUpdatesSetting({
   const t = useTranslate()
   const mode = useAppStoreKey('settings', (settings) => resolveAutomaticUpdateMode(settings))
   const teamPolicy = useAppStoreKey(
-    'orcaProfileAuthStatus',
-    (orcaProfileAuthStatus) => getOrcaCloudTeamCapabilities(orcaProfileAuthStatus)?.teamPolicy
+    'whaleProfileAuthStatus',
+    (whaleProfileAuthStatus) => getWhaleCloudTeamCapabilities(whaleProfileAuthStatus)?.teamPolicy
   )
   const settingsLoaded = useAppStoreKey('settings', (settings) => settings !== null)
   const updateSettings = appStoreActions.updateSettingsOrThrow

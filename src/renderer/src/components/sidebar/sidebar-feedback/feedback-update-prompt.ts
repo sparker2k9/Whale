@@ -5,7 +5,7 @@ import type { UpdateStatus } from '../../../../../shared/updater/update-status-t
 
 type KnownNewerUpdate = Extract<UpdateStatus, { state: 'available' | 'downloading' | 'downloaded' }>
 
-/** A newer release the updater already found on the user's channel that Orca can install itself. */
+/** A newer release the updater already found on the user's channel that Whale can install itself. */
 export function getKnownNewerUpdate(status: UpdateStatus): KnownNewerUpdate | null {
   // Local and dedicated-repo builds are not ordinary releases.
   if (status.source !== undefined) {
@@ -17,7 +17,7 @@ export function getKnownNewerUpdate(status: UpdateStatus): KnownNewerUpdate | nu
   return status.state === 'downloading' || status.state === 'downloaded' ? status : null
 }
 
-const RESTART_DRAFT_STORAGE_KEY = 'orca.feedbackDraftAcrossUpdate'
+const RESTART_DRAFT_STORAGE_KEY = 'whale.feedbackDraftAcrossUpdate'
 
 // Why: the draft store is memory-only, so text typed before "Restart to Update" would be lost.
 export function saveFeedbackTextForRestart(text: string): void {

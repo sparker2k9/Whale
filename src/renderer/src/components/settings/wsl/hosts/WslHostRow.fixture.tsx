@@ -14,7 +14,7 @@ const props = {
   environment: {
     id: 'wsl:ubuntu',
     name: 'Ubuntu',
-    orcadDeployment: { kind: 'wsl', distro: 'Ubuntu' }
+    whaledDeployment: { kind: 'wsl', distro: 'Ubuntu' }
   } as unknown as WslHostRowProps['environment'],
   status: { environmentId: 'wsl:ubuntu', distro: 'Ubuntu', state: 'ready', detail: null },
   unavailableLabel: null,

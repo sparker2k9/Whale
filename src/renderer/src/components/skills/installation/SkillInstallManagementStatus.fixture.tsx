@@ -3,7 +3,7 @@ import { defineFixture } from '../../../component-fixtures/component-fixture'
 import { SkillInstallManagementStatus } from './SkillInstallManagementStatus'
 
 const LONG_ERROR =
-  'Install failed for orca_cli_orchestration_and_worktree_handoff_bundle_2026_12_13_digest_0123456789abcdef0123456789abcdef'
+  'Install failed for whale_cli_orchestration_and_worktree_handoff_bundle_2026_12_13_digest_0123456789abcdef0123456789abcdef'
 
 export const failed = defineFixture({
   width: 320,

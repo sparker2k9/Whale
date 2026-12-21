@@ -7,7 +7,7 @@ import type { StatusBarUsageMode } from '../../../../../shared/status-bar/status
 import { ProviderSegment } from './StatusBarProviderSegment'
 import { UsageUnitLabel } from './usage-unit-label'
 import { UsageOverflowChip } from './usage-overflow-chip'
-import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../shared/whale-profiles/constants'
 
 const NOW = Date.now()
 const HOUR = 60 * 60_000
@@ -144,7 +144,7 @@ function barFixture(uiLanguage: 'en' | 'zh', width: number) {
         {rows.map((providers) => (
           <div
             key={providers.length}
-            data-orca-status-bar=""
+            data-whale-status-bar=""
             className="flex h-6 items-center gap-3.5 overflow-clip whitespace-nowrap bg-background px-3.5 text-xs"
           >
             <UsageUnitLabel display="used" />

@@ -43,8 +43,8 @@ const verified = (environmentId: string, installationId: string, runtimeId: stri
 
 const repo = (id: string, executionHostId: ExecutionHostId): Repo => ({
   id,
-  path: '/home/dev/orca',
-  displayName: 'orca',
+  path: '/home/dev/whale',
+  displayName: 'whale',
   badgeColor: '#666666',
   addedAt: 1,
   executionHostId
@@ -54,7 +54,7 @@ const header = (target: Repo): HostSectionRow =>
   ({
     type: 'header',
     key: `repo:${target.id}`,
-    label: 'orca',
+    label: 'whale',
     count: 1,
     icon: { kind: 'project' },
     repo: target

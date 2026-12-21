@@ -18,8 +18,8 @@ const DAY_MS = 24 * 60 * 60 * 1000
 const LONG_ERROR = [
   'Error: net::ERR_CONNECTION_RESET',
   '  at SimpleURLLoader.<anonymous> (node:internal/browser_init:2:114093)',
-  '  while GET https://updates.example.test/orca/stable/latest-mac.yml?noCache=1jk2c9xq7 (attempt 3 of 3)',
-  'Fallback feed https://mirror-2.example.test/orca/stable/latest-mac.yml returned 503 Service Unavailable'
+  '  while GET https://updates.example.test/whale/stable/latest-mac.yml?noCache=1jk2c9xq7 (attempt 3 of 3)',
+  'Fallback feed https://mirror-2.example.test/whale/stable/latest-mac.yml returned 503 Service Unavailable'
 ].join('\n')
 
 const nextFrame = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 120))

@@ -1,5 +1,5 @@
 import { defineFixture, type ComponentFixture } from '../../../component-fixtures/component-fixture'
-import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../shared/whale-profiles/constants'
 import type { UpdateStatus } from '../../../../../shared/updater/update-status-types'
 import type { ReleaseBuild } from '../../../../../shared/updater/release-channel'
 import type { RemoteServerUpdateEntry } from '../../../../../shared/remote-runtime/host-updates/remote-server-update-coordinator'
@@ -104,7 +104,7 @@ export function stubApi(
   })
   Reflect.set(window.api, 'gh', {
     ...window.api.gh,
-    checkOrcaStarred: async () => false
+    checkWhaleStarred: async () => false
   })
 }
 

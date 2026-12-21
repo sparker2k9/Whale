@@ -23,7 +23,7 @@ const provider: UsageProviderOverview = {
   estimatedCostUsd: 12.4,
   hasPartialCost: false,
   topModel: 'claude-opus-5-5',
-  topProject: 'orca',
+  topProject: 'whale',
   activeDays: 9
 }
 

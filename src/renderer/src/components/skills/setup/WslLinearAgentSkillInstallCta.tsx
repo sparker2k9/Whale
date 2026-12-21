@@ -1,4 +1,4 @@
-// COMPAT(wsl-bridge): removed when WSL runs as an orcad host.
+// COMPAT(wsl-bridge): removed when WSL runs as an whaled host.
 import { useMemo } from 'react'
 import { RefreshCw } from 'lucide-react'
 import { toast } from 'sonner'
@@ -11,10 +11,10 @@ import {
 } from '@/hooks/skills/discovery/useInstalledAgentSkills'
 import {
   LINEAR_AGENT_SKILL_NAMES,
-  ORCA_LINEAR_SKILL_NAME
+  WHALE_LINEAR_SKILL_NAME
 } from '@/lib/skills/installation/agent-feature-skill-names'
 import {
-  ORCA_LINEAR_SKILL_INSTALL_COMMAND,
+  WHALE_LINEAR_SKILL_INSTALL_COMMAND,
   buildAgentFeatureSkillInstallCommand
 } from '@/lib/skills/installation/agent-feature-install-commands'
 import { getLinearAgentSkillUpdateTarget } from '@/lib/skills/installation/linear-agent-skill-update-target'
@@ -56,7 +56,7 @@ export function WslLinearAgentSkillInstallCta({
           ? buildAgentFeatureSkillInstallCommand([
               getLinearAgentSkillUpdateTarget(skill.skills, skill.installed).skillName
             ])
-          : ORCA_LINEAR_SKILL_INSTALL_COMMAND,
+          : WHALE_LINEAR_SKILL_INSTALL_COMMAND,
         agentRuntime
       ),
     [agentRuntime, skill.installed, skill.skills]
@@ -69,7 +69,7 @@ export function WslLinearAgentSkillInstallCta({
       <div className="flex flex-wrap items-center gap-2">
         <p className="text-xs font-medium text-foreground">
           {t('auto.components.settings.linear.agent.skill.install.cta.skillLabel', 'Agent skill:')}{' '}
-          <span className="font-mono text-[11px]">{ORCA_LINEAR_SKILL_NAME}</span>
+          <span className="font-mono text-[11px]">{WHALE_LINEAR_SKILL_NAME}</span>
         </p>
         {skill.loading ? (
           <IntegrationStatusPill tone="neutral">

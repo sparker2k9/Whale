@@ -26,7 +26,7 @@ const REPO = {
 const UBUNTU_HOST = {
   id: 'wsl:ubuntu',
   name: 'Ubuntu',
-  orcadDeployment: { kind: 'wsl', distro: 'Ubuntu' }
+  whaledDeployment: { kind: 'wsl', distro: 'Ubuntu' }
 }
 
 beforeAll(async () => {
@@ -59,7 +59,7 @@ function setup(overrides: Partial<AppState> = {}, wslApi = true): void {
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the gate reads only experimentalWslHosts.
     settings: { experimentalWslHosts: true } as AppState['settings'],
     wslHostsAcceptNewWork: true,
-    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the gate reads only name and orcadDeployment.
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the gate reads only name and whaledDeployment.
     runtimeEnvironments: [UBUNTU_HOST] as unknown as AppState['runtimeEnvironments'],
     ...overrides
   })

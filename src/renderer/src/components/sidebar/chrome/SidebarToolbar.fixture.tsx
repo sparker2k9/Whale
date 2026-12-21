@@ -3,7 +3,7 @@ import { TooltipProvider } from '@/components/ui/tooltip'
 import { useAppStore } from '@/store'
 import SidebarToolbar from './SidebarToolbar'
 
-const HINT_SEEN_KEY = 'orca.workspaceBoardMovedHintSeen.v1'
+const HINT_SEEN_KEY = 'whale.workspaceBoardMovedHintSeen.v1'
 const ELIGIBLE_STORE = {
   persistedUIReady: true,
   featureInteractions: { 'workspace-board': { firstInteractedAt: 1, interactionCount: 1 } },

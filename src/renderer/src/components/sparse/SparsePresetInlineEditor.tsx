@@ -29,8 +29,8 @@ export function SparsePresetInlineEditor({
         dismissHandler()
       }
     }
-    node.addEventListener('orca:dismiss-sparse-editor', handleDismissEvent)
-    return () => node.removeEventListener('orca:dismiss-sparse-editor', handleDismissEvent)
+    node.addEventListener('whale:dismiss-sparse-editor', handleDismissEvent)
+    return () => node.removeEventListener('whale:dismiss-sparse-editor', handleDismissEvent)
   }, [dismissHandler, props.submitting])
   const focusName = useCallback((node: HTMLInputElement | null) => {
     node?.focus()

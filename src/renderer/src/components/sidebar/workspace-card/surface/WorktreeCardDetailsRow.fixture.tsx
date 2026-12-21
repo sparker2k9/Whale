@@ -15,7 +15,7 @@ const workspace: Worktree = {
       provider: 'github',
       type: 'issue',
       number: 123,
-      url: 'https://github.com/stablyai/orca/issues/123'
+      url: 'https://github.com/sparker2k9/Whale/issues/123'
     }
   ]
 }

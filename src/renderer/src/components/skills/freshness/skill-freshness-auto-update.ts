@@ -51,7 +51,7 @@ function attemptKey(targetKey: string, entry: BundledSkillPlanEntry): string | n
 }
 
 /**
- * Silently updates each skill's hash-verified Orca copies, at most once per observed state.
+ * Silently updates each skill's hash-verified Whale copies, at most once per observed state.
  * Returns the skills a running update owns, so the nudge asks only about the rest.
  */
 export function autoUpdateUnmodifiedSkills(

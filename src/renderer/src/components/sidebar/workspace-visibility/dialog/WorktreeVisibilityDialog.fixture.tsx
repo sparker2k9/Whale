@@ -5,14 +5,14 @@ import type { Repo } from '../../../../../../shared/repository/repo-types'
 import type { DetectedWorktree } from '../../../../../../shared/worktree/types'
 import WorktreeVisibilityDialog from './WorktreeVisibilityDialog'
 
-const REPO_PATH = '/Users/me/orca/orca'
+const REPO_PATH = '/Users/me/whale/whale'
 const AGENTS_ROOT = '/Users/me/agents/worktrees'
 const LONG_ROOT =
   '/Volumes/External SSD (Archive)/engineering/scratch-worktrees-for-long-running-agent-reviews'
 const BRANCHES = [
   'fu/s',
   'docs/android-apk-0-0-73',
-  'orca',
+  'whale',
   'revert/56491-popover-links',
   'fix/terminal-scrollback',
   'feat/relay-edge-apac',
@@ -28,9 +28,9 @@ const LONG_PATH =
   '/private/tmp/claude-501/-Users-me-Documents-projects-some-very-deeply-nested-monorepo-checkout/tasks/agent-run-0042/feature-extremely-long-branch-name'
 
 const baseRepo: Repo = {
-  id: 'orca',
+  id: 'whale',
   path: REPO_PATH,
-  displayName: 'orca',
+  displayName: 'whale',
   badgeColor: '',
   addedAt: 1,
   kind: 'git'
@@ -44,8 +44,8 @@ function branchAt(index: number): string {
 
 function worktree(path: string, name: string, visible: boolean): DetectedWorktree {
   return {
-    id: `orca::${path}`,
-    repoId: 'orca',
+    id: `whale::${path}`,
+    repoId: 'whale',
     path,
     displayName: name,
     branch: name,
@@ -87,8 +87,8 @@ function seedWorktrees(
         longest && i === claude + agents
           ? LONG_PATH
           : i % 3 === 0
-            ? `/private/tmp/orca-rebase-${87957 + i}`
-            : `/private/tmp/claude-501/-Users-me-projects-orca/${slug}`
+            ? `/private/tmp/whale-rebase-${87957 + i}`
+            : `/private/tmp/claude-501/-Users-me-projects-whale/${slug}`
       rows.push(worktree(path, name, false))
     }
   }

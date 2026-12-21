@@ -36,7 +36,7 @@ export type WorktreeListProps = {
 }
 
 // Set while this profile lists a project, so a later launch loads the full list alongside startup.
-const LISTED_HINT_KEY = 'orca.sidebar.projectsListed.v1'
+const LISTED_HINT_KEY = 'whale.sidebar.projectsListed.v1'
 
 function readListedHint(): boolean {
   try {

@@ -14,7 +14,7 @@ vi.mock('@/runtime/skills/bundled/runtime-bundled-skills-client', () => ({
 import { useReviewedSkillPlan } from './use-reviewed-skill-plan'
 
 const PLAN_WRAPPER =
-  "Error invoking remote method 'skills:bundledPlan': Error: EACCES: permission denied, open '/home/u/.agents/skills/orca'"
+  "Error invoking remote method 'skills:bundledPlan': Error: EACCES: permission denied, open '/home/u/.agents/skills/whale'"
 
 const SHARED_PLAN: BundledSkillPlan = {
   scope: 'global',
@@ -31,12 +31,12 @@ describe('useReviewedSkillPlan IPC error detail', () => {
 
   it('shows the forced replan failure without the Electron IPC wrapper', async () => {
     mocks.planBundledSkillsOnTarget.mockRejectedValue(new Error(PLAN_WRAPPER))
-    const force = ['/home/u/.agents/skills/orca']
+    const force = ['/home/u/.agents/skills/whale']
     const { result } = renderHook(() => useReviewedSkillPlan({ kind: 'local' }, SHARED_PLAN, force))
 
     await waitFor(() =>
       expect(result.current.error).toBe(
-        "EACCES: permission denied, open '/home/u/.agents/skills/orca'"
+        "EACCES: permission denied, open '/home/u/.agents/skills/whale'"
       )
     )
     expect(mocks.planBundledSkillsOnTarget).toHaveBeenCalledWith({ kind: 'local' }, { force })

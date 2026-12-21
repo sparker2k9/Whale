@@ -14,7 +14,7 @@ import { SidebarBotsSplit, SidebarProjectsListSlot } from './SidebarBotsSplit'
 import { SidebarContentViewport } from './SidebarContentViewport'
 import SidebarHeader from './chrome/SidebarHeader'
 import { BOTS_GROUP_KEY } from '../../../../shared/sidebar-list/sections/group-keys'
-import { getDefaultSettings } from '../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../shared/whale-profiles/constants'
 import { useBotsEnabled } from '@/lib/bot-catalog'
 
 function bot(id: string, name: string, mascot: BotMascotId, sidebarOrder: number): Bot {
@@ -95,7 +95,7 @@ function splitAt(sidebarBotsHeight: number | null, { folded = false } = {}) {
           id: owner.folderWorkspaceId,
           projectGroupId: 'bots',
           name: owner.name,
-          folderPath: `/home/me/.orca/bots/${owner.folder}`
+          folderPath: `/home/me/.whale/bots/${owner.folder}`
         })
       )
     },
@@ -137,7 +137,7 @@ export const overflowWithWorkspaces = defineFixture({
         id: owner.folderWorkspaceId,
         projectGroupId: 'bots',
         name: owner.name,
-        folderPath: `/home/me/.orca/bots/${owner.folder}`
+        folderPath: `/home/me/.whale/bots/${owner.folder}`
       })
     ),
     worktreesByRepo: { 'repo-1': BUILDER_WORKSPACES },

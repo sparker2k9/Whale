@@ -101,7 +101,7 @@ export async function saveNewSshHostFromForm<T extends SshTargetIdentity>({
         field: 'host',
         message: translate(
           'auto.components.sidebar.AddRemoteHostDialog.sshAlreadyExists',
-          'That SSH host is already in Orca.'
+          'That SSH host is already in Whale.'
         )
       }
     }
@@ -139,7 +139,7 @@ export async function prefillFormFromSshConfigHost(
     throw new Error(
       translate(
         'auto.components.sidebar.AddRemoteHostDialog.sshConfigPickerRestartRequired',
-        'Restart Orca to finish applying the SSH config picker update.'
+        'Restart Whale to finish applying the SSH config picker update.'
       )
     )
   }
@@ -154,7 +154,7 @@ export async function prefillFormFromSshConfigHost(
   }
 }
 
-export async function addAllSshConfigHostsToOrca({
+export async function addAllSshConfigHostsToWhale({
   ssh,
   recordSshRepoReadoptions,
   setSshTargetsMetadata,
@@ -183,8 +183,8 @@ export async function addAllSshConfigHostsToOrca({
     toast.success(
       translate(
         'auto.components.sidebar.AddRemoteHostDialog.sshImportSynced',
-        'Added {{count}} hosts to Orca.',
-        { count: result.targets.length, defaultValue_one: 'Added {{count}} host to Orca.' }
+        'Added {{count}} hosts to Whale.',
+        { count: result.targets.length, defaultValue_one: 'Added {{count}} host to Whale.' }
       )
     )
     return { kind: 'added', count: result.targets.length }
@@ -241,7 +241,7 @@ function normalizeSshConfigHostListResult(value: unknown): SshConfigHostListResu
       totalHostCount: value.length,
       newHostCount: value.filter(
         (host): host is SshConfigHostSummary =>
-          typeof host === 'object' && host !== null && host.alreadyInOrca === false
+          typeof host === 'object' && host !== null && host.alreadyInWhale === false
       ).length,
       matchCount: value.length,
       hasMore: value.length > hosts.length

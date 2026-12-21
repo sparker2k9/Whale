@@ -14,7 +14,7 @@ export function WorktreeCardReviewActions({
   provider,
   open,
   onOpenChange,
-  onOpenInOrca,
+  onOpenInWhale,
   onUnlink,
   closeHover
 }: {
@@ -23,12 +23,12 @@ export function WorktreeCardReviewActions({
   provider: string
   open?: boolean
   onOpenChange: (open: boolean) => void
-  onOpenInOrca?: (event: MouseEvent) => void
+  onOpenInWhale?: (event: MouseEvent) => void
   onUnlink?: () => void
   closeHover: () => void
 }): React.JSX.Element | null {
   const t = useTranslate()
-  if (!onOpenInOrca && !onUnlink) {
+  if (!onOpenInWhale && !onUnlink) {
     return null
   }
   return (
@@ -39,15 +39,15 @@ export function WorktreeCardReviewActions({
       open={open}
       onOpenChange={onOpenChange}
     >
-      {onOpenInOrca ? (
+      {onOpenInWhale ? (
         <DropdownMenuItem
           onClick={(event) => {
             closeHover()
-            onOpenInOrca(event)
+            onOpenInWhale(event)
           }}
         >
           <MonitorUp className="size-3.5" />
-          {t('auto.components.sidebar.WorktreeCardMeta.2c67730e07', 'Open in Orca')}
+          {t('auto.components.sidebar.WorktreeCardMeta.2c67730e07', 'Open in Whale')}
         </DropdownMenuItem>
       ) : null}
       {onUnlink ? (
@@ -69,14 +69,14 @@ export function WorktreeCardLinkedReviewActions({
   item,
   review,
   onOpenChange,
-  onOpenInOrca,
+  onOpenInWhale,
   onUnlink,
   closeHover
 }: {
   item: WorkspaceAttachment
   review: WorktreeCardPrDisplay | null
   onOpenChange: (open: boolean) => void
-  onOpenInOrca?: (event: MouseEvent, review?: WorktreeCardPrDisplay) => void
+  onOpenInWhale?: (event: MouseEvent, review?: WorktreeCardPrDisplay) => void
   onUnlink?: () => void
   closeHover: () => void
 }): React.JSX.Element {
@@ -88,10 +88,10 @@ export function WorktreeCardLinkedReviewActions({
       number={item.number}
       provider={workspaceAttachmentProviderLabel(item)}
       onOpenChange={onOpenChange}
-      onOpenInOrca={
-        url && item.provider === 'github' && onOpenInOrca
+      onOpenInWhale={
+        url && item.provider === 'github' && onOpenInWhale
           ? (event) =>
-              onOpenInOrca(
+              onOpenInWhale(
                 event,
                 review ?? {
                   provider: 'github',

@@ -26,8 +26,8 @@ async function waitFor<T>(read: () => T | null, label: string): Promise<T> {
   }
 }
 
-/** The card's issue menu > Open in Orca browser fails; the toast names why, never the link. */
-export const openInOrcaBrowserRefused = defineFixture({
+/** The card's issue menu > Open in Whale browser fails; the toast names why, never the link. */
+export const openInWhaleBrowserRefused = defineFixture({
   width: 400,
   setup: () =>
     useAppStore.setState((state) => ({
@@ -91,9 +91,9 @@ export const openInOrcaBrowserRefused = defineFixture({
     const item = await waitFor(
       () =>
         [...doc.querySelectorAll<HTMLElement>('[role="menuitem"]')].find((entry) =>
-          entry.textContent?.includes('Open in Orca browser')
+          entry.textContent?.includes('Open in Whale browser')
         ) ?? null,
-      'Open in Orca browser'
+      'Open in Whale browser'
     )
     item.click()
     const toast = await waitFor(

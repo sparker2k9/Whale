@@ -30,7 +30,7 @@ it('resolves the tab behind an agent row and offers the fork only for a local ch
     localChat: null
   })
   const local = resolve([{ ...chat, executionHostId: 'local' }], chatRow)
-  expect(local?.reference).toEqual({ unifiedTabId: 'chat-1', kind: 'chat', orcaSessionId: 's-1' })
+  expect(local?.reference).toEqual({ unifiedTabId: 'chat-1', kind: 'chat', whaleSessionId: 's-1' })
   expect(local?.localChat?.nativeChat).toEqual({ sessionId: 's-1', agent: 'codex' })
   const remote = { ...chat, executionHostId: toRuntimeExecutionHostId('env-1') }
   expect(resolve([remote], chatRow)?.localChat).toBeNull()

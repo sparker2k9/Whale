@@ -1,8 +1,8 @@
 import {
   teamDisablesUpdatesFor,
   teamRequiresMinimumUpdateFor,
-  type OrcaCloudTeamPolicy
-} from '../../../../../shared/orca-profiles/orca-cloud-team-policy'
+  type WhaleCloudTeamPolicy
+} from '../../../../../shared/whale-profiles/whale-cloud-team-policy'
 import type { AutomaticUpdateMode } from '../../../../../shared/updater/automatic-update-mode'
 
 export type AutomaticUpdatesSettingState = {
@@ -15,7 +15,7 @@ export type AutomaticUpdatesSettingState = {
 export function resolveAutomaticUpdatesSettingState(
   mode: AutomaticUpdateMode,
   teamPolicy:
-    | Pick<OrcaCloudTeamPolicy, 'disableUpdates' | 'forceUpdates' | 'minimumVersion'>
+    | Pick<WhaleCloudTeamPolicy, 'disableUpdates' | 'forceUpdates' | 'minimumVersion'>
     | undefined,
   appVersion: string | null
 ): AutomaticUpdatesSettingState {

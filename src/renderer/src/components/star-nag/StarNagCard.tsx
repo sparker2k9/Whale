@@ -4,14 +4,14 @@ import { useAppStoreFieldsWhen } from '@/store/use-app-store-keys'
 import { selectProactiveSurfaceBusy } from '@/store/onboarding/onboarding-settled-gate'
 import type { StarNagMode } from './StarNagCardBody'
 
-const ORCA_REPO_URL = 'https://github.com/stablyai/orca'
+const WHALE_REPO_URL = 'https://github.com/sparker2k9/Whale'
 
 const LazyStarNagCardBody = lazyWithRetry(
   () => import('./StarNagCardBody').then((module) => ({ default: module.StarNagCardBody })),
   { reloadKey: 'star-nag-card-body' }
 )
 
-const openOrcaRepoUrl = (): Promise<void> => window.api.shell.openUrl(ORCA_REPO_URL)
+const openWhaleRepoUrl = (): Promise<void> => window.api.shell.openUrl(WHALE_REPO_URL)
 
 /** Main owns visibility thresholds and GitHub checks. Keep the card until explicit action; nonterminal exits persist a cooldown. */
 export function StarNagCard(): React.JSX.Element | null {
@@ -53,7 +53,7 @@ export function StarNagCard(): React.JSX.Element | null {
         onSetMode={setMode}
         onSetBusy={setBusy}
         onSetVisible={setVisible}
-        openRepoUrl={openOrcaRepoUrl}
+        openRepoUrl={openWhaleRepoUrl}
       />
     </Suspense>
   )

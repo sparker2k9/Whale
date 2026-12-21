@@ -32,8 +32,8 @@ beforeEach(() => {
   useAppStore.setState({
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the hook reads only id and the WSL deployment's distro
     runtimeEnvironments: [
-      { id: 'wsl-env', orcadDeployment: { kind: 'wsl', distro: 'Ubuntu' } },
-      { id: 'ssh-env', orcadDeployment: null }
+      { id: 'wsl-env', whaledDeployment: { kind: 'wsl', distro: 'Ubuntu' } },
+      { id: 'ssh-env', whaledDeployment: null }
     ] as unknown as AppState['runtimeEnvironments'],
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the test only observes the call
     addRepoPath: addRepoPath as unknown as AppState['addRepoPath']

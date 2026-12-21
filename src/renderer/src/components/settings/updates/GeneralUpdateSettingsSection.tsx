@@ -13,9 +13,9 @@ import { AutomaticUpdatesSetting } from './AutomaticUpdatesSetting'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { useNow } from '@/lib/window-activity/use-now'
 import {
-  getOrcaCloudTeamCapabilities,
+  getWhaleCloudTeamCapabilities,
   teamDisablesUpdatesFor
-} from '../../../../../shared/orca-profiles/orca-cloud-team-policy'
+} from '../../../../../shared/whale-profiles/whale-cloud-team-policy'
 import { resolveAutomaticUpdateMode } from '../../../../../shared/updater/automatic-update-mode'
 import { getBuiltInAppIconUrl } from '../appearance/app-icon-urls'
 import { UpdateStatusRow } from './UpdateStatusRow'
@@ -55,8 +55,8 @@ export function GeneralUpdateSettingsSection({
     resolveAutomaticUpdateMode(settings)
   )
   const teamPolicy = useAppStoreKey(
-    'orcaProfileAuthStatus',
-    (orcaProfileAuthStatus) => getOrcaCloudTeamCapabilities(orcaProfileAuthStatus)?.teamPolicy
+    'whaleProfileAuthStatus',
+    (whaleProfileAuthStatus) => getWhaleCloudTeamCapabilities(whaleProfileAuthStatus)?.teamPolicy
   )
   const teamDelayDays = teamPolicy?.updateDelayDays
   const updatesDisabledByTeam = teamDisablesUpdatesFor(teamPolicy, appVersion)
@@ -153,7 +153,7 @@ export function GeneralUpdateSettingsSection({
         )}
         description={t(
           'auto.components.settings.GeneralUpdateSettingsSection.ceb579abaf',
-          'Check for app updates and install a newer Orca version.'
+          'Check for app updates and install a newer Whale version.'
         )}
         keywords={getCheckForUpdatesSearchEntry().keywords}
         forceVisible={showAllRows}

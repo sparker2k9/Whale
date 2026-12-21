@@ -141,7 +141,7 @@ export function useRemoteRepo(
           if (alreadyPresent) {
             useAppStore
               .getState()
-              .clearOrcaHookTrustForRepo(repo.id, ownerOptions.executionHostId, { silent: true })
+              .clearWhaleHookTrustForRepo(repo.id, ownerOptions.executionHostId, { silent: true })
           }
 
           if (!mountedRef.current || gen !== remoteGenRef.current) {

@@ -23,7 +23,7 @@ function oldServer(interact: ComponentFixture['interact']): ComponentFixture {
         [
           'env-old',
           server('env-old', 'build-box', 'manual', '1.4.259', {
-            isLinuxOrcad: true,
+            isLinuxWhaled: true,
             support: {
               installMode: 'unsupported-headless-serve',
               automatic: false,

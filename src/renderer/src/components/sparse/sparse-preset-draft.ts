@@ -98,7 +98,7 @@ export function dismissVisibleSparsePresetEditor(container: HTMLElement | null):
   if (rect.width <= 0 || rect.height <= 0) {
     return false
   }
-  editor.dispatchEvent(new CustomEvent('orca:dismiss-sparse-editor'))
+  editor.dispatchEvent(new CustomEvent('whale:dismiss-sparse-editor'))
   return true
 }
 

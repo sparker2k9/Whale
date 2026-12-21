@@ -19,9 +19,9 @@ import { appStoreActions } from '@/store/actions'
 const RANGE_OPTIONS: MuseUsageRange[] = ['7d', '30d', '90d', 'all']
 const SCOPE_OPTIONS: { value: MuseUsageScope; label: string }[] = [
   {
-    value: 'orca',
+    value: 'whale',
     get label() {
-      return translate('auto.components.stats.OpenCodeUsagePane.e04c58327c', 'Orca worktrees only')
+      return translate('auto.components.stats.OpenCodeUsagePane.e04c58327c', 'Whale worktrees only')
     }
   },
   {

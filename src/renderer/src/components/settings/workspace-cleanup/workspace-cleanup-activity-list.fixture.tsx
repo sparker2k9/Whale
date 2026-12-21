@@ -1,6 +1,6 @@
 import { defineFixture, type ComponentFixture } from '../../../component-fixtures/component-fixture'
 import { i18n } from '@/i18n/i18n'
-import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../shared/whale-profiles/constants'
 import type {
   WorkspaceCleanupReport,
   WorkspaceCleanupRun,

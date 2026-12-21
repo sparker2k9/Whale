@@ -28,9 +28,9 @@ import { appStoreActions } from '@/store/actions'
 const RANGE_OPTIONS: ClaudeUsageRange[] = ['7d', '30d', '90d', 'all']
 const SCOPE_OPTIONS: { value: ClaudeUsageScope; label: string }[] = [
   {
-    value: 'orca',
+    value: 'whale',
     get label() {
-      return translate('auto.components.stats.ClaudeUsagePane.4f8368c272', 'Orca worktrees only')
+      return translate('auto.components.stats.ClaudeUsagePane.4f8368c272', 'Whale worktrees only')
     }
   },
   {

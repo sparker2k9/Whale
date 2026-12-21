@@ -1,5 +1,5 @@
 // A teammate's usage on this machine adds its own Teammates segment and leaves everything the owner
-// saw before exactly as it was: the rows, the Orca / Agents / Other terminals split, and no segment
+// saw before exactly as it was: the rows, the Whale / Agents / Other terminals split, and no segment
 // at all when nothing is shared.
 import { describe, expect, it } from 'vitest'
 import type {
@@ -60,7 +60,7 @@ const ctx = {
 it('adds a Teammates segment and changes none of the owner’s', () => {
   const before = splitSnapshotByOwner(ownerOnly, [], none)
   expect(before).toEqual({
-    orca: { memory: 900 * MB },
+    whale: { memory: 900 * MB },
     agents: { memory: 300 * MB },
     yourProcesses: { memory: 500 * MB }
   })
@@ -179,7 +179,7 @@ describe('splitSnapshotByOwner browser attribution', () => {
   it('omits browsers when browserProcesses is absent or zero', () => {
     const withoutBrowsers = splitSnapshotByOwner(makeSnapshot(), [], new Set())
     expect(withoutBrowsers.browsers).toBeUndefined()
-    expect(withoutBrowsers.orca.memory).toBe(1_500_000_000)
+    expect(withoutBrowsers.whale.memory).toBe(1_500_000_000)
 
     const zeroBrowsers = splitSnapshotByOwner(
       makeSnapshot({ browserProcesses: { cpu: 0, memory: 0 } }),
@@ -189,7 +189,7 @@ describe('splitSnapshotByOwner browser attribution', () => {
     expect(zeroBrowsers.browsers).toBeUndefined()
   })
 
-  it('attributes browserProcesses to browsers without counting them under orca or agents', () => {
+  it('attributes browserProcesses to browsers without counting them under whale or agents', () => {
     const split = splitSnapshotByOwner(
       makeSnapshot({
         browserProcesses: { cpu: 4, memory: 3_600_000_000 },
@@ -199,7 +199,7 @@ describe('splitSnapshotByOwner browser attribution', () => {
       new Set()
     )
     expect(split).toEqual({
-      orca: { memory: 1_500_000_000 },
+      whale: { memory: 1_500_000_000 },
       browsers: { memory: 3_600_000_000 },
       agents: { memory: 2_000_000_000 },
       yourProcesses: { memory: 0 }

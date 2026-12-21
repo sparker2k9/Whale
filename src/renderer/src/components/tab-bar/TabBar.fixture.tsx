@@ -339,7 +339,7 @@ export const dragInsertion = defineFixture({
   render: () => (
     <TabWidthFixture
       count={3}
-      titles={['Fix git fetch maintenance lock', 'orca', 'README.md']}
+      titles={['Fix git fetch maintenance lock', 'whale', 'README.md']}
       hoveredTabInsertion={{
         groupId: 'tab-width-group',
         visibleTabId: 'tab-1',

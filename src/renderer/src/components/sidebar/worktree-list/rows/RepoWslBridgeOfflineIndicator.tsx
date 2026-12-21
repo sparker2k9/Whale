@@ -6,7 +6,7 @@ import { getRepoExecutionHostId } from '../../../../../../shared/execution-host/
 import { wslSetVersion2Command } from '../../../../../../shared/remote-runtime/wsl-hosts/wsl-host-failure-copy'
 import { WslBridgeOfflineIndicator } from '@/components/wsl-move/WslBridgeOfflineIndicator'
 
-/** A repo header's offline bridge state: Move preselects this repo, Remove removes it from Orca. */
+/** A repo header's offline bridge state: Move preselects this repo, Remove removes it from Whale. */
 export function RepoWslBridgeOfflineIndicator({
   repo,
   distro
@@ -22,23 +22,23 @@ export function RepoWslBridgeOfflineIndicator({
         step === 'convert'
           ? t(
               'wslMove.offline.wsl1',
-              '{{distro}} uses WSL 1, which can’t run an Orca host. Convert it with {{command}}, then move this project to its host, or remove it from Orca.',
+              '{{distro}} uses WSL 1, which can’t run an Whale host. Convert it with {{command}}, then move this project to its host, or remove it from Whale.',
               { distro, command: wslSetVersion2Command(distro) }
             )
           : step === 'turn-on'
             ? t(
                 'wslMove.offline.turnOnWhy',
-                'Orca no longer opens WSL projects from Windows. Turn on WSL hosts, then move this project to the {{distro}} host to keep using it, or remove it from Orca. Your files stay where they are.',
+                'Whale no longer opens WSL projects from Windows. Turn on WSL hosts, then move this project to the {{distro}} host to keep using it, or remove it from Whale. Your files stay where they are.',
                 { distro }
               )
             : step === 'none'
               ? t(
                   'wslMove.offline.pausedWhy',
-                  'Orca no longer opens WSL projects from Windows, and moves to WSL hosts are paused for now. You can remove this project from Orca. Your files stay where they are.'
+                  'Whale no longer opens WSL projects from Windows, and moves to WSL hosts are paused for now. You can remove this project from Whale. Your files stay where they are.'
                 )
               : t(
                   'wslMove.offline.why',
-                  'Orca no longer opens WSL projects from Windows. Move this project to the {{distro}} host to keep using it, or remove it from Orca. Your files stay where they are.',
+                  'Whale no longer opens WSL projects from Windows. Move this project to the {{distro}} host to keep using it, or remove it from Whale. Your files stay where they are.',
                   { distro }
                 )
       }

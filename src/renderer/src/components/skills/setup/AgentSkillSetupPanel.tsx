@@ -144,8 +144,8 @@ function BundledAgentSkillSetupPanel({
               ? t('auto.components.settings.AgentSkillSetupPanel.installing', 'Installing...')
               : installedButton === 'replace'
                 ? t(
-                    'auto.components.settings.AgentSkillSetupPanel.replaceWithOrcaCopy',
-                    'Replace with Orca’s'
+                    'auto.components.settings.AgentSkillSetupPanel.replaceWithWhaleCopy',
+                    'Replace with Whale’s'
                   )
                 : action.kind === 'run' && action.changes
                   ? bundledSkillSetupActionLabel(action.changes, t)
@@ -176,7 +176,7 @@ function BundledAgentSkillSetupPanel({
         <p className="basis-full text-[12px] leading-snug text-muted-foreground">
           {t(
             'auto.components.settings.AgentSkillSetupPanel.hostUnavailable',
-            "Orca can't install skills on this workspace's machine yet."
+            "Whale can't install skills on this workspace's machine yet."
           )}
         </p>
       )}
@@ -311,7 +311,7 @@ export function AgentSkillSetupPanel(props: AgentSkillSetupPanelProps): React.JS
   const activeRuntime = useActiveProjectSkillRuntime()
   const runtime =
     props.terminalRuntime ?? (props.target === undefined ? activeRuntime.agentRuntime : undefined)
-  // COMPAT(wsl-bridge): removed when WSL runs as an orcad host.
+  // COMPAT(wsl-bridge): removed when WSL runs as an whaled host.
   if (runtime?.runtime === 'wsl') {
     return (
       <WslAgentSkillSetupPanel

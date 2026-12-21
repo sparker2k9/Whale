@@ -204,7 +204,7 @@ function projectSidebar(args: {
 }
 
 describe('popped-out workspace visibility and markers under hide-sleeping filter', () => {
-  const repoA = makeRepo('repo-a', 'orca')
+  const repoA = makeRepo('repo-a', 'whale')
   const repoB = makeRepo('repo-b', 'acme-api')
   const mainA = makeWorktree('repo-a::main', 'repo-a', {
     isMainWorktree: true,

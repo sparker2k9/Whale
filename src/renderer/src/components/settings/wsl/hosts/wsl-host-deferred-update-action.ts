@@ -1,9 +1,9 @@
 import {
-  isOrcadUncountedTerminalsDeferral,
-  ORCAD_UPDATE_TERMINALS_RUNNING_CODE
-} from '../../../../../../shared/remote-runtime/orcad-lifecycle/orcad-managed-runtime'
+  isWhaledUncountedTerminalsDeferral,
+  WHALED_UPDATE_TERMINALS_RUNNING_CODE
+} from '../../../../../../shared/remote-runtime/whaled-lifecycle/whaled-managed-runtime'
 import {
-  ORCAD_HOST_NEWER_DEFERRAL_CODE,
+  WHALED_HOST_NEWER_DEFERRAL_CODE,
   type WslHostDeferredUpdate,
   type WslHostPastLiveTerminals
 } from '../../../../../../shared/remote-runtime/wsl-hosts/wsl-host-types'
@@ -30,21 +30,21 @@ export type WslHostDeferredUpdateAction =
 export function wslHostDeferredUpdateAction(
   deferred: WslHostDeferredUpdate | null | undefined
 ): WslHostDeferredUpdateAction {
-  // A newer Orca's host refuses Update; Force stays in the menu.
-  if (!deferred || deferred.code === ORCAD_HOST_NEWER_DEFERRAL_CODE) {
+  // A newer Whale's host refuses Update; Force stays in the menu.
+  if (!deferred || deferred.code === WHALED_HOST_NEWER_DEFERRAL_CODE) {
     return null
   }
   if (
     deferred.incumbentStopped &&
     deferred.forceable &&
     deferred.incumbentVersion !== undefined &&
-    isOrcadUncountedTerminalsDeferral(deferred.code)
+    isWhaledUncountedTerminalsDeferral(deferred.code)
   ) {
     return 'repair-stopped-server'
   }
   // Older mains omit the incumbent, and passing terminals is pinned to it. An uncounted chat
   // census would only defer again, so it keeps plain Update.
-  return deferred.code === ORCAD_UPDATE_TERMINALS_RUNNING_CODE &&
+  return deferred.code === WHALED_UPDATE_TERMINALS_RUNNING_CODE &&
     deferred.forceable &&
     deferred.incumbentVersion !== undefined &&
     deferred.countedNoChats === true
@@ -57,7 +57,7 @@ export type WslHostDeferredUpdateRequest = {
   pastLiveTerminals?: WslHostPastLiveTerminals
 }
 
-/** Always an Update, so its admission keeps refusing a newer Orca's host; never Force. */
+/** Always an Update, so its admission keeps refusing a newer Whale's host; never Force. */
 export function wslHostDeferredUpdateRequest(
   deferred: WslHostDeferredUpdate | null | undefined
 ): WslHostDeferredUpdateRequest | null {
@@ -92,7 +92,7 @@ export function wslHostUpdateAnywayRequest(
 }
 
 // The update planner's code for a live daemon the candidate cannot attach.
-const ORCAD_UPDATE_STRANDS_LIVE_TERMINALS_CODE = 'orcad_update_strands_live_terminals'
+const WHALED_UPDATE_STRANDS_LIVE_TERMINALS_CODE = 'whaled_update_strands_live_terminals'
 
 /** The row's line for a deferred update; a stopped server is not an unreachable host (#52171). */
 export function wslHostDeferredUpdateLine(
@@ -114,19 +114,19 @@ function stoppedServerLine(deferred: WslHostDeferredUpdate, t: Translate): strin
   if (deferred.forceable) {
     return t(
       'auto.components.settings.wslHosts.stoppedServer',
-      'Orca’s server on this host stopped and couldn’t restart. Update to repair it; open terminals keep running.'
+      'Whale’s server on this host stopped and couldn’t restart. Update to repair it; open terminals keep running.'
     )
   }
   // The live daemon is one the update cannot attach, so updating would cut its terminals off.
-  if (deferred.code === ORCAD_UPDATE_STRANDS_LIVE_TERMINALS_CODE) {
+  if (deferred.code === WHALED_UPDATE_STRANDS_LIVE_TERMINALS_CODE) {
     return t(
       'auto.components.settings.wslHosts.stoppedServerTerminalsRunning',
-      'Orca’s server on this host stopped and can’t be updated while its terminals run. Close them, then update.'
+      'Whale’s server on this host stopped and can’t be updated while its terminals run. Close them, then update.'
     )
   }
   return t(
     'auto.components.settings.wslHosts.stoppedServerRetry',
-    'Orca’s server on this host stopped and couldn’t restart. Try the update again.'
+    'Whale’s server on this host stopped and couldn’t restart. Try the update again.'
   )
 }
 
@@ -138,7 +138,7 @@ export function wslHostUpdateAnywayMessage(
   return deferred.incumbentStopped
     ? t(
         'auto.components.settings.wslHosts.stoppedServerConfirm',
-        'Orca’s server on this host isn’t running, so nothing runs inside it. Updating starts the new server, and terminals in the kept terminal daemon keep running.'
+        'Whale’s server on this host isn’t running, so nothing runs inside it. Updating starts the new server, and terminals in the kept terminal daemon keep running.'
       )
     : uncountedForceUpdateMessage(t)
 }

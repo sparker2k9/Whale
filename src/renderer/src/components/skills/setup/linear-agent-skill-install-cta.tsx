@@ -17,7 +17,7 @@ import {
 } from '@/hooks/skills/installation/use-bundled-skill-install'
 import {
   LINEAR_AGENT_SKILL_NAMES,
-  ORCA_LINEAR_SKILL_NAME
+  WHALE_LINEAR_SKILL_NAME
 } from '@/lib/skills/installation/agent-feature-skill-names'
 import { getLinearAgentSkillUpdateTarget } from '@/lib/skills/installation/linear-agent-skill-update-target'
 import { cn } from '@/lib/class-names'
@@ -71,7 +71,7 @@ function BundledLinearAgentSkillInstallCta(): React.JSX.Element {
       <div className="flex flex-wrap items-center gap-2">
         <p className="text-xs font-medium text-foreground">
           {t('auto.components.settings.linear.agent.skill.install.cta.skillLabel', 'Agent skill:')}{' '}
-          <span className="font-mono text-[11px]">{ORCA_LINEAR_SKILL_NAME}</span>
+          <span className="font-mono text-[11px]">{WHALE_LINEAR_SKILL_NAME}</span>
         </p>
         {unsupported ? (
           <SkillUnsupportedStatusPill reason={unsupported} />
@@ -134,8 +134,8 @@ function BundledLinearAgentSkillInstallCta(): React.JSX.Element {
                   ? t('auto.components.settings.AgentSkillSetupPanel.installing', 'Installing...')
                   : replacePaths
                     ? t(
-                        'auto.components.settings.AgentSkillSetupPanel.replaceWithOrcaCopy',
-                        'Replace with Orca’s'
+                        'auto.components.settings.AgentSkillSetupPanel.replaceWithWhaleCopy',
+                        'Replace with Whale’s'
                       )
                     : action.kind === 'run' && action.changes
                       ? bundledSkillSetupActionLabel(action.changes, t)
@@ -169,7 +169,7 @@ function BundledLinearAgentSkillInstallCta(): React.JSX.Element {
 
 export function LinearAgentSkillInstallCta(): React.JSX.Element {
   const activeRuntime = useActiveProjectSkillRuntime()
-  // COMPAT(wsl-bridge): removed when WSL runs as an orcad host.
+  // COMPAT(wsl-bridge): removed when WSL runs as an whaled host.
   if (activeRuntime.agentRuntime?.runtime === 'wsl') {
     return <WslLinearAgentSkillInstallCta runtime={activeRuntime.agentRuntime} />
   }

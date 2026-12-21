@@ -5,7 +5,7 @@ import { SidebarFeedbackDialog } from './SidebarFeedbackDialog'
 
 const noop = (): void => {}
 // The feedback dialog saves the draft before opening the prompt.
-const seedSavedText = (): void => localStorage.setItem('orca.feedbackDraftAcrossUpdate', 'Draft')
+const seedSavedText = (): void => localStorage.setItem('whale.feedbackDraftAcrossUpdate', 'Draft')
 
 export const overFeedback = defineFixture({
   width: 720,

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useSyncExternalStore } from 'react'
 import { useTranslate } from '@/i18n/use-translate'
-import { isOrcaWindowForegroundFocused } from '@/attention/orca-window-foreground-focus'
+import { isWhaleWindowForegroundFocused } from '@/attention/whale-window-foreground-focus'
 import {
   isUnattributedRetryPending,
   readWslProviderUsage,
@@ -175,7 +175,7 @@ export function useWslOwnerUsage(
     }
     const billingOnly = isChatBillingOnlyPush(lastLocalRef.current, local)
     lastLocalRef.current = local
-    if (distro && anyKey && !billingOnly && isOrcaWindowForegroundFocused()) {
+    if (distro && anyKey && !billingOnly && isWhaleWindowForegroundFocused()) {
       void requestWslOwnerUsage(distro, selection)
     }
   }, [distro, anyKey, selection, local])
@@ -192,7 +192,7 @@ export function useWslOwnerUsage(
     const delay = Math.max(0, retryAt - Date.now()) + EXPIRY_SLACK_MS
     // Why skip in the background: the focus listener re-reads when the window comes back.
     const reread = (): void => {
-      if (isOrcaWindowForegroundFocused()) {
+      if (isWhaleWindowForegroundFocused()) {
         void requestWslOwnerUsage(distro, selection)
       }
     }

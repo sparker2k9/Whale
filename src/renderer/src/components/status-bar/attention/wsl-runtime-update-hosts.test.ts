@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import type { Translate } from '@/i18n/use-translate'
-import { ORCAD_UPDATE_TERMINALS_RUNNING_CODE } from '../../../../../shared/remote-runtime/orcad-lifecycle/orcad-managed-runtime'
+import { WHALED_UPDATE_TERMINALS_RUNNING_CODE } from '../../../../../shared/remote-runtime/whaled-lifecycle/whaled-managed-runtime'
 import {
-  ORCAD_HOST_NEWER_DEFERRAL_CODE,
-  ORCAD_NOT_WSL_HOST_LAUNCH_DEFERRAL_CODE,
-  ORCAD_UPDATE_WSL_MOVE_RUNNING_CODE,
+  WHALED_HOST_NEWER_DEFERRAL_CODE,
+  WHALED_NOT_WSL_HOST_LAUNCH_DEFERRAL_CODE,
+  WHALED_UPDATE_WSL_MOVE_RUNNING_CODE,
   type WslHostStatus
 } from '../../../../../shared/remote-runtime/wsl-hosts/wsl-host-types'
 import { wslRuntimeUpdatesNotice } from './attention-update-notices'
@@ -17,8 +17,8 @@ const t: Translate = (_key, fallback, options) =>
     : fallback.replace('{{count}}', String(options?.count ?? ''))
 
 const host = (id: string, kind: 'wsl' | null = 'wsl') =>
-  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the selector reads only id and orcadDeployment
-  ({ id, name: id, orcadDeployment: kind ? { kind, distro: id } : null }) as never
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the selector reads only id and whaledDeployment
+  ({ id, name: id, whaledDeployment: kind ? { kind, distro: id } : null }) as never
 
 const deferred = (environmentId: string, code: string): WslHostStatus => ({
   environmentId,
@@ -36,12 +36,12 @@ const state = (statuses: WslHostStatus[], files: 'present' | 'missing' = 'presen
 
 describe('pendingWslRuntimeUpdateHostIds', () => {
   const statuses = [
-    deferred('a', ORCAD_UPDATE_TERMINALS_RUNNING_CODE),
-    deferred('b', ORCAD_HOST_NEWER_DEFERRAL_CODE),
-    deferred('c', ORCAD_NOT_WSL_HOST_LAUNCH_DEFERRAL_CODE),
-    deferred('e', ORCAD_UPDATE_WSL_MOVE_RUNNING_CODE),
+    deferred('a', WHALED_UPDATE_TERMINALS_RUNNING_CODE),
+    deferred('b', WHALED_HOST_NEWER_DEFERRAL_CODE),
+    deferred('c', WHALED_NOT_WSL_HOST_LAUNCH_DEFERRAL_CODE),
+    deferred('e', WHALED_UPDATE_WSL_MOVE_RUNNING_CODE),
     { environmentId: 'd', distro: 'd', state: 'ready', detail: null, deferredUpdate: null },
-    deferred('ssh', ORCAD_UPDATE_TERMINALS_RUNNING_CODE)
+    deferred('ssh', WHALED_UPDATE_TERMINALS_RUNNING_CODE)
   ] satisfies WslHostStatus[]
 
   it('counts only WSL hosts whose deferral Update can apply', () => {
@@ -81,7 +81,7 @@ describe("openAttentionUpdate('wsl-runtime')", () => {
   }
 
   it("opens the one waiting host's row, where its Update is", () => {
-    expect(open([deferred('a', ORCAD_UPDATE_TERMINALS_RUNNING_CODE)])).toEqual([
+    expect(open([deferred('a', WHALED_UPDATE_TERMINALS_RUNNING_CODE)])).toEqual([
       'settings',
       { pane: 'servers', repoId: null, sectionId: 'a' }
     ])
@@ -89,8 +89,8 @@ describe("openAttentionUpdate('wsl-runtime')", () => {
 
   it('opens the WSL hosts list when several wait', () => {
     const several = [
-      deferred('a', ORCAD_UPDATE_TERMINALS_RUNNING_CODE),
-      deferred('d', ORCAD_UPDATE_TERMINALS_RUNNING_CODE)
+      deferred('a', WHALED_UPDATE_TERMINALS_RUNNING_CODE),
+      deferred('d', WHALED_UPDATE_TERMINALS_RUNNING_CODE)
     ]
     expect(open(several)[1]).toEqual({ pane: 'servers', repoId: null, sectionId: 'wsl-hosts' })
   })

@@ -6,7 +6,7 @@ import { TooltipProvider } from '@/components/ui/tooltip'
 import { useAppStore } from '@/store'
 import type { AppState } from '@/store/types'
 import { makeWorktree } from '@/store/slices/worktrees/worktree.test-fixture'
-import { getDefaultSettings } from '../../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../../shared/whale-profiles/constants'
 import type { Repo } from '../../../../../../shared/repository/repo-types'
 import type { HostedReviewInfo } from '../../../../../../shared/source-control/hosted-review/hosted-review-contracts'
 import { getWorkspaceReferenceRequest } from '../review/workspace-reference-details'
@@ -176,7 +176,7 @@ it.each(['v1', 'v2'] as const)(
 
     const [liveRow, storedRow] = await openHoverRows(container, 2)
     expect(hrefsIn(liveRow)).toContain(bitbucketUrl)
-    // Bitbucket rows have no Open in Orca, so without Unlink the live row has no menu at all.
+    // Bitbucket rows have no Open in Whale, so without Unlink the live row has no menu at all.
     expect(within(liveRow).queryByRole('button', { name: 'More PR actions' })).toBeNull()
     // The stored link keeps its own removal.
     expect(await findUnlinkItem(storedRow)).toBeTruthy()

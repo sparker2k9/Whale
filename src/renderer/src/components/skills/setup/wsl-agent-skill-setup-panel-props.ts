@@ -1,4 +1,4 @@
-// COMPAT(wsl-bridge): removed when WSL runs as an orcad host.
+// COMPAT(wsl-bridge): removed when WSL runs as an whaled host.
 import type { AgentSkillSetupPanelVariant } from './agent-skill-setup-panel-props'
 import type { ComponentProps, ReactNode } from 'react'
 import type { Button } from '../../ui/button'

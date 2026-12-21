@@ -11,7 +11,7 @@ import {
   School,
   ScrollText
 } from 'lucide-react'
-import logo from '../../../../../../resources/logo.svg'
+import logo from '../../../../../../resources/logo-titlebar.png'
 import { DiscordIcon } from '../../icons/DiscordIcon'
 import { useAppStore } from '@/store/index'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
@@ -27,11 +27,11 @@ import { openHelpLink } from './help-link-open'
 import type { HelpMenuDividers, SetupMilestones } from './help-menu-controller'
 import { appStoreActions } from '@/store/actions'
 
-const DOCS_URL = 'https://orca.dev/docs'
-const CHANGELOG_URL = 'https://orca.dev/changelog'
-const GITHUB_URL = 'https://github.com/stablyai/orca'
+const DOCS_URL = 'https://whale.dev/docs'
+const CHANGELOG_URL = 'https://whale.dev/changelog'
+const GITHUB_URL = 'https://github.com/sparker2k9/Whale'
 const DISCORD_URL = 'https://discord.gg/fzjDKHxv8Q'
-const X_URL = 'https://x.com/orca_build'
+const X_URL = 'https://x.com/whale_build'
 const NO_UPDATE_CHECK_MODIFIERS = {
   altKey: false,
   ctrlKey: false,
@@ -80,12 +80,7 @@ export function MilestonesMenuItemContent({
         useAppStore.getState().openModal('setup-guide', { telemetrySource: 'help_menu' })
       }
     >
-      <img
-        src={logo}
-        alt=""
-        aria-hidden="true"
-        className="size-3.5 object-contain invert opacity-55 dark:invert-0"
-      />
+      <img src={logo} alt="" aria-hidden="true" className="size-3.5 object-contain opacity-55" />
       {t('auto.components.sidebar.SidebarSettingsHelpMenu.f8a2c91d4e', 'Milestones')}
       {progress === 'badge' ? (
         <span className="ml-auto rounded-full bg-muted px-1.5 text-[10px] leading-4 text-muted-foreground tabular-nums">
@@ -106,15 +101,15 @@ export function MilestonesMenuItemContent({
 export function HelpMenuItems({
   milestones,
   dividers,
-  isRestartingOrca,
-  onRestartOrca,
+  isRestartingWhale,
+  onRestartWhale,
   onOpenFeedback,
   lastShowOnboardingAtRef
 }: {
   milestones: SetupMilestones | null
   dividers: HelpMenuDividers
-  isRestartingOrca: boolean
-  onRestartOrca: () => void
+  isRestartingWhale: boolean
+  onRestartWhale: () => void
   onOpenFeedback: () => void
   lastShowOnboardingAtRef: React.RefObject<number>
 }): React.JSX.Element {
@@ -218,9 +213,9 @@ export function HelpMenuItems({
         {t('auto.components.sidebar.SidebarSettingsHelpMenu.29c56f30ee', 'Check for Updates')}
       </DropdownMenuItem>
       {innerSeparator}
-      <DropdownMenuItem onSelect={onRestartOrca} disabled={isRestartingOrca}>
+      <DropdownMenuItem onSelect={onRestartWhale} disabled={isRestartingWhale}>
         <RotateCw className="size-3.5" />
-        {t('auto.components.sidebar.SidebarSettingsHelpMenu.ad3d3ed7f1', 'Restart Orca')}
+        {t('auto.components.sidebar.SidebarSettingsHelpMenu.ad3d3ed7f1', 'Restart Whale')}
       </DropdownMenuItem>
     </>
   )

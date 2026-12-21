@@ -11,7 +11,7 @@ import { getWorkspaceSpaceWorktreeIdentity } from '../manager/workspace-space-de
 const GB = 1024 ** 3
 const MB = 1024 ** 2
 const SCANNED_AT = Date.UTC(2026, 10, 5, 9, 30)
-const REPO_PATH = '/Users/dev/code/orca'
+const REPO_PATH = '/Users/dev/code/whale'
 
 const TOP_LEVEL_NAMES = [
   'node_modules',
@@ -72,12 +72,12 @@ function worktree(
   sizeBytes: number,
   options: { isMainWorktree?: boolean; items?: boolean } = {}
 ): WorkspaceSpaceWorktree {
-  const path = options.isMainWorktree ? REPO_PATH : `/Users/dev/orca/workspaces/orca/${slug}`
+  const path = options.isMainWorktree ? REPO_PATH : `/Users/dev/whale/workspaces/whale/${slug}`
   return {
-    worktreeId: `repo-orca::${path}`,
-    repoId: 'repo-orca',
+    worktreeId: `repo-whale::${path}`,
+    repoId: 'repo-whale',
     executionHostId: LOCAL_EXECUTION_HOST_ID,
-    repoDisplayName: 'orca',
+    repoDisplayName: 'whale',
     repoPath: REPO_PATH,
     displayName: slug,
     path,
@@ -100,7 +100,7 @@ function worktree(
 }
 
 const ROWS: WorkspaceSpaceWorktree[] = [
-  worktree('orca', 9.8 * GB, { isMainWorktree: true, items: true }),
+  worktree('whale', 9.8 * GB, { isMainWorktree: true, items: true }),
   worktree('fix-clippingissue', 8.27 * GB),
   worktree('terminal-reflow', 7.22 * GB),
   worktree('mobile-pairing', 6.96 * GB),

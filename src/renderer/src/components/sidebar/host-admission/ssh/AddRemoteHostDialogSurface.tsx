@@ -12,7 +12,7 @@ import { AddRemoteHostServerFormPanel } from './AddRemoteHostServerFormPanel'
 import { AddWslHostDialogBody } from '../wsl/AddWslHostDialogBody'
 import { remoteServerPairingFailureMessage } from '@/lib/remote-pairing/remote-server-pairing-error-copy'
 import {
-  addAllSshConfigHostsToOrca,
+  addAllSshConfigHostsToWhale,
   loadSshConfigHostsForPicker,
   prefillFormFromSshConfigHost,
   type SshFieldError,
@@ -219,11 +219,11 @@ export function AddRemoteHostDialog({
     )
   }
 
-  const addAllConfigHostsToOrca = async () => {
+  const addAllConfigHostsToWhale = async () => {
     setIsBulkImporting(true)
     await runWithFinally(
       async () => {
-        const result = await addAllSshConfigHostsToOrca({
+        const result = await addAllSshConfigHostsToWhale({
           ssh: window.api.ssh,
           recordSshRepoReadoptions,
           setSshTargetsMetadata,
@@ -333,7 +333,7 @@ export function AddRemoteHostDialog({
               onQueryChange={(query) => void loadSshConfigHosts(query)}
               onRetry={() => void loadSshConfigHosts(configSearchQuery.current, { refresh: true })}
               onBack={leaveSshConfigPicker}
-              onAddAllToOrca={() => void addAllConfigHostsToOrca()}
+              onAddAllToWhale={() => void addAllConfigHostsToWhale()}
             />
           </div>
         ) : renderMode === 'wsl' ? (

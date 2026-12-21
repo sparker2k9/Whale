@@ -22,7 +22,7 @@ export function classifyAppKind(s: UpdateStatus, dv: string | null, cyc: boolean
   if (isWeb) {
     return null
   }
-  const req = Boolean(s.requiredByTeam || s.requiredByOrca)
+  const req = Boolean(s.requiredByTeam || s.requiredByWhale)
   const ver = appVerOf(s)
   const hide = !req && ver !== null && dv === ver && !cyc
   if (s.state === 'downloading') {
@@ -66,7 +66,7 @@ export function deriveSidebarUpdatePillView(st: PillState, o: PillOpts = {}) {
   }
   const appVer = appVerOf(s)
   const appUp = appKind === 'dl' || appKind === 'prep'
-  const dismissAppVer = !appUp && !s.requiredByTeam && !s.requiredByOrca ? appVer : null
+  const dismissAppVer = !appUp && !s.requiredByTeam && !s.requiredByWhale ? appVer : null
 
   let phase: 'updating' | 'failed' | 'offer'
   let label = ''
@@ -82,19 +82,19 @@ export function deriveSidebarUpdatePillView(st: PillState, o: PillOpts = {}) {
         : t('sidebarPill.prep', 'Preparing…')
   } else if (appKind === 'fail') {
     phase = 'failed'
-    label = t('sidebarPill.orcaFail', 'Orca failed')
+    label = t('sidebarPill.whaleFail', 'Whale failed')
     ak = 'retry'
   } else {
     phase = 'offer'
     if (appKind === 'ready' || appKind === 'ready-man') {
-      label = t('sidebarPill.ready', 'Orca ready')
-      title = appVer ? t('sidebarPill.readyTitle', 'Orca v{{v}} ready', { v: appVer }) : undefined
+      label = t('sidebarPill.ready', 'Whale ready')
+      title = appVer ? t('sidebarPill.readyTitle', 'Whale v{{v}} ready', { v: appVer }) : undefined
       ak = appKind === 'ready' ? 'restart' : null
     } else {
       label =
         appKind === 'wait'
           ? t('updates.installBlock.waitingLabel', 'Update waiting')
-          : t('sidebarPill.avail', 'Orca update')
+          : t('sidebarPill.avail', 'Whale update')
       ak = appKind === 'avail' ? 'update' : null
     }
   }

@@ -81,7 +81,7 @@ async function requestRemoteAccountsRefresh(
   }
 }
 
-/** A remote host (SSH-managed server or paired Orca) that owns the shown usage. */
+/** A remote host (SSH-managed server or paired Whale) that owns the shown usage. */
 export type RemoteUsageOwner = {
   environmentId: string | null
   /** Set when this desktop stands in for a WSL host's distro, whose accounts it manages. */

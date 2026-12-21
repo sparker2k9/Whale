@@ -12,8 +12,8 @@ import { reportPreservedEdits, reportUncertainOutcome } from './skill-update-bac
 import { skillHostLabel } from './skill-backup-location'
 
 const SKILLS = '/Users/sam/.agents/skills'
-const BACKUPS = '/Users/sam/.agents/.orca-skill-backups'
-const ASIDE = `${SKILLS}/.electron.orca-old-7b1d44e0`
+const BACKUPS = '/Users/sam/.agents/.whale-skill-backups'
+const ASIDE = `${SKILLS}/.electron.whale-old-7b1d44e0`
 
 function result(ops: Record<string, BundledSkillOpOutcome>): BundledSkillInstallResult {
   return {
@@ -50,25 +50,25 @@ const movedAside = result({
   }
 })
 const putBack = result({
-  'orca-cli': {
-    path: `${SKILLS}/orca-cli`,
+  'whale-cli': {
+    path: `${SKILLS}/whale-cli`,
     kind: 'keep',
     status: 'failed',
     error: 'EXDEV',
     currentConfirmed: true,
     backupRefusal: {
-      path: '/Users/sam/.gemini/skills/orca-cli',
+      path: '/Users/sam/.gemini/skills/whale-cli',
       source: 'in-place',
       onlyNotice: true
     }
   }
 })
 const backups = result({
-  'orca-plan': {
-    path: `${SKILLS}/orca-plan`,
+  'whale-plan': {
+    path: `${SKILLS}/whale-plan`,
     kind: 'keep',
     status: 'done',
-    backupPath: `${BACKUPS}/orca-plan-2026-11-24T10-00-00-000Z-1`
+    backupPath: `${BACKUPS}/whale-plan-2026-11-24T10-00-00-000Z-1`
   },
   orchestration: {
     path: `${SKILLS}/orchestration`,

@@ -14,12 +14,12 @@ import { skillBackupLocation, type SkillBackupHost } from './skill-backup-locati
 
 // Seeded data only: a made-up home.
 const HOME = '/home/dev'
-const NAME = 'orca-cli'
+const NAME = 'whale-cli'
 const SHARED = `${HOME}/.agents/skills/${NAME}`
-const FORMER = `${HOME}/.codex/skills/orca`
+const FORMER = `${HOME}/.codex/skills/whale`
 const LOCAL: SkillBackupHost = { kind: 'local' }
 const REMOTE: SkillBackupHost = { kind: 'remote', name: 'build-box' }
-const BACKUP = `${HOME}/.agents/.orca-skill-backups/${NAME}-2026-11-22T09-14-03-512Z-4f1c2a9e-7b3d-4e8a-9c21-6d0e5f3b8a17`
+const BACKUP = `${HOME}/.agents/.whale-skill-backups/${NAME}-2026-11-22T09-14-03-512Z-4f1c2a9e-7b3d-4e8a-9c21-6d0e5f3b8a17`
 const WITH_EXTRAS: BundledSkillObserved = {
   kind: 'folder',
   entries: ['SKILL.md:file', 'agents:directory'],
@@ -93,7 +93,7 @@ function rowFixture(
   })
 }
 
-/** An older Orca release whose folder also holds agents/: the case that used to read "edited". */
+/** An older Whale release whose folder also holds agents/: the case that used to read "edited". */
 export const olderReleaseWithExtras = rowFixture([leave(SHARED, WITH_EXTRAS, {})])
 
 export const olderReleaseNarrow = rowFixture([leave(SHARED, WITH_EXTRAS, {})], false, 400)
@@ -131,14 +131,14 @@ export const replacedResultRemote = rowFixture(
   REPLACED
 )
 
-/** A real edit to SKILL.md: the same neutral reason, because Orca can't tell the cases apart. */
+/** A real edit to SKILL.md: the same neutral reason, because Whale can't tell the cases apart. */
 export const realEdit = rowFixture([leave(SHARED, SKILL_ONLY, {})])
 
 /** A link that Replace would move by itself: no whole-folder line. */
 export const linkCopy = rowFixture([
   leave(
     `${HOME}/.claude/skills/${NAME}`,
-    { kind: 'link', target: '/opt/skills/orca-cli' },
+    { kind: 'link', target: '/opt/skills/whale-cli' },
     {
       role: 'agent',
       agents: ['claude'],

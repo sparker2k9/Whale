@@ -25,33 +25,33 @@ it.each([
   {
     name: 'different Enterprise web ports',
     storedHost: 'git.example.com:8443',
-    remoteUrl: 'https://git.example.com:9443/acme/orca.git',
-    canonicalKey: 'git.example.com/acme/orca',
-    liveUrl: 'https://git.example.com:9443/acme/orca/pull/7',
+    remoteUrl: 'https://git.example.com:9443/acme/whale.git',
+    canonicalKey: 'git.example.com/acme/whale',
+    liveUrl: 'https://git.example.com:9443/acme/whale/pull/7',
     matches: false
   },
   {
     name: 'fork/upstream transient',
     storedHost: 'github.com',
-    remoteUrl: 'https://github.com/acme/orca.git',
-    canonicalKey: 'github.com/acme/orca',
-    liveUrl: 'https://github.com/fork/orca/pull/7',
+    remoteUrl: 'https://github.com/acme/whale.git',
+    canonicalKey: 'github.com/acme/whale',
+    liveUrl: 'https://github.com/fork/whale/pull/7',
     matches: false
   },
   {
     name: 'matching web identity with a different SSH port',
     storedHost: 'git.example.com:8443',
-    remoteUrl: 'ssh://git@git.example.com:2222/acme/orca.git',
-    canonicalKey: 'git.example.com/acme/orca',
-    liveUrl: 'https://git.example.com:8443/acme/orca/pull/7',
+    remoteUrl: 'ssh://git@git.example.com:2222/acme/whale.git',
+    canonicalKey: 'git.example.com/acme/whale',
+    liveUrl: 'https://git.example.com:8443/acme/whale/pull/7',
     matches: true
   },
   {
     name: 'legacy link with no proven identity',
     storedHost: undefined,
-    remoteUrl: 'https://github.com/acme/orca.git',
-    canonicalKey: 'github.com/acme/orca',
-    liveUrl: 'https://github.com/fork/orca/pull/7',
+    remoteUrl: 'https://github.com/acme/whale.git',
+    canonicalKey: 'github.com/acme/whale',
+    liveUrl: 'https://github.com/fork/whale/pull/7',
     matches: true
   }
 ])('preserves stored proof through provisional details: $name', (scenario) => {
@@ -69,7 +69,7 @@ it.each([
             provider: 'github',
             host: scenario.storedHost,
             owner: 'acme',
-            repo: 'orca'
+            repo: 'whale'
           }
         }
       : undefined

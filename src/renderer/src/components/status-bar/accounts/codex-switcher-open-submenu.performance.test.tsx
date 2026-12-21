@@ -8,7 +8,7 @@ import type { AccountOwner } from '@/runtime/provider-accounts/ownership/wsl-hos
 import { useAppStore } from '@/store/index'
 import { createEmptyRateLimitState } from '../../../../../shared/agent-usage/rate-limits/rate-limit-state-factory'
 import type { ProviderRateLimits } from '../../../../../shared/agent-usage/rate-limits/rate-limit-types'
-import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../shared/whale-profiles/constants'
 import {
   countIo,
   expectIoAtScale

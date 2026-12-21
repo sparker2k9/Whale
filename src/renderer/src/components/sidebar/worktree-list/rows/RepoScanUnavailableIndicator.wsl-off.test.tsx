@@ -4,7 +4,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { useAppStore } from '@/store'
-import { getDefaultSettings } from '../../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../../shared/whale-profiles/constants'
 import type { GlobalSettings } from '../../../../../../shared/settings/global-settings-types'
 import type { PublicKnownRuntimeEnvironment } from '../../../../../../shared/remote-runtime/host-catalog/runtime-environments'
 import type { Repo } from '../../../../../../shared/repository/repo-types'
@@ -38,7 +38,7 @@ const wslEnvironment: PublicKnownRuntimeEnvironment = {
     }
   ],
   preferredEndpointId: 'ws',
-  orcadDeployment: {
+  whaledDeployment: {
     kind: 'wsl',
     distro: 'Ubuntu',
     localPort: 1,

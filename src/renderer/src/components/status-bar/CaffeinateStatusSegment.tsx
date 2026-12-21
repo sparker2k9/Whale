@@ -12,8 +12,8 @@ import {
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrome'
-import { useOrcaTeamFeatureBlocked } from '@/lib/orca-team-policy'
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../shared/orca-profiles/orca-cloud-team-policy'
+import { useWhaleTeamFeatureBlocked } from '@/lib/whale-team-policy'
+import { WHALE_CLOUD_TEAM_POLICY_FLAGS } from '../../../../shared/whale-profiles/whale-cloud-team-policy'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import {
@@ -67,7 +67,7 @@ function tooltipLabel(mode: ComputerAwakeMode, active: boolean, t: Translate = t
 
 export function CaffeinateStatusSegment(): React.JSX.Element | null {
   const t = useTranslate()
-  const blocked = useOrcaTeamFeatureBlocked(ORCA_CLOUD_TEAM_POLICY_FLAGS.keepAwake)
+  const blocked = useWhaleTeamFeatureBlocked(WHALE_CLOUD_TEAM_POLICY_FLAGS.keepAwake)
   const configuredMode = useAppStoreKey('settings', (settings) =>
     normalizeComputerAwakeMode(
       settings?.computerAwakeMode,

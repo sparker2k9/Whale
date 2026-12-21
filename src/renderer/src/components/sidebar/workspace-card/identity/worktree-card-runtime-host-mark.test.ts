@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { useRuntimeHostMarkState } from './worktree-card-runtime-host-mark'
 
 type MockState = {
-  runtimeEnvironments: { id: string; orcadDeployment?: { kind: string } | null }[]
+  runtimeEnvironments: { id: string; whaledDeployment?: { kind: string } | null }[]
   wslHostStatuses: Record<string, { state: string }>
 }
 
@@ -23,7 +23,7 @@ vi.mock('@/store/slices/runtime-status/views/use-runtime-status-view', () => ({
 
 function mark(environmentId: string, wslState: string | undefined, kind: string | null): string {
   // Fresh arrays: the catalog index is keyed by array identity.
-  state.runtimeEnvironments = [{ id: environmentId, orcadDeployment: kind ? { kind } : null }]
+  state.runtimeEnvironments = [{ id: environmentId, whaledDeployment: kind ? { kind } : null }]
   state.wslHostStatuses = wslState ? { [environmentId]: { state: wslState } } : {}
   return renderHook(() => useRuntimeHostMarkState(environmentId, false)).result.current
 }

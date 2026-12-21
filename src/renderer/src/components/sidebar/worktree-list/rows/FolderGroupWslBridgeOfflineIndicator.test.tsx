@@ -5,7 +5,7 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { useAppStore } from '@/store'
-import { getDefaultSettings } from '../../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../../shared/whale-profiles/constants'
 import type { ProjectGroup } from '../../../../../../shared/project/groups/project-group-types'
 import type { FolderWorkspace } from '../../../../../../shared/folder-workspaces/folder-workspace-types'
 import { useWslBridgeDistroRegistry } from '@/components/wsl-move/wsl-bridge-distro-registry'
@@ -145,7 +145,7 @@ describe("a leftover bridge folder group's header", () => {
   it('with moves paused, says so and offers only Remove', async () => {
     renderHeader(true, { acceptsNewWork: false })
     await openMenu()
-    expect(await screen.findByRole('menuitem', { name: 'Remove from Orca…' })).toBeTruthy()
+    expect(await screen.findByRole('menuitem', { name: 'Remove from Whale…' })).toBeTruthy()
     expect(screen.queryByRole('menuitem', { name: 'Move to Ubuntu host…' })).toBeNull()
     expect(
       screen.getByText(
@@ -158,7 +158,7 @@ describe("a leftover bridge folder group's header", () => {
   it("offers Remove, which opens the group's own remove dialog", async () => {
     const { onDelete } = renderHeader(true)
     await openMenu()
-    fireEvent.click(await screen.findByRole('menuitem', { name: 'Remove from Orca…' }))
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'Remove from Whale…' }))
     expect(onDelete).toHaveBeenCalledWith('group-1', 'notes', 'local')
   })
 })

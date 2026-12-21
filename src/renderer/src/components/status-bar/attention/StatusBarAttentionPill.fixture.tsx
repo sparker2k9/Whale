@@ -190,7 +190,7 @@ function Bar({ hosts, updates, toggles }: Scenario): React.JSX.Element {
       ) : null}
       {/* A status bar row at the narrowest window: a quiet stand-in for the usage meters. */}
       <div
-        data-orca-status-bar=""
+        data-whale-status-bar=""
         className="relative flex h-6 min-h-[24px] items-center gap-4 overflow-clip bg-background px-3.5 text-xs whitespace-nowrap"
       >
         <div className="flex min-w-0 flex-1 items-center gap-3 text-muted-foreground">

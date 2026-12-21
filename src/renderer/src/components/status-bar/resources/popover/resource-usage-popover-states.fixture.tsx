@@ -147,12 +147,12 @@ function scenarioSnapshot(kind: ScenarioKind): MemorySnapshot {
     (sum, wt) => sum + wt.sessions.reduce((acc, item) => acc + item.memory, 0),
     0
   )
-  const orca = Math.round(2.31 * GiB)
+  const whale = Math.round(2.31 * GiB)
   return {
     ...BASE_SNAPSHOT,
     app: {
       cpu: 12.6,
-      memory: orca,
+      memory: whale,
       main: { cpu: 3.1, memory: Math.round(0.42 * GiB) },
       renderer: { cpu: 9.5, memory: Math.round(1.6 * GiB) },
       other: { cpu: 0, memory: Math.round(0.29 * GiB) },
@@ -163,7 +163,7 @@ function scenarioSnapshot(kind: ScenarioKind): MemorySnapshot {
     ...(kind === 'empty' ? {} : { browserProcesses: { cpu: 2.4, memory: Math.round(1.1 * GiB) } }),
     worktrees,
     totalCpu: 12.6,
-    totalMemory: orca + agents + terminals + (kind === 'empty' ? 0 : Math.round(1.1 * GiB))
+    totalMemory: whale + agents + terminals + (kind === 'empty' ? 0 : Math.round(1.1 * GiB))
   }
 }
 

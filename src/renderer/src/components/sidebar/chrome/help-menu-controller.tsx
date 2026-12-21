@@ -60,23 +60,26 @@ export function useHelpMenuController(
   // Retain the mounted dialog through its closing animation.
   const [feedbackDialogMounted, setFeedbackDialogMounted] = useState(false)
   const t = useTranslate()
-  const [isRestartingOrca, setIsRestartingOrca] = useState(false)
+  const [isRestartingWhale, setIsRestartingWhale] = useState(false)
   const lastShowOnboardingAtRef = React.useRef(0)
   const mountedRef = useMountedRef()
 
   // Owned here, not by the menu items: selecting Restart closes the menu and unmounts the items,
-  // so a failure handled there would never clear isRestartingOrca or show the error.
-  const handleRestartOrca = (): void => {
-    if (isRestartingOrca) {
+  // so a failure handled there would never clear isRestartingWhale or show the error.
+  const handleRestartWhale = (): void => {
+    if (isRestartingWhale) {
       return
     }
-    setIsRestartingOrca(true)
-    toast.info(t('auto.components.sidebar.SidebarSettingsHelpMenu.5161eef55d', 'Restarting Orca…'))
+    setIsRestartingWhale(true)
+    toast.info(t('auto.components.sidebar.SidebarSettingsHelpMenu.5161eef55d', 'Restarting Whale…'))
     void window.api.app.restart().catch((error) => {
       if (mountedRef.current) {
-        setIsRestartingOrca(false)
+        setIsRestartingWhale(false)
         toast.error(
-          t('auto.components.sidebar.SidebarSettingsHelpMenu.4e8f5710d3', "Couldn't restart Orca."),
+          t(
+            'auto.components.sidebar.SidebarSettingsHelpMenu.4e8f5710d3',
+            "Couldn't restart Whale."
+          ),
           { description: readIpcErrorDetail(error) }
         )
       }
@@ -101,8 +104,8 @@ export function useHelpMenuController(
         <LazyHelpMenuItems
           milestones={milestones}
           dividers={dividers}
-          isRestartingOrca={isRestartingOrca}
-          onRestartOrca={handleRestartOrca}
+          isRestartingWhale={isRestartingWhale}
+          onRestartWhale={handleRestartWhale}
           onOpenFeedback={handleOpenFeedback}
           lastShowOnboardingAtRef={lastShowOnboardingAtRef}
         />

@@ -66,7 +66,7 @@ const issue = {
   title:
     '[Bug]: Renderer compositor thread spins at ~100% of one core for hours, producing no frames - recovered by minimize/restore',
   state: 'open' as const,
-  url: 'https://github.com/stablyai/orca/issues/14882',
+  url: 'https://github.com/sparker2k9/Whale/issues/14882',
   labels: ['bug', 'os:Windows']
 }
 
@@ -76,13 +76,13 @@ const review = {
   title: 'perf(renderer): pause long-lived status animations offscreen and honor reduced motion',
   state: 'merged' as const,
   status: 'success' as const,
-  url: 'https://github.com/stablyai/orca/pull/37162'
+  url: 'https://github.com/sparker2k9/Whale/pull/37162'
 }
 
 const linearIssue = {
   identifier: 'ORC-412',
   title: 'Sidebar hovercard should summarize linked tasks without crowding the PR row',
-  url: 'https://linear.app/orca/issue/ORC-412',
+  url: 'https://linear.app/whale/issue/ORC-412',
   stateName: 'In Progress',
   stateType: 'started',
   labels: ['design', 'sidebar']
@@ -91,7 +91,7 @@ const linearIssue = {
 const jiraIssue = {
   identifier: 'PLAT-2087',
   title: 'Rotate staging webhook signing secrets',
-  url: 'https://orca.atlassian.net/browse/PLAT-2087'
+  url: 'https://whale.atlassian.net/browse/PLAT-2087'
 }
 
 function workspaceWith(linkedItems: WorkspaceAttachment[]): Worktree {
@@ -127,9 +127,9 @@ export const githubIssueWithReview = defineFixture({
       review={review}
       onManageLinks={noop}
       onEditIssue={noop}
-      onOpenGitHubIssueInOrca={noop}
+      onOpenGitHubIssueInWhale={noop}
       onOpenIssueInBrowser={noop}
-      onOpenReviewInOrca={noop}
+      onOpenReviewInWhale={noop}
       onUnlinkReview={noop}
     />
   )
@@ -143,8 +143,8 @@ export const linearIssueWithReview = defineFixture({
       linearIssue={linearIssue}
       review={{ ...review, state: 'open', status: 'pending' }}
       onManageLinks={noop}
-      onOpenLinearIssueInOrca={noop}
-      onOpenReviewInOrca={noop}
+      onOpenLinearIssueInWhale={noop}
+      onOpenReviewInWhale={noop}
     />
   )
 })
@@ -177,7 +177,7 @@ export const closedIssueManyLabels = defineFixture({
       review={null}
       onManageLinks={noop}
       onEditIssue={noop}
-      onOpenGitHubIssueInOrca={noop}
+      onOpenGitHubIssueInWhale={noop}
       onOpenIssueInBrowser={noop}
     />
   )
@@ -202,7 +202,7 @@ export const linkedCollection = defineFixture({
       linearIssue={linearIssue}
       review={review}
       onManageLinks={noop}
-      onOpenReviewInOrca={noop}
+      onOpenReviewInWhale={noop}
     />
   )
 })
@@ -243,7 +243,7 @@ export const storedAndLiveReview = defineFixture({
         url: 'https://github.com/example/sample/pull/802'
       }}
       onManageLinks={noop}
-      onOpenReviewInOrca={noop}
+      onOpenReviewInWhale={noop}
       onUnlinkReview={noop}
     />
   )
@@ -267,7 +267,7 @@ export const narrowLongMetadata = defineFixture({
         onManageLinks={noop}
         onEditIssue={noop}
         onOpenIssueInBrowser={noop}
-        onOpenReviewInOrca={noop}
+        onOpenReviewInWhale={noop}
       />
     </>
   )

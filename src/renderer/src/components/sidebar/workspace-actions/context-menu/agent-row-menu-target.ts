@@ -63,7 +63,7 @@ export function resolveAgentRowMenuTab(
   if (chat?.worktreeId === worktreeId) {
     const local = structuredAgentSessionOwnerForTab(state, chat) === LOCAL_EXECUTION_HOST_ID
     return {
-      reference: { unifiedTabId: chat.id, kind: 'chat', orcaSessionId: chat.entityId },
+      reference: { unifiedTabId: chat.id, kind: 'chat', whaleSessionId: chat.entityId },
       localChat: local
         ? {
             tab: { id: chat.id, worktreeId },

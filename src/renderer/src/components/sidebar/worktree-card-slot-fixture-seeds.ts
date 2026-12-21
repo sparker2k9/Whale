@@ -39,9 +39,9 @@ export type WorkspaceSeed = {
 }
 
 export const FIXTURE_REPO: Repo = {
-  id: 'repo-orca',
-  path: '/repo/orca',
-  displayName: 'orca',
+  id: 'repo-whale',
+  path: '/repo/whale',
+  displayName: 'whale',
   badgeColor: '#737373',
   addedAt: 0
 }
@@ -49,8 +49,8 @@ export const FIXTURE_REPO: Repo = {
 export function makeWorktree(seed: WorkspaceSeed, now: number): Worktree {
   return {
     id: seed.id,
-    repoId: 'repo-orca',
-    path: `/repo/orca/${seed.name}`,
+    repoId: 'repo-whale',
+    path: `/repo/whale/${seed.name}`,
     displayName: seed.name,
     branch: `user/${seed.name}`,
     head: 'abc123',
@@ -169,7 +169,7 @@ export function seedWorkspaces(seeds: readonly WorkspaceSeed[], now: number): vo
         number: seed.pr.number,
         title: seed.name,
         state: seed.pr.state,
-        url: `https://github.com/stablyai/orca/pull/${seed.pr.number}`,
+        url: `https://github.com/sparker2k9/Whale/pull/${seed.pr.number}`,
         status: 'success',
         updatedAt: new Date(now).toISOString(),
         mergeable: 'MERGEABLE'

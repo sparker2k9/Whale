@@ -4,7 +4,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { useAppStore } from '@/store'
-import { ORCAD_NOT_WSL_HOST_LAUNCH_DEFERRAL_CODE } from '../../../../../../shared/remote-runtime/wsl-hosts/wsl-host-types'
+import { WHALED_NOT_WSL_HOST_LAUNCH_DEFERRAL_CODE } from '../../../../../../shared/remote-runtime/wsl-hosts/wsl-host-types'
 import type { WslMoveOrchestratorRecord } from '../../../../../../shared/wsl-move/wsl-move-orchestrator-types'
 import { TooltipProvider } from '../../../ui/tooltip'
 import { useWslMoveOrchestratorStatus } from '../../../wsl-move/wsl-move-orchestrator-status'
@@ -49,7 +49,7 @@ function renderRow(
     environment: {
       id: 'wsl:ubuntu',
       name: 'Ubuntu',
-      orcadDeployment: { distro: 'Ubuntu' }
+      whaledDeployment: { distro: 'Ubuntu' }
     } as unknown as WslHostRowProps['environment'],
     status: undefined,
     unavailableLabel: null,
@@ -77,7 +77,7 @@ describe('a WSL host row after Move to host on a replaced distro', () => {
       done([{ kind: 'repo', id: 'p2', name: 'p2', path: '/home/qa/p2', folder: 'missing' }])
     )
     expect(screen.getByText("1 project wasn't found in the new Ubuntu: p2")).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'Remove from Orca' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Remove from Whale' })).toBeTruthy()
   })
 
   it('shows nothing for a done record once every project was handled', () => {
@@ -137,7 +137,7 @@ describe('a WSL host row with projects still opened from Windows', () => {
           detail: null,
           deferredUpdate: {
             candidateVersion: '2.0.0',
-            code: ORCAD_NOT_WSL_HOST_LAUNCH_DEFERRAL_CODE,
+            code: WHALED_NOT_WSL_HOST_LAUNCH_DEFERRAL_CODE,
             reason: 'not a WSL host',
             forceable: false
           }

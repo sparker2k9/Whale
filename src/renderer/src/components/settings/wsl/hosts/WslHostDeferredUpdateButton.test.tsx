@@ -9,7 +9,7 @@ afterEach(cleanup)
 
 const deferred = (extra: Partial<WslHostDeferredUpdate> = {}): WslHostDeferredUpdate => ({
   candidateVersion: '2.0.0',
-  code: 'orcad_update_terminal_census_unavailable',
+  code: 'whaled_update_terminal_census_unavailable',
   reason: 'deferred',
   forceable: true,
   incumbentVersion: '1.0.0',

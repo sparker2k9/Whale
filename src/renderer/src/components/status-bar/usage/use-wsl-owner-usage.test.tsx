@@ -32,8 +32,8 @@ const mocks = vi.hoisted(() => {
 vi.mock('@/runtime/provider-accounts/ownership/use-active-account-owner', () => ({
   useActiveAccountOwner: () => ({ target: { kind: 'local' }, wslHostDistro: mocks.distro })
 }))
-vi.mock('@/attention/orca-window-foreground-focus', () => ({
-  isOrcaWindowForegroundFocused: () => mocks.focused
+vi.mock('@/attention/whale-window-foreground-focus', () => ({
+  isWhaleWindowForegroundFocused: () => mocks.focused
 }))
 vi.mock('../../../store/index', async () => ({
   useAppStore: (await import('zustand')).create(() => ({
@@ -213,7 +213,7 @@ describe('WSL host owner usage', () => {
     expect(result.current.rateLimits.codex?.status).toBe('fetching')
   })
 
-  it('shows and refreshes the GLM plan saved in this Orca, but no other desktop-only reading', async () => {
+  it('shows and refreshes the GLM plan saved in this Whale, but no other desktop-only reading', async () => {
     mocks.distro = 'Ubuntu'
     mocks.readUsageForRuntimeTarget.mockResolvedValue({})
     const refreshZcode = vi.fn().mockResolvedValue(undefined)

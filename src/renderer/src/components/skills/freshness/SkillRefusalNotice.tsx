@@ -6,7 +6,7 @@ import { copyPathText } from '@/lib/clipboard/copy-path-text'
 import { skillRefusalLines } from './skill-backup-refusal-copy'
 
 /**
- * A copy Orca left on another drive instead of backing it up: why, the full host path with a
+ * A copy Whale left on another drive instead of backing it up: why, the full host path with a
  * keyboard-reachable Copy path, then what to do next.
  */
 export function SkillRefusalNotice({

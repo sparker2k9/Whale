@@ -45,7 +45,7 @@ export function SidebarUpdatePill() {
     const err = v.appKind === 'fail' && s.state === 'error' ? s : null
     const card =
       s.state === 'downloaded' &&
-      (s.requiredByTeam || s.requiredByOrca || s.installOnQuit || s.teamRestart)
+      (s.requiredByTeam || s.requiredByWhale || s.installOnQuit || s.teamRestart)
     if (v.appKind === 'avail' || (err?.failurePhase === 'download' && err.retryable !== false)) {
       void window.api.updater.download()
     } else if (
@@ -150,7 +150,7 @@ export function SidebarUpdatePill() {
               onClick={openCard}
               className="truncate text-[13px] hover:underline"
             >
-              {t('statusBar.attention.orca', 'Orca')}
+              {t('statusBar.attention.whale', 'Whale')}
             </button>
             <span className="ms-auto flex shrink-0 items-center gap-1.5">
               <span dir="ltr" className="text-2xs text-muted-foreground tabular-nums">

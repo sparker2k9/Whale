@@ -31,7 +31,7 @@ export const longInstallError = defineFixture({
       <DialogContent className="sm:max-w-xl">
         <AddWslHostFormPanel
           {...base}
-          error={`wsl.exe --import failed with 0x800701bc: WslRegisterDistribution could not import ${LONG_PATH}/orcad: Permission denied`}
+          error={`wsl.exe --import failed with 0x800701bc: WslRegisterDistribution could not import ${LONG_PATH}/whaled: Permission denied`}
         />
       </DialogContent>
     </Dialog>

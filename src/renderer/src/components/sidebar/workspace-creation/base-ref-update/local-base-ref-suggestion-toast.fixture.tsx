@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Toaster } from '@/components/ui/sonner'
 import { defineFixture } from '../../../../component-fixtures/component-fixture'
-import { getDefaultSettings } from '../../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../../shared/whale-profiles/constants'
 import type { LocalBaseRefUpdateSuggestion } from '../../../../../../shared/worktree/base-refs/base-ref-drift-types'
 import { showLocalBaseRefUpdateSuggestionToast } from './local-base-ref-suggestion-toast'
 

@@ -10,9 +10,9 @@ import { toWebTerminalSurfaceTabId } from '../../../../../../shared/workspace-la
 
 export type ResourceOwnerUsage = { memory: number }
 
-/** Orca's tracked memory by who started it, so no single total reads as Orca's own usage. */
+/** Whale's tracked memory by who started it, so no single total reads as Whale's own usage. */
 export type ResourceOwnerSplit = {
-  orca: ResourceOwnerUsage
+  whale: ResourceOwnerUsage
   browsers?: ResourceOwnerUsage
   agents: ResourceOwnerUsage
   yourProcesses: ResourceOwnerUsage
@@ -45,7 +45,7 @@ export function splitSnapshotByOwner(
   }
   const browserMemory = snapshot.browserProcesses?.memory ?? 0
   return {
-    orca: { memory: snapshot.app.memory },
+    whale: { memory: snapshot.app.memory },
     ...(browserMemory > 0 ? { browsers: { memory: browserMemory } } : {}),
     agents,
     yourProcesses,

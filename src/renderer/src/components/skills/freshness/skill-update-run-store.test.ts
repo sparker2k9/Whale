@@ -11,7 +11,7 @@ vi.mock('@/runtime/skills/bundled/runtime-bundled-skills-client', () => ({
 import { getSkillUpdateRun, startSkillUpdateRun } from './skill-update-run-store'
 
 const EXECUTE_WRAPPER =
-  "Error invoking remote method 'skills:bundledExecute': Error: EBUSY: resource busy or locked, rename '/home/u/.orca/skills/x'"
+  "Error invoking remote method 'skills:bundledExecute': Error: EBUSY: resource busy or locked, rename '/home/u/.whale/skills/x'"
 
 describe('skill update run IPC error detail', () => {
   it('shows the update failure without the Electron IPC wrapper', async () => {
@@ -19,14 +19,14 @@ describe('skill update run IPC error detail', () => {
 
     await startSkillUpdateRun({
       target: { kind: 'local' },
-      names: ['orca'],
+      names: ['whale'],
       planDigest: 'digest',
       force: []
     })
 
     expect(getSkillUpdateRun('local')).toMatchObject({
       state: 'error',
-      message: "EBUSY: resource busy or locked, rename '/home/u/.orca/skills/x'"
+      message: "EBUSY: resource busy or locked, rename '/home/u/.whale/skills/x'"
     })
   })
 })

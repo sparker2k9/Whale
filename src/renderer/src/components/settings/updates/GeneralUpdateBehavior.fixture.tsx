@@ -1,11 +1,11 @@
 import type { ComponentFixture } from '../../../component-fixtures/component-fixture'
-import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
-import type { OrcaProfileAuthStatus } from '../../../../../shared/orca-profiles/orca-profiles'
-import type { OrcaCloudTeamPolicy } from '../../../../../shared/orca-profiles/orca-cloud-team-policy'
+import { getDefaultSettings } from '../../../../../shared/whale-profiles/constants'
+import type { WhaleProfileAuthStatus } from '../../../../../shared/whale-profiles/whale-profiles'
+import type { WhaleCloudTeamPolicy } from '../../../../../shared/whale-profiles/whale-cloud-team-policy'
 import { NEXT, about, narrow } from './general-update-settings-test-fixtures'
 
 /** Made-up team sign-in whose policy governs updates. */
-function teamAuth(policy: Partial<OrcaCloudTeamPolicy>): OrcaProfileAuthStatus {
+function teamAuth(policy: Partial<WhaleCloudTeamPolicy>): WhaleProfileAuthStatus {
   return {
     activeProfileId: 'fixture-profile',
     configured: true,
@@ -44,7 +44,7 @@ export const modeOffNarrow = narrow(modeOff)
 
 /** The team turned updates off: no mode to pick, no delay, and Check is disabled. */
 export const teamDisabled = withStore(about({ state: 'idle' }), {
-  orcaProfileAuthStatus: teamAuth({ disableUpdates: true })
+  whaleProfileAuthStatus: teamAuth({ disableUpdates: true })
 })
 export const teamDisabledNarrow = narrow(teamDisabled)
 
@@ -61,12 +61,12 @@ export const teamDisabledHeld = withStore(
       delayDays: 7
     }
   }),
-  { orcaProfileAuthStatus: teamAuth({ disableUpdates: true }) }
+  { whaleProfileAuthStatus: teamAuth({ disableUpdates: true }) }
 )
 export const teamDisabledHeldNarrow = narrow(teamDisabledHeld)
 
 /** The team requires updates: the mode is fixed and the delay stays. */
 export const teamRequired = withStore(about({ state: 'not-available' }), {
-  orcaProfileAuthStatus: teamAuth({ forceUpdates: true })
+  whaleProfileAuthStatus: teamAuth({ forceUpdates: true })
 })
 export const teamRequiredNarrow = narrow(teamRequired)
