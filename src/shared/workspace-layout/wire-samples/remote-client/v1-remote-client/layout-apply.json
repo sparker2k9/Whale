@@ -4,7 +4,7 @@
     "params": {
       "command": {
         "type": "moveTabs",
-        "workspace": "repo-1::/Users/dev/orca",
+        "workspace": "repo-1::/Users/dev/whale",
         "toGroupId": "group-2",
         "moves": [
           { "tabId": "tab-term-1", "index": 0 },
@@ -18,18 +18,18 @@
     "params": {
       "command": {
         "type": "moveTabToWorkspace",
-        "workspace": "repo-1::/Users/dev/orca",
-        "toWorkspace": "repo-1::/Users/dev/orca-wt2",
+        "workspace": "repo-1::/Users/dev/whale",
+        "toWorkspace": "repo-1::/Users/dev/whale-wt2",
         "tabs": [
           {
             "tabId": "tab-editor-1",
             "newTabId": "tab-editor-moved-1",
-            "newEntityId": "/Users/dev/orca-wt2/README.md"
+            "newEntityId": "/Users/dev/whale-wt2/README.md"
           }
         ],
         "groupId": "group-dest-1",
         "file": {
-          "filePath": "/Users/dev/orca-wt2/README.md",
+          "filePath": "/Users/dev/whale-wt2/README.md",
           "relativePath": "README.md",
           "language": "markdown"
         }
@@ -41,15 +41,15 @@
     "params": {
       "command": {
         "type": "renameEditorFiles",
-        "workspace": "repo-1::/Users/dev/orca",
+        "workspace": "repo-1::/Users/dev/whale",
         "renames": [
           {
-            "fileId": "/Users/dev/orca/README.md",
-            "newFileId": "/Users/dev/orca/GUIDE.md",
+            "fileId": "/Users/dev/whale/README.md",
+            "newFileId": "/Users/dev/whale/GUIDE.md",
             "record": {
-              "fromFilePath": "/Users/dev/orca/README.md",
+              "fromFilePath": "/Users/dev/whale/README.md",
               "file": {
-                "filePath": "/Users/dev/orca/GUIDE.md",
+                "filePath": "/Users/dev/whale/GUIDE.md",
                 "relativePath": "GUIDE.md",
                 "language": "markdown"
               }
@@ -64,7 +64,7 @@
     "params": {
       "command": {
         "type": "renamePane",
-        "workspace": "repo-1::/Users/dev/orca",
+        "workspace": "repo-1::/Users/dev/whale",
         "tabId": "tab-term-1",
         "leafId": "00000000-0000-4000-8000-0000000000b1",
         "title": "server-logs"
@@ -76,7 +76,7 @@
     "params": {
       "command": {
         "type": "replaceTabContent",
-        "workspace": "repo-1::/Users/dev/orca",
+        "workspace": "repo-1::/Users/dev/whale",
         "replacement": {
           "kind": "browser-page",
           "browserTabId": "browser-1",
@@ -91,10 +91,10 @@
     "params": {
       "command": {
         "type": "setBrowserTabProfile",
-        "workspace": "repo-1::/Users/dev/orca",
+        "workspace": "repo-1::/Users/dev/whale",
         "browserTabId": "browser-1",
         "profileId": "profile-work",
-        "sessionPartition": "persist:orca-browser-work"
+        "sessionPartition": "persist:whale-browser-work"
       }
     }
   },
@@ -103,7 +103,7 @@
     "params": {
       "command": {
         "type": "startPane",
-        "workspace": "repo-1::/Users/dev/orca",
+        "workspace": "repo-1::/Users/dev/whale",
         "tabId": "tab-term-2",
         "paneKey": "tab-term-2:00000000-0000-4000-8000-0000000000b3"
       }
@@ -114,7 +114,7 @@
     "params": {
       "command": {
         "type": "restartPane",
-        "workspace": "repo-1::/Users/dev/orca",
+        "workspace": "repo-1::/Users/dev/whale",
         "tabId": "tab-term-1",
         "paneKey": "tab-term-1:00000000-0000-4000-8000-0000000000b1"
       }
@@ -125,7 +125,7 @@
     "params": {
       "command": {
         "type": "wake",
-        "workspace": "repo-1::/Users/dev/orca",
+        "workspace": "repo-1::/Users/dev/whale",
         "tabId": "tab-term-2",
         "paneKeys": ["tab-term-2:00000000-0000-4000-8000-0000000000b3"]
       }

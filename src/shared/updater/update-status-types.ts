@@ -95,7 +95,7 @@ export type UpdateStatus = (
       releaseUrl?: string
       // Main always sets this: null means fetch failure/missing version, object enables rich mode. Avoid an undefined third state.
       changelog: ChangelogData | null
-      /** Linux only: a package manager owns this install, so Orca cannot apply the update itself.
+      /** Linux only: a package manager owns this install, so Whale cannot apply the update itself.
        *  Additive and optional — older clients simply keep offering their own download. */
       externallyManaged?: boolean
     }
@@ -143,7 +143,7 @@ export type UpdateStatus = (
   automaticDownload?: boolean
   requiredByTeam?: boolean
   /** Emergency requirements share the managed restart flow. */
-  requiredByOrca?: boolean
+  requiredByWhale?: boolean
   /** macOS desktop has staged this version for installation on a normal quit. */
   installOnQuit?: true
 }

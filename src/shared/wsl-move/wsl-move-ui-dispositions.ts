@@ -1,5 +1,5 @@
 import type { GlobalSettings } from '../settings/global-settings-types'
-import type { PersistedUIState } from '../orca-profiles/persisted-ui-state-types'
+import type { PersistedUIState } from '../whale-profiles/persisted-ui-state-types'
 import {
   moveDisposition,
   notApplicableDisposition,
@@ -32,7 +32,7 @@ export const UI_STATE_DISPOSITIONS = {
   activityClearedAtByPaneKey: moveDisposition(38, { note: 'Pane keys are kept.' }),
   manuallyUnreadTurnsByPaneKey: moveDisposition(38, { note: 'Pane keys are kept.' }),
   teammateActivityMarks: moveDisposition(38, { note: 'Pane keys are kept.' }),
-  trustedOrcaHooks: notApplicableDisposition(
+  trustedWhaleHooks: notApplicableDisposition(
     40,
     'Kept by repoId, which the move keeps; wsl-moved-repo-ui-retention.ts stops the trust prune dropping it.'
   ),

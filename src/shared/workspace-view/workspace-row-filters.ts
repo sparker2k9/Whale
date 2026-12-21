@@ -1,5 +1,5 @@
 import type { ExecutionHostId } from '../execution-host/execution-host'
-import type { PersistedUIState } from '../orca-profiles/persisted-ui-state-types'
+import type { PersistedUIState } from '../whale-profiles/persisted-ui-state-types'
 import {
   WORKSPACE_KINDS,
   WORKSPACE_KIND_SWITCH,

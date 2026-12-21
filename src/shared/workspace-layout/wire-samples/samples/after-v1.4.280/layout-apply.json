@@ -4,7 +4,7 @@
     "params": {
       "command": {
         "type": "createTerminalTab",
-        "workspace": "repo-1::/Users/dev/orca",
+        "workspace": "repo-1::/Users/dev/whale",
         "tabId": "tab-api",
         "leafId": "00000000-0000-4000-8000-0000000000a1",
         "title": "api server"
@@ -16,12 +16,12 @@
     "params": {
       "command": {
         "type": "createTerminalTab",
-        "workspace": "repo-1::/Users/dev/orca",
+        "workspace": "repo-1::/Users/dev/whale",
         "tabId": "tab-agent",
         "leafId": "00000000-0000-4000-8000-0000000000a2",
         "creation": {
           "launchAgent": "claude",
-          "startupCwd": "/Users/dev/orca"
+          "startupCwd": "/Users/dev/whale"
         }
       }
     }
@@ -31,12 +31,12 @@
     "params": {
       "command": {
         "type": "openEditorTab",
-        "workspace": "repo-1::/Users/dev/orca",
+        "workspace": "repo-1::/Users/dev/whale",
         "tabId": "tab-readme",
-        "fileId": "/Users/dev/orca/README.md",
+        "fileId": "/Users/dev/whale/README.md",
         "contentType": "editor",
         "file": {
-          "filePath": "/Users/dev/orca/README.md",
+          "filePath": "/Users/dev/whale/README.md",
           "relativePath": "README.md",
           "language": "markdown"
         }
@@ -48,7 +48,7 @@
     "params": {
       "command": {
         "type": "openBrowserTab",
-        "workspace": "repo-1::/Users/dev/orca",
+        "workspace": "repo-1::/Users/dev/whale",
         "tabId": "tab-browser",
         "browserTabId": "browser-1",
         "pageId": "page-1"
@@ -60,7 +60,7 @@
     "params": {
       "command": {
         "type": "openAgentSessionTab",
-        "workspace": "repo-1::/Users/dev/orca",
+        "workspace": "repo-1::/Users/dev/whale",
         "tabId": "tab-chat",
         "sessionId": "session-1",
         "agent": "codex"
@@ -72,7 +72,7 @@
     "params": {
       "command": {
         "type": "splitPane",
-        "workspace": "repo-1::/Users/dev/orca",
+        "workspace": "repo-1::/Users/dev/whale",
         "tabId": "tab-api",
         "leafId": "00000000-0000-4000-8000-0000000000a1",
         "direction": "vertical"
@@ -84,7 +84,7 @@
     "params": {
       "command": {
         "type": "renamePane",
-        "workspace": "repo-1::/Users/dev/orca",
+        "workspace": "repo-1::/Users/dev/whale",
         "tabId": "tab-api",
         "leafId": "00000000-0000-4000-8000-0000000000a1",
         "title": "logs"
@@ -96,7 +96,7 @@
     "params": {
       "command": {
         "type": "setTabProps",
-        "workspace": "repo-1::/Users/dev/orca",
+        "workspace": "repo-1::/Users/dev/whale",
         "tabId": "tab-api",
         "color": "#ff0000",
         "isPinned": true
@@ -108,7 +108,7 @@
     "params": {
       "command": {
         "type": "splitGroup",
-        "workspace": "repo-1::/Users/dev/orca",
+        "workspace": "repo-1::/Users/dev/whale",
         "tabId": "tab-browser",
         "besideGroupId": "id-1",
         "direction": "right"
@@ -120,7 +120,7 @@
     "params": {
       "command": {
         "type": "moveTab",
-        "workspace": "repo-1::/Users/dev/orca",
+        "workspace": "repo-1::/Users/dev/whale",
         "tabId": "tab-chat",
         "toGroupId": "id-5",
         "index": 1
@@ -132,12 +132,12 @@
     "params": {
       "command": {
         "type": "openEditorTab",
-        "workspace": "repo-1::/Users/dev/orca",
+        "workspace": "repo-1::/Users/dev/whale",
         "tabId": "tab-package",
-        "fileId": "/Users/dev/orca/package.json",
+        "fileId": "/Users/dev/whale/package.json",
         "contentType": "editor",
         "file": {
-          "filePath": "/Users/dev/orca/package.json",
+          "filePath": "/Users/dev/whale/package.json",
           "relativePath": "package.json",
           "language": "json"
         }
@@ -149,7 +149,7 @@
     "params": {
       "command": {
         "type": "openBrowserTab",
-        "workspace": "repo-1::/Users/dev/orca",
+        "workspace": "repo-1::/Users/dev/whale",
         "tabId": "tab-docs",
         "browserTabId": "browser-2",
         "pageId": "page-2",
@@ -162,7 +162,7 @@
     "params": {
       "command": {
         "type": "closePane",
-        "workspace": "repo-1::/Users/dev/orca",
+        "workspace": "repo-1::/Users/dev/whale",
         "tabId": "tab-api",
         "leafId": "00000000-0000-4000-8000-000000000001"
       }
@@ -173,7 +173,7 @@
     "params": {
       "command": {
         "type": "closeTabs",
-        "workspace": "repo-1::/Users/dev/orca",
+        "workspace": "repo-1::/Users/dev/whale",
         "tabIds": ["tab-agent"]
       }
     }
@@ -183,7 +183,7 @@
     "params": {
       "command": {
         "type": "closeTabs",
-        "workspace": "repo-1::/Users/dev/orca",
+        "workspace": "repo-1::/Users/dev/whale",
         "tabIds": ["tab-readme"]
       }
     }
@@ -193,7 +193,7 @@
     "params": {
       "command": {
         "type": "closeTabs",
-        "workspace": "repo-1::/Users/dev/orca",
+        "workspace": "repo-1::/Users/dev/whale",
         "tabIds": ["tab-docs"]
       }
     }

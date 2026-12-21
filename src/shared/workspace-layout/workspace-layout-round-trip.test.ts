@@ -81,15 +81,15 @@ describe('workspace layout Loader and Serializer', () => {
 
   it('round-trips untitled note flags', () => {
     const stored = localDesktopSession()
-    const [file] = stored.openFilesByWorktree?.['repo-1::/Users/dev/orca'] ?? []
+    const [file] = stored.openFilesByWorktree?.['repo-1::/Users/dev/whale'] ?? []
     Object.assign(file!, { isUntitled: true, deleteUntouchedOnClose: false })
     const { loaded, saved } = roundTrip(LOCAL_EXECUTION_HOST_ID, stored)
     expect(loaded.changes).toEqual([])
-    expect(loaded.layout.workspaces['repo-1::/Users/dev/orca']?.editorFiles?.[0]).toMatchObject({
+    expect(loaded.layout.workspaces['repo-1::/Users/dev/whale']?.editorFiles?.[0]).toMatchObject({
       isUntitled: true,
       deleteUntouchedOnClose: false
     })
-    expect(saved.openFilesByWorktree?.['repo-1::/Users/dev/orca']?.[0]).toMatchObject({
+    expect(saved.openFilesByWorktree?.['repo-1::/Users/dev/whale']?.[0]).toMatchObject({
       isUntitled: true,
       deleteUntouchedOnClose: false
     })
@@ -99,10 +99,10 @@ describe('workspace layout Loader and Serializer', () => {
     const legacyRoundTrip = roundTrip(LOCAL_EXECUTION_HOST_ID, legacy)
     expect(legacyRoundTrip.loaded.changes).toEqual([])
     expect(
-      legacyRoundTrip.saved.openFilesByWorktree?.['repo-1::/Users/dev/orca']?.[0]
+      legacyRoundTrip.saved.openFilesByWorktree?.['repo-1::/Users/dev/whale']?.[0]
     ).not.toHaveProperty('isUntitled')
     expect(
-      legacyRoundTrip.saved.openFilesByWorktree?.['repo-1::/Users/dev/orca']?.[0]
+      legacyRoundTrip.saved.openFilesByWorktree?.['repo-1::/Users/dev/whale']?.[0]
     ).not.toHaveProperty('deleteUntouchedOnClose')
   })
 
@@ -120,7 +120,7 @@ describe('workspace layout Loader and Serializer', () => {
     ]) {
       expect(layoutJson).not.toContain(`"${perView}"`)
     }
-    const workspace = loaded.layout.workspaces['repo-1::/Users/dev/orca']!
+    const workspace = loaded.layout.workspaces['repo-1::/Users/dev/whale']!
     expect(workspace.tabs.map((tab) => [tab.id, tab.kind])).toEqual([
       ['tab-shell', 'terminal'],
       ['tab-agent', 'terminal'],
@@ -140,13 +140,13 @@ describe('workspace layout Loader and Serializer', () => {
       ['tab-shell', 'tab-agent', 'editor:src/app.ts'],
       ['browser-1', 'agent-session-1', 'tab-unbound']
     ])
-    expect(loaded.desktopView.groups['repo-1::/Users/dev/orca']!['group-a']).toEqual({
+    expect(loaded.desktopView.groups['repo-1::/Users/dev/whale']!['group-a']).toEqual({
       activeTabId: 'tab-agent',
       recentTabIds: ['tab-shell', 'tab-agent']
     })
     // Keyed as editorFileKey keys it: a layout-owner build keys by owned file id.
-    expect(loaded.desktopView.editorDrafts['repo-1::/Users/dev/orca']).toEqual({
-      [editorFileKey({ filePath: '/Users/dev/orca/src/app.ts' })]: {
+    expect(loaded.desktopView.editorDrafts['repo-1::/Users/dev/whale']).toEqual({
+      [editorFileKey({ filePath: '/Users/dev/whale/src/app.ts' })]: {
         dirtyDraftContent: 'export {}\n',
         lastKnownDiskSignature: 'sig-1'
       }

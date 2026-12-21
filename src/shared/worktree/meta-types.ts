@@ -1,6 +1,6 @@
 import type { ExecutionHostId } from '../execution-host/execution-host'
 import type { TaskSourceContext } from '../work-items/task-source-context'
-import type { EphemeralVmCheckoutMode } from '../workspace-setup/orca-yaml-hook-types'
+import type { EphemeralVmCheckoutMode } from '../workspace-setup/whale-yaml-hook-types'
 import type {
   AutomationWorkspaceProvenance,
   CliWorkspaceProvenance,
@@ -13,7 +13,7 @@ import type {
   WorkspaceStatus
 } from './types'
 import type { TuiAgent } from '../agent-launch/catalog/tui-agent'
-import type { OrcaWorkspaceLayout } from './paths/orca-workspace-layout'
+import type { WhaleWorkspaceLayout } from './paths/whale-workspace-layout'
 import type { DiffComment, MobileDiffReviewState } from '../file-review/diff-comment-types'
 import type { SmartTier } from '../sidebar-list/sorting/sort-stamps'
 import type { ExternalConversationLink } from '../connectors/external-conversation-link'
@@ -86,9 +86,9 @@ export type WorktreeMeta = {
   smartAt?: number
   /** See {@link Worktree.lastTerminalUseAt}. */
   lastTerminalUseAt?: number
-  /** See {@link Worktree.createdAt}. Persisted to orca-data.json. */
+  /** See {@link Worktree.createdAt}. Persisted to whale-data.json. */
   createdAt?: number
-  /** See {@link Worktree.createdWithAgent}. Persisted to orca-data.json. */
+  /** See {@link Worktree.createdWithAgent}. Persisted to whale-data.json. */
   createdWithAgent?: TuiAgent
   /** See {@link Worktree.pendingFirstAgentMessageRename}. */
   pendingFirstAgentMessageRename?: boolean
@@ -99,17 +99,17 @@ export type WorktreeMeta = {
   sparsePresetId?: string
   /** Intended create base for stale-base probes. Persisted metadata, not UI drift state. */
   baseRef?: string
-  /** True when Orca checked out a pre-existing local branch that delete must not prune. */
+  /** True when Whale checked out a pre-existing local branch that delete must not prune. */
   preserveBranchOnDelete?: boolean
-  /** The user switched to or created the current branch in Orca, so first-work naming must not rename it. */
+  /** The user switched to or created the current branch in Whale, so first-work naming must not rename it. */
   branchNameIsUserChosen?: boolean
   /** See {@link Worktree.pushTarget}. Persisted so refreshed worktree lists keep the target. */
   pushTarget?: GitPushTarget
-  /** Explicit marker stamped when Orca creates the worktree. */
-  orcaCreatedAt?: number
-  orcaCreationSource?: 'desktop' | 'runtime' | 'cli' | 'ssh'
-  /** Workspace layout active when Orca created the worktree. */
-  orcaCreationWorkspaceLayout?: OrcaWorkspaceLayout
+  /** Explicit marker stamped when Whale creates the worktree. */
+  whaleCreatedAt?: number
+  whaleCreationSource?: 'desktop' | 'runtime' | 'cli' | 'ssh'
+  /** Workspace layout active when Whale created the worktree. */
+  whaleCreationWorkspaceLayout?: WhaleWorkspaceLayout
   /** User-assigned workspace board status for manual sidebar organization. */
   workspaceStatus?: WorkspaceStatus
   diffComments?: DiffComment[]
@@ -118,7 +118,7 @@ export type WorktreeMeta = {
   mobileDiffReview?: MobileDiffReviewState
   /** System-owned provenance for workspaces created by automation new-per-run dispatches. */
   automationProvenance?: AutomationWorkspaceProvenance
-  /** System-owned provenance for workspaces created via `orca worktree create`. */
+  /** System-owned provenance for workspaces created via `whale worktree create`. */
   cliProvenance?: CliWorkspaceProvenance
   /** System-owned provenance for workspaces created by an orchestration worker dispatch. */
   orchestrationProvenance?: OrchestrationWorkspaceProvenance

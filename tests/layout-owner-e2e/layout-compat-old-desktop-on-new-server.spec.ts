@@ -1,10 +1,10 @@
 // P3 baseline: pinned released desktop/CLI split and close server panes, then reconnect to current serve after restart.
-// Requires ORCA_CROSS_VERSION_PACKAGED_EXECUTABLE (the switch-on lane's servers job downloads the pinned release).
+// Requires WHALE_CROSS_VERSION_PACKAGED_EXECUTABLE (the switch-on lane's servers job downloads the pinned release).
 import type { Page } from '@stablyai/playwright-test'
-import { expect, test } from './helpers/orca-app'
+import { expect, test } from './helpers/whale-app'
 import {
   cliClient,
-  orcadNodeExecutable,
+  whaledNodeExecutable,
   startHeadlessOracleHost,
   type HeadlessHostKind
 } from './helpers/headless-layout-oracle-hosts'
@@ -13,8 +13,8 @@ import {
   packagedExecutable,
   packagedExecutableMissing,
   PACKAGED_EXECUTABLE_ENV,
-  runPackagedOrcaCli
-} from './helpers/packaged-old-orca'
+  runPackagedWhaleCli
+} from './helpers/packaged-old-whale'
 import {
   expectLayoutCompatBaseline,
   expectReconnectedPaneEcho,
@@ -29,7 +29,7 @@ import {
 import type { RuntimeTerminalCreate } from '../../src/shared/terminal/runtime/runtime-terminal-create-contract'
 
 const scenario = (name: string, kind: HeadlessHostKind): string =>
-  `${name}${kind === 'orcad' ? '.orcad' : ''}.layout-owner`
+  `${name}${kind === 'whaled' ? '.whaled' : ''}.layout-owner`
 
 // Panes of the shown tab; other tabs keep theirs mounted but hidden.
 const PANE = '.pane[data-leaf-id]:visible'
@@ -40,10 +40,10 @@ const SPLIT_RIGHT = process.platform === 'darwin' ? 'Meta+d' : 'Control+Shift+D'
 
 const SERVERS: { kind: HeadlessHostKind; name: string }[] = [
   { kind: 'electron', name: 'new-server' },
-  { kind: 'orcad', name: 'orcad' }
+  { kind: 'whaled', name: 'whaled' }
 ]
 
-/** The current server, Electron serve or orcad, on a pinned port so restarts keep its clients. */
+/** The current server, Electron serve or whaled, on a pinned port so restarts keep its clients. */
 async function startServer(kind: HeadlessHostKind) {
   const host = await startHeadlessOracleHost(kind)
   return {
@@ -64,13 +64,13 @@ async function focusPane(page: Page, leafId: string): Promise<void> {
 }
 
 test.describe('layout compat: released desktop and CLI on the current server', () => {
-  test.skip(packagedExecutableMissing, `${PACKAGED_EXECUTABLE_ENV} must point at a released Orca`)
+  test.skip(packagedExecutableMissing, `${PACKAGED_EXECUTABLE_ENV} must point at a released Whale`)
 
   for (const server of SERVERS) {
     test(`old-desktop-on-${server.name}: split, close pane, server restart`, async ({
       testRepoPath
     }, testInfo) => {
-      test.skip(server.kind === 'orcad' && !orcadNodeExecutable(), 'out/orcad is not built')
+      test.skip(server.kind === 'whaled' && !whaledNodeExecutable(), 'out/whaled is not built')
       test.setTimeout(300_000)
       const host = await startServer(server.kind)
       try {
@@ -175,7 +175,7 @@ test.describe('layout compat: released desktop and CLI on the current server', (
             leafId: firstLeaf!,
             host: host.client,
             worktree,
-            // The packaged client draws with the DOM renderer (packaged-old-orca.ts), so rows are text.
+            // The packaged client draws with the DOM renderer (packaged-old-whale.ts), so rows are text.
             readDrawn: () =>
               client.page.locator(`${PANE}[data-leaf-id="${firstLeaf}"] .xterm-rows`).textContent()
           })
@@ -208,12 +208,12 @@ test.describe('layout compat: released desktop and CLI on the current server', (
     test(`old-cli-terminal-create on ${server.name}: the released CLI creates a terminal`, async ({
       testRepoPath
     }, testInfo) => {
-      test.skip(server.kind === 'orcad' && !orcadNodeExecutable(), 'out/orcad is not built')
+      test.skip(server.kind === 'whaled' && !whaledNodeExecutable(), 'out/whaled is not built')
       test.setTimeout(180_000)
       const host = await startServer(server.kind)
       try {
         await host.client.call('repo.add', { path: testRepoPath, kind: 'git' })
-        const run = await runPackagedOrcaCli(packagedExecutable!, host.userDataDir, [
+        const run = await runPackagedWhaleCli(packagedExecutable!, host.userDataDir, [
           'terminal',
           'create',
           '--worktree',
@@ -256,12 +256,12 @@ test.describe('layout compat: released desktop and CLI on the current server', (
 
   // A desktop with its window open serving the old desktop: no restart, the server's window stays up.
   test('old-desktop-on-windowed-server: split and close a pane on a desktop with its window open', async ({
-    orcaPage
+    whalePage
   }, testInfo) => {
     test.setTimeout(300_000)
-    const worktreeId = await orcaPage.evaluate(() => window.__store!.getState().activeWorktreeId)
+    const worktreeId = await whalePage.evaluate(() => window.__store!.getState().activeWorktreeId)
     expect(worktreeId).not.toBeNull()
-    const offer = await orcaPage.evaluate(() =>
+    const offer = await whalePage.evaluate(() =>
       window.api.mobile.getRuntimePairingUrl({ address: '127.0.0.1', reach: 'this-computer' })
     )
     if (!offer.available) {

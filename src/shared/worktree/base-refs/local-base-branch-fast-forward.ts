@@ -36,7 +36,7 @@ export type LocalBaseBranchRefs = {
 type LocalBaseRefRefreshStatus = LocalBaseRefRefreshResult['status']
 
 export type LocalBaseBranchInspection =
-  /** Nothing Orca may move: local matches, does not exist yet (#15331), or its checkout or a rebase/bisect owns it. */
+  /** Nothing Whale may move: local matches, does not exist yet (#15331), or its checkout or a rebase/bisect owns it. */
   | { status: 'nothing_to_do' }
   | {
       status: 'behind'
@@ -171,7 +171,7 @@ export async function fastForwardLocalBaseBranch(
       git.updateRefUnlessInUse(repoPath, fullRef, [
         'update-ref',
         '-m',
-        `orca: fast-forward to ${remoteTrackingRef}`,
+        `whale: fast-forward to ${remoteTrackingRef}`,
         fullRef,
         remoteOid,
         localOid
@@ -179,7 +179,7 @@ export async function fastForwardLocalBaseBranch(
     )
     return moved ? { status: 'updated' } : { status: 'nothing_to_do' }
   } catch {
-    // A concurrent pull/Orca update may already have moved local; a user commit leaves it diverged.
+    // A concurrent pull/Whale update may already have moved local; a user commit leaves it diverged.
     try {
       if (await isAncestor(git, repoPath, remoteOid, fullRef)) {
         return { status: 'updated' }

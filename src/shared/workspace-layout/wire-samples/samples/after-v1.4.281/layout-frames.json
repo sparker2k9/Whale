@@ -4,9 +4,9 @@
     "subscriptionId": "layout-inproc-1",
     "workspaces": [
       {
-        "key": "repo-1::/Users/dev/orca",
+        "key": "repo-1::/Users/dev/whale",
         "layout": {
-          "worktreeId": "repo-1::/Users/dev/orca",
+          "worktreeId": "repo-1::/Users/dev/whale",
           "groups": [
             {
               "id": "id-1",
@@ -84,14 +84,14 @@
                   }
                 ],
                 "defaultTitle": "Terminal 2",
-                "startupCwd": "/Users/dev/orca",
+                "startupCwd": "/Users/dev/whale",
                 "launchAgent": "claude"
               }
             },
             {
               "id": "tab-readme",
               "kind": "editor",
-              "entityId": "/Users/dev/orca/README.md",
+              "entityId": "/Users/dev/whale/README.md",
               "executionHostId": "local",
               "createdAt": 1700000003000,
               "customTitle": null,
@@ -119,7 +119,7 @@
           ],
           "editorFiles": [
             {
-              "filePath": "/Users/dev/orca/README.md",
+              "filePath": "/Users/dev/whale/README.md",
               "relativePath": "README.md",
               "language": "markdown"
             }
@@ -144,10 +144,10 @@
     "seq": 5,
     "workspaces": [
       {
-        "key": "repo-1::/Users/dev/orca",
+        "key": "repo-1::/Users/dev/whale",
         "change": "records",
         "workspace": {
-          "worktreeId": "repo-1::/Users/dev/orca",
+          "worktreeId": "repo-1::/Users/dev/whale",
           "groups": [
             {
               "id": "id-1",
@@ -184,7 +184,7 @@
     "seq": 6,
     "workspaces": [
       {
-        "key": "repo-1::/Users/dev/orca",
+        "key": "repo-1::/Users/dev/whale",
         "change": "records",
         "bindings": {
           "set": [
@@ -211,10 +211,10 @@
     "seq": 7,
     "workspaces": [
       {
-        "key": "repo-1::/Users/dev/orca",
+        "key": "repo-1::/Users/dev/whale",
         "change": "records",
         "workspace": {
-          "worktreeId": "repo-1::/Users/dev/orca",
+          "worktreeId": "repo-1::/Users/dev/whale",
           "groups": [
             {
               "id": "id-1",
@@ -244,7 +244,7 @@
             {
               "id": "tab-package",
               "kind": "editor",
-              "entityId": "/Users/dev/orca/package.json",
+              "entityId": "/Users/dev/whale/package.json",
               "executionHostId": "local",
               "createdAt": 1700000006000,
               "customTitle": null,
@@ -273,14 +273,14 @@
         "editorFiles": {
           "set": [
             {
-              "filePath": "/Users/dev/orca/package.json",
+              "filePath": "/Users/dev/whale/package.json",
               "relativePath": "package.json",
               "language": "json"
             }
           ],
           "order": [
-            "editor::local:%2FUsers%2Fdev%2Forca%2FREADME.md",
-            "editor::local:%2FUsers%2Fdev%2Forca%2Fpackage.json"
+            "editor::local:%2FUsers%2Fdev%2Fwhale%2FREADME.md",
+            "editor::local:%2FUsers%2Fdev%2Fwhale%2Fpackage.json"
           ]
         },
         "browserTabs": {
@@ -303,10 +303,10 @@
     "seq": 8,
     "workspaces": [
       {
-        "key": "repo-1::/Users/dev/orca",
+        "key": "repo-1::/Users/dev/whale",
         "change": "records",
         "workspace": {
-          "worktreeId": "repo-1::/Users/dev/orca",
+          "worktreeId": "repo-1::/Users/dev/whale",
           "groups": [
             {
               "id": "id-1",
@@ -360,8 +360,8 @@
           ]
         },
         "editorFiles": {
-          "removed": ["editor::local:%2FUsers%2Fdev%2Forca%2FREADME.md"],
-          "order": ["editor::local:%2FUsers%2Fdev%2Forca%2Fpackage.json"]
+          "removed": ["editor::local:%2FUsers%2Fdev%2Fwhale%2FREADME.md"],
+          "order": ["editor::local:%2FUsers%2Fdev%2Fwhale%2Fpackage.json"]
         },
         "browserTabs": {
           "removed": ["browser-2"],
@@ -372,9 +372,9 @@
   },
   {
     "type": "workspace",
-    "key": "repo-1::/Users/dev/orca",
+    "key": "repo-1::/Users/dev/whale",
     "layout": {
-      "worktreeId": "repo-1::/Users/dev/orca",
+      "worktreeId": "repo-1::/Users/dev/whale",
       "groups": [
         {
           "id": "id-1",
@@ -426,7 +426,7 @@
         {
           "id": "tab-package",
           "kind": "editor",
-          "entityId": "/Users/dev/orca/package.json",
+          "entityId": "/Users/dev/whale/package.json",
           "executionHostId": "local",
           "createdAt": 1700000006000,
           "customTitle": null,
@@ -454,7 +454,7 @@
       ],
       "editorFiles": [
         {
-          "filePath": "/Users/dev/orca/package.json",
+          "filePath": "/Users/dev/whale/package.json",
           "relativePath": "package.json",
           "language": "json"
         }
@@ -476,7 +476,7 @@
     "seq": 10,
     "workspaces": [
       {
-        "key": "repo-1::/Users/dev/orca",
+        "key": "repo-1::/Users/dev/whale",
         "change": "removed"
       }
     ]

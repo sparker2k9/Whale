@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { getDefaultWorkspaceSession } from '../../orca-profiles/constants'
+import { getDefaultWorkspaceSession } from '../../whale-profiles/constants'
 import type { ExecutionHostId } from '../../execution-host/execution-host'
 import type { WorkspaceSessionState } from '../../workspace-session/workspace-session-state-types'
 import { TEST_LEAF_1, TEST_LEAF_2 } from '../../../main/persistence/persistence-session-fixtures'

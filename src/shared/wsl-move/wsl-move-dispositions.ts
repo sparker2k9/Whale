@@ -1,6 +1,6 @@
 /** Exhaustive state dispositions for local WSL project moves. Typed stores are compile-checked; tests census localStorage/SQLite. Sibling tables cover UI, storage and out-of-store state.
- * Item numbers refer to docs/design/wsl-via-orcad-lossless-mover.md §2. */
-import type { PersistedState } from '../orca-profiles/persisted-state-types'
+ * Item numbers refer to docs/design/wsl-via-whaled-lossless-mover.md §2. */
+import type { PersistedState } from '../whale-profiles/persisted-state-types'
 import type { WorkspaceSessionState } from '../workspace-session/workspace-session-state-types'
 
 export type WslMoveDisposition =
@@ -119,9 +119,9 @@ export const PERSISTED_STATE_DISPOSITIONS = {
     62,
     'A one-time migration marker for bots.'
   ),
-  orcadMigrationImportReceipts: notApplicableDisposition(67, 'Mover-owned.'),
-  orcadMigrationEvictedReceipts: notApplicableDisposition(67, 'Mover-owned.'),
-  orcadMigrationStagedCatalogs: notApplicableDisposition(68, 'Mover-owned.'),
+  whaledMigrationImportReceipts: notApplicableDisposition(67, 'Mover-owned.'),
+  whaledMigrationEvictedReceipts: notApplicableDisposition(67, 'Mover-owned.'),
+  whaledMigrationStagedCatalogs: notApplicableDisposition(68, 'Mover-owned.'),
   onboarding: notApplicableDisposition(62),
   featureInteractionTelemetryBuckets: notApplicableDisposition(62),
   codexResetCreditAttemptLedger: notApplicableDisposition(62),

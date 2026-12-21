@@ -6,7 +6,7 @@ import type {
 } from '../../telemetry/schemas/telemetry-property-schemas'
 import type { SleepingAgentLaunchConfig } from '../../agent-session/lifecycle/agent-session-resume'
 import type { SetupRunnerShell } from '../../agent-launch/startup/setup-runner-command'
-import type { OrcaDefaultTabTemplate } from '../../workspace-setup/orca-yaml-hook-types'
+import type { whaledefaultTabTemplate } from '../../workspace-setup/whale-yaml-hook-types'
 import type { TuiAgent } from '../../agent-launch/catalog/tui-agent'
 import type { SessionOptionValue } from '../../native-chat/input/native-chat-session-options'
 
@@ -33,6 +33,6 @@ export type WorktreeStartupLaunch = {
 }
 
 export type WorktreeDefaultTabsLaunch = {
-  tabs: OrcaDefaultTabTemplate[]
+  tabs: whaledefaultTabTemplate[]
   runCommands: boolean
 }

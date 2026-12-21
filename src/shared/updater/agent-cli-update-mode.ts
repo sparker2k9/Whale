@@ -1,13 +1,13 @@
-import { MAX_CLOCK_ROLLBACK_TOLERANCE_MS } from '../orca-profiles/orca-managed-auth-gate'
-import { getGoverningTeamCapabilities } from '../orca-profiles/orca-cloud-team-policy'
-import type { OrcaProfileAuthStatus } from '../orca-profiles/orca-profiles'
+import { MAX_CLOCK_ROLLBACK_TOLERANCE_MS } from '../whale-profiles/whale-managed-auth-gate'
+import { getGoverningTeamCapabilities } from '../whale-profiles/whale-cloud-team-policy'
+import type { WhaleProfileAuthStatus } from '../whale-profiles/whale-profiles'
 
 export type AgentCliUpdateMode = 'off' | 'remind' | 'auto'
 
 export type AgentCliPolicy = AgentCliUpdateMode | 'member' | 'pending'
 
 export function agentCliPolicy(
-  auth: Pick<OrcaProfileAuthStatus, 'cloud' | 'capabilities' | 'state'> | null | undefined,
+  auth: Pick<WhaleProfileAuthStatus, 'cloud' | 'capabilities' | 'state'> | null | undefined,
   now = Date.now()
 ): AgentCliPolicy {
   if (!auth?.cloud) {

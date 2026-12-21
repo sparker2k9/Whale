@@ -12,7 +12,7 @@ import {
   HOST_TERMINAL_SURFACE_SEPARATOR,
   toWebTerminalSurfaceTabId
 } from '../../src/shared/workspace-layout/terminal-surface-id'
-import { expect, test } from './helpers/orca-app'
+import { expect, test } from './helpers/whale-app'
 import {
   cliClient,
   startHeadlessOracleHost,
@@ -24,7 +24,7 @@ import {
   packagedExecutable,
   packagedExecutableMissing,
   PACKAGED_EXECUTABLE_ENV
-} from './helpers/packaged-old-orca'
+} from './helpers/packaged-old-whale'
 import {
   launchPairedElectronClient,
   type PairedElectronClient
@@ -231,7 +231,10 @@ test.describe('cold server reboot with dead PTYs: every pane becomes startable',
   test('old desktop on new server: reboot with dead PTYs lets every split pane start a fresh terminal', async ({
     testRepoPath
   }, testInfo) => {
-    test.skip(packagedExecutableMissing, `${PACKAGED_EXECUTABLE_ENV} must point at a released Orca`)
+    test.skip(
+      packagedExecutableMissing,
+      `${PACKAGED_EXECUTABLE_ENV} must point at a released Whale`
+    )
     test.setTimeout(360_000)
 
     const host = await startHeadlessOracleHost('electron')

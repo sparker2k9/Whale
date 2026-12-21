@@ -1,7 +1,7 @@
 [
   {
     "layout": {
-      "worktreeId": "repo-1::/Users/dev/orca",
+      "worktreeId": "repo-1::/Users/dev/whale",
       "groups": [
         {
           "id": "id-1",
@@ -79,14 +79,14 @@
               }
             ],
             "defaultTitle": "Terminal 2",
-            "startupCwd": "/Users/dev/orca",
+            "startupCwd": "/Users/dev/whale",
             "launchAgent": "claude"
           }
         },
         {
           "id": "tab-readme",
           "kind": "editor",
-          "entityId": "/Users/dev/orca/README.md",
+          "entityId": "/Users/dev/whale/README.md",
           "executionHostId": "local",
           "createdAt": 1700000003000,
           "customTitle": null,
@@ -114,7 +114,7 @@
       ],
       "editorFiles": [
         {
-          "filePath": "/Users/dev/orca/README.md",
+          "filePath": "/Users/dev/whale/README.md",
           "relativePath": "README.md",
           "language": "markdown"
         }
@@ -129,7 +129,7 @@
       ]
     },
     "workspace": {
-      "worktreeId": "repo-1::/Users/dev/orca",
+      "worktreeId": "repo-1::/Users/dev/whale",
       "tabs": [
         {
           "id": "tab-api",
@@ -166,7 +166,7 @@
           "kind": "terminal",
           "terminal": {
             "defaultTitle": "Terminal 2",
-            "startupCwd": "/Users/dev/orca",
+            "startupCwd": "/Users/dev/whale",
             "launchAgent": "claude"
           },
           "panes": {
@@ -178,7 +178,7 @@
         },
         {
           "id": "tab-readme",
-          "entityId": "/Users/dev/orca/README.md",
+          "entityId": "/Users/dev/whale/README.md",
           "createdAt": 1700000003000,
           "customTitle": null,
           "color": null,
@@ -227,7 +227,7 @@
       },
       "editorFiles": [
         {
-          "filePath": "/Users/dev/orca/README.md",
+          "filePath": "/Users/dev/whale/README.md",
           "relativePath": "README.md",
           "language": "markdown"
         }
@@ -251,7 +251,7 @@
   },
   {
     "layout": {
-      "worktreeId": "repo-1::/Users/dev/orca",
+      "worktreeId": "repo-1::/Users/dev/whale",
       "groups": [
         {
           "id": "id-1",
@@ -329,14 +329,14 @@
               }
             ],
             "defaultTitle": "Terminal 2",
-            "startupCwd": "/Users/dev/orca",
+            "startupCwd": "/Users/dev/whale",
             "launchAgent": "claude"
           }
         },
         {
           "id": "tab-readme",
           "kind": "editor",
-          "entityId": "/Users/dev/orca/README.md",
+          "entityId": "/Users/dev/whale/README.md",
           "executionHostId": "local",
           "createdAt": 1700000003000,
           "customTitle": null,
@@ -364,7 +364,7 @@
       ],
       "editorFiles": [
         {
-          "filePath": "/Users/dev/orca/README.md",
+          "filePath": "/Users/dev/whale/README.md",
           "relativePath": "README.md",
           "language": "markdown"
         }
@@ -379,7 +379,7 @@
       ]
     },
     "workspace": {
-      "worktreeId": "repo-1::/Users/dev/orca",
+      "worktreeId": "repo-1::/Users/dev/whale",
       "tabs": [
         {
           "id": "tab-api",
@@ -416,7 +416,7 @@
           "kind": "terminal",
           "terminal": {
             "defaultTitle": "Terminal 2",
-            "startupCwd": "/Users/dev/orca",
+            "startupCwd": "/Users/dev/whale",
             "launchAgent": "claude"
           },
           "panes": {
@@ -428,7 +428,7 @@
         },
         {
           "id": "tab-readme",
-          "entityId": "/Users/dev/orca/README.md",
+          "entityId": "/Users/dev/whale/README.md",
           "createdAt": 1700000003000,
           "customTitle": null,
           "color": null,
@@ -477,7 +477,7 @@
       },
       "editorFiles": [
         {
-          "filePath": "/Users/dev/orca/README.md",
+          "filePath": "/Users/dev/whale/README.md",
           "relativePath": "README.md",
           "language": "markdown"
         }
@@ -501,7 +501,7 @@
   },
   {
     "layout": {
-      "worktreeId": "repo-1::/Users/dev/orca",
+      "worktreeId": "repo-1::/Users/dev/whale",
       "groups": [
         {
           "id": "id-1",
@@ -582,14 +582,14 @@
               }
             ],
             "defaultTitle": "Terminal 2",
-            "startupCwd": "/Users/dev/orca",
+            "startupCwd": "/Users/dev/whale",
             "launchAgent": "claude"
           }
         },
         {
           "id": "tab-readme",
           "kind": "editor",
-          "entityId": "/Users/dev/orca/README.md",
+          "entityId": "/Users/dev/whale/README.md",
           "executionHostId": "local",
           "createdAt": 1700000003000,
           "customTitle": null,
@@ -617,7 +617,7 @@
       ],
       "editorFiles": [
         {
-          "filePath": "/Users/dev/orca/README.md",
+          "filePath": "/Users/dev/whale/README.md",
           "relativePath": "README.md",
           "language": "markdown"
         }
@@ -632,7 +632,7 @@
       ]
     },
     "workspace": {
-      "worktreeId": "repo-1::/Users/dev/orca",
+      "worktreeId": "repo-1::/Users/dev/whale",
       "tabs": [
         {
           "id": "tab-api",
@@ -669,7 +669,7 @@
           "kind": "terminal",
           "terminal": {
             "defaultTitle": "Terminal 2",
-            "startupCwd": "/Users/dev/orca",
+            "startupCwd": "/Users/dev/whale",
             "launchAgent": "claude"
           },
           "panes": {
@@ -681,7 +681,7 @@
         },
         {
           "id": "tab-readme",
-          "entityId": "/Users/dev/orca/README.md",
+          "entityId": "/Users/dev/whale/README.md",
           "createdAt": 1700000003000,
           "customTitle": null,
           "color": null,
@@ -730,7 +730,7 @@
       },
       "editorFiles": [
         {
-          "filePath": "/Users/dev/orca/README.md",
+          "filePath": "/Users/dev/whale/README.md",
           "relativePath": "README.md",
           "language": "markdown"
         }
@@ -759,7 +759,7 @@
   },
   {
     "layout": {
-      "worktreeId": "repo-1::/Users/dev/orca",
+      "worktreeId": "repo-1::/Users/dev/whale",
       "groups": [
         {
           "id": "id-1",
@@ -840,14 +840,14 @@
               }
             ],
             "defaultTitle": "Terminal 2",
-            "startupCwd": "/Users/dev/orca",
+            "startupCwd": "/Users/dev/whale",
             "launchAgent": "claude"
           }
         },
         {
           "id": "tab-readme",
           "kind": "editor",
-          "entityId": "/Users/dev/orca/README.md",
+          "entityId": "/Users/dev/whale/README.md",
           "executionHostId": "local",
           "createdAt": 1700000003000,
           "customTitle": null,
@@ -856,7 +856,7 @@
         {
           "id": "tab-package",
           "kind": "editor",
-          "entityId": "/Users/dev/orca/package.json",
+          "entityId": "/Users/dev/whale/package.json",
           "executionHostId": "local",
           "createdAt": 1700000006000,
           "customTitle": null,
@@ -893,12 +893,12 @@
       ],
       "editorFiles": [
         {
-          "filePath": "/Users/dev/orca/README.md",
+          "filePath": "/Users/dev/whale/README.md",
           "relativePath": "README.md",
           "language": "markdown"
         },
         {
-          "filePath": "/Users/dev/orca/package.json",
+          "filePath": "/Users/dev/whale/package.json",
           "relativePath": "package.json",
           "language": "json"
         }
@@ -919,7 +919,7 @@
       ]
     },
     "workspace": {
-      "worktreeId": "repo-1::/Users/dev/orca",
+      "worktreeId": "repo-1::/Users/dev/whale",
       "tabs": [
         {
           "id": "tab-api",
@@ -956,7 +956,7 @@
           "kind": "terminal",
           "terminal": {
             "defaultTitle": "Terminal 2",
-            "startupCwd": "/Users/dev/orca",
+            "startupCwd": "/Users/dev/whale",
             "launchAgent": "claude"
           },
           "panes": {
@@ -968,7 +968,7 @@
         },
         {
           "id": "tab-readme",
-          "entityId": "/Users/dev/orca/README.md",
+          "entityId": "/Users/dev/whale/README.md",
           "createdAt": 1700000003000,
           "customTitle": null,
           "color": null,
@@ -976,7 +976,7 @@
         },
         {
           "id": "tab-package",
-          "entityId": "/Users/dev/orca/package.json",
+          "entityId": "/Users/dev/whale/package.json",
           "createdAt": 1700000006000,
           "customTitle": null,
           "color": null,
@@ -1033,12 +1033,12 @@
       },
       "editorFiles": [
         {
-          "filePath": "/Users/dev/orca/README.md",
+          "filePath": "/Users/dev/whale/README.md",
           "relativePath": "README.md",
           "language": "markdown"
         },
         {
-          "filePath": "/Users/dev/orca/package.json",
+          "filePath": "/Users/dev/whale/package.json",
           "relativePath": "package.json",
           "language": "json"
         }
@@ -1073,7 +1073,7 @@
   },
   {
     "layout": {
-      "worktreeId": "repo-1::/Users/dev/orca",
+      "worktreeId": "repo-1::/Users/dev/whale",
       "groups": [
         {
           "id": "id-1",
@@ -1125,7 +1125,7 @@
         {
           "id": "tab-package",
           "kind": "editor",
-          "entityId": "/Users/dev/orca/package.json",
+          "entityId": "/Users/dev/whale/package.json",
           "executionHostId": "local",
           "createdAt": 1700000006000,
           "customTitle": null,
@@ -1153,7 +1153,7 @@
       ],
       "editorFiles": [
         {
-          "filePath": "/Users/dev/orca/package.json",
+          "filePath": "/Users/dev/whale/package.json",
           "relativePath": "package.json",
           "language": "json"
         }
@@ -1168,7 +1168,7 @@
       ]
     },
     "workspace": {
-      "worktreeId": "repo-1::/Users/dev/orca",
+      "worktreeId": "repo-1::/Users/dev/whale",
       "tabs": [
         {
           "id": "tab-api",
@@ -1190,7 +1190,7 @@
         },
         {
           "id": "tab-package",
-          "entityId": "/Users/dev/orca/package.json",
+          "entityId": "/Users/dev/whale/package.json",
           "createdAt": 1700000006000,
           "customTitle": null,
           "color": null,
@@ -1239,7 +1239,7 @@
       },
       "editorFiles": [
         {
-          "filePath": "/Users/dev/orca/package.json",
+          "filePath": "/Users/dev/whale/package.json",
           "relativePath": "package.json",
           "language": "json"
         }
@@ -1262,7 +1262,7 @@
   },
   {
     "layout": {
-      "worktreeId": "repo-1::/Users/dev/orca",
+      "worktreeId": "repo-1::/Users/dev/whale",
       "groups": [
         {
           "id": "id-1",
@@ -1314,7 +1314,7 @@
         {
           "id": "tab-package",
           "kind": "editor",
-          "entityId": "/Users/dev/orca/package.json",
+          "entityId": "/Users/dev/whale/package.json",
           "executionHostId": "local",
           "createdAt": 1700000006000,
           "customTitle": null,
@@ -1342,7 +1342,7 @@
       ],
       "editorFiles": [
         {
-          "filePath": "/Users/dev/orca/package.json",
+          "filePath": "/Users/dev/whale/package.json",
           "relativePath": "package.json",
           "language": "json"
         }
@@ -1357,7 +1357,7 @@
       ]
     },
     "workspace": {
-      "worktreeId": "repo-1::/Users/dev/orca",
+      "worktreeId": "repo-1::/Users/dev/whale",
       "tabs": [
         {
           "id": "tab-api",
@@ -1379,7 +1379,7 @@
         },
         {
           "id": "tab-package",
-          "entityId": "/Users/dev/orca/package.json",
+          "entityId": "/Users/dev/whale/package.json",
           "createdAt": 1700000006000,
           "customTitle": null,
           "color": null,
@@ -1428,7 +1428,7 @@
       },
       "editorFiles": [
         {
-          "filePath": "/Users/dev/orca/package.json",
+          "filePath": "/Users/dev/whale/package.json",
           "relativePath": "package.json",
           "language": "json"
         }

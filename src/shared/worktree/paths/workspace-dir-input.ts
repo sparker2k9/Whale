@@ -1,6 +1,6 @@
 import { isRuntimePathAbsolute } from '../../file-access/cross-platform-path'
 
-/** Leading whitespace before absolute, home, or dot-prefixed paths creates unintended folders like " .orca" (STA-14308, #61959). */
+/** Leading whitespace before absolute, home, or dot-prefixed paths creates unintended folders like " .whale" (STA-14308, #61959). */
 export function normalizeWorkspaceDirInput(value: string, isWindowsHost: boolean): string {
   const start = value.trimStart()
   // Trailing characters and plain relative names stay byte-exact: they can be part of a real folder name.

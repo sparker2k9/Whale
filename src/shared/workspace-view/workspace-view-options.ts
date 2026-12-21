@@ -1,4 +1,4 @@
-import type { PersistedUIState } from '../orca-profiles/persisted-ui-state-types'
+import type { PersistedUIState } from '../whale-profiles/persisted-ui-state-types'
 import type {
   AgentActivityDisplayMode,
   ProjectOrderBy,
@@ -76,7 +76,7 @@ export const WORKSPACE_CARD_DISPLAY_CHOICES = [
   { id: 'pr', label: 'PR/MR link' },
   { id: 'comment', label: 'Notes' },
   { id: 'automation', label: 'Automation' },
-  { id: 'cli', label: 'Orca CLI' },
+  { id: 'cli', label: 'Whale CLI' },
   { id: 'ports', label: 'Ports' },
   { id: 'inline-agents', label: 'Agent statuses' },
   { id: 'host', label: 'Host' },

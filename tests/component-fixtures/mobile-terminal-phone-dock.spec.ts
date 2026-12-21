@@ -53,7 +53,7 @@ test.beforeAll(async () => {
     format: 'iife',
     splitting: false,
     write: false,
-    plugins: base.plugins?.filter((plugin) => plugin.name !== 'orca-route-manifest'),
+    plugins: base.plugins?.filter((plugin) => plugin.name !== 'whale-route-manifest'),
     loader: {
       ...base.loader,
       '.png': 'dataurl',

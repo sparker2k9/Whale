@@ -3,10 +3,10 @@
     "method": "layout.reportView",
     "params": {
       "activeGroupByWorkspace": {
-        "repo-1::/Users/dev/orca": "group-1"
+        "repo-1::/Users/dev/whale": "group-1"
       },
       "viewByWorkspace": {
-        "repo-1::/Users/dev/orca": {
+        "repo-1::/Users/dev/whale": {
           "activeGroupId": "group-1",
           "activeTabByGroup": {
             "group-1": "tab-term-1"
@@ -22,7 +22,7 @@
     "method": "layout.reportView",
     "params": {
       "activeGroupByWorkspace": {
-        "repo-1::/Users/dev/orca": "group-1"
+        "repo-1::/Users/dev/whale": "group-1"
       },
       "refresh": true
     }

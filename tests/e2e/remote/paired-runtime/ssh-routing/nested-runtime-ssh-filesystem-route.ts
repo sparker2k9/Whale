@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
-import '../../../desktop/electron-fixtures/orca-app'
+import '../../../desktop/electron-fixtures/whale-app'
 import { expect } from '@stablyai/playwright-test'
 import type { PairedElectronClient } from '../client-hosts/paired-electron-client'
 import type { ProjectedWorktreeRoute } from './nested-runtime-ssh-client-route'
@@ -58,7 +58,7 @@ export async function assertNestedFilesystemRoute(
     throw new Error(`Worktree ${route.worktreeId} has no runtime transport owner`)
   }
   const suffix = `${Date.now().toString(36)}-${randomUUID().slice(0, 8)}`
-  const directory = `orca-nested-route-${suffix}`
+  const directory = `whale-nested-route-${suffix}`
   const sourceName = 'source.txt'
   const renamedName = 'renamed.txt'
   const marker = `nested-files-seeded-${suffix}`
@@ -83,7 +83,7 @@ export async function assertNestedFilesystemRoute(
       state?.setRightSidebarTab('explorer')
       state?.setRightSidebarOpen(true)
     })
-    const explorer = client.page.locator('[data-orca-explorer-shell]')
+    const explorer = client.page.locator('[data-whale-explorer-shell]')
     await expect(explorer).toBeVisible({ timeout: 15_000 })
     const row = (name: string) =>
       explorer.locator('[data-file-explorer-row]').filter({ hasText: name }).first()

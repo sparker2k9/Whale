@@ -3,7 +3,7 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
-import { parseJsonOutput, runOrcaCli } from './computer-cli-driver'
+import { parseJsonOutput, runWhaleCli } from './computer-cli-driver'
 import { quotePowerShellLiteral } from '../../../../src/shared/shell/launch/powershell-native-argument'
 
 const execFileAsync = promisify(execFile)
@@ -19,7 +19,7 @@ let notepadAppSelector: string | null = null
 
 export async function ensureTextEditLaunched(): Promise<void> {
   await killTextEdit()
-  textEditTempDir = await mkdtemp(join(tmpdir(), 'orca-computer-e2e-'))
+  textEditTempDir = await mkdtemp(join(tmpdir(), 'whale-computer-e2e-'))
   const filePath = join(textEditTempDir, 'textedit-target.txt')
   await writeFile(filePath, 'seed', 'utf8')
   await execFileAsync('open', ['-F', '-a', 'TextEdit', '-n', filePath])
@@ -45,8 +45,8 @@ export type SafariDraftFixture = {
 
 export async function ensureSafariDraftFixtureLaunched(): Promise<SafariDraftFixture> {
   await closeSafariDraftFixture()
-  safariDraftTempDir = await mkdtemp(join(tmpdir(), 'orca-computer-safari-e2e-'))
-  safariDraftTitle = `Orca Computer Use Draft Fixture ${Date.now()}`
+  safariDraftTempDir = await mkdtemp(join(tmpdir(), 'whale-computer-safari-e2e-'))
+  safariDraftTitle = `Whale Computer Use Draft Fixture ${Date.now()}`
   const filePath = join(safariDraftTempDir, 'index.html')
   await writeFile(filePath, safariDraftFixtureHtml(safariDraftTitle), 'utf8')
   await execFileAsync('open', ['-F', '-a', 'Safari', filePath])
@@ -64,7 +64,7 @@ export async function closeSafariDraftFixture(): Promise<void> {
           windows: { id?: number | null; index: number; title: string }[]
         }
       }>(
-        (await runOrcaCli(['computer', 'list-windows', '--app', 'com.apple.Safari', '--json']))
+        (await runWhaleCli(['computer', 'list-windows', '--app', 'com.apple.Safari', '--json']))
           .stdout
       )
       const target = envelope.result.windows.find((window) => window.title.includes(title))
@@ -73,7 +73,7 @@ export async function closeSafariDraftFixture(): Promise<void> {
           target.id !== undefined && target.id !== null
             ? ['--window-id', String(target.id)]
             : ['--window-index', String(target.index)]
-        await runOrcaCli([
+        await runWhaleCli([
           'computer',
           'hotkey',
           '--app',
@@ -131,7 +131,7 @@ async function waitForComputerWindowTitle(
     try {
       const envelope = parseJsonOutput<{
         result: { windows: { title: string }[] }
-      }>((await runOrcaCli(['computer', 'list-windows', '--app', app, '--json'])).stdout)
+      }>((await runWhaleCli(['computer', 'list-windows', '--app', app, '--json'])).stdout)
       if (envelope.result.windows.some((window) => window.title.includes(title))) {
         return
       }
@@ -145,7 +145,7 @@ async function waitForComputerWindowTitle(
 
 export async function ensureGeditLaunched(): Promise<void> {
   await killGedit()
-  linuxTempDir = await mkdtemp(join(tmpdir(), 'orca-computer-linux-e2e-'))
+  linuxTempDir = await mkdtemp(join(tmpdir(), 'whale-computer-linux-e2e-'))
   const fileName = 'gedit-target.txt'
   const filePath = join(linuxTempDir, fileName)
   await writeFile(filePath, 'seed', 'utf8')
@@ -188,8 +188,8 @@ export async function killGedit(): Promise<void> {
 
 export async function ensureNotepadLaunched(): Promise<string> {
   await killNotepad()
-  windowsTempDir = await mkdtemp(join(tmpdir(), 'orca-computer-windows-e2e-'))
-  const filePath = join(windowsTempDir, `orca-notepad-${Date.now()}.txt`)
+  windowsTempDir = await mkdtemp(join(tmpdir(), 'whale-computer-windows-e2e-'))
+  const filePath = join(windowsTempDir, `whale-notepad-${Date.now()}.txt`)
   await writeFile(filePath, 'seed', 'utf8')
   await execFileAsync('powershell.exe', [
     '-NoProfile',

@@ -5,10 +5,10 @@ import type {
 
 export type EnvironmentDoctorCheckStatus = EphemeralVmRecipeDoctorCheckStatus
 
-export type EnvironmentDoctorCategory = 'workspace' | 'tools' | 'agents' | 'git' | 'setup' | 'disk'
+export type EnvironmentDoctWhaletegory = 'workspace' | 'tools' | 'agents' | 'git' | 'setup' | 'disk'
 
 export type EnvironmentDoctorCheck = EphemeralVmRecipeDoctorCheck & {
-  category: EnvironmentDoctorCategory
+  category: EnvironmentDoctWhaletegory
 }
 
 export type EnvironmentDoctorResult = {

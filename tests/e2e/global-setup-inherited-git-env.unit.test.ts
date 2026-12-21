@@ -18,7 +18,7 @@ describe('e2e repo seeding under an inherited git env', () => {
   })
 
   function tempRoot(): string {
-    const root = realpathSync(mkdtempSync(path.join(tmpdir(), 'orca-e2e-git-env-')))
+    const root = realpathSync(mkdtempSync(path.join(tmpdir(), 'whale-e2e-git-env-')))
     dirs.push(root)
     return root
   }

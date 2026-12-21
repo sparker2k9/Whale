@@ -75,7 +75,7 @@ async function loadWithReleaseStore(session: WorkspaceSessionState): Promise<{
 }> {
   const copy: WorkspaceSessionState = JSON.parse(JSON.stringify(session))
   const salvaged = releaseParseSalvaging(copy)
-  const directory = mkdtempSync(join(tmpdir(), 'orca-release-layout-load-'))
+  const directory = mkdtempSync(join(tmpdir(), 'whale-release-layout-load-'))
   directories.push(directory)
   const profile = { ...JSON.parse(releaseEmptyProfile()), workspaceSession: copy }
   const store = await releaseOpenTopologyStore(directory, JSON.stringify(profile))

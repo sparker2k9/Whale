@@ -2,8 +2,8 @@
 
 import { sameJson, stableJson } from './persistence/workspace-layout-load-report'
 
-export const LAYOUT_CACHE_ORACLE_ENV = 'ORCA_LAYOUT_CACHE_ORACLE'
-export const LAYOUT_CACHE_ORACLE_LOG_ENV = 'ORCA_LAYOUT_CACHE_ORACLE_LOG'
+export const LAYOUT_CACHE_ORACLE_ENV = 'WHALE_LAYOUT_CACHE_ORACLE'
+export const LAYOUT_CACHE_ORACLE_LOG_ENV = 'WHALE_LAYOUT_CACHE_ORACLE_LOG'
 
 /** Skip oracle recomputes on large synthetic fleets so perf contracts and lane budgets hold. */
 export const MAX_LAYOUT_CACHE_ORACLE_WORKSPACES = 64

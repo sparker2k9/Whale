@@ -45,7 +45,7 @@ export function parseTerminalDefaultOrdinal(
   return Number.isSafeInteger(ordinal) && ordinal >= 1 ? ordinal : null
 }
 
-/** Matches a plain-shell folder label ("orca") or its display-only disambiguated form ("orca · 2"). */
+/** Matches a plain-shell folder label ("whale") or its display-only disambiguated form ("whale · 2"). */
 export function parsePlainShellFolderLabelOrdinal(
   title: string | null | undefined,
   folderTitle: string
@@ -161,14 +161,14 @@ export type PlainShellDisambiguationTab = ResolvableTerminalTab &
   Pick<TerminalTab, 'id' | 'createdAt'>
 
 export type PlainShellDisambiguatedLabel = {
-  /** The display-only label to show (e.g. "orca" or "orca · 2"). */
+  /** The display-only label to show (e.g. "whale" or "whale · 2"). */
   label: string
   /** Underlying folder title used to preserve the suffix across live bare-shell titles. */
   baseTitle: string
 }
 
 /**
- * Display-only labels for colliding plain-shell tabs in one worktree ("orca", "orca · 2", …).
+ * Display-only labels for colliding plain-shell tabs in one worktree ("whale", "whale · 2", …).
  * Ordinals are stable across reorder, close, and sibling changes (from `defaultTitle` "Terminal N"
  * with creation-order fallback), while the suffix appears only while a collision exists.
  */

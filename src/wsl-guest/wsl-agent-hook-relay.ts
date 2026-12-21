@@ -27,10 +27,10 @@ import {
 } from '../shared/agent-hook-listener/transport/wsl-hook-relay-contract'
 
 async function main(): Promise<void> {
-  const windowsPort = Number(process.env.ORCA_AGENT_HOOK_PORT ?? '')
-  const token = process.env.ORCA_AGENT_HOOK_TOKEN ?? ''
+  const windowsPort = Number(process.env.WHALE_AGENT_HOOK_PORT ?? '')
+  const token = process.env.WHALE_AGENT_HOOK_TOKEN ?? ''
   if (!Number.isInteger(windowsPort) || windowsPort <= 0 || token.length === 0) {
-    process.stderr.write('[wsl-hook-relay] missing ORCA_AGENT_HOOK_PORT/TOKEN in env\n')
+    process.stderr.write('[wsl-hook-relay] missing WHALE_AGENT_HOOK_PORT/TOKEN in env\n')
     process.exit(1)
   }
 

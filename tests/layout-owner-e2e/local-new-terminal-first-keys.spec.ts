@@ -4,12 +4,12 @@
  * what was typed. Main's start is held back and typing happens on the first frame the pane has no
  * terminal, so the race does not depend on the machine's speed.
  */
-import { expect, test } from './helpers/orca-app'
+import { expect, test } from './helpers/whale-app'
 import { waitForActiveWorktree, waitForSessionReady } from './helpers/store'
 import { delayWindowTabTerminalCreate } from './helpers/window-tab-main-start-harness'
 
 test('keys typed before a new local terminal binds reach its shell', async ({
-  orcaPage: page,
+  whalePage: page,
   electronApp
 }) => {
   await waitForSessionReady(page)

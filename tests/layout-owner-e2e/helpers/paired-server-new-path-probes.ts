@@ -2,7 +2,7 @@
 // sequence checks, PublishedPane.terminalHandle reads, and desktop runtime:* write spies.
 import { join } from 'node:path'
 import type { ElectronApplication, Page } from '@stablyai/playwright-test'
-import { DEFAULT_LOCAL_ORCA_PROFILE_ID } from '../../../src/shared/orca-profiles/orca-profiles'
+import { DEFAULT_LOCAL_WHALE_PROFILE_ID } from '../../../src/shared/whale-profiles/whale-profiles'
 import { pairedRuntimeConnectionFromOffer } from '../../../src/shared/remote-runtime/pairing/paired-runtime-connection'
 import { decodePairingOffer } from '../../../src/shared/remote-runtime/pairing/pairing'
 import '../../../src/shared/remote-runtime/requests/remote-runtime-request-socket'
@@ -247,7 +247,7 @@ export type PersistedRuntimePartitionSnapshot = {
 export function snapshotPersistedRuntimePartition(
   userDataDir: string,
   environmentId: string,
-  profileId = DEFAULT_LOCAL_ORCA_PROFILE_ID
+  profileId = DEFAULT_LOCAL_WHALE_PROFILE_ID
 ): PersistedRuntimePartitionSnapshot {
   const hostId = `runtime:${environmentId}`
   const state = readPersistedProfileState(userDataDir, profileId)

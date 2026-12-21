@@ -9,18 +9,18 @@ import {
   findRoleIndex,
   killTextEdit
 } from './computer-driver'
-import { ensureOrcaRuntimeLaunched, parseJsonOutput, runOrcaCli } from './computer-cli-driver'
+import { ensureWhaleRuntimeLaunched, parseJsonOutput, runWhaleCli } from './computer-cli-driver'
 import {
   clickCapturedTextEditOpenDialog,
   doubleClickTextEditWord
 } from './computer-coordinate-click-driver'
 
 const isMac = process.platform === 'darwin'
-const e2eOptIn = process.env.ORCA_COMPUTER_E2E === '1'
+const e2eOptIn = process.env.WHALE_COMPUTER_E2E === '1'
 
 describe.skipIf(!isMac || !e2eOptIn)('computer-use macOS e2e (TextEdit)', () => {
   beforeAll(async () => {
-    await ensureOrcaRuntimeLaunched()
+    await ensureWhaleRuntimeLaunched()
     await ensureTextEditLaunched()
   })
 
@@ -30,7 +30,7 @@ describe.skipIf(!isMac || !e2eOptIn)('computer-use macOS e2e (TextEdit)', () => 
 
   test('click, type-text, and re-observe show inserted text', async () => {
     const before = parseJsonOutput<{ result: ComputerSnapshotResult }>(
-      (await runOrcaCli(['computer', 'get-app-state', '--app', 'TextEdit', '--json'])).stdout
+      (await runWhaleCli(['computer', 'get-app-state', '--app', 'TextEdit', '--json'])).stdout
     )
     const textTarget = findRoleIndex(
       before.result.snapshot.treeText,
@@ -38,7 +38,7 @@ describe.skipIf(!isMac || !e2eOptIn)('computer-use macOS e2e (TextEdit)', () => 
     )
     expect(textTarget).toBeGreaterThanOrEqual(0)
 
-    await runOrcaCli([
+    await runWhaleCli([
       'computer',
       'click',
       '--app',
@@ -47,11 +47,11 @@ describe.skipIf(!isMac || !e2eOptIn)('computer-use macOS e2e (TextEdit)', () => 
       String(textTarget)
     ])
 
-    const marker = `orca computer e2e ${Date.now()}`
-    await runOrcaCli(['computer', 'type-text', '--app', 'TextEdit', '--text', marker])
+    const marker = `whale computer e2e ${Date.now()}`
+    await runWhaleCli(['computer', 'type-text', '--app', 'TextEdit', '--text', marker])
 
     const after = parseJsonOutput<{ result: ComputerSnapshotResult }>(
-      (await runOrcaCli(['computer', 'get-app-state', '--app', 'TextEdit', '--json'])).stdout
+      (await runWhaleCli(['computer', 'get-app-state', '--app', 'TextEdit', '--json'])).stdout
     )
     expect(after.result.snapshot.treeText).toContain(marker)
   })
@@ -78,7 +78,7 @@ describe.skipIf(!isMac || !e2eOptIn)('computer-use macOS e2e (TextEdit)', () => 
   test('accessibility text actions work when TextEdit is not frontmost', async () => {
     const before = parseJsonOutput<{ result: ComputerSnapshotResult }>(
       (
-        await runOrcaCli([
+        await runWhaleCli([
           'computer',
           'get-app-state',
           '--app',
@@ -95,7 +95,7 @@ describe.skipIf(!isMac || !e2eOptIn)('computer-use macOS e2e (TextEdit)', () => 
     )
     expect(textTarget).toBeGreaterThanOrEqual(0)
 
-    await runOrcaCli([
+    await runWhaleCli([
       'computer',
       'click',
       '--app',
@@ -106,20 +106,20 @@ describe.skipIf(!isMac || !e2eOptIn)('computer-use macOS e2e (TextEdit)', () => 
       '--no-screenshot'
     ])
 
-    await runOrcaCli([
+    await runWhaleCli([
       'computer',
       'paste-text',
       '--app',
       'TextEdit',
       '--text',
-      'orca unfocused first',
+      'whale unfocused first',
       '--no-screenshot'
     ])
     await activateFinder()
 
     const selectAll = parseJsonOutput<{ result: ComputerActionResult }>(
       (
-        await runOrcaCli([
+        await runWhaleCli([
           'computer',
           'hotkey',
           '--app',
@@ -134,10 +134,10 @@ describe.skipIf(!isMac || !e2eOptIn)('computer-use macOS e2e (TextEdit)', () => 
     expect(selectAll.result.action?.actionName).toBe('AXSelectAll')
     expect(selectAll.result.action?.verification?.state).toBe('verified')
 
-    const marker = `orca unfocused final ${Date.now()}`
+    const marker = `whale unfocused final ${Date.now()}`
     const replacement = parseJsonOutput<{ result: ComputerActionResult }>(
       (
-        await runOrcaCli([
+        await runWhaleCli([
           'computer',
           'paste-text',
           '--app',
@@ -157,7 +157,7 @@ describe.skipIf(!isMac || !e2eOptIn)('computer-use macOS e2e (TextEdit)', () => 
 
     const after = parseJsonOutput<{ result: ComputerSnapshotResult }>(
       (
-        await runOrcaCli([
+        await runWhaleCli([
           'computer',
           'get-app-state',
           '--app',
@@ -168,6 +168,6 @@ describe.skipIf(!isMac || !e2eOptIn)('computer-use macOS e2e (TextEdit)', () => 
       ).stdout
     )
     expect(after.result.snapshot.treeText).toContain(marker)
-    expect(after.result.snapshot.treeText).not.toContain('orca unfocused first')
+    expect(after.result.snapshot.treeText).not.toContain('whale unfocused first')
   })
 })

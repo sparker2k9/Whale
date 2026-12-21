@@ -33,7 +33,7 @@ afterEach(() => {
 })
 
 it('holds drained Claude events until replay, forwards them in order with spooledAgeMs before cached rows, drops subagent tool events, and empties the spool only after hand-over', async () => {
-  const endpointDir = mkdtempSync(join(tmpdir(), 'orca-relay-spool-'))
+  const endpointDir = mkdtempSync(join(tmpdir(), 'whale-relay-spool-'))
   dirs.push(endpointDir)
   const spoolDir = join(endpointDir, 'spool')
   mkdirSync(spoolDir, { recursive: true })
@@ -122,7 +122,7 @@ it('holds drained Claude events until replay, forwards them in order with spoole
 })
 
 it('delivers a lone spooled lead PostToolBatch from a fresh relay and app status accepts it on a working pane', async () => {
-  const endpointDir = mkdtempSync(join(tmpdir(), 'orca-relay-batch-'))
+  const endpointDir = mkdtempSync(join(tmpdir(), 'whale-relay-batch-'))
   dirs.push(endpointDir)
   const spoolDir = join(endpointDir, 'spool')
   mkdirSync(spoolDir, { recursive: true })
@@ -205,7 +205,7 @@ it('delivers a lone spooled lead PostToolBatch from a fresh relay and app status
 })
 
 it('drops queued spooled events for a pane when a live Stop arrives before attach replay', async () => {
-  const endpointDir = mkdtempSync(join(tmpdir(), 'orca-relay-live-supersede-'))
+  const endpointDir = mkdtempSync(join(tmpdir(), 'whale-relay-live-supersede-'))
   dirs.push(endpointDir)
   const spoolDir = join(endpointDir, 'spool')
   mkdirSync(spoolDir, { recursive: true })
@@ -249,7 +249,7 @@ it('drops queued spooled events for a pane when a live Stop arrives before attac
     method: 'POST',
     headers: {
       'content-type': 'application/json',
-      'x-orca-agent-hook-token': token
+      'x-whale-agent-hook-token': token
     },
     body: JSON.stringify({
       paneKey,

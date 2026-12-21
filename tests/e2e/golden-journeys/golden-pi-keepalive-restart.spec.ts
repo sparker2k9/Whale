@@ -5,7 +5,7 @@ import { expect, test } from '@stablyai/playwright-test'
 import {
   attachRepoAndOpenTerminal,
   createRestartSession
-} from '../desktop/electron-fixtures/orca-restart'
+} from '../desktop/electron-fixtures/whale-restart'
 import {
   ensureTerminalVisible,
   waitForActiveWorktree,
@@ -17,7 +17,7 @@ import { cleanupTestRepository } from '../global-teardown'
 const STUB = path.join(process.cwd(), 'tests', 'e2e', 'fixtures', 'structured-pi-stub.cjs')
 
 function createPiStubBin() {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'orca-pi-keepalive-e2e-'))
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'whale-pi-keepalive-e2e-'))
   const binDir = path.join(dir, 'bin')
   const sessions = path.join(dir, 'sessions')
   const logFile = path.join(dir, 'pi-stub.jsonl')
@@ -53,7 +53,7 @@ function readStubEvents(logFile: string): StubEvent[] {
     })
 }
 
-test('Pi chat keeps running mid-text, mid-tool, and in a dialog across Orca restart', async (// oxlint-disable-next-line no-empty-pattern -- Owns its app launches through a restart session.
+test('Pi chat keeps running mid-text, mid-tool, and in a dialog across Whale restart', async (// oxlint-disable-next-line no-empty-pattern -- Owns its app launches through a restart session.
 {}, testInfo) => {
   // Launches two Electron instances back-to-back with a live daemon relay hand-off between them.
   test.setTimeout(180_000)

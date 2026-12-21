@@ -1,9 +1,9 @@
 import { readFileSync, existsSync } from 'node:fs'
 import type { ElectronApplication, Page } from '@stablyai/playwright-test'
-import { test } from '../../desktop/electron-fixtures/orca-app'
+import { test } from '../../desktop/electron-fixtures/whale-app'
 import { expect } from '@stablyai/playwright-test'
 import { TEST_REPO_PATH_FILE } from '../../global-setup'
-import { attachRepoAndOpenTerminal } from '../../desktop/electron-fixtures/orca-restart'
+import { attachRepoAndOpenTerminal } from '../../desktop/electron-fixtures/whale-restart'
 import '../input/terminal'
 import { discoverActivePtyId } from '../input/terminal-active-pane'
 import { waitForActiveTerminalManager, waitForPaneCount } from '../layout/terminal-pane-operations'
@@ -16,7 +16,7 @@ import {
 } from '../../desktop/renderer-probes/store'
 
 const REQUIRE_WINDOWS_TERMINAL_RESTART_E2E =
-  process.env.ORCA_REQUIRE_WINDOWS_TERMINAL_RESTART_E2E === '1'
+  process.env.WHALE_REQUIRE_WINDOWS_TERMINAL_RESTART_E2E === '1'
 const MISSING_SEEDED_REPO_MESSAGE = 'Global setup did not produce a seeded test repo'
 
 export function seededRepoPathOrSkip(): string {

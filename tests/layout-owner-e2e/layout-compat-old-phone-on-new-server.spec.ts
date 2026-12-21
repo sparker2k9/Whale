@@ -1,9 +1,9 @@
 // P3 baseline: emulate mobile-android-v0.0.52 capabilities and request shapes against current serve, not a released app.
 // Record terminal/file operations, pin handling and selection across restart against main’s shapes.
-import { expect, test } from './helpers/orca-app'
+import { expect, test } from './helpers/whale-app'
 import {
   cliClient,
-  orcadNodeExecutable,
+  whaledNodeExecutable,
   startHeadlessOracleHost,
   type HeadlessHostKind
 } from './helpers/headless-layout-oracle-hosts'
@@ -99,14 +99,14 @@ async function firstSnapshot(
 
 const SERVERS: { kind: HeadlessHostKind; name: string; scenario: string }[] = [
   { kind: 'electron', name: 'new-server', scenario: 'old-phone-on-new-server' },
-  { kind: 'orcad', name: 'orcad', scenario: 'old-phone-on-new-server.orcad' }
+  { kind: 'whaled', name: 'whaled', scenario: 'old-phone-on-new-server.whaled' }
 ]
 
 for (const server of SERVERS) {
   test(`old-phone-on-${server.name}: create, activate, rename, focus, close, open a file, reconnect`, async ({
     testRepoPath
   }, testInfo) => {
-    test.skip(server.kind === 'orcad' && !orcadNodeExecutable(), 'out/orcad is not built')
+    test.skip(server.kind === 'whaled' && !whaledNodeExecutable(), 'out/whaled is not built')
     test.setTimeout(240_000)
     const oracleHost = await startHeadlessOracleHost(server.kind, { mobilePairing: true })
     const host = {

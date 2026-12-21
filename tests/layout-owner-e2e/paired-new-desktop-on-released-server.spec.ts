@@ -1,5 +1,5 @@
 // End-to-end journey: current desktop paired to the pinned released server
-// (`ORCA_CROSS_VERSION_PACKAGED_EXECUTABLE`, without `layout.remoteClient.v1` or `layout.intents.v1`).
+// (`WHALE_CROSS_VERSION_PACKAGED_EXECUTABLE`, without `layout.remoteClient.v1` or `layout.intents.v1`).
 // Covers connect, list workspaces, open terminals and type, reorder/split/close panes and tabs,
 // editor and browser tabs, sleep/wake, server restart and reconnect, and desktop restart and restore.
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
@@ -13,14 +13,14 @@ import type {
 } from '../../src/shared/terminal/runtime/runtime-terminal-contracts'
 import { LAYOUT_INTENTS_RUNTIME_CAPABILITY } from '../../src/shared/workspace-layout/published-layout/layout-intents-capability'
 import { toHostSessionTabId } from '../../src/shared/workspace-layout/terminal-surface-id'
-import { expect, test } from './helpers/orca-app'
+import { expect, test } from './helpers/whale-app'
 import { readSessionTabs } from './helpers/layout-compat-baseline'
 import {
   launchPackagedServeHost,
   packagedExecutable,
   packagedExecutableMissing,
   PACKAGED_EXECUTABLE_ENV
-} from './helpers/packaged-old-orca'
+} from './helpers/packaged-old-whale'
 import { isFrameDrawn } from './helpers/paired-desktop-server-layout'
 import { waitForWorktree } from './helpers/paired-desktop-server-terminal-tab'
 import {
@@ -332,7 +332,7 @@ async function waitForWorkspacesListed(
 }
 
 test.describe('paired current desktop on released server: end-to-end journey', () => {
-  test.skip(packagedExecutableMissing, `${PACKAGED_EXECUTABLE_ENV} must point at a released Orca`)
+  test.skip(packagedExecutableMissing, `${PACKAGED_EXECUTABLE_ENV} must point at a released Whale`)
 
   test('connect, list workspaces, open/type terminals, reorder/split/close tabs, editor/browser tabs, sleep/wake, server restart, desktop restart', async ({
     testRepoPath
@@ -344,7 +344,7 @@ test.describe('paired current desktop on released server: end-to-end journey', (
     const editorBody = 'RELEASED_SERVER_FILE_BODY_OK'
     writeFileSync(editorFilePath, `# Released Server Note\n\n${editorBody}\n`)
 
-    const secondWorkspacePath = mkdtempSync(path.join(os.tmpdir(), 'orca-e2e-released-ws2-'))
+    const secondWorkspacePath = mkdtempSync(path.join(os.tmpdir(), 'whale-e2e-released-ws2-'))
     writeFileSync(path.join(secondWorkspacePath, 'README.md'), '# Second Workspace\n')
 
     const host = await launchPackagedServeHost(packagedExecutable!)
@@ -675,7 +675,7 @@ test.describe('paired current desktop on released server: end-to-end journey', (
       const openedExtraTabs = { ...openedEditor, browserTabId }
 
       // Record post-wake leaf->PTY bindings and terminal tab order before both restarts.
-      // Released `orca-ide --serve` hosts live PTYs in its detached daemon (`@@`), so both a
+      // Released `whale-ide --serve` hosts live PTYs in its detached daemon (`@@`), so both a
       // serve-process restart and a desktop restart preserve the exact same leaf->PTY ids
       // (no replacement shell) and host terminal tab order.
       const postWakeLeafToPty = await readLeafToPtyMap(host, worktree1)

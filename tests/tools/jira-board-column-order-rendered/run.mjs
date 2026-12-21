@@ -6,8 +6,8 @@ import tailwindcss from '@tailwindcss/vite'
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-if (process.env.ORCA_BACKGROUND_LAUNCH !== '1') {
-  throw new Error('Requires ORCA_BACKGROUND_LAUNCH=1')
+if (process.env.WHALE_BACKGROUND_LAUNCH !== '1') {
+  throw new Error('Requires WHALE_BACKGROUND_LAUNCH=1')
 }
 const root = fileURLToPath(new URL('../../../', import.meta.url))
 const parent = path.join(root, '.bench-fixtures')
@@ -32,7 +32,7 @@ await buildRenderer({
   build: { outDir: path.join(output, 'renderer'), emptyOutDir: true }
 })
 const { ELECTRON_RUN_AS_NODE: _runAsNode, ...env } = process.env
-const app = await electron.launch({ args: [main], env: { ...env, ORCA_BACKGROUND_LAUNCH: '1' } })
+const app = await electron.launch({ args: [main], env: { ...env, WHALE_BACKGROUND_LAUNCH: '1' } })
 const report = {
   scope:
     'Production TaskPageJiraBoard and its lane-order storage in a hidden Electron renderer with invented issues. Drag events are dispatched against the real handlers; no OS drag session and no Jira site are involved.'
@@ -93,7 +93,7 @@ try {
   await capture(page, 'after.png')
 
   expect(report.after).toEqual(['Done', 'To Do', 'In Progress'])
-  report.saved = await page.evaluate(() => localStorage.getItem('orca.jira.board-column-order.v1'))
+  report.saved = await page.evaluate(() => localStorage.getItem('whale.jira.board-column-order.v1'))
 
   // A keyboard user can only repeat a move if focus follows the lane. Two presses in a
   // row prove it, in the browser rather than in a DOM shim.

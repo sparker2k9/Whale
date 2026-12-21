@@ -12,7 +12,7 @@ import path from 'node:path'
 import { build } from 'esbuild'
 import type { TestInfo } from '@playwright/test'
 
-const TEMP_PREFIX = 'orca-9749-dg-'
+const TEMP_PREFIX = 'whale-9749-dg-'
 
 type DiagnosticGeneration = {
   label: string
@@ -51,28 +51,28 @@ function isEqualToOrInside(candidate: string, parent: string): boolean {
   )
 }
 
-function knownOrcaUserDataDirs(): string[] {
+function knownWhaleUserDataDirs(): string[] {
   if (process.platform === 'darwin') {
     const appSupport = path.join(homedir(), 'Library', 'Application Support')
     return [
-      path.join(appSupport, 'orca'),
-      path.join(appSupport, 'orca-dev'),
-      path.join(appSupport, 'orca-dev-wt')
+      path.join(appSupport, 'whale'),
+      path.join(appSupport, 'whale-dev'),
+      path.join(appSupport, 'whale-dev-wt')
     ]
   }
   if (process.platform === 'win32') {
     const roaming = process.env.APPDATA ?? path.join(homedir(), 'AppData', 'Roaming')
     return [
-      path.join(roaming, 'orca'),
-      path.join(roaming, 'orca-dev'),
-      path.join(roaming, 'orca-dev-wt')
+      path.join(roaming, 'whale'),
+      path.join(roaming, 'whale-dev'),
+      path.join(roaming, 'whale-dev-wt')
     ]
   }
   const config = process.env.XDG_CONFIG_HOME ?? path.join(homedir(), '.config')
   return [
-    path.join(config, 'orca'),
-    path.join(config, 'orca-dev'),
-    path.join(config, 'orca-dev-wt')
+    path.join(config, 'whale'),
+    path.join(config, 'whale-dev'),
+    path.join(config, 'whale-dev-wt')
   ]
 }
 
@@ -84,9 +84,9 @@ function assertDisposableRoot(rootDir: string): void {
   if (!isEqualToOrInside(rootDir, tempRoot)) {
     throw new Error('Daemon-generation fixture escaped the OS temporary directory')
   }
-  for (const userDataDir of knownOrcaUserDataDirs()) {
+  for (const userDataDir of knownWhaleUserDataDirs()) {
     if (isEqualToOrInside(rootDir, userDataDir)) {
-      throw new Error('Refusing daemon-generation fixture inside real Orca user data')
+      throw new Error('Refusing daemon-generation fixture inside real Whale user data')
     }
   }
 }

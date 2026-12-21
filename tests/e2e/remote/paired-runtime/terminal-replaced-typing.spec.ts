@@ -8,12 +8,12 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { _electron as electron, expect, type Page } from '@stablyai/playwright-test'
-import { test } from '../../desktop/electron-fixtures/orca-app'
+import { test } from '../../desktop/electron-fixtures/whale-app'
 import {
   cleanupE2EDaemons,
   stopServeElectronAppForE2E
 } from '../../desktop/electron-fixtures/electron-process-shutdown'
-import { getOrcaElectronLaunchArgs } from '../../desktop/electron-fixtures/electron-launch-args'
+import { getWhaleElectronLaunchArgs } from '../../desktop/electron-fixtures/electron-launch-args'
 import { RuntimeClient } from '../../../../src/cli/runtime/client'
 import { parseRemoteRuntimePtyId } from '../../../../src/shared/remote-runtime/remote-runtime-pty-id'
 import { focusActiveTerminalInput } from '../../terminal/input/terminal'
@@ -21,7 +21,7 @@ import {
   getTerminalContent,
   resolveActiveTabId
 } from '../../terminal/layout/terminal-pane-identity'
-import { isolatedServeProfile } from './client-hosts/orca-serve-cli-host'
+import { isolatedServeProfile } from './client-hosts/whale-serve-cli-host'
 import { launchPairedElectronClient } from './client-hosts/paired-electron-client'
 
 // A fixed port: the restarted server must answer at the address the desktop paired with.
@@ -36,12 +36,12 @@ async function freeLoopbackPort(): Promise<number> {
 
 type ServeHost = { pairingUrl: string; stop: () => Promise<void> }
 
-/** A headless `orca serve` host on a fixed port, launched like the CLI's Electron serve. */
+/** A headless `whale serve` host on a fixed port, launched like the CLI's Electron serve. */
 async function startServe(env: NodeJS.ProcessEnv, port: number): Promise<ServeHost> {
   const mainPath = path.join(process.cwd(), 'out', 'main', 'index.js')
   const app = await electron.launch({
     args: [
-      ...getOrcaElectronLaunchArgs(mainPath, false),
+      ...getWhaleElectronLaunchArgs(mainPath, false),
       '--serve',
       '--serve-json',
       '--serve-port',
@@ -56,14 +56,14 @@ async function startServe(env: NodeJS.ProcessEnv, port: number): Promise<ServeHo
   try {
     const stdout = app.process().stdout
     if (!stdout) {
-      throw new Error('orca serve has no stdout')
+      throw new Error('whale serve has no stdout')
     }
     let text = ''
     const pairingUrl = await new Promise<string>((resolve, reject) => {
-      const timer = setTimeout(() => reject(new Error(`orca serve not ready: ${text}`)), 120_000)
+      const timer = setTimeout(() => reject(new Error(`whale serve not ready: ${text}`)), 120_000)
       stdout.on('data', (chunk: Buffer) => {
         text += chunk.toString('utf8')
-        const match = /"url"\s*:\s*"(orca:\/\/[^"]+)"/.exec(text)
+        const match = /"url"\s*:\s*"(whale:\/\/[^"]+)"/.exec(text)
         if (match) {
           clearTimeout(timer)
           resolve(match[1])
@@ -126,12 +126,12 @@ test('typing reaches the new shell after a paired desktop reopens on a replaced 
 }, testInfo) => {
   // Two server launches and two desktop launches, each allowed a cold start.
   test.setTimeout(600_000)
-  const parent = mkdtempSync(path.join(os.tmpdir(), 'orca-e2e-replaced-'))
+  const parent = mkdtempSync(path.join(os.tmpdir(), 'whale-e2e-replaced-'))
   const userDataDir = mkdtempSync(path.join(parent, 'serve-'))
   const { env } = isolatedServeProfile(userDataDir, {
     NODE_ENV: 'development',
-    ORCA_E2E_ENFORCE_SINGLE_INSTANCE_LOCK: '1',
-    ORCA_E2E_HEADLESS: '1'
+    WHALE_E2E_ENFORCE_SINGLE_INSTANCE_LOCK: '1',
+    WHALE_E2E_HEADLESS: '1'
   })
   const port = await freeLoopbackPort()
   let serve = await startServe(env, port)

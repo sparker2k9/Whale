@@ -2,8 +2,8 @@ import { parse as parseJsonc, type ParseError } from 'jsonc-parser'
 import { parse as parseToml } from 'smol-toml'
 import { parseDocument } from 'yaml'
 import { withoutByteOrderMark } from '../text/byte-order-mark'
-import { MAX_ORCA_YAML_ALIAS_COUNT } from './orca-yaml-file-limit'
-import { isOrcaYamlConversionWithinLimit } from './orca-yaml-merge-expansion'
+import { MAX_WHALE_YAML_ALIAS_COUNT } from './whale-yaml-file-limit'
+import { isWhaleYamlConversionWithinLimit } from './whale-yaml-merge-expansion'
 
 // Data-only parsers: imports never evaluate repo content, they only read values out of it.
 
@@ -66,10 +66,10 @@ export function parseYamlObject(content: string | null): Record<string, unknown>
       uniqueKeys: true
     })
     // Alias and merge expansion are bounded so a hostile workflow file cannot blow up conversion.
-    if (document.errors.length > 0 || !isOrcaYamlConversionWithinLimit(document)) {
+    if (document.errors.length > 0 || !isWhaleYamlConversionWithinLimit(document)) {
       return null
     }
-    return asRecord(document.toJS({ maxAliasCount: MAX_ORCA_YAML_ALIAS_COUNT }))
+    return asRecord(document.toJS({ maxAliasCount: MAX_WHALE_YAML_ALIAS_COUNT }))
   } catch {
     return null
   }

@@ -23,15 +23,15 @@ function workspace() {
     {
       type: 'createTerminalTab',
       workspace: WS,
-      creation: { launchAgent: 'claude', startupCwd: '/Users/dev/orca' }
+      creation: { launchAgent: 'claude', startupCwd: '/Users/dev/whale' }
     },
     {
       type: 'openEditorTab',
       workspace: WS,
-      fileId: '/Users/dev/orca/README.md',
+      fileId: '/Users/dev/whale/README.md',
       contentType: 'editor',
       file: {
-        filePath: '/Users/dev/orca/README.md',
+        filePath: '/Users/dev/whale/README.md',
         relativePath: 'README.md',
         language: 'markdown'
       }
@@ -119,7 +119,7 @@ describe('projectSessionTabs', () => {
       // Keyed as editorFileKey keys it (an owned id in a layout-owner build), as the Loader does.
       editorDrafts: {
         [WS]: {
-          [editorFileKey({ filePath: '/Users/dev/orca/README.md' })]: {
+          [editorFileKey({ filePath: '/Users/dev/whale/README.md' })]: {
             dirtyDraftContent: '# draft'
           }
         }
@@ -214,7 +214,7 @@ describe('projectSessionTabs', () => {
             parentTabId: agent!.tabId!,
             leafId: agent!.leafId!,
             launchAgent: 'claude',
-            startupCwd: '/Users/dev/orca',
+            startupCwd: '/Users/dev/whale',
             parentLayout: {
               root: { type: 'leaf', leafId: agent!.leafId! },
               activeLeafId: agent!.leafId!,
@@ -226,16 +226,16 @@ describe('projectSessionTabs', () => {
             type: 'markdown',
             id: readme!.tabId!,
             title: 'README.md',
-            filePath: '/Users/dev/orca/README.md',
+            filePath: '/Users/dev/whale/README.md',
             relativePath: 'README.md',
             language: 'markdown',
             mode: 'edit',
             isDirty: true,
             isActive: false,
-            sourceFileId: '/Users/dev/orca/README.md',
-            sourceFilePath: '/Users/dev/orca/README.md',
+            sourceFileId: '/Users/dev/whale/README.md',
+            sourceFilePath: '/Users/dev/whale/README.md',
             sourceRelativePath: 'README.md',
-            documentVersion: 'file:/Users/dev/orca/README.md',
+            documentVersion: 'file:/Users/dev/whale/README.md',
             color: null,
             isPinned: false
           },
@@ -330,7 +330,7 @@ describe('projectSessionTabs', () => {
           }
         }
       }
-      expect(titleOf(generated)).toBe('orca')
+      expect(titleOf(generated)).toBe('whale')
       expect(titleOf(generated, true)).toBe('Fix login')
     })
 
@@ -380,7 +380,7 @@ describe('projectSessionTabs', () => {
     })
     expect(projected.tabGroups).toHaveLength(1)
     expect(projected).not.toHaveProperty('tabGroupLayout')
-    expect(projected.tabs[0]).toMatchObject({ title: 'orca', isActive: true })
+    expect(projected.tabs[0]).toMatchObject({ title: 'whale', isActive: true })
   })
 
   it('keeps the tab it last showed for a view that never picked one, across a reorder', () => {
@@ -489,7 +489,7 @@ describe('projectSessionTabs', () => {
       panes: { [apiTab]: { activeLeafId: apiSplit, expandedLeafId: null } },
       editorDrafts: {
         [WS]: {
-          [editorFileKey({ filePath: '/Users/dev/orca/README.md' })]: { dirtyDraftContent: 'x' }
+          [editorFileKey({ filePath: '/Users/dev/whale/README.md' })]: { dirtyDraftContent: 'x' }
         }
       }
     })

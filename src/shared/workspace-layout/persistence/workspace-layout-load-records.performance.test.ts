@@ -4,7 +4,7 @@
 
 import { describe, expect, it, vi } from 'vitest'
 import { LOCAL_EXECUTION_HOST_ID } from '../../execution-host/execution-host'
-import { getDefaultWorkspaceSession } from '../../orca-profiles/constants'
+import { getDefaultWorkspaceSession } from '../../whale-profiles/constants'
 import type * as PaneOwnership from '../../workspace-session/workspace-session-pane-ownership'
 import type {
   PersistedOpenFile,

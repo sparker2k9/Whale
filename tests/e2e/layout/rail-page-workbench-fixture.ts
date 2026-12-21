@@ -3,7 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { expect, type ElectronApplication, type Page } from '@stablyai/playwright-test'
 import type { ArtifactListItem } from '../../../src/shared/artifacts/artifacts'
-import { test as electronTest } from '../desktop/electron-fixtures/orca-app'
+import { test as electronTest } from '../desktop/electron-fixtures/whale-app'
 import type { JiraIssue } from '../../../src/shared/jira/jira-types'
 import { waitForSessionReady } from '../desktop/renderer-probes/store'
 
@@ -34,7 +34,7 @@ export const test = electronTest.extend<{
   inventory: async ({}, provideFixture) => {
     await provideFixture({ artifacts: [], artifactsUnavailable: false, artifactRequests: 0 })
   },
-  orcaAppExtraEnv: async ({ inventory }, provideFixture) => {
+  whaleAppExtraEnv: async ({ inventory }, provideFixture) => {
     const server = createServer(async (request, response) => {
       const path = request.url?.split('?')[0]
       if (path === '/v1/artifacts') {
@@ -66,12 +66,12 @@ export const test = electronTest.extend<{
       }
       const origin = `http://127.0.0.1:${address.port}`
       await provideFixture({
-        ORCA_ARTIFACTS_API_URL: origin,
-        ORCA_CLOUD_API_URL: origin,
-        ORCA_CLOUD_CLIENT_ID: 'workbench-fixture',
-        ORCA_CLOUD_DEV_AUTH: '1',
-        ORCA_CLOUD_DEV_DISPLAY_NAME: 'Example Account',
-        ORCA_CLOUD_DEV_EMAIL: 'example@example.invalid'
+        WHALE_ARTIFACTS_API_URL: origin,
+        WHALE_CLOUD_API_URL: origin,
+        WHALE_CLOUD_CLIENT_ID: 'workbench-fixture',
+        WHALE_CLOUD_DEV_AUTH: '1',
+        WHALE_CLOUD_DEV_DISPLAY_NAME: 'Example Account',
+        WHALE_CLOUD_DEV_EMAIL: 'example@example.invalid'
       })
     } finally {
       server.closeAllConnections()
@@ -109,7 +109,7 @@ export async function enter(
 
 export async function seedSkills(app: ElectronApplication): Promise<void> {
   const home = await app.evaluate(({ app: electron }) => {
-    const isolatedHome = process.env.ORCA_E2E_HOME_DIR
+    const isolatedHome = process.env.WHALE_E2E_HOME_DIR
     if (!isolatedHome || electron.getPath('home') !== isolatedHome) {
       throw new Error('Expected the test fixture’s isolated home directory')
     }
@@ -155,11 +155,11 @@ export async function seedAutomations(page: Page): Promise<void> {
 }
 
 export async function seedTaskProviders(
-  orcaPage: Page,
+  whalePage: Page,
   jiraIssues: JiraIssue[] = []
 ): Promise<void> {
-  await waitForSessionReady(orcaPage)
-  await orcaPage.evaluate(async (issues) => {
+  await waitForSessionReady(whalePage)
+  await whalePage.evaluate(async (issues) => {
     const store = window.__store!
     const state = store.getState()
     await state.updateSettings({

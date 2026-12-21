@@ -47,7 +47,7 @@ describe('Windows bridge update manifests', () => {
     expect(getUpdateManifestNamesForPlatform('win32', 'arm64', 'rc')).toEqual(['stable-arm64.yml'])
     expect(getUpdateManifestNamesForPlatform('win32')).toEqual(['stable.yml', 'stable-arm64.yml'])
 
-    // Unsigned dev repos (orca-hourly / orca-adhoc) continue publishing latest.yml.
+    // Unsigned dev repos (whale-hourly / whale-adhoc) continue publishing latest.yml.
     expect(getUpdateManifestNamesForPlatform('win32', 'x64', 'hourly')).toEqual(['latest.yml'])
     expect(getUpdateManifestNamesForPlatform('win32', 'x64', 'adhoc')).toEqual(['latest.yml'])
 

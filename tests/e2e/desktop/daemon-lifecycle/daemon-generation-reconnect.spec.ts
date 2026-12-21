@@ -15,7 +15,7 @@ function fixtureProcess(executable: string, entry: string, args: string[], cwd: 
     cwd,
     env: {
       ELECTRON_RUN_AS_NODE: '1',
-      ORCA_BACKGROUND_LAUNCH: '1',
+      WHALE_BACKGROUND_LAUNCH: '1',
       HOME: cwd,
       PATH: '/usr/bin:/bin'
     },

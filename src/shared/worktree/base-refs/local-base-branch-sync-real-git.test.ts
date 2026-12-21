@@ -27,7 +27,7 @@ type Fixture = {
 
 // `main` has two commits origin/main lacks and is checked out nowhere: HEAD is on `develop`.
 async function createDivergedRepo(): Promise<Fixture> {
-  const root = await mkdtemp(join(tmpdir(), 'orca-local-base-sync-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-local-base-sync-'))
   tempRoots.push(root)
   await writeFile(join(root, 'empty-gitconfig'), '')
   // Why: keep the user's global/system config (hooksPath, signing) out of these repos.

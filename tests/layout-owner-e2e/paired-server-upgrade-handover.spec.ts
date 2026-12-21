@@ -2,7 +2,7 @@
 // 1. Offline relaunch (baseline, passes today): with the paired server unreachable, relaunching
 //    desktop shows the same tab list as before quitting.
 // 2. Live upgrade & downgrade handover (old release -> current build -> old release):
-//    server upgrades from the pinned released binary (`ORCA_CROSS_VERSION_PACKAGED_EXECUTABLE`)
+//    server upgrades from the pinned released binary (`WHALE_CROSS_VERSION_PACKAGED_EXECUTABLE`)
 //    to the current build (`layout.remoteClient.v1`) on the same data dir -> zero lost tabs or
 //    live PTYs, PublishedPane.terminalHandle populated, desktop-only editor (with draft) and
 //    desktop-only browser tabs preserved on the server, and 0 subsequent writes to runtime:<envId>
@@ -19,7 +19,7 @@ import {
   HOST_TERMINAL_SURFACE_SEPARATOR,
   toWebTerminalSurfaceTabId
 } from '../../src/shared/workspace-layout/terminal-surface-id'
-import { expect, test } from './helpers/orca-app'
+import { expect, test } from './helpers/whale-app'
 import {
   launchHeadlessPairedRuntimeHost,
   type HeadlessPairedRuntimeHost
@@ -36,7 +36,7 @@ import {
   packagedExecutable,
   packagedExecutableMissing,
   PACKAGED_EXECUTABLE_ENV
-} from './helpers/packaged-old-orca'
+} from './helpers/packaged-old-whale'
 import {
   expectFrameDrawnTreeMatchesServer,
   isFrameDrawn,
@@ -251,7 +251,10 @@ test.describe('paired-server upgrade handover and offline relaunch', () => {
   test('upgrade and downgrade handover (old release -> current -> old release): zero lost tabs or terminals, desktop-only tabs preserved, zero runtime:* writes', async ({
     testRepoPath
   }, testInfo) => {
-    test.skip(packagedExecutableMissing, `${PACKAGED_EXECUTABLE_ENV} must point at a released Orca`)
+    test.skip(
+      packagedExecutableMissing,
+      `${PACKAGED_EXECUTABLE_ENV} must point at a released Whale`
+    )
     test.setTimeout(480_000)
 
     const editorFileName = 'upgrade-handover-draft.md'

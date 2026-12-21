@@ -6,7 +6,7 @@
 import { writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { expect, type Page } from '@stablyai/playwright-test'
-import { test } from '../../desktop/electron-fixtures/orca-app'
+import { test } from '../../desktop/electron-fixtures/whale-app'
 import { parseRemoteRuntimePtyId } from '../../../../src/shared/remote-runtime/remote-runtime-pty-id'
 import { focusActiveTerminalInput, waitForActivePanePtyId } from '../../terminal/input/terminal'
 import {
@@ -95,21 +95,21 @@ async function viewerPaneHandle(page: Page): Promise<string | null> {
 }
 
 test('a host terminal answers each query once while a paired desktop views it', async ({
-  orcaPage,
+  whalePage,
   testRepoPath
 }, testInfo) => {
-  // ConPTY answers DA1 itself, so the count would not show which Orca client replied.
+  // ConPTY answers DA1 itself, so the count would not show which Whale client replied.
   test.skip(process.platform === 'win32', 'ConPTY answers DA1 on Windows')
   // Two app launches, each allowed a cold start, plus five probes.
   test.setTimeout(300_000)
-  await waitForActivePanePtyId(orcaPage, 60_000)
-  const worktreeId = await orcaPage.evaluate(() => window.__store!.getState().activeWorktreeId!)
-  const probePath = path.join(testRepoPath, '.orca-da1-probe.cjs')
+  await waitForActivePanePtyId(whalePage, 60_000)
+  const worktreeId = await whalePage.evaluate(() => window.__store!.getState().activeWorktreeId!)
+  const probePath = path.join(testRepoPath, '.whale-da1-probe.cjs')
   writeFileSync(probePath, PROBE)
-  expect(await probeReplies(orcaPage, probePath, 'ALONE')).toBe('ALONE_REPLIES=1,1,1')
+  expect(await probeReplies(whalePage, probePath, 'ALONE')).toBe('ALONE_REPLIES=1,1,1')
 
   const client = await launchPairedElectronClient(
-    await createRuntimeDesktopPairingOffer(orcaPage),
+    await createRuntimeDesktopPairingOffer(whalePage),
     testInfo,
     'query-reply-single-answerer'
   )
@@ -138,7 +138,7 @@ test('a host terminal answers each query once while a paired desktop views it', 
     )
     await expect.poll(() => viewerPaneHandle(client.page), { timeout: 60_000 }).not.toBeNull()
 
-    expect(await probeReplies(orcaPage, probePath, 'VIEWED')).toBe('VIEWED_REPLIES=1,1,1')
+    expect(await probeReplies(whalePage, probePath, 'VIEWED')).toBe('VIEWED_REPLIES=1,1,1')
     // Run from the viewer, the host's on-screen pane still answers once.
     expect(await probeReplies(client.page, probePath, 'FROM_VIEWER')).toBe(
       'FROM_VIEWER_REPLIES=1,1,1'
@@ -146,16 +146,16 @@ test('a host terminal answers each query once while a paired desktop views it', 
     // User-typed Shift-F3 (ESC[1;2R) is byte-identical to CPR and must still reach the PTY.
     expect(await probeModifiedF3(client.page, probePath)).toBe('MOD_F3_OK')
     // With the host pane hidden, the viewer is the one that answers.
-    await orcaPage.evaluate((id) => {
+    await whalePage.evaluate((id) => {
       const state = window.__store!.getState()
       const other = state.allWorktrees().find((worktree) => worktree.id !== id)
       state.setActiveWorktree(other!.id)
     }, worktreeId)
     expect(await probeReplies(client.page, probePath, 'HOST_AWAY')).toBe('HOST_AWAY_REPLIES=1,1,1')
-    await orcaPage.evaluate((id) => window.__store!.getState().setActiveWorktree(id), worktreeId)
+    await whalePage.evaluate((id) => window.__store!.getState().setActiveWorktree(id), worktreeId)
   } finally {
     await client.dispose()
   }
   // The host answers again once the viewer is gone.
-  expect(await probeReplies(orcaPage, probePath, 'LEFT')).toBe('LEFT_REPLIES=1,1,1')
+  expect(await probeReplies(whalePage, probePath, 'LEFT')).toBe('LEFT_REPLIES=1,1,1')
 })

@@ -1,18 +1,18 @@
-// Keep profile and pairing port stable across Node-orcad/Electron-serve restarts so existing client streams reconnect.
+// Keep profile and pairing port stable across Node-whaled/Electron-serve restarts so existing client streams reconnect.
 
 import { existsSync, mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { createServer, type AddressInfo } from 'node:net'
 import os from 'node:os'
 import path from 'node:path'
 import { RuntimeClient } from '../../../src/cli/runtime/client'
-import { resolveBundledOrcadRuntime } from '../../../src/main/orcad/runtime-launch/orcad-bundled-runtime'
-import { runProcess } from '@orca/process-host'
+import { resolveBundledWhaledRuntime } from '../../../src/main/whaled/runtime-launch/whaled-bundled-runtime'
+import { runProcess } from '@whale/process-host'
 import { NODE_RUNTIME_PIN } from '../../../src/shared/node-runtime/node-runtime-pin'
 import { cleanupE2EDaemons } from './electron-process-shutdown'
 import { launchHeadlessPairedRuntimeHost } from './headless-paired-runtime-host'
-import { cliServeProfile, spawnUntilReady, type ReadyProcess } from './orca-serve-cli-host'
+import { cliServeProfile, spawnUntilReady, type ReadyProcess } from './whale-serve-cli-host'
 
-export type HeadlessHostKind = 'orcad' | 'electron'
+export type HeadlessHostKind = 'whaled' | 'electron'
 
 type RestartOptions = { cold?: boolean; whileStopped?: () => void | Promise<void> }
 
@@ -32,15 +32,15 @@ export type HeadlessOracleHost = {
   dispose: () => Promise<void>
 }
 
-const ORCAD_SLOT = path.resolve('out/orcad')
+const WHALED_SLOT = path.resolve('out/whaled')
 const PROFILE_REMOVAL = { recursive: true, force: true, maxRetries: 50, retryDelay: 100 }
 
-/** The pinned Node an unpackaged `out/orcad` runs on (its natives are built for it). */
-export function orcadNodeExecutable(): string | null {
-  if (!existsSync(path.join(ORCAD_SLOT, 'orcad.js'))) {
+/** The pinned Node an unpackaged `out/whaled` runs on (its natives are built for it). */
+export function whaledNodeExecutable(): string | null {
+  if (!existsSync(path.join(WHALED_SLOT, 'whaled.js'))) {
     return null
   }
-  const packaged = resolveBundledOrcadRuntime(ORCAD_SLOT)
+  const packaged = resolveBundledWhaledRuntime(WHALED_SLOT)
   if (packaged) {
     return packaged
   }
@@ -64,7 +64,7 @@ async function reserveLoopbackPort(): Promise<number> {
   return port
 }
 
-function parseOrcadReadiness(stdout: string): { pairingUrl: string; daemon: string } | null {
+function parseWhaledReadiness(stdout: string): { pairingUrl: string; daemon: string } | null {
   const newline = stdout.indexOf('\n')
   if (newline === -1) {
     return null
@@ -85,20 +85,20 @@ type StartedHost = Omit<HeadlessOracleHost, 'cleanups'>
 /** `mobilePairing`: the host's only offer is mobile-scoped, for a phone client. */
 type HostOptions = { extraEnv?: Record<string, string>; mobilePairing?: boolean }
 
-async function startOrcadHost(
+async function startWhaledHost(
   scratch: string,
   node: string,
   { extraEnv = {}, mobilePairing }: HostOptions
 ): Promise<StartedHost> {
   const profile = cliServeProfile(scratch)
   const port = await reserveLoopbackPort()
-  const env = { ...profile.env, ...extraEnv, ORCA_USER_DATA: profile.userDataDir }
+  const env = { ...profile.env, ...extraEnv, WHALE_USER_DATA: profile.userDataDir }
   const launch = (): Promise<ReadyProcess<{ pairingUrl: string; daemon: string }>> =>
     spawnUntilReady({
-      label: 'orcad serve',
+      label: 'whaled serve',
       program: node,
       args: [
-        path.join(ORCAD_SLOT, 'orcad.js'),
+        path.join(WHALED_SLOT, 'whaled.js'),
         // A mobile offer needs every interface; the offer still names loopback for this machine's client.
         ...(mobilePairing
           ? ['--mobile-pairing', '--pairing-address', '127.0.0.1']
@@ -109,21 +109,21 @@ async function startOrcadHost(
       ],
       env,
       timeoutMs: 120_000,
-      parseReady: parseOrcadReadiness
+      parseReady: parseWhaledReadiness
     })
   let serve: ReadyProcess<{ pairingUrl: string; daemon: string }> | null = await launch()
   if (!serve.ready.pairingUrl || !serve.ready.daemon.includes('"live"')) {
     await serve.stop()
     await cleanupE2EDaemons(profile.userDataDir)
-    throw new Error(`orcad serve is not usable: ${serve.ready.daemon}\n${serve.stderr()}`)
+    throw new Error(`whaled serve is not usable: ${serve.ready.daemon}\n${serve.stderr()}`)
   }
   return {
-    kind: 'orcad',
+    kind: 'whaled',
     userDataDir: profile.userDataDir,
     scratch,
     pairingUrl: serve.ready.pairingUrl,
     restart: async ({ cold, whileStopped } = {}) => {
-      // SIGTERM is orcad's graceful stop and leaves the PTY daemon running.
+      // SIGTERM is whaled's graceful stop and leaves the PTY daemon running.
       await serve?.stop()
       serve = null
       if (cold) {
@@ -178,7 +178,7 @@ function profileParent(): string {
   if (process.platform === 'win32' || tmp.length <= 32) {
     return tmp
   }
-  const parent = path.join(os.homedir(), '.orca-lo')
+  const parent = path.join(os.homedir(), '.whale-lo')
   mkdirSync(parent, { recursive: true })
   return parent
 }
@@ -189,12 +189,12 @@ export async function startHeadlessOracleHost(
 ): Promise<HeadlessOracleHost> {
   const scratch = mkdtempSync(path.join(profileParent(), 'lo-'))
   try {
-    const node = kind === 'orcad' ? orcadNodeExecutable() : null
-    if (kind === 'orcad' && !node) {
-      throw new Error('out/orcad or its pinned Node is missing (pnpm build:orcad)')
+    const node = kind === 'whaled' ? whaledNodeExecutable() : null
+    if (kind === 'whaled' && !node) {
+      throw new Error('out/whaled or its pinned Node is missing (pnpm build:whaled)')
     }
     const started = node
-      ? await startOrcadHost(scratch, node, options)
+      ? await startWhaledHost(scratch, node, options)
       : await startElectronHost(scratch, options)
     const cleanups: (() => void)[] = []
     return {

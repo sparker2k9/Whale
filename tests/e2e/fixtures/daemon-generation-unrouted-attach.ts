@@ -15,7 +15,7 @@ const sessionId = 'unrouted-v63'
 const leafId = '3f2b8c1e-6d4a-4f7b-9c2e-5a1d8e7f6b30'
 const geometry = { cols: 100, rows: 30 }
 
-async function waitForCanary<T>(
+async function waitFWhalenary<T>(
   source: Pick<DaemonPtyAdapter, 'onData'>,
   marker: string,
   send: () => Promise<T> | T
@@ -54,23 +54,26 @@ async function main(): Promise<void> {
   const nonce = randomUUID()
   let router: DaemonPtyRouter | undefined
   try {
-    const original = await waitForCanary(seed, `ORCA_GENERATION_CANARY_READY saved ${nonce}`, () =>
-      seed.spawn({
-        ...geometry,
-        sessionId,
-        isNewSession: true,
-        cwd,
-        shellOverride: '/bin/sh',
-        terminalShellArgs: [
-          '-c',
-          'exec "$@"',
-          'orca-fixture',
-          nodeExecutable,
-          canaryPath,
-          'saved',
-          nonce
-        ]
-      })
+    const original = await waitFWhalenary(
+      seed,
+      `WHALE_GENERATION_CANARY_READY saved ${nonce}`,
+      () =>
+        seed.spawn({
+          ...geometry,
+          sessionId,
+          isNewSession: true,
+          cwd,
+          shellOverride: '/bin/sh',
+          terminalShellArgs: [
+            '-c',
+            'exec "$@"',
+            'whale-fixture',
+            nodeExecutable,
+            canaryPath,
+            'saved',
+            nonce
+          ]
+        })
     )
     assert.ok(original.incarnationId)
     assert.ok(original.pid)
@@ -151,7 +154,7 @@ async function main(): Promise<void> {
     assert.equal(result.pid, original.pid)
 
     const reconnectNonce = randomUUID()
-    await waitForCanary(reconnect, `ORCA_GENERATION_CANARY_ACK saved ${reconnectNonce}`, () => {
+    await waitFWhalenary(reconnect, `WHALE_GENERATION_CANARY_ACK saved ${reconnectNonce}`, () => {
       reconnect.write(sessionId, `PING saved ${reconnectNonce}\r`)
     })
   } finally {

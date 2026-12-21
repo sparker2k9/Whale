@@ -14,7 +14,7 @@ import type { ConnectorReplyBody } from '../../../src/main/connector-cloud/conne
 import { slackReplyBody } from '../../../src/main/connector-cloud/connector-slack-text'
 import type { StructuredAgentSessionHost } from '../../../src/main/native-chat/agent-session-wire/host/structured-agent-session-host'
 import { setStructuredAgentSessionHost } from '../../../src/main/native-chat/agent-session-wire/host/structured-agent-session-registry'
-import type { OrcaRuntimeService } from '../../../src/main/runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../../src/main/runtime/whale-runtime'
 import { RpcDispatcher } from '../../../src/main/runtime/rpc/dispatcher'
 import { CONNECTOR_METHODS } from '../../../src/main/runtime/rpc/methods/connectors/connector'
 
@@ -93,7 +93,7 @@ function slackThread({
   }
   const rpc = new RpcDispatcher({
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the reply dispatcher reads only these runtime seams.
-    runtime: runtime as unknown as OrcaRuntimeService,
+    runtime: runtime as unknown as WhaleRuntimeService,
     methods: CONNECTOR_METHODS
   })
   const call = async (method: string, params: unknown) => {
@@ -129,10 +129,10 @@ function slackThread({
     bytes.push(Buffer.from(await body.arrayBuffer()))
     return new Response()
   })
-  vi.stubEnv('ORCA_AGENT_SESSION_ID', SESSION)
-  vi.stubEnv('ORCA_PANE_KEY', undefined)
-  vi.stubEnv('ORCA_AGENT_PANE', undefined)
-  vi.stubEnv('ORCA_CLI_CWD', undefined)
+  vi.stubEnv('WHALE_AGENT_SESSION_ID', SESSION)
+  vi.stubEnv('WHALE_PANE_KEY', undefined)
+  vi.stubEnv('WHALE_AGENT_PANE', undefined)
+  vi.stubEnv('WHALE_CLI_CWD', undefined)
   vi.spyOn(console, 'log').mockImplementation(() => {})
   const send = (text: string, flags: [string, string][] = []) =>
     dispatch(['bot', 'reply'], {

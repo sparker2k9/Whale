@@ -1,5 +1,5 @@
 /**
- * Projects the host's commit would refuse (orcad_migration_repository_path_conflict): their folder
+ * Projects the host's commit would refuse (whaled_migration_repository_path_conflict): their folder
  * is already a different project on the host, or another project of this move has it first. They
  * stay on this computer and are listed, so one duplicate never blocks the rest of the distro.
  */

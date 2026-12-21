@@ -1,4 +1,4 @@
-import '../../../desktop/electron-fixtures/orca-app'
+import '../../../desktop/electron-fixtures/whale-app'
 import { expect } from '@stablyai/playwright-test'
 import type { PairedElectronClient } from '../client-hosts/paired-electron-client'
 import { focusActiveTerminalInput, waitForActivePanePtyId } from '../../../terminal/input/terminal'

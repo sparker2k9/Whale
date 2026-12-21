@@ -1,4 +1,4 @@
-import { test } from '../desktop/electron-fixtures/orca-app'
+import { test } from '../desktop/electron-fixtures/whale-app'
 import { expect } from '@stablyai/playwright-test'
 import {
   configureGoldenStubAgent,
@@ -15,23 +15,23 @@ import { getTerminalContent } from '../terminal/layout/terminal-pane-identity'
 
 test.use({ launchEnv: getGoldenStubAgentLaunchEnv() })
 
-test('launches an agent TUI with a live multiline composer', async ({ orcaPage }) => {
-  await waitForSessionReady(orcaPage)
-  await waitForActiveWorktree(orcaPage)
-  await ensureTerminalVisible(orcaPage)
-  await configureGoldenStubAgent(orcaPage)
-  await launchGoldenStubAgentFromNewTab(orcaPage)
+test('launches an agent TUI with a live multiline composer', async ({ whalePage }) => {
+  await waitForSessionReady(whalePage)
+  await waitForActiveWorktree(whalePage)
+  await ensureTerminalVisible(whalePage)
+  await configureGoldenStubAgent(whalePage)
+  await launchGoldenStubAgentFromNewTab(whalePage)
 
-  const activeTab = orcaPage.locator('[data-testid="sortable-tab"][data-active="true"]')
+  const activeTab = whalePage.locator('[data-testid="sortable-tab"][data-active="true"]')
   await expect(activeTab).toHaveAttribute('data-tab-title', /Codex|Golden Stub Agent/i)
 
-  await focusActiveTerminalInput(orcaPage)
-  await orcaPage.keyboard.type('hello from e2e')
-  await orcaPage.keyboard.press('Shift+Enter')
-  await orcaPage.keyboard.type('second line')
+  await focusActiveTerminalInput(whalePage)
+  await whalePage.keyboard.type('hello from e2e')
+  await whalePage.keyboard.press('Shift+Enter')
+  await whalePage.keyboard.type('second line')
 
   await expect
-    .poll(() => getTerminalContent(orcaPage), { timeout: 10_000 })
+    .poll(() => getTerminalContent(whalePage), { timeout: 10_000 })
     .toContain('> hello from e2e\r\n  second line')
-  expect(await getTerminalContent(orcaPage)).not.toContain('GOLDEN_STUB_AGENT_SUBMITTED')
+  expect(await getTerminalContent(whalePage)).not.toContain('GOLDEN_STUB_AGENT_SUBMITTED')
 })

@@ -7,10 +7,10 @@ import path from 'node:path'
 import os from 'node:os'
 import { prepareDockerSshHostImage } from './remote/managed-ssh/host-lifecycle/docker-ssh-host-image'
 
-export const E2E_TEST_REPO_PATH_FILE_ENV = 'ORCA_E2E_TEST_REPO_PATH_FILE'
+export const E2E_TEST_REPO_PATH_FILE_ENV = 'WHALE_E2E_TEST_REPO_PATH_FILE'
 const RUN_TEST_REPO_PATH_FILE =
   process.env[E2E_TEST_REPO_PATH_FILE_ENV] ??
-  path.join(os.tmpdir(), `orca-e2e-test-repo-path-${randomUUID()}.txt`)
+  path.join(os.tmpdir(), `whale-e2e-test-repo-path-${randomUUID()}.txt`)
 
 export function workerTestRepositoryPathFile(runPathFile: string, workerIndex?: string): string {
   if (workerIndex === undefined) {
@@ -32,8 +32,8 @@ const CLI_E2E_BUILD_TIMEOUT_MS = 120_000
 const WEB_E2E_BUILD_TIMEOUT_MS = 300_000
 
 export default function globalSetup(): void {
-  // Run from an Orca terminal, orca-dev.mjs would hand spec CLI calls to that Orca's CLI instead of the app under test.
-  delete process.env.ORCA_CLI_COMMAND
+  // Run from an Whale terminal, whale-dev.mjs would hand spec CLI calls to that Whale's CLI instead of the app under test.
+  delete process.env.WHALE_CLI_COMMAND
   // Why: workers and teardown need this run's path, never another concurrent run's.
   process.env[E2E_TEST_REPO_PATH_FILE_ENV] = TEST_REPO_PATH_FILE
   const root = process.cwd()
@@ -72,7 +72,7 @@ export default function globalSetup(): void {
     })
     console.error('[e2e] CLI build complete.')
   }
-  if (process.env.ORCA_E2E_WEB_CLIENT === '1') {
+  if (process.env.WHALE_E2E_WEB_CLIENT === '1') {
     if (process.env.SKIP_BUILD && existsSync(outWeb)) {
       console.error('[e2e] SKIP_BUILD set and web client exists — skipping web build')
     } else {
@@ -87,7 +87,7 @@ export default function globalSetup(): void {
       console.error('[e2e] Web client build complete.')
     }
   }
-  if (process.env.ORCA_E2E_SSH_DOCKER === '1') {
+  if (process.env.WHALE_E2E_SSH_DOCKER === '1') {
     console.error('[e2e] Preparing Docker OpenSSH fixture image...')
     prepareDockerSshHostImage(root)
   }
@@ -100,7 +100,7 @@ export default function globalSetup(): void {
 // Shared by global setup and worker fallbacks so both seed paths stay identical.
 export function seedTestRepository(): string {
   // Resolve macOS /var symlinks like git does when registering repo.path.
-  const testRepoDir = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'orca-e2e-repo-')))
+  const testRepoDir = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'whale-e2e-repo-')))
 
   execSync('git init', { cwd: testRepoDir, stdio: 'pipe' })
   execSync('git symbolic-ref HEAD refs/heads/main', { cwd: testRepoDir, stdio: 'pipe' })
@@ -109,12 +109,12 @@ export function seedTestRepository(): string {
 
   writeFileSync(
     path.join(testRepoDir, 'README.md'),
-    '# Orca E2E Test Repo\n\nThis repo was created automatically for Playwright tests.\n'
+    '# Whale E2E Test Repo\n\nThis repo was created automatically for Playwright tests.\n'
   )
   writeFileSync(path.join(testRepoDir, 'CLAUDE.md'), '# CLAUDE.md\n\nTest instructions for E2E.\n')
   writeFileSync(
     path.join(testRepoDir, 'package.json'),
-    `${JSON.stringify({ name: 'orca-e2e-test', version: '0.0.0', private: true }, null, 2)}\n`
+    `${JSON.stringify({ name: 'whale-e2e-test', version: '0.0.0', private: true }, null, 2)}\n`
   )
   writeFileSync(path.join(testRepoDir, '.gitignore'), 'node_modules/\n')
   mkdirSync(path.join(testRepoDir, 'src'), { recursive: true })
@@ -130,7 +130,7 @@ export function seedTestRepository(): string {
   })
 
   // Seed a second worktree so retention/switching specs run; UUIDs keep concurrent workers apart.
-  const worktreeDir = path.join(testRepoDir, '..', `orca-e2e-worktree-${randomUUID()}`)
+  const worktreeDir = path.join(testRepoDir, '..', `whale-e2e-worktree-${randomUUID()}`)
   execSync(`${isolatedGit} worktree add "${worktreeDir}" -b e2e-secondary`, {
     cwd: testRepoDir,
     stdio: 'pipe'

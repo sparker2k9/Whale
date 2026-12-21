@@ -50,7 +50,7 @@ export type BotOpenFileTarget = {
   readonly line?: number
   readonly column?: number
   readonly confined: boolean
-  readonly destination?: 'editor' | 'orca-browser'
+  readonly destination?: 'editor' | 'whale-browser'
 }
 
 export type BotOpenTargetKind = BotOpenTarget['kind']
@@ -86,7 +86,7 @@ function parseBotOpenFileTarget(raw: Record<string, unknown>): BotOpenFileTarget
     typeof confined !== 'boolean' ||
     (line !== undefined && !isPositiveSafeInteger(line)) ||
     (column !== undefined && (line === undefined || !isPositiveSafeInteger(column))) ||
-    (destination !== undefined && destination !== 'editor' && destination !== 'orca-browser')
+    (destination !== undefined && destination !== 'editor' && destination !== 'whale-browser')
   ) {
     return null
   }

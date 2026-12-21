@@ -7,7 +7,7 @@ import {
   type Page,
   type TestInfo
 } from '@stablyai/playwright-test'
-import { createRestartSession } from '../../desktop/electron-fixtures/orca-restart'
+import { createRestartSession } from '../../desktop/electron-fixtures/whale-restart'
 import { waitForSessionReady } from '../../desktop/renderer-probes/store'
 import { cleanupTestRepository } from '../../global-teardown'
 import { createSeededTestRepo } from '../../workspaces/repository-fixtures/seeded-test-repo'
@@ -40,7 +40,7 @@ import { triggerOffscreenBotChatNotification } from './multi-window-bot-golden-n
 /** End-to-end 8-step golden journey for multi-window bot pop-out (B6). */
 export async function runMultiWindowBotPopoutJourney(testInfo: TestInfo): Promise<void> {
   const repoPath = createSeededTestRepo({ publishPath: false })
-  const stubRoot = mkdtempSync(path.join(os.tmpdir(), 'orca-mw-bot-golden-'))
+  const stubRoot = mkdtempSync(path.join(os.tmpdir(), 'whale-mw-bot-golden-'))
   const stub = installClaudeStubForGolden(stubRoot)
   const stubEnv = { PATH: `${stub.binDir}${path.delimiter}${process.env.PATH ?? ''}` }
   const session = createRestartSession(testInfo)
@@ -191,7 +191,7 @@ export async function runMultiWindowBotPopoutJourney(testInfo: TestInfo): Promis
       sideTabWindowKey
     )
 
-    // 5. Run `orca bot chats open --focus` from a terminal in main for Home Chat and for the popped-out side chat.
+    // 5. Run `whale bot chats open --focus` from a terminal in main for Home Chat and for the popped-out side chat.
     await verifyCliBotChatsOpenFocusRouting({
       app: currentApp,
       mainPage,

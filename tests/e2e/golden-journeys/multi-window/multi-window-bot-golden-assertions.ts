@@ -106,8 +106,8 @@ export async function assertBotJourneyInvariants(args: {
   return ownership
 }
 
-/** Run `orca bot chats open <chatId> --bot <botName> --focus --json` from a terminal inside main. */
-export async function runOrcaBotChatsOpenFocusInTerminal(args: {
+/** Run `whale bot chats open <chatId> --bot <botName> --focus --json` from a terminal inside main. */
+export async function runWhaleBotChatsOpenFocusInTerminal(args: {
   readonly mainPage: Page
   readonly mainPtyId: string
   readonly userDataDir: string
@@ -121,7 +121,7 @@ export async function runOrcaBotChatsOpenFocusInTerminal(args: {
     `const r = cp.spawnSync(${JSON.stringify(process.execPath)}, [`,
     `  ${JSON.stringify(cliEntry)}, 'bot', 'chats', 'open', ${JSON.stringify(args.chatId)},`,
     `  '--bot', ${JSON.stringify(args.botName)}, '--focus', '--json'`,
-    `], { env: { ...process.env, ORCA_USER_DATA_PATH: ${JSON.stringify(args.userDataDir)} }, encoding: 'utf8' });`,
+    `], { env: { ...process.env, WHALE_USER_DATA_PATH: ${JSON.stringify(args.userDataDir)} }, encoding: 'utf8' });`,
     `if (r.status !== 0) { console.error(r.stderr || r.stdout); process.exit(r.status || 1); }`,
     `console.log(${JSON.stringify(args.doneMarker)});`
   ].join(' ')
@@ -130,7 +130,7 @@ export async function runOrcaBotChatsOpenFocusInTerminal(args: {
   await waitForTerminalOutput(args.mainPage, args.doneMarker, 30_000, 32_000)
 }
 
-/** Verify CLI `orca bot chats open --focus` focuses the bot window for Home and the tab window for a popped-out side chat. */
+/** Verify CLI `whale bot chats open --focus` focuses the bot window for Home and the tab window for a popped-out side chat. */
 export async function verifyCliBotChatsOpenFocusRouting(args: {
   readonly app: ElectronApplication
   readonly mainPage: Page
@@ -146,7 +146,7 @@ export async function verifyCliBotChatsOpenFocusRouting(args: {
   readonly sideSessionId: string
 }): Promise<void> {
   await clearFocusSpyEvents(args.app)
-  await runOrcaBotChatsOpenFocusInTerminal({
+  await runWhaleBotChatsOpenFocusInTerminal({
     mainPage: args.mainPage,
     mainPtyId: args.mainPtyId,
     userDataDir: args.userDataDir,
@@ -157,7 +157,8 @@ export async function verifyCliBotChatsOpenFocusRouting(args: {
   await expect
     .poll(() => args.botPage.evaluate(() => window.__store?.getState().activeWorktreeId ?? null), {
       timeout: 20_000,
-      message: 'CLI `orca bot chats open --focus` for Home Chat did not activate Home in bot window'
+      message:
+        'CLI `whale bot chats open --focus` for Home Chat did not activate Home in bot window'
     })
     .toBe(args.botHomeKey)
   const homeFocusEvents = await readFocusSpyEvents(args.app)
@@ -172,7 +173,7 @@ export async function verifyCliBotChatsOpenFocusRouting(args: {
   )
 
   await clearFocusSpyEvents(args.app)
-  await runOrcaBotChatsOpenFocusInTerminal({
+  await runWhaleBotChatsOpenFocusInTerminal({
     mainPage: args.mainPage,
     mainPtyId: args.mainPtyId,
     userDataDir: args.userDataDir,
@@ -188,7 +189,7 @@ export async function verifyCliBotChatsOpenFocusRouting(args: {
         ),
       {
         timeout: 20_000,
-        message: `CLI \`orca bot chats open --focus\` did not target tab window "${args.sideTabWindowKey}"`
+        message: `CLI \`whale bot chats open --focus\` did not target tab window "${args.sideTabWindowKey}"`
       }
     )
     .toBe(true)

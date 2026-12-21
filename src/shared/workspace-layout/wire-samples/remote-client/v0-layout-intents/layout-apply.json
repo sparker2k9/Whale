@@ -4,7 +4,7 @@
     "params": {
       "command": {
         "type": "moveTab",
-        "workspace": "repo-1::/Users/dev/orca",
+        "workspace": "repo-1::/Users/dev/whale",
         "tabId": "tab-term-1",
         "toGroupId": "group-1",
         "index": 0
@@ -16,7 +16,7 @@
     "params": {
       "command": {
         "type": "splitGroup",
-        "workspace": "repo-1::/Users/dev/orca",
+        "workspace": "repo-1::/Users/dev/whale",
         "tabId": "tab-editor-1",
         "besideGroupId": "group-1",
         "direction": "right"
@@ -28,7 +28,7 @@
     "params": {
       "command": {
         "type": "setTabProps",
-        "workspace": "repo-1::/Users/dev/orca",
+        "workspace": "repo-1::/Users/dev/whale",
         "tabId": "tab-term-1",
         "color": "#3b82f6",
         "isPinned": true
@@ -40,12 +40,12 @@
     "params": {
       "command": {
         "type": "openEditorTab",
-        "workspace": "repo-1::/Users/dev/orca",
+        "workspace": "repo-1::/Users/dev/whale",
         "tabId": "tab-editor-1",
-        "fileId": "/Users/dev/orca/README.md",
+        "fileId": "/Users/dev/whale/README.md",
         "contentType": "editor",
         "file": {
-          "filePath": "/Users/dev/orca/README.md",
+          "filePath": "/Users/dev/whale/README.md",
           "relativePath": "README.md",
           "language": "markdown"
         }
@@ -57,7 +57,7 @@
     "params": {
       "command": {
         "type": "openBrowserTab",
-        "workspace": "repo-1::/Users/dev/orca",
+        "workspace": "repo-1::/Users/dev/whale",
         "tabId": "tab-browser-1",
         "browserTabId": "browser-1",
         "pageId": "page-1",

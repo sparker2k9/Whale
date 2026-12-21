@@ -4,7 +4,7 @@ import { disambiguatePlainShellTabTitles } from './tab-title-resolution'
 import { resolveTerminalDisplayLabel } from './terminal-display-label'
 
 describe('resolveTerminalDisplayLabel', () => {
-  const worktreeId = 'repo-1::/Users/dev/orca'
+  const worktreeId = 'repo-1::/Users/dev/whale'
   const makeTerminal = (
     id: string,
     createdAt: number,
@@ -48,7 +48,7 @@ describe('resolveTerminalDisplayLabel', () => {
         generatedTitlesEnabled: true,
         fallback: 't2'
       })
-    ).toBe('orca · 2')
+    ).toBe('whale · 2')
 
     const precomputed = disambiguatePlainShellTabTitles([t1, t2], true)
     expect(
@@ -59,7 +59,7 @@ describe('resolveTerminalDisplayLabel', () => {
         generatedTitlesEnabled: true,
         fallback: 't2'
       })
-    ).toBe('orca · 2')
+    ).toBe('whale · 2')
   })
 
   it('merges unified tab overrides over the backing terminal tab and respects liveTitle', () => {
@@ -88,7 +88,7 @@ describe('resolveTerminalDisplayLabel', () => {
         worktreeTerminalTabs: [t1, t2],
         generatedTitlesEnabled: false
       })
-    ).toBe('orca · 2')
+    ).toBe('whale · 2')
 
     expect(
       resolveTerminalDisplayLabel({
@@ -108,7 +108,7 @@ describe('resolveTerminalDisplayLabel', () => {
         generatedTitlesEnabled: true,
         fallback: 'Terminal'
       })
-    ).toBe('orca')
+    ).toBe('whale')
 
     expect(
       resolveTerminalDisplayLabel({

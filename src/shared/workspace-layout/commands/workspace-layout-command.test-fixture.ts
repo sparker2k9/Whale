@@ -8,7 +8,7 @@ import {
   emptyLayoutBeside
 } from '../invariants/workspace-layout-model-rules'
 
-export const WS = 'repo-1::/Users/dev/orca'
+export const WS = 'repo-1::/Users/dev/whale'
 
 /** Deterministic ids; pane ids are UUIDs as pane keys require. */
 export function testContext(): LayoutContext {

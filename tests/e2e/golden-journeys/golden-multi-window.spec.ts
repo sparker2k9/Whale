@@ -3,8 +3,8 @@ import path from 'node:path'
 import { expect, type ElectronApplication } from '@stablyai/playwright-test'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../src/shared/execution-host/execution-host'
 import { workspaceIdentityOf } from '../../../src/shared/window-ownership/window-claims'
-import { test } from '../desktop/electron-fixtures/orca-app'
-import { createRestartSession } from '../desktop/electron-fixtures/orca-restart'
+import { test } from '../desktop/electron-fixtures/whale-app'
+import { createRestartSession } from '../desktop/electron-fixtures/whale-restart'
 import { waitForActiveWorktree, waitForSessionReady } from '../desktop/renderer-probes/store'
 import { waitForActivePanePtyId } from '../terminal/input/terminal'
 import { splitMarkerEchoCommand } from '../terminal/input/terminal-marker-echo-command'
@@ -179,7 +179,7 @@ test('@golden multi-window journey: pop out project and workspace, type, create 
       store.setRightSidebarOpen(true)
     })
     await workspacePage.getByRole('button', { name: 'Explorer' }).click()
-    const explorer = workspacePage.locator('[data-orca-explorer-shell]')
+    const explorer = workspacePage.locator('[data-whale-explorer-shell]')
     const readmeRow = explorer.locator('[data-file-explorer-row]').filter({
       has: workspacePage.getByText('README.md', { exact: true })
     })
