@@ -3,7 +3,7 @@ import type { NativeChatBlock, NativeChatMessage } from '../../native-chat/nativ
 /** Marks the end of a visible reply before an in-turn wakeup (such as a local subagent reply)
  *  resumes the same prompt, so the earlier reply stays visible and the wakeup starts a new message.
  *  It rides a wordless provider frame, which clients that predate it already draw nothing for. */
-export const AGENT_SESSION_REPLY_BOUNDARY_FRAME = { provider: 'orca', kind: 'reply-boundary' }
+export const AGENT_SESSION_REPLY_BOUNDARY_FRAME = { provider: 'whale', kind: 'reply-boundary' }
 
 export const AGENT_SESSION_REPLY_BOUNDARY_TEXT = `${AGENT_SESSION_REPLY_BOUNDARY_FRAME.provider} · ${AGENT_SESSION_REPLY_BOUNDARY_FRAME.kind}`
 

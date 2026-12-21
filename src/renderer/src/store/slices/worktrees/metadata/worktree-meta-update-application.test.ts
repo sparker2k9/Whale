@@ -57,7 +57,7 @@ describe('applyWorktreeUpdates & applyDetectedWorktreeUpdates', () => {
   it('preserves detectedWorktreesByRepo identity on no-op update and updates on real change', () => {
     const wt = {
       ...makeWorktree(),
-      ownership: 'orca-managed' as const,
+      ownership: 'whale-managed' as const,
       selectedCheckout: false,
       visible: true
     }
@@ -90,7 +90,7 @@ describe('applyWorktreeUpdates & applyDetectedWorktreeUpdates', () => {
         worktrees: [
           {
             ...wt,
-            ownership: 'orca-managed' as const,
+            ownership: 'whale-managed' as const,
             selectedCheckout: false,
             visible: true
           }

@@ -30,7 +30,7 @@ function worktree(id: string): Worktree {
 }
 
 function detected(id: string): DetectedWorktree {
-  return { ...worktree(id), ownership: 'orca-managed', selectedCheckout: false, visible: true }
+  return { ...worktree(id), ownership: 'whale-managed', selectedCheckout: false, visible: true }
 }
 
 // The startup scan predates the create, so only the listing includes the new worktree.

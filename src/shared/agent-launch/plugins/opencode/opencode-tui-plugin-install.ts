@@ -51,10 +51,10 @@ function resolveOpenCodeTuiSource(source: string, directoryName: string) {
   }
   // The 1.x TUI loader rejects a default object that also exposes server().
   const isDerived =
-    source.includes('const ORCA_STATUS_AGENT = "opencode";') &&
+    source.includes('const WHALE_STATUS_AGENT = "opencode";') &&
     source.includes('async function setupLegacyOpenCodeTui(')
   const tuiSource = isDerived
-    ? `${source.replace(/^export default /m, 'const orcaServerPlugin = ')}\nconst { server: _orcaServerOnly, ...orcaTuiPlugin } = orcaServerPlugin;\nexport default { id: ${JSON.stringify(directoryName.replace(/-tui$/, ''))}, setup: setupOpenCode2Status, ...orcaTuiPlugin, tui: setupLegacyOpenCodeTui };\n`
+    ? `${source.replace(/^export default /m, 'const whaleServerPlugin = ')}\nconst { server: _whaleServerOnly, ...whaleTuiPlugin } = whaleServerPlugin;\nexport default { id: ${JSON.stringify(directoryName.replace(/-tui$/, ''))}, setup: setupOpenCode2Status, ...whaleTuiPlugin, tui: setupLegacyOpenCodeTui };\n`
     : source
   cachedTuiSource = {
     source,

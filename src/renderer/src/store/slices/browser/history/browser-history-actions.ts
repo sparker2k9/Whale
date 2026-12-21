@@ -21,8 +21,8 @@ import {
   workspaceDocHistoryEntriesEqual
 } from '../../../../../../shared/workspace-session/workspace-doc-history'
 import { browserPageDocLocationsEqual } from '../../../../../../shared/browser/workspaces/browser-page-doc-location'
-import '../../../../../../shared/orca-profiles/constants'
-import { ORCA_BROWSER_BLANK_URL } from '../../../../../../shared/browser/browser-blank-page'
+import '../../../../../../shared/whale-profiles/constants'
+import { WHALE_BROWSER_BLANK_URL } from '../../../../../../shared/browser/browser-blank-page'
 
 export function createBrowserHistoryActions(
   set: BrowserSliceSet,
@@ -100,7 +100,7 @@ export function createBrowserHistoryActions(
       const bump = options?.bump ?? true
       const safeUrl = redactKagiSessionToken(url)
       const safeMetadata = redactBrowserMetadata({ title, faviconUrl })
-      if (safeUrl === ORCA_BROWSER_BLANK_URL || safeUrl === 'about:blank' || !safeUrl) {
+      if (safeUrl === WHALE_BROWSER_BLANK_URL || safeUrl === 'about:blank' || !safeUrl) {
         return
       }
       const normalized = normalizeBrowserHistoryUrl(safeUrl)
@@ -172,7 +172,7 @@ export function createBrowserHistoryActions(
         const touchedKeys = new Set<string>()
         for (const raw of entries) {
           const safeUrl = redactKagiSessionToken(raw.url)
-          if (!safeUrl || safeUrl === ORCA_BROWSER_BLANK_URL || safeUrl === 'about:blank') {
+          if (!safeUrl || safeUrl === WHALE_BROWSER_BLANK_URL || safeUrl === 'about:blank') {
             continue
           }
           if (!Number.isFinite(raw.lastVisitedAt) || raw.lastVisitedAt <= 0) {

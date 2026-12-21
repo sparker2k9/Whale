@@ -16,7 +16,7 @@ const transcriptOf = (dir: string, id: string, segment = 'brain'): string =>
   join(dir, segment, id, '.system_generated', 'logs', 'transcript.jsonl')
 
 it('reads a side conversation from lock files that persist on disk, and fails open on anything else', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'orca-agy-presence-'))
+  const dir = await mkdtemp(join(tmpdir(), 'whale-agy-presence-'))
   try {
     await mkdir(dirname(transcriptOf(dir, MAIN)), { recursive: true })
     await writeFile(

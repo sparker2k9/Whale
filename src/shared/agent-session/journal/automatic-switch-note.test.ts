@@ -7,14 +7,14 @@ import {
 
 it('reads a move only from an automatic-switch note that reports one', () => {
   const note = agentJournalItemKey({
-    provider: 'orca',
-    clientMessageId: automaticSwitchNoteClientMessageId('orca:turn-1')
+    provider: 'whale',
+    clientMessageId: automaticSwitchNoteClientMessageId('whale:turn-1')
   })
   const onward = agentJournalItemKey({
-    provider: 'orca',
-    clientMessageId: `${automaticSwitchNoteClientMessageId('orca:turn-1')}:2`
+    provider: 'whale',
+    clientMessageId: `${automaticSwitchNoteClientMessageId('whale:turn-1')}:2`
   })
-  const other = agentJournalItemKey({ provider: 'orca', clientMessageId: 'note-1' })
+  const other = agentJournalItemKey({ provider: 'whale', clientMessageId: 'note-1' })
   expect(readAutomaticSwitchMove(note, 'Moved to b@example.test.')).toEqual({
     to: 'b@example.test'
   })

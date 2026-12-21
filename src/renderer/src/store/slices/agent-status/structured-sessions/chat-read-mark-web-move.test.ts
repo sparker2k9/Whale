@@ -231,6 +231,6 @@ it('leaves malformed storage alone when a receipt matches', () => {
 
   receive([TAB])
   expect(marks.localStorage.setItem).not.toHaveBeenCalled()
-  expect(marks.localStorage.getItem('orca.web.ui.v1')).toBe(malformed)
+  expect(marks.localStorage.getItem('whale.web.ui.v1')).toBe(malformed)
   expect(readWebChatMark(store.getState(), 'activityClearedAtByPaneKey', CHAT)).toBe(200)
 })

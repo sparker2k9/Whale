@@ -10,9 +10,9 @@ import {
   type ExecutionHostId
 } from '../../../../../shared/execution-host/execution-host'
 import {
-  getManagedOrcadSshTargetId,
-  type ManagedOrcadEnvironmentSummary
-} from '../../../../../shared/execution-host/managed-orcad-execution-host'
+  getManagedWhaledSshTargetId,
+  type ManagedWhaledEnvironmentSummary
+} from '../../../../../shared/execution-host/managed-whaled-execution-host'
 import type { VisibleWorkspaceHostIds } from '../../../../../shared/ui-chrome/ui-chrome-types'
 
 export type BotsMenuListsHost = (hostId: ExecutionHostId) => boolean
@@ -22,7 +22,7 @@ export type BotsMenuListsHost = (hostId: ExecutionHostId) => boolean
  * group of this account (a shared agent's host never), a managed server's row by either of its ids.
  */
 export function readBotsMenuListsHost(
-  environments: readonly ManagedOrcadEnvironmentSummary[]
+  environments: readonly ManagedWhaledEnvironmentSummary[]
 ): BotsMenuListsHost {
   const running = new Set<ExecutionHostId>(
     [...readBots(), ...readBotGroups()]
@@ -31,7 +31,7 @@ export function readBotsMenuListsHost(
   )
   const sameMachine = new Map<ExecutionHostId, ExecutionHostId>()
   for (const environment of environments) {
-    const targetId = getManagedOrcadSshTargetId(environment)
+    const targetId = getManagedWhaledSshTargetId(environment)
     if (targetId) {
       const runtimeHostId = toRuntimeExecutionHostId(environment.id.trim())
       const sshHostId = toSshExecutionHostId(targetId)

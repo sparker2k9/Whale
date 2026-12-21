@@ -45,7 +45,7 @@ vi.mock('sonner', async (importOriginal) => {
 
 import { useAppStore } from '@/store'
 import { publicRuntimeEnvironment } from '@/runtime/rpc/testing/paired-runtime-environment-test-fixture'
-import { getDefaultSettings } from '../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../shared/whale-profiles/constants'
 import type { WslHostStatus } from '../../../../shared/remote-runtime/wsl-hosts/wsl-host-types'
 
 const WSL_ENV = 'wsl-env'
@@ -78,7 +78,7 @@ function useDefaultHost({
     runtimeEnvironments: [
       publicRuntimeEnvironment({
         id: WSL_ENV,
-        orcadDeployment: { kind: 'wsl', distro: 'Ubuntu', localPort: 6768, remotePort: 6768 }
+        whaledDeployment: { kind: 'wsl', distro: 'Ubuntu', localPort: 6768, remotePort: 6768 }
       }),
       publicRuntimeEnvironment({ id: SERVER_ENV })
     ]
@@ -105,7 +105,7 @@ describe('one-click addRepo and WSL hosts', () => {
     addLocal.mockResolvedValue({ error: 'stop after the local add request' })
     vi.spyOn(console, 'error').mockImplementation(() => undefined)
     Object.defineProperty(navigator, 'userAgent', {
-      value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Orca',
+      value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Whale',
       configurable: true
     })
     vi.stubGlobal('api', { shell: { pickDirectory }, repos: { pickFolder, add: addLocal } })

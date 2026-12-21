@@ -105,9 +105,9 @@ const makeBrowser = (id: string, envId: string | null): [BrowserWorkspace, Brows
 
 const setWebClient = (value?: boolean): void => {
   if (value === undefined) {
-    Reflect.deleteProperty(globalThis, '__ORCA_WEB_CLIENT__')
+    Reflect.deleteProperty(globalThis, '__WHALE_WEB_CLIENT__')
   } else {
-    Reflect.set(globalThis, '__ORCA_WEB_CLIENT__', value)
+    Reflect.set(globalThis, '__WHALE_WEB_CLIENT__', value)
   }
 }
 

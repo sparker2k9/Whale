@@ -21,8 +21,8 @@ it('adds the teammate mode to claude after its own folder assignment', () => {
   expect(addClaudeTeammateModeAuto(resume)).toBe(
     `CLAUDE_CONFIG_DIR='/opt/a'"'"'s claude' claude --teammate-mode auto '--resume' 's-1'`
   )
-  expect(addClaudeTeammateModeInProcess("ORCA_CLAUDE_PROFILE_POINTER=/dev/null claude '-c'")).toBe(
-    "ORCA_CLAUDE_PROFILE_POINTER=/dev/null claude --teammate-mode in-process '-c'"
+  expect(addClaudeTeammateModeInProcess("WHALE_CLAUDE_PROFILE_POINTER=/dev/null claude '-c'")).toBe(
+    "WHALE_CLAUDE_PROFILE_POINTER=/dev/null claude --teammate-mode in-process '-c'"
   )
   expect(isDirectClaudeCommand("CLAUDE_CONFIG_DIR='/a' claude; rm -rf x")).toBe(false)
   expect(isDirectClaudeCommand('CLAUDE_CONFIG_DIR=$(x) claude')).toBe(false)
@@ -61,7 +61,7 @@ it('filters invalid and reserved tmux -e env overrides case-insensitively', () =
       'TMUX=/evil',
       'tmux_pane=%9',
       'Path=/tmp',
-      'ORCA_AGENT_TEAMS_TOKEN=x',
+      'WHALE_AGENT_TEAMS_TOKEN=x',
       'BAD-KEY=1',
       'NO_EQ'
     ])

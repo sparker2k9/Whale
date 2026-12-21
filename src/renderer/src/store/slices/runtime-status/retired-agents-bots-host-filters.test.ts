@@ -124,7 +124,7 @@ describe('a pruned Bots filter the Bots menu cannot show', () => {
   it('keeps a managed server saved by its SSH id whose bots run under its server id', () => {
     const server = publicRuntimeEnvironment({
       id: 'srv',
-      orcadDeployment: {
+      whaledDeployment: {
         kind: 'ssh',
         sshTargetId: 'box',
         sshTargetGeneration: 1,
@@ -146,7 +146,7 @@ describe('a pruned Bots filter the Bots menu cannot show', () => {
   it("keeps a managed server's row whose bots run under its SSH id", () => {
     const server = publicRuntimeEnvironment({
       id: 'srv',
-      orcadDeployment: {
+      whaledDeployment: {
         kind: 'ssh',
         sshTargetId: 'box',
         sshTargetGeneration: 1,

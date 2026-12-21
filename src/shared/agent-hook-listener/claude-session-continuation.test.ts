@@ -9,7 +9,7 @@ import {
 import type { AgentHookEventPayload } from './listener-event'
 
 it('follows a persisted continuation, rejects a stale pane read, and notices a later turn', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'orca-continuation-'))
+  const dir = await mkdtemp(join(tmpdir(), 'whale-continuation-'))
   const id = '10000000-0000-0000-0000-000000000001'
   const nextId = '10000000-0000-0000-0000-000000000002'
   const transcriptPath = join(dir, `${id}.jsonl`)

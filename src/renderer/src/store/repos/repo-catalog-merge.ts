@@ -180,11 +180,11 @@ export function reconcileFetchedCatalogWorktreeState(
   return dropWorktreeRowsOfDroppedRepos(readopted, previous, nextRepos)
 }
 
-export function filterTrustedOrcaHooksToValidRepos(
-  trust: AppState['trustedOrcaHooks'],
+export function filterTrustedWhaleHooksToValidRepos(
+  trust: AppState['trustedWhaleHooks'],
   validRepoIds: Set<string>
-): AppState['trustedOrcaHooks'] {
-  const next: AppState['trustedOrcaHooks'] = {}
+): AppState['trustedWhaleHooks'] {
+  const next: AppState['trustedWhaleHooks'] = {}
   for (const [repoId, entry] of Object.entries(trust)) {
     if (validRepoIds.has(repoId) || isProjectGroupHookTrustKey(repoId)) {
       next[repoId] = entry

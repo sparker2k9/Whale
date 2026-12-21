@@ -6,7 +6,7 @@ function checkpointShape() {
   return z.object({
     v: z.literal(1),
     kind: z.literal('chat'),
-    orcaSessionId: z.string().min(1),
+    whaleSessionId: z.string().min(1),
     chat: z.object({
       sessionId: z.string().min(1),
       operationId: z.string().min(1),

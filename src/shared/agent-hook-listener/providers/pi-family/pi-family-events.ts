@@ -22,7 +22,7 @@ export function normalizePiCompatibleEvent(
   // Only OMP stamps provider/id on every post.
   const model = readString(hookPayload, 'model')
   const modelSwitchCommand =
-    hookPayload.model_switch_command === 'orca-model' ? 'orca-model' : undefined
+    hookPayload.model_switch_command === 'whale-model' ? 'whale-model' : undefined
   if (agentType === 'omp' && eventName === 'session_start') {
     return normalizeOmpSessionStart(state, paneKey, model, modelSwitchCommand)
   }
@@ -128,7 +128,7 @@ function normalizeOmpSessionStart(
   state: HookListenerState,
   paneKey: string,
   model: string | undefined,
-  modelSwitchCommand: 'orca-model' | undefined
+  modelSwitchCommand: 'whale-model' | undefined
 ): ParsedAgentStatusPayload | null {
   // An ended process leaves only a hidden resume row; its turn is not this session's.
   const entry = state.lastStatusByPaneKey.get(paneKey)

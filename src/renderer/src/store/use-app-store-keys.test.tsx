@@ -14,31 +14,31 @@ describe('typed app store subscriptions', () => {
   })
 
   it('wakes useAppStoreKey only when its subscribed key changes', () => {
-    let selectorCalls = 0
+    let selectWhalells = 0
     let observed: string | null = null
 
     function Probe(): null {
       observed = useAppStoreKey('activeTabId', (value) => {
-        selectorCalls += 1
+        selectWhalells += 1
         return value
       })
       return null
     }
 
     render(<Probe />)
-    const baselineCalls = selectorCalls
+    const baselineCalls = selectWhalells
     expect(observed).toBeNull()
 
     act(() => {
       useAppStore.setState((s) => ({ sortEpoch: s.sortEpoch + 1 }))
       useAppStore.setState({ activeWorktreeId: 'wt-other' })
     })
-    expect(selectorCalls).toBe(baselineCalls)
+    expect(selectWhalells).toBe(baselineCalls)
 
     act(() => {
       useAppStore.setState({ activeTabId: 'tab-1' })
     })
-    expect(selectorCalls).toBeGreaterThan(baselineCalls)
+    expect(selectWhalells).toBeGreaterThan(baselineCalls)
     expect(observed).toBe('tab-1')
   })
 

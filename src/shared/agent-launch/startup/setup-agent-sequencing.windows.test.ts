@@ -3,7 +3,7 @@ import { copyFile, link, mkdtemp, readFile, rm, writeFile } from 'node:fs/promis
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it } from 'vitest'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { CLAUDE_HOOK_PLUGIN_DIR_ENV } from '../../agent-hook-listener/providers/claude/claude-hook-plugin'
 import { getPowerShellAgentWrappers } from '../../shell/launch/agents/powershell-agent-wrappers'
 import { quotePowerShellLiteral } from '../../shell/launch/powershell-native-argument'
@@ -18,7 +18,7 @@ import {
 
 it('defines the agent wrappers in the Windows gate before running the startup command', () => {
   const sequenced = createSequencedSetupAgentCommands({
-    runnerScriptPath: `C:\\${'worktree-dir\\'.repeat(18)}orca\\setup-runner.cmd`,
+    runnerScriptPath: `C:\\${'worktree-dir\\'.repeat(18)}whale\\setup-runner.cmd`,
     startupCommand: 'claude',
     platform: 'windows'
   })
@@ -31,7 +31,7 @@ it('defines the agent wrappers in the Windows gate before running the startup co
     'utf16le'
   )
   expect(gate).toMatch(
-    /Invoke-Expression \$wrappers; Remove-Item Env:ORCA_SEQUENCED_STARTUP_SCRIPT .*Invoke-Expression \$startup/s
+    /Invoke-Expression \$wrappers; Remove-Item Env:WHALE_SEQUENCED_STARTUP_SCRIPT .*Invoke-Expression \$startup/s
   )
 })
 
@@ -39,7 +39,7 @@ it('defines the agent wrappers in the Windows gate before running the startup co
 it.skipIf(process.platform !== 'win32')(
   'delivers a prompt with embedded quotes to Claude once setup finishes',
   async () => {
-    const root = await mkdtemp(join(tmpdir(), 'orca-setup-gate-'))
+    const root = await mkdtemp(join(tmpdir(), 'whale-setup-gate-'))
     try {
       const claude = join(root, 'claude.exe')
       await link(process.execPath, claude).catch(() => copyFile(process.execPath, claude))
@@ -55,7 +55,7 @@ it.skipIf(process.platform !== 'win32')(
         platform: 'windows'
       })
       const env = Object.fromEntries(
-        Object.entries(process.env).filter(([key]) => !key.startsWith('ORCA_'))
+        Object.entries(process.env).filter(([key]) => !key.startsWith('WHALE_'))
       )
       const pathKey = Object.keys(env).find((key) => key.toUpperCase() === 'PATH') ?? 'PATH'
       Object.assign(env, sequenced.startupEnv, {
@@ -79,7 +79,7 @@ it.skipIf(process.platform !== 'win32')(
 it('runs plain Windows batch setup runners directly from Git Bash without PowerShell -EncodedCommand', () => {
   const gitBash = { family: 'posix' as const, executable: 'C:\\Program Files\\Git\\bin\\bash.exe' }
   const plain = resolveSetupRunnerCommand(
-    'C:\\Users\\First Last\\repo\\.git\\worktrees\\feat\\orca\\setup-runner.cmd',
+    'C:\\Users\\First Last\\repo\\.git\\worktrees\\feat\\whale\\setup-runner.cmd',
     'windows',
     gitBash
   )
@@ -87,7 +87,7 @@ it('runs plain Windows batch setup runners directly from Git Bash without PowerS
   expect(plain.command).not.toMatch(/powershell|-EncodedCommand/i)
 
   const hostile = resolveSetupRunnerCommand(
-    'C:\\Users\\a&b\\repo\\orca\\setup-runner.cmd',
+    'C:\\Users\\a&b\\repo\\whale\\setup-runner.cmd',
     'windows',
     gitBash
   )
@@ -105,13 +105,13 @@ it.skipIf(process.platform !== 'win32')(
     if (!gitBashPath) {
       return
     }
-    const root = await mkdtemp(join(tmpdir(), 'orca git bash setup '))
+    const root = await mkdtemp(join(tmpdir(), 'whale git bash setup '))
     try {
       const marker = join(root, 'ran.txt')
       const runner = join(root, 'setup-runner.cmd')
       await writeFile(
         runner,
-        `@echo off\r\nsetlocal EnableExtensions DisableDelayedExpansion\r\n${WINDOWS_RUNNER_MSYS_PATHCONV_RESTORE}echo [%MSYS_NO_PATHCONV%][%MSYS2_ARG_CONV_EXCL%][%ORCA_MSYS_RESTORE%]>"${marker}"\r\n@exit /b 0\r\n`
+        `@echo off\r\nsetlocal EnableExtensions DisableDelayedExpansion\r\n${WINDOWS_RUNNER_MSYS_PATHCONV_RESTORE}echo [%MSYS_NO_PATHCONV%][%MSYS2_ARG_CONV_EXCL%][%WHALE_MSYS_RESTORE%]>"${marker}"\r\n@exit /b 0\r\n`
       )
       const resolution = resolveSetupRunnerCommand(runner, 'windows', {
         family: 'posix',
@@ -122,8 +122,8 @@ it.skipIf(process.platform !== 'win32')(
           ([key]) =>
             key !== 'MSYS_NO_PATHCONV' &&
             key !== 'MSYS2_ARG_CONV_EXCL' &&
-            !key.startsWith('ORCA_MSYS') &&
-            !key.startsWith('ORCA_ORIG_MSYS')
+            !key.startsWith('WHALE_MSYS') &&
+            !key.startsWith('WHALE_ORIG_MSYS')
         )
       )
       const unsetResult = await runProcess({

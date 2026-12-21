@@ -1,6 +1,6 @@
 import { stat } from 'node:fs/promises'
 import { readAgentProcess } from '../../agent-status/process/agent-process-presence-probe'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { runPsInProcess } from '../../process-observation/darwin/libproc-process-table'
 import {
   PS_ARGS,

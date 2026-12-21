@@ -88,7 +88,7 @@ function readPackedHookMetadata(
   headers: IncomingHttpHeaders,
   encoding: 'base64' | undefined
 ): HookMetadata | null {
-  const encoded = readHookHeader(headers, 'x-orca-agent-hook-meta')
+  const encoded = readHookHeader(headers, 'x-whale-agent-hook-meta')
   if (encoded === undefined || encoding !== 'base64') {
     return null
   }
@@ -108,24 +108,24 @@ function readPackedHookMetadata(
 /** Rebuilds the canonical envelope for POSIX hooks that carry raw JSON bodies. */
 export function mergeAgentHookRequestHeaders(body: unknown, headers: IncomingHttpHeaders): unknown {
   const metadataEncoding =
-    readHookHeader(headers, 'x-orca-agent-hook-meta-encoding')?.trim().toLowerCase() === 'base64'
+    readHookHeader(headers, 'x-whale-agent-hook-meta-encoding')?.trim().toLowerCase() === 'base64'
       ? 'base64'
       : undefined
   const metadata = readPackedHookMetadata(headers, metadataEncoding) ?? {
-    paneKey: readHookMetadataHeader(headers, 'x-orca-pane-key', metadataEncoding) ?? '',
-    tabId: readHookMetadataHeader(headers, 'x-orca-tab-id', metadataEncoding),
-    launchToken: readHookMetadataHeader(headers, 'x-orca-launch-token', metadataEncoding),
-    worktreeId: readHookMetadataHeader(headers, 'x-orca-worktree-id', metadataEncoding),
-    env: readHookMetadataHeader(headers, 'x-orca-agent-hook-env', metadataEncoding),
-    version: readHookMetadataHeader(headers, 'x-orca-agent-hook-version', metadataEncoding)
+    paneKey: readHookMetadataHeader(headers, 'x-whale-pane-key', metadataEncoding) ?? '',
+    tabId: readHookMetadataHeader(headers, 'x-whale-tab-id', metadataEncoding),
+    launchToken: readHookMetadataHeader(headers, 'x-whale-launch-token', metadataEncoding),
+    worktreeId: readHookMetadataHeader(headers, 'x-whale-worktree-id', metadataEncoding),
+    env: readHookMetadataHeader(headers, 'x-whale-agent-hook-env', metadataEncoding),
+    version: readHookMetadataHeader(headers, 'x-whale-agent-hook-version', metadataEncoding)
   }
   if (!metadata.paneKey) {
     return body
   }
   return {
     ...metadata,
-    agentProcess: readHookHeader(headers, 'x-orca-agent-process'),
-    tmuxPane: readHookHeader(headers, 'x-orca-tmux-pane'),
+    agentProcess: readHookHeader(headers, 'x-whale-agent-process'),
+    tmuxPane: readHookHeader(headers, 'x-whale-tmux-pane'),
     payload: body
   }
 }
@@ -205,8 +205,8 @@ export function parseHookEnvelope(
   ) {
     return null
   }
-  // OpenCode plugins such as oh-my-opencode run ~/.claude hooks, Orca's included, for OpenCode's
-  // own turns; Orca's OpenCode plugin already reports those. Claude session ids are UUIDs (#26189).
+  // OpenCode plugins such as oh-my-opencode run ~/.claude hooks, Whale's included, for OpenCode's
+  // own turns; Whale's OpenCode plugin already reports those. Claude session ids are UUIDs (#26189).
   if (
     source === 'claude' &&
     'session_id' in hookPayload &&

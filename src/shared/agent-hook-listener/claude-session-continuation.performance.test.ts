@@ -12,7 +12,7 @@ afterEach(() => {
 })
 
 it('keeps continuation reads asynchronous and at most four open files at 100 and 1000 panes', async () => {
-  const dir = await files.mkdtemp(join(tmpdir(), 'orca-continuation-perf-'))
+  const dir = await files.mkdtemp(join(tmpdir(), 'whale-continuation-perf-'))
   const transcriptPath = join(dir, 'session.jsonl')
   await files.writeFile(transcriptPath, '{"type":"system"}\n'.repeat(4096))
   const session = {

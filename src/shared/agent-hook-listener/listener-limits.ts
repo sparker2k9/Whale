@@ -1,4 +1,4 @@
-import { ORCA_HOOK_PROTOCOL_VERSION } from './configuration/agent-hook-types'
+import { WHALE_HOOK_PROTOCOL_VERSION } from './configuration/agent-hook-types'
 import { REMOTE_AGENT_HOOK_ENV } from './transport/agent-hook-relay'
 import type { HookListenerState } from './listener-state'
 import { sliceAtCodeUnitLimit } from '../text/surrogate-safe-text-slice'
@@ -57,13 +57,13 @@ export function warnOnHookEnvOrVersionMismatch(
   const { version, env, expectedEnv } = fields
   if (
     version &&
-    version !== ORCA_HOOK_PROTOCOL_VERSION &&
+    version !== WHALE_HOOK_PROTOCOL_VERSION &&
     !state.warnedVersions.has(version) &&
     state.warnedVersions.size < MAX_WARNED_KEYS
   ) {
     state.warnedVersions.add(version)
     console.warn(
-      `[agent-hooks] received hook v${version}; server expects v${ORCA_HOOK_PROTOCOL_VERSION}. ` +
+      `[agent-hooks] received hook v${version}; server expects v${WHALE_HOOK_PROTOCOL_VERSION}. ` +
         'Reinstall agent hooks from Settings to upgrade the managed script.'
     )
   }
@@ -73,7 +73,7 @@ export function warnOnHookEnvOrVersionMismatch(
       state.warnedEnvs.add(key)
       console.warn(
         `[agent-hooks] received ${env} hook on ${expectedEnv} server. ` +
-          'Likely a stale terminal from another Orca install.'
+          'Likely a stale terminal from another Whale install.'
       )
     }
   }

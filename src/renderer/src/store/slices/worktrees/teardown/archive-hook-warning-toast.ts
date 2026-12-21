@@ -2,12 +2,12 @@ import { translate } from '@/i18n/i18n'
 import { openSetupScriptSettings } from '@/components/sidebar/setup-script-prompts/open-setup-script-settings'
 import {
   ensureHooksApproved,
-  reviewOrcaYamlApproval
+  reviewWhaleYamlApproval
 } from '@/runtime/repo-hooks/ensure-hooks-confirmed'
 import { findHookRepo } from '@/runtime/repo-hooks/hook-owner-resolution'
 import {
   showHookSkippedWarningToast,
-  showOrcaYamlReviewInspectionError,
+  showWhaleYamlReviewInspectionError,
   type HookTrustApproval
 } from '@/runtime/repo-hooks/hook-script-confirmation'
 import type { AppState } from '@/store/types'
@@ -124,7 +124,7 @@ export function resolveArchiveHookWarningCopy(
       ),
       description: translate(
         'worktree.archiveWarning.hostUnsupportedHowToRun',
-        'Update Orca on the workspace host, or run the archive script manually from the repository.'
+        'Update Whale on the workspace host, or run the archive script manually from the repository.'
       )
     }
   }
@@ -133,7 +133,7 @@ export function resolveArchiveHookWarningCopy(
       return {
         message: translate(
           'worktree.archiveWarning.unapproved',
-          "Archive script didn't run: orca.yaml hasn't been approved."
+          "Archive script didn't run: whale.yaml hasn't been approved."
         ),
         description: input.onReviewAndApprove
           ? translate(
@@ -147,7 +147,7 @@ export function resolveArchiveHookWarningCopy(
       return {
         message: translate(
           'worktree.archiveWarning.trustCheckFailed',
-          "Archive script didn't run: Orca couldn't verify orca.yaml trust before deletion."
+          "Archive script didn't run: Whale couldn't verify whale.yaml trust before deletion."
         ),
         description: manualHowToRun()
       }
@@ -206,7 +206,7 @@ function buildReviewAndApproveAction(
     return undefined
   }
   return () => {
-    void reviewOrcaYamlApproval(
+    void reviewWhaleYamlApproval(
       getState,
       repoId,
       'archive',
@@ -216,12 +216,12 @@ function buildReviewAndApproveAction(
     ).then(
       (result) => {
         if (result.decision === 'skip' && result.skipReason === 'inspection-failed') {
-          showOrcaYamlReviewInspectionError()
+          showWhaleYamlReviewInspectionError()
         }
       },
       (error: unknown) => {
         console.error('Failed to review archive script approval:', error)
-        showOrcaYamlReviewInspectionError()
+        showWhaleYamlReviewInspectionError()
       }
     )
   }

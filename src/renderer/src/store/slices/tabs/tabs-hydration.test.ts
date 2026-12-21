@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { getDefaultWorkspaceSession } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultWorkspaceSession } from '../../../../../shared/whale-profiles/constants'
 import type { Tab } from '../../../../../shared/workspace-layout/tab-groups/tab-types'
 import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../shared/workspace/identity/floating-workspace-id'
 import { makeTabGroup, makeUnifiedTab } from './tab-group.test-fixture'

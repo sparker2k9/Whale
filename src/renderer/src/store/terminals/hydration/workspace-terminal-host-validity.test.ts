@@ -4,7 +4,7 @@ import {
   LOCAL_EXECUTION_HOST_ID,
   type ExecutionHostId
 } from '../../../../../shared/execution-host/execution-host'
-import { getDefaultWorkspaceSession } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultWorkspaceSession } from '../../../../../shared/whale-profiles/constants'
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import {
   EMPTY_WORKSPACE_MEMBERSHIP_ROOTS,
@@ -57,7 +57,7 @@ const PAIRED_REPO: Repo = {
 }
 
 function toDetected(worktree: Worktree): DetectedWorktree {
-  return { ...worktree, ownership: 'orca-managed', selectedCheckout: false, visible: true }
+  return { ...worktree, ownership: 'whale-managed', selectedCheckout: false, visible: true }
 }
 
 function makeStoredSession(workspaces: readonly string[]): WorkspaceSessionState {

@@ -22,7 +22,7 @@ function resolveTool(name: string): string | null {
   return resolved.startsWith('/') ? resolved : null
 }
 
-// Orca defines the claude function in bash, zsh and fish. sh, dash and ksh run the binary, so a
+// Whale defines the claude function in bash, zsh and fish. sh, dash and ksh run the binary, so a
 // System default resume there takes the selection, as without the prefix.
 const shells = [
   ...['bash', 'zsh'].map((name) => ({ name, fn: getPosixClaudeShellFunction() })),
@@ -38,7 +38,7 @@ afterEach(() => {
 })
 
 describe('withClaudeResumeFolderEnv', () => {
-  const env = { CLAUDE_CONFIG_DIR: '/selected', ORCA_CLAUDE_USER_CONFIG_DIR: '/own' }
+  const env = { CLAUDE_CONFIG_DIR: '/selected', WHALE_CLAUDE_USER_CONFIG_DIR: '/own' }
 
   it('gives claude the folder its own prefix names', () => {
     expect(
@@ -49,7 +49,7 @@ describe('withClaudeResumeFolderEnv', () => {
       )
     ).toMatchObject({ CLAUDE_CONFIG_DIR: '/claude a' })
     expect(
-      withClaudeResumeFolderEnv(env, "ORCA_CLAUDE_PROFILE_POINTER=/dev/null claude '-c'", 'posix')
+      withClaudeResumeFolderEnv(env, "WHALE_CLAUDE_PROFILE_POINTER=/dev/null claude '-c'", 'posix')
     ).toMatchObject({ CLAUDE_CONFIG_DIR: '/own' })
   })
 
@@ -57,7 +57,7 @@ describe('withClaudeResumeFolderEnv', () => {
     for (const command of [
       'CLAUDE_CONFIG_DIR=~/.claude-work claude',
       'CLAUDE_CONFIG_DIR="$HOME/x" claude',
-      'ORCA_CLAUDE_PROFILE_POINTER=/tmp/pointer claude'
+      'WHALE_CLAUDE_PROFILE_POINTER=/tmp/pointer claude'
     ]) {
       expect(withClaudeResumeFolderEnv(env, command, 'posix')).toBe(env)
     }
@@ -85,7 +85,7 @@ describe('claudeResumeFolderPrefix', () => {
     it.skipIf(!path)(
       'resumes in the owning folder, then a fresh claude follows the selection',
       () => {
-        const root = mkdtempSync(join(tmpdir(), 'orca-claude-resume-folder-'))
+        const root = mkdtempSync(join(tmpdir(), 'whale-claude-resume-folder-'))
         roots.push(root)
         const bin = join(root, 'bin')
         mkdirSync(bin)
@@ -112,9 +112,9 @@ describe('claudeResumeFolderPrefix', () => {
           env: {
             HOME: root,
             PATH: bin,
-            ORCA_CLAUDE_PROFILE_POINTER: pointer,
+            WHALE_CLAUDE_PROFILE_POINTER: pointer,
             CLAUDE_CONFIG_DIR: homeB,
-            ORCA_CLAUDE_INJECTED_CONFIG_DIR: homeB
+            WHALE_CLAUDE_INJECTED_CONFIG_DIR: homeB
           },
           encoding: 'utf8'
         })

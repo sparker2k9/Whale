@@ -148,7 +148,7 @@ export type AgentLaunchModeReason =
   | 'structured_unsupported_on_host'
   | 'agent_cli_too_old'
   | 'chat_runtime_not_installed'
-  | 'chat_cannot_run_orca_commands'
+  | 'chat_cannot_run_whale_commands'
 
 /** Restates `WorkerStartModeReceipt` in surface-neutral terms so orchestration's receipt and a
  *  mobile or renderer launch report the same vocabulary. */

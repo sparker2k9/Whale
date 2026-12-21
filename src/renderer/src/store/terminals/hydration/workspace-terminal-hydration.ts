@@ -39,7 +39,7 @@ import { addHydratedSshWorktreePlaceholders } from './workspace-terminal-ssh-pla
 import { retainUnverifiedPtyLossTabIds } from '../pty/terminal-unverified-pty-loss'
 import { restoreActiveTabIdByWorktree } from './workspace-terminal-active-tabs'
 import { resolveHydratedActiveWorkspace } from './workspace-terminal-host-validity'
-import { retainPairedTerminalTabCloseIntentsForCatalog } from '../../../runtime/web-session-tabs-sync/closing/paired-terminal-tab-close-intents'
+import { retainPairedTerminalTabCloseIntentsFWhaletalog } from '../../../runtime/web-session-tabs-sync/closing/paired-terminal-tab-close-intents'
 import { knownRuntimeHostIds } from '../../../runtime/hosts/known-runtime-host-ids'
 
 export function createWorkspaceTerminalHydrationActions(
@@ -217,15 +217,16 @@ export function createWorkspaceTerminalHydrationActions(
           closedTerminalTabTombstonesByTabId:
             session.closedTerminalTabTombstonesByTabId ?? s.closedTerminalTabTombstonesByTabId,
           // Pull merges omit intents; only startup replaces them wholesale before snapshots can hide tabs. Filter against the known hosts once loaded to discard servers removed while closed.
-          pairedTerminalTabCloseIntentsByEnvironment: retainPairedTerminalTabCloseIntentsForCatalog(
-            session.pairedTerminalTabCloseIntentsByEnvironment ??
-              s.pairedTerminalTabCloseIntentsByEnvironment,
-            knownRuntimeHostIds(
-              s.runtimeEnvironmentCatalogHydrated
-                ? s.runtimeEnvironments.map((environment) => environment.id)
-                : null
-            )
-          ),
+          pairedTerminalTabCloseIntentsByEnvironment:
+            retainPairedTerminalTabCloseIntentsFWhaletalog(
+              session.pairedTerminalTabCloseIntentsByEnvironment ??
+                s.pairedTerminalTabCloseIntentsByEnvironment,
+              knownRuntimeHostIds(
+                s.runtimeEnvironmentCatalogHydrated
+                  ? s.runtimeEnvironments.map((environment) => environment.id)
+                  : null
+              )
+            ),
           automaticAgentResumeClaimsByTabId: {},
           sleepingAgentSessionsByPaneKey,
           pendingReconnectWorktreeIds,

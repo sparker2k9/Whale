@@ -2,14 +2,14 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { agentSessionSignInCommand } from './agent-session-setup-commands'
 
 const CLAUDE_ENV = [
   'CLAUDE_CONFIG_DIR',
-  'ORCA_CLAUDE_INJECTED_CONFIG_DIR',
-  'ORCA_CLAUDE_USER_CONFIG_DIR',
-  'ORCA_CLAUDE_PROFILE_POINTER'
+  'WHALE_CLAUDE_INJECTED_CONFIG_DIR',
+  'WHALE_CLAUDE_USER_CONFIG_DIR',
+  'WHALE_CLAUDE_PROFILE_POINTER'
 ]
 const INJECTED = 'C:\\Users\\a b (x86)\\injected&x'
 const USER = 'C:\\Users\\a b (x86)\\user&y'
@@ -18,7 +18,7 @@ const USER = 'C:\\Users\\a b (x86)\\user&y'
 describe.skipIf(process.platform !== 'win32')('Claude system sign-in in cmd.exe', () => {
   let root = ''
   beforeAll(async () => {
-    root = await mkdtemp(join(tmpdir(), 'orca-cmd-sign-in-'))
+    root = await mkdtemp(join(tmpdir(), 'whale-cmd-sign-in-'))
     await writeFile(join(root, 'claude.cmd'), '@set > "%~dp0login-env.txt"\r\n')
   })
   afterAll(() => rm(root, { recursive: true, force: true }))
@@ -52,29 +52,29 @@ describe.skipIf(process.platform !== 'win32')('Claude system sign-in in cmd.exe'
   }
 
   it('runs login when no profile is injected', async () => {
-    expect(await signIn({ ORCA_CLAUDE_PROFILE_POINTER: 'pointer' })).toEqual({})
+    expect(await signIn({ WHALE_CLAUDE_PROFILE_POINTER: 'pointer' })).toEqual({})
   })
 
   it('restores the saved user config dir', async () => {
     expect(
       await signIn({
         CLAUDE_CONFIG_DIR: INJECTED,
-        ORCA_CLAUDE_INJECTED_CONFIG_DIR: INJECTED,
-        ORCA_CLAUDE_USER_CONFIG_DIR: USER,
-        ORCA_CLAUDE_PROFILE_POINTER: 'pointer'
+        WHALE_CLAUDE_INJECTED_CONFIG_DIR: INJECTED,
+        WHALE_CLAUDE_USER_CONFIG_DIR: USER,
+        WHALE_CLAUDE_PROFILE_POINTER: 'pointer'
       })
-    ).toEqual({ CLAUDE_CONFIG_DIR: USER, ORCA_CLAUDE_USER_CONFIG_DIR: USER })
+    ).toEqual({ CLAUDE_CONFIG_DIR: USER, WHALE_CLAUDE_USER_CONFIG_DIR: USER })
   })
 
   it('clears the injected config dir when no user dir was saved', async () => {
     expect(
-      await signIn({ CLAUDE_CONFIG_DIR: INJECTED, ORCA_CLAUDE_INJECTED_CONFIG_DIR: INJECTED })
+      await signIn({ CLAUDE_CONFIG_DIR: INJECTED, WHALE_CLAUDE_INJECTED_CONFIG_DIR: INJECTED })
     ).toEqual({})
   })
 
   it('keeps a config dir the user changed after injection', async () => {
     expect(
-      await signIn({ CLAUDE_CONFIG_DIR: USER, ORCA_CLAUDE_INJECTED_CONFIG_DIR: INJECTED })
+      await signIn({ CLAUDE_CONFIG_DIR: USER, WHALE_CLAUDE_INJECTED_CONFIG_DIR: INJECTED })
     ).toEqual({ CLAUDE_CONFIG_DIR: USER })
   })
 })

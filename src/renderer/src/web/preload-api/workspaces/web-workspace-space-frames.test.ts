@@ -17,7 +17,7 @@ function sampleAnalysis(worktreeCount: number): WorkspaceSpaceAnalysis {
   const worktrees = Array.from({ length: worktreeCount }, (_, index) => ({
     worktreeId: `repo-1::/srv/repo/wt-${index}`,
     repoId: 'repo-1',
-    repoDisplayName: 'orca',
+    repoDisplayName: 'whale',
     repoPath: '/srv/repo',
     displayName: `wt-${index}`,
     path: `/srv/repo/wt-${index}`,
@@ -54,7 +54,7 @@ function sampleAnalysis(worktreeCount: number): WorkspaceSpaceAnalysis {
     repos: [
       {
         repoId: 'repo-1',
-        displayName: 'orca',
+        displayName: 'whale',
         path: '/srv/repo',
         isRemote: false,
         worktreeCount,

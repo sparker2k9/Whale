@@ -100,7 +100,7 @@ function makeDetectedWorktree(
 ): DetectedWorktree {
   return {
     ...makeWorktree(id, repoId, hostId),
-    ownership: 'orca-managed',
+    ownership: 'whale-managed',
     selectedCheckout: false,
     visible: true
   }

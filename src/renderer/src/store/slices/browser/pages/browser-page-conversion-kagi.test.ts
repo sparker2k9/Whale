@@ -15,7 +15,7 @@ import {
   drawTabsFromMain,
   type TabsDrawnFromMain
 } from '@/store/slices/tabs/tabs-drawn-from-main.test-fixture'
-import { ORCA_BROWSER_BLANK_URL } from '../../../../../../shared/browser/browser-blank-page'
+import { WHALE_BROWSER_BLANK_URL } from '../../../../../../shared/browser/browser-blank-page'
 import type {
   BrowserPage,
   BrowserPageDocLocation,
@@ -78,7 +78,7 @@ async function seedDocPreview(params: {
     id: params.pageId,
     workspaceId: params.workspaceId,
     worktreeId: params.worktreeId,
-    url: ORCA_BROWSER_BLANK_URL,
+    url: WHALE_BROWSER_BLANK_URL,
     title: 'report.html',
     loading: false,
     faviconUrl: null,
@@ -180,12 +180,12 @@ describe('convertBrowserPage Kagi private initial navigation', () => {
       pageId: 'doc-gen',
       filePath: '/docs/report.html'
     })
-    const generated = resolveBrowserAddressBarSubmission('orca preview search', {
+    const generated = resolveBrowserAddressBarSubmission('whale preview search', {
       allowFileUrls: false
     })
     expect(generated).toEqual({
       status: 'navigate',
-      url: 'https://kagi.com/search?token=tok-gen-1&q=orca+preview+search'
+      url: 'https://kagi.com/search?token=tok-gen-1&q=whale+preview+search'
     })
     if (generated.status !== 'navigate') {
       throw new Error('Expected navigate submission')
@@ -196,12 +196,12 @@ describe('convertBrowserPage Kagi private initial navigation', () => {
     await main!.settle()
     expect(convertedGenerated).not.toBeNull()
     queuedIdsToClean.push(convertedGenerated!.id)
-    expect(convertedGenerated!.url).toBe('https://kagi.com/search?q=orca+preview+search')
+    expect(convertedGenerated!.url).toBe('https://kagi.com/search?q=whale+preview+search')
     expect(takeKagiPrivateInitialNavigation(convertedGenerated!.id, convertedGenerated!.url)).toBe(
-      'https://kagi.com/search?token=tok-gen-1&q=orca+preview+search'
+      'https://kagi.com/search?token=tok-gen-1&q=whale+preview+search'
     )
     expect(takeKagiPrivateInitialNavigation(convertedGenerated!.id, convertedGenerated!.url)).toBe(
-      'https://kagi.com/search?q=orca+preview+search'
+      'https://kagi.com/search?q=whale+preview+search'
     )
     const serializedGen = buildBrowserSessionData(
       useAppStore.getState().browserTabsByWorktree,

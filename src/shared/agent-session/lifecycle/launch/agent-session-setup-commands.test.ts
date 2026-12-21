@@ -127,7 +127,7 @@ describe('sign-in honors the Command setting', () => {
   it.skipIf(process.platform === 'win32')(
     'sh, bash, zsh and fish run builtin-named, keyword-named, shadowed and home-relative programs',
     () => {
-      const root = mkdtempSync(join(tmpdir(), 'orca-sign-in-'))
+      const root = mkdtempSync(join(tmpdir(), 'whale-sign-in-'))
       try {
         const bin = join(root, 'my bin')
         mkdirSync(bin)
@@ -179,7 +179,7 @@ describe('sign-in honors the Command setting', () => {
   it.skipIf(process.platform === 'win32')(
     'POSIX sh runs quoted and builtin-named programs for Claude system sign-in',
     () => {
-      const root = mkdtempSync(join(tmpdir(), 'orca-sign-in-'))
+      const root = mkdtempSync(join(tmpdir(), 'whale-sign-in-'))
       try {
         const dir = join(root, `a b "q`)
         mkdirSync(dir)

@@ -115,7 +115,7 @@ const ANTIGRAVITY_PASTED_CHARS_PLACEHOLDER = /^\[Pasted text #\d+ (\d+) chars?\]
 const OPENCODE_PASTE_COLLAPSE_MIN_LINES = 3
 const OPENCODE_PASTE_COLLAPSE_OVER_CHARS = 150
 // dsh-tui 0.20 folds a paste of 6+ lines or 600+ chars into `▸ N lines・M chars・<first line>・hover
-// to peek` (zh `N 行・M 字`); String.raw keeps the orcad bundle ASCII.
+// to peek` (zh `N 行・M 字`); String.raw keeps the whaled bundle ASCII.
 const DSH_PASTE_FOLD_CHIP = new RegExp(
   String.raw`^\u25B8 (\d+) (?:lines|\u884C)\u30FB(\d+) (?:chars|\u5B57)\u30FB[^\n]*$`
 )

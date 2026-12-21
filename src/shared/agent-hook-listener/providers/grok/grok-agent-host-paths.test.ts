@@ -10,7 +10,7 @@ import {
 const tempDirs: string[] = []
 
 function makeTempDir(): string {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-grok-agent-host-'))
+  const dir = mkdtempSync(join(tmpdir(), 'whale-grok-agent-host-'))
   tempDirs.push(dir)
   return dir
 }
@@ -31,7 +31,7 @@ describe('grok-agent-host-paths', () => {
     const sessionId = 'd491888e-0acf-4a94-a97e-58bbbe73fdc6'
     const transcriptDir = join(
       projectsDir,
-      'Users-yohan-orca-workspaces-orca-ci-run',
+      'Users-yohan-whale-workspaces-whale-ci-run',
       'agent-transcripts',
       sessionId
     )

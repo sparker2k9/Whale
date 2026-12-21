@@ -1,4 +1,4 @@
-/** Desktop account routing for terminal agents on WSL orcad hosts without account services: four variables, absolute POSIX paths (the shell pointer may use ~/). Structured-session homes remain host-derived. */
+/** Desktop account routing for terminal agents on WSL whaled hosts without account services: four variables, absolute POSIX paths (the shell pointer may use ~/). Structured-session homes remain host-derived. */
 
 import * as z from 'zod'
 import { lazyZodSchema } from '../../schema/lazy-zod-schema'

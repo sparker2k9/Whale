@@ -438,7 +438,12 @@ it('updates an SSH-managed server over SSH, holds it for terminals, and sends Up
   list.mockResolvedValue([
     publicRuntimeEnvironment({
       id: HOST,
-      orcadDeployment: { sshTargetId: 'ssh-1', sshTargetGeneration: 1, localPort: 1, remotePort: 2 }
+      whaledDeployment: {
+        sshTargetId: 'ssh-1',
+        sshTargetGeneration: 1,
+        localPort: 1,
+        remotePort: 2
+      }
     })
   ])
   const response = createCompatibleRuntimeStatusResponse()
@@ -465,12 +470,12 @@ it('updates an SSH-managed server over SSH, holds it for terminals, and sends Up
   const update = vi.fn().mockResolvedValueOnce({
     outcome: 'deferred',
     candidateVersion: 'build-b',
-    code: 'orcad_update_terminals_running',
+    code: 'whaled_update_terminals_running',
     reason: 'terminals running',
     forceable: true,
     liveTerminals: 2
   })
-  Reflect.set(window.api.runtimeEnvironments, 'managedOrcad', { getStatus: managedStatus, update })
+  Reflect.set(window.api.runtimeEnvironments, 'managedWhaled', { getStatus: managedStatus, update })
 
   const check = (await state().refreshRemoteServerUpdates())!
   expect(managedStatus).toHaveBeenCalledWith({ selector: HOST, terminalCensus: false })

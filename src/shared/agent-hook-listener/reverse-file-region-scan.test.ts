@@ -12,7 +12,7 @@ afterEach(() => {
 })
 
 function writeFixture(contents: string): string {
-  const root = mkdtempSync(join(tmpdir(), 'orca-reverse-scan-'))
+  const root = mkdtempSync(join(tmpdir(), 'whale-reverse-scan-'))
   roots.push(root)
   const file = join(root, 'transcript.jsonl')
   writeFileSync(file, contents)
@@ -85,7 +85,7 @@ describe('scanFileRegionsBackwardAsync with a floor', () => {
 
 describe('scanFileRegionsBackwardAsync on a path that cannot be a transcript', () => {
   it('reports a directory as a failed scan instead of a silent empty one', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'orca-reverse-scan-'))
+    const root = mkdtempSync(join(tmpdir(), 'whale-reverse-scan-'))
     roots.push(root)
     const directory = join(root, 'transcript.jsonl')
     mkdirSync(directory)
@@ -107,7 +107,7 @@ describe('scanFileRegionsBackwardAsync on a path that cannot be a transcript', (
   it.skipIf(process.platform === 'win32')(
     'refuses to follow a symlinked transcript file',
     async () => {
-      const root = mkdtempSync(join(tmpdir(), 'orca-reverse-scan-'))
+      const root = mkdtempSync(join(tmpdir(), 'whale-reverse-scan-'))
       roots.push(root)
       const target = join(root, 'target.txt')
       writeFileSync(target, 'sensitive-line\n')

@@ -34,7 +34,7 @@ describe('createWorktree host ownership adoption', () => {
     vi.unstubAllGlobals()
   })
 
-  it('returns runtime:<envId> when remote orcad reports hostId local', async () => {
+  it('returns runtime:<envId> when remote whaled reports hostId local', async () => {
     stubRemoteCreate(
       makeWorktree({
         id: CHILD_ID,

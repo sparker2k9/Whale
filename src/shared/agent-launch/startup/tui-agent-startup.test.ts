@@ -116,7 +116,7 @@ describe('argv prompt separator (#48072)', () => {
     ['openclaude', "openclaude '--' '- [ ] fix the failing tests'"],
     ['command-code', "command-code --trust '--' '- [ ] fix the failing tests'"],
     ['cursor', "cursor-agent '--' '- [ ] fix the failing tests'"],
-    ['omp', "omp --config \"$ORCA_OMP_FRESH_CONFIG\" '--' '- [ ] fix the failing tests'"]
+    ['omp', "omp --config \"$WHALE_OMP_FRESH_CONFIG\" '--' '- [ ] fix the failing tests'"]
   ])('separates a dash-leading %s prompt', (agent, launchTail) => {
     const launch = buildAgentStartupPlan({
       agent,
@@ -355,7 +355,7 @@ describe('quoted executable override head (#62791)', () => {
       expect(script).toContain(`; & 'C:\\Program Files\\Hermes\\hermes.exe' 'chat'`)
       expect(
         launch('powershell', `${prefix}"C:\\Program Files\\omp\\omp.exe"`, 'omp')?.launchCommand
-      ).toContain('{ & "C:\\Program Files\\omp\\omp.exe" --config "$env:ORCA_OMP_FRESH_CONFIG" }')
+      ).toContain('{ & "C:\\Program Files\\omp\\omp.exe" --config "$env:WHALE_OMP_FRESH_CONFIG" }')
     }
   )
 })

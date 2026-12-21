@@ -129,7 +129,7 @@ export function createRemoveProjectBody(
           }
         }
 
-        get().clearOrcaHookTrustForRepo(
+        get().clearWhaleHookTrustForRepo(
           projectId,
           removeLocallyOnly || vmServerDestroyed || hostGone ? undefined : ownerHostId,
           { silent: true }

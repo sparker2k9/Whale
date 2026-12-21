@@ -189,7 +189,7 @@ export function getDefaultBrowserProfileForHost(
   return typeof profileId === 'string' ? profileId : null
 }
 
-const SYNCED_HOSTS_KEY = 'orca.browserDefaultProfileSyncedHosts'
+const SYNCED_HOSTS_KEY = 'whale.browserDefaultProfileSyncedHosts'
 let defaultProfileWrites: Promise<void> = Promise.resolve()
 let syncedDefaultProfileHosts: Set<ExecutionHostId> | null = null
 const defaultProfileEpochByHost = new Map<ExecutionHostId, number>()

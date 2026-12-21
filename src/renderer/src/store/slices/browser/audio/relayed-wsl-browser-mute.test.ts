@@ -30,12 +30,12 @@ import { runtimeCompatibilityChecks } from '@/runtime/rpc/compatibility/runtime-
 import { withRelayedHostedPageCapabilities } from '../../../../../../shared/browser/runtime/page-hosting-runtime-capabilities'
 import { BROWSER_AUDIO_MUTE_RUNTIME_CAPABILITY } from '../../../../../../shared/browser/runtime/browser-runtime-capabilities'
 
-// An orcad WSL host has no window or offscreen pages, so it never advertises page controls itself.
+// An whaled WSL host has no window or offscreen pages, so it never advertises page controls itself.
 const WSL_HOST_CAPABILITIES = ['session.tabs.v1']
 
 const RELAYED = toRelayedWslHostEnvironmentId({
   pairedEnvironmentId: '6847da7c-1d2e-4f50-9a61-0c3b5e7d8f90',
-  hostEnvironmentId: 'wsl:orca-qa-bots1'
+  hostEnvironmentId: 'wsl:whale-qa-bots1'
 })
 const WT = '03866b18-2c4e-4a8b-9f1d-6e5a7b3c2d10::/home/qa/src/projW'
 const TAB = 'tab-1'

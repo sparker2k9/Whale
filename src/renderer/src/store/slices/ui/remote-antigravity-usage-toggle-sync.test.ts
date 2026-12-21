@@ -118,7 +118,7 @@ describe('syncRemoteAntigravityUsageToggle', () => {
         environment('desktop-open'),
         environment('electron-serve-openable'),
         environment('wsl-1', {
-          orcadDeployment: {
+          whaledDeployment: {
             kind: 'wsl',
             distro: 'Ubuntu',
             localPort: 9999,
@@ -130,7 +130,7 @@ describe('syncRemoteAntigravityUsageToggle', () => {
         ['headless-1', verifiedStatus('headless-1', 'blocked', HEADLESS_RUNTIME_WINDOW_ID)],
         ['headless-2', verifiedStatus('headless-2', 'blocked', HEADLESS_RUNTIME_WINDOW_ID)],
         ['desktop-open', verifiedStatus('desktop-open', 'available', 1)],
-        // Electron `orca serve` publishes HEADLESS_RUNTIME_WINDOW_ID while its desktop window stays openable.
+        // Electron `whale serve` publishes HEADLESS_RUNTIME_WINDOW_ID while its desktop window stays openable.
         [
           'electron-serve-openable',
           verifiedStatus('electron-serve-openable', 'openable', HEADLESS_RUNTIME_WINDOW_ID)
@@ -194,7 +194,7 @@ describe('syncRemoteAntigravityUsageToggle', () => {
         environment('desktop-open'),
         environment('electron-serve-openable'),
         environment('wsl-1', {
-          orcadDeployment: {
+          whaledDeployment: {
             kind: 'wsl',
             distro: 'Ubuntu',
             localPort: 9999,

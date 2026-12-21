@@ -17,7 +17,7 @@ import { callEnvironmentEnvelope } from '../../runtime/client/web-runtime-calls'
 const WEB_MEDIA_PREVIEW_MAX_BYTES = 100 * 1024 * 1024
 const WEB_MEDIA_PREVIEW_URL_CACHE_LIMIT = 12
 
-/** Browsers have no orca-media scheme, so audio/video stream over files.readChunk into bounded Blob URLs. */
+/** Browsers have no whale-media scheme, so audio/video stream over files.readChunk into bounded Blob URLs. */
 export function createWebRuntimeFilePreviewGrant(): (args: RemoteFilePreviewAddress) => Promise<{
   content: string
   isBinary: true

@@ -38,7 +38,7 @@ function makeWorktree(
     isPinned: false,
     sortOrder: 0,
     lastActivityAt: 1,
-    ownership: 'orca-managed',
+    ownership: 'whale-managed',
     selectedCheckout: false,
     visible: true,
     ...(hostId ? { hostId } : {})

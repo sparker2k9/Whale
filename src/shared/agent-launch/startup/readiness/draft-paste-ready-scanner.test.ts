@@ -77,12 +77,12 @@ function createLegacySingleSignalScanner(signal: SingleSignal) {
           carryChars: Math.max(v.enter.length, v.exit.length) - 1,
           sawMarkerAnchor: false,
           postAnchorRecent: '',
-          anchorCarry: ''
+          anchWhalerry: ''
         }))
   const scanVariant = (state: (typeof states)[number], data: string): boolean => {
-    const carriedLength = state.anchorCarry.length
-    const window = state.anchorCarry + data
-    state.anchorCarry = window.slice(-state.carryChars)
+    const carriedLength = state.anchWhalerry.length
+    const window = state.anchWhalerry + data
+    state.anchWhalerry = window.slice(-state.carryChars)
     let cursor = 0
     let fired = false
     while (cursor < window.length) {

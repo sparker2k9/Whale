@@ -109,7 +109,7 @@ it('distinguishes a quota stop from a successful turn that mentions the same err
 })
 
 it('keeps the pane working when the coordinator parks on swarm_wait and drops swarm worker Stops', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-agy-swarm-'))
+  const dir = mkdtempSync(join(tmpdir(), 'whale-agy-swarm-'))
   try {
     const rootTranscript = join(dir, 'root.jsonl')
     const secondRootTranscript = join(dir, 'root-b.jsonl')
@@ -465,7 +465,7 @@ it('recovers subagentParent across restarts from a restored helper-held row or c
 })
 
 it('drops /btw side conversations via presence locks while admitting subagents, /new, /resume, and new processes', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'orca-agy-btw-'))
+  const dir = await mkdtemp(join(tmpdir(), 'whale-agy-btw-'))
   try {
     const presenceDir = join(dir, 'presence')
     await mkdir(presenceDir, { recursive: true })

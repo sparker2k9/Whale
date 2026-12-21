@@ -30,7 +30,7 @@ function makeDetectedWorktree(repoId: string, name: string, isMain = false): Det
     isPinned: false,
     sortOrder: 0,
     lastActivityAt: 1000,
-    ownership: 'orca-managed',
+    ownership: 'whale-managed',
     selectedCheckout: isMain,
     visible: true
   }

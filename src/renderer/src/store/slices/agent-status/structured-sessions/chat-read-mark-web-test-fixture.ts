@@ -1,7 +1,7 @@
 import { vi } from 'vitest'
 import { UI_STORAGE_KEY } from '@/web/preload-api/web-storage'
 import type { RuntimeMobileSessionAgentTab } from '../../../../../../shared/remote-runtime/session-graph/runtime-mobile-session-tab-contracts'
-import type { PersistedUIState } from '../../../../../../shared/orca-profiles/persisted-ui-state-types'
+import type { PersistedUIState } from '../../../../../../shared/whale-profiles/persisted-ui-state-types'
 import { createUIStore, makePersistedUI } from '../../ui/ui-slice-test-harness'
 import { AcceptedAgentStatuses } from '../status-ownership/accepted-agent-statuses'
 import { createWebChatReadMarkReceiptBatch } from './chat-read-mark-web-move'
@@ -27,7 +27,7 @@ export function browserChatMarks(initial: Partial<PersistedUIState>) {
     })
   }
   vi.stubGlobal('window', {
-    __ORCA_WEB_CLIENT__: true,
+    __WHALE_WEB_CLIENT__: true,
     api: { ui: { set: vi.fn().mockResolvedValue(undefined) } },
     localStorage
   })

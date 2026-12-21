@@ -87,7 +87,7 @@ function worktree(id: string, repoId: string, hostId: ExecutionHostId): Worktree
 function detected(id: string, repoId: string, hostId: ExecutionHostId): DetectedWorktree {
   return {
     ...worktree(id, repoId, hostId),
-    ownership: 'orca-managed',
+    ownership: 'whale-managed',
     selectedCheckout: false,
     visible: true
   }

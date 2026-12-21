@@ -2,7 +2,7 @@
 
 import * as z from 'zod'
 import { normalizeAgentSessionConversationName } from '../conversation-naming/agent-session-conversation-name'
-import { isOrcaSessionId, type OrcaSessionId } from '../identity/orca-session-address'
+import { isWhaleSessionId, type WhaleSessionId } from '../identity/whale-session-address'
 import type { OrchestrationPartyIdentity } from '../../orchestration/mailbox/orchestration-party-identity'
 import type { AgentType } from '../../agent-status/contracts/agent-status-types'
 import { AGENT_TYPE_MAX_LENGTH } from '../../agent-status/contracts/agent-status-field-normalization'
@@ -18,9 +18,9 @@ import { botItemOwnerSchema, type BotItemOwner } from '../../bots/bot-item-owner
 /** Resolve senders through the storing host's orchestration mailbox address (dispatch:<id> for federation), never a pane key. */
 export type AgentMessageSender = Readonly<{
   party: Omit<OrchestrationPartyIdentity, 'paneKey'>
-  /** What Orca called the sender when it wrote, kept for when it is gone; null when it had none. */
+  /** What Whale called the sender when it wrote, kept for when it is gone; null when it had none. */
   name: string | null
-  /** Its agent when Orca wrote, so the card keeps its icon once the agent is gone; absent when unknown. */
+  /** Its agent when Whale wrote, so the card keeps its icon once the agent is gone; absent when unknown. */
   agent?: AgentType
   relation?: 'worker' | 'coordinator' | 'none'
   /** Mail finishing a connector conversation's ask (a report from a worker its turn started, or another
@@ -30,9 +30,9 @@ export type AgentMessageSender = Readonly<{
   answerDeliveryId?: string
   /** `name` is the bot whose home the sender's chat is in; it outranks the chat's own live name. */
   bot?: true
-  /** The paired computer the mail came from, by the name it gave; absent for this Orca's own senders. */
+  /** The paired computer the mail came from, by the name it gave; absent for this Whale's own senders. */
   host?: string
-  /** That bot's avatar as its own Orca stores it, for a bot this Orca's catalog doesn't hold. */
+  /** That bot's avatar as its own Whale stores it, for a bot this Whale's catalog doesn't hold. */
   botAvatar?: string
   /** That bot's id on its own computer, for matching it in the viewer's multi-host bot catalog. */
   botId?: string
@@ -55,7 +55,7 @@ export type OrchestrationMailMessage = Readonly<{
   from: string
   /** Exact field ranges in the canonical text; avoids duplicating large messages in bounded frames. */
   content?: OrchestrationMailContent
-  /** Orca-authored item mail whose changes were all made by the owner; clears the outside-source
+  /** Whale-authored item mail whose changes were all made by the owner; clears the outside-source
    *  bot memory tag only when every message on the notice carries it. Host-written. */
   ownerSourced?: true
 }>
@@ -67,7 +67,7 @@ export type OrchestrationMailNotice = Readonly<{
   mailbox: string
   dispatchId: string | null
   messages: readonly OrchestrationMailMessage[]
-  /** Owning bot of Orca-authored item mail, distinct from transport `senders`. */
+  /** Owning bot of Whale-authored item mail, distinct from transport `senders`. */
   itemOwner?: BotItemOwner
 }>
 
@@ -79,7 +79,7 @@ export type OrchestrationTaskMessage = Readonly<{
   dispatchId: string
 }>
 
-/** What Orca delivers for other agents, one shape per message kind. */
+/** What Whale delivers for other agents, one shape per message kind. */
 export type OrchestrationAgentMessage = OrchestrationMailNotice | OrchestrationTaskMessage
 
 export type AgentMessageSource = Readonly<{
@@ -112,8 +112,8 @@ export function agentMessageSenderName(value: unknown): string | null {
   return normalizeAgentSessionConversationName(value)
 }
 
-const orcaSessionIdSchema = lazyZodSchema(() =>
-  z.custom<OrcaSessionId>((value) => typeof value === 'string' && isOrcaSessionId(value))
+const whaleSessionIdSchema = lazyZodSchema(() =>
+  z.custom<WhaleSessionId>((value) => typeof value === 'string' && isWhaleSessionId(value))
 )
 
 const contentRangeSchema = lazyZodSchema(() =>
@@ -159,7 +159,7 @@ const senderSchema = lazyZodSchema(() =>
     party: z.object({
       address: z.string().min(1),
       terminalHandle: z.string().nullable(),
-      orcaSessionId: orcaSessionIdSchema.nullable()
+      whaleSessionId: whaleSessionIdSchema.nullable()
     }),
     // Any bounded string: a kind a newer build knows still draws as its first letter.
     agent: salvagedOptional('agent', z.string().min(1).max(AGENT_TYPE_MAX_LENGTH)),

@@ -25,23 +25,23 @@ export const PARENT_AGENT_SESSION_STAMP_ENV_KEYS = [
   'CODEX_PERMISSION_PROFILE',
   'CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS',
   'CODEX_PLUGIN_METRICS_OUTPUT',
-  // Registered Core needs Codex Desktop's package identity, which no Orca-launched process has (#39272).
+  // Registered Core needs Codex Desktop's package identity, which no Whale-launched process has (#39272).
   'CODEX_WINDOWS_REGISTERED_CORE'
 ] as const
 
-// Host-owned integration tokens read by Orca itself; child agents, chats, and terminals should not inherit them.
-export const ORCA_HOST_CREDENTIAL_ENV_KEYS = [
-  'ORCA_AZURE_DEVOPS_TOKEN',
-  'ORCA_AZURE_DEVOPS_PAT',
-  'ORCA_AZURE_DEVOPS_ACCESS_TOKEN',
-  'ORCA_GITEA_TOKEN',
-  'ORCA_BITBUCKET_ACCESS_TOKEN',
-  'ORCA_BITBUCKET_API_TOKEN'
+// Host-owned integration tokens read by Whale itself; child agents, chats, and terminals should not inherit them.
+export const WHALE_HOST_CREDENTIAL_ENV_KEYS = [
+  'WHALE_AZURE_DEVOPS_TOKEN',
+  'WHALE_AZURE_DEVOPS_PAT',
+  'WHALE_AZURE_DEVOPS_ACCESS_TOKEN',
+  'WHALE_GITEA_TOKEN',
+  'WHALE_BITBUCKET_ACCESS_TOKEN',
+  'WHALE_BITBUCKET_API_TOKEN'
 ] as const
 
 const stampKeys = new Set<string>([
   ...PARENT_AGENT_SESSION_STAMP_ENV_KEYS,
-  ...ORCA_HOST_CREDENTIAL_ENV_KEYS
+  ...WHALE_HOST_CREDENTIAL_ENV_KEYS
 ])
 
 export function canonicalAgentSessionStampEnvKey(key: string, platform: NodeJS.Platform): string {
@@ -83,7 +83,7 @@ export function stripInheritedAgentSessionEnv(
   stripAutoAppliedWindowsCompatLayers(env, platform)
 }
 
-/** Orca's own environment as an independent child's base, without the agent session that launched Orca. */
+/** Whale's own environment as an independent child's base, without the agent session that launched Whale. */
 export function processEnvWithoutAgentSession(
   platform: NodeJS.Platform = process.platform
 ): NodeJS.ProcessEnv {

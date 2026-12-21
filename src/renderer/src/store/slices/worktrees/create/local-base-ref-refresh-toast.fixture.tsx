@@ -6,7 +6,7 @@ import type { LocalBaseRefRefreshResult } from '../../../../../../shared/worktre
 import { showLocalBaseRefRefreshToast } from './local-base-ref-refresh-toast'
 
 const LONG_PATH =
-  '/Users/someone/projects/very-long-organization-name/orca-monorepo-checkouts/main-worktree'
+  '/Users/someone/projects/very-long-organization-name/whale-monorepo-checkouts/main-worktree'
 const LONG_BRANCH = 'release/2026-11-hotfix-for-workspace-creation-local-base'
 
 const toastStyle = (width: number): React.CSSProperties & Record<`--${string}`, string> => ({

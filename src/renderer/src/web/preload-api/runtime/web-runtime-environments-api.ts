@@ -48,7 +48,7 @@ export function createRuntimeEnvironmentsApi(): PreloadApi['runtimeEnvironments'
     addFromPairingCode: async ({ name, pairingCode }) => {
       const offer = parseWebPairingInput(pairingCode)
       if (!offer) {
-        throw new Error('Invalid Orca pairing code.')
+        throw new Error('Invalid Whale pairing code.')
       }
       const previousEnvironment = webRuntimeState.activeEnvironment
       closeActiveRuntimeClients()
@@ -125,7 +125,7 @@ export function createRuntimeEnvironmentsApi(): PreloadApi['runtimeEnvironments'
           kind: 'host-unreachable',
           message: translate(
             'auto.web.webPreloadApi.remotePairingUnreachable',
-            'Cannot reach Orca at {{endpoint}}.',
+            'Cannot reach Whale at {{endpoint}}.',
             { endpoint: parsed.value.displayEndpoint }
           )
         }
@@ -151,7 +151,7 @@ export function createRuntimeEnvironmentsApi(): PreloadApi['runtimeEnvironments'
           kind: 'environment-save-failed',
           message: translate(
             'auto.web.webPreloadApi.remotePairingSaveFailed',
-            'Orca verified the host but could not save it. Check browser storage and try again.'
+            'Whale verified the host but could not save it. Check browser storage and try again.'
           )
         }
       }
@@ -214,7 +214,7 @@ export function createRuntimeEnvironmentsApi(): PreloadApi['runtimeEnvironments'
     prepareBrowserClientHostPlacement: async () => ({ kind: 'server' }),
     call: callWebRuntimeEnvironment,
     // Explicit undefined keeps the web fallback proxy from spoofing desktop-only sub-APIs.
-    managedOrcad: undefined,
+    managedWhaled: undefined,
     portForwards: undefined,
     wslHosts: undefined,
     ...createWebRuntimeSubscriptionApiControl(pendingSubscriptions),

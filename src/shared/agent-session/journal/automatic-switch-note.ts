@@ -1,4 +1,4 @@
-// Shared wording and identity for Orca's automatic-switch journal notes so main and renderer stay in sync.
+// Shared wording and identity for Whale's automatic-switch journal notes so main and renderer stay in sync.
 
 import { parseAgentJournalItemKey } from './agent-session-journal-item-key'
 import type { AgentJournalRenderItem } from './agent-session-journal-types'
@@ -18,14 +18,14 @@ export type AutomaticSwitchMove = { from?: string; to: string }
 
 const ONWARD_MOVED = /^(.+) isn't signed in\. Switched to (.+)\.$/
 
-/** The move an Orca automatic-switch note reports; its notes on why a chat stayed are not moves. */
+/** The move an Whale automatic-switch note reports; its notes on why a chat stayed are not moves. */
 export function readAutomaticSwitchMove(
   itemId: string | undefined,
   text: string
 ): AutomaticSwitchMove | null {
   const identity = itemId === undefined ? null : parseAgentJournalItemKey(itemId)
   if (
-    identity?.provider !== 'orca' ||
+    identity?.provider !== 'whale' ||
     !identity.clientMessageId.startsWith(AUTOMATIC_SWITCH_NOTE_PREFIX)
   ) {
     return null
@@ -48,7 +48,7 @@ export function automaticSwitchMovedTurnItemIds(
     }
     const identity = parseAgentJournalItemKey(item.itemId)
     if (
-      identity?.provider === 'orca' &&
+      identity?.provider === 'whale' &&
       identity.clientMessageId.startsWith(AUTOMATIC_SWITCH_NOTE_PREFIX)
     ) {
       moved.add(identity.clientMessageId.slice(AUTOMATIC_SWITCH_NOTE_PREFIX.length))
@@ -57,7 +57,7 @@ export function automaticSwitchMovedTurnItemIds(
   return moved
 }
 
-/** True when this chat's latest Orca automatic-switch note moved it to `accountLabel`. */
+/** True when this chat's latest Whale automatic-switch note moved it to `accountLabel`. */
 export function didLatestAutomaticSwitchMoveTo(
   items: readonly AgentJournalRenderItem[] | undefined,
   accountLabel: string | undefined
@@ -73,7 +73,7 @@ export function didLatestAutomaticSwitchMoveTo(
     }
     const identity = parseAgentJournalItemKey(item.itemId)
     if (
-      identity?.provider === 'orca' &&
+      identity?.provider === 'whale' &&
       identity.clientMessageId.startsWith(AUTOMATIC_SWITCH_NOTE_PREFIX)
     ) {
       return item.body.text === automaticSwitchMovedToSentence(label)

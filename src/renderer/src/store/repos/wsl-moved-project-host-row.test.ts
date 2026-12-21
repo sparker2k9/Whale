@@ -28,7 +28,7 @@ const LOCAL_KEY = `p2-local::${P2.path}`
 function wslEnvironment(id: string, distro: string) {
   return publicRuntimeEnvironment({
     id,
-    orcadDeployment: { kind: 'wsl', distro, localPort: 6768, remotePort: 6768 }
+    whaledDeployment: { kind: 'wsl', distro, localPort: 6768, remotePort: 6768 }
   })
 }
 

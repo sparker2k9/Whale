@@ -10,9 +10,9 @@ import {
 } from '../web-storage'
 
 /** Frozen on first read so later first-run writes cannot make a fresh browser look existing. */
-export const WEB_DEFAULTS_COHORT_STORAGE_KEY = 'orca.web.defaultsCohort.v1'
+export const WEB_DEFAULTS_COHORT_STORAGE_KEY = 'whale.web.defaultsCohort.v1'
 
-// The keybinding seeds record 'legacy' only when they found earlier Orca state; 'done' means fresh.
+// The keybinding seeds record 'legacy' only when they found earlier Whale state; 'done' means fresh.
 const SEARCH_SEED_STORAGE_KEYS = [SEARCH_DEFAULTS_STORAGE_KEY, NON_MAC_SEARCH_DEFAULTS_STORAGE_KEY]
 
 const EARLIER_STATE_STORAGE_KEYS = [
@@ -24,7 +24,7 @@ const EARLIER_STATE_STORAGE_KEYS = [
 ]
 
 /** The App rail rollout's own cohort: a browser that ran an earlier release (any v1 marker) keeps the rail off. */
-export const WEB_APP_RAIL_COHORT_STORAGE_KEY = 'orca.web.appRailDefaultsCohort.v1'
+export const WEB_APP_RAIL_COHORT_STORAGE_KEY = 'whale.web.appRailDefaultsCohort.v1'
 
 type WebCohorts = { existing: boolean; railExisting: boolean }
 

@@ -8,7 +8,7 @@ import type {
   SharedBotHostsState,
   SharedBotHostView
 } from '../../../../../shared/bots/shared-bot-hosts'
-import { getDefaultWorkspaceSession } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultWorkspaceSession } from '../../../../../shared/whale-profiles/constants'
 import type { KnownRuntimeEnvironment } from '../../../../../shared/remote-runtime/host-catalog/runtime-environments'
 
 const PAIRED = 'paired-server'

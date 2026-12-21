@@ -100,7 +100,7 @@ describe('purgeHydratedWorktrees', () => {
           worktrees: [
             {
               ...makeWorktree({ id: live, repoId: 'repoA', path: '/a/live', isMainWorktree: true }),
-              ownership: 'orca-managed',
+              ownership: 'whale-managed',
               selectedCheckout: false,
               visible: true
             }

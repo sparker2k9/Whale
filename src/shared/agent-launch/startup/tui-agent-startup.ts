@@ -47,9 +47,9 @@ type AgentStartupPlanArgs = {
   agentEnv?: Record<string, string> | null
   sessionOptions?: Record<string, SessionOptionValue>
   sessionOptionsOverrideAgentArgs?: boolean
-  /** Remote Linux deploys orca, so skip the local-only orca-ide rename. */
+  /** Remote Linux deploys whale, so skip the local-only whale-ide rename. */
   isRemote?: boolean
-  /** Orca types into this launch after start, so a startup update prompt would take that input. */
+  /** Whale types into this launch after start, so a startup update prompt would take that input. */
   suppressStartupUpdatePrompt?: boolean
 }
 
@@ -166,7 +166,7 @@ function planAgentStartup(args: AgentStartupPlanArgs): AgentStartupPlan | null {
     }
     return {
       agent,
-      // Hermes chat --query owns readiness/submission; Orca only bounds and quotes its native invocation.
+      // Hermes chat --query owns readiness/submission; Whale only bounds and quotes its native invocation.
       launchCommand: queryPlan.command,
       expectedProcess: config.expectedProcess,
       followupPrompt: null,

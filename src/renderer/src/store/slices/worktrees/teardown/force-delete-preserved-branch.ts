@@ -63,7 +63,7 @@ export function createForceDeletePreservedBranch(
           notPendingMessage(branchName)
         )
       }
-      // Ambiguous routes could delete another host’s branch. Localize this toast; keep the earlier main-mirroring throw verbatim (orca-runtime.ts, ipc/worktrees.ts).
+      // Ambiguous routes could delete another host’s branch. Localize this toast; keep the earlier main-mirroring throw verbatim (whale-runtime.ts, ipc/worktrees.ts).
       if (!retainedTarget && matchingRetainedTargets.length > 1) {
         throw new PreservedBranchRendererRefusal(
           'host_multiple_pending',

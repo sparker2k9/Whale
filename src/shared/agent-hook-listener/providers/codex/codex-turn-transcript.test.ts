@@ -23,7 +23,7 @@ afterEach(() => {
 })
 
 function writeRollout(lines: readonly unknown[]): string {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-codex-rollout-'))
+  const dir = mkdtempSync(join(tmpdir(), 'whale-codex-rollout-'))
   dirs.push(dir)
   const file = join(dir, 'rollout-2026-12-08T18-00-00-019b-test.jsonl')
   writeFileSync(file, `${lines.map((line) => JSON.stringify(line)).join('\n')}\n`, 'utf8')

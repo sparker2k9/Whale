@@ -7,7 +7,7 @@ function desktopOnlyExtensionsResult(): { ok: false; error: string } {
     ok: false,
     error: translate(
       'settings.browser.extensions.desktopOnly',
-      'Browser extensions run only in the Orca desktop app.'
+      'Browser extensions run only in the Whale desktop app.'
     )
   }
 }
@@ -55,7 +55,7 @@ export function createBrowserApi(): NonNullable<Partial<PreloadApi>['browser']> 
     onNavigationUpdate: () => noopUnsubscribe,
     onActivateView: () => noopUnsubscribe,
     onPaneFocus: () => noopUnsubscribe,
-    onOpenLinkInOrcaTab: () => noopUnsubscribe,
+    onOpenLinkInWhaleTab: () => noopUnsubscribe,
     cancelDownload: () => Promise.resolve(false),
     copyServerDownload: () =>
       Promise.reject(new Error('Saving a server download is unavailable in paired web clients.')),

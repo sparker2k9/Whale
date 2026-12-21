@@ -1,4 +1,4 @@
-/** Desktop-selected accounts are pushed to owned WSL orcad hosts without account services (D10).
+/** Desktop-selected accounts are pushed to owned WSL whaled hosts without account services (D10).
  * Host-originated CLI/orchestration/automation/chat/generation/bare launches use the same per-distro account environment as desktop-originated launches. */
 import { z } from 'zod'
 import { AgentLaunchAccountEnv } from './agent-launch-account-env'
@@ -33,7 +33,7 @@ export function hostAccountLaunchEnvFor(
 export const ACCOUNTS_MANAGED_BY_DESKTOP_ERROR_CODE = 'accounts_managed_by_desktop'
 
 const HOST_ACCOUNTS_MANAGED_BY_DESKTOP_PREFIX =
-  'Accounts for this WSL host are managed in the Orca desktop app'
+  'Accounts for this WSL host are managed in the Whale desktop app'
 
 export function hostAccountsManagedByDesktopMessage(wslDistro: string): string {
   return `${HOST_ACCOUNTS_MANAGED_BY_DESKTOP_PREFIX}: Settings → AI Provider Accounts, with the ${wslDistro} (WSL) host selected.`

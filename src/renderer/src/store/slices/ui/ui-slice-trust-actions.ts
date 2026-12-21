@@ -1,48 +1,48 @@
 import { findLastVisitedLiveWorkspaceId } from './workspace-navigation-history'
 import type { UISlice, UISliceGet, UISliceSet } from './ui-slice-contract'
 import { getSetupScriptPromptDismissalKey } from '../../../runtime/repo-hooks/setup-script-prompt'
-import { syncPairedHostOrcaHookTrustMutation } from '../../../runtime/repo-hooks/remote-orca-hook-trust'
+import { syncPairedHostWhaleHookTrustMutation } from '../../../runtime/repo-hooks/remote-whale-hook-trust'
 import {
-  withOrcaHookRepoAlwaysTrusted,
-  withOrcaHookScriptConfirmed
-} from '../../../../../shared/workspace-setup/hooks/orca-hook-trust-entries'
+  withWhaleHookRepoAlwaysTrusted,
+  withWhaleHookScriptConfirmed
+} from '../../../../../shared/workspace-setup/hooks/whale-hook-trust-entries'
 
 export function createUiTrustActions(set: UISliceSet, get: UISliceGet): Partial<UISlice> {
   return {
-    trustedOrcaHooks: {},
-    markOrcaHookScriptConfirmed: (repoId, kind, contentHash, hostId) => {
+    trustedWhaleHooks: {},
+    markWhaleHookScriptConfirmed: (repoId, kind, contentHash, hostId) => {
       set((s) => {
-        const next = withOrcaHookScriptConfirmed(s.trustedOrcaHooks, repoId, kind, contentHash)
-        if (next === s.trustedOrcaHooks) {
+        const next = withWhaleHookScriptConfirmed(s.trustedWhaleHooks, repoId, kind, contentHash)
+        if (next === s.trustedWhaleHooks) {
           return s
         }
-        window.api.ui.set({ trustedOrcaHooks: next }).catch(console.error)
-        return { trustedOrcaHooks: next }
+        window.api.ui.set({ trustedWhaleHooks: next }).catch(console.error)
+        return { trustedWhaleHooks: next }
       })
-      syncPairedHostOrcaHookTrustMutation(hostId, { action: 'confirm', repoId, kind, contentHash })
+      syncPairedHostWhaleHookTrustMutation(hostId, { action: 'confirm', repoId, kind, contentHash })
     },
-    markOrcaHookRepoAlwaysTrusted: (repoId, hostId) => {
+    markWhaleHookRepoAlwaysTrusted: (repoId, hostId) => {
       set((s) => {
-        const next = withOrcaHookRepoAlwaysTrusted(s.trustedOrcaHooks, repoId)
-        if (next === s.trustedOrcaHooks) {
+        const next = withWhaleHookRepoAlwaysTrusted(s.trustedWhaleHooks, repoId)
+        if (next === s.trustedWhaleHooks) {
           return s
         }
-        window.api.ui.set({ trustedOrcaHooks: next }).catch(console.error)
-        return { trustedOrcaHooks: next }
+        window.api.ui.set({ trustedWhaleHooks: next }).catch(console.error)
+        return { trustedWhaleHooks: next }
       })
-      syncPairedHostOrcaHookTrustMutation(hostId, { action: 'alwaysTrust', repoId })
+      syncPairedHostWhaleHookTrustMutation(hostId, { action: 'alwaysTrust', repoId })
     },
-    clearOrcaHookTrustForRepo: (repoId, hostId, options) => {
+    clearWhaleHookTrustForRepo: (repoId, hostId, options) => {
       set((s) => {
-        if (!(repoId in s.trustedOrcaHooks)) {
+        if (!(repoId in s.trustedWhaleHooks)) {
           return s
         }
-        const next = { ...s.trustedOrcaHooks }
+        const next = { ...s.trustedWhaleHooks }
         delete next[repoId]
-        window.api.ui.set({ trustedOrcaHooks: next }).catch(console.error)
-        return { trustedOrcaHooks: next }
+        window.api.ui.set({ trustedWhaleHooks: next }).catch(console.error)
+        return { trustedWhaleHooks: next }
       })
-      syncPairedHostOrcaHookTrustMutation(hostId, { action: 'clear', repoId }, options)
+      syncPairedHostWhaleHookTrustMutation(hostId, { action: 'clear', repoId }, options)
     },
     setupScriptPromptDismissedRepoIds: [],
     dismissSetupScriptPrompt: (repoHostIdentity) =>
