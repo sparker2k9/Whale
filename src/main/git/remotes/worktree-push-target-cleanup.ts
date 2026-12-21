@@ -179,15 +179,15 @@ function isBranchConfigSeparator(code: number): boolean {
   return code === 32 || (code >= 9 && code <= 13)
 }
 
-// Deferred materialization may omit store flags; read the repo-local Orca-created marker too.
-async function remoteHasOrcaProvenance(
+// Deferred materialization may omit store flags; read the repo-local Whale-created marker too.
+async function remoteHasWhaleProvenance(
   execGit: GitRemoteExec,
   repoPath: string,
   remoteName: string
 ): Promise<boolean> {
   try {
     const { stdout } = await execGit(
-      ['config', '--get', `remote.${remoteName}.orca-created`],
+      ['config', '--get', `remote.${remoteName}.whale-created`],
       repoPath
     )
     return stdout.trim() === 'true'
@@ -208,7 +208,7 @@ export async function cleanupUnusedWorktreePushTargetRemoteWithExec(
   }
   if (
     !target.remoteCreated &&
-    !(await remoteHasOrcaProvenance(execGit, repoPath, target.remoteName))
+    !(await remoteHasWhaleProvenance(execGit, repoPath, target.remoteName))
   ) {
     return
   }

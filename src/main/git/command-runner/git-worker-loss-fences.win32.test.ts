@@ -21,7 +21,7 @@ import { trackGitOperationWriters } from './git-writer-lifetime'
 it.skipIf(process.platform !== 'win32')(
   'releases Git write, fetch, maintenance, and removal fences after the worker exits before its PID reply',
   async () => {
-    const cwd = await mkdtemp(join(tmpdir(), 'orca-git-lost-launch-'))
+    const cwd = await mkdtemp(join(tmpdir(), 'whale-git-lost-launch-'))
     try {
       await mkdir(join(cwd, '.git'))
       vi.spyOn(workerProcesses, 'whenSpawnWorkerReady').mockResolvedValue(true)
@@ -59,7 +59,7 @@ it.skipIf(process.platform !== 'win32')(
             ),
           lifetime.waitForWriters
         )
-        await expect(run).rejects.toMatchObject({ code: 'ERR_ORCA_WORKER_CHILD_ABANDONED' })
+        await expect(run).rejects.toMatchObject({ code: 'ERR_WHALE_WORKER_CHILD_ABANDONED' })
         expect(lifetime.waitForWriters?.()).toBeNull()
 
         const signal = AbortSignal.timeout(2_000)

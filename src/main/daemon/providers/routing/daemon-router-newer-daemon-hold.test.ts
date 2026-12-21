@@ -24,12 +24,12 @@ describe('attach-only lookups while a newer daemon may run the session', () => {
     for (const dir of dirs.splice(0)) {
       rmSync(dir, { recursive: true, force: true })
     }
-    await discoverNewerProtocolHolds(join(tmpdir(), 'orca-no-such-runtime-dir'))
+    await discoverNewerProtocolHolds(join(tmpdir(), 'whale-no-such-runtime-dir'))
   })
 
   // A newer generation whose pid record is torn but whose endpoint answers cannot be ruled out.
   async function holdForNewerDaemon(): Promise<string> {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-newer-hold-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-newer-hold-'))
     dirs.push(dir)
     writeFileSync(getDaemonPidPath(dir, NEWER), 'torn')
     endpoint = createServer(() => {})

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest'
-import type { ProcessResult, ProcessSpec } from '@orca/process-host/process-spec'
+import type { ProcessResult, ProcessSpec } from '@whale/process-host/process-spec'
 
 const { getAppInfo, runProcess, openPathWithSystemDefault } = vi.hoisted(() => ({
   getAppInfo: vi.fn(),
@@ -8,7 +8,7 @@ const { getAppInfo, runProcess, openPathWithSystemDefault } = vi.hoisted(() => (
 }))
 
 vi.mock('electron', () => ({ app: { getApplicationInfoForProtocol: getAppInfo } }))
-vi.mock('@orca/process-host', () => ({ runProcess }))
+vi.mock('@whale/process-host', () => ({ runProcess }))
 vi.mock('../system-default-open-path', () => ({ openPathWithSystemDefault }))
 
 import { openPathInDefaultApp } from './default-app-location-open'

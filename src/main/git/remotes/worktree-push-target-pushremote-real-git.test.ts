@@ -35,15 +35,15 @@ function createRealGitRepo(prefix: string): {
 }
 
 it('treats a remote that only a branch pushRemote points to as still in use', async () => {
-  const { repoPath, git, execGit } = createRealGitRepo('orca-pushremote-')
-  git('remote', 'add', 'pr-alice', 'https://github.com/alice/orca.git')
+  const { repoPath, git, execGit } = createRealGitRepo('whale-pushremote-')
+  git('remote', 'add', 'pr-alice', 'https://github.com/alice/whale.git')
   // Git prints this key back lowercased: `branch.alice-fix.pushremote pr-alice`.
   git('config', 'branch.alice-fix.pushRemote', 'pr-alice')
 
   await expect(
     hasBranchConfigUsingRemote(execGit, repoPath, {
       remoteName: 'pr-alice',
-      remoteUrl: 'https://github.com/alice/orca.git'
+      remoteUrl: 'https://github.com/alice/whale.git'
     })
   ).resolves.toBe(true)
 
@@ -59,27 +59,27 @@ it('treats a remote that only a branch pushRemote points to as still in use', as
 })
 
 it('counts a preserved branch that shares a tag name as existing', async () => {
-  const { repoPath, git, execGit } = createRealGitRepo('orca-branch-tag-')
+  const { repoPath, git, execGit } = createRealGitRepo('whale-branch-tag-')
   git('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '--allow-empty', '-qm', 'init')
   git('branch', 'release-2.0')
   git('tag', 'release-2.0')
-  git('remote', 'add', 'pr-alice', 'https://github.com/alice/orca.git')
+  git('remote', 'add', 'pr-alice', 'https://github.com/alice/whale.git')
   git('config', 'branch.release-2.0.remote', 'pr-alice')
 
   await expect(
     hasBranchConfigUsingRemote(
       execGit,
       repoPath,
-      { remoteName: 'pr-alice', remoteUrl: 'https://github.com/alice/orca.git' },
+      { remoteName: 'pr-alice', remoteUrl: 'https://github.com/alice/whale.git' },
       { requireExistingBranch: true }
     )
   ).resolves.toBe(true)
 })
 
 it('skips upstream when the PR branch has no tracking ref and sets it when it does', async () => {
-  const { repoPath, git, execGit } = createRealGitRepo('orca-pr-head-')
+  const { repoPath, git, execGit } = createRealGitRepo('whale-pr-head-')
   git('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '--allow-empty', '-qm', 'init')
-  git('remote', 'add', 'origin', 'https://github.com/alice/orca.git')
+  git('remote', 'add', 'origin', 'https://github.com/alice/whale.git')
   git('branch', 'topic-2')
   const target = { remoteName: 'origin', branchName: 'topic' }
   const configure = () =>

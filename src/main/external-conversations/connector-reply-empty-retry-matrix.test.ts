@@ -150,7 +150,7 @@ describe('an empty turn is asked once more, from its live end only', () => {
       { ...attachment, role: 'user' as const },
       {
         ...attachment,
-        blocks: [{ type: 'text' as const, text: '::orca-visual{file="chart.html"}' }]
+        blocks: [{ type: 'text' as const, text: '::whale-visual{file="chart.html"}' }]
       }
     ]
     const saved = codexImageItemBody({ ...generation, savedPath: path })

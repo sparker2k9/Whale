@@ -70,7 +70,7 @@ describe('provider relay pending requests while prompting', () => {
       type: 'extension_ui_request',
       id: 'dec-1',
       method: 'setStatus',
-      statusKey: 'orca-subagents',
+      statusKey: 'whale-subagents',
       statusText: 'running'
     })
     const agentEndLine = JSON.stringify({

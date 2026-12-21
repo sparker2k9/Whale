@@ -8,7 +8,7 @@ describe('WSL ready-marker request in the daemon launch plan', () => {
   beforeEach(() => {
     vi.spyOn(process, 'platform', 'get').mockReturnValue('win32')
     vi.stubEnv('WSLENV', '')
-    vi.stubEnv('ORCA_SHELL_FEATURES', undefined)
+    vi.stubEnv('WHALE_SHELL_FEATURES', undefined)
   })
 
   afterEach(() => {
@@ -35,18 +35,18 @@ describe('WSL ready-marker request in the daemon launch plan', () => {
       command: 'claude'
     })
     expect(shellPath).toBe('wsl.exe')
-    expect(env.ORCA_SHELL_FEATURES).toBe('ready')
-    expect(wslenvEntries(env)).toContain('ORCA_SHELL_FEATURES/u')
+    expect(env.WHALE_SHELL_FEATURES).toBe('ready')
+    expect(wslenvEntries(env)).toContain('WHALE_SHELL_FEATURES/u')
   })
 
   it('leaves a plain WSL pane without the request, even if one was inherited', () => {
     const { shellPath, env } = launch({
       cwd: '\\\\wsl.localhost\\Ubuntu\\home\\user\\repo',
-      env: { ORCA_SHELL_FEATURES: 'ready' }
+      env: { WHALE_SHELL_FEATURES: 'ready' }
     })
     expect(shellPath).toBe('wsl.exe')
-    expect(env.ORCA_SHELL_FEATURES).toBeUndefined()
-    expect(wslenvEntries(env).some((entry) => entry.startsWith('ORCA_SHELL_FEATURES'))).toBe(false)
+    expect(env.WHALE_SHELL_FEATURES).toBeUndefined()
+    expect(wslenvEntries(env).some((entry) => entry.startsWith('WHALE_SHELL_FEATURES'))).toBe(false)
   })
 
   it.each(['cmd.exe', 'pwsh.exe', 'C:\\Program Files\\Git\\bin\\bash.exe'])(
@@ -54,8 +54,8 @@ describe('WSL ready-marker request in the daemon launch plan', () => {
     (shellOverride) => {
       const { shellPath, env } = launch({ cwd: 'C:\\work', shellOverride, command: 'claude' })
       expect(shellPath.toLowerCase()).not.toContain('wsl')
-      expect(env.ORCA_SHELL_FEATURES).toBeUndefined()
-      expect(wslenvEntries(env).some((entry) => entry.startsWith('ORCA_SHELL_FEATURES'))).toBe(
+      expect(env.WHALE_SHELL_FEATURES).toBeUndefined()
+      expect(wslenvEntries(env).some((entry) => entry.startsWith('WHALE_SHELL_FEATURES'))).toBe(
         false
       )
     }

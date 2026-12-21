@@ -26,7 +26,7 @@ function makeTempDir(prefix: string): string {
 }
 
 async function createBusSocketDir(): Promise<string> {
-  const dir = makeTempDir('orca-bus-dir-')
+  const dir = makeTempDir('whale-bus-dir-')
   const server = createServer()
   await new Promise<void>((resolve, reject) => {
     server.once('error', reject)
@@ -79,7 +79,7 @@ describe('Linux durable daemon scope TasksMax invariants', () => {
       'org.freedesktop.systemd1.Manager',
       'StartTransientUnit',
       'ssa(sv)a(sa(sv))',
-      'orca-daemon-nonce-1.scope',
+      'whale-daemon-nonce-1.scope',
       'fail',
       '2',
       'PIDs',
@@ -93,15 +93,17 @@ describe('Linux durable daemon scope TasksMax invariants', () => {
     ])
   })
 
-  it('detects capped adopted orca-daemon scopes on cgroup v2, v1, and hybrid layouts', async () => {
-    const root = makeTempDir('orca-cgroup-parse-')
+  it('detects capped adopted whale-daemon scopes on cgroup v2, v1, and hybrid layouts', async () => {
+    const root = makeTempDir('whale-cgroup-parse-')
     const procRoot = join(root, 'proc')
     const cgroupRoot = join(root, 'cgroup')
-    const v2ScopeRel = 'user.slice/user-1000.slice/user@1000.service/app.slice/orca-daemon-v2.scope'
-    const v1ScopeRel = 'user.slice/user-1000.slice/user@1000.service/app.slice/orca-daemon-v1.scope'
+    const v2ScopeRel =
+      'user.slice/user-1000.slice/user@1000.service/app.slice/whale-daemon-v2.scope'
+    const v1ScopeRel =
+      'user.slice/user-1000.slice/user@1000.service/app.slice/whale-daemon-v1.scope'
     const hybridRel =
-      'user.slice/user-1000.slice/user@1000.service/app.slice/orca-daemon-hybrid.scope'
-    const legacyRel = 'user.slice/user-1000.slice/user@1000.service/app.slice/app-orca-123.scope'
+      'user.slice/user-1000.slice/user@1000.service/app.slice/whale-daemon-hybrid.scope'
+    const legacyRel = 'user.slice/user-1000.slice/user@1000.service/app.slice/app-whale-123.scope'
 
     mkdirSync(join(procRoot, '4242'), { recursive: true })
     writeFileSync(join(procRoot, '4242', 'cgroup'), `0::/${v2ScopeRel}\n`)
@@ -132,13 +134,13 @@ describe('Linux durable daemon scope TasksMax invariants', () => {
     writeFileSync(join(cgroupRoot, legacyRel, 'pids.max'), '977\n')
 
     await expect(readCappedDurableDaemonScopeUnit(4242, procRoot, cgroupRoot)).resolves.toBe(
-      'orca-daemon-v2.scope'
+      'whale-daemon-v2.scope'
     )
     await expect(readCappedDurableDaemonScopeUnit(4243, procRoot, cgroupRoot)).resolves.toBe(
-      'orca-daemon-v1.scope'
+      'whale-daemon-v1.scope'
     )
     await expect(readCappedDurableDaemonScopeUnit(4244, procRoot, cgroupRoot)).resolves.toBe(
-      'orca-daemon-hybrid.scope'
+      'whale-daemon-hybrid.scope'
     )
     await expect(readCappedDurableDaemonScopeUnit(4343, procRoot, cgroupRoot)).resolves.toBeNull()
 
@@ -153,11 +155,11 @@ describe('Linux durable daemon scope TasksMax invariants', () => {
   it.skipIf(process.platform === 'win32')(
     'lifts TasksMax=infinity live asynchronously via busctl with clamped recovery timeout',
     async () => {
-      const root = makeTempDir('orca-cgroup-live-')
+      const root = makeTempDir('whale-cgroup-live-')
       const procRoot = join(root, 'proc')
       const cgroupRoot = join(root, 'cgroup')
       const scopeRel =
-        'user.slice/user-1000.slice/user@1000.service/app.slice/orca-daemon-abc.scope'
+        'user.slice/user-1000.slice/user@1000.service/app.slice/whale-daemon-abc.scope'
 
       mkdirSync(join(procRoot, '4242'), { recursive: true })
       writeFileSync(join(procRoot, '4242', 'cgroup'), `0::/${scopeRel}\n`)
@@ -165,7 +167,7 @@ describe('Linux durable daemon scope TasksMax invariants', () => {
       writeFileSync(join(cgroupRoot, scopeRel, 'pids.max'), '977\n')
 
       const busDir = await createBusSocketDir()
-      const bootDir = makeTempDir('orca-systemd-boot-')
+      const bootDir = makeTempDir('whale-systemd-boot-')
       const runRelax = vi.fn<AsyncScopeCommandRunner>(async () => ({ code: 0, timedOut: false }))
 
       vi.useFakeTimers()
@@ -188,7 +190,7 @@ describe('Linux durable daemon scope TasksMax invariants', () => {
       expect(passedTimeoutMs).toBe(1_250)
       expect(command).toEqual(
         buildDaemonScopeTasksMaxRelaxCommand(
-          'orca-daemon-abc.scope',
+          'whale-daemon-abc.scope',
           { DBUS_SESSION_BUS_ADDRESS: 'disabled:' },
           busDir
         )
@@ -203,7 +205,7 @@ describe('Linux durable daemon scope TasksMax invariants', () => {
         'org.freedesktop.systemd1.Manager',
         'SetUnitProperties',
         'sba(sv)',
-        'orca-daemon-abc.scope',
+        'whale-daemon-abc.scope',
         'true',
         '1',
         'TasksMax',
@@ -245,7 +247,7 @@ describe('Linux durable daemon scope TasksMax invariants', () => {
           canonicalRuntimeDir: busDir,
           systemdBootPath: bootDir,
           deadlineMs: 1_005_000,
-          readCappedScope: async () => 'orca-daemon-abc.scope',
+          readCappedScope: async () => 'whale-daemon-abc.scope',
           runRelax
         })
       ).resolves.toBe(false)

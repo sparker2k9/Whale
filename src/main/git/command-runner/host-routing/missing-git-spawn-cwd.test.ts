@@ -10,7 +10,7 @@ import { runUnlessGitCwdKnownMissing } from './missing-git-spawn-cwd'
 const execFileAsync = promisify(execFile)
 
 async function deletedFolder(): Promise<string> {
-  const folder = await mkdtemp(join(tmpdir(), 'orca-missing-git-cwd-'))
+  const folder = await mkdtemp(join(tmpdir(), 'whale-missing-git-cwd-'))
   await rm(folder, { recursive: true, force: true })
   return folder
 }

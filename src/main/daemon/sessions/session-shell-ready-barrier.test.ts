@@ -62,7 +62,7 @@ describe('SessionShellReadyBarrier typeahead clear invariants', () => {
 
   it('clears unsubmitted typeahead on ready, but not after a submitted line (e.g. answered rc question)', () => {
     vi.useFakeTimers()
-    const readyMarker = '\x1b]777;orca-shell-ready\x07'
+    const readyMarker = '\x1b]777;whale-shell-ready\x07'
 
     // Answered rc-file prompt ("y" + Enter): no Ctrl-U when shell reaches ready.
     const answered = createBarrier(5_000)

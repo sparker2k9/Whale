@@ -2,8 +2,8 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { isOrcaSessionId } from '../../shared/agent-session/identity/orca-session-address'
-import { testOrcaSessionId } from '../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { isWhaleSessionId } from '../../shared/agent-session/identity/whale-session-address'
+import { testWhaleSessionId } from '../../shared/agent-session/identity/whale-session-address-test-fixture'
 import { agentJournalSubmissionKey } from '../../shared/agent-session/journal/agent-session-journal-item-key'
 import type {
   AgentJournalMessageItem,
@@ -70,11 +70,11 @@ import { LocalTurnReplyQueue } from './local-turn-reply-queue'
 
 vi.mock('../imessage/imessage-switch', () => ({ requireIMessageHost: () => {} }))
 
-const SECRET_STORE_SLOT = Symbol.for('orca.host.secretStore')
+const SECRET_STORE_SLOT = Symbol.for('whale.host.secretStore')
 const BASE_NOW = 1_700_000_000_000
 const FOLDER_ID = 'folder-scout'
 const WORKTREE_ID = folderWorkspaceKey(FOLDER_ID)
-const HOME_CHAT_ID = testOrcaSessionId('00000000')
+const HOME_CHAT_ID = testWhaleSessionId('00000000')
 const LARK_APP_ID = 'cli_a1b2c3d4e5f69901'
 const TG_BOT_ID = '810101'
 const TG_TOKEN = `${TG_BOT_ID}:TEST_ONLY_own_dm_chats_${'a'.repeat(16)}`
@@ -85,7 +85,7 @@ const scoutBot = (members: Bot['members'] = []) =>
 type CompletionListener = Parameters<ConversationChat['subscribeTurnCompletions']>[0]
 
 function createRealSeamHarness(bot: Bot, onFilled: () => void) {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-local-dm-'))
+  const dir = mkdtempSync(join(tmpdir(), 'whale-local-dm-'))
   const journalPath = join(dir, 'journal.db')
   const openJournalDb = () => {
     const db = new Database(journalPath)
@@ -265,7 +265,7 @@ function createRealSeamHarness(bot: Bot, onFilled: () => void) {
     bots: { enabled: () => true, list: () => [bot] },
     ensureChat: async () => HOME_CHAT_ID,
     startSession: async () => {
-      const id = testOrcaSessionId(String(nextChatSeq++).padStart(8, '0'))
+      const id = testWhaleSessionId(String(nextChatSeq++).padStart(8, '0'))
       ensureSession(id)
       return id
     },
@@ -343,21 +343,21 @@ function createRealSeamHarness(bot: Bot, onFilled: () => void) {
     completeTurn(id, agentJournalSubmissionKey(ensureSession(id).lastMessageId!), text)
 
   const runWorkerReportTurn = (sessionId: string, reportText: string) => {
-    if (!isOrcaSessionId(sessionId)) {
-      throw new Error(`Expected OrcaSessionId, got ${sessionId}`)
+    if (!isWhaleSessionId(sessionId)) {
+      throw new Error(`Expected WhaleSessionId, got ${sessionId}`)
     }
     const workerHandle = `worker_${String(nextTurnSeq).padStart(8, '0')}`
     const run = orchDb.createRun({
       objective: 'Background check',
       coordinatorHandle: null,
       coordinatorPaneKey: null,
-      coordinatorOrcaSessionId: sessionId
+      coordinatorWhaleSessionId: sessionId
     })
     const task = orchDb.createTask({ runId: run.id, spec: 'Check build' })
     const dispatch = orchDb.createDispatchContext({
       taskId: task.id,
       assigneeHandle: workerHandle,
-      creator: { kind: 'session', orcaSessionId: sessionId, turnSource: 'connector' },
+      creator: { kind: 'session', whaleSessionId: sessionId, turnSource: 'connector' },
       maxDepth: Number.MAX_SAFE_INTEGER
     })
     const msg = orchDb.insertMessage({
@@ -375,7 +375,7 @@ function createRealSeamHarness(bot: Bot, onFilled: () => void) {
       mailboxHandle: `run:${run.id}`,
       dispatchId: null,
       message: msg,
-      cliCommand: 'orca',
+      cliCommand: 'whale',
       senderSnapshot: () => ({ name: workerHandle, agent: bot.agent }),
       followUp: undefined,
       sessionId,
@@ -388,10 +388,10 @@ function createRealSeamHarness(bot: Bot, onFilled: () => void) {
     )
   }
 
-  const runOrcaTypedTurn = (id: string, text: string, reply: string) =>
+  const runWhaleTypedTurn = (id: string, text: string, reply: string) =>
     completeTurn(
       id,
-      admit(id, `orca-typed-${nextTurnSeq}`, {
+      admit(id, `whale-typed-${nextTurnSeq}`, {
         kind: 'message',
         role: 'user',
         blocks: [{ type: 'text', text }]
@@ -420,7 +420,7 @@ function createRealSeamHarness(bot: Bot, onFilled: () => void) {
     seedLegacyBotChatLink,
     finishLatestInboundTurn,
     runWorkerReportTurn,
-    runOrcaTypedTurn,
+    runWhaleTypedTurn,
     reopenJournal: () => (journalDb.close(), (journalDb = openJournalDb())),
     close: () => {
       localTurnReplies.dispose()
@@ -467,7 +467,7 @@ describe('Local connectors: own DM chats, bot-chat migration, and worker reports
     botOpenId: 'ou_bot_scout',
     botName: 'Scout'
   }
-  it('Lark: migrates bot-chat DM, isolates two DM people, delivers DM & group worker reports across restart, and never posts Orca-typed turns', async () => {
+  it('Lark: migrates bot-chat DM, isolates two DM people, delivers DM & group worker reports across restart, and never posts Whale-typed turns', async () => {
     const bot = scoutBot([
       { id: 'ou_member_daniel', name: 'Daniel Cho', source: 'lark', workspaceId: LARK_APP_ID }
     ])
@@ -558,10 +558,10 @@ describe('Local connectors: own DM chats, bot-chat migration, and worker reports
     })
     expect(countSent('oc_dm_maya', 'Teammate initial reply')).toBe(0)
 
-    // 2) Worker report after DM turn ended reaches the DM once; Orca-typed turn does NOT post.
+    // 2) Worker report after DM turn ended reaches the DM once; Whale-typed turn does NOT post.
     h.runWorkerReportTurn(ownerSession, 'Worker finished DM check')
     await vi.waitFor(() => expect(countSent('oc_dm_maya', 'Worker finished DM check')).toBe(1))
-    h.runOrcaTypedTurn(ownerSession, 'local note in Orca', 'Private Orca answer')
+    h.runWhaleTypedTurn(ownerSession, 'local note in Whale', 'Private Whale answer')
     await server.pushEvent(LARK_APP_ID, 'im.message.receive_v1', {
       sender: { sender_id: { open_id: 'ou_owner_maya' }, sender_type: 'user' },
       message: {
@@ -584,7 +584,7 @@ describe('Local connectors: own DM chats, bot-chat migration, and worker reports
     await vi.waitFor(() => expect(countSent('om_grp_root', 'Group worker started')).toBe(1))
     h.runWorkerReportTurn(groupSession, 'Group worker report done')
     await vi.waitFor(() => expect(countSent('om_grp_root', 'Group worker report done')).toBe(1))
-    expect(server.ops.some((op) => op.content?.includes('Private Orca answer'))).toBe(false)
+    expect(server.ops.some((op) => op.content?.includes('Private Whale answer'))).toBe(false)
 
     // 3) Restart between report turn end and delivery: send fails -> stop -> reopen state & journal -> delivers once.
     const sendSpy = vi
@@ -606,7 +606,7 @@ describe('Local connectors: own DM chats, bot-chat migration, and worker reports
     await vi.waitFor(() => expect(countSent('oc_dm_maya', 'Report across Lark restart')).toBe(1))
   })
 
-  it('Telegram: migrates bot-chat DM, isolates DM topic & teammate DM, delivers worker report across restart, and never posts Orca-typed turns', async () => {
+  it('Telegram: migrates bot-chat DM, isolates DM topic & teammate DM, delivers worker report across restart, and never posts Whale-typed turns', async () => {
     const bot = scoutBot([
       { id: '6002', name: 'Daniel Cho', source: 'telegram', workspaceId: TG_BOT_ID }
     ])
@@ -728,10 +728,10 @@ describe('Local connectors: own DM chats, bot-chat migration, and worker reports
       expect(countSent(6002, 'Teammate TG reply')).toBe(1)
     })
 
-    // 2) Worker report reaches DM topic once; Orca-typed turn does NOT post.
+    // 2) Worker report reaches DM topic once; Whale-typed turn does NOT post.
     h.runWorkerReportTurn(topicSession, 'Topic worker finished')
     await vi.waitFor(() => expect(countSent(5001, 'Topic worker finished', 77)).toBe(1))
-    h.runOrcaTypedTurn(ownerSession, 'typed in Orca', 'TG private Orca note')
+    h.runWhaleTypedTurn(ownerSession, 'typed in Whale', 'TG private Whale note')
 
     // 3) Restart between report turn end and delivery: 500 -> stop -> reopen journal -> delivers once.
     const restartMsg = 'Report across Telegram restart'
@@ -751,10 +751,10 @@ describe('Local connectors: own DM chats, bot-chat migration, and worker reports
     await vi.waitFor(() => expect(countSent(5001, restartMsg)).toBe(1))
     await restartedTg.bridge.drainReplies(TG_BOT_ID)
     expect(countSent(5001, restartMsg)).toBe(1)
-    expect(delivered.some((m) => m.text.includes('TG private Orca note'))).toBe(false)
+    expect(delivered.some((m) => m.text.includes('TG private Whale note'))).toBe(false)
   })
 
-  it('iMessage: migrates bot-chat DM without dropping old reply, delivers worker report across restart, and never posts Orca-typed turns', async () => {
+  it('iMessage: migrates bot-chat DM without dropping old reply, delivers worker report across restart, and never posts Whale-typed turns', async () => {
     const bot = scoutBot()
     const h = createRealSeamHarness(bot, () => {})
     cleanups.push(() => h.close())
@@ -819,13 +819,13 @@ describe('Local connectors: own DM chats, bot-chat migration, and worker reports
       await bridge.poll()
       expect(sentTexts).toEqual(expected)
     })
-    // 2) Worker report after DM turn ended reaches iMessage once; Orca-typed turn does NOT post.
+    // 2) Worker report after DM turn ended reaches iMessage once; Whale-typed turn does NOT post.
     imNow += 3_000
     h.runWorkerReportTurn(migrated.sessionId, 'Worker report green')
     expected.push('[Scout] Worker report green')
     await vi.waitFor(() => expect(sentTexts).toEqual(expected))
     imNow += 3_000
-    h.runOrcaTypedTurn(migrated.sessionId, 'local Orca question', 'Private iMessage Orca note')
+    h.runWhaleTypedTurn(migrated.sessionId, 'local Whale question', 'Private iMessage Whale note')
     // 3) Restart between turn end and delivery: send fails -> stop & reopen -> delivers once after restart.
     failSend = true
     imNow += 3_000

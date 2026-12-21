@@ -5,7 +5,7 @@ import { relative } from 'node:path'
 import { RUST_PTY_HANDOVER_PROTOCOL_VERSION } from '../protocol/daemon-protocol-version'
 import { readFile } from 'node:fs/promises'
 import type { RustNativeDaemonLaunchDetail } from '../../../shared/telemetry/schemas/telemetry-daemon-runtime-event-schemas'
-import { orcadCandidateUncommitted } from '../../orcad/host-lifecycle/orcad-supervisor-channel'
+import { whaledCandidateUncommitted } from '../../whaled/host-lifecycle/whaled-supervisor-channel'
 import { resolveDetachedRustPtyHostEndpoint } from '../../pty/rust-pty-host/rust-pty-host-endpoint'
 import { DaemonConnectionLostError, DaemonRequestTimeoutError } from '../protocol/daemon-errors'
 import { cgroupPathFromProc, scopeUnitFromCgroupPath } from '../process-scopes/daemon-cgroup-scope'
@@ -56,7 +56,7 @@ export async function liveHandoverDeclineReason(
     procRoot?: string
   }
 ): Promise<string | null> {
-  if (orcadCandidateUncommitted()) {
+  if (whaledCandidateUncommitted()) {
     return 'update candidate is not committed yet; keeping the running daemon so rollback preserves open terminals'
   }
   const platform = options?.platform ?? process.platform

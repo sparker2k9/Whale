@@ -1,12 +1,12 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { expect, it } from 'vitest'
-import contractJson from '../../../shared/remote-runtime/orcad-distribution/local-build-compatibility-contract.json'
-import { LOCAL_BUILD_COMPATIBILITY_CONTRACT } from '../../../shared/remote-runtime/orcad-distribution/local-build-compatibility-contract'
+import contractJson from '../../../shared/remote-runtime/whaled-distribution/local-build-compatibility-contract.json'
+import { LOCAL_BUILD_COMPATIBILITY_CONTRACT } from '../../../shared/remote-runtime/whaled-distribution/local-build-compatibility-contract'
 import {
   MAX_LOCAL_BUILD_COMPATIBILITY_VERSIONS,
   parseLocalBuildCompatibility
-} from '../../../shared/remote-runtime/orcad-distribution/local-build-compatibility'
+} from '../../../shared/remote-runtime/whaled-distribution/local-build-compatibility'
 import {
   PREVIOUS_DAEMON_PROTOCOL_VERSIONS,
   PROTOCOL_VERSION,
@@ -90,7 +90,7 @@ it("the parser accepts our own build's compatibility metadata", () => {
   }
 })
 
-// v75 moved detached orca-terminal-host from pty-host-v1 to pty-host-v2 (Unix PTY pixel dimensions).
+// v75 moved detached whale-terminal-host from pty-host-v1 to pty-host-v2 (Unix PTY pixel dimensions).
 // Pre-v75 daemons stay attached via legacy adapters instead of handing over an old pty-host-v1 binary.
 it('declines cross-protocol handover from pre-v75 pty-host-v1 daemons into v75+', () => {
   expect(RUST_PTY_HANDOVER_PROTOCOL_VERSION).toBeGreaterThanOrEqual(75)
@@ -126,11 +126,11 @@ it('declines cross-protocol handover from pre-v75 pty-host-v1 daemons into v75+'
   ).toBe(true)
 })
 
-// Keep native/orca-terminal-host a thin OS PTY bridge free of Orca domain or VT emulation state.
-it('native/orca-terminal-host stays free of Orca domain logic and VT emulators', () => {
-  const srcDir = resolve(__dirname, '../../../../native/orca-terminal-host/src')
+// Keep native/whale-terminal-host a thin OS PTY bridge free of Whale domain or VT emulation state.
+it('native/whale-terminal-host stays free of Whale domain logic and VT emulators', () => {
+  const srcDir = resolve(__dirname, '../../../../native/whale-terminal-host/src')
   const cargoToml = readFileSync(
-    resolve(__dirname, '../../../../native/orca-terminal-host/Cargo.toml'),
+    resolve(__dirname, '../../../../native/whale-terminal-host/Cargo.toml'),
     'utf8'
   )
   expect(cargoToml).not.toContain('alacritty_terminal')

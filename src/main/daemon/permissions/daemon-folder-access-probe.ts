@@ -1,7 +1,7 @@
 // Probe from a fresh child of the current app: its TCC access may differ from the existing daemon.
 
 import { dirname, isAbsolute } from 'node:path'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { nodeModeEnv } from '../../../shared/runtime/install-sibling-require'
 import type { DirectoryEnumerationOutcome } from './directory-enumeration-probe'
 

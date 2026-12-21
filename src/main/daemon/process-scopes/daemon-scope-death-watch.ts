@@ -1,6 +1,6 @@
-import { spawnProcess } from '@orca/process-host'
+import { spawnProcess } from '@whale/process-host'
 import type { ChildProcess } from 'node:child_process'
-import type { ProcessSpec } from '@orca/process-host/process-spec'
+import type { ProcessSpec } from '@whale/process-host/process-spec'
 
 // The pipe closes even on SIGKILL; a live/reused owner PID always vetoes cleanup.
 export const SCOPE_DEATH_WATCH_SCRIPT = `
@@ -25,7 +25,7 @@ if [ -n "$3" ] && [ -r "$3" ]; then
   IFS=' ' read -r owner host_scope < "$3" 2>/dev/null || true
   if [ "$owner" = "$2" ]; then
     case "$host_scope" in
-      orca-terminal-host-*.scope) systemctl --user --no-block stop "$host_scope" ;;
+      whale-terminal-host-*.scope) systemctl --user --no-block stop "$host_scope" ;;
     esac
   fi
 fi
@@ -57,7 +57,7 @@ export function startDaemonScopeDeathWatch(options: ScopeDeathWatchOptions): Chi
       args: [
         '-c',
         SCOPE_DEATH_WATCH_SCRIPT,
-        'orca-daemon-scope-watch',
+        'whale-daemon-scope-watch',
         String(process.pid),
         unit,
         ownerFilePath ?? ''

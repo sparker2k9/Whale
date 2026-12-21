@@ -19,7 +19,7 @@ import {
   type QueuedMessageTestRig
 } from '../native-chat/agent-session-wire/host/testing/structured-agent-session-queued-message-rig.test-fixture'
 import { OrchestrationDb } from '../runtime/orchestration/db/orchestration-db'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import {
   chatPaneKey,
   type ConversationChat,
@@ -229,7 +229,7 @@ async function createHarness(
     requireStore: () => ({ getSettings: () => ({}) }),
     ensureStructuredAgentSessionHost: async () => {},
     getOrchestrationDb: () => db
-  } as unknown as OrcaRuntimeService
+  } as unknown as WhaleRuntimeService
   const bots = runtimeBotConversations(runtimeStub)
   const host: ExternalConversationHost = {
     chat: chatHost,

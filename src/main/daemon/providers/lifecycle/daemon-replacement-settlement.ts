@@ -73,7 +73,7 @@ export async function runIntentionalDaemonReplacement(params: {
   const observedBefore = tracker.lastObservedLive
   const authBefore = incarnationFromIdentity(getLastAuthenticatedIdentity?.() ?? null)
   const activeBefore = selectActiveIncarnation(handleBefore, authBefore, tracker)
-  const priorCandidates = [activeBefore, handleBefore, observedBefore, authBefore]
+  const priWhalendidates = [activeBefore, handleBefore, observedBefore, authBefore]
 
   const activeMatch = activeBefore ? exitMatchForIncarnation(activeBefore) : null
   const activeExitKind = (): DaemonExitClassification =>
@@ -95,7 +95,7 @@ export async function runIntentionalDaemonReplacement(params: {
     if (exitKind === 'clean') {
       consumeActiveExit()
     }
-    retireAttributedIncumbents(tracker, priorCandidates)
+    retireAttributedIncumbents(tracker, priWhalendidates)
     if (allowTelemetry && hadUnretiredActive) {
       recordPendingReplacement(tracker, reason, 0, activeBefore)
       flushOrDeferEligibleTelemetry(tracker)
@@ -135,7 +135,7 @@ export async function runIntentionalDaemonReplacement(params: {
       if (activeBefore && sameObservedIncarnation(activeBefore, incumbentInc)) {
         activeBeforeProvenReplaced = true
         retireProvenIncarnation(tracker, incumbent, {
-          supersededCandidates: priorCandidates,
+          supersededCandidates: priWhalendidates,
           provenStopped: details?.provenStopped
         })
       } else {
@@ -197,10 +197,10 @@ export async function runIntentionalDaemonReplacement(params: {
       commitInferredSelfRetirement(isNormalFailure)
     } else if (!activeBeforeProvenReplaced && isActiveUnretired() && activeExitKind() === 'clean') {
       consumeActiveExit()
-      retireAttributedIncumbents(tracker, priorCandidates)
+      retireAttributedIncumbents(tracker, priWhalendidates)
     } else if (!activeBeforeProvenReplaced && provenOtherReplaced) {
       const wasUnretired = isActiveUnretired()
-      retireAttributedIncumbents(tracker, priorCandidates)
+      retireAttributedIncumbents(tracker, priWhalendidates)
       if (wasUnretired && activeBefore) {
         recordUncertainPredecessor(tracker, activeBefore, { eligibleForFlush: isNormalFailure })
       }
@@ -223,7 +223,7 @@ export async function runIntentionalDaemonReplacement(params: {
       if (exitKind === 'clean') {
         consumeActiveExit()
       }
-      retireAttributedIncumbents(tracker, priorCandidates)
+      retireAttributedIncumbents(tracker, priWhalendidates)
       if (wasUnretired && exitKind === 'unknown') {
         recordUncertainPredecessor(tracker, activeBefore, { eligibleForFlush: isNormalFailure })
       }
@@ -268,7 +268,7 @@ export async function runIntentionalDaemonReplacement(params: {
       commitInferredSelfRetirement(true)
     } else if (activeExitKind() === 'clean') {
       consumeActiveExit()
-      retireAttributedIncumbents(tracker, priorCandidates)
+      retireAttributedIncumbents(tracker, priWhalendidates)
     } else if (nextInc && !provenOtherReplaced && nextHandle?.adopted !== true) {
       recordPendingDeath(tracker, activeBefore)
     } else if (nextInc && activeBefore) {
@@ -285,7 +285,7 @@ export async function runIntentionalDaemonReplacement(params: {
   markPendingEligibleForFlush(tracker)
   flushOrDeferEligibleTelemetry(tracker)
   if (nextInc) {
-    for (const prior of priorCandidates) {
+    for (const prior of priWhalendidates) {
       if (prior?.key && !sameObservedIncarnation(prior, nextInc)) {
         markKeyRetired(tracker, prior.key)
       }

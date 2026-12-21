@@ -330,8 +330,8 @@ describe('connector conversation place naming', () => {
       )
     ).toBeNull()
     expect(
-      conversationPlaceLabel('github', { kind: 'pull_request', id: 'stablyai/orca#70748' })
-    ).toBe('orca#70748')
+      conversationPlaceLabel('github', { kind: 'pull_request', id: 'sparker2k9/Whale#70748' })
+    ).toBe('whale#70748')
     expect(conversationPlaceLabel('linear', { kind: 'issue', id: 'ENG-42' })).toBe('ENG-42')
   })
 })

@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, describe, expect, it, vi } from 'vitest'
 
-const runtimeDir = mkdtempSync(join(tmpdir(), 'orca-newer-relay-'))
+const runtimeDir = mkdtempSync(join(tmpdir(), 'whale-newer-relay-'))
 vi.mock('./daemon-newer-protocol-hold', () => ({
   installNewerDaemonRelayingCheck: () => {},
   newerDaemonStopping: () => false,
@@ -17,7 +17,7 @@ vi.mock('./daemon-newer-protocol-hold', () => ({
 const { newerDaemonRelayClients, newerDaemonUnreachable } =
   await import('./daemon-newer-protocol-relay-clients')
 
-describe("a newer Orca's daemon, from an older app", () => {
+describe("a newer Whale's daemon, from an older app", () => {
   afterAll(() => rmSync(runtimeDir, { recursive: true, force: true }))
 
   it('only ever carries relay requests, and never a spawn or a notify', async () => {

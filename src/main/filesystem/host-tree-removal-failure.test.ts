@@ -55,7 +55,7 @@ describe('describeRemovalFailure', () => {
 describe('blocking-directory-processes and markerless ENOTEMPTY reporting', () => {
   it('parses macOS lsof cwd output while filtering sibling prefixes and self PID', () => {
     const sample =
-      'p100\ncnode\nn/ws/wt\np101\ncvite\nn/ws/wt/packages/app\np102\ncnode\nn/ws/wt-other\np999\ncorca\nn/ws/wt\np103\ncesbuild\nn/ws/wt/dist\np104\nctsc\nn/ws/wt'
+      'p100\ncnode\nn/ws/wt\np101\ncvite\nn/ws/wt/packages/app\np102\ncnode\nn/ws/wt-other\np999\ncwhale\nn/ws/wt\np103\ncesbuild\nn/ws/wt/dist\np104\nctsc\nn/ws/wt'
     const parsed = parseLsofCwdOutput(sample, ['/ws/wt/'], 999)
     expect(parsed).toEqual([
       { pid: 100, name: 'node' },
@@ -78,7 +78,7 @@ describe('blocking-directory-processes and markerless ENOTEMPTY reporting', () =
       expect(generic).toMatchObject({ code: 'ENOTEMPTY', path: '/non-wt/profile' })
       expect(generic instanceof Error ? generic.message : '').not.toContain('Git worktree')
 
-      const scratch = await realpath(await mkdtemp(join(tmpdir(), 'orca-enotempty-')))
+      const scratch = await realpath(await mkdtemp(join(tmpdir(), 'whale-enotempty-')))
       const leftover = join(scratch, 'wt')
       await mkdir(join(leftover, 'sub'), { recursive: true })
       await writeFile(join(leftover, 'sub', 'vite.tmp'), 'busy\n')

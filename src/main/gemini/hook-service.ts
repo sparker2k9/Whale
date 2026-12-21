@@ -36,7 +36,7 @@ import {
 } from '../agent-hooks/installation/scripts/hook-stdin-contract'
 import { buildPosixFormHookPostCommand } from '../agent-hooks/installation/scripts/hook-post-command'
 
-// Gemini has no permission-prompt hook, so approvals cannot produce an Orca waiting state.
+// Gemini has no permission-prompt hook, so approvals cannot produce an Whale waiting state.
 // Gemini uses BeforeTool; remove stale Claude-style PreToolUse registrations below.
 const GEMINI_EVENTS = ['BeforeAgent', 'AfterAgent', 'AfterTool', 'BeforeTool'] as const
 
@@ -71,7 +71,7 @@ export function getManagedScript(target: 'local' | 'posix' = 'local'): string {
       'setlocal DisableDelayedExpansion',
       // Reply before guards can exit so Gemini always receives valid hook JSON.
       'echo {}',
-      // Refresh endpoint credentials for PTYs that outlive an Orca restart.
+      // Refresh endpoint credentials for PTYs that outlive an Whale restart.
       WINDOWS_HOOK_ENDPOINT_LOAD_COMMAND,
       ...buildWindowsHookEnvironmentGuardLines(),
       buildWindowsAgentHookPostCommand('gemini'),
@@ -86,11 +86,11 @@ export function getManagedScript(target: 'local' | 'posix' = 'local'): string {
     'printf "{}\\n"',
     ...buildPosixHookPayloadCapture(),
     ...buildPosixHookSpoolLines('gemini'),
-    // Refresh endpoint credentials for PTYs that outlive an Orca restart.
-    'if [ -n "$ORCA_AGENT_HOOK_ENDPOINT" ] && [ -r "$ORCA_AGENT_HOOK_ENDPOINT" ]; then',
-    '  . "$ORCA_AGENT_HOOK_ENDPOINT" 2>/dev/null || :',
+    // Refresh endpoint credentials for PTYs that outlive an Whale restart.
+    'if [ -n "$WHALE_AGENT_HOOK_ENDPOINT" ] && [ -r "$WHALE_AGENT_HOOK_ENDPOINT" ]; then',
+    '  . "$WHALE_AGENT_HOOK_ENDPOINT" 2>/dev/null || :',
     'fi',
-    'if [ -z "$ORCA_AGENT_HOOK_PORT" ] || [ -z "$ORCA_AGENT_HOOK_TOKEN" ] || [ -z "$ORCA_PANE_KEY" ]; then',
+    'if [ -z "$WHALE_AGENT_HOOK_PORT" ] || [ -z "$WHALE_AGENT_HOOK_TOKEN" ] || [ -z "$WHALE_PANE_KEY" ]; then',
     '  spool_hook_event',
     '  exit 0',
     'fi',
@@ -99,11 +99,11 @@ export function getManagedScript(target: 'local' | 'posix' = 'local'): string {
       pathname: '/hook/gemini',
       includeLaunchToken: true,
       dataUrlencodeFields: [
-        'paneKey=${ORCA_PANE_KEY}',
-        'tabId=${ORCA_TAB_ID}',
-        'worktreeId=${ORCA_WORKTREE_ID}',
-        'env=${ORCA_AGENT_HOOK_ENV}',
-        'version=${ORCA_AGENT_HOOK_VERSION}'
+        'paneKey=${WHALE_PANE_KEY}',
+        'tabId=${WHALE_TAB_ID}',
+        'worktreeId=${WHALE_WORKTREE_ID}',
+        'env=${WHALE_AGENT_HOOK_ENV}',
+        'version=${WHALE_AGENT_HOOK_VERSION}'
       ],
       suffix: ' >/dev/null 2>&1 || spool_hook_event'
     }),
@@ -112,7 +112,7 @@ export function getManagedScript(target: 'local' | 'posix' = 'local'): string {
   ].join('\n')
 }
 
-/** Orca's Gemini hooks replace any it wrote earlier; the user's own hooks stay. */
+/** Whale's Gemini hooks replace any it wrote earlier; the user's own hooks stay. */
 function withManagedGeminiHooks(
   config: HooksConfig,
   command: string,
@@ -227,7 +227,7 @@ export class GeminiHookService {
   // Remote hooks use POSIX paths and the same event/config contract as local installation.
   async installRemote(sftp: SFTPWrapper, remoteHome: string): Promise<AgentHookInstallStatus> {
     const remoteConfigPath = `${remoteHome.replace(/\/$/, '')}/.gemini/settings.json`
-    const remoteScriptPath = `${remoteHome.replace(/\/$/, '')}/.orca/agent-hooks/gemini-hook.sh`
+    const remoteScriptPath = `${remoteHome.replace(/\/$/, '')}/.whale/agent-hooks/gemini-hook.sh`
     try {
       const command = getPosixManagedCommand(remoteScriptPath)
       // Publish scripts before config so interrupted installs cannot reference missing files.
@@ -257,7 +257,7 @@ export class GeminiHookService {
         if (attempt === 2) {
           return remoteError(
             remoteConfigPath,
-            `${remoteConfigPath} kept changing while Orca updated it`
+            `${remoteConfigPath} kept changing while Whale updated it`
           )
         }
       }

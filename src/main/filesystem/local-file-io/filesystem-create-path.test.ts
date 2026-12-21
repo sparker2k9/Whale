@@ -10,7 +10,7 @@ afterEach(async () => {
 })
 
 it('creates a new notebook as nbformat 4 JSON without clobbering an existing one', async () => {
-  root = await mkdtemp(join(tmpdir(), 'orca-create-ipynb-'))
+  root = await mkdtemp(join(tmpdir(), 'whale-create-ipynb-'))
   const notebookPath = join(root, 'nested', 'Analysis.IPYNB')
 
   await createLocalFile(notebookPath)
@@ -25,7 +25,7 @@ it('creates a new notebook as nbformat 4 JSON without clobbering an existing one
 })
 
 it('creates a new folder with its missing parents without reusing an existing one', async () => {
-  root = await mkdtemp(join(tmpdir(), 'orca-create-dir-'))
+  root = await mkdtemp(join(tmpdir(), 'whale-create-dir-'))
   const dirPath = join(root, 'notes', '2026')
 
   await createLocalDir(dirPath)

@@ -16,7 +16,7 @@ describe.skipIf(process.platform !== 'win32')('native Windows provider relay exi
   let onLiveCountChanged = (): void => {}
 
   beforeEach(async () => {
-    dir = await mkdtemp(join(tmpdir(), 'orca-relay-native-'))
+    dir = await mkdtemp(join(tmpdir(), 'whale-relay-native-'))
     onLiveCountChanged = () => {}
     host = new ProviderRelayHost({
       runtimeDir: dir,
@@ -43,7 +43,7 @@ describe.skipIf(process.platform !== 'win32')('native Windows provider relay exi
         args: [script],
         cwd: dir,
         env: {},
-        ownerExecutable: join(dir, 'orca-provider-exec')
+        ownerExecutable: join(dir, 'whale-provider-exec')
       },
       'chat'
     )
@@ -77,7 +77,7 @@ describe.skipIf(process.platform !== 'win32')('native Windows provider relay exi
     await spawnAgent(
       'const { spawn } = require("node:child_process")\n' +
         'const fs = require("node:fs")\n' +
-        // Stay in Orca's job while opting out of Node's own kill-on-parent-exit job.
+        // Stay in Whale's job while opting out of Node's own kill-on-parent-exit job.
         'spawn(process.execPath, ["descendant.cjs"], { stdio: "ignore", detached: true, windowsHide: true }).unref()\n' +
         'setInterval(() => { if (fs.existsSync("ready")) process.exit(0) }, 25)\n' +
         'setTimeout(() => process.exit(1), 5000).unref()\n'

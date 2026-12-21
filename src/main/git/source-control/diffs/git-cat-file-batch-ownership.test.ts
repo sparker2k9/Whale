@@ -43,7 +43,7 @@ describe.skipIf(process.platform === 'win32')('verifyWorktreeGitDirOwnership inv
   beforeEach(() => {
     // Frozen before the fixture is written, so cached reads cannot lose their hit by crossing the racy-write window.
     vi.useFakeTimers({ toFake: ['Date'] })
-    root = realpathSync(mkdtempSync(join(tmpdir(), 'orca-ownership-')))
+    root = realpathSync(mkdtempSync(join(tmpdir(), 'whale-ownership-')))
     worktreePath = join(root, 'repo')
     const gitDir = join(worktreePath, '.git')
     mkdirSync(join(gitDir, 'objects'), { recursive: true })

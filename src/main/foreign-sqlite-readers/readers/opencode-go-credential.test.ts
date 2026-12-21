@@ -34,7 +34,7 @@ let root: string
 let dbPath: string
 
 beforeEach(() => {
-  root = realpathSync(mkdtempSync(join(tmpdir(), 'orca-opencode-go-credential-')))
+  root = realpathSync(mkdtempSync(join(tmpdir(), 'whale-opencode-go-credential-')))
   dbPath = join(root, 'opencode.db')
 })
 
@@ -123,7 +123,7 @@ describe('readOpenCodeGoStoredCredential', () => {
       [{ integration: 'anthropic', active: 1, value: { type: 'key', key: 'fixture-other-key' } }]
     ],
     [
-      'an expired sign-in Orca must not refresh',
+      'an expired sign-in Whale must not refresh',
       [{ integration: 'opencode', active: 1, value: consoleLogin({ expires: PAST_MS }) }]
     ]
   ])('reports missing for %s', (_case, rows) => {

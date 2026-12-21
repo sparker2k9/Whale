@@ -79,7 +79,7 @@ const proveSignalLivePidsAreDaemons = () => {
 }
 
 it('preserves denied/unknown probes, keeps live owners across retries and reclaimed records, and accepts watched PID reuse', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'orca-preflight-r36-'))
+  const dir = await mkdtemp(join(tmpdir(), 'whale-preflight-r36-'))
   const socketPath = getDaemonSocketPath(dir)
   const tokenPath = getDaemonTokenPath(dir)
   const pidPath = getDaemonPidPath(dir)
@@ -91,7 +91,7 @@ it('preserves denied/unknown probes, keeps live owners across retries and reclai
     const psEpermM1 = vi
       .spyOn(processIdentityQuery, 'getPsProcessIdentityAsync')
       .mockResolvedValue({
-        commandLine: `orca-terminal-host --socket ${socketPath} --token ${tokenPath} --launch-nonce eperm-nonce`,
+        commandLine: `whale-terminal-host --socket ${socketPath} --token ${tokenPath} --launch-nonce eperm-nonce`,
         startedAtMs: 1_000
       })
     try {

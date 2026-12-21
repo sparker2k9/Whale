@@ -161,7 +161,7 @@ describeUnix('lazy-relay-daemon-host', () => {
   })
 
   it('creates <runtimeDir>/relay before launching, adopts current + legacy relays without spawning, and disconnects all on shutdown', async () => {
-    const primaryDir = await mkdtemp(join(os.tmpdir(), 'orca-lazy-relay-'))
+    const primaryDir = await mkdtemp(join(os.tmpdir(), 'whale-lazy-relay-'))
     tempDirs.push(primaryDir)
     const relayDir = relayRuntimeDirFor(primaryDir)
 
@@ -200,7 +200,7 @@ describeUnix('lazy-relay-daemon-host', () => {
   })
 
   it('reconnects after a cached current relay client disconnects instead of returning a disconnected client', async () => {
-    const primaryDir = await mkdtemp(join(os.tmpdir(), 'orca-lazy-relay-reconnect-'))
+    const primaryDir = await mkdtemp(join(os.tmpdir(), 'whale-lazy-relay-reconnect-'))
     tempDirs.push(primaryDir)
     let launchCount = 0
 
@@ -226,7 +226,7 @@ describeUnix('lazy-relay-daemon-host', () => {
   })
 
   it('retires a drained older-protocol relay host without touching a current-protocol one', async () => {
-    const primaryDir = await mkdtemp(join(os.tmpdir(), 'orca-lazy-relay-retire-'))
+    const primaryDir = await mkdtemp(join(os.tmpdir(), 'whale-lazy-relay-retire-'))
     tempDirs.push(primaryDir)
     const relayDir = relayRuntimeDirFor(primaryDir)
     await mkdir(relayDir, { recursive: true, mode: 0o700 })
@@ -261,7 +261,7 @@ describeUnix('lazy-relay-daemon-host', () => {
 
   it('rechecks and retires a v67 relay host that omits liveRelays from listSessions once shutdownIfIdle stops refusing', async () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'], shouldAdvanceTime: true })
-    const primaryDir = await mkdtemp(join(os.tmpdir(), 'orca-lazy-relay-v67-busy-'))
+    const primaryDir = await mkdtemp(join(os.tmpdir(), 'whale-lazy-relay-v67-busy-'))
     tempDirs.push(primaryDir)
     const relayDir = relayRuntimeDirFor(primaryDir)
     await mkdir(relayDir, { recursive: true, mode: 0o700 })
@@ -297,7 +297,7 @@ describeUnix('lazy-relay-daemon-host', () => {
 
   it('reschedules and retires a legacy relay host whose first check fails with a transient error', async () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'], shouldAdvanceTime: true })
-    const primaryDir = await mkdtemp(join(os.tmpdir(), 'orca-lazy-relay-transient-err-'))
+    const primaryDir = await mkdtemp(join(os.tmpdir(), 'whale-lazy-relay-transient-err-'))
     tempDirs.push(primaryDir)
     const relayDir = relayRuntimeDirFor(primaryDir)
     await mkdir(relayDir, { recursive: true, mode: 0o700 })
@@ -331,7 +331,7 @@ describeUnix('lazy-relay-daemon-host', () => {
 
   it('keeps monitoring a relay host busy by inventory until it drains while primary targets drop recheck', async () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'], shouldAdvanceTime: true })
-    const primaryDir = await mkdtemp(join(os.tmpdir(), 'orca-lazy-relay-busy-inv-'))
+    const primaryDir = await mkdtemp(join(os.tmpdir(), 'whale-lazy-relay-busy-inv-'))
     tempDirs.push(primaryDir)
     const relayDir = relayRuntimeDirFor(primaryDir)
     await mkdir(relayDir, { recursive: true, mode: 0o700 })
@@ -395,7 +395,7 @@ describeUnix('lazy-relay-daemon-host', () => {
   })
 
   it('aborts and shuts down a relay launch superseded by shutdownLazyRelayClient({ killDaemon: true })', async () => {
-    const primaryDir = await mkdtemp(join(os.tmpdir(), 'orca-lazy-relay-race-'))
+    const primaryDir = await mkdtemp(join(os.tmpdir(), 'whale-lazy-relay-race-'))
     tempDirs.push(primaryDir)
     let markLauncherStarted!: () => void
     const launcherStarted = new Promise<void>((resolve) => {
@@ -428,7 +428,7 @@ describeUnix('lazy-relay-daemon-host', () => {
   })
 
   it('releases the temporary adoption lease once ensureLazyRelayClient connects', async () => {
-    const primaryDir = await mkdtemp(join(os.tmpdir(), 'orca-lazy-relay-lease-'))
+    const primaryDir = await mkdtemp(join(os.tmpdir(), 'whale-lazy-relay-lease-'))
     tempDirs.push(primaryDir)
     const releaseAdoptionLease = vi.fn()
 
@@ -446,7 +446,7 @@ describeUnix('lazy-relay-daemon-host', () => {
   })
 
   it('still shuts down a launched relay daemon whose client never connected', async () => {
-    const primaryDir = await mkdtemp(join(os.tmpdir(), 'orca-lr-noconn-'))
+    const primaryDir = await mkdtemp(join(os.tmpdir(), 'whale-lr-noconn-'))
     tempDirs.push(primaryDir)
     const releaseAdoptionLease = vi.fn()
     const shutdown = vi.fn(async () => {})
@@ -464,7 +464,7 @@ describeUnix('lazy-relay-daemon-host', () => {
   })
 
   it('kills an unadopted relay daemon on cold shutdownLazyRelayClient({ killDaemon: true, primaryRuntimeDir })', async () => {
-    const primaryDir = await mkdtemp(join(os.tmpdir(), 'orca-lr-cold-'))
+    const primaryDir = await mkdtemp(join(os.tmpdir(), 'whale-lr-cold-'))
     tempDirs.push(primaryDir)
     const relayDir = relayRuntimeDirFor(primaryDir)
     await mkdir(relayDir, { recursive: true, mode: 0o700 })

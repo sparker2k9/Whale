@@ -1,9 +1,9 @@
 import { spawn, type ChildProcess } from 'node:child_process'
-import { windowsSystem32Binary } from '@orca/process-host/windows-system-binary'
+import { windowsSystem32Binary } from '@whale/process-host/windows-system-binary'
 import {
   WINDOWS_TASKKILL_AFTER_ROOT_EXIT_MS,
   WINDOWS_TASKKILL_DEADLINE_MS
-} from '@orca/process-host/windows-tree-kill'
+} from '@whale/process-host/windows-tree-kill'
 import { endAbandonedWorkerGroup } from './abandoned-worker-group-termination'
 import { abandonedRootEndCheck } from './windows-abandoned-root-retirement'
 import {

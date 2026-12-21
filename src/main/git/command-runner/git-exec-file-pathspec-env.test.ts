@@ -11,7 +11,7 @@ describe('Git runner pathspec mode', () => {
   let repo = ''
 
   beforeAll(async () => {
-    repo = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'orca-pathspec-env-')))
+    repo = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'whale-pathspec-env-')))
     await fs.mkdir(path.join(repo, 'pages'))
     // `pages/[id].tsx` as a glob also matches these single-character siblings.
     for (const name of ['[id].tsx', 'i.tsx', 'd.tsx']) {
@@ -29,7 +29,7 @@ describe('Git runner pathspec mode', () => {
     await fs.rm(repo, { recursive: true, force: true })
   })
 
-  it('matches a :(literal) bracketed path when Orca inherits GIT_LITERAL_PATHSPECS=1', async () => {
+  it('matches a :(literal) bracketed path when Whale inherits GIT_LITERAL_PATHSPECS=1', async () => {
     vi.stubEnv('GIT_LITERAL_PATHSPECS', '1')
     const pathspec = literalPathspec('pages/[id].tsx', repo, {})
 

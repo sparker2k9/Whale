@@ -3,7 +3,7 @@ import type { AgentChildWorkRecord } from '../../shared/agent-status/child-work/
 import { summarizeLiveBackgroundWork } from '../../shared/agent-status/child-work/agent-background-work'
 import { runtimeBotConversations } from '../bots/bot-conversations'
 import { getStructuredAgentSessionHost } from '../native-chat/agent-session-wire/host/structured-agent-session-registry'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { runtimeChatHost } from './external-conversation-chat'
 import type { ExternalConversationHost } from './external-conversation-host'
 
@@ -12,11 +12,11 @@ export function countClaudeBackgroundTasks(records: readonly AgentChildWorkRecor
   return summarizeLiveBackgroundWork(records).count
 }
 
-export function runtimeConversationHost(runtime: OrcaRuntimeService): ExternalConversationHost {
+export function runtimeConversationHost(runtime: WhaleRuntimeService): ExternalConversationHost {
   return {
     chat: runtimeChatHost(runtime),
     bots: runtimeBotConversations(runtime),
-    // Only workers a turn its thread woke started show there; others stay in Orca.
+    // Only workers a turn its thread woke started show there; others stay in Whale.
     workers: {
       read: async (sessionIds) => {
         const { readConnectorWorkerActivity } =

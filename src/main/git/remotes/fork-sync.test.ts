@@ -58,13 +58,17 @@ beforeEach(() => {
 })
 
 it.each([
-  ['github:stablyai/orca', 'github.com', 'github'],
-  ['ghe-work:stablyai/orca.git', 'ghes.example.test', 'ghe-work'],
-  ['git@ghe-work:stablyai/orca.git', 'ghes.example.test', 'ghe-work']
+  ['github:sparker2k9/Whale', 'github.com', 'github'],
+  ['ghe-work:sparker2k9/Whale.git', 'ghes.example.test', 'ghe-work'],
+  ['git@ghe-work:sparker2k9/Whale.git', 'ghes.example.test', 'ghe-work']
 ])('syncs upstream %s through its SSH Host alias', async (upstream, host, alias) => {
-  state.remotes = { origin: 'https://github.com/me/orca', upstream }
+  state.remotes = { origin: 'https://github.com/me/whale', upstream }
 
-  const result = await gitSyncForkDefaultBranch('/repo', { owner: 'stablyai', repo: 'orca', host })
+  const result = await gitSyncForkDefaultBranch('/repo', {
+    owner: 'sparker2k9',
+    repo: 'whale',
+    host
+  })
 
   expect(result).toMatchObject({ status: 'synced', behind: 3 })
   expect(state.resolvedAliases).toEqual([alias])
@@ -72,11 +76,11 @@ it.each([
 })
 
 it('blocks a user-less SSH alias that expands to another host', async () => {
-  state.remotes = { origin: 'https://github.com/me/orca', upstream: 'ghe-work:stablyai/orca' }
+  state.remotes = { origin: 'https://github.com/me/whale', upstream: 'ghe-work:sparker2k9/Whale' }
 
   const result = await gitSyncForkDefaultBranch('/repo', {
-    owner: 'stablyai',
-    repo: 'orca',
+    owner: 'sparker2k9',
+    repo: 'whale',
     host: 'github.com'
   })
 
@@ -86,13 +90,13 @@ it('blocks a user-less SSH alias that expands to another host', async () => {
 
 it('never runs ssh -G for an HTTPS upstream', async () => {
   state.remotes = {
-    origin: 'https://github.com/me/orca',
-    upstream: 'https://ghes.example.test/stablyai/orca'
+    origin: 'https://github.com/me/whale',
+    upstream: 'https://ghes.example.test/sparker2k9/Whale'
   }
 
   const result = await gitSyncForkDefaultBranch('/repo', {
-    owner: 'stablyai',
-    repo: 'orca',
+    owner: 'sparker2k9',
+    repo: 'whale',
     host: 'github.com'
   })
 

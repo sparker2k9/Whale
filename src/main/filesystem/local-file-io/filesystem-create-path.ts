@@ -34,7 +34,7 @@ export async function createLocalDir(dirPath: string): Promise<void> {
  * Creates `filePath` holding `sourcePath`'s bytes, refusing any existing entry (a link included).
  * The bytes go to a hidden file of our own beside it first, so the name only ever holds the whole
  * file and nothing else writing that name can mix with our copy. A host crash mid-copy can leave
- * that hidden `.orca-upload-*` file, never a short file under the real name.
+ * that hidden `.whale-upload-*` file, never a short file under the real name.
  */
 export async function createLocalFileFromSource(
   sourcePath: string,
@@ -42,7 +42,7 @@ export async function createLocalFileFromSource(
 ): Promise<void> {
   const name = basename(filePath)
   // No leaf in the name: a long file name plus a suffix could pass the folder's name limit.
-  const tempPath = join(dirname(filePath), `.orca-upload-${randomUUID()}`)
+  const tempPath = join(dirname(filePath), `.whale-upload-${randomUUID()}`)
   try {
     // 'wx' makes the temp ours alone, so removing it below can't take anyone else's file.
     const handle = await open(tempPath, 'wx').catch((error: unknown) => {

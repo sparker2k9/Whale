@@ -444,8 +444,8 @@ describe('desktop conversation workers status counts', () => {
       subject
     )
 
-    const monitorCalls = new Set<string>(['toolu_monitor'])
-    const invocations = new ClaudeTaskInvocations(undefined, (id) => monitorCalls.has(id))
+    const monitWhalells = new Set<string>(['toolu_monitor'])
+    const invocations = new ClaudeTaskInvocations(undefined, (id) => monitWhalells.has(id))
     const decoder = new ClaudeChildWorkDecoder(invocations)
     let tick = START
     const feed = (message: Record<string, unknown>, provider: 'claude' | 'codex' = 'claude') => {
@@ -475,7 +475,7 @@ describe('desktop conversation workers status counts', () => {
             id: 'toolu_worker_start',
             name: 'Bash',
             input: {
-              command: 'orca orchestration worker-start --spec "audit"',
+              command: 'whale orchestration worker-start --spec "audit"',
               run_in_background: true
             }
           },
@@ -484,7 +484,7 @@ describe('desktop conversation workers status counts', () => {
             id: 'toolu_worker_start_cmd',
             name: 'Bash',
             input: {
-              command: 'orca.cmd orchestration worker-start --spec "audit"',
+              command: 'whale.cmd orchestration worker-start --spec "audit"',
               run_in_background: true
             }
           },
@@ -492,7 +492,7 @@ describe('desktop conversation workers status counts', () => {
             type: 'tool_use',
             id: 'toolu_worker_wait',
             name: 'Bash',
-            input: { command: 'orca orchestration check --wait', run_in_background: true }
+            input: { command: 'whale orchestration check --wait', run_in_background: true }
           },
           {
             type: 'tool_use',

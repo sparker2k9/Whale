@@ -1,4 +1,4 @@
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 
 const LS_TIMEOUT_MS = 5_000
 // `ls -le` lists a file's ACL entries on the lines after it, numbered from 0.

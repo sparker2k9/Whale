@@ -12,7 +12,7 @@ async function git(...args: string[]): Promise<void> {
 }
 
 beforeEach(async () => {
-  repo = await realpath(await mkdtemp(join(tmpdir(), 'orca-default-base-ref-')))
+  repo = await realpath(await mkdtemp(join(tmpdir(), 'whale-default-base-ref-')))
   // A developer's global init.defaultBranch would otherwise change the expected default.
   vi.stubEnv('GIT_CONFIG_GLOBAL', join(repo, 'no-global-gitconfig'))
   vi.stubEnv('GIT_CONFIG_NOSYSTEM', '1')

@@ -57,7 +57,7 @@ function ensureProcessExitCleanup(): void {
 }
 
 /** Enforce MAX_POOLED_WORKERS across both pooled and still-draining live processes. */
-function evictIdleWorkersForCapacity(): boolean {
+function evictIdleWorkersFWhalepacity(): boolean {
   while (workers.size >= MAX_POOLED_WORKERS) {
     let oldestIdleKey: string | null = null
     let oldestIdleMs = Number.POSITIVE_INFINITY
@@ -295,7 +295,7 @@ export async function tryReadGitBlobFromBatchPool(params: {
       }
     }
     if (!worker) {
-      if (!evictIdleWorkersForCapacity()) {
+      if (!evictIdleWorkersFWhalepacity()) {
         return { kind: 'fallback' }
       }
       ensureProcessExitCleanup()

@@ -50,7 +50,7 @@ describe.skipIf(process.platform === 'win32')(
       if (!bin) {
         return
       }
-      const dir = await mkdtemp(join(tmpdir(), 'orca-rpty-ho-'))
+      const dir = await mkdtemp(join(tmpdir(), 'whale-rpty-ho-'))
       tempDirs.push(dir)
       const endpoint = resolveDetachedRustPtyHostEndpoint(dir)
       await ensureDetachedRustPtyHostServer(endpoint, bin, { idleTimeoutMs: 5_000 })
@@ -207,7 +207,7 @@ describe.skipIf(process.platform === 'win32')(
       if (!bin) {
         return
       }
-      const dir = await mkdtemp(join(tmpdir(), 'orca-daemon-ho-'))
+      const dir = await mkdtemp(join(tmpdir(), 'whale-daemon-ho-'))
       tempDirs.push(dir)
       configureDetachedRustPtyHost(dir)
 
@@ -511,7 +511,7 @@ describe.skipIf(process.platform === 'win32')(
       if (!bin) {
         return
       }
-      const dir = await mkdtemp(join(tmpdir(), 'orca-rpty-busy-'))
+      const dir = await mkdtemp(join(tmpdir(), 'whale-rpty-busy-'))
       tempDirs.push(dir)
       const endpoint = resolveDetachedRustPtyHostEndpoint(dir)
       await ensureDetachedRustPtyHostServer(endpoint, bin, { idleTimeoutMs: 5_000 })
@@ -674,7 +674,7 @@ describe.skipIf(process.platform === 'win32')(
       if (!bin) {
         return
       }
-      const dir = await mkdtemp(join(tmpdir(), 'orca-rpty-close-prep-'))
+      const dir = await mkdtemp(join(tmpdir(), 'whale-rpty-close-prep-'))
       tempDirs.push(dir)
       let selectedSlice: string | null = null
       let killedDuringPrep = false

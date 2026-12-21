@@ -26,18 +26,18 @@ export function rewatchLocal(
   return next
 }
 
-/** Told only to a watch that routes prompts by who raised them: a prompt Orca raised, and the start
+/** Told only to a watch that routes prompts by who raised them: a prompt Whale raised, and the start
  *  and end of a turn its conversation didn't ask for but was shown for its prompt. */
 function audienceOnly(event: ConversationEvent): boolean {
   return event.kind === 'prompt'
-    ? event.prompt.raisedBy === 'orca'
+    ? event.prompt.raisedBy === 'whale'
     : (event.kind === 'turn-started' || event.kind === 'turn-ended') && event.adopted === true
 }
 
-/** A snapshot entry as a watch without the audience sees it: no Orca-raised prompt, and no state of
+/** A snapshot entry as a watch without the audience sees it: no Whale-raised prompt, and no state of
  *  a turn shown only for its prompt. */
 function withoutAudienceOnly(entry: ConversationSnapshot['conversations'][number]) {
-  const prompt = entry.prompt?.raisedBy === 'orca' ? null : entry.prompt
+  const prompt = entry.prompt?.raisedBy === 'whale' ? null : entry.prompt
   // Heard by no one but a prompt's audience: such an entry's turn state is that adopted turn's.
   return entry.trace?.heard === 'none'
     ? { ...entry, prompt, working: false, turnId: null }

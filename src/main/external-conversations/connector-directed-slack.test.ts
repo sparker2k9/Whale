@@ -16,7 +16,7 @@ import type { ConnectorTransport } from '../connector-cloud/connector-machine'
 import { postConnectorReply, type ConnectorReplyBody } from '../connector-cloud/connector-replies'
 import { RpcDispatcher } from '../runtime/rpc/dispatcher'
 import { CONNECTOR_METHODS } from '../runtime/rpc/methods/connectors/connector'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { actAsBot } from '../runtime/rpc/methods/connector-act'
 import { setStructuredAgentSessionHost } from '../native-chat/agent-session-wire/host/structured-agent-session-registry'
 import type { ExternalConversationLink } from '../../shared/connectors/external-conversation-link'
@@ -526,7 +526,7 @@ describe('directed human Slack requests', () => {
       try {
         const dispatcher = new RpcDispatcher({
           // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: provides the reply route's bot, conversation and cloud seams.
-          runtime: runtime as unknown as OrcaRuntimeService,
+          runtime: runtime as unknown as WhaleRuntimeService,
           methods: CONNECTOR_METHODS
         })
         const replied = dispatcher.dispatch({

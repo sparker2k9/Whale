@@ -1,4 +1,4 @@
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { basename, dirname, isAbsolute, join, matchesGlob, relative, resolve } from 'node:path'
 import { lstat, realpath, stat } from 'node:fs/promises'
 import {

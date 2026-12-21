@@ -45,7 +45,7 @@ export async function cloneTargetExists(clonePath: string): Promise<boolean> {
 
 export async function claimStagedCloneTarget(destination: string): Promise<StagedCloneTarget> {
   for (let attempt = 0; attempt < MAX_STAGING_DIR_ATTEMPTS; attempt += 1) {
-    const stagingPath = join(destination, `.orca-clone-${randomBytes(6).toString('hex')}`)
+    const stagingPath = join(destination, `.whale-clone-${randomBytes(6).toString('hex')}`)
     const claimedTarget = await claimCloneTarget(stagingPath)
     if (!claimedTarget.canCleanup) {
       continue

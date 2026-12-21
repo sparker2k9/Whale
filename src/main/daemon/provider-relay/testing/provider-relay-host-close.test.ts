@@ -97,7 +97,7 @@ function fakeManagedProcess(
 
 describe('ProviderRelayHost.close', () => {
   it('keeps the relay registered and returns false until both root and descendant tree are proven exited', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-relay-host-close-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-relay-host-close-'))
     tempDirs.push(dir)
 
     const closeResults: ProviderProcessCloseResult[] = [
@@ -132,7 +132,7 @@ describe('ProviderRelayHost.close', () => {
         args: ['app-server'],
         cwd: dir,
         env: {},
-        ownerExecutable: '/usr/local/bin/orca-provider-exec'
+        ownerExecutable: '/usr/local/bin/whale-provider-exec'
       },
       'chat-tree-proof',
       undefined,
@@ -164,7 +164,7 @@ describe('ProviderRelayHost.close', () => {
   })
 
   it('removes a relay whose root had already exited before any close was attempted', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-relay-host-close-dead-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-relay-host-close-dead-'))
     tempDirs.push(dir)
 
     let triggerExit = (): void => {}
@@ -208,7 +208,7 @@ describe('ProviderRelayHost.close', () => {
         args: ['app-server'],
         cwd: dir,
         env: {},
-        ownerExecutable: '/usr/local/bin/orca-provider-exec'
+        ownerExecutable: '/usr/local/bin/whale-provider-exec'
       },
       'chat-already-dead',
       undefined,
@@ -225,7 +225,7 @@ describe('ProviderRelayHost.close', () => {
   })
 
   it('keeps the relay registered and returns false for both overlapping closes when reap settles unproven', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-relay-host-overlap-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-relay-host-overlap-'))
     tempDirs.push(dir)
 
     let emitExit = (): void => {}
@@ -278,7 +278,7 @@ describe('ProviderRelayHost.close', () => {
         args: ['app-server'],
         cwd: dir,
         env: {},
-        ownerExecutable: '/usr/local/bin/orca-provider-exec'
+        ownerExecutable: '/usr/local/bin/whale-provider-exec'
       },
       'chat-overlap-close',
       undefined,
@@ -306,7 +306,7 @@ describe('ProviderRelayHost.close', () => {
   })
 
   it('reports treeCloseUnproven and refuses unopened deletion while reap is in flight after root exit', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-relay-host-inflight-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-relay-host-inflight-'))
     tempDirs.push(dir)
 
     const chatKey = 'chat-inflight-reap'
@@ -368,7 +368,7 @@ describe('ProviderRelayHost.close', () => {
         args: ['app-server'],
         cwd: dir,
         env: {},
-        ownerExecutable: '/usr/local/bin/orca-provider-exec'
+        ownerExecutable: '/usr/local/bin/whale-provider-exec'
       },
       chatKey,
       undefined,
@@ -558,7 +558,7 @@ describe('ProviderRelayHost.close', () => {
   it.each(['closed admission', 'missed readiness'])(
     'keeps an unproven tree indexed after %s',
     async (reason) => {
-      const dir = await mkdtemp(join(tmpdir(), 'orca-relay-host-retire-race-'))
+      const dir = await mkdtemp(join(tmpdir(), 'whale-relay-host-retire-race-'))
       tempDirs.push(dir)
 
       let accepting = true
@@ -609,7 +609,7 @@ describe('ProviderRelayHost.close', () => {
           args: ['acp'],
           cwd: dir,
           env: {},
-          ownerExecutable: '/usr/local/bin/orca-provider-exec',
+          ownerExecutable: '/usr/local/bin/whale-provider-exec',
           spawnFence: { instance: 'reserved-start', deadlineAtMs: Date.now() + 30_000 }
         },
         'acp-shared:antigravity:attempt-retire-race',
@@ -670,7 +670,7 @@ describe('ProviderRelayHost.close', () => {
           args: ['acp'],
           cwd: '/unused',
           env: {},
-          ownerExecutable: '/usr/local/bin/orca-provider-exec',
+          ownerExecutable: '/usr/local/bin/whale-provider-exec',
           spawnFence: { instance: 'reserved-start', deadlineAtMs: now + 100 }
         },
         'reserved-chat'
@@ -689,7 +689,7 @@ describe('ProviderRelayHost.close', () => {
   })
 
   it('waits out an in-flight close on attach and returns a non-null exit stamped closed', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-relay-host-attach-close-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-relay-host-attach-close-'))
     tempDirs.push(dir)
 
     let finishClose = (): void => {}
@@ -738,7 +738,7 @@ describe('ProviderRelayHost.close', () => {
         args: ['app-server'],
         cwd: dir,
         env: {},
-        ownerExecutable: '/usr/local/bin/orca-provider-exec'
+        ownerExecutable: '/usr/local/bin/whale-provider-exec'
       },
       'chat-attach-during-close',
       undefined,
@@ -768,7 +768,7 @@ describe('ProviderRelayHost.close', () => {
   })
 
   it('does not leave the relay attached when the attach stream closes during an in-flight close', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-relay-host-attach-closed-stream-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-relay-host-attach-closed-stream-'))
     tempDirs.push(dir)
 
     let finishClose = (): void => {}
@@ -817,7 +817,7 @@ describe('ProviderRelayHost.close', () => {
         args: ['app-server'],
         cwd: dir,
         env: {},
-        ownerExecutable: '/usr/local/bin/orca-provider-exec'
+        ownerExecutable: '/usr/local/bin/whale-provider-exec'
       },
       'chat-attach-stream-closed-during-close',
       undefined,

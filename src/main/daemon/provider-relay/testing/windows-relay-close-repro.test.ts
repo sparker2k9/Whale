@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { PassThrough } from 'node:stream'
 import type { ChildProcess } from 'node:child_process'
-import * as ProcessHost from '@orca/process-host'
+import * as ProcessHost from '@whale/process-host'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 type OsBoundary = {
@@ -129,7 +129,7 @@ vi.mock('../../../windows/windows-job-suspended-child', () => ({
   }
 }))
 
-vi.mock('@orca/process-host', async (importOriginal) => {
+vi.mock('@whale/process-host', async (importOriginal) => {
   const actual = await importOriginal<typeof ProcessHost>()
   return {
     ...actual,
@@ -230,7 +230,7 @@ afterEach(async () => {
 
 describe('Suspect 1 (#52836+#54375): Windows relay close after graceful stdin-end exit', () => {
   it('proves tree exit and removes a live Windows relay after graceful stdin-end exit so Codex delete succeeds', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-win-relay-close-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-win-relay-close-'))
     tempDirs.push(dir)
 
     const host = new ProviderRelayHost({
@@ -255,7 +255,7 @@ describe('Suspect 1 (#52836+#54375): Windows relay close after graceful stdin-en
         args: ['app-server'],
         cwd: dir,
         env: {},
-        ownerExecutable: '/usr/local/bin/orca-provider-exec'
+        ownerExecutable: '/usr/local/bin/whale-provider-exec'
       },
       CHAT_KEY,
       undefined,
@@ -330,14 +330,14 @@ describe('Suspect 1 (#52836+#54375): Windows relay close after graceful stdin-en
 describe('Windows relay forced close when taskkill cannot report the tree terminated', () => {
   const ROOT_PID = 42_421
   const ROOT_BORN = 1_000
-  const SELF = { pid: process.pid, ppid: 1, name: 'orca.exe', creationTimeMs: 1 }
+  const SELF = { pid: process.pid, ppid: 1, name: 'whale.exe', creationTimeMs: 1 }
   const ROOT = { pid: ROOT_PID, ppid: SELF.pid, name: 'claude.exe', creationTimeMs: ROOT_BORN }
   const BASH = { pid: 9_001, ppid: ROOT_PID, name: 'bash.exe', creationTimeMs: 1_001 }
   // Git Bash starts its commands outside the job, so ending the job leaves this running.
   const SLEEP = { pid: 9_002, ppid: BASH.pid, name: 'sleep.exe', creationTimeMs: 1_002 }
 
   async function spawnRelay(): Promise<{ host: ProviderRelayHost; relayId: string }> {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-win-relay-forced-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-win-relay-forced-'))
     tempDirs.push(dir)
     const host = new ProviderRelayHost({
       runtimeDir: dir,
@@ -362,7 +362,7 @@ describe('Windows relay forced close when taskkill cannot report the tree termin
         args: [],
         cwd: dir,
         env: {},
-        ownerExecutable: '/usr/local/bin/orca-provider-exec'
+        ownerExecutable: '/usr/local/bin/whale-provider-exec'
       },
       'win32-forced-close',
       undefined,
@@ -449,13 +449,13 @@ describe('Windows relay forced close when taskkill cannot report the tree termin
   })
 
   /** A forced close that can read no snapshot and gets no report from taskkill. */
-  async function forceCloseUnreadableTree(waitForCatchUp = false): Promise<{
+  async function forceCloseUnreadableTree(waitFWhaletchUp = false): Promise<{
     host: ProviderRelayHost
     relayId: string
     closed: boolean
   }> {
     const { host, relayId } = await spawnRelay()
-    if (waitForCatchUp) {
+    if (waitFWhaletchUp) {
       await new Promise((resolve) => setImmediate(resolve))
       await Promise.resolve()
     }

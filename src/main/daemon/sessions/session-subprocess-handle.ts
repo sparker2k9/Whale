@@ -34,7 +34,7 @@ export type RustPtySubprocessMeta = {
 }
 
 export type SubprocessHandle = {
-  /** Present only for sessions backed by the Rust PTY host (`orca-terminal-host`). */
+  /** Present only for sessions backed by the Rust PTY host (`whale-terminal-host`). */
   readonly rustPtyMeta?: RustPtySubprocessMeta
   /** Detach listeners/resources without killing the underlying PTY (used after live handover). */
   detachWithoutKilling?(): void

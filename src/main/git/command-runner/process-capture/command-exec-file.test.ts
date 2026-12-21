@@ -1,4 +1,4 @@
-import type * as WindowsPathExecutableModule from '@orca/process-host/windows-path-executable'
+import type * as WindowsPathExecutableModule from '@whale/process-host/windows-path-executable'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { commandExecFileAsync } from './command-exec-file'
 
@@ -13,7 +13,7 @@ vi.mock('../host-routing/wsl-command-resolution', () => ({
   resolveCommand: mocks.resolveCommand
 }))
 
-vi.mock('@orca/process-host/windows-path-executable', async (importOriginal) => {
+vi.mock('@whale/process-host/windows-path-executable', async (importOriginal) => {
   const actual = await importOriginal<typeof WindowsPathExecutableModule>()
   return {
     ...actual,

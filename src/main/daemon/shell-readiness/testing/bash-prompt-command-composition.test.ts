@@ -22,7 +22,7 @@ const LIFECYCLE_MARKER = new RegExp(
   'g'
 )
 const START_BEFORE_PROMPT = new RegExp(
-  `${String.fromCharCode(27)}]133;A${String.fromCharCode(7)}(?:(?!ORCA_PS1> )[\\s\\S])*${String.fromCharCode(27)}]133;C`
+  `${String.fromCharCode(27)}]133;A${String.fromCharCode(7)}(?:(?!WHALE_PS1> )[\\s\\S])*${String.fromCharCode(27)}]133;C`
 )
 
 function runInteractiveBash(
@@ -47,7 +47,7 @@ function runInteractiveBash(
       env: {
         ...inheritedEnv,
         HOME: tempHome,
-        ORCA_SHELL_FEATURES: 'ready',
+        WHALE_SHELL_FEATURES: 'ready',
         TERM: 'xterm',
         ...extraEnv
       },
@@ -132,7 +132,7 @@ PROMPT_COMMAND=(__status_a __status_b)
     expectLifecycle(output)
   })
 
-  itWithBash('keeps a scalar ending in an odd backslash isolated from Orca hooks', () => {
+  itWithBash('keeps a scalar ending in an odd backslash isolated from Whale hooks', () => {
     const profile = String.raw`PROMPT_COMMAND='printf "PROMPT_BACKSLASH:<%s>\n" safe \'
 `
     const output = runInteractiveBash(profile, tempHome)
@@ -141,7 +141,7 @@ PROMPT_COMMAND=(__status_a __status_b)
     expect(output.split('PROMPT_BACKSLASH:<\\>')).toHaveLength(
       bashPreservesOddTerminalBackslash ? 4 : 1
     )
-    expect(output).not.toContain('PROMPT_BACKSLASH:<__orca_')
+    expect(output).not.toContain('PROMPT_BACKSLASH:<__whale_')
     expectLifecycle(output)
   })
 
@@ -174,9 +174,9 @@ PROMPT_COMMAND='printf "PROMPT_REMATCH:<%s>\\n" "\${BASH_REMATCH[1]-unset}"'
     const output = runInteractiveBash(profile, tempHome)
 
     expect(output.split('PROMPT_DEBUG:<printf "PROMPT_HOOK\\n">')).toHaveLength(4)
-    expect(output).not.toContain('PROMPT_DEBUG:<(( __orca_exit_code == 0 ))>')
-    expect(output).not.toContain('PROMPT_DEBUG:<__orca_restore_prompt_status')
-    expect(output).not.toContain('PROMPT_DEBUG:<eval "$__orca_prompt_part">')
+    expect(output).not.toContain('PROMPT_DEBUG:<(( __whale_exit_code == 0 ))>')
+    expect(output).not.toContain('PROMPT_DEBUG:<__whale_restore_prompt_status')
+    expect(output).not.toContain('PROMPT_DEBUG:<eval "$__whale_prompt_part">')
     expectLifecycle(output)
   })
 
@@ -198,9 +198,9 @@ PROMPT_COMMAND='printf "PROMPT_REMATCH:<%s>\\n" "\${BASH_REMATCH[1]-unset}"'
       '\x1b]133;A\x07',
       '\x1b]133;C\x07'
     ])
-    expect(output).not.toContain('PROMPT_DEBUG:<__orca_prompt_status=')
-    expect(output).not.toContain('PROMPT_DEBUG:<__orca_prompt_had_functrace="">')
-    expect(output).not.toContain('PROMPT_DEBUG:<__orca_outer_debug_trap_spec=')
+    expect(output).not.toContain('PROMPT_DEBUG:<__whale_prompt_status=')
+    expect(output).not.toContain('PROMPT_DEBUG:<__whale_prompt_had_functrace="">')
+    expect(output).not.toContain('PROMPT_DEBUG:<__whale_outer_debug_trap_spec=')
   })
 
   itWithBash('forwards a DEBUG trap replaced after startup', () => {
@@ -233,12 +233,12 @@ PROMPT_COMMAND='printf "PROMPT_REMATCH:<%s>\\n" "\${BASH_REMATCH[1]-unset}"'
     ['daemon', getDaemonBashShellReadyRcfileContent],
     ['local PTY', getBashShellReadyRcfileContent]
   ])('starts each command once, after its prompt, under functrace (%s)', (_name, getRcfile) => {
-    // Why: functrace runs DEBUG in Orca's trap helpers and in prompt $(...) subshells.
-    const profile = ['set -T', "PS0='$(:)'", "PS1='$(:)ORCA_PS1> '"].join('\n')
+    // Why: functrace runs DEBUG in Whale's trap helpers and in prompt $(...) subshells.
+    const profile = ['set -T', "PS0='$(:)'", "PS1='$(:)WHALE_PS1> '"].join('\n')
     const input = "trap ':' DEBUG\nfalse\nexit 0\n"
     const output = runInteractiveBash(profile, tempHome, input, getRcfile())
 
-    expect(output).toContain('ORCA_PS1> ')
+    expect(output).toContain('WHALE_PS1> ')
     expect(output).not.toMatch(START_BEFORE_PROMPT)
     expectLifecycle(output)
   })
@@ -255,12 +255,12 @@ PROMPT_COMMAND='printf "PROMPT_REMATCH:<%s>\\n" "\${BASH_REMATCH[1]-unset}"'
     expectLifecycle(output)
   })
 
-  itWithBash('does not recurse when a user trap installs Orca preexec', () => {
+  itWithBash('does not recurse when a user trap installs Whale preexec', () => {
     const profile = [
       // Why: recursion then fails fast with a nesting error instead of exhausting the stack.
       'FUNCNEST=100',
-      // Why: wait for Orca's preexec to exist; earlier, every rcfile command runs the system command-not-found handler.
-      `trap 'declare -F __orca_osc133_preexec >/dev/null && trap '\\''__orca_osc133_preexec'\\'' DEBUG 2>/dev/null; printf "PRIVATE_TRAP\\n"' DEBUG`,
+      // Why: wait for Whale's preexec to exist; earlier, every rcfile command runs the system command-not-found handler.
+      `trap 'declare -F __whale_osc133_preexec >/dev/null && trap '\\''__whale_osc133_preexec'\\'' DEBUG 2>/dev/null; printf "PRIVATE_TRAP\\n"' DEBUG`,
       'PROMPT_COMMAND=\'printf "HOOK_PRIVATE\\n"\''
     ].join('\n')
     const output = runInteractiveBash(profile, tempHome)
@@ -282,11 +282,11 @@ PROMPT_COMMAND='printf "PROMPT_REMATCH:<%s>\\n" "\${BASH_REMATCH[1]-unset}"'
     const output = runInteractiveBash(
       profile,
       tempHome,
-      'echo __orca_osc133_probe\nfalse\nexit 0\n'
+      'echo __whale_osc133_probe\nfalse\nexit 0\n'
     )
     const commands = [...output.matchAll(/PROMPT_PREEXEC:<([^>]+)>/g)].map((match) => match[1])
 
-    expect(commands).toEqual(['echo __orca_osc133_probe', 'false', 'exit 0'])
+    expect(commands).toEqual(['echo __whale_osc133_probe', 'false', 'exit 0'])
     expectLifecycle(output)
   })
 
@@ -298,14 +298,14 @@ PROMPT_COMMAND='printf "PROMPT_REMATCH:<%s>\\n" "\${BASH_REMATCH[1]-unset}"'
   itWithBash.each(legacyBashProfiles)(
     'brackets the local startup command after its echo (%s, profile `%s`)',
     (bash, profile) => {
-      const startup = String.raw`printf '%s\n' "$ORCA_TEST_STARTUP_VALUE"; false`
+      const startup = String.raw`printf '%s\n' "$WHALE_TEST_STARTUP_VALUE"; false`
       const output = runInteractiveBash(
-        `${profile}\nPS1='ORCA_PS1> '\n`,
+        `${profile}\nPS1='WHALE_PS1> '\n`,
         tempHome,
         'true\nexit 0\n',
         getBashShellReadyRcfileContent(),
         bash,
-        { [POSIX_SHELL_STARTUP_COMMAND_ENV]: startup, ORCA_TEST_STARTUP_VALUE: 'PROGRAM_OUTPUT' }
+        { [POSIX_SHELL_STARTUP_COMMAND_ENV]: startup, WHALE_TEST_STARTUP_VALUE: 'PROGRAM_OUTPUT' }
       )
       const echo = output.indexOf(startup)
       const start = output.indexOf('\x1b]133;C\x07')
@@ -317,7 +317,7 @@ PROMPT_COMMAND='printf "PROMPT_REMATCH:<%s>\\n" "\${BASH_REMATCH[1]-unset}"'
       expect(finish).toBeGreaterThan(paint)
       // Nothing left in the hook (e.g. a trailing statement under functrace) starts a command.
       expect(output.indexOf('\x1b]133;C\x07', finish)).toBeGreaterThan(
-        output.indexOf('ORCA_PS1> ', finish)
+        output.indexOf('WHALE_PS1> ', finish)
       )
       // The next typed command keeps its own start: the hook closed the startup command itself.
       expect(output.match(LIFECYCLE_MARKER)).toEqual([
@@ -405,7 +405,7 @@ PROMPT_COMMAND='printf "PROMPT_REMATCH:<%s>\\n" "\${BASH_REMATCH[1]-unset}"'
     }
   )
 
-  // Why: under function tracing Orca's chained DEBUG trap would fire preexec during prompt hooks.
+  // Why: under function tracing Whale's chained DEBUG trap would fire preexec during prompt hooks.
   itWithBash.each(['__bp_enable_subshells=1', 'set -o functrace', 'shopt -s extdebug'])(
     'leaves the bash-preexec install to the first prompt after `%s`',
     (tracing) => {
@@ -448,23 +448,23 @@ PROMPT_COMMAND='printf "PROMPT_REMATCH:<%s>\\n" "\${BASH_REMATCH[1]-unset}"'
       expect(rcfile).toContain(LEGACY_GATE)
       const legacyRcfile = rcfile.replaceAll(LEGACY_GATE, '0')
       const output = runInteractiveBash(
-        "PS1='ORCA_PS1> '",
+        "PS1='WHALE_PS1> '",
         tempHome,
         `${trapChange}\ntrue\nexit 0\n`,
         legacyRcfile,
         bash
       )
 
-      expect(output).toContain('ORCA_PS1> ')
+      expect(output).toContain('WHALE_PS1> ')
       expect(output).not.toMatch(START_BEFORE_PROMPT)
       expectLifecycle(output, 0)
     }
   )
 
   itWithBash.each([
-    ['status capture', '__orca_prompt_status=$?'],
-    ['trap capture', '__orca_outer_debug_trap_spec="$(trap -p DEBUG)"'],
-    ['trap re-arm', 'trap "__orca_osc133_preexec" DEBUG']
+    ['status capture', '__whale_prompt_status=$?'],
+    ['trap capture', '__whale_outer_debug_trap_spec="$(trap -p DEBUG)"'],
+    ['trap re-arm', 'trap "__whale_osc133_preexec" DEBUG']
   ])('does not suppress lifecycle for an exact foreground %s', (_name, command) => {
     const output = runInteractiveBash('', tempHome, `${command}\nfalse\nexit 0\n`)
 

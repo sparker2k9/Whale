@@ -2,11 +2,11 @@ import { parentPort } from 'node:worker_threads'
 import { handleOpenCodeSqliteRequest } from '../ai-vault/scanners/opencode/reader-transport/session-scanner-opencode-sqlite-dispatch'
 import type { OpenCodeSqliteWorkerRequest } from '../ai-vault/scanners/opencode/reader-transport/session-scanner-opencode-sqlite-worker-protocol'
 import {
-  isOrcaJournalSqliteRequest,
-  type OrcaJournalSqliteRequest,
-  type OrcaJournalSqliteResponse
-} from '../ai-vault/scanners/orca-journal/orca-journal-sqlite-protocol'
-import { handleOrcaJournalSqliteRequest } from '../ai-vault/scanners/orca-journal/session-scanner-orca-journal-sqlite-dispatch'
+  isWhaleJournalSqliteRequest,
+  type WhaleJournalSqliteRequest,
+  type WhaleJournalSqliteResponse
+} from '../ai-vault/scanners/whale-journal/whale-journal-sqlite-protocol'
+import { handleWhaleJournalSqliteRequest } from '../ai-vault/scanners/whale-journal/session-scanner-whale-journal-sqlite-dispatch'
 import { handleForeignSqliteReaderRequest } from './foreign-sqlite-reader-dispatch'
 import type {
   ForeignSqliteReaderRequest,
@@ -14,7 +14,7 @@ import type {
 } from './foreign-sqlite-reader-protocol'
 import { installWorkerSendLedger } from '../worker-threads/worker-send-ledger'
 
-installWorkerSendLedger('orca-foreign-sqlite-reader')
+installWorkerSendLedger('whale-foreign-sqlite-reader')
 
 // Keep OpenCode dispatch separate because SSH/WSL relays bundle it without the other readers.
 
@@ -26,7 +26,7 @@ const port = parentPort
 type ReaderRequest =
   | OpenCodeSqliteWorkerRequest
   | ForeignSqliteReaderRequest
-  | OrcaJournalSqliteRequest
+  | WhaleJournalSqliteRequest
 
 // A Record so a new OpenCode request kind fails typecheck until it is routed here.
 const OPENCODE_REQUEST_KINDS: Record<OpenCodeSqliteWorkerRequest['kind'], true> = {
@@ -50,12 +50,12 @@ function isOpenCodeRequest(request: ReaderRequest): request is OpenCodeSqliteWor
 
 function handle(
   request: ReaderRequest
-): Promise<ForeignSqliteReaderResponse | OrcaJournalSqliteResponse> {
+): Promise<ForeignSqliteReaderResponse | WhaleJournalSqliteResponse> {
   if (isOpenCodeRequest(request)) {
     return handleOpenCodeSqliteRequest(request)
   }
-  if (isOrcaJournalSqliteRequest(request)) {
-    return Promise.resolve(handleOrcaJournalSqliteRequest(request))
+  if (isWhaleJournalSqliteRequest(request)) {
+    return Promise.resolve(handleWhaleJournalSqliteRequest(request))
   }
   return Promise.resolve(handleForeignSqliteReaderRequest(request))
 }

@@ -1,4 +1,4 @@
-import { runProcess, spawnProcess } from '@orca/process-host'
+import { runProcess, spawnProcess } from '@whale/process-host'
 import { randomBytes } from 'node:crypto'
 import { readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -10,7 +10,7 @@ import {
 } from './daemon-cgroup-scope'
 import { systemctlEnv } from './daemon-scope-death-watch'
 
-export const TERMINAL_HOST_SCOPE_UNIT_PREFIX = 'orca-terminal-host-'
+export const TERMINAL_HOST_SCOPE_UNIT_PREFIX = 'whale-terminal-host-'
 export const TERMINAL_HOST_OWNER_FILE_NAME = 'pty-host-v2.owner'
 // Two TimeoutStopSec=5s phases (the host's terminal slice, then the host scope) plus headroom.
 const ORPHANED_HOST_STOP_TIMEOUT_MS = 12_000

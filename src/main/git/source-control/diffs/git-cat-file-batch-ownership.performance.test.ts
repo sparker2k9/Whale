@@ -49,7 +49,7 @@ describe.skipIf(process.platform === 'win32')('verifyWorktreeGitDirOwnership war
     // Frozen before the fixture is written, so every read signs the config as a recent write and the warm read cannot
     // miss the cache by crossing the racy-write window on a slow runner. Real timers keep the verify deadlines working.
     vi.useFakeTimers({ toFake: ['Date'] })
-    root = realpathSync(mkdtempSync(join(tmpdir(), 'orca-ownership-perf-')))
+    root = realpathSync(mkdtempSync(join(tmpdir(), 'whale-ownership-perf-')))
     worktreePath = join(root, 'repo')
     const gitDir = join(worktreePath, '.git')
     mkdirSync(join(gitDir, 'objects'), { recursive: true })

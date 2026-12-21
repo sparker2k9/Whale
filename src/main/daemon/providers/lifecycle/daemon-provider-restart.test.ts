@@ -179,7 +179,7 @@ describe('daemon restart', () => {
   })
 
   it('waits for an in-flight spawner start before destructive work, allows pre-existing stale handles, and records deliberate stops', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-restart-overlap-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-restart-overlap-'))
     dirs.push(dir)
     const freshOwner = { pid: 303, startedAtMs: 3_000, launchNonce: 'concurrent-fresh-B' }
     const enteredWait = Promise.withResolvers<void>()
@@ -273,7 +273,7 @@ describe('daemon restart', () => {
   })
 
   it('preserves pending code-139 crash on unacknowledged shutdown cleanup and retires A on proven kill before takeover throw', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-restart-ack-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-restart-ack-'))
     dirs.push(dir)
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
     try {

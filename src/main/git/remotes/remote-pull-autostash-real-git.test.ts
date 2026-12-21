@@ -24,14 +24,14 @@ async function commitFile(cwd: string, name: string, content: string): Promise<v
 }
 
 function configureClone(cwd: string): void {
-  git(cwd, ['config', 'user.name', 'Orca Test'])
-  git(cwd, ['config', 'user.email', 'orca@example.invalid'])
+  git(cwd, ['config', 'user.name', 'Whale Test'])
+  git(cwd, ['config', 'user.email', 'whale@example.invalid'])
 }
 
 beforeEach(async () => {
   vi.stubEnv('GIT_CONFIG_NOSYSTEM', '1')
   invalidateGitUpstreamStatusReads()
-  root = await realpath(await mkdtemp(join(tmpdir(), 'orca-pull-autostash-')))
+  root = await realpath(await mkdtemp(join(tmpdir(), 'whale-pull-autostash-')))
   vi.stubEnv('GIT_CONFIG_GLOBAL', join(root, 'no-global-gitconfig'))
   const remote = join(root, 'remote.git')
   work = join(root, 'work')

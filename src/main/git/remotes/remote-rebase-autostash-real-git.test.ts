@@ -15,7 +15,7 @@ describe('gitPullRebaseFromBase with rebase.autoStash', () => {
   })
 
   function createDirtyFeatureBehindOrigin(dirtyFile: string, dirtyText: string) {
-    const root = mkdtempSync(join(tmpdir(), 'orca-rebase-autostash-'))
+    const root = mkdtempSync(join(tmpdir(), 'whale-rebase-autostash-'))
     tempPaths.push(root)
     const remotePath = join(root, 'remote.git')
     const repoPath = join(root, 'repo')
@@ -28,8 +28,8 @@ describe('gitPullRebaseFromBase with rebase.autoStash', () => {
         stdio: ['ignore', 'pipe', 'pipe']
       })
     const write = (file: string, text: string) => writeFileSync(join(repoPath, file), text)
-    git('config', 'user.name', 'Orca Test')
-    git('config', 'user.email', 'orca@example.test')
+    git('config', 'user.name', 'Whale Test')
+    git('config', 'user.email', 'whale@example.test')
     git('config', 'commit.gpgSign', 'false')
     git('config', 'core.hooksPath', '.git/no-hooks')
     git('config', 'rebase.autoStash', 'true')

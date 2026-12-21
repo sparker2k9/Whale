@@ -47,7 +47,7 @@ describePosix('gitStreamStdout on the POSIX process worker', () => {
 
   beforeAll(async () => {
     entry = await createWorkerThreadChildProcessTestEntry()
-    repoDir = await mkdtemp(join(tmpdir(), 'orca-git-stream-worker-'))
+    repoDir = await mkdtemp(join(tmpdir(), 'whale-git-stream-worker-'))
     execFileSync('git', ['init', '-b', 'main'], { cwd: repoDir, stdio: 'ignore' })
     execFileSync('git', ['config', 'user.email', 'test@example.com'], {
       cwd: repoDir,

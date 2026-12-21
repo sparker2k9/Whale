@@ -1,6 +1,6 @@
 // macOS's own record of a terminal-host folder denial: tccd decisions and kernel sandbox denies.
 
-import type { runProcess } from '@orca/process-host'
+import type { runProcess } from '@whale/process-host'
 import { z } from 'zod'
 import { lazyZodSchema } from '../../../shared/schema/lazy-zod-schema'
 import type { MacTccFolderClass } from '../../../shared/telemetry/daemon-adoption-telemetry'

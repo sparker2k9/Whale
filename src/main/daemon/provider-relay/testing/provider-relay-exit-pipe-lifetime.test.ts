@@ -345,7 +345,7 @@ describe('provider relay exit and inherited pipe lifetime', () => {
   it('detaches SuspendedJobChild socket close listeners without destroying open inherited sockets', async () => {
     const pipePrefix =
       process.platform === 'win32'
-        ? `\\\\.\\pipe\\orca-test-suspended-${process.pid}-${randomUUID()}`
+        ? `\\\\.\\pipe\\whale-test-suspended-${process.pid}-${randomUUID()}`
         : join(dir, 'suspended')
     const servers = await Promise.all(
       [0, 1, 2].map(async (slot) => {
@@ -499,7 +499,7 @@ describe('provider relay exit and inherited pipe lifetime', () => {
         args: [],
         cwd: dir,
         env: {},
-        ownerExecutable: join(dir, 'orca-provider-exec')
+        ownerExecutable: join(dir, 'whale-provider-exec')
       },
       'chat-close-paused'
     )
@@ -639,7 +639,7 @@ describe('provider relay exit and inherited pipe lifetime', () => {
           args: [],
           cwd: dir,
           env: {},
-          ownerExecutable: join(dir, 'orca-provider-exec')
+          ownerExecutable: join(dir, 'whale-provider-exec')
         },
         'chat-blocked-replay'
       )
@@ -717,7 +717,7 @@ describe('provider relay exit and inherited pipe lifetime', () => {
           args: [],
           cwd: dir,
           env: {},
-          ownerExecutable: join(dir, 'orca-provider-exec')
+          ownerExecutable: join(dir, 'whale-provider-exec')
         },
         'chat-close-memory-bound'
       )
@@ -829,7 +829,7 @@ describe('provider relay exit and inherited pipe lifetime', () => {
           args: [],
           cwd: dir,
           env: {},
-          ownerExecutable: join(dir, 'orca-provider-exec')
+          ownerExecutable: join(dir, 'whale-provider-exec')
         },
         'chat-blank-lines-bound'
       )

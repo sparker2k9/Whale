@@ -1,4 +1,4 @@
-import { resolveWindowsPathExecutable } from '@orca/process-host/windows-path-executable'
+import { resolveWindowsPathExecutable } from '@whale/process-host/windows-path-executable'
 import { withWindowsLongPathGitArgs } from '../../../../shared/git/compatibility/windows-long-path-git-args'
 import { wslDistroForCommand } from '../../../../shared/file-access/wsl-paths'
 import { assertWslBridgePathOnline } from '../../../wsl/host-lifecycle/wsl-bridge-offline'

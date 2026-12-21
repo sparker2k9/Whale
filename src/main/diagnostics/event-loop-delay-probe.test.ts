@@ -193,7 +193,7 @@ describe('event-loop-delay-probe sleep vs stall diagnostics', () => {
     })
 
     // 2) Real sync read wrapped in enterSyncCall/exitSyncCall produces wall vs thread CPU with ~0 drift and no sleep.
-    const dir = mkdtempSync(join(tmpdir(), 'orca-stall-probe-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-stall-probe-'))
     const filePath = join(dir, 'payload.bin')
     try {
       writeFileSync(filePath, Buffer.alloc(2 * 1024 * 1024, 0x61))
@@ -274,7 +274,7 @@ describe('event-loop-delay-probe sleep vs stall diagnostics', () => {
       longGapStartedAtMs: 1_000,
       longGapSyncCall: {
         source: 'fs.readFileSync',
-        label: '/tmp/orca-profile-index.json',
+        label: '/tmp/whale-profile-index.json',
         startedAtMs: 1_010,
         durationMs: 8_600,
         cpuMs: 12
@@ -292,7 +292,7 @@ describe('event-loop-delay-probe sleep vs stall diagnostics', () => {
         'eventLoop.maxGapWallDriftMs': 3,
         'eventLoop.maxGapSleepOverlap': true,
         'eventLoop.suspendsSinceLastTick': 1,
-        'eventLoop.longGapSyncCall': 'fs.readFileSync: orca-profile-index.json',
+        'eventLoop.longGapSyncCall': 'fs.readFileSync: whale-profile-index.json',
         'eventLoop.longGapSyncCallMs': 8_600,
         'eventLoop.longGapSyncCallCpuMs': 12,
         'host.systemIdleState': 'locked',

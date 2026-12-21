@@ -54,7 +54,7 @@ describe('daemon death tracker recovery edge cases', () => {
   })
 
   it('flushes only settled deaths across overlapping quit/uninstall fences, non-abort quit failures, and manual restart commit', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-death-veto-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-death-veto-'))
     dirs.push(dir)
     const idA = id(8001, 1_000, 'veto-A')
     const idB = id(8002, 2_000, 'veto-B')
@@ -123,7 +123,7 @@ describe('daemon death tracker recovery edge cases', () => {
   })
 
   it('reconciles preflight stops vs attributed self-retirement, preserves unstopped B, and clears stale lastObservedLive on newer stop', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-death-preflight-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-death-preflight-'))
     dirs.push(dir)
     const idA = id(8101, 1_000, 'pre-A')
     const idB = id(8102, 2_000, 'pre-B')
@@ -206,7 +206,7 @@ describe('daemon death tracker recovery edge cases', () => {
   })
 
   it('blocks queued recovery after shutdown, coalesces duplicate death reports, revives direct reconnects, and rejects reused PID exits', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-death-revive-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-death-revive-'))
     dirs.push(dir)
     const pidPath = join(dir, 'daemon.pid')
     const idA = id(8201, 1_000, 'rev-A')
@@ -450,7 +450,7 @@ describe('daemon death tracker recovery edge cases', () => {
   })
 
   it('preserves newer raw hello arriving mid-preflight, retires on replaced/retiring-timeout/handover-retiring, and distinguishes accepted vs refused disconnectOnly shutdownIfIdle', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-death-ack-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-death-ack-'))
     dirs.push(dir)
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
     try {
@@ -680,7 +680,7 @@ describe('daemon death tracker recovery edge cases', () => {
       ) => {
         trackMock.mockClear()
         const subDir = mkdtempSync(
-          join(tmpdir(), `orca-preflight-${exitCode}-${failAfterPreflight}-`)
+          join(tmpdir(), `whale-preflight-${exitCode}-${failAfterPreflight}-`)
         )
         dirs.push(subDir)
         let nowMs = 1_000

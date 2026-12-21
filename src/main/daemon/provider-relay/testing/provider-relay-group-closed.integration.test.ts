@@ -26,7 +26,7 @@ describe.skipIf(process.platform !== 'darwin' && process.platform !== 'linux')(
     /** The daemon's own host, owner binary and reaper; only the snapshot read is made to fail. */
     async function closeRelayWithUnreadableSnapshot(): Promise<ProviderRelayHost> {
       dir = await mkdtemp(join(tmpdir(), 'relay-group-closed-'))
-      const owner = join(dir, 'orca-provider-exec')
+      const owner = join(dir, 'whale-provider-exec')
       execFileSync(process.platform === 'darwin' ? 'clang' : 'cc', [
         '-std=c11',
         '-O2',

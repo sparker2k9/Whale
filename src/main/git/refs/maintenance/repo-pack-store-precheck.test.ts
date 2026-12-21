@@ -23,7 +23,7 @@ describe('pack maintenance small-store gate', () => {
   const span = { setAttribute: vi.fn() }
 
   beforeEach(() => {
-    repoPath = mkdtempSync(join(tmpdir(), 'orca-pack-precheck-'))
+    repoPath = mkdtempSync(join(tmpdir(), 'whale-pack-precheck-'))
     commonDir = join(repoPath, '.git')
     const packDir = join(commonDir, 'objects', 'pack')
     mkdirSync(packDir, { recursive: true })

@@ -199,7 +199,7 @@ describe('isGitAutoMaintenanceDisabled & withoutLegacyGitConfigEnv', () => {
   })
 
   it('treats only column-0 # as a comment in objects/info/alternates', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-alt-guard-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-alt-guard-'))
     try {
       mkdirSync(join(dir, 'objects', 'info'), { recursive: true })
       const altPath = join(dir, 'objects', 'info', 'alternates')

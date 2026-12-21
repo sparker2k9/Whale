@@ -1,6 +1,6 @@
 import { readdir, readFile, readlink, realpath } from 'node:fs/promises'
 import { basename, resolve } from 'node:path'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { LSOF_NONBLOCKING_ARGS } from '../../shared/process-observation/lsof-nonblocking-args'
 import { psLocaleEnvironment } from '../../shared/process-observation/tables/ps-locale-environment'
 import { sliceAtCodeUnitLimit } from '../../shared/text/surrogate-safe-text-slice'

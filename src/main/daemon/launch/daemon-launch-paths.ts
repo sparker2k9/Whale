@@ -54,7 +54,7 @@ export type DaemonEntryFileName = 'daemon-entry.js' | 'daemon-relay-entry.js'
 
 export function getDaemonEntryPath(entryFileName: DaemonEntryFileName = 'daemon-entry.js'): string {
   const appPath = getAppEnvironment().getAppPath()
-  // Electron needs the unpacked script; packaged orcad has no asar to redirect.
+  // Electron needs the unpacked script; packaged whaled has no asar to redirect.
   const basePath = appPath.includes('app.asar')
     ? appPath.replace('app.asar', 'app.asar.unpacked')
     : appPath
@@ -72,7 +72,7 @@ export function resolveStaleDaemonRecycleVersion(): string | null {
 }
 
 export function daemonLogArgs(): string[] {
-  const disabled = (process.env.ORCA_DIAGNOSTICS_DISABLED ?? '').trim().toLowerCase()
+  const disabled = (process.env.WHALE_DIAGNOSTICS_DISABLED ?? '').trim().toLowerCase()
   return disabled === '1' || disabled === 'true' ? [] : ['--log-file', getDaemonLogFilePath()]
 }
 

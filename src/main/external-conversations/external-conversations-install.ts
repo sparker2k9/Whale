@@ -34,13 +34,13 @@ import { liveEmptyTurnRetry } from './external-conversation-reply-empty-retry'
 import { ConnectorReplyRecovery } from './external-conversation-reply-recovery'
 import { endRestartCutTurns, heldTurnEnds } from './external-conversation-restart-cuts'
 import type { OrchestrationDb } from '../runtime/orchestration/db/orchestration-db'
-import { canonicalOrcaSessionId } from '../runtime/orchestration/addressing/session-lineage/canonical-orca-session-id'
+import { canonicalWhaleSessionId } from '../runtime/orchestration/addressing/session-lineage/canonical-whale-session-id'
 import { threadActsFor } from '../../shared/bots/bot-acts-for'
 import {
   readBotConversationActsFor,
   type BotConversationActsForSources
 } from '../bots/bot-conversation-acts-for'
-import { isOrcaSessionId } from '../../shared/agent-session/identity/orca-session-address'
+import { isWhaleSessionId } from '../../shared/agent-session/identity/whale-session-address'
 import {
   CONNECTOR_CLOUD_PROMPTS_AUDIENCE_FEATURE,
   type ConnectorCloudFeature
@@ -76,7 +76,7 @@ export function installExternalConversations(
     getConnectorCloud?: () =>
       | (SlackMirrorCloud & {
           refResolver(): ConnectorRefResolver | null
-          orcaAccountName(): string
+          whaleAccountName(): string
           repliesFilled(): void
           reply: LeaveLinesCloud['reply']
         })
@@ -88,7 +88,7 @@ export function installExternalConversations(
   }
 ): {
   current(): ExternalConversationSeam | null
-  /** Posts the owner's Orca-typed messages to their bot chats' Slack threads; lives with the seam. */
+  /** Posts the owner's Whale-typed messages to their bot chats' Slack threads; lives with the seam. */
   slackMirror(): SlackMirror | null
   /** A bot thread in this chat is no longer new, on every client; a teammate's read leaves it (rule 6). */
   threadSeen(sessionId: string, reader: RpcCallerScope | undefined): void
@@ -107,7 +107,7 @@ export function installExternalConversations(
       new SlackMirror({
         store,
         cloud: () => runtime.getConnectorCloud?.() ?? null,
-        orcaName: () => runtime.getConnectorCloud?.()?.orcaAccountName() ?? '',
+        whaleName: () => runtime.getConnectorCloud?.()?.whaleAccountName() ?? '',
         botSetting: (botId) => store.getBots?.().find((bot) => bot.id === botId)?.slackMirror,
         readMessage: async (sessionId, itemId) => {
           const reads = await getStructuredAgentSessionHost()?.journalReads(sessionId)
@@ -185,7 +185,7 @@ export function installExternalConversations(
       actsForOf: (sessionId) => {
         const recorded = readBotConversationActsFor(
           runtime,
-          isOrcaSessionId(sessionId) ? canonicalOrcaSessionId(sessionId) : sessionId
+          isWhaleSessionId(sessionId) ? canonicalWhaleSessionId(sessionId) : sessionId
         )
         return recorded && threadActsFor(recorded.actsFor)
       },

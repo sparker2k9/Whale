@@ -9,7 +9,7 @@ import {
 } from '../../shared/connectors/external-conversation-link'
 import { parseSlackPlace, SLACK_ID, SLACK_TS } from '../../shared/connectors/slack-mirror-state'
 
-// A terminal pane's link from an older Orca has no session and is skipped.
+// A terminal pane's link from an older Whale has no session and is skipped.
 const ExternalConversationLinkSchema = lazyZodSchema(() =>
   z.object({
     source: z.enum(CONNECTOR_SOURCES),
@@ -38,7 +38,7 @@ const ExternalConversationLinkSchema = lazyZodSchema(() =>
     bot: z.object({ kind: z.enum(['bot', 'bot-chat']), botId: z.string().min(1) }).optional(),
     title: z.string().optional(),
     place: z.string().optional(),
-    lastTurn: z.enum(['conversation', 'orca']).optional(),
+    lastTurn: z.enum(['conversation', 'whale']).optional(),
     adoptedTurn: z.object({ itemId: z.string().min(1), at: z.number().positive() }).optional(),
     seenAt: z.number().nullable().optional(),
     // Mirror facts read loosely: a malformed one is dropped alone, never the link.

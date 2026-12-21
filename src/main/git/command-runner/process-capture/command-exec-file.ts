@@ -1,4 +1,4 @@
-import { resolveWindowsPathExecutableIfPresent } from '@orca/process-host/windows-path-executable'
+import { resolveWindowsPathExecutableIfPresent } from '@whale/process-host/windows-path-executable'
 import { isWindowsBatchScript } from '../../../../shared/shell/launch/windows-batch-spawn'
 import { resolveWindowsCommand } from '../../../windows/windows-command-paths'
 import { isMissingCommandBinaryError } from './exec-error'

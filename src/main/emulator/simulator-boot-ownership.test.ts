@@ -77,12 +77,12 @@ describe('SimulatorBootOwnership', () => {
     const attached = ownership.boot(UDID)
     await vi.runAllTimersAsync()
     await attached
-    await ownership.shutdown(UDID, { onlyIfBootedByOrca: true })
+    await ownership.shutdown(UDID, { onlyIfBootedByWhale: true })
 
     expect(simctl.commands).not.toContain('shutdown')
   })
 
-  it('keeps Orca as owner when a second attach arrives while Orca is booting the simulator', async () => {
+  it('keeps Whale as owner when a second attach arrives while Whale is booting the simulator', async () => {
     simctl.states = ['Shutdown', 'Booting', 'Booted']
     simctl.bootResults = [null, 'Unable to boot device in current state: Booting']
     const ownership = new SimulatorBootOwnership()
@@ -91,7 +91,7 @@ describe('SimulatorBootOwnership', () => {
     const second = ownership.boot(UDID)
     await vi.runAllTimersAsync()
     await Promise.all([first, second])
-    await ownership.shutdown(UDID, { onlyIfBootedByOrca: true })
+    await ownership.shutdown(UDID, { onlyIfBootedByWhale: true })
 
     expect(simctl.commands).toContain('shutdown')
   })

@@ -1,7 +1,7 @@
 import { realpath } from 'node:fs/promises'
 import type { ChildProcessWithoutNullStreams } from 'node:child_process'
-import { spawnProcess } from '@orca/process-host'
-import { windowsPowerShellPath } from '@orca/process-host/windows-system-binary'
+import { spawnProcess } from '@whale/process-host'
+import { windowsPowerShellPath } from '@whale/process-host/windows-system-binary'
 
 const TIMEOUT_MS = 5_000
 const MAX_OUTPUT_CHARS = 1024 * 1024

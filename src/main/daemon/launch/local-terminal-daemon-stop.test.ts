@@ -17,7 +17,7 @@ import {
 } from './local-terminal-daemon-stop'
 
 it('reconciles the approved primary only after its PID exits even when both files are gone', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-stop-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-stop-'))
   const child = spawn(process.execPath, ['-e', ''], { windowsHide: true })
   try {
     const pid = child.pid!
@@ -82,7 +82,7 @@ it.skipIf(process.platform !== 'linux')(
 )
 
 it('uninstall refuses an unapproved relay and a replacement behind the approved PID record', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-stop-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-stop-'))
   const dir = relayRuntimeDirFor(daemonRuntimeDirFor(root))
   const socketPath = getDaemonSocketPath(dir)
   const tokenPath = getDaemonTokenPath(dir)

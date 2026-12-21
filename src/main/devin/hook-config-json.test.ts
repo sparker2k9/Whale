@@ -17,7 +17,7 @@ it('reads and edits a Devin config.json saved with a UTF-8 BOM', () => {
   }
   const nextHooks: NonNullable<HooksConfig['hooks']> = {
     ...userHooks,
-    Stop: [{ hooks: [{ type: 'command', command: 'orca' }] }]
+    Stop: [{ hooks: [{ type: 'command', command: 'whale' }] }]
   }
 
   expect(parseDevinHooksConfigText(saved, 'Devin config.json')).toEqual({ hooks: userHooks })
@@ -28,7 +28,7 @@ it('reads and edits a Devin config.json saved with a UTF-8 BOM', () => {
 })
 
 it('removes a sole hook property that ends with a trailing comma without leaving a stray comma', () => {
-  const saved = `${BOM}{"hooks":{"Stop":[{"hooks":[{"type":"command","command":"orca"}]}],}}`
+  const saved = `${BOM}{"hooks":{"Stop":[{"hooks":[{"type":"command","command":"whale"}]}],}}`
   const removed = serializeDevinHooksConfig(saved, { hooks: {} })
   expect(removed).toBe(`${BOM}{"hooks":{}}`)
   expect(parseDevinHooksConfigText(removed, 'Devin config.json')).toEqual({ hooks: {} })

@@ -1,6 +1,6 @@
 // Whether the live helper and its on-disk copy still carry the app's signature at a denial.
 
-import type { runProcess } from '@orca/process-host'
+import type { runProcess } from '@whale/process-host'
 import type { SignatureCheck } from '../../../shared/terminal/daemon/daemon-tcc-denial-capture'
 
 const CODESIGN = '/usr/bin/codesign'

@@ -18,7 +18,7 @@ afterEach(async () => {
 })
 
 it('reads blame authors and summaries as UTF-8 when i18n.logOutputEncoding is non-UTF-8', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'orca-git-blame-utf8-'))
+  const dir = await mkdtemp(join(tmpdir(), 'whale-git-blame-utf8-'))
   repo = dir
   const git = (args: string[]) => gitExecFileAsync(args, { cwd: dir })
   await git(['init', '-q'])

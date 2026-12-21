@@ -9,8 +9,8 @@ import { agentJournalSubmissionKey } from '../../shared/agent-session/journal/ag
 import { readAgentJournalTurn } from '../../shared/agent-session/lifecycle/records/agent-session-turn-record'
 import type { ExternalConversationLink } from '../../shared/connectors/external-conversation-link'
 import { LOCAL_EXECUTION_HOST_ID } from '../../shared/execution-host/execution-host'
-import { testOrcaSessionId } from '../../shared/agent-session/identity/orca-session-address-test-fixture'
-import { ORCA_CLI_SHELL_LAUNCHER } from '../../shared/cli/orca-cli-display-command'
+import { testWhaleSessionId } from '../../shared/agent-session/identity/whale-session-address-test-fixture'
+import { WHALE_CLI_SHELL_LAUNCHER } from '../../shared/cli/whale-cli-display-command'
 import { createClaudeJournalTranslator } from '../claude/structured/journal/claude-structured-journal-translation'
 import { claudeTurnLifecycleIdentity } from '../claude/structured/turns/claude-turn-lifecycle-item'
 import type { ClaudeJournalSnapshot } from '../claude/subagents/claude-subagent-journaled-identities'
@@ -55,7 +55,7 @@ let nextSessionCounter = 200
 
 async function createRealHarness(options?: { botKind?: 'bot' | 'bot-chat' }) {
   nextSessionCounter += 1
-  const sessionId = testOrcaSessionId(String(nextSessionCounter).padStart(8, '0'))
+  const sessionId = testWhaleSessionId(String(nextSessionCounter).padStart(8, '0'))
   const paneKey = chatPaneKey(sessionId)
   const journalDb = createFollowupJournalDb(sessionId)
 
@@ -309,14 +309,14 @@ async function createRealHarness(options?: { botKind?: 'bot' | 'bot-chat' }) {
       clientMessageId: `msg-${turnId}`,
       sentUuid: `sent-${turnId}`,
       turnId,
-      identity: { provider: 'orca', clientMessageId: `row-${turnId}` },
-      resultIdentity: { provider: 'orca', clientMessageId: `res-${turnId}` },
+      identity: { provider: 'whale', clientMessageId: `row-${turnId}` },
+      resultIdentity: { provider: 'whale', clientMessageId: `res-${turnId}` },
       running: {
         kind: 'turn',
         turnId,
         state: 'running',
         startedAt: at,
-        userItemId: `orca:${turnId}`
+        userItemId: `whale:${turnId}`
       }
     })
   }
@@ -467,7 +467,7 @@ describe('Claude background task follow-up routing (PR 1: shared provenance + Sl
     expect(h.postedReplies()).toEqual([])
   })
 
-  it('7. Home (bot-chat) even with persistedAdopted and Orca-started turns in a Slack chat never post', async () => {
+  it('7. Home (bot-chat) even with persistedAdopted and Whale-started turns in a Slack chat never post', async () => {
     const home = await createRealHarness({ botKind: 'bot-chat' })
     await home.startBg('home')
     home.setLink({ adoptedTurn: { itemId: 'other-prompt-turn', at: NOW + 1_000 } })
@@ -475,12 +475,12 @@ describe('Claude background task follow-up routing (PR 1: shared provenance + Sl
     expect(home.postedReplies()).toEqual([])
 
     const slack = await createRealHarness({ botKind: 'bot' })
-    await slack.startBg('local', { body: localOpenerBody('Local Orca background task') })
+    await slack.startBg('local', { body: localOpenerBody('Local Whale background task') })
     await slack.wake('wake-local-2', 'bg_local', 'toolu_local', 'Private local result.')
     expect(slack.postedReplies()).toEqual([])
   })
 
-  it('8. local Orca steer into a follow-up turn suppresses posting to Slack (E5)', async () => {
+  it('8. local Whale steer into a follow-up turn suppresses posting to Slack (E5)', async () => {
     const h = await createRealHarness()
     await h.startBg('steer')
 
@@ -489,7 +489,7 @@ describe('Claude background task follow-up routing (PR 1: shared provenance + Sl
     const turn2ItemId = (await h.readTurnRow('wake-steer-2'))!.itemId
     h.admitUserMessage(
       'msg-local-steer',
-      localOpenerBody('Keep this private in Orca'),
+      localOpenerBody('Keep this private in Whale'),
       NOW + 5_050,
       {
         kind: 'turn',
@@ -522,44 +522,44 @@ describe('Claude background task follow-up routing (PR 1: shared provenance + Sl
     expect(h.postedReplies()).toEqual([])
   })
 
-  it('10. backgrounded worker-start stays in Orca (bot launcher and plain orca, live and restart) while echo mentioning worker-start and normal tasks post (B2)', async () => {
+  it('10. backgrounded worker-start stays in Whale (bot launcher and plain whale, live and restart) while echo mentioning worker-start and normal tasks post (B2)', async () => {
     const h = await createRealHarness()
     const turn1ItemId = await h.startBg('ws', {
       tasks: [
         {
           toolUseId: 'toolu_ws_launcher',
           taskId: 'bg_ws_launcher',
-          command: `cd /repo && ${ORCA_CLI_SHELL_LAUNCHER} orchestration worker-start --worktree new-child --spec 'fix it'`
+          command: `cd /repo && ${WHALE_CLI_SHELL_LAUNCHER} orchestration worker-start --worktree new-child --spec 'fix it'`
         },
         {
           toolUseId: 'toolu_ws_plain',
           taskId: 'bg_ws_plain',
-          command: "orca orchestration worker-start --worktree new-child --spec 'check'"
+          command: "whale orchestration worker-start --worktree new-child --spec 'check'"
         },
         {
           toolUseId: 'toolu_ws_wrapped',
           taskId: 'bg_ws_wrapped',
-          command: "timeout 30 orca orchestration worker-start --worktree new-child --spec 'wrap'"
+          command: "timeout 30 whale orchestration worker-start --worktree new-child --spec 'wrap'"
         },
         {
           toolUseId: 'toolu_ws_restart',
           taskId: 'bg_ws_restart',
-          command: `${ORCA_CLI_SHELL_LAUNCHER} orchestration worker-start --item 9 --spec 'review'`
+          command: `${WHALE_CLI_SHELL_LAUNCHER} orchestration worker-start --item 9 --spec 'review'`
         },
         {
           toolUseId: 'toolu_cw_plain',
           taskId: 'bg_cw_plain',
-          command: 'orca orchestration check --wait'
+          command: 'whale orchestration check --wait'
         },
         {
           toolUseId: 'toolu_cw_wrapped',
           taskId: 'bg_cw_wrapped',
-          command: 'timeout 600 orca orchestration check --wait --timeout-ms 600000'
+          command: 'timeout 600 whale orchestration check --wait --timeout-ms 600000'
         },
         {
           toolUseId: 'toolu_echo_ws',
           taskId: 'bg_echo_ws',
-          command: `echo "${ORCA_CLI_SHELL_LAUNCHER} orchestration worker-start"`
+          command: `echo "${WHALE_CLI_SHELL_LAUNCHER} orchestration worker-start"`
         },
         { toolUseId: 'toolu_normal', taskId: 'bg_normal', command: 'pnpm test' }
       ]
@@ -612,7 +612,7 @@ describe('Claude background task follow-up routing (PR 1: shared provenance + Sl
     expect(h.postedReplies()).toEqual([])
   })
 
-  it('11. task_updated(completed) followed 5ms later by task_notification posts for Bash, keeps worker-start in Orca, and stays untagged when busy', async () => {
+  it('11. task_updated(completed) followed 5ms later by task_notification posts for Bash, keeps worker-start in Whale, and stays untagged when busy', async () => {
     const h = await createRealHarness()
     const turn1ItemId = await h.startBg('updated', {
       tasks: [
@@ -620,7 +620,7 @@ describe('Claude background task follow-up routing (PR 1: shared provenance + Sl
         {
           toolUseId: 'toolu_upd_ws',
           taskId: 'bg_upd_ws',
-          command: `sleep 20 && ${ORCA_CLI_SHELL_LAUNCHER} orchestration worker-start --worktree new-child --spec 'noop'`
+          command: `sleep 20 && ${WHALE_CLI_SHELL_LAUNCHER} orchestration worker-start --worktree new-child --spec 'noop'`
         },
         { toolUseId: 'toolu_upd_busy', taskId: 'bg_upd_busy', command: 'sleep 30 && echo BUSY' }
       ]
@@ -683,7 +683,7 @@ describe('Claude background task follow-up routing (PR 1: shared provenance + Sl
     expect(h.postedReplies()).toEqual(posted('Finished after long chat gap.'))
   })
 
-  it('13. mirrored Orca-started follow-up posts while mirroring is on, stops when mirroring is turned off, and Slack-started follow-up still posts with mirroring off', async () => {
+  it('13. mirrored Whale-started follow-up posts while mirroring is on, stops when mirroring is turned off, and Slack-started follow-up still posts with mirroring off', async () => {
     const h = await createRealHarness()
     const openerId = agentJournalSubmissionKey('msg-mirror')
     h.setLink({
@@ -692,7 +692,7 @@ describe('Claude background task follow-up routing (PR 1: shared provenance + Sl
       mirrorPosts: { [openerId]: { state: 'posted', at: NOW } }
     })
     await h.startBg('mirror', {
-      body: localOpenerBody('Mirrored prompt from Orca'),
+      body: localOpenerBody('Mirrored prompt from Whale'),
       tasks: [
         { toolUseId: 'toolu_m_on', taskId: 'bg_m_on', command: 'pnpm test' },
         { toolUseId: 'toolu_m_off', taskId: 'bg_m_off', command: 'pnpm test' },
@@ -709,14 +709,14 @@ describe('Claude background task follow-up routing (PR 1: shared provenance + Sl
       wakeUuid: 'wake-m-mid',
       taskId: 'bg_m_mid',
       toolUseId: 'toolu_m_mid',
-      text: 'Must stay in Orca after mid-turn mirror off.',
+      text: 'Must stay in Whale after mid-turn mirror off.',
       at: NOW + 5_000,
       beforeFinish: () => h.onNextWorkersRead(() => h.setLink({ mirror: false }))
     })
     expect(h.postedReplies()).toEqual([])
 
-    // Mirroring already off ("Only in Orca"): follow-up must stay in Orca despite historical mirrorPosts.
-    await h.wake('wake-m-off', 'bg_m_off', 'toolu_m_off', 'Must stay in Orca.', NOW + 6_000)
+    // Mirroring already off ("Only in Whale"): follow-up must stay in Whale despite historical mirrorPosts.
+    await h.wake('wake-m-off', 'bg_m_off', 'toolu_m_off', 'Must stay in Whale.', NOW + 6_000)
     expect(h.postedReplies()).toEqual([])
 
     // A background task opened by a Slack message still replies to Slack even with mirroring off.

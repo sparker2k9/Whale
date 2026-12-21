@@ -2,7 +2,7 @@ import '../../pty-subprocess/testing/mock-descendant-sweep'
 import { expect, it, vi } from 'vitest'
 import { registerDaemonPtyAdapterHarness } from '../testing/daemon-pty-adapter-harness.test-fixture'
 
-const harness = registerDaemonPtyAdapterHarness('orca-checkpoint-deferred-')
+const harness = registerDaemonPtyAdapterHarness('whale-checkpoint-deferred-')
 
 const LINE = `${'x'.repeat(78)}\r\n`
 // 1 MiB stays under the daemon's 2 MiB pending-output cap, so a drain returns every record.

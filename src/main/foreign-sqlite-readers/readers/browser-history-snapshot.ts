@@ -13,7 +13,7 @@ import { tmpdir } from 'node:os'
 import { basename, join } from 'node:path'
 import { copyFileWithWindowsRetry } from '../../../shared/file-write/windows-retry-file-operations'
 
-const HISTORY_SNAPSHOT_PREFIX = 'orca-history-import-'
+const HISTORY_SNAPSHOT_PREFIX = 'whale-history-import-'
 const STALE_SNAPSHOT_MS = 10 * 60_000
 const SNAPSHOT_ATTEMPTS = 3
 // SQLite rolls a journal back only while its header holds this magic; commit zeroes it (pager.c).

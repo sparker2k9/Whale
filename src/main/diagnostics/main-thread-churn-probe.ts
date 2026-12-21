@@ -1,7 +1,7 @@
 import { writeStartupDiagnosticLine } from '../startup/diagnostics/startup-diagnostics'
 import { createLayoutFallbackDeltaReader } from '../../shared/workspace-layout/layout-fallback-counters'
 
-export const MAIN_THREAD_DIAGNOSTICS_ENV = 'ORCA_MAIN_THREAD_DIAGNOSTICS'
+export const MAIN_THREAD_DIAGNOSTICS_ENV = 'WHALE_MAIN_THREAD_DIAGNOSTICS'
 
 // Match the startup probe's 25ms sampling interval for comparable stall windows.
 const TICK_MS = 25
@@ -27,7 +27,7 @@ export function classifySubprocessCommand(command: string, args: readonly string
   let binary = binaryName(command)
   const rest = [...args]
   if (binary === 'wsl') {
-    // Accept external WSL invocations using -- or -e as well as Orca's --exec.
+    // Accept external WSL invocations using -- or -e as well as Whale's --exec.
     while (rest.length > 0) {
       const arg = rest.shift()
       if (arg === '--' || arg === '--exec' || arg === '-e') {

@@ -3,7 +3,7 @@ import { open } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import type * as FsPromises from 'node:fs/promises'
-import type * as ProcessHost from '@orca/process-host'
+import type * as ProcessHost from '@whale/process-host'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { findOpenFiles } from './open-file-check'
 
@@ -26,7 +26,7 @@ const lsof = vi.hoisted(() => {
   const state: { fake: boolean; signal: AbortSignal | null } = { fake: false, signal: null }
   return state
 })
-vi.mock('@orca/process-host', async (importOriginal) => {
+vi.mock('@whale/process-host', async (importOriginal) => {
   const actual = await importOriginal<typeof ProcessHost>()
   const runProcess = vi.fn((...args: Parameters<typeof actual.runProcess>) => {
     const [spec] = args
@@ -46,7 +46,7 @@ vi.mock('@orca/process-host', async (importOriginal) => {
 let root: string
 
 beforeEach(() => {
-  root = mkdtempSync(join(tmpdir(), 'orca-open-file-check-'))
+  root = mkdtempSync(join(tmpdir(), 'whale-open-file-check-'))
 })
 
 afterEach(() => {

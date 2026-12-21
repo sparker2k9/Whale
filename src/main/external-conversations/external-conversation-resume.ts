@@ -8,7 +8,7 @@ import { conversationHeardTurn } from './external-conversation-restart-cuts'
 /** Idle with its newest turn failed and not resumed: what a thread's Resume continues. As a person's
  *  message the continue lifts the queue's pause, so what waited there runs after it. An unreadable
  *  chat is taken as not. `conversation`: the thread pressing it, which only continues a restart's
- *  cut of a turn it heard (a shared chat's turn begun in Orca is not its to continue). */
+ *  cut of a turn it heard (a shared chat's turn begun in Whale is not its to continue). */
 export async function chatAwaitsResume(
   chat: ConversationChat | null,
   sessionId: string,
@@ -32,8 +32,8 @@ export async function chatAwaitsResume(
     if (pauses.some((pause) => pause.reason === 'failed')) {
       return true
     }
-    // Or its newest turn an Orca quit, crash or update cut, which its conversation reads as failed.
-    const cut = await journal.reads.orcaStopCut()
+    // Or its newest turn an Whale quit, crash or update cut, which its conversation reads as failed.
+    const cut = await journal.reads.whaleStopCut()
     if (!cut || !conversation) {
       return cut !== null
     }
@@ -41,7 +41,7 @@ export async function chatAwaitsResume(
       return false
     }
     // A send admitted during that read moved the chat on.
-    return !(await busy()) && (await journal.reads.orcaStopCut())?.turnItemId === cut.turnItemId
+    return !(await busy()) && (await journal.reads.whaleStopCut())?.turnItemId === cut.turnItemId
   } catch {
     return false
   }

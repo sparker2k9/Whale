@@ -9,7 +9,7 @@ import {
 
 const tempDirs: string[] = []
 async function makeTempDir(): Promise<string> {
-  const dir = await mkdtemp(join(tmpdir(), 'orca-dsh-hooks-'))
+  const dir = await mkdtemp(join(tmpdir(), 'whale-dsh-hooks-'))
   tempDirs.push(dir)
   return dir
 }

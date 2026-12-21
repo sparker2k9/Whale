@@ -25,7 +25,7 @@ function candidateLinuxFdClosingExecPath(): string | undefined {
 }
 
 /**
- * Linux only: resolves `orca-provider-exec` when executable so children exec without inheriting
+ * Linux only: resolves `whale-provider-exec` when executable so children exec without inheriting
  * Electron/Chromium's non-CLOEXEC descriptors (profile files, shm, DRM, AppImage keepalive pipes).
  */
 export async function resolveLinuxFdClosingExec(): Promise<string | undefined> {

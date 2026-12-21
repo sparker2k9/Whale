@@ -14,7 +14,7 @@ import {
   type SlackPlace
 } from '../../shared/connectors/slack-mirror-state'
 import type { ConnectorTransport } from '../connector-cloud/connector-machine'
-import type { ConnectorCallObserver } from '../connector-cloud/connector-transport'
+import type { ConnectWhalellObserver } from '../connector-cloud/connector-transport'
 import type {
   ConnectorActionArgs,
   ConnectorActionVerb
@@ -27,7 +27,7 @@ export function observeSlackAction(cloud: ConnectorTransport, signal?: AbortSign
   let started = false
   let delivered = false
   let uncertain = false
-  const requests: ConnectorCallObserver = {
+  const requests: ConnectWhalellObserver = {
     requestStarted: () => {
       started = current?.aborted !== true
     },
@@ -54,7 +54,7 @@ export function observeSlackAction(cloud: ConnectorTransport, signal?: AbortSign
   return { transport, delivered: () => delivered, uncertain: () => uncertain }
 }
 
-/** Only a ref whose destination Orca can already prove is this conversation. */
+/** Only a ref whose destination Whale can already prove is this conversation. */
 function postsToSlackConversation(target: ReplyTarget | null | undefined, ref?: string): boolean {
   if (target?.key.source !== 'slack') {
     return false

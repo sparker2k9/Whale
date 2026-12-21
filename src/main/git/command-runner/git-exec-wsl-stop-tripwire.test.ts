@@ -71,7 +71,7 @@ let cwd = ''
 beforeEach(() => {
   Object.defineProperty(process, 'platform', { value: 'win32' })
   distro = `GitStop${++distroId}`
-  vi.stubEnv('ORCA_INTERNAL_WSL_DISTRO_ALLOWLIST', distro.toLowerCase())
+  vi.stubEnv('WHALE_INTERNAL_WSL_DISTRO_ALLOWLIST', distro.toLowerCase())
   cwd = `\\\\wsl.localhost\\${distro}\\home\\me\\repo`
   fake.spawns = 0
   fake.envProbes = 0

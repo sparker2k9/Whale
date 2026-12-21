@@ -46,7 +46,7 @@ describe('Idle stale-daemon cleanup and exited-incumbent handover safety', () =>
   })
 
   it('never signals an unapproved, unresponsive generation during discovery or relaunch', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-restart-owner-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-restart-owner-'))
     tempDirs.push(dir)
     const socketPath = getDaemonSocketPath(dir)
     const tokenPath = getDaemonTokenPath(dir)
@@ -79,7 +79,7 @@ describe('Idle stale-daemon cleanup and exited-incumbent handover safety', () =>
   it.skipIf(process.platform === 'win32')(
     'recovers a hung hello only for the matching app launch, PID record and OS process',
     async () => {
-      const dir = await mkdtemp(join(tmpdir(), 'orca-hung-'))
+      const dir = await mkdtemp(join(tmpdir(), 'whale-hung-'))
       tempDirs.push(dir)
       const socket = getDaemonSocketPath(dir)
       const token = getDaemonTokenPath(dir)
@@ -134,7 +134,7 @@ describe('Idle stale-daemon cleanup and exited-incumbent handover safety', () =>
   )
 
   it('preserves an apparently idle daemon when another client still holds it', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-idle-client-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-idle-client-'))
     tempDirs.push(dir)
     const socketPath = getDaemonSocketPath(dir)
     const tokenPath = getDaemonTokenPath(dir)
@@ -170,7 +170,7 @@ describe('Idle stale-daemon cleanup and exited-incumbent handover safety', () =>
   })
 
   it('retires an idle daemon via the connected adoption client, retries past trailing probes, and guards live PIDs', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-idle-cleanup-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-idle-cleanup-'))
     tempDirs.push(dir)
     const socketPath = getDaemonSocketPath(dir, PROTOCOL_VERSION)
     const tokenPath = getDaemonTokenPath(dir, PROTOCOL_VERSION)
@@ -391,7 +391,7 @@ describe('Idle stale-daemon cleanup and exited-incumbent handover safety', () =>
   })
 
   it('keeps one authenticated client across busy idle cleanup, handover decline, and preservation without triggering idle shutdown', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-busy-lease-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-busy-lease-'))
     tempDirs.push(dir)
     const socketPath = getDaemonSocketPath(dir, PROTOCOL_VERSION)
     const tokenPath = getDaemonTokenPath(dir, PROTOCOL_VERSION)
@@ -481,7 +481,7 @@ describe('Idle stale-daemon cleanup and exited-incumbent handover safety', () =>
   })
 
   it('aborts with DaemonEndpointOwnershipError instead of handing over or preserving when an acknowledged retiring daemon exceeds exit wait', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-retiring-timeout-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-retiring-timeout-'))
     tempDirs.push(dir)
     const socketPath = getDaemonSocketPath(dir, PROTOCOL_VERSION)
     const tokenPath = getDaemonTokenPath(dir, PROTOCOL_VERSION)
@@ -550,7 +550,7 @@ describe('Idle stale-daemon cleanup and exited-incumbent handover safety', () =>
   })
 
   it('waits past transient listener drain when listenerDrainMs is set, but adopts normally if a replacement owns pidPath', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-listener-drain-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-listener-drain-'))
     tempDirs.push(dir)
     const socketPath = getDaemonSocketPath(dir, PROTOCOL_VERSION)
     const tokenPath = getDaemonTokenPath(dir, PROTOCOL_VERSION)
@@ -651,7 +651,7 @@ describe('Idle stale-daemon cleanup and exited-incumbent handover safety', () =>
   })
 
   it('reports staged_launch_failed without false incumbent-exited when non-borrowed handover throws before retirement', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-nonborrowed-throw-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-nonborrowed-throw-'))
     tempDirs.push(dir)
     const socketPath = getDaemonSocketPath(dir, PROTOCOL_VERSION)
     const tokenPath = getDaemonTokenPath(dir, PROTOCOL_VERSION)
@@ -708,7 +708,7 @@ describe('Idle stale-daemon cleanup and exited-incumbent handover safety', () =>
   })
 
   it('bails out promptly instead of spinning for idleRetireWaitMs when idleTransportFailed hits a live busy daemon', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-transport-live-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-transport-live-'))
     tempDirs.push(dir)
     const socketPath = getDaemonSocketPath(dir, PROTOCOL_VERSION)
     const tokenPath = getDaemonTokenPath(dir, PROTOCOL_VERSION)
@@ -755,7 +755,7 @@ describe('Idle stale-daemon cleanup and exited-incumbent handover safety', () =>
   })
 
   it('aborts export state or disconnects borrowed incumbent when exportHandoverState times out client-side', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-export-timeout-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-export-timeout-'))
     tempDirs.push(dir)
     const socketPath = getDaemonSocketPath(dir, PROTOCOL_VERSION)
     const tokenPath = getDaemonTokenPath(dir, PROTOCOL_VERSION)

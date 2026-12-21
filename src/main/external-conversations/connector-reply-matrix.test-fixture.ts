@@ -58,7 +58,7 @@ const openedDatabases: Database[] = []
 export function installReplyMatrix(): void {
   beforeEach(() => {
     vi.useFakeTimers()
-    dir = mkdtempSync(join(tmpdir(), 'orca-reply-matrix-'))
+    dir = mkdtempSync(join(tmpdir(), 'whale-reply-matrix-'))
   })
   afterEach(() => {
     vi.useRealTimers()
@@ -157,7 +157,7 @@ export function start(
     bot?: boolean
     /** An empty turn's retry: whether the chat tried a post itself, and how its ask's send goes. */
     retry?: { posted?: boolean; send: EmptyRetrySend }
-    /** Provider-side item aliases (e.g. Claude's echo id -> canonical `orca:` itemId). */
+    /** Provider-side item aliases (e.g. Claude's echo id -> canonical `whale:` itemId). */
     aliases?: Readonly<Record<string, string>>
   } = {}
 ) {

@@ -31,7 +31,7 @@ export {
   type EventLoopStallWindow
 }
 
-export const EVENT_LOOP_DELAY_PROBE_ENV = 'ORCA_EVENT_LOOP_DELAY_PROBE'
+export const EVENT_LOOP_DELAY_PROBE_ENV = 'WHALE_EVENT_LOOP_DELAY_PROBE'
 /** Appended in the process's userData directory, one line per window. */
 export const EVENT_LOOP_DELAY_REPORT_FILE = 'event-loop-delay.ndjson'
 
@@ -53,7 +53,7 @@ const MAIN_STALL_SUMMARY: EventLoopStallSummaryOptions = {
 const SYNC_CALL_LABEL_CHARS = 160
 
 export type EventLoopDelayWindow = {
-  process: 'main' | 'orcad'
+  process: 'main' | 'whaled'
   pid: number
   /** Epoch ms at the end of the window, so a test can match it to its own phases. */
   t: number
@@ -71,7 +71,7 @@ export type EventLoopPowerContext = {
 }
 
 export function isEventLoopDelayProbeEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
-  return Boolean(env.ORCA_E2E_USER_DATA_DIR) || env[EVENT_LOOP_DELAY_PROBE_ENV] === '1'
+  return Boolean(env.WHALE_E2E_USER_DATA_DIR) || env[EVENT_LOOP_DELAY_PROBE_ENV] === '1'
 }
 
 function mainThreadCpuMs(): number {

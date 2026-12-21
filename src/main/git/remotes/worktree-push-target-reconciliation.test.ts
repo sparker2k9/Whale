@@ -24,7 +24,7 @@ import { reconcileOrphanedPrRemotes } from './worktree-push-target-reconciliatio
 const REPO_ID = 'repo-under-test'
 const REPO_PATH = '/repo'
 const REMOTE_NAME = 'pr-head'
-const REMOTE_URL = 'https://github.com/fork/orca.git'
+const REMOTE_URL = 'https://github.com/fork/whale.git'
 
 function metaWithPushTarget(): WorktreeMeta {
   return {

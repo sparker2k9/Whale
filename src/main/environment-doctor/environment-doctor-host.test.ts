@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { createHostEnvironmentDoctorDeps } from './environment-doctor-host'
 
-vi.mock('@orca/process-host', () => ({ runProcess: vi.fn(), runProcessSync: vi.fn() }))
+vi.mock('@whale/process-host', () => ({ runProcess: vi.fn(), runProcessSync: vi.fn() }))
 vi.mock('../windows/windows-native-registry', () => ({
   loadWindowsNativeRegistry: () => ({
     HK: { CU: 1, LM: 2 },

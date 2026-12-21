@@ -37,7 +37,7 @@ afterEach(() => {
 
 it('reports the UNC distro for both the direct WSL Git attempt and its login fallback', async () => {
   Object.defineProperty(process, 'platform', { value: 'win32' })
-  vi.stubEnv('ORCA_INTERNAL_WSL_DISTRO_ALLOWLIST', 'debian')
+  vi.stubEnv('WHALE_INTERNAL_WSL_DISTRO_ALLOWLIST', 'debian')
   const runtimes: string[] = []
   const result = await gitExecFileAsync(['for-each-ref', 'refs/heads'], {
     cwd: '\\\\wsl.localhost\\DeBiaN\\fixture\\repo',

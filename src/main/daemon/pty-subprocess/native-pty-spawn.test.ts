@@ -4,7 +4,7 @@ const { ptySpawn } = vi.hoisted(() => ({ ptySpawn: vi.fn() }))
 
 vi.mock('node-pty', () => ({ spawn: ptySpawn }))
 vi.mock('../../windows/windows-pty-job', () => ({ assignHostProcessToKillOnCloseJob: vi.fn() }))
-vi.mock('@orca/process-host/wsl-distro-allowlist', () => ({ assertWslDistroAllowed: vi.fn() }))
+vi.mock('@whale/process-host/wsl-distro-allowlist', () => ({ assertWslDistroAllowed: vi.fn() }))
 vi.mock('../process-scopes/terminal-scopes-runtime', () => ({
   wrapPtySpawnInTerminalScope: (file: string, args: string[], env: Record<string, string>) => ({
     file,
@@ -29,21 +29,21 @@ vi.mock('./daemon-pty-physical-owner', () => ({
 }))
 
 const originalPlatform = process.platform
-const originalUseRustPtyHost = process.env.ORCA_USE_RUST_PTY_HOST
+const originalUseRustPtyHost = process.env.WHALE_USE_RUST_PTY_HOST
 
 describe('spawnNativeDaemonPty on Windows', () => {
   beforeEach(() => {
     Object.defineProperty(process, 'platform', { value: 'win32', configurable: true })
-    process.env.ORCA_USE_RUST_PTY_HOST = '0'
+    process.env.WHALE_USE_RUST_PTY_HOST = '0'
     vi.spyOn(console, 'warn').mockImplementation(() => {})
   })
 
   afterEach(() => {
     Object.defineProperty(process, 'platform', { value: originalPlatform, configurable: true })
     if (originalUseRustPtyHost === undefined) {
-      delete process.env.ORCA_USE_RUST_PTY_HOST
+      delete process.env.WHALE_USE_RUST_PTY_HOST
     } else {
-      process.env.ORCA_USE_RUST_PTY_HOST = originalUseRustPtyHost
+      process.env.WHALE_USE_RUST_PTY_HOST = originalUseRustPtyHost
     }
     vi.restoreAllMocks()
     ptySpawn.mockReset()

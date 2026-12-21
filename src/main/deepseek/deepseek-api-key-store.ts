@@ -1,6 +1,6 @@
 import { createEncryptedApiKeyFileStore } from '../credentials/encrypted-api-key-file-store'
 
-export const DEEPSEEK_API_KEY_ENVELOPE_PREFIX = 'orca-deepseek-api-key:v1:'
+export const DEEPSEEK_API_KEY_ENVELOPE_PREFIX = 'whale-deepseek-api-key:v1:'
 
 const deepSeekApiKeyStore = createEncryptedApiKeyFileStore({
   fileName: 'deepseek-api-key.enc',
@@ -30,7 +30,7 @@ export function readDeepSeekEnvApiKey(): string | null {
   return value && !/[\r\n]/.test(value) ? value : null
 }
 
-/** True when either a saved Orca key or DEEPSEEK_API_KEY in the host environment is available. */
+/** True when either a saved Whale key or DEEPSEEK_API_KEY in the host environment is available. */
 export async function hasDeepSeekApiKey(): Promise<boolean> {
   return (await hasSavedDeepSeekApiKey()) || hasDeepSeekEnvApiKey()
 }
@@ -50,7 +50,7 @@ export function readSavedDeepSeekApiKey(): Promise<string | null> {
   return deepSeekApiKeyStore.read()
 }
 
-/** Saved Orca key takes priority over DEEPSEEK_API_KEY; unreadable saved keys throw rather than falling back silently. */
+/** Saved Whale key takes priority over DEEPSEEK_API_KEY; unreadable saved keys throw rather than falling back silently. */
 export async function readDeepSeekApiKey(): Promise<{
   apiKey: string | null
   source: 'saved' | 'env' | null

@@ -63,10 +63,10 @@ describe('git-cat-file-batch-pool & git read-cache invalidation invariants', () 
   })
 
   it('reads exact bytes across main/linked worktrees and subdirectories, handles aborts and racy/settled index updates', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-batch-pool-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-batch-pool-'))
     dirs.push(dir)
     git(dir, ['init', '-b', 'main'])
-    git(dir, ['config', 'user.email', 'test@orca.test'])
+    git(dir, ['config', 'user.email', 'test@whale.test'])
     git(dir, ['config', 'user.name', 'Test'])
 
     const binBytes = Buffer.from([0x00, 0x01, 0x0a, 0x0d, 0xff, 0x42])
@@ -140,7 +140,7 @@ describe('git-cat-file-batch-pool & git read-cache invalidation invariants', () 
     ).toBe('too-large')
 
     // Linked worktree reads via --git-dir work identically.
-    const linkedDir = mkdtempSync(join(tmpdir(), 'orca-batch-linked-'))
+    const linkedDir = mkdtempSync(join(tmpdir(), 'whale-batch-linked-'))
     dirs.push(linkedDir)
     const linkedCheckout = join(linkedDir, 'wt')
     git(dir, ['worktree', 'add', '-b', 'wt-branch', linkedCheckout])
@@ -309,8 +309,8 @@ describe('git-cat-file-batch-pool & git read-cache invalidation invariants', () 
   it.skipIf(process.platform === 'win32')(
     'findEnclosingGitDir resolves symlinked subdirectories from their physical path',
     async () => {
-      const dir = mkdtempSync(join(tmpdir(), 'orca-batch-symlink-repo-'))
-      const outsideDir = mkdtempSync(join(tmpdir(), 'orca-outside-target-'))
+      const dir = mkdtempSync(join(tmpdir(), 'whale-batch-symlink-repo-'))
+      const outsideDir = mkdtempSync(join(tmpdir(), 'whale-outside-target-'))
       dirs.push(dir, outsideDir)
       git(dir, ['init', '-b', 'main'])
       const linkDir = join(dir, 'symlink-to-outside')
@@ -384,7 +384,7 @@ describe('git-cat-file-batch-pool & git read-cache invalidation invariants', () 
   })
 
   it('invalidates warm textconv, global insteadOf remote-verbose, and custom origin/HEAD default-base caches', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-git-cache-inv-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-git-cache-inv-'))
     const globalCfg = join(dir, 'global.gitconfig')
     dirs.push(dir)
     writeFileSync(globalCfg, '')
@@ -392,7 +392,7 @@ describe('git-cat-file-batch-pool & git read-cache invalidation invariants', () 
     vi.stubEnv('GIT_CONFIG_NOSYSTEM', '1')
 
     git(dir, ['init', '-b', 'main'])
-    git(dir, ['config', 'user.email', 'test@orca.test'])
+    git(dir, ['config', 'user.email', 'test@whale.test'])
     git(dir, ['config', 'user.name', 'Test'])
     writeFileSync(join(dir, '.gitattributes'), '*.secret diff=MyConv\n')
     writeFileSync(join(dir, 'a.secret'), 'hello\n')
@@ -428,13 +428,13 @@ describe('git-cat-file-batch-pool & git read-cache invalidation invariants', () 
 
     // Real-timer (<2s) same-byte-length global insteadOf rewrite exercises the SHA-256 racy-write hash path.
     vi.useRealTimers()
-    git(dir, ['remote', 'add', 'origin', 'https://github.com/stablyai/example.git'])
+    git(dir, ['remote', 'add', 'origin', 'https://github.com/sparker2k9/example.git'])
     writeFileSync(globalCfg, '[url "ssh://git@alpha.test/"]\n\tinsteadOf = https://github.com/\n')
     const beforeInsteadOf = await readCachedRemoteVerbose(dir)
-    expect(beforeInsteadOf).toContain('ssh://git@alpha.test/stablyai/example.git')
+    expect(beforeInsteadOf).toContain('ssh://git@alpha.test/sparker2k9/example.git')
     writeFileSync(globalCfg, '[url "ssh://git@bravo.test/"]\n\tinsteadOf = https://github.com/\n')
     const afterInsteadOf = await readCachedRemoteVerbose(dir)
-    expect(afterInsteadOf).toContain('ssh://git@bravo.test/stablyai/example.git')
+    expect(afterInsteadOf).toContain('ssh://git@bravo.test/sparker2k9/example.git')
 
     // Custom origin/HEAD target (e.g. origin/develop) creation and deletion must invalidate default-base cache.
     git(dir, ['symbolic-ref', 'refs/remotes/origin/HEAD', 'refs/remotes/origin/develop'])

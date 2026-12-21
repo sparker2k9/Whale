@@ -4,7 +4,7 @@ import { getEnvironmentData, isMainThread, setEnvironmentData } from 'node:worke
  * The synchronous call the main thread is inside right now, in shared memory, so the hang watchdog
  * can name it while main is stuck in the kernel and cannot answer. Fixed size; ASCII only.
  */
-const SLOT_KEY = 'orca.main-blocking-call.v1'
+const SLOT_KEY = 'whale.main-blocking-call.v1'
 const SEQUENCE = 0
 const STARTED_AT = 8
 const SOURCE = 16

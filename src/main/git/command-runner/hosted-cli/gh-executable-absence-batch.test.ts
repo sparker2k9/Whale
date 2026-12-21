@@ -29,7 +29,7 @@ afterEach(() => {
 
 describe('GhExecutableAbsenceBatch on win32', () => {
   it('suppresses repeated gh spawns when resolveCommand resolves missing gh to System32\\gh and clears on success', async () => {
-    tempDir = mkdtempSync(path.join(tmpdir(), 'orca-gh-absence-'))
+    tempDir = mkdtempSync(path.join(tmpdir(), 'whale-gh-absence-'))
     Object.defineProperty(process, 'platform', { value: 'win32' })
     const env: NodeJS.ProcessEnv = {
       PATH: 'C:\\Program Files\\Git\\cmd',

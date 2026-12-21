@@ -32,7 +32,7 @@ describe('createLinuxLauncherBadge', () => {
     const child = fakeChild()
     const spawn = vi.fn(() => child)
     const badge = createLinuxLauncherBadge({
-      desktopFileName: 'orca-ide.desktop',
+      desktopFileName: 'whale-ide.desktop',
       resolveHelperPath: async () => '/resources/linux-launcher-badge/launcher-badge.py',
       spawn,
       warn: vi.fn()
@@ -46,7 +46,7 @@ describe('createLinuxLauncherBadge', () => {
     await settle()
     expect(spawn).toHaveBeenCalledWith({
       program: 'python3',
-      args: ['/resources/linux-launcher-badge/launcher-badge.py', 'orca-ide.desktop']
+      args: ['/resources/linux-launcher-badge/launcher-badge.py', 'whale-ide.desktop']
     })
     badge.setCount(5)
     badge.setCount(0)
@@ -63,7 +63,7 @@ describe('createLinuxLauncherBadge', () => {
     const spawn = vi.fn(() => child)
     const warn = vi.fn()
     const badge = createLinuxLauncherBadge({
-      desktopFileName: 'orca-ide.desktop',
+      desktopFileName: 'whale-ide.desktop',
       resolveHelperPath: async () => '/resources/linux-launcher-badge/launcher-badge.py',
       spawn,
       warn

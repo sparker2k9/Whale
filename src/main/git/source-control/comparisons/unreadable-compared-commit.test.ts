@@ -27,7 +27,7 @@ const git = async (args: string[]) =>
   ).stdout.trim()
 
 beforeEach(async () => {
-  repo = await mkdtemp(join(tmpdir(), 'orca-unreadable-compared-commit-'))
+  repo = await mkdtemp(join(tmpdir(), 'whale-unreadable-compared-commit-'))
   await git(['init', '-q'])
   await writeFile(join(repo, 'kept.txt'), 'one\n')
   await mkdir(join(repo, 'dir'))

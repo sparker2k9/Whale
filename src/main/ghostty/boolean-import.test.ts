@@ -1,12 +1,12 @@
 import { expect, it } from 'vitest'
-import { mapGhosttyToOrca } from './mapper'
+import { mapGhosttyToWhale } from './mapper'
 import { parseGhosttyConfig } from './parser'
 
 it('reads the 1, t, T, 0, f and F boolean spellings Ghostty accepts', () => {
   const parsed = parseGhosttyConfig(
     'mouse-hide-while-typing = 1\ncursor-style-blink = f\nfocus-follows-mouse = T\n'
   )
-  expect(mapGhosttyToOrca(parsed)).toEqual({
+  expect(mapGhosttyToWhale(parsed)).toEqual({
     diff: {
       terminalMouseHideWhileTyping: true,
       terminalCursorBlink: false,
@@ -23,7 +23,7 @@ it('reads Ghostty boolean spellings for background-blur without a radius warning
     ['F', 'translucent']
   ]) {
     const parsed = parseGhosttyConfig(`background-blur = ${value}\n`)
-    expect(mapGhosttyToOrca(parsed)).toEqual({
+    expect(mapGhosttyToWhale(parsed)).toEqual({
       diff: { windowMaterial },
       unsupportedKeys: []
     })
@@ -32,7 +32,7 @@ it('reads Ghostty boolean spellings for background-blur without a radius warning
 
 it('still reports a boolean spelling Ghostty rejects', () => {
   const parsed = parseGhosttyConfig('mouse-hide-while-typing = yes\n')
-  expect(mapGhosttyToOrca(parsed).unsupportedKeys).toEqual(['mouse-hide-while-typing'])
+  expect(mapGhosttyToWhale(parsed).unsupportedKeys).toEqual(['mouse-hide-while-typing'])
 })
 
 it('reads a bare boolean key as true and ignores a bare non-boolean key, as Ghostty does', () => {
@@ -47,7 +47,7 @@ it('reads a bare boolean key as true and ignores a bare non-boolean key, as Ghos
       'macos-option-as-alt'
     ].join('\n')
   )
-  expect(mapGhosttyToOrca(parsed, true)).toEqual({
+  expect(mapGhosttyToWhale(parsed, true)).toEqual({
     diff: {
       terminalMouseHideWhileTyping: true,
       terminalFocusFollowsMouse: true,

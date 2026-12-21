@@ -114,7 +114,7 @@ describe('provider relay line reader', () => {
           error: {
             code: -32001,
             message: 'response over the 32 byte relay limit',
-            data: { orcaOversizedResponse: { observedBytes: 33, maxBytes: 32 } }
+            data: { whaleOversizedResponse: { observedBytes: 33, maxBytes: 32 } }
           }
         },
         'after'

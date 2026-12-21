@@ -215,7 +215,7 @@ it
     if (!(await resolveRustPtyHostBinary())) {
       return
     }
-    const dir = await mkdtemp(join(tmpdir(), 'orca-chat-ho-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-chat-ho-'))
     onTestFinished(() => rm(dir, { recursive: true, force: true }))
     const interrupted = scenario === 'post-claim disconnect'
     const delayed = scenario.startsWith('delayed commit')
@@ -234,7 +234,7 @@ it
     const [plainEp, legacy, current] = [ep(plainV), ep(legacyV), ep(currentV)]
     const legacyVersions = [plainV, legacyV]
     const ledgerDir = join(dir, 'terminals')
-    const policy = () => new HostTerminalPolicy(null, { ORCA_DAEMON_MAX_HOST_TERMINALS: '2' })
+    const policy = () => new HostTerminalPolicy(null, { WHALE_DAEMON_MAX_HOST_TERMINALS: '2' })
     const writePid = (p: string, launchNonce: string) =>
       writeFile(p, JSON.stringify({ pid: process.pid, launchNonce }))
     await writePid(legacy.pidPath, 'source')
@@ -252,7 +252,7 @@ it
       await writePid(plainEp.pidPath, 'plain')
     }
     const [old, next, plainClient] = [legacy, current, plainEp].map((ep) => new DaemonClient(ep))
-    const ownerExecutable = join(dir, 'orca-provider-exec')
+    const ownerExecutable = join(dir, 'whale-provider-exec')
     const srcC = resolve(__dirname, '../../../../native/provider-exec/provider-exec.c')
     execFileSync('cc', ['-std=c11', '-O2', srcC, '-o', ownerExecutable])
     const eventually = (fn: () => unknown) => vi.waitFor(fn, { timeout: 5000 })

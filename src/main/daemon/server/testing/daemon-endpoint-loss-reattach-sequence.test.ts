@@ -8,7 +8,7 @@ import { DaemonServer } from '../daemon-server'
 import { DaemonPtyAdapter } from '../../providers/adapter/daemon-pty-adapter'
 import { getDaemonSocketPath } from '../../launch/daemon-spawner'
 import type { SubprocessHandle } from '../../sessions/session-subprocess-handle'
-import { OrcaRuntimeService } from '../../../runtime/orca-runtime'
+import { WhaleRuntimeService } from '../../../runtime/whale-runtime'
 import type { IPtyProvider } from '../../../providers/pty/provider-contract'
 import { completePaneAdoption } from '../../../ipc/pty/pane/complete-pane-adoption'
 import { createRuntimePtySpawnState } from '../../../ipc/pty/runtime/spawn-state'
@@ -157,7 +157,7 @@ describe.skipIf(process.platform === 'win32')(
     let dir: string
     let server: DaemonServer
     let adapter: DaemonPtyAdapter
-    let runtime: OrcaRuntimeService
+    let runtime: WhaleRuntimeService
     let sub: ControllableSubprocess
     let outputTimestamp = 0
     const ptyId = 'pty-sta-23517'
@@ -215,7 +215,7 @@ describe.skipIf(process.platform === 'win32')(
         tokenPath,
         respawn: async () => {}
       })
-      runtime = new OrcaRuntimeService()
+      runtime = new WhaleRuntimeService()
       runtime.setPtyController({
         write: (id, data) => adapter.write(id, data),
         kill: () => true,

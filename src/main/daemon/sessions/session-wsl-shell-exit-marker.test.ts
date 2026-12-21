@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { Session } from './session'
 import type { TerminalExitCause } from '../../../shared/terminal/pty/lifecycle/terminal-exit-cause'
 
-const marker = (status: number | string): string => `\x1b]777;orca-shell-exit:${status}\x07`
+const marker = (status: number | string): string => `\x1b]777;whale-shell-exit:${status}\x07`
 
 /**
  * A WSL (or native) session whose subprocess prints `chunks`, then exits with `code`, then prints
@@ -74,20 +74,20 @@ describe('a WSL bridge session exit', () => {
   })
 
   it.each([
-    ['one chunk', [`${marker(3)}\x1b]777;orca-shell-exit:bad\x07`]],
-    ['two chunks', [marker(3), '\x1b]777;orca-shell-exit:bad\x07']]
+    ['one chunk', [`${marker(3)}\x1b]777;whale-shell-exit:bad\x07`]],
+    ['two chunks', [marker(3), '\x1b]777;whale-shell-exit:bad\x07']]
   ])('keeps a valid marker behind a malformed one in %s', (_layout, chunks) => {
     expect(exitCause(chunks, 3, 'Ubuntu')).toMatchObject({ wslShellReportedExit: true })
   })
 
   it('finds a valid marker behind a run of unterminated prefixes', () => {
     // Within the 1 KB a marker stays in force for.
-    const prefixes = '\x1b]777;orca-shell-exit:'.repeat(40)
+    const prefixes = '\x1b]777;whale-shell-exit:'.repeat(40)
     expect(exitCause([`${marker(3)}${prefixes}x\x07`], 3, 'Ubuntu')).toMatchObject({
       wslShellReportedExit: true
     })
     expect(
-      exitCause([`${marker(3)}x\x1b]777;orca-shell-exit:1234\x07`], 3, 'Ubuntu')
+      exitCause([`${marker(3)}x\x1b]777;whale-shell-exit:1234\x07`], 3, 'Ubuntu')
     ).toMatchObject({ wslShellReportedExit: true })
   })
 

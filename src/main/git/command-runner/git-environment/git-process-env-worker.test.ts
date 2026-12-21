@@ -23,7 +23,7 @@ describe('worker-composed Git env recipe', () => {
 
   afterEach(async () => {
     vi.restoreAllMocks()
-    delete process.env.ORCA_SHARE_ENV_TEST_MUTATION
+    delete process.env.WHALE_SHARE_ENV_TEST_MUTATION
     await Promise.all(workers.splice(0).map((worker) => worker.terminate()))
   })
 
@@ -163,7 +163,7 @@ describe('worker-composed Git env recipe', () => {
     expect(await host.whenReady()).toBe(true)
 
     // Mutate main's process.env AFTER the worker started (simulating PATH hydration).
-    process.env.ORCA_SHARE_ENV_TEST_MUTATION = 'hydrated-after-start'
+    process.env.WHALE_SHARE_ENV_TEST_MUTATION = 'hydrated-after-start'
     const expected = gitOptionalLocksDisabledEnv(nonInteractiveGitEnv(process.env))
 
     const child = host.spawn({
@@ -176,7 +176,7 @@ describe('worker-composed Git env recipe', () => {
           'GCM_INTERACTIVE: process.env.GCM_INTERACTIVE,' +
           'GIT_SSH_COMMAND: process.env.GIT_SSH_COMMAND,' +
           'LC_ALL: process.env.LC_ALL,' +
-          'ORCA_SHARE_ENV_TEST_MUTATION: process.env.ORCA_SHARE_ENV_TEST_MUTATION' +
+          'WHALE_SHARE_ENV_TEST_MUTATION: process.env.WHALE_SHARE_ENV_TEST_MUTATION' +
           '}))'
       ],
       gitEnvRecipe: { nonInteractive: true, optionalLocksDisabled: true }
@@ -200,7 +200,7 @@ describe('worker-composed Git env recipe', () => {
       GCM_INTERACTIVE: expected.GCM_INTERACTIVE,
       GIT_SSH_COMMAND: expected.GIT_SSH_COMMAND,
       LC_ALL: expected.LC_ALL,
-      ORCA_SHARE_ENV_TEST_MUTATION: 'hydrated-after-start'
+      WHALE_SHARE_ENV_TEST_MUTATION: 'hydrated-after-start'
     })
   })
 })

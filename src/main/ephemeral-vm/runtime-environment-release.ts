@@ -1,10 +1,10 @@
 import type { EphemeralVmRuntimeRecord } from '../../shared/remote-runtime/ephemeral-vm-store/ephemeral-vm-runtimes'
-import { removeManagedOrcadEnvironment } from '../../shared/remote-runtime/host-store/runtime-environment-managed-orcad-store'
+import { removeManagedWhaledEnvironment } from '../../shared/remote-runtime/host-store/runtime-environment-managed-whaled-store'
 import {
   listEnvironments,
   removeEnvironment
 } from '../../shared/remote-runtime/host-store/runtime-environment-store'
-import { getOrcadSshDeployment } from '../../shared/remote-runtime/host-catalog/runtime-environments'
+import { getWhaledSshDeployment } from '../../shared/remote-runtime/host-catalog/runtime-environments'
 
 /** Remove destroyed VM servers so managed tunnels stop reconnecting. */
 export async function releaseEphemeralVmRuntimeEnvironments(
@@ -18,18 +18,18 @@ export async function releaseEphemeralVmRuntimeEnvironments(
     (entry) =>
       entry.id === runtime.runtimeEnvironmentId ||
       (runtime.sshTargetId !== undefined &&
-        getOrcadSshDeployment(entry)?.sshTargetId === runtime.sshTargetId)
+        getWhaledSshDeployment(entry)?.sshTargetId === runtime.sshTargetId)
   )
   for (const environment of environments) {
-    if (!environment.orcadDeployment) {
+    if (!environment.whaledDeployment) {
       await removeEnvironment(userDataPath, environment.id)
       retireRemovedEnvironment(environment.id)
       continue
     }
-    const { closeOrcadManagedTunnel } =
-      await import('../managed-server/lifecycle/orcad-managed-tunnel')
-    await closeOrcadManagedTunnel(environment.id).catch(() => undefined)
-    await removeManagedOrcadEnvironment(userDataPath, environment.id)
+    const { closeWhaledManagedTunnel } =
+      await import('../managed-server/lifecycle/whaled-managed-tunnel')
+    await closeWhaledManagedTunnel(environment.id).catch(() => undefined)
+    await removeManagedWhaledEnvironment(userDataPath, environment.id)
     retireRemovedEnvironment(environment.id)
   }
 }

@@ -58,7 +58,7 @@ describe('intentional daemon replacement settlement invariants', () => {
   })
 
   it('defers inferred self-retirement to settlement, classifies clean takeover vs crash, scopes acks to owner, and survives >60s throttle delay', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-death-r13-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-death-r13-'))
     dirs.push(dir)
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
     let clockMs = 100_000
@@ -68,7 +68,7 @@ describe('intentional daemon replacement settlement invariants', () => {
       // and consumes code 139 on BOTH launch success and launch failure.
       for (const failLaunch of [false, true]) {
         trackMock.mockClear()
-        const subDir = mkdtempSync(join(tmpdir(), `orca-r13-late139-${failLaunch}-`))
+        const subDir = mkdtempSync(join(tmpdir(), `whale-r13-late139-${failLaunch}-`))
         dirs.push(subDir)
         const idA = id(9101, clockMs, `late139-A-${failLaunch}`)
         const idB = id(9102, clockMs + 500, `late139-B-${failLaunch}`)
@@ -223,7 +223,7 @@ describe('intentional daemon replacement settlement invariants', () => {
       // 4) Throttled confirmed crash (code 139) followed by intentional retry 60,001 ms later (past diagnostic TTL):
       // emits ONLY died_respawn (0 stale_bundle) and still logs code 139.
       trackMock.mockClear()
-      const ttlDir = mkdtempSync(join(tmpdir(), 'orca-r13-ttl-'))
+      const ttlDir = mkdtempSync(join(tmpdir(), 'whale-r13-ttl-'))
       dirs.push(ttlDir)
       const idTtlA = id(9401, clockMs, 'ttl-A')
       const idTtlB = id(9402, clockMs + 61_000, 'ttl-B')
@@ -299,7 +299,7 @@ describe('intentional daemon replacement settlement invariants', () => {
   })
 
   it('retires superseded A on other-ack launch failure, defers inferred replacement across vetoes, distinguishes ordinary failure from abort, and keeps exit matching/LRU consistent', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-death-r14-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-death-r14-'))
     dirs.push(dir)
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
     let clockMs = 200_000
@@ -480,7 +480,7 @@ describe('intentional daemon replacement settlement invariants', () => {
   })
 
   it('recognizes typed cleanup/handover cancellations, rechecks uncertain predecessors and deferred replacements at retry/veto, ranks exact starts independently of LRU, and releases consecutive respawn leases', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-death-r15-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-death-r15-'))
     dirs.push(dir)
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
     let clockMs = 300_000

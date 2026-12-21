@@ -7,7 +7,7 @@ import { launchExternalEditor, resolveExternalEditorLaunchSpec } from './externa
 
 describe.runIf(process.platform === 'win32')('custom editor command through cmd.exe', () => {
   it('delivers a spaced workspace path as one intact argument', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'orca-editor-launch-'))
+    const root = mkdtempSync(join(tmpdir(), 'whale-editor-launch-'))
     try {
       const workspace = join(root, 'John Smith')
       mkdirSync(workspace)
@@ -28,7 +28,7 @@ describe.runIf(process.platform === 'win32')('custom editor command through cmd.
   })
 
   it('preserves percent variables, ampersands, and trailing backslashes across cmd.exe', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'orca-editor-launch-'))
+    const root = mkdtempSync(join(tmpdir(), 'whale-editor-launch-'))
     try {
       const captureScript = join(root, 'capture.js')
       writeFileSync(

@@ -26,7 +26,7 @@ function git(cwd: string, ...args: string[]): string {
 
 /** A blob:none clone of two branches that both edit f.txt, so merging them needs blobs it lacks. */
 export async function createPartialCloneFixture(): Promise<PartialCloneFixture> {
-  const root = await mkdtemp(join(tmpdir(), 'orca-partial-clone-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-partial-clone-'))
   const server = join(root, 'server')
   execFileSync('git', ['init', '--quiet', '--initial-branch=main', server])
   const commit = async (content: string, message: string): Promise<void> => {

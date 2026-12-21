@@ -266,7 +266,7 @@ export async function importTerminalHostHandover(
   } catch (error) {
     console.warn('[daemon] Failed to notify adopted handover sessions:', error)
   }
-  // Drain every byte and exit event buffered by orca-terminal-host during the handover window.
+  // Drain every byte and exit event buffered by whale-terminal-host during the handover window.
   try {
     await rustClient.resumeStream()
   } catch (firstError) {

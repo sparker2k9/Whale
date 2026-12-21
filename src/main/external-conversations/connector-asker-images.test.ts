@@ -147,7 +147,7 @@ it('rejects non-RIFF WEBP and truncated GIF signatures that Pi rejects', () => {
 })
 
 it('keeps auto-attached Pi images within Pi unshrunk limits so preparePiRpcPrompt accepts the turn', async () => {
-  dir = await mkdtemp(join(tmpdir(), 'orca-asker-images-'))
+  dir = await mkdtemp(join(tmpdir(), 'whale-asker-images-'))
   const halfTotal = Math.floor(PI_UNSHRUNK_IMAGE_LIMITS.image - 1024)
   const bigPng = Buffer.alloc(halfTotal)
   PNG_BYTES.copy(bigPng)

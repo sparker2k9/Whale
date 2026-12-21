@@ -20,7 +20,7 @@ import { writeLocalTextFileWithDiskPrecondition } from './local-disk-write-preco
 it.skipIf(process.platform === 'win32')(
   'keeps a private binary replacement owner-only during the write',
   async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-binary-save-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-binary-save-'))
     const path = join(dir, 'private.bin')
     try {
       await writeFile(path, 'old', { mode: 0o600 })
@@ -42,7 +42,7 @@ it.skipIf(process.platform === 'win32')(
 it.skipIf(process.platform === 'win32')(
   'recreates a deleted binary target where the kernel resolves the link, keeping the link',
   async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-binary-save-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-binary-save-'))
     try {
       await mkdir(join(dir, 'real', 'deep'), { recursive: true })
       await mkdir(join(dir, 'proj'))
@@ -83,7 +83,7 @@ it
   .each(['gone/../target.bin', '../missing-dir/target.bin', 'target.bin/', 'foo/.'])(
   'saves at the path of a dangling %s link the kernel cannot write through',
   async (linkTarget) => {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-binary-save-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-binary-save-'))
     try {
       await mkdir(join(dir, 'proj'))
       const link = join(dir, 'proj', 'edit.bin')
@@ -111,7 +111,7 @@ it
 )
 
 it('saves a file whose name leaves no room for a longer temporary name', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'orca-binary-save-'))
+  const dir = await mkdtemp(join(tmpdir(), 'whale-binary-save-'))
   const names = [`${'a'.repeat(230)}.bin`, `${'雪'.repeat(76)}.bin`]
   const original = Buffer.from([0, 1, 2])
   const expectedSha256 = createHash('sha256').update(original).digest('hex')

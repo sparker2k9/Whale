@@ -55,7 +55,7 @@ afterEach(() => {
 })
 
 function seedHistory(turnsBetween: number) {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-turn-opener-perf-'))
+  const dir = mkdtempSync(join(tmpdir(), 'whale-turn-opener-perf-'))
   dirs.push(dir)
   const db = new Database(join(dir, 'journal.sqlite'))
   dbs.push(db)

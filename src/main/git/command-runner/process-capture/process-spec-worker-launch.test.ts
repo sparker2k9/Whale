@@ -1,7 +1,7 @@
 import { EventEmitter } from 'node:events'
 import { MessageChannel } from 'node:worker_threads'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { runProcess, setDefaultProcessLauncher } from '@orca/process-host'
+import { runProcess, setDefaultProcessLauncher } from '@whale/process-host'
 import type * as WorkerChildModule from '../../../worker-thread-child-process/worker-thread-child-process'
 import { WorkerThreadChildProcessHost } from '../../../worker-thread-child-process/worker-thread-child-process'
 import type { WorkerThreadChildRequest } from '../../../worker-thread-child-process/worker-thread-child-process-protocol'
@@ -82,7 +82,7 @@ it.skipIf(process.platform !== 'win32')(
         launch: (spec) =>
           launchProcessSpecOnWindowsWorker(spec, () => lifecycle.push('lost'), reportTerminated)
       })
-      await expect(result).rejects.toMatchObject({ code: 'ERR_ORCA_WORKER_CHILD_ABANDONED' })
+      await expect(result).rejects.toMatchObject({ code: 'ERR_WHALE_WORKER_CHILD_ABANDONED' })
       await new Promise<void>((resolve) => setImmediate(resolve))
       expect(lifecycle).toEqual(['lost'])
     } finally {
@@ -295,7 +295,7 @@ describe.skipIf(process.platform === 'win32')('launchPlainProcessSpecOnPosixWork
       timeoutMs: 30_000
     })
 
-    await expect(run).rejects.toMatchObject({ code: 'ERR_ORCA_WORKER_CHILD_ABANDONED' })
+    await expect(run).rejects.toMatchObject({ code: 'ERR_WHALE_WORKER_CHILD_ABANDONED' })
     expect(pid).toBeGreaterThan(1)
     await vi.waitFor(() => expect(() => process.kill(pid, 0)).toThrow(), { timeout: 5_000 })
   })
@@ -333,7 +333,7 @@ describe.skipIf(process.platform === 'win32')('launchPlainProcessSpecOnPosixWork
       await vi.waitFor(() => expect(workerMock.lastChild?.exitCode).toBe(0), { timeout: 5_000 })
       setup.loseWorker()
 
-      expect(await settled).toBe('ERR_ORCA_WORKER_CHILD_ABANDONED')
+      expect(await settled).toBe('ERR_WHALE_WORKER_CHILD_ABANDONED')
       expect(kill).not.toHaveBeenCalledWith(-rootPid, 'SIGKILL')
     } finally {
       kill.mockRestore()

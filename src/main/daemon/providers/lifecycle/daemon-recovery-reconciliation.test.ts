@@ -57,7 +57,7 @@ describe('daemon recovery reconciliation for late exits, superseded keys, and fa
   })
 
   it('retains unproven A as uncertain on failed preflight when newer B authenticates, and retires A superseded keys (clean X)', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-reconcile-abx-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-reconcile-abx-'))
     dirs.push(dir)
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
 
@@ -148,7 +148,7 @@ describe('daemon recovery reconciliation for late exits, superseded keys, and fa
   })
 
   it('retains unconfirmed intermediate B rescued by C for late code-139 reconciliation on quit veto and retry', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-reconcile-inter-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-reconcile-inter-'))
     dirs.push(dir)
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
 
@@ -199,7 +199,7 @@ describe('daemon recovery reconciliation for late exits, superseded keys, and fa
   })
 
   it('distinguishes host-delivered SIGTERM/SIGKILL in cleanupFailedChildLease from genuine pre-signal crashes and ESRCH', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-reconcile-lease-kill-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-reconcile-lease-kill-'))
     dirs.push(dir)
     const pidPath = join(dir, 'daemon.pid')
     vi.spyOn(console, 'warn').mockImplementation(() => {})
@@ -274,7 +274,7 @@ describe('daemon recovery reconciliation for late exits, superseded keys, and fa
   })
 
   it('enforces single disposition per incarnation, preserves code-0 classification/logs, retains superseded activeBefore and dual-failed intermediates, and preserves eligibility across throttles/vetoes', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-reconcile-r21-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-reconcile-r21-'))
     dirs.push(dir)
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
 

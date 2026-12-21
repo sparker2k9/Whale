@@ -56,7 +56,7 @@ import {
 } from './daemon-provider-state'
 
 it('preserves a live PID record when another cleanup briefly holds it', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'orca-restart-'))
+  const dir = await mkdtemp(join(tmpdir(), 'whale-restart-'))
   const pidPath = getDaemonPidPath(dir)
   const record = JSON.stringify({ pid: process.pid })
   try {
@@ -79,7 +79,7 @@ it('preserves a live PID record when another cleanup briefly holds it', async ()
 })
 
 it('reclaims dead endpoint records only with proof of PID reuse across boots or users', async () => {
-  const runtimeDir = await mkdtemp(join(tmpdir(), 'orca-restart-'))
+  const runtimeDir = await mkdtemp(join(tmpdir(), 'whale-restart-'))
   const relayDir = relayRuntimeDirFor(runtimeDir)
   const pidPath = getDaemonPidPath(runtimeDir)
   const relayPidPath = getDaemonPidPath(relayDir)
@@ -142,7 +142,7 @@ it('reclaims dead endpoint records only with proof of PID reuse across boots or 
 })
 
 it('preserves the owner when quit cancels a restart during the SIGTERM wait', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'orca-restart-'))
+  const dir = await mkdtemp(join(tmpdir(), 'whale-restart-'))
   const pidPath = getDaemonPidPath(dir)
   const owner = { pid: 4_242_424, startedAtMs: 1, launchNonce: 'approved' }
   const record = JSON.stringify(owner)
@@ -484,7 +484,7 @@ it('retains initial leased handle identity in initDaemonPtyProvider if B answers
 })
 
 it('isolates throwing exit listeners across direct adapter, router fanout, and degraded provider during restart and host-loss teardown', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'orca-fanout-isolate-'))
+  const dir = await mkdtemp(join(tmpdir(), 'whale-fanout-isolate-'))
   class TestFanoutAdapter extends DaemonPtyAdapter {
     seedActive(ids: string[]): void {
       for (const id of ids) {
@@ -595,7 +595,7 @@ it('isolates throwing exit listeners across direct adapter, router fanout, and d
 
 it('reconciles watched exits on post-SIGTERM early returns and requires real exit proof on unknown rechecks', async () => {
   vi.useFakeTimers({ toFake: ['setTimeout', 'Date'] })
-  const dir = await mkdtemp(join(tmpdir(), 'orca-stale-recheck-'))
+  const dir = await mkdtemp(join(tmpdir(), 'whale-stale-recheck-'))
   try {
     for (const exitKind of [
       'sigterm',
@@ -704,7 +704,7 @@ it('reconciles watched exits on post-SIGTERM early returns and requires real exi
 })
 
 it('retains superseded live observation for abnormal exit evidence on direct reconnect outside restart', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'orca-direct-supersede-'))
+  const dir = await mkdtemp(join(tmpdir(), 'whale-direct-supersede-'))
   const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
   try {
     for (const order of ['before-auth', 'after-auth'] as const) {

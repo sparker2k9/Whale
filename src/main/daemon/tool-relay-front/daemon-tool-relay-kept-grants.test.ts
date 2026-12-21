@@ -3,7 +3,7 @@ import { DaemonToolRelayKeptGrants } from './daemon-tool-relay-kept-grants'
 
 const scout = { owner: 'scout', token: 'tok-scout', folders: { bot: '/bots/scout' } }
 const host = { owner: 'mcp-host-list', token: 'tok-host', folders: { host: '/host' } }
-const caller = { owner: 'scout', token: 'tok-caller', caller: { ORCA_AGENT_SESSION_ID: 'chat-1' } }
+const caller = { owner: 'scout', token: 'tok-caller', caller: { WHALE_AGENT_SESSION_ID: 'chat-1' } }
 
 describe("a daemon start's kept tool grants", () => {
   it('lives exactly as long as its relay, and a revoke takes only that owner', () => {

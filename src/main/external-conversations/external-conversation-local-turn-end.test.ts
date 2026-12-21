@@ -27,7 +27,7 @@ const SESSION_ID = 'bot-thread-chat-1'
 const PANE_KEY = chatPaneKey(SESSION_ID)
 const FOLDER_ID = 'bot-home-1'
 const WORKTREE_ID = folderWorkspaceKey(FOLDER_ID)
-const THREAD = { source: 'slack' as const, externalId: 'T0TEAM:C0ORCA:1794827703.256489:U0BOT' }
+const THREAD = { source: 'slack' as const, externalId: 'T0TEAM:C0WHALE:1794827703.256489:U0BOT' }
 const CLOUD_FEATURES = new Set<string>([CONNECTOR_CLOUD_PROMPTS_AUDIENCE_FEATURE])
 const CURSOR = { epoch: 'e1', sequence: 20 }
 const FIXED_NOW = 1_800_000_000_000
@@ -44,7 +44,7 @@ const BASE_LINK: ExternalConversationLink = {
   agent: 'claude',
   paneKey: PANE_KEY,
   bot: { kind: 'bot', botId: 'bot-1' },
-  place: '#orca',
+  place: '#whale',
   createdAt: 100
 }
 
@@ -88,7 +88,7 @@ function mailOpener(itemId: string, toConversation: boolean): AgentJournalRender
       kind: 'agent',
       senders: [
         {
-          party: { address: 'agent:layout-owner', terminalHandle: null, orcaSessionId: null },
+          party: { address: 'agent:layout-owner', terminalHandle: null, whaleSessionId: null },
           name: 'Layout owner',
           relation: toConversation ? 'worker' : 'none',
           ...(toConversation ? { toConversation: true as const } : {})
@@ -388,7 +388,7 @@ afterEach(() => {
 })
 
 describe('local and adopted turn ends in a thread-linked bot chat', () => {
-  it('sends no turn-ended event when a mail-woken Orca-only turn is stopped', async () => {
+  it('sends no turn-ended event when a mail-woken Whale-only turn is stopped', async () => {
     const harness = (activeHarness = createHarness())
     const { events, wireEvents } = harness.startSeam()
     const opener = mailOpener('mail-1', false)
@@ -480,7 +480,7 @@ describe('local and adopted turn ends in a thread-linked bot chat', () => {
     )
   })
 
-  it('ends an adopted Orca-only turn across a restart when the snapshot re-adopts it', async () => {
+  it('ends an adopted Whale-only turn across a restart when the snapshot re-adopts it', async () => {
     const harness = (activeHarness = createHarness())
     const first = harness.startSeam()
     const opener = mailOpener('mail-adopted-1', false)
@@ -494,7 +494,7 @@ describe('local and adopted turn ends in a thread-linked bot chat', () => {
       expect.objectContaining({ kind: 'turn-started', at: 7_000 }),
       expect.objectContaining({
         kind: 'prompt',
-        prompt: expect.objectContaining({ promptId: 'approval-1', raisedBy: 'orca' })
+        prompt: expect.objectContaining({ promptId: 'approval-1', raisedBy: 'whale' })
       })
     ])
     expect(harness.link().adoptedTurn).toEqual({ itemId: 'mail-adopted-1', at: 7_000 })
@@ -515,7 +515,7 @@ describe('local and adopted turn ends in a thread-linked bot chat', () => {
       opener,
       outcome: 'cancellation',
       at: 8_000,
-      assistantText: 'should stay in Orca'
+      assistantText: 'should stay in Whale'
     })
 
     expect(second.events).toEqual([
@@ -538,7 +538,7 @@ describe('local and adopted turn ends in a thread-linked bot chat', () => {
     expect(harness.link().adoptedTurn).toBeUndefined()
   })
 
-  it('ends an adopted Orca-only turn across a restart even if the snapshot missed its opener', async () => {
+  it('ends an adopted Whale-only turn across a restart even if the snapshot missed its opener', async () => {
     const harness = (activeHarness = createHarness())
     const first = harness.startSeam()
     const opener = mailOpener('mail-adopted-2', false)
@@ -564,7 +564,7 @@ describe('local and adopted turn ends in a thread-linked bot chat', () => {
       opener,
       outcome: 'cancellation',
       at: 10_000,
-      assistantText: 'should stay in Orca'
+      assistantText: 'should stay in Whale'
     })
 
     expect(second.events).toEqual([
@@ -587,7 +587,7 @@ describe('local and adopted turn ends in a thread-linked bot chat', () => {
     expect(harness.link().adoptedTurn).toBeUndefined()
   })
 
-  it('clears a stale adoptedTurn without reporting a later unadopted Orca-only turn', async () => {
+  it('clears a stale adoptedTurn without reporting a later unadopted Whale-only turn', async () => {
     const harness = (activeHarness = createHarness({
       ...BASE_LINK,
       adoptedTurn: { itemId: 'old-mail', at: 1_000 }

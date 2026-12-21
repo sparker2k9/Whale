@@ -1,5 +1,5 @@
 import type { ChildProcess } from 'node:child_process'
-import { spawnNativeProcess } from '@orca/process-host/native-process-spawn'
+import { spawnNativeProcess } from '@whale/process-host/native-process-spawn'
 import { recordSubprocessSpawn } from '../../../diagnostics/main-thread-churn-probe'
 import type { ResolvedCommand } from '../../command-runner/host-routing/wsl-command-resolution'
 import {

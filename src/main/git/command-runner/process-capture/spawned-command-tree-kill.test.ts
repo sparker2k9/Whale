@@ -9,7 +9,7 @@ import {
   WorkerThreadChildProcess
 } from '../../../worker-thread-child-process/worker-thread-child-process'
 import type * as WorkerChildModule from '../../../worker-thread-child-process/worker-thread-child-process'
-import { readOrcaChromiumProcessPids } from '../../../pty/process-retirement/orca-chromium-process-pids'
+import { readWhaleChromiumProcessPids } from '../../../pty/process-retirement/whale-chromium-process-pids'
 import {
   isWindowsProcessStartTimeAvailable,
   readWindowsProcessCreationTime,
@@ -27,8 +27,8 @@ vi.mock('node:child_process', async (importOriginal) => {
   return { ...actual, spawn: vi.fn(actual.spawn) }
 })
 // The own-Chromium guard reads Electron app metrics absent from vitest; pin them per test.
-vi.mock('../../../pty/process-retirement/orca-chromium-process-pids', () => ({
-  readOrcaChromiumProcessPids: vi.fn((): ReadonlySet<number> | null => new Set())
+vi.mock('../../../pty/process-retirement/whale-chromium-process-pids', () => ({
+  readWhaleChromiumProcessPids: vi.fn((): ReadonlySet<number> | null => new Set())
 }))
 vi.mock('../../../windows/windows-process-table', () => ({
   isWindowsProcessStartTimeAvailable: vi.fn(() => false),
@@ -51,7 +51,7 @@ let root: ChildProcess | null = null
 afterEach(() => {
   Object.defineProperty(process, 'platform', { value: originalPlatform })
   vi.useRealTimers()
-  vi.mocked(readOrcaChromiumProcessPids).mockImplementation(() => new Set())
+  vi.mocked(readWhaleChromiumProcessPids).mockImplementation(() => new Set())
   vi.mocked(isWindowsProcessStartTimeAvailable).mockImplementation(() => false)
   vi.mocked(readWindowsProcessCreationTime).mockImplementation(() => null)
   vi.mocked(readWindowsProcessIdentityTableFresh).mockImplementation(async () => [])
@@ -332,7 +332,7 @@ it('does not raw-kill an own-Chromium root pid when metrics fail open after the 
   await stopped
 
   // The rerun check reads own Chromium; the next read fails open empty, as unreadable metrics do.
-  vi.mocked(readOrcaChromiumProcessPids).mockReturnValueOnce(new Set([workerChild.pid ?? -1]))
+  vi.mocked(readWhaleChromiumProcessPids).mockReturnValueOnce(new Set([workerChild.pid ?? -1]))
   vi.mocked(spawn).mockClear()
   const rawKill = vi.spyOn(process, 'kill').mockImplementation((): true => true)
   workerAlive = false
@@ -348,7 +348,7 @@ it('does not raw-kill an own-Chromium root pid when metrics fail open after the 
   expect(realRoot.exitCode ?? realRoot.signalCode).toBeNull()
 })
 
-// A root pid reused by Orca's own Chromium must be refused: no main-thread rerun and no raw fallback kill.
+// A root pid reused by Whale's own Chromium must be refused: no main-thread rerun and no raw fallback kill.
 it('refuses the post-loss rerun and raw root kill when the root pid is own Chromium', async () => {
   const realRoot = await startRoot()
   let workerAlive = true
@@ -364,7 +364,7 @@ it('refuses the post-loss rerun and raw root kill when the root pid is own Chrom
   await vi.advanceTimersByTimeAsync(2_000)
   await stopped
 
-  vi.mocked(readOrcaChromiumProcessPids).mockReturnValue(new Set([workerChild.pid ?? -1]))
+  vi.mocked(readWhaleChromiumProcessPids).mockReturnValue(new Set([workerChild.pid ?? -1]))
   vi.mocked(spawn).mockClear()
   const rawKill = vi.spyOn(process, 'kill')
   workerAlive = false
@@ -551,7 +551,7 @@ it('refuses the post-loss rerun and raw root kill when own-Chromium metrics are 
   await vi.advanceTimersByTimeAsync(2_000)
   await stopped
 
-  vi.mocked(readOrcaChromiumProcessPids).mockReturnValue(null)
+  vi.mocked(readWhaleChromiumProcessPids).mockReturnValue(null)
   vi.mocked(spawn).mockClear()
   const rawKill = vi.spyOn(process, 'kill')
   workerAlive = false
@@ -668,7 +668,7 @@ it('keeps an abandoned writer fenced while a child of its original root still ru
 // The native scan lists processes before reading their creation times, so one scan can see the pid already reused
 // yet miss a child the root started just before exiting; only a scan begun after the reuse was seen lists every survivor.
 it('takes child membership only from a scan that starts after the pid was seen reused', async () => {
-  vi.mocked(readOrcaChromiumProcessPids).mockReturnValue(null)
+  vi.mocked(readWhaleChromiumProcessPids).mockReturnValue(null)
   let world: 'root-alive' | 'reused' | 'child-exited' = 'root-alive'
   const { terminated, rawKill } = await abandonWriterOnReusedPid({
     creationTimeAtPid: () =>

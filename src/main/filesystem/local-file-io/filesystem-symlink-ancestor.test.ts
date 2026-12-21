@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
 import { resolveSymlinkedFilesBelowRoot } from './filesystem-symlink-ancestor'
 
-const base = mkdtempSync(join(tmpdir(), 'orca-symlinked-file-'))
+const base = mkdtempSync(join(tmpdir(), 'whale-symlinked-file-'))
 afterAll(() => rmSync(base, { recursive: true, force: true }))
 
 describe.skipIf(process.platform === 'win32')('resolveSymlinkedFilesBelowRoot', () => {

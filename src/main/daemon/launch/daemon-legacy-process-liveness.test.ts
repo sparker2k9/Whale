@@ -36,8 +36,8 @@ describe('legacy daemon EPERM boundaries', () => {
       throw eperm
     })
 
-    await expect(legacyDaemonMayStillRun('/tmp/orca-runtime', 5)).resolves.toBe(true)
-    expect(legacyDaemonProcessMayBeAlive('/tmp/orca-runtime', 5)).toBe(true)
+    await expect(legacyDaemonMayStillRun('/tmp/whale-runtime', 5)).resolves.toBe(true)
+    expect(legacyDaemonProcessMayBeAlive('/tmp/whale-runtime', 5)).toBe(true)
   })
 
   it('keeps EPERM from process.kill conservative when the PID still belongs to the current user', async () => {
@@ -47,6 +47,6 @@ describe('legacy daemon EPERM boundaries', () => {
       throw eperm
     })
 
-    await expect(legacyDaemonMayStillRun('/tmp/orca-runtime', 5)).resolves.toBe(true)
+    await expect(legacyDaemonMayStillRun('/tmp/whale-runtime', 5)).resolves.toBe(true)
   })
 })

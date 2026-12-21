@@ -14,7 +14,7 @@ describe('daemons outside the inventory', () => {
     }
   })
   function runtimeDir(pidFiles: Record<string, number | string>): string {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-unasked-daemon-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-unasked-daemon-'))
     dirs.push(dir)
     for (const [name, pid] of Object.entries(pidFiles)) {
       writeFileSync(join(dir, name), typeof pid === 'string' ? pid : JSON.stringify({ pid }))
@@ -145,7 +145,7 @@ describe('daemons outside the inventory', () => {
 
   it('treats an unreadable runtime directory as possibly owned', async () => {
     await expect(
-      mayUnaskedDaemonRunSessions(join(tmpdir(), 'orca-missing-runtime-dir'), new Set())
+      mayUnaskedDaemonRunSessions(join(tmpdir(), 'whale-missing-runtime-dir'), new Set())
     ).resolves.toBe(true)
     await expect(mayUnaskedDaemonRunSessions(null, new Set())).resolves.toBe(true)
   })
@@ -167,7 +167,7 @@ describe('daemons outside the inventory', () => {
     })
 
     it('reads a missing runtime directory as no daemon, but not an unreadable one', async () => {
-      const missing = join(tmpdir(), 'orca-missing-runtime-dir')
+      const missing = join(tmpdir(), 'whale-missing-runtime-dir')
       await expect(mayUnaskedDaemonRunSessions(missing, new Set(), missPolicy)).resolves.toBe(false)
       const notADir = join(runtimeDir({}), 'file')
       writeFileSync(notADir, '')

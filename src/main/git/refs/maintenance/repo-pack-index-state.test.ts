@@ -11,7 +11,7 @@ describe('probeRepoPackIndexDirectory', () => {
   const dirs: string[] = []
 
   const makePackDir = (): string => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-pack-index-state-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-pack-index-state-'))
     dirs.push(dir)
     return dir
   }

@@ -14,7 +14,7 @@ import { agentSessionSendBodyFingerprint } from '../../shared/agent-session/requ
 import type { ExternalConversationLink } from '../../shared/connectors/external-conversation-link'
 import { LOCAL_EXECUTION_HOST_ID } from '../../shared/execution-host/execution-host'
 import { folderWorkspaceKey } from '../../shared/workspace/identity/workspace-scope'
-import { testOrcaSessionId } from '../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { testWhaleSessionId } from '../../shared/agent-session/identity/whale-session-address-test-fixture'
 import { ensureAgentSessionAttachmentClaimTables } from '../native-chat/agent-session-attachments/agent-session-attachment-claims'
 import {
   cutJournalConnectorReplies,
@@ -41,7 +41,7 @@ import Database from '../sqlite/sync-database'
 import { chatPaneKey } from './external-conversation-chat'
 import { chatMailPlace, type ExternalConversationLinkStore } from './external-conversation-links'
 
-export const SESSION_ID = testOrcaSessionId('00000001')
+export const SESSION_ID = testWhaleSessionId('00000001')
 export const PANE_KEY = chatPaneKey(SESSION_ID)
 export const FOLDER_ID = 'example-workspace'
 export const WORKTREE_ID = folderWorkspaceKey(FOLDER_ID)
@@ -121,7 +121,7 @@ export function turnRecordItem(input: {
 }
 
 export function openReportContinuationStore() {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-report-continue-'))
+  const dir = mkdtempSync(join(tmpdir(), 'whale-report-continue-'))
   const journalDb = new Database(join(dir, 'journal.db'))
   migrateJournalDomainSchema(journalDb)
   ensureAgentSessionAttachmentClaimTables(journalDb)
@@ -236,7 +236,7 @@ export function openReportContinuationStore() {
       objective: 'Finish example task',
       coordinatorHandle: null,
       coordinatorPaneKey: null,
-      coordinatorOrcaSessionId: SESSION_ID
+      coordinatorWhaleSessionId: SESSION_ID
     })
     const task = orchDb.createTask({ runId: run.id, spec: 'Implement example change' })
     const dispatch = orchDb.createDispatchContext({
@@ -244,7 +244,7 @@ export function openReportContinuationStore() {
       assigneeHandle: workerHandle,
       creator: {
         kind: 'session',
-        orcaSessionId: SESSION_ID,
+        whaleSessionId: SESSION_ID,
         ...(turnSource ? { turnSource } : {}),
         ...(options?.answerDeliveryId ? { answerDeliveryId: options.answerDeliveryId } : {})
       },
@@ -265,7 +265,7 @@ export function openReportContinuationStore() {
       mailboxHandle: `run:${run.id}`,
       dispatchId: null,
       message,
-      cliCommand: 'orca',
+      cliCommand: 'whale',
       senderSnapshot: () => ({ name: workerHandle, agent: 'antigravity' }),
       followUp: undefined,
       sessionId: SESSION_ID,

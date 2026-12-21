@@ -3,7 +3,7 @@ import { expect, it, vi } from 'vitest'
 import { providerSnapshotLead } from '../../../runtime/terminal/output/provider-sequence-reconciliation'
 import { registerDaemonPtyAdapterHarness } from '../testing/daemon-pty-adapter-harness.test-fixture'
 
-const harness = registerDaemonPtyAdapterHarness('orca-reattach-overlay-cut-')
+const harness = registerDaemonPtyAdapterHarness('whale-reattach-overlay-cut-')
 
 it('cuts the live stream where the painted reattach snapshot ends, so no byte shows twice', async () => {
   const { adapter } = harness

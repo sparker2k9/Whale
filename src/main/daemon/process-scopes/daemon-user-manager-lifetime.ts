@@ -1,7 +1,7 @@
 /** Outside callers require linger: logout can stop the user manager while their own cgroup survives (#24201). */
 import { readFile } from 'node:fs/promises'
-import { runProcess } from '@orca/process-host'
-import type { ProcessResult } from '@orca/process-host/process-spec'
+import { runProcess } from '@whale/process-host'
+import type { ProcessResult } from '@whale/process-host/process-spec'
 
 const LINGER_PROBE_TIMEOUT_MS = 2_000
 

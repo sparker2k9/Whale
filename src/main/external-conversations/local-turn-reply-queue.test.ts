@@ -437,7 +437,7 @@ describe('LocalTurnReplyQueue', () => {
                 },
                 senders: [
                   {
-                    party: { address: 'worker:1', terminalHandle: null, orcaSessionId: null },
+                    party: { address: 'worker:1', terminalHandle: null, whaleSessionId: null },
                     name: 'Worker',
                     relation: 'worker',
                     toConversation: true

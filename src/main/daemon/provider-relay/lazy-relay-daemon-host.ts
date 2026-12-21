@@ -177,7 +177,7 @@ export async function adoptExistingLazyRelayClients(
 
 /**
  * Lazily launches (or adopts) a dedicated Node relay daemon in `<runtimeDir>/relay` when the
- * primary PTY host is Rust `orca-terminal-host` and does not host provider relays / tool fronts.
+ * primary PTY host is Rust `whale-terminal-host` and does not host provider relays / tool fronts.
  * Terminal-only users never spawn this process; chat/bot users get full restart continuity.
  */
 export async function ensureLazyRelayClient(

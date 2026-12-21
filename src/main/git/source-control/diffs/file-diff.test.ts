@@ -29,7 +29,7 @@ afterEach(async () => {
 })
 
 it('shows a file untracked by git rm --cached as added in the unstaged diff', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'orca-git-file-diff-'))
+  const dir = await mkdtemp(join(tmpdir(), 'whale-git-file-diff-'))
   repo = dir
   const git = (args: string[]) => gitExecFileAsync(args, { cwd: dir })
   await git(['init', '-q'])
@@ -46,7 +46,7 @@ it('shows a file untracked by git rm --cached as added in the unstaged diff', as
 })
 
 it('previews a cached LFS image only once the object matches the pointer digest', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'orca-git-file-diff-'))
+  const dir = await mkdtemp(join(tmpdir(), 'whale-git-file-diff-'))
   repo = dir
   const git = (args: string[]) => gitExecFileAsync(args, { cwd: dir })
   await git(['init', '-q'])
@@ -86,7 +86,7 @@ it('previews a cached LFS image only once the object matches the pointer digest'
 it.skipIf(process.platform === 'win32')(
   'refreshes a cached binary diff once config or .gitattributes enables a textconv driver',
   async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-git-file-diff-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-git-file-diff-'))
     repo = dir
     const git = (args: string[]) => gitExecFileAsync(args, { cwd: dir })
     await git(['init', '-q'])

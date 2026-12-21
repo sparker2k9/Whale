@@ -35,7 +35,7 @@ describe('Push target guard for branches tracking upstream/base remotes (real Gi
   })
 
   function createMultiRemoteRepo() {
-    const root = mkdtempSync(join(tmpdir(), 'orca-push-upstream-guard-'))
+    const root = mkdtempSync(join(tmpdir(), 'whale-push-upstream-guard-'))
     tempPaths.push(root)
     const repoPath = join(root, 'repo')
     const noGlobalConfig = join(root, 'no-global-gitconfig')
@@ -60,8 +60,8 @@ describe('Push target guard for branches tracking upstream/base remotes (real Gi
       }
     }
     cfg({
-      'user.name': 'Orca Test',
-      'user.email': 'orca@example.test',
+      'user.name': 'Whale Test',
+      'user.email': 'whale@example.test',
       'commit.gpgSign': 'false',
       'core.hooksPath': '.git/no-hooks'
     })

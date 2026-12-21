@@ -73,7 +73,7 @@ async function onFakeClock<T>(work: Promise<T>): Promise<T> {
 }
 
 beforeEach(async () => {
-  dir = await mkdtemp(join(tmpdir(), 'orca-guard-pid-reuse-'))
+  dir = await mkdtemp(join(tmpdir(), 'whale-guard-pid-reuse-'))
   freshChild = spawn(process.execPath, ['-e', 'setInterval(() => {}, 60_000)'], {
     stdio: 'ignore',
     windowsHide: true
@@ -186,7 +186,7 @@ it('still refuses while the daemon itself holds the PID, reporting the refusal o
   const socketPath = getDaemonSocketPath(dir)
   const tokenPath = getDaemonTokenPath(dir)
   occupyAdoptedPid(
-    `orca-terminal-host --socket ${socketPath} --token ${tokenPath} --launch-nonce ${adopted.launchNonce}`,
+    `whale-terminal-host --socket ${socketPath} --token ${tokenPath} --launch-nonce ${adopted.launchNonce}`,
     adopted.startedAtMs
   )
   const spawner = createSpawnerThatAdoptedTheDaemon()

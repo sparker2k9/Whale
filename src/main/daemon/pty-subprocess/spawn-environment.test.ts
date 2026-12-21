@@ -32,13 +32,13 @@ it.skipIf(process.platform !== 'win32')(
       rows: 24,
       cwd: 'C:\\work',
       shellOverride: 'powershell.exe',
-      env: { ORCA_TERMINAL_HANDLE: 'term_daemon', ORCA_RUNTIME_SOURCE_ID: 'install-1' }
+      env: { WHALE_TERMINAL_HANDLE: 'term_daemon', WHALE_RUNTIME_SOURCE_ID: 'install-1' }
     }
     const env = createDaemonPtyEnvironment(opts)
     createPtyShellLaunchPlan(opts, env)
 
     expect(env.WSLENV?.split(':')).toEqual(
-      expect.arrayContaining(['ORCA_TERMINAL_HANDLE/u', 'ORCA_RUNTIME_SOURCE_ID/u'])
+      expect.arrayContaining(['WHALE_TERMINAL_HANDLE/u', 'WHALE_RUNTIME_SOURCE_ID/u'])
     )
   }
 )
@@ -62,7 +62,7 @@ it('suppresses the Oh-My-Zsh update prompt only for startup commands, keeping ca
   ).toBe('false')
 })
 
-it('strips the compatibility layer Windows applied to Orca.exe before spawning a pane (#58145)', () => {
+it('strips the compatibility layer Windows applied to Whale.exe before spawning a pane (#58145)', () => {
   vi.spyOn(process, 'platform', 'get').mockReturnValue('win32')
   vi.stubEnv('__COMPAT_LAYER', 'DetectorsAppHealth')
 

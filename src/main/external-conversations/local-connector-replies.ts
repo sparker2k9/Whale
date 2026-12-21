@@ -103,7 +103,7 @@ export function localReplyAccount(key: ConversationKey): string | null {
     : null
 }
 
-/** `orca bot reply` in a local connector's chat: a report row its own drainer posts, once per reply id. */
+/** `whale bot reply` in a local connector's chat: a report row its own drainer posts, once per reply id. */
 export async function queueLocalReply(
   journal: ConnectorReplyJournal | null | undefined,
   { paneKey, replyId, key, text, turnId }: LocalReply
@@ -207,7 +207,7 @@ export function localFailureText(
 export function localReplyText(
   fill: Filled['fill'],
   botName?: string,
-  hostName = 'Orca'
+  hostName = 'Whale'
 ): string | null {
   const { outcome, prose, toolsRan } = fill
   if (outcome === 'quiet' || outcome === 'unattributed' || outcome === 'stop_covered') {

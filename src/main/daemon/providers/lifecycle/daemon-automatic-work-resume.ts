@@ -109,7 +109,7 @@ export async function localTerminalLimit(
 ): Promise<TerminalLimitStatus | null> {
   const daemons = localDaemons(provider)
   if (!daemons) {
-    // Read-only Settings mount on a clean idle deferred boot reads saved/default policy passively without spawning orcad.
+    // Read-only Settings mount on a clean idle deferred boot reads saved/default policy passively without spawning whaled.
     if (update === undefined && isDeferredDaemonInitPending()) {
       const policy = new HostTerminalPolicy()
       try {

@@ -73,7 +73,7 @@ describe('ProviderRelayHost.spawn for a chat that runs one agent at a time', () 
     stopAccepting: () => void
     relays: ProviderRelayHost
   }> {
-    dir = await mkdtemp(join(tmpdir(), 'orca-relay-exclusive-'))
+    dir = await mkdtemp(join(tmpdir(), 'whale-relay-exclusive-'))
     let started = 0
     let accepting = true
     const relays = (host = new ProviderRelayHost({
@@ -103,7 +103,7 @@ describe('ProviderRelayHost.spawn for a chat that runs one agent at a time', () 
       args: [],
       cwd: dir,
       env: {},
-      ownerExecutable: '/usr/local/bin/orca-provider-exec'
+      ownerExecutable: '/usr/local/bin/whale-provider-exec'
     }
     return {
       spawn: (chatKey, exclusive) =>

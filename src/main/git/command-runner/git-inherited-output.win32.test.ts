@@ -1,4 +1,4 @@
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { mkdtemp, rm, stat, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -63,7 +63,7 @@ describe.skipIf(process.platform !== 'win32')('Windows Git status with an inheri
     async ({ mode, worker, writer }) => {
       vi.mocked(workerProcesses.canSpawnOnWorkerThread).mockReturnValue(worker)
       vi.mocked(workerProcesses.whenSpawnWorkerReady).mockResolvedValue(worker)
-      const cwd = await mkdtemp(join(tmpdir(), 'orca-git-pipe-'))
+      const cwd = await mkdtemp(join(tmpdir(), 'whale-git-pipe-'))
       try {
         const git = (args: string[]) => runProcess({ program: 'git', args, cwd })
         expect((await git(['init', '--quiet'])).code).toBe(0)
@@ -117,7 +117,7 @@ describe.skipIf(process.platform !== 'win32')('Windows Git status with an inheri
   )
 
   it('refuses removal on incomplete stdout and refreshes the status view using fresh pipes', async () => {
-    const cwd = await mkdtemp(join(tmpdir(), 'orca-git-incomplete-status-'))
+    const cwd = await mkdtemp(join(tmpdir(), 'whale-git-incomplete-status-'))
     try {
       expect((await runProcess({ program: 'git', args: ['init', '--quiet'], cwd })).code).toBe(0)
       await writeFile(join(cwd, 'dirty.txt'), 'uncommitted data\n')
@@ -137,7 +137,7 @@ describe.skipIf(process.platform !== 'win32')('Windows Git status with an inheri
         return run(spec)
       })
       await expect(assertWorktreeCleanForRemoval(cwd)).rejects.toMatchObject({
-        code: 'ERR_ORCA_CHILD_STDOUT_DRAIN_INCOMPLETE'
+        code: 'ERR_WHALE_CHILD_STDOUT_DRAIN_INCOMPLETE'
       })
 
       holdNextStatus = true

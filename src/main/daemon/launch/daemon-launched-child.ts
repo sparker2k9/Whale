@@ -1,7 +1,7 @@
 import { claimAndUnlinkDaemonPidFile } from './daemon-pid-cleanup'
 import { parseDaemonPidOwner } from '../endpoint/identity/daemon-pid-file-parse'
 import { sameEndpointIdentity } from '../endpoint/identity/daemon-endpoint-incarnation'
-import { childProcessHasExited } from '@orca/process-host/process-tree-termination'
+import { childProcessHasExited } from '@whale/process-host/process-tree-termination'
 import { DaemonEndpointOwnershipError } from './daemon-endpoint-adoption'
 import type { ChildProcess } from 'node:child_process'
 import { randomUUID } from 'node:crypto'

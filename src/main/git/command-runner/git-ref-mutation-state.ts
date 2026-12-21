@@ -4,9 +4,9 @@ import {
 } from '../../../shared/git/commands/git-command-classification'
 import { beginGitRefMutation } from '../refs/git-ref-change-signal'
 
-const CHECKPOINT_REFS_PREFIX = 'refs/orca/checkpoints/'
+const CHECKPOINT_REFS_PREFIX = 'refs/whale/checkpoints/'
 
-function isOrcaCheckpointUpdateRef(flags: readonly string[], stdin: string | undefined): boolean {
+function isWhaleCheckpointUpdateRef(flags: readonly string[], stdin: string | undefined): boolean {
   if (flags.includes('--stdin')) {
     if (!stdin) {
       return false
@@ -42,7 +42,7 @@ export function trackGitRefMutation(args: readonly string[], stdin?: string): ()
       'commit-tree',
       'read-tree'
     ].includes(command) ||
-    (command === 'update-ref' && isOrcaCheckpointUpdateRef(flags, stdin)) ||
+    (command === 'update-ref' && isWhaleCheckpointUpdateRef(flags, stdin)) ||
     (command === 'restore' && flags.includes('--staged')) ||
     (command === 'apply' && flags.includes('--cached')) ||
     (command === 'merge-tree' && flags.includes('--write-tree'))

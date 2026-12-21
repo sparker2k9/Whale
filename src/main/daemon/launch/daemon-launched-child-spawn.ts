@@ -1,7 +1,7 @@
 import { access } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
-import { forkProcess, type ForkSpec } from '@orca/process-host/fork-process'
-import { spawnProcess } from '@orca/process-host'
+import { forkProcess, type ForkSpec } from '@whale/process-host/fork-process'
+import { spawnProcess } from '@whale/process-host'
 import type { ChildProcess } from 'node:child_process'
 import { getAppEnvironment } from '../../../shared/app-lifecycle/app-environment'
 import { resolveRustPtyHostBinary } from '../../pty/rust-pty-host/rust-pty-binary-path'
@@ -13,13 +13,13 @@ import {
 import { deleteEnvKeys } from '../../../shared/runtime/install-sibling-require'
 import {
   desktopAppResourcesPathEnv,
-  ORCA_DESKTOP_BUN_AOT_RUNTIME_ENV,
+  WHALE_DESKTOP_BUN_AOT_RUNTIME_ENV,
   resolveDesktopBunAotRuntimePath
 } from '../../../shared/runtime/desktop-bun-aot-runtime'
 import {
-  buildOrcaInternalChildArgs,
-  resolveOrcaInternalChildName
-} from '../../../shared/runtime/orcad-internal-child'
+  buildWhaleInternalChildArgs,
+  resolveWhaleInternalChildName
+} from '../../../shared/runtime/whaled-internal-child'
 import { removeChromiumDisabledSessionBus } from '../../pty/shell-startup/chromium-session-bus-env'
 import { hostMallocTunablesDaemonEnv } from '../../memory/host-malloc-tunables'
 import {
@@ -72,7 +72,7 @@ export type DaemonChildSpawnOptions = {
   startupTimeoutMs?: number
   /** Linux: the helper that execs the outermost command with only stdio and the IPC fd. */
   fdClosingExec?: string
-  /** Resolved `orca-terminal-host` path passed to external Bun AOT daemons (which lack Electron's resourcesPath). */
+  /** Resolved `whale-terminal-host` path passed to external Bun AOT daemons (which lack Electron's resourcesPath). */
   rustPtyHostBin?: string
   /** Opt out of the desktop Bun AOT binary (used by fail-open fallback when AOT startup fails). */
   disableDesktopBunAot?: boolean
@@ -130,7 +130,7 @@ export async function resolveAotDaemonRustPtyHostBin(
       dirname(relocatedExecPath),
       'resources',
       'bin',
-      'orca-terminal-host.exe'
+      'whale-terminal-host.exe'
     )
     try {
       await access(relocatedBin)
@@ -159,7 +159,7 @@ export function usesBunAotForDaemonChild(
     (isBunAotExecutable() || desktopAotRuntime !== null) &&
     !options.appImage &&
     !options.extractedGeneration &&
-    resolveOrcaInternalChildName(options.forkEntryPath) !== null
+    resolveWhaleInternalChildName(options.forkEntryPath) !== null
   )
 }
 
@@ -184,7 +184,7 @@ export function spawnDaemonChildProcess(
       : null
   const internalChild =
     (isBunAotExecutable() || desktopAotRuntime !== null) && !appImage && !extractedGeneration
-      ? resolveOrcaInternalChildName(forkEntryPath)
+      ? resolveWhaleInternalChildName(forkEntryPath)
       : null
   const daemonV8Flags = 'bun' in process.versions ? [] : [...DAEMON_V8_FLAGS]
   // Plain Node avoids Electron display initialization interfering with node-pty spawn-helper.
@@ -194,13 +194,13 @@ export function spawnDaemonChildProcess(
     ...(isBunCompiledExecutable() && !internalChild ? { BUN_BE_BUN: '1' } : {}),
     ...hostMallocTunablesDaemonEnv(),
     // The detached daemon lacks AppEnvironment; rcfiles must stay outside swept temporary directories.
-    ORCA_USER_DATA_PATH: userDataPath,
-    ...(desktopAotRuntime !== null && options.rustPtyHostBin && !process.env.ORCA_TERMINAL_HOST_BIN
-      ? { ORCA_TERMINAL_HOST_BIN: options.rustPtyHostBin }
+    WHALE_USER_DATA_PATH: userDataPath,
+    ...(desktopAotRuntime !== null && options.rustPtyHostBin && !process.env.WHALE_TERMINAL_HOST_BIN
+      ? { WHALE_TERMINAL_HOST_BIN: options.rustPtyHostBin }
       : {}),
     ...(desktopAotRuntime !== null ? desktopAppResourcesPathEnv(relocatedExecPath) : {})
   }
-  deleteEnvKeys(daemonEnv, [ORCA_DESKTOP_BUN_AOT_RUNTIME_ENV])
+  deleteEnvKeys(daemonEnv, [WHALE_DESKTOP_BUN_AOT_RUNTIME_ENV])
   if (isBunStandaloneRuntime() || desktopAotRuntime !== null) {
     deleteEnvKeys(daemonEnv, internalChild ? ['BUN_OPTIONS', 'BUN_BE_BUN'] : ['BUN_OPTIONS'])
   }
@@ -219,7 +219,7 @@ export function spawnDaemonChildProcess(
       ...childOptions,
       modulePath: forkEntryPath,
       args: scriptArgs,
-      // Keep the byte-identical Orca.exe outside the updater's kill zone.
+      // Keep the byte-identical Whale.exe outside the updater's kill zone.
       ...(relocatedExecPath ? { execPath: relocatedExecPath } : {}),
       execArgv: [...process.execArgv, ...daemonV8Flags],
       env: daemonEnv
@@ -239,7 +239,7 @@ export function spawnDaemonChildProcess(
       : internalChild
         ? {
             command: desktopAotRuntime ?? relocatedExecPath ?? process.execPath,
-            args: buildOrcaInternalChildArgs(internalChild, [...scriptArgs, ...scopeArgs]),
+            args: buildWhaleInternalChildArgs(internalChild, [...scriptArgs, ...scopeArgs]),
             env: daemonEnv
           }
         : {

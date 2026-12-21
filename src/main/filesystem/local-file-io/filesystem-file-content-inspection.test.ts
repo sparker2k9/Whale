@@ -8,7 +8,7 @@ import { MAX_TEXT_FILE_SIZE, readLocalFileContent } from './filesystem-file-cont
 describe('readLocalFileContent size limits', () => {
   let dir: string
   beforeEach(async () => {
-    dir = await mkdtemp(path.join(tmpdir(), 'orca-notebook-limit-'))
+    dir = await mkdtemp(path.join(tmpdir(), 'whale-notebook-limit-'))
   })
   afterEach(async () => {
     await rm(dir, { recursive: true, force: true })

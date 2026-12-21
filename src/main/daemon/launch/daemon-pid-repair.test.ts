@@ -13,7 +13,7 @@ import {
 } from './daemon-spawner'
 
 it('only repairs the exact record observed before metadata collection', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'orca-repair-'))
+  const dir = await mkdtemp(join(tmpdir(), 'whale-repair-'))
   const path = join(dir, 'daemon.pid')
   const owner = { pid: 21, startedAtMs: 1, launchNonce: 'observed' }
   const replacement = '{"pid":21,"startedAtMs":1,"launchNonce":"replacement"}'
@@ -31,7 +31,7 @@ it('only repairs the exact record observed before metadata collection', async ()
 })
 
 it('keeps an already published successor when a cached connection still identifies its predecessor', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'orca-repair-'))
+  const dir = await mkdtemp(join(tmpdir(), 'whale-repair-'))
   const pidPath = getDaemonPidPath(dir)
   const endpoint = {
     socketPath: getDaemonSocketPath(dir),

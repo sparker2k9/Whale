@@ -11,7 +11,7 @@ import { readCodexStateThreadInfo } from './codex-state-thread-info'
 
 let root: string
 beforeEach(() => {
-  root = fs.mkdtempSync(join(tmpdir(), 'orca-codex-state-info-'))
+  root = fs.mkdtempSync(join(tmpdir(), 'whale-codex-state-info-'))
 })
 afterEach(() => {
   fs.rmSync(root, { recursive: true, force: true })

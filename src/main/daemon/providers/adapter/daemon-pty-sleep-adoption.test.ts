@@ -8,7 +8,7 @@ import {
   encodeTerminalStreamJson,
   TerminalStreamOpcode
 } from '../../../../shared/terminal/stream/terminal-stream-protocol'
-import { OrcaRuntimeService } from '../../../runtime/orca-runtime'
+import { WhaleRuntimeService } from '../../../runtime/whale-runtime'
 import { TERMINAL_MULTIPLEX_METHODS } from '../../../runtime/rpc/methods/terminal/terminal-multiplex-method'
 import { TERMINAL_SUBSCRIBE_METHODS } from '../../../runtime/rpc/methods/terminal/terminal-subscribe-method'
 import { HeadlessEmulator } from '../../emulation/headless-emulator'
@@ -22,11 +22,11 @@ vi.hoisted(() => {
   vi.resetModules()
 })
 
-const harness = registerDaemonPtyAdapterHarness('orca-sleep-')
+const harness = registerDaemonPtyAdapterHarness('whale-sleep-')
 const id = 'survivor'
 const grid = { cols: 80, rows: 24 }
 
-class SurvivorRuntime extends OrcaRuntimeService {
+class SurvivorRuntime extends WhaleRuntimeService {
   recordSurvivor(): string {
     this.setPtyController({
       write: () => false,
@@ -41,7 +41,7 @@ class SurvivorRuntime extends OrcaRuntimeService {
 
 beforeEach(async () => {
   // A surviving daemon may have a different live scrollback limit from the new desktop.
-  vi.stubEnv('ORCA_DAEMON_SESSION_SCROLLBACK_ROWS', '100')
+  vi.stubEnv('WHALE_DAEMON_SESSION_SCROLLBACK_ROWS', '100')
   const previous = new DaemonClient(harness.options)
   try {
     await previous.ensureConnected()
@@ -49,7 +49,7 @@ beforeEach(async () => {
   } finally {
     previous.disconnect()
   }
-  vi.stubEnv('ORCA_DAEMON_SESSION_SCROLLBACK_ROWS', '1000')
+  vi.stubEnv('WHALE_DAEMON_SESSION_SCROLLBACK_ROWS', '1000')
 })
 
 const unavailable = 'emulation chunk unavailable'

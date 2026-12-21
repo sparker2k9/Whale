@@ -58,7 +58,7 @@ describe('createCurrentDaemonRespawnHandler telemetry and attribution invariants
   })
 
   it('tracks ordered incarnations A->B before reconnect, stale handle vs newer auth, and PID-scoped exits', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-current-adapter-order-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-current-adapter-order-'))
     dirs.push(dir)
     let nowMs = 1_000
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
@@ -164,7 +164,7 @@ describe('createCurrentDaemonRespawnHandler telemetry and attribution invariants
   })
 
   it('uses real preserved handles for survivor re-adoption, respects uninstall/quit fences, survives adapter swap, and isolates throwing diagnostics', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-current-adapter-preserved-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-current-adapter-preserved-'))
     dirs.push(dir)
     const pidPath = join(dir, 'daemon.pid')
     let nowMs = 10_000
@@ -259,7 +259,7 @@ describe('createCurrentDaemonRespawnHandler telemetry and attribution invariants
   })
 
   it('preserves live handle on throttled replacement and coalesces synchronous ensureRunning reentry', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-spawner-reentry-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-spawner-reentry-'))
     dirs.push(dir)
     let launchCalls = 0
     let reentrantPromise: Promise<unknown> | null = null
@@ -292,7 +292,7 @@ describe('createCurrentDaemonRespawnHandler telemetry and attribution invariants
   })
 
   it('preserves pending A across vetoed quit when B survives, keeps pinned stale auth retired past 65 launches, and ignores older auth while newer B is pending', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-current-adapter-queue-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-current-adapter-queue-'))
     dirs.push(dir)
     const pidPath = join(dir, 'daemon.pid')
     let nowMs = 1_000
@@ -361,7 +361,7 @@ describe('createCurrentDaemonRespawnHandler telemetry and attribution invariants
   })
 
   it('rechecks abnormal exits after mid-recovery reconnects, cancels restart-blocked preflight without phantom death, and drops deferred replacements on late proven retirement', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-current-adapter-r17-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-current-adapter-r17-'))
     dirs.push(dir)
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
     try {
@@ -399,7 +399,7 @@ describe('createCurrentDaemonRespawnHandler telemetry and attribution invariants
       // 2) Manual restart starting mid-probe blocks preflight with typed cancellation so still-live A
       // does NOT emit died_respawn before restart confirms its deliberate stop.
       trackMock.mockClear()
-      const restartDir = mkdtempSync(join(tmpdir(), 'orca-r17-restart-block-'))
+      const restartDir = mkdtempSync(join(tmpdir(), 'whale-r17-restart-block-'))
       dirs.push(restartDir)
       const idLiveA = id(process.pid, 1_000, 'restart-live-A')
       const idNextB = id(7602, 2_000, 'restart-next-B')
@@ -495,7 +495,7 @@ describe('createCurrentDaemonRespawnHandler telemetry and attribution invariants
   })
 
   it('rechecks throttled pending B after null-activeBefore reconnect, flushes ordinary failures after early-returning restarts, and cancels early adoption reprobe blocked by restart', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-current-adapter-r18-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-current-adapter-r18-'))
     dirs.push(dir)
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
     try {
@@ -607,7 +607,7 @@ describe('createCurrentDaemonRespawnHandler telemetry and attribution invariants
       // 3) Early adoption path (!mayReplace() && adoptionIdentity -> reprobeOwner()) blocked by restart:
       // even if restart finishes BEFORE reprobeOwner fails, typed cancellation prevents phantom died_respawn.
       trackMock.mockClear()
-      const adoptDir = mkdtempSync(join(tmpdir(), 'orca-r18-adopt-reprobe-'))
+      const adoptDir = mkdtempSync(join(tmpdir(), 'whale-r18-adopt-reprobe-'))
       dirs.push(adoptDir)
       const idAdoptA = id(7851, 1_000, 'adopt-reprobe-A')
       let restartActive = true

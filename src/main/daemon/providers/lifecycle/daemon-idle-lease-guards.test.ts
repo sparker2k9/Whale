@@ -58,7 +58,7 @@ function cleanupRelocatedSocketDir(dir: string): void {
 }
 
 it('retains live owners across idle [B, missing] waits, lease mismatches, and unknown-owner reprobe ENOENT', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'orca-idle-lease-guards-'))
+  const dir = await mkdtemp(join(tmpdir(), 'whale-idle-lease-guards-'))
   const socketPath = getDaemonSocketPath(dir)
   const tokenPath = getDaemonTokenPath(dir)
   const pidPath = getDaemonPidPath(dir)

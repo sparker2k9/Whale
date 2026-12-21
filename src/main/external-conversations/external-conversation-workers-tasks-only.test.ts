@@ -629,16 +629,16 @@ describe('tasks-only worker polling and idle status checks', () => {
           content: [
             toolCall('toolu_mon', 'Monitor', { command: 'tail -f app.log' }),
             toolCall('toolu_ws', 'Bash', {
-              command: 'orca orchestration worker-start --spec "a"',
+              command: 'whale orchestration worker-start --spec "a"',
               run_in_background: true
             }),
             toolCall('toolu_ws_wrap', 'Bash', {
-              command: 'timeout 30 orca orchestration worker-start --spec "b"',
+              command: 'timeout 30 whale orchestration worker-start --spec "b"',
               run_in_background: true
             }),
             toolCall('toolu_fg', 'Agent', { prompt: 'fg', run_in_background: false }),
             toolCall('toolu_cw_ps', 'PowerShell', {
-              command: 'timeout 60 orca orchestration check --wait',
+              command: 'timeout 60 whale orchestration check --wait',
               run_in_background: true
             }),
             toolCall('toolu_agent', 'Agent', { prompt: 'scan', run_in_background: true }),

@@ -1,4 +1,4 @@
-import { createOutputSink } from '@orca/process-host/bounded-output-sink'
+import { createOutputSink } from '@whale/process-host/bounded-output-sink'
 import type { ChildProcess, ExecFileOptions } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { boundChildOutputAfterExit } from '../../../../shared/process-streams/bounded-child-output-drain'

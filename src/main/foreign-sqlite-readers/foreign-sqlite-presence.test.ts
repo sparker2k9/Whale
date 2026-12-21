@@ -5,7 +5,7 @@ import { expect, it } from 'vitest'
 import { codexStateAbsent, sqliteDatabaseAbsent } from './foreign-sqlite-presence'
 
 it('does not skip a redirected Codex index or pending session backfill', async () => {
-  const home = await mkdtemp(join(tmpdir(), 'orca-codex-home-'))
+  const home = await mkdtemp(join(tmpdir(), 'whale-codex-home-'))
   const request = { codexHomePath: home, sqliteHomeEnv: null, countSessions: true }
   try {
     expect(await codexStateAbsent(request)).toBe(true)
@@ -27,7 +27,7 @@ it('does not skip a redirected Codex index or pending session backfill', async (
 it.skipIf(process.platform === 'win32' || process.getuid?.() === 0)(
   'distinguishes a missing credential database from a WAL or a denied directory',
   async () => {
-    const home = await mkdtemp(join(tmpdir(), 'orca-sqlite-permissions-'))
+    const home = await mkdtemp(join(tmpdir(), 'whale-sqlite-permissions-'))
     const db = join(home, 'credentials.db')
     try {
       expect(await sqliteDatabaseAbsent(db)).toBe(true)

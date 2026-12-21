@@ -23,7 +23,7 @@ vi.mock('../../command-runner/host-routing/local-git-runtime-route', async (impo
 let root: string
 
 beforeEach(() => {
-  root = mkdtempSync(join(tmpdir(), 'orca-dubious-ownership-'))
+  root = mkdtempSync(join(tmpdir(), 'whale-dubious-ownership-'))
   execFileSync('git', ['init', '--quiet'], { cwd: root })
   // Real Git reports dubious ownership without a second OS user.
   vi.stubEnv('GIT_TEST_ASSUME_DIFFERENT_OWNER', '1')

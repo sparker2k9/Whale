@@ -19,7 +19,7 @@ afterEach(() => {
 })
 
 function makeHome(patches: { global?: string; acp?: string; desktop?: string }): string {
-  const home = mkdtempSync(join(tmpdir(), 'orca-dsh-home-'))
+  const home = mkdtempSync(join(tmpdir(), 'whale-dsh-home-'))
   homes.push(home)
   for (const [relative, text] of [
     ['cordis.patch.yml', patches.global],

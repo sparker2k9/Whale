@@ -9,7 +9,7 @@ import { getDaemonPidPath, getDaemonSocketPath, getDaemonTokenPath } from './dae
 
 let runtimeDir: string
 beforeEach(() => {
-  runtimeDir = mkdtempSync(join(tmpdir(), 'orca-gen-'))
+  runtimeDir = mkdtempSync(join(tmpdir(), 'whale-gen-'))
 })
 afterEach(() => {
   rmSync(runtimeDir, { recursive: true, force: true })
@@ -26,14 +26,14 @@ it.skipIf(process.platform === 'win32')(
       JSON.stringify({
         pid,
         startedAtMs,
-        entryPath: '/opt/orca/daemon-entry.js',
+        entryPath: '/opt/whale/daemon-entry.js',
         linuxStartTicks: '45466592',
         bootId: 'boot-a'
       })
     )
     using _kill = vi.spyOn(process, 'kill').mockReturnValue(true)
     using _ps = vi.spyOn(processIdentityQuery, 'getPsProcessIdentityAsync').mockResolvedValue({
-      commandLine: `node /opt/orca/daemon-entry.js --socket ${getDaemonSocketPath(runtimeDir, 74)} --token ${getDaemonTokenPath(runtimeDir, 74)}`,
+      commandLine: `node /opt/whale/daemon-entry.js --socket ${getDaemonSocketPath(runtimeDir, 74)} --token ${getDaemonTokenPath(runtimeDir, 74)}`,
       startedAtMs: startedAtMs + 20 * 60_000
     })
     using _incarnation = vi
@@ -41,7 +41,7 @@ it.skipIf(process.platform === 'win32')(
       .mockResolvedValue({ linuxStartTicks: '45466592', bootId: 'boot-a' })
 
     expect(await listLiveDaemonGenerations(runtimeDir)).toEqual([
-      { protocolVersion: 74, entryPath: '/opt/orca/daemon-entry.js' }
+      { protocolVersion: 74, entryPath: '/opt/whale/daemon-entry.js' }
     ])
   }
 )

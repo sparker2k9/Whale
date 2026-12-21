@@ -16,7 +16,7 @@ export type DaemonGuardLiveness = 'exited' | 'live' | 'unverifiable'
 // Matches the daemon's own shutdown drain, the only reason a live owner lacks an endpoint.
 export const UNVERIFIABLE_GUARD_GRACE_MS = 5_000
 const GUARD_POLL_MS = 100
-const DAEMON_ARGV_MARKERS = ['daemon-entry', 'daemon-relay-entry', 'orca-terminal-host']
+const DAEMON_ARGV_MARKERS = ['daemon-entry', 'daemon-relay-entry', 'whale-terminal-host']
 
 function argvLaunchNonce(commandLine: string): string | null {
   const args = commandLine.split(commandLine.includes('\0') ? '\0' : /\s+/)

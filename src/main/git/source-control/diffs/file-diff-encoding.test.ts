@@ -48,7 +48,7 @@ const commit = (message: string) =>
   ])
 
 beforeEach(async () => {
-  repo = await mkdtemp(join(tmpdir(), 'orca-git-diff-encoding-'))
+  repo = await mkdtemp(join(tmpdir(), 'whale-git-diff-encoding-'))
   await git(['init', '-q'])
   await git(['config', 'core.autocrlf', 'false'])
   await writeFile(join(repo, 'short.c'), shortGbkOriginal)

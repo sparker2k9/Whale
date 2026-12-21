@@ -12,7 +12,7 @@ afterEach(async () => {
 })
 
 async function scratchFile(): Promise<string> {
-  const dir = await mkdtemp(join(tmpdir(), 'orca-guarded-create-'))
+  const dir = await mkdtemp(join(tmpdir(), 'whale-guarded-create-'))
   directories.push(dir)
   return join(dir, 'run.sh')
 }

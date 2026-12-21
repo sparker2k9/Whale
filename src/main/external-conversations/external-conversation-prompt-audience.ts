@@ -14,22 +14,22 @@ import { opensConversationReport } from './external-conversation-turn-opener'
 /**
  * 'conversation' only when the turn's opening message is this conversation's own delivery, as it was
  * stamped when delivered; for a bot's thread chat, also mail finishing its ask. Anything else (mail
- * from another bot or an item, a turn typed in Orca, a message from before the stamp, a delivery from
- * the conversation the bot's Chat answered before it was linked here) is 'orca', the most restrictive.
+ * from another bot or an item, a turn typed in Whale, a message from before the stamp, a delivery from
+ * the conversation the bot's Chat answered before it was linked here) is 'whale', the most restrictive.
  */
 export function promptRaisedBy(
   link: Pick<ExternalConversationLink, 'source' | 'externalId' | 'bot'>,
   opener: AgentJournalRenderItem | null
-): 'conversation' | 'orca' {
+): 'conversation' | 'whale' {
   const body = opener?.body
   if (body?.kind !== 'message') {
-    return 'orca'
+    return 'whale'
   }
   const from = body.connectorConversation
   if (from && from.source === link.source && from.externalId === link.externalId) {
     return 'conversation'
   }
-  return link.bot?.kind === 'bot' && opensConversationReport(body, link) ? 'conversation' : 'orca'
+  return link.bot?.kind === 'bot' && opensConversationReport(body, link) ? 'conversation' : 'whale'
 }
 
 /** Who woke the turn: the first sender of the mail that opened it, by name. */
@@ -48,7 +48,7 @@ export function promptAudience(
   opener: AgentJournalRenderItem | null
 ): ConnectorPromptAudience {
   const raisedBy = promptRaisedBy(link, opener)
-  const woken = raisedBy === 'orca' ? wokenBy(opener) : undefined
+  const woken = raisedBy === 'whale' ? wokenBy(opener) : undefined
   const open = fitsConnectorId(link.sessionId)
     ? {
         sessionId: link.sessionId,

@@ -52,7 +52,7 @@ const MAIL_OPENER: AgentJournalRenderItem = {
       kind: 'agent',
       senders: [
         {
-          party: { address: 'agent:layout-owner', terminalHandle: null, orcaSessionId: null },
+          party: { address: 'agent:layout-owner', terminalHandle: null, whaleSessionId: null },
           name: 'Layout owner',
           relation: 'none'
         }
@@ -142,7 +142,7 @@ function rig(pendingAtStart = false) {
       workLinks: async () => []
     }
   }
-  // No Orca Cloud connection: nothing says the cloud routes prompts by who raised them.
+  // No Whale Cloud connection: nothing says the cloud routes prompts by who raised them.
   const seam = new ExternalConversationSeam({
     store,
     receipts: new DeliveryReceipts(() => db),
@@ -198,7 +198,7 @@ afterEach(() => {
   active = null
 })
 
-describe('prompts of a worker-woken turn with no Orca Cloud connection', () => {
+describe('prompts of a worker-woken turn with no Whale Cloud connection', () => {
   it('reach a local bridge watch', () => {
     const r = (active = rig())
     const events = r.watch(true)
@@ -207,7 +207,7 @@ describe('prompts of a worker-woken turn with no Orca Cloud connection', () => {
       expect.objectContaining({ kind: 'turn-started', adopted: true }),
       expect.objectContaining({
         kind: 'prompt',
-        prompt: expect.objectContaining({ promptId: 'approval-1', raisedBy: 'orca' })
+        prompt: expect.objectContaining({ promptId: 'approval-1', raisedBy: 'whale' })
       })
     ])
   })

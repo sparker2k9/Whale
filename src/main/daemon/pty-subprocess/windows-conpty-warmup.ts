@@ -1,7 +1,7 @@
 import os from 'node:os'
 import type * as pty from 'node-pty'
 import { createRequire } from 'node:module'
-import { windowsComSpec } from '@orca/process-host/windows-system-binary'
+import { windowsComSpec } from '@whale/process-host/windows-system-binary'
 import { assignHostProcessToKillOnCloseJob } from '../../windows/windows-pty-job'
 import { spawnWithSystemConptyFallback } from '../../windows/bundled-conpty-fallback'
 import {
@@ -29,7 +29,7 @@ export function warmWindowsConptyOnce(spawnPty: typeof pty.spawn = spawnWarmupPt
   setImmediate(() => {
     void (async () => {
       try {
-        // Establish the kill-on-close host job before spawning either orca-terminal-host.exe or node-pty.
+        // Establish the kill-on-close host job before spawning either whale-terminal-host.exe or node-pty.
         assignHostProcessToKillOnCloseJob()
         if (spawnPty === spawnWarmupPty && isRustPtyHostEnabled()) {
           if (await isDetachedRustPtyHostOwnedByAnotherDaemon()) {

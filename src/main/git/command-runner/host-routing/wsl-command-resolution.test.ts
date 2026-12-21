@@ -36,7 +36,7 @@ afterEach(() => {
 
 function stubWin32Wsl(): void {
   Object.defineProperty(process, 'platform', { value: 'win32' })
-  vi.stubEnv('ORCA_INTERNAL_WSL_DISTRO_ALLOWLIST', 'ubuntu')
+  vi.stubEnv('WHALE_INTERNAL_WSL_DISTRO_ALLOWLIST', 'ubuntu')
 }
 
 describe('WSL Git pathspec and lock env forwarding', () => {
@@ -153,7 +153,7 @@ describe('WSL Git pathspec and lock env forwarding', () => {
   it.skipIf(originalPlatform === 'win32')(
     'neutralizes all four WSL guest pathspec exports when running generated shell commands in bash',
     () => {
-      const repo = mkdtempSync(path.join(tmpdir(), 'orca-wsl-pathspec-'))
+      const repo = mkdtempSync(path.join(tmpdir(), 'whale-wsl-pathspec-'))
       try {
         execFileSync('git', ['init', '-q'], { cwd: repo })
         writeFileSync(path.join(repo, '.gitattributes'), '*.root filter=lfs\n')

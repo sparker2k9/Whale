@@ -28,7 +28,7 @@ CREATE TABLE thread_goals (
 
 let root: string
 beforeEach(() => {
-  root = fs.mkdtempSync(join(tmpdir(), 'orca-codex-goal-status-'))
+  root = fs.mkdtempSync(join(tmpdir(), 'whale-codex-goal-status-'))
 })
 afterEach(() => {
   fs.rmSync(root, { recursive: true, force: true })

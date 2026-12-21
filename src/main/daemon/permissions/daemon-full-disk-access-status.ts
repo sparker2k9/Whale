@@ -68,7 +68,7 @@ function resolveBoundedHostFdaProbes(
   })
 }
 
-/** Caller gates macOS; all daemon generations must grant access, and any denial wins. Never spawns `orcad`. */
+/** Caller gates macOS; all daemon generations must grant access, and any denial wins. Never spawns `whaled`. */
 export async function getTerminalHostsFullDiskAccessStatus(): Promise<DeveloperPermissionStatus> {
   const provider = getDaemonProvider()
   if (!provider) {

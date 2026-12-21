@@ -30,7 +30,7 @@ function defaultWorkerFactory(): Worker {
     currentWorkerEntryLayout(__dirname),
     FOREIGN_SQLITE_READER_ENTRY_FILENAME
   )
-  return spawnWorkerThread(workerPath, { name: 'orca-foreign-sqlite-reader' })
+  return spawnWorkerThread(workerPath, { name: 'whale-foreign-sqlite-reader' })
 }
 
 const sharedClient = new ForeignSqliteReaderClient({

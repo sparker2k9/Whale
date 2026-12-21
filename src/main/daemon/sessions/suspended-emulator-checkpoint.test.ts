@@ -276,7 +276,7 @@ describe('idle emulator checkpoint suspension', () => {
     }
   })
 
-  it('parses ORCA_DAEMON_IDLE_SUSPEND_MS bounds and disable tokens', () => {
+  it('parses WHALE_DAEMON_IDLE_SUSPEND_MS bounds and disable tokens', () => {
     expect(resolveDaemonIdleSuspendMs(undefined)).toBe(DEFAULT_DAEMON_IDLE_SUSPEND_MS)
     expect(resolveDaemonIdleSuspendMs('0')).toBeNull()
     expect(resolveDaemonIdleSuspendMs('00')).toBeNull()
