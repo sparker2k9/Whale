@@ -1,8 +1,8 @@
 // Why: the overlay untags a pick once it is saved, so badges keep the element itself to follow it
 // through iframe and container scrolls. Expects the bridge script's locals in scope.
 export const BROWSER_ANNOTATION_MARKER_TARGETS_SCRIPT = `  const markerTargets =
-    globalThis.__orcaBrowserAnnotationTargets ||
-    (globalThis.__orcaBrowserAnnotationTargets = new Map());
+    globalThis.__whaleBrowserAnnotationTargets ||
+    (globalThis.__whaleBrowserAnnotationTargets = new Map());
   const liveTargetIds = new Set(markers.map((marker) => marker.targetId));
   if (selectionId) liveTargetIds.add(selectionId);
   markerTargets.forEach((_, id) => {

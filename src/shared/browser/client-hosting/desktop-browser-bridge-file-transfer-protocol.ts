@@ -1,4 +1,4 @@
-/** An SSH host's agent uploads its own files into, and downloads to its own disk from, desktop tabs. The desktop never reads or writes a path the host names: it pulls the named files from orcad and pushes download bytes back. */
+/** An SSH host's agent uploads its own files into, and downloads to its own disk from, desktop tabs. The desktop never reads or writes a path the host names: it pulls the named files from whaled and pushes download bytes back. */
 import { z } from 'zod'
 import { lazyZodSchema } from '../../schema/lazy-zod-schema'
 import {
@@ -6,7 +6,7 @@ import {
   BROWSER_CLIENT_FILE_CHANNEL_TRANSFER_MAX_BYTES
 } from './browser-client-file-channel-protocol'
 
-/** Desktops without it never receive upload or download; orcad refuses those as "update the desktop". */
+/** Desktops without it never receive upload or download; whaled refuses those as "update the desktop". */
 export const DESKTOP_BROWSER_BRIDGE_FILE_TRANSFER_CAPABILITY =
   'browser.desktopBridge.file-transfer.v1'
 
@@ -31,7 +31,7 @@ export const DesktopBrowserBridgeFileReadParams = lazyZodSchema(() =>
 )
 export type DesktopBrowserBridgeFileReadParams = z.infer<typeof DesktopBrowserBridgeFileReadParams>
 
-/** A piece of the download orcad asked for by `transferId`; orcad alone knows where it goes. */
+/** A piece of the download whaled asked for by `transferId`; whaled alone knows where it goes. */
 export const DesktopBrowserBridgeDownloadWriteParams = lazyZodSchema(() =>
   z.object({
     attachmentId: Identity,

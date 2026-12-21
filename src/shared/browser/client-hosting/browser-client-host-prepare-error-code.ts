@@ -3,7 +3,7 @@ import { BROWSER_CLIENT_HOST_AUTHORITY_MISMATCH_CODE } from './browser-client-ho
 import {
   RUNTIME_IDLE_STOPPED_ERROR_CODE,
   RUNTIME_IDLE_STOPPED_MESSAGE
-} from '../../remote-runtime/orcad-lifecycle/orcad-idle-stop-signal'
+} from '../../remote-runtime/whaled-lifecycle/whaled-idle-stop-signal'
 import { readRuntimeRpcErrorCode } from '../../remote-runtime/rpc/runtime-rpc-error-code'
 
 /** Stable prepare/lease/attach codes surfaced across IPC and in renderer diagnostics; never arbitrary prose or URLs. */

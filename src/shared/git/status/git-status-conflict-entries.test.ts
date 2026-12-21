@@ -38,7 +38,7 @@ it('reads one ls-files -u record and skips malformed ones', () => {
 it.skipIf(process.platform === 'win32')(
   'keeps a dangling symlink conflict present when the stages carry no worktree mode',
   async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-conflict-entry-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-conflict-entry-'))
     try {
       symlinkSync('missing-target', join(dir, 'link'))
       const stageModes = ['120000', '120000']
@@ -60,7 +60,7 @@ it.each([
   { xy: 'UU', kind: 'both_modified' },
   { xy: 'AA', kind: 'both_added' }
 ])('probes the worktree for a $kind conflict read from the index alone', async ({ xy, kind }) => {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-conflict-entry-'))
+  const dir = mkdtempSync(join(tmpdir(), 'whale-conflict-entry-'))
   try {
     writeFileSync(join(dir, 'here.txt'), 'content\n')
     const here = await unmergedEntryFromStages(dir, 'here.txt', xy, STAGE_MODES)

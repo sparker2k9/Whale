@@ -54,8 +54,8 @@ export function handedAgentRows(agents: readonly BotHandedAgentObservation[]): B
   })
 }
 
-/** Orca writes these prompts itself (mail, restart notes), so they never name the agent's work. */
-function isOrcaWrittenPrompt(prompt: string): boolean {
+/** Whale writes these prompts itself (mail, restart notes), so they never name the agent's work. */
+function isWhaleWrittenPrompt(prompt: string): boolean {
   return (
     prompt.startsWith('──── From: ') ||
     prompt.startsWith(AGENT_SESSION_RESTART_CONTINUATION_MESSAGE) ||
@@ -71,7 +71,7 @@ function handedAgentTitle(agent: BotHandedAgentObservation): string {
     agent.taskTitle ||
     agent.title ||
     question ||
-    (prompt && !isOrcaWrittenPrompt(prompt) ? prompt : '') ||
+    (prompt && !isWhaleWrittenPrompt(prompt) ? prompt : '') ||
     worktreeFolderName(agent.worktreeId)
   )
 }

@@ -7,7 +7,7 @@ import type { NativeChatBlock, NativeChatMessage } from '../../native-chat/nativ
 import { agentJournalToolCallLifecycle } from '../journal/agent-journal-tool-call-lifecycle'
 import { connectorMessageShown } from '../../connector-asker-prompt'
 import { antigravityAssistantEchoDisplayText } from './messages/antigravity-task-notice-echo-display-text'
-import { antigravityUserDisplayText } from './messages/antigravity-orca-context-prefix'
+import { antigravityUserDisplayText } from './messages/antigravity-whale-context-prefix'
 import { codexHeartbeatDisplayText } from './messages/codex-heartbeat-display-text'
 import { structuredAgentSessionStatusBlock } from './structured-agent-session-status-block'
 import {

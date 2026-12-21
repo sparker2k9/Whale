@@ -21,8 +21,8 @@ describe('assistantReplyProse', () => {
     const text = [
       'Here is the breakdown:',
       '',
-      '  ::orca-visual{file="latency.html" title="Latency"}',
-      '::orca-webhook{hook="wh_0123456789abcdef"}',
+      '  ::whale-visual{file="latency.html" title="Latency"}',
+      '::whale-webhook{hook="wh_0123456789abcdef"}',
       '',
       'P99 dropped by 40%.'
     ].join('\n')
@@ -33,12 +33,12 @@ describe('assistantReplyProse', () => {
   })
 
   it('keeps inline directive mentions and over-indented lines as prose', () => {
-    const inline = 'Use ::orca-visual{file="chart.html"} to embed a chart.'
+    const inline = 'Use ::whale-visual{file="chart.html"} to embed a chart.'
     expect(assistantReplyProse([{ type: 'text', text: inline }])).toBe(inline)
 
-    const indented = '    ::orca-visual{file="chart.html"}'
+    const indented = '    ::whale-visual{file="chart.html"}'
     expect(assistantReplyProse([{ type: 'text', text: indented }])).toBe(
-      '::orca-visual{file="chart.html"}'
+      '::whale-visual{file="chart.html"}'
     )
   })
 })
@@ -51,11 +51,11 @@ describe('nativeChatTurnReplyPreviews', () => {
         { role: 'assistant', blocks: [{ type: 'text', text: 'P99 dropped by 40%.' }] },
         {
           role: 'assistant',
-          blocks: [{ type: 'text', text: '::orca-visual{file="latency.html" title="Latency"}' }]
+          blocks: [{ type: 'text', text: '::whale-visual{file="latency.html" title="Latency"}' }]
         },
         {
           role: 'assistant',
-          blocks: [{ type: 'text', text: '::orca-webhook{hook="wh_0123456789abcdef"}' }]
+          blocks: [{ type: 'text', text: '::whale-webhook{hook="wh_0123456789abcdef"}' }]
         }
       ],
       ['turn-1', 'turn-1', 'turn-1', 'turn-1']

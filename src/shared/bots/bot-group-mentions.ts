@@ -21,7 +21,7 @@ export type BotGroupMention = {
 const EVERYONE = '@everyone'
 const MENTION_START = /(^|[^\p{L}\p{N}_.@])@/gu
 const MENTION_END = /^(?:$|[\s,:;!?)]|\.(?:\s|$))/u
-// Full-width `，、：！？`, escaped: the orcad bundle must stay ASCII.
+// Full-width `，、：！？`, escaped: the whaled bundle must stay ASCII.
 const LEADING_GAP = /^[\s,:!?\uFF0C\u3001\uFF1A\uFF01\uFF1F]*$/u
 // CJK runs the next word, or full-width punctuation (`，、。：；！？）`), straight onto a name.
 const GLUED_END =

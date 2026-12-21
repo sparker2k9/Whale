@@ -1,5 +1,5 @@
 import { CODEX_ASYNC_QUESTION_TOOL } from '../../native-chat/input/questions/codex-async-question-input'
-import { orcaCliDisplayToolInput } from '../../cli/orca-cli-display-command'
+import { whaleCliDisplayToolInput } from '../../cli/whale-cli-display-command'
 
 // Share the `tool: input` line across agent rows, child rows and activity threads.
 
@@ -19,7 +19,7 @@ export function agentToolPreviewInput(
   if (!rawInput || (!toolName && !allowsBareInput)) {
     return ''
   }
-  return orcaCliDisplayToolInput(toolName || undefined, rawInput)
+  return whaleCliDisplayToolInput(toolName || undefined, rawInput)
 }
 
 /** Codex's question tool id would push the question out of a narrow row. */

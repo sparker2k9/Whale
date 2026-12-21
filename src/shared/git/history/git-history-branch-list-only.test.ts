@@ -7,7 +7,7 @@ it('lists the commits ahead of the base without push status, statistics or range
     root: directory,
     git,
     cleanup
-  } = await createRealGitHistoryFixture('orca-branch-history-')
+  } = await createRealGitHistoryFixture('whale-branch-history-')
   const commands: string[][] = []
 
   try {

@@ -10,7 +10,7 @@ import {
 } from '../../native-chat/transcript/notices/claude-unchecked-actions-result'
 import type { AgentJournalStatusItem } from '../journal/agent-session-journal-types'
 import type { AgentJournalTurnScope } from '../journal/agent-session-journal-turn-scope'
-import { readAgentSessionOrcaStop } from '../lifecycle/stopping/agent-session-orca-stop'
+import { readAgentSessionWhaleStop } from '../lifecycle/stopping/agent-session-whale-stop'
 import { automationResultNoteOf } from '../../bots/bot-automation-result-note'
 import { botMemoryUpdatedNoteOf } from '../../bots/bot-memory-updated-note'
 import { botContextNoteOf } from '../../bots/bot-context-note'
@@ -35,12 +35,12 @@ export function structuredAgentSessionStatusBlock(
   turnScope?: AgentJournalTurnScope,
   itemId?: string
 ): NativeChatTextBlock {
-  const orcaStop = readAgentSessionOrcaStop(body.orcaStop)
+  const whaleStop = readAgentSessionWhaleStop(body.whaleStop)
   const storedFailure = readWholeAgentSessionFailureFact(body.failure)
   // Older hosts wrote the finished reply as this row's error text; read it as the failure it was.
   const uncheckedActions =
     !storedFailure &&
-    !orcaStop &&
+    !whaleStop &&
     body.presentation === undefined &&
     body.tone === 'error' &&
     isClaudeUncheckedActionsFrame(body.providerFrame)
@@ -63,7 +63,7 @@ export function structuredAgentSessionStatusBlock(
       ? SentSessionRequestSchema.safeParse(body.sentSessionRequest)
       : null
   const modelFallback =
-    !failure && !orcaStop && body.presentation === undefined && body.tone === undefined
+    !failure && !whaleStop && body.presentation === undefined && body.tone === undefined
       ? readClaudeModelFallbackFrame(body.providerFrame)
       : null
   const googleSetup = googleSetupCardOf(body)
@@ -138,10 +138,10 @@ export function structuredAgentSessionStatusBlock(
     ...(failure?.kind === 'usageLimitReached' && turnScope?.kind === 'turn'
       ? { usageLimitTurnItemId: turnScope.turnItemId }
       : {}),
-    ...(orcaStop
+    ...(whaleStop
       ? {
-          orcaStop: {
-            ...orcaStop,
+          whaleStop: {
+            ...whaleStop,
             ...(turnScope?.kind === 'turn' ? { turnItemId: turnScope.turnItemId } : {})
           }
         }

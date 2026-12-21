@@ -8,7 +8,7 @@ import type { BotGroup, BotGroupMember, BotGroupMessage } from './bot-group-sche
 
 export {
   botGroupLatestOperation,
-  botGroupOrcaContinue,
+  botGroupWhaleContinue,
   botGroupOperationAdmitted,
   botGroupSendOperation,
   botGroupTurnItems,

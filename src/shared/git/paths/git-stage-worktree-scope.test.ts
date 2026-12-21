@@ -28,10 +28,10 @@ function write(path: string, text: string): void {
 
 describe('stageGitWorktreeScope with unresolved conflicts', () => {
   it('stages untracked files but none inside a shared link', async () => {
-    repo = mkdtempSync(join(tmpdir(), 'orca-stage-scope-'))
+    repo = mkdtempSync(join(tmpdir(), 'whale-stage-scope-'))
     git(['init', '--quiet', '-b', 'main'])
-    git(['config', 'user.name', 'Orca Test'])
-    git(['config', 'user.email', 'orca@example.test'])
+    git(['config', 'user.name', 'Whale Test'])
+    git(['config', 'user.email', 'whale@example.test'])
     write('conflicted.txt', 'base\n')
     git(['add', '.'])
     git(['commit', '--quiet', '-m', 'base'])

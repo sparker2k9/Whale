@@ -24,7 +24,7 @@ describe('git object quarantine cleanup', () => {
     createGitObjectQuarantine(async () => ({ hostPath: dir, gitPath: dir }))
 
   it('removes the scratch store once a command exits, even with a failing status', async () => {
-    const dir = (objects = await mkdtemp(join(tmpdir(), 'orca-quarantine-')))
+    const dir = (objects = await mkdtemp(join(tmpdir(), 'whale-quarantine-')))
 
     await expect(
       quarantineIn(dir).run(async () => {
@@ -36,7 +36,7 @@ describe('git object quarantine cleanup', () => {
   })
 
   it('keeps a killed command’s scratch store until its process tree has ended', async () => {
-    const dir = (objects = await mkdtemp(join(tmpdir(), 'orca-quarantine-')))
+    const dir = (objects = await mkdtemp(join(tmpdir(), 'whale-quarantine-')))
     const tree = Promise.withResolvers<void>()
 
     await expect(
@@ -52,7 +52,7 @@ describe('git object quarantine cleanup', () => {
   })
 
   it('leaves an unobserved killed command’s scratch store for Git’s gc', async () => {
-    const dir = (objects = await mkdtemp(join(tmpdir(), 'orca-quarantine-')))
+    const dir = (objects = await mkdtemp(join(tmpdir(), 'whale-quarantine-')))
 
     await expect(
       quarantineIn(dir).run(async () => {
@@ -64,7 +64,7 @@ describe('git object quarantine cleanup', () => {
   })
 
   it('treats a signalled child as killed even when it carries a numeric code', async () => {
-    const dir = (objects = await mkdtemp(join(tmpdir(), 'orca-quarantine-')))
+    const dir = (objects = await mkdtemp(join(tmpdir(), 'whale-quarantine-')))
 
     await expect(
       quarantineIn(dir).run(async () => {

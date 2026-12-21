@@ -130,7 +130,7 @@ const actorSchema: z.ZodType<BotItemActor, unknown> = lazyZodSchema(() =>
       device: salvagedOptional('device', z.string()),
       person: salvagedOptional('person', z.looseObject({ accountId: z.string(), name: z.string() }))
     }),
-    z.looseObject({ kind: z.literal('orca'), why: z.string() })
+    z.looseObject({ kind: z.literal('whale'), why: z.string() })
   ])
 )
 

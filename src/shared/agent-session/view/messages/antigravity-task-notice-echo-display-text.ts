@@ -2,7 +2,7 @@
 import type { AgentJournalRenderItem } from '../../journal/agent-session-journal-types'
 import { withoutAntigravityInventedUserTurn } from './antigravity-invented-user-turn'
 import { antigravityMailEchoDisplayText } from './antigravity-mail-echo-display-text'
-import { antigravityAssistantMessageText } from './antigravity-orca-context-prefix'
+import { antigravityAssistantMessageText } from './antigravity-whale-context-prefix'
 import { cutAntigravityRequestEchoes } from './antigravity-request-echo-cut'
 import { SYSTEM_MESSAGE_OPEN, REQUEST_OPEN } from './antigravity-task-notice-parser'
 import { unwrapAntigravityTaskNoticeEcho } from './antigravity-task-notice-unwrap'

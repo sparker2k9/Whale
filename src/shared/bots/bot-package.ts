@@ -14,7 +14,7 @@ import { validateSkillPackageName } from '../skills/packages/skill-package-manif
 import type { BotTextFlagKind } from './bot-text-scan'
 
 export const BOT_PACKAGE_SCHEMA_VERSION = 1
-export const BOT_PACKAGE_MANIFEST_PATH = 'dev.orca.bot-sharing/bot.json'
+export const BOT_PACKAGE_MANIFEST_PATH = 'dev.whale.bot-sharing/bot.json'
 export const BOT_PACKAGE_SOUL_PATH = 'SOUL.md'
 export const BOT_PACKAGE_AVATAR_PATH = BOT_AVATAR_FILE
 export const BOT_PACKAGE_MAX_MANIFEST_BYTES = 256 * 1024
@@ -207,7 +207,7 @@ export function botPackageResults(
   return 'channel' in resultsTo ? 'slack-channel' : 'linear-issue'
 }
 
-/** A bot's own skills, in its home, for every agent: Orca links each into the agents' skills folders. */
+/** A bot's own skills, in its home, for every agent: Whale links each into the agents' skills folders. */
 export const BOT_OWN_SKILLS_FOLDER = 'skills'
 
 /** Where each agent loads skills from in a bot's home: Claude, then the folder every other agent reads. */

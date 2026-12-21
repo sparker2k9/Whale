@@ -10,7 +10,7 @@ export type BrowserAgentActivityEvent = {
   browserPageId: string
   worktreeId: string | null
   active: boolean
-  /** Set while an SSH host's orca CLI drives the page through the desktop browser bridge. */
+  /** Set while an SSH host's whale CLI drives the page through the desktop browser bridge. */
   controllerHostLabel?: string
   /** The chat whose agent sent the command; absent for older CLIs, remote hosts and terminal agents. */
   agentSessionId?: string

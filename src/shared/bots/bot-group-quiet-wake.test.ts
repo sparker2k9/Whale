@@ -149,7 +149,7 @@ it.each<[string, AgentJournalRenderItem]>([
       input: { file_path: 'RELEASE.md' }
     })
   ],
-  ['visual directive', answer('::orca-visual{file="chart.html" title="Release summary"}')],
+  ['visual directive', answer('::whale-visual{file="chart.html" title="Release summary"}')],
   ['shortened answer', { ...answer('NO_REPLY'), shortened: true }],
   ['unscoped answer', { ...answer('Older journal text.'), turnScope: undefined }],
   [

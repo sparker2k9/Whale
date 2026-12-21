@@ -12,9 +12,9 @@ export function artifactSharingDisabledError(server: string | null): {
     return {
       // The gate has no caller identity and also denies human CLI sharing; wording must describe device-wide permission.
       message:
-        'Publishing artifacts is off for this device. Nothing running here — agents or the orca CLI — can mint public artifact links until you allow it.',
+        'Publishing artifacts is off for this device. Nothing running here — agents or the whale CLI — can mint public artifact links until you allow it.',
       nextSteps: [
-        'Open Settings → Artifacts in the Orca desktop app on this device.',
+        'Open Settings → Artifacts in the Whale desktop app on this device.',
         'Turn on "Allow publishing public artifact links".',
         'Run the share command again.'
       ]
@@ -23,7 +23,7 @@ export function artifactSharingDisabledError(server: string | null): {
   return {
     message: `Publishing is off for ${server}.`,
     nextSteps: [
-      `In Orca Settings > Artifacts, select ${server} and turn on "Allow publishing public artifact links".`,
+      `In Whale Settings > Artifacts, select ${server} and turn on "Allow publishing public artifact links".`,
       'Run the command again.'
     ]
   }

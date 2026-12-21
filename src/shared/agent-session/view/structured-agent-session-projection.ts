@@ -46,12 +46,12 @@ import {
   agentSessionCurrentContextBody,
   agentSessionCurrentContextRows
 } from '../conversation-context/agent-session-context-clear'
-import { nativeChatStatusTurnOutcome } from '../../native-chat/transcript/continuation/native-chat-orca-stop-cut'
+import { nativeChatStatusTurnOutcome } from '../../native-chat/transcript/continuation/native-chat-whale-stop-cut'
 
 /** Anchor truncation markers at the end so body lookalikes remain content. */
 const BOUNDED_TEXT_MARKERS = [
   /\n\u2026 \(\d+ bytes\)$/,
-  /\n\[Orca: output truncated \u2014 \d+ bytes total, digest [0-9a-f]+\]$/
+  /\n\[Whale: output truncated \u2014 \d+ bytes total, digest [0-9a-f]+\]$/
 ]
 
 /** Strip clipping markers and retain truncation state; otherwise file viewers render the marker as a real numbered line and claim completeness. */

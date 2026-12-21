@@ -7,7 +7,7 @@ import { projectStructuredAgentSessionMessages } from './structured-agent-sessio
 
 function sent(id: string, sequence: number): AgentJournalRenderItem {
   return {
-    itemId: `orca:${id}`,
+    itemId: `whale:${id}`,
     revision: 0,
     sequence,
     observedAt: sequence,
@@ -41,9 +41,9 @@ function drawn(submissions: AgentJournalSubmission[]) {
 describe('a steer a Stop or a close cut off', () => {
   it('draws where it was sent, marked not answered', () => {
     expect(drawn([accepted('m1'), accepted('m2', 'stop'), accepted('m3', 'close')])).toEqual([
-      { id: 'orca:m1', notAnswered: undefined },
-      { id: 'orca:m2', notAnswered: 'stop' },
-      { id: 'orca:m3', notAnswered: 'close' }
+      { id: 'whale:m1', notAnswered: undefined },
+      { id: 'whale:m2', notAnswered: 'stop' },
+      { id: 'whale:m3', notAnswered: 'close' }
     ])
   })
 

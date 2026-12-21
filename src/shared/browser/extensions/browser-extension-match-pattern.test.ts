@@ -11,17 +11,17 @@ describe('matchesExtensionMatchPattern file-scheme denial', () => {
 
 describe('matchesExtensionMatchPattern path ending in /*', () => {
   it('also matches the path without its trailing slash, as Chrome does', () => {
-    const pattern = 'https://github.com/stablyai/*'
-    expect(matchesExtensionMatchPattern(pattern, 'https://github.com/stablyai')).toBe(true)
-    expect(matchesExtensionMatchPattern(pattern, 'https://github.com/stablyai/')).toBe(true)
-    expect(matchesExtensionMatchPattern(pattern, 'https://github.com/stablyai/orca')).toBe(true)
+    const pattern = 'https://github.com/sparker2k9/*'
+    expect(matchesExtensionMatchPattern(pattern, 'https://github.com/sparker2k9')).toBe(true)
+    expect(matchesExtensionMatchPattern(pattern, 'https://github.com/sparker2k9/')).toBe(true)
+    expect(matchesExtensionMatchPattern(pattern, 'https://github.com/sparker2k9/Whale')).toBe(true)
   })
 
   it('keeps rejecting paths that only share the start of a segment', () => {
-    const pattern = 'https://github.com/stablyai/*'
-    expect(matchesExtensionMatchPattern(pattern, 'https://github.com/stablyai-labs')).toBe(false)
+    const pattern = 'https://github.com/sparker2k9/*'
+    expect(matchesExtensionMatchPattern(pattern, 'https://github.com/sparker2k9-labs')).toBe(false)
     expect(matchesExtensionMatchPattern(pattern, 'https://github.com/stably')).toBe(false)
-    expect(matchesExtensionMatchPattern(pattern, 'https://github.com/stablyai?tab=repos')).toBe(
+    expect(matchesExtensionMatchPattern(pattern, 'https://github.com/sparker2k9?tab=repos')).toBe(
       false
     )
   })

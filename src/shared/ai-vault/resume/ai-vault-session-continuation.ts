@@ -2,7 +2,7 @@ import type { AgentSessionContinuationRequest } from '../../agent-session/conver
 import type { AiVaultSession, AiVaultSessionPreviewMessage } from '../contracts/ai-vault-types'
 import { isAiVaultDatabaseSession } from '../contracts/ai-vault-session-handoff'
 import { isCursorAcpSessionRow } from '../session-display/cursor-acp-session-path'
-import { isOrcaJournalSessionPath } from '../session-display/orca-journal-session-path'
+import { isWhaleJournalSessionPath } from '../session-display/whale-journal-session-path'
 
 export function canContinueAiVaultSessionInNewSession(
   session: AiVaultSession,
@@ -73,7 +73,7 @@ function vaultTranscriptPath(session: Pick<AiVaultSession, 'agent' | 'filePath'>
   if (
     isAiVaultDatabaseSession(session) ||
     isCursorAcpSessionRow(session) ||
-    isOrcaJournalSessionPath(session.filePath)
+    isWhaleJournalSessionPath(session.filePath)
   ) {
     return null
   }

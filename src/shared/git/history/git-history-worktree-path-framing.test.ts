@@ -7,7 +7,7 @@ import { loadGitHistoryRefs } from './git-history-revisions'
 it.skipIf(process.platform === 'win32')(
   'retains newline worktree paths in the history ref catalog',
   async () => {
-    const { root, git, cleanup } = await createRealGitHistoryFixture('orca-history-path-')
+    const { root, git, cleanup } = await createRealGitHistoryFixture('whale-history-path-')
     const repo = join(root, 'repo')
     const linked = join(root, 'review\nworkspace')
     try {

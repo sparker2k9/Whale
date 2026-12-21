@@ -83,7 +83,7 @@ describe('bot share list', () => {
   })
 })
 
-// An agent's file as an Orca before per-person Homes wrote it: no Home pointer on any share.
+// An agent's file as an Whale before per-person Homes wrote it: no Home pointer on any share.
 const OLD_BOT_FILE = {
   id: 'bot-1',
   name: 'Reviewer',
@@ -213,7 +213,7 @@ describe('a Home Chat for each person, as the bot file keeps them', () => {
     expect(automationActsFor(bot, {})).toEqual([{ kind: 'owner' }])
     // Removed since: still that member, by id alone, never the owner.
     expect(automationActsFor({ shares: [] }, { home: 'acct-alice' })).toEqual([
-      { kind: 'person', source: 'orca', userId: 'acct-alice', workspaceId: null, role: 'member' }
+      { kind: 'person', source: 'whale', userId: 'acct-alice', workspaceId: null, role: 'member' }
     ])
   })
 })

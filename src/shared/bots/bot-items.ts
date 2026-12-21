@@ -31,7 +31,7 @@ export const isOpenBotItemStatus = (status: BotItemStatus): boolean =>
   BOT_ITEM_OPEN_STATUSES.includes(status)
 
 /** Refused writes, by code: an item that isn't there, a closed item's fields, a field write from a bot
- *  that doesn't own it, a file a newer Orca changed, and a snooze from a view the bot has since changed. */
+ *  that doesn't own it, a file a newer Whale changed, and a snooze from a view the bot has since changed. */
 export const BOT_ITEM_ERROR_CODES = [
   'not_found',
   'item_closed',
@@ -204,7 +204,7 @@ export type BotItemActor =
   /** The owner, or with `person` a teammate on a shared agent acting from their own panel as the owner
    *  does. Events from before teammates name no one: the owner's. */
   | { kind: 'owner'; device?: string; person?: BotChatPerson }
-  | { kind: 'orca'; why: string }
+  | { kind: 'whale'; why: string }
 
 /** Who acts on an item: its owning bot or the human owner; never an ephemeral worker. */
 export type BotItemAssignee =

@@ -72,7 +72,7 @@ function readPastedServer(
     line === null ||
     !parsed?.ok ||
     parsed.spans.some((span) => span.divergesFromShell) ||
-    // Why: Orca runs the command without a shell, so `$TOKEN` would reach the server as those letters.
+    // Why: Whale runs the command without a shell, so `$TOKEN` would reach the server as those letters.
     expandsVariable(line, backslashEscapes)
   ) {
     throw new Error(
@@ -231,7 +231,7 @@ function mcpAddLineServer(
     throw new Error(
       t(
         'mcpServers.paste.badCommand',
-        'Put the values themselves in the mcp add command: Orca can’t fill in $VARIABLES or other shell expressions.'
+        'Put the values themselves in the mcp add command: Whale can’t fill in $VARIABLES or other shell expressions.'
       )
     )
   }
@@ -242,7 +242,7 @@ function mcpAddLineServer(
       throw new Error(
         t(
           'mcpServers.paste.unsupported',
-          'Orca can’t add this server as written: it uses SSE, its own OAuth client, or a value read from the environment.'
+          'Whale can’t add this server as written: it uses SSE, its own OAuth client, or a value read from the environment.'
         )
       )
     }
@@ -255,7 +255,7 @@ function mcpAddLineServer(
 /**
  * The servers a Custom server paste names: a URL, a start command, an `mcpServers` JSON block
  * (or one entry of it), or `claude mcp add` / `claude mcp add-json` / `codex mcp add` lines.
- * Names the paste chose (JSON keys, `mcp add` names) are last-wins; a name Orca made up from a URL
+ * Names the paste chose (JSON keys, `mcp add` names) are last-wins; a name Whale made up from a URL
  * or command never replaces or gets replaced, it takes a free `-N` suffix. Throws when it names none.
  */
 export function parseMcpServersPaste(
@@ -307,7 +307,7 @@ export function parseMcpServersPaste(
     throw new Error(
       t(
         'mcpServers.paste.none',
-        'Orca found no server it can add. SSE servers, servers with their own OAuth client or tool filters, and values read from the environment (${VAR}) aren’t supported.'
+        'Whale found no server it can add. SSE servers, servers with their own OAuth client or tool filters, and values read from the environment (${VAR}) aren’t supported.'
       )
     )
   }

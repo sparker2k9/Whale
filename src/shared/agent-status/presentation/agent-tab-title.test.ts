@@ -30,10 +30,12 @@ describe('deriveGeneratedTabTitle', () => {
 
   it('keeps the clause after a leading URL line or ASCII sentence punctuation', () => {
     expect(
-      deriveGeneratedTabTitle('https://github.com/stablyai/orca/issues/123\nFix login timeout')
+      deriveGeneratedTabTitle('https://github.com/sparker2k9/Whale/issues/123\nFix login timeout')
     ).toBe('Fix login timeout')
     expect(
-      deriveGeneratedTabTitle('https://github.com/stablyai/orca/issues/123\nBug: fix login timeout')
+      deriveGeneratedTabTitle(
+        'https://github.com/sparker2k9/Whale/issues/123\nBug: fix login timeout'
+      )
     ).toBe('Fix login timeout')
     expect(deriveGeneratedTabTitle('Bug: ... login hangs')).toBe('Login hangs')
     expect(deriveGeneratedTabTitle('.env file is missing API key')).toBe(

@@ -2,7 +2,7 @@
 // only links workers to items joins those workers' Started rows next to it, the agent's own item
 // status notes and asks stay, and owner/teammate comments and moves leave the chat.
 import type { NativeChatMessage } from '../native-chat/native-chat-types'
-import { isNativeChatOrcaCard } from '../native-chat/native-chat-orca-card'
+import { isNativeChatWhaleCard } from '../native-chat/native-chat-whale-card'
 import { nativeChatRowRendersContent } from '../native-chat/transcript/row-content/native-chat-row-content'
 import { nativeChatBotNoteAskedItems } from '../native-chat/transcript/bot-chat/native-chat-bot-chat-rows'
 import { isBotItemMailSource } from './bot-item-owner'
@@ -12,7 +12,7 @@ import {
   type BotItemNoteView
 } from './bot-item-note'
 
-/** Item mail ids: only Orca's item code mints one, as no send, ask or reply takes a caller's message id. */
+/** Item mail ids: only Whale's item code mints one, as no send, ask or reply takes a caller's message id. */
 export const BOT_ITEM_MAIL_ID_PREFIX = 'msg_item_'
 
 export function isBotItemMail(message: NativeChatMessage): boolean {
@@ -23,7 +23,7 @@ export function isBotItemMail(message: NativeChatMessage): boolean {
 export function rowDrawsNothing(message: NativeChatMessage): boolean {
   return (
     isBotItemMail(message) ||
-    (!isNativeChatOrcaCard(message) && !nativeChatRowRendersContent(message.blocks))
+    (!isNativeChatWhaleCard(message) && !nativeChatRowRendersContent(message.blocks))
   )
 }
 

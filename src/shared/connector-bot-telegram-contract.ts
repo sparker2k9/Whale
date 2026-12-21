@@ -60,7 +60,7 @@ export type ConnectorTelegramState = {
   bots: ConnectorTelegramBotStatus[]
 }
 
-/** Contract with `orca-cloud-connector` `POST /v1/telegram/pairings`. */
+/** Contract with `whale-cloud-connector` `POST /v1/telegram/pairings`. */
 export type TelegramPairingStartRequest = {
   botName: string
 }
@@ -72,7 +72,7 @@ export type TelegramPairingStartResponse = {
   expiresAt: number
 }
 
-/** Contract with `orca-cloud-connector` `GET /v1/telegram/pairings/:id`. */
+/** Contract with `whale-cloud-connector` `GET /v1/telegram/pairings/:id`. */
 export type TelegramPairingPollResponse =
   | { status: 'pending'; expiresAt?: number }
   | {

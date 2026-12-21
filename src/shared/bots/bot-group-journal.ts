@@ -234,10 +234,10 @@ export function botGroupTurnContinued(
     : []
 }
 
-/** Any host send naming no sender and not a queued card: in a group seat, Orca's own continue of
+/** Any host send naming no sender and not a queued card: in a group seat, Whale's own continue of
  *  the work before it (after a usage limit or a restart, an idle compaction). Room posts name the
  *  person or omit origin, and mail names its sender. */
-export const botGroupOrcaContinue = (
+export const botGroupWhaleContinue = (
   submission: Pick<AgentJournalSubmission, 'origin' | 'source' | 'queuedMessageId'>
 ): boolean =>
   submission.origin === 'host' &&
@@ -245,7 +245,7 @@ export const botGroupOrcaContinue = (
   submission.queuedMessageId === undefined
 
 /** The group operation of the newest turn through this one that a message opened: a turn the agent
- *  opened on its own, as a background task's end wakes it, or Orca's continue opened, continues
+ *  opened on its own, as a background task's end wakes it, or Whale's continue opened, continues
  *  the one before it. */
 export function botGroupLatestOperation(
   snapshot: GroupJournal,
@@ -256,7 +256,7 @@ export function botGroupLatestOperation(
   const turns = [...anchors.keys()]
   for (let at = turns.lastIndexOf(turnItemId); at >= 0; at--) {
     const submission = turnSubmission(snapshot, turns[at], anchors)
-    if (submission && !botGroupOrcaContinue(submission)) {
+    if (submission && !botGroupWhaleContinue(submission)) {
       return takesOver
         ? botGroupTurnOperation(snapshot, turns[at], anchors, takesOver)
         : botGroupSendOperation(submission)

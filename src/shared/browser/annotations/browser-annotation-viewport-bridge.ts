@@ -38,8 +38,8 @@ export function buildBrowserAnnotationViewportBridgeScript({
   const selectionId = ${JSON.stringify(selectionId ?? null)};
   const token = ${JSON.stringify(token)};
   const prefix = ${JSON.stringify(BROWSER_ANNOTATION_VIEWPORT_MESSAGE_PREFIX)};
-  const stateKey = '__orcaBrowserAnnotationViewportBridge';
-  const hostAttribute = 'data-orca-browser-annotation-overlay';
+  const stateKey = '__whaleBrowserAnnotationViewportBridge';
+  const hostAttribute = 'data-whale-browser-annotation-overlay';
   const selectedAttribute = ${JSON.stringify(BROWSER_GRAB_SELECTED_ATTRIBUTE)};
   const markerSize = 24;
 ${BROWSER_PICKER_FRAME_DOM_SCRIPT}

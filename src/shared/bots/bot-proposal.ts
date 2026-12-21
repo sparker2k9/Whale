@@ -1,6 +1,6 @@
 import { lazyZodSchema } from '../schema/lazy-zod-schema'
 // A new bot, proposed before it exists: by a template or by a bot's
-// `orca bot create --offer` card. The prefilled New bot dialog edits one, and bots.create makes it.
+// `whale bot create --offer` card. The prefilled New bot dialog edits one, and bots.create makes it.
 import * as z from 'zod'
 import type {
   AgentJournalItemBody,
@@ -159,8 +159,8 @@ export function proposalCreateParams(
 
 const oneLine = (text: string): string => text.replace(/\s+/g, ' ').trim()
 
-// Names that keep their capital mid-sentence ("Watches Linear projects", "Watches your Orca workspaces").
-const PROPER_NAMES = new Set([...Object.values(BOT_CONNECTOR_NAMES), 'Orca'])
+// Names that keep their capital mid-sentence ("Watches Linear projects", "Watches your Whale workspaces").
+const PROPER_NAMES = new Set([...Object.values(BOT_CONNECTOR_NAMES), 'Whale'])
 const midSentence = (text: string): string =>
   PROPER_NAMES.has(text.split(' ', 1)[0] ?? '')
     ? text
@@ -216,7 +216,7 @@ export function isProposalSoul(soul: string): boolean {
   return PROPOSAL_SOUL.test(soul.trim())
 }
 
-// ---- The card a bot shows with `orca bot create --offer` ----
+// ---- The card a bot shows with `whale bot create --offer` ----
 
 export const BOT_CREATE_OFFER_PRESENTATION = 'bot-create-offer'
 export const BOT_CREATE_OFFER_DESTINATION_FRAME_KIND = 'bot-create-offer:destination.v1'
@@ -262,7 +262,7 @@ export function botCreateOfferText(offer: BotCreateOfferRecord, botName: string)
   const runs = setup ? ` It would run on ${setup}.` : ''
   const action = destination
     ? ` Proposed computer: ${destination.label}. Accepting this offer requires remote bot creation support.`
-    : ' Create it from New bot in Orca.'
+    : ' Create it from New bot in Whale.'
   return `${botName} suggests a new bot, ${name}: ${purpose}${takes}${runs}${action}`
 }
 

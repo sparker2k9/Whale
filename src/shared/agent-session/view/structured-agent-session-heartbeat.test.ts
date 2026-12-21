@@ -38,7 +38,7 @@ it('renders a Codex heartbeat update as Markdown and omits quiet results', () =>
     recordId: 'rec-bare'
   })
   const relayId = agentJournalItemKey({
-    provider: 'orca',
+    provider: 'whale',
     clientMessageId: 'codex-item:thread-1:relay:r1:1:msg-1'
   })
   const rows = projectStructuredItemsToNativeChat([
@@ -99,14 +99,14 @@ it('leaves non-Codex, unkeyed, special-presentation, and subagent assistant item
     sessionId: 's',
     recordId: 'r1'
   })
-  const orcaSynthetic = agentJournalItemKey({ provider: 'orca', clientMessageId: 'msg-1' })
+  const whaleSynthetic = agentJournalItemKey({ provider: 'whale', clientMessageId: 'msg-1' })
   const unkeyed = 'plain-id'
   const codexSubagent = codexKey()
   const codexPresentation = codexKey()
   const rows = projectStructuredItemsToNativeChat([
     message(claudeQuiet, quiet),
     message(antigravityNotify, notify),
-    message(orcaSynthetic, notify),
+    message(whaleSynthetic, notify),
     message(unkeyed, quiet),
     message(codexSubagent, quiet, 'assistant', { agentId: 'child-1' }),
     {
@@ -121,7 +121,7 @@ it('leaves non-Codex, unkeyed, special-presentation, and subagent assistant item
   expect(rows.map(({ id, blocks }) => ({ id, blocks }))).toEqual([
     { id: claudeQuiet, blocks: [{ type: 'text', text: quiet }] },
     { id: antigravityNotify, blocks: [{ type: 'text', text: notify }] },
-    { id: orcaSynthetic, blocks: [{ type: 'text', text: notify }] },
+    { id: whaleSynthetic, blocks: [{ type: 'text', text: notify }] },
     { id: unkeyed, blocks: [{ type: 'text', text: quiet }] },
     { id: codexSubagent, blocks: [{ type: 'text', text: quiet }] },
     { id: codexPresentation, blocks: [{ type: 'text', text: quiet, presentation: 'notice' }] }

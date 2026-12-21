@@ -1,13 +1,13 @@
 import { mkdtemp, realpath, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { resolveExecutableCommand } from '../../shell/command-resolution/node-cli-command-resolution'
 import type { GitHistoryExecutor } from './git-history-types'
 
 /** A temp root plus a real Git executor isolated from the machine's Git config and GIT_* env. */
 export async function createRealGitHistoryFixture(prefix: string) {
-  const executable = resolveExecutableCommand(process.env.ORCA_TEST_GIT_BINARY ?? 'git')
+  const executable = resolveExecutableCommand(process.env.WHALE_TEST_GIT_BINARY ?? 'git')
   if (!executable) {
     throw new Error('Git is required for real-git history tests')
   }

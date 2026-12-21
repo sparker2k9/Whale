@@ -1,5 +1,5 @@
 import { lazyZodSchema } from '../schema/lazy-zod-schema'
-// The import plan and summary cards a bot puts in its chat (`orca bot import plan|done`). Older clients and
+// The import plan and summary cards a bot puts in its chat (`whale bot import plan|done`). Older clients and
 // the phone paint their `text` as a plain line.
 import * as z from 'zod'
 import type {
@@ -27,7 +27,7 @@ export const BotImportPlanItemSchema = lazyZodSchema(() =>
   })
 )
 
-/** What the bot writes for `bot import plan`; Orca adds the bot. */
+/** What the bot writes for `bot import plan`; Whale adds the bot. */
 export const BotImportPlanInputSchema = lazyZodSchema(() =>
   z.object({
     /** The old app, as the owner knows it: "OpenClaw". */

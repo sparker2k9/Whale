@@ -4,7 +4,7 @@ import type {
   OrchestrationMailMessage
 } from '../../journal/agent-session-message-source'
 import type { NativeChatBlock } from '../../../native-chat/native-chat-types'
-import { parseOrcaSessionAddress } from '../../identity/orca-session-address'
+import { parseWhaleSessionAddress } from '../../identity/whale-session-address'
 import { isTerminalHandle } from '../../../terminal/terminal-handle-prefix'
 import { BOT_ITEM_MAIL_SENDER } from '../../../bots/bot-item-mail-sender'
 import { BACKGROUND_WAKE_SENDER } from '../../../orchestration/mailbox/background-wake-sender'
@@ -47,12 +47,12 @@ export type FoldedMailCardModel = Readonly<{
 }>
 
 /** A self-named script sender (e.g. `qa-gate`) has no agent/bot/session identity and uses a plain
- *  address rather than an Orca-minted handle. */
+ *  address rather than an Whale-minted handle. */
 export function isSelfNamedScriptSender(sender: AgentMessageSender | undefined): boolean {
   if (!sender || sender.bot || sender.host || agentMessageSavedKind(sender)) {
     return false
   }
-  if (sender.party.orcaSessionId) {
+  if (sender.party.whaleSessionId) {
     return false
   }
   const address = sender.party.address.trim()
@@ -63,7 +63,7 @@ export function isSelfNamedScriptSender(sender: AgentMessageSender | undefined):
     isTerminalHandle(address) ||
     address.startsWith('dispatch:') ||
     address.startsWith('run:') ||
-    parseOrcaSessionAddress(address) !== null
+    parseWhaleSessionAddress(address) !== null
   ) {
     return false
   }
@@ -166,7 +166,7 @@ function fallbackSender(address: string): AgentMessageSender {
     party: {
       address,
       terminalHandle: null,
-      orcaSessionId: parseOrcaSessionAddress(address)
+      whaleSessionId: parseWhaleSessionAddress(address)
     },
     name: null
   }

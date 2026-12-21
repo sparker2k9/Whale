@@ -35,7 +35,7 @@ function areaOfCommand(command: string): FirstLookArea | null {
     if ((first === 'claude' || first === 'codex') && second === 'mcp') {
       return 'tools'
     }
-    if (first && /orca/i.test(first)) {
+    if (first && /whale/i.test(first)) {
       if (second === 'repo' && third === 'list') {
         return 'projects'
       }
@@ -73,7 +73,7 @@ function parsed(output: string): unknown {
 const RepoList = lazyZodSchema(() =>
   z.object({ repos: z.array(z.object({ displayName: z.string() })) })
 )
-// `orca … --json` prints an RPC envelope, its payload under `result`.
+// `whale … --json` prints an RPC envelope, its payload under `result`.
 const Repos = lazyZodSchema(() =>
   z.union([z.object({ result: RepoList }).transform((value) => value.result), RepoList])
 )
@@ -115,7 +115,7 @@ function lines(output: string): string[] {
     .filter((line) => line.length > 0)
 }
 
-/** `orca repo list` prints `id  name  path` per repo. */
+/** `whale repo list` prints `id  name  path` per repo. */
 function repoNamesFromText(output: string): string[] | undefined {
   if (output.startsWith('No repos found.')) {
     return []
@@ -131,7 +131,7 @@ function repoNamesFromText(output: string): string[] | undefined {
   return names
 }
 
-/** `orca linear list-issues` prints one issue per line, then `truncated: showing N` at its limit. */
+/** `whale linear list-issues` prints one issue per line, then `truncated: showing N` at its limit. */
 function issueCountFromText(output: string): Partial<FirstLookRow> {
   if (output.startsWith('No Linear issues found.')) {
     return { count: 0 }
@@ -141,12 +141,12 @@ function issueCountFromText(output: string): Partial<FirstLookRow> {
   return rows.length > count ? { count, more: true } : { count }
 }
 
-/** `orca worktree ps` prints a block per workspace; an open agent's line names its `--terminal`. */
+/** `whale worktree ps` prints a block per workspace; an open agent's line names its `--terminal`. */
 function agentWorkspacesFromText(output: string): number | undefined {
   if (output.startsWith('No worktrees found.')) {
     return 0
   }
-  // `orca worktree ps` quotes an id with spaces or backslashes (every Windows path).
+  // `whale worktree ps` quotes an id with spaces or backslashes (every Windows path).
   const blocks = output.split(/\n\s*\n/).filter((block) => /^--worktree ['"]?id:/m.test(block))
   if (blocks.length === 0) {
     return undefined

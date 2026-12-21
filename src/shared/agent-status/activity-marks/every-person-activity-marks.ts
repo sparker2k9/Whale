@@ -1,7 +1,7 @@
 // Every person's Activity marks in the UI state: the owner's three pane-keyed fields and each workspace
 // teammate's own slot (`teammateActivityMarks`). Every pane-key rewrite (remap, move, rekey) runs
 // through here, so a teammate's marks follow their panes exactly as the owner's do.
-import type { PersistedUIState } from '../../orca-profiles/persisted-ui-state-types'
+import type { PersistedUIState } from '../../whale-profiles/persisted-ui-state-types'
 import { ACTIVITY_MARK_FIELDS, type ActivityMarkField } from './activity-mark-patch'
 
 export type PersonActivityMarks = Partial<Record<ActivityMarkField, Record<string, number>>>

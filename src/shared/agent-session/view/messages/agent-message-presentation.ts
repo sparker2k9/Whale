@@ -88,7 +88,7 @@ export function agentMessageSavedName(
   return nonBlank(sender?.name)
 }
 
-/** A sender that named itself with `--from` (a script, a CLI tool), not one of Orca's agents: it
+/** A sender that named itself with `--from` (a script, a CLI tool), not one of Whale's agents: it
  *  has no agent mark, so it draws a command mark instead of an unknown one. A label with a space
  *  before its computer (a bot group's) is no address. */
 export function agentMessageSenderIsSelfNamed(
@@ -144,7 +144,7 @@ export function agentMessageSenderCanOpen(sender: AgentMessageSender): boolean {
     !sender.party.address.startsWith('dispatch:') &&
     !(
       sender.party.address.startsWith('run:') &&
-      !sender.party.orcaSessionId &&
+      !sender.party.whaleSessionId &&
       !sender.party.terminalHandle
     )
   )

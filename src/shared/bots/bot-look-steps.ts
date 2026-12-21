@@ -75,7 +75,7 @@ function connectorStep(
 ): Omit<Extract<LookStep, { kind: 'read' | 'find' | 'check' | 'connections' }>, 'position'> | null {
   const words = shellWords(command)
   const at = words.indexOf('connector')
-  if (at < 1 || !words.slice(0, at).some((word) => /orca/i.test(word))) {
+  if (at < 1 || !words.slice(0, at).some((word) => /whale/i.test(word))) {
     return null
   }
   const verb = words[at + 1]

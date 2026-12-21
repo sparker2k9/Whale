@@ -9,7 +9,7 @@ export type FeatureTipId =
   | 'chat-ui-here'
   | 'bots-teammate'
   | 'voice-dictation'
-  | 'orca-cli'
+  | 'whale-cli'
   | 'cmd-j-palette'
   | 'agent-session-search'
 
@@ -125,9 +125,9 @@ export const FEATURE_TIPS = [
     completedByFeatureInteractions: []
   },
   {
-    id: 'orca-cli',
+    id: 'whale-cli',
     priority: 'new',
-    title: 'Let agents drive Orca with the Orca CLI',
+    title: 'Let agents drive Whale with the Whale CLI',
     description: 'Enable agents to coordinate child worktrees and communicate between worktrees.',
     action: 'setup-cli',
     ctaLabel: 'Install CLI & Skills',
@@ -186,7 +186,7 @@ export function normalizeFeatureTipIds(value: unknown): FeatureTipSeenId[] {
 export function getCompletedFeatureTipIds(state: CompletedFeatureTipState): Set<FeatureTipId> {
   const completedIds = new Set<FeatureTipId>()
   if (state.cliInstalled) {
-    completedIds.add('orca-cli')
+    completedIds.add('whale-cli')
   }
   if (state.voiceDictationEnabled) {
     completedIds.add('voice-dictation')

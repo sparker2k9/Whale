@@ -3,7 +3,7 @@ import type { TaskSourceContext } from '../work-items/task-source-context'
 import type { TuiAgent } from '../agent-launch/catalog/tui-agent'
 import type { DiffComment } from '../file-review/diff-comment-types'
 import type { SmartTier } from '../sidebar-list/sorting/sort-stamps'
-import type { OrcadRetainedMarker } from '../remote-runtime/orcad-lifecycle/orcad-retained-marker'
+import type { WhaledRetainedMarker } from '../remote-runtime/whaled-lifecycle/whaled-retained-marker'
 import type { ExternalConversationLink } from '../connectors/external-conversation-link'
 import type { TaskFolderMemberCheckout } from '../project/task-folder/task-folder-types'
 import type {
@@ -58,7 +58,7 @@ export type FolderWorkspace = {
   updatedAt: number
   diffComments?: DiffComment[]
   /** Local row a WSL host now owns, kept for a downgrade; set only by the mover's retention pass. */
-  orcadRetained?: OrcadRetainedMarker
+  whaledRetained?: WhaledRetainedMarker
   /** See {@link WorktreeMeta.externalConversations}. */
   externalConversations?: ExternalConversationLink[]
 }

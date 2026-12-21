@@ -49,7 +49,7 @@ export function requiredBrowserExpectUrlCapability(method: string): string {
 // Older hosts publish server tabs with canGoBack/canGoForward hardcoded false, so clients keep both arrows enabled without this.
 export const BROWSER_TAB_HISTORY_STATE_RUNTIME_CAPABILITY = 'browser.tab-history-state.v1' as const
 
-// Older hosts have no browser.zoom, so streamed panes keep zoom chords on Orca's own zoom.
+// Older hosts have no browser.zoom, so streamed panes keep zoom chords on Whale's own zoom.
 export const BROWSER_PAGE_ZOOM_RUNTIME_CAPABILITY = 'browser.page-zoom.v1' as const
 
 // Older hosts have no browser.siteDisplay or browser.setSiteColorScheme, so streamed panes hide the zoom row, zoom chip and Appearance.
@@ -81,11 +81,11 @@ export const BROWSER_DROP_FILES_RUNTIME_CAPABILITY = 'browser.drop-files.v1' as 
 // Older hosts neither stream page prompts nor relay browser.pagePromptAnswer, so phones don't ask for them without this.
 export const BROWSER_PAGE_PROMPTS_RUNTIME_CAPABILITY = 'browser.page-prompts.v1' as const
 
-// Older sidecars don't prompt on agent cookie imports/refreshes; orcad checks this before forwarding.
+// Older sidecars don't prompt on agent cookie imports/refreshes; whaled checks this before forwarding.
 export const BROWSER_COOKIE_AGENT_APPROVAL_RUNTIME_CAPABILITY =
   'browser.cookie-agent-approval.v1' as const
 
-// Older sidecars reject streaming on the local Unix socket; orcad checks this before proxying browser.screencast.
+// Older sidecars reject streaming on the local Unix socket; whaled checks this before proxying browser.screencast.
 export const BROWSER_SCREENCAST_LOCAL_STREAM_RUNTIME_CAPABILITY =
   'browser.screencast.local-stream.v1' as const
 

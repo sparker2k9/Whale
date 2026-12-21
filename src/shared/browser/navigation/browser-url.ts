@@ -1,4 +1,4 @@
-import { ORCA_BROWSER_BLANK_URL } from '../browser-blank-page'
+import { WHALE_BROWSER_BLANK_URL } from '../browser-blank-page'
 import { kagiQueryWithoutToken } from './kagi-token-query'
 import { browserFilePathToUrl, isAbsoluteFilesystemPathInput } from './browser-file-path-url'
 import { isHttpDefaultLocalHostname, isHttpDefaultLocalIpv6 } from './http-default-local-host'
@@ -261,8 +261,8 @@ export function resolveBrowserNavigationTarget(
   options: SearchUrlOptions = {}
 ): BrowserNavigationTarget | null {
   const trimmed = rawUrl.trim()
-  if (trimmed.length === 0 || trimmed === 'about:blank' || trimmed === ORCA_BROWSER_BLANK_URL) {
-    return { url: ORCA_BROWSER_BLANK_URL, isSearch: false }
+  if (trimmed.length === 0 || trimmed === 'about:blank' || trimmed === WHALE_BROWSER_BLANK_URL) {
+    return { url: WHALE_BROWSER_BLANK_URL, isSearch: false }
   }
   const localDevAddress = classifySchemeLessLocalDevAddress(trimmed)
   if (localDevAddress) {
@@ -328,7 +328,7 @@ export function normalizeBrowserNavigationUrl(
 
 export function normalizeExternalBrowserUrl(rawUrl: string): string | null {
   const normalized = normalizeBrowserNavigationUrl(rawUrl)
-  if (normalized === null || normalized === ORCA_BROWSER_BLANK_URL) {
+  if (normalized === null || normalized === WHALE_BROWSER_BLANK_URL) {
     return null
   }
   // OS handoff accepts HTTP(S) only; file URLs stay in sandboxed previews so remote pages cannot open arbitrary Finder/Explorer paths.

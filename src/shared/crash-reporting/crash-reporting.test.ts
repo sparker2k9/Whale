@@ -38,12 +38,12 @@ it('emits deterministic Signature lines across Windows minidump, non-minidump, a
     exitCode: -1073741819,
     details: {
       minidumpExceptionCode: '0xc0000005',
-      minidumpFaultingModule: 'Orca.exe',
+      minidumpFaultingModule: 'Whale.exe',
       minidumpFaultingModuleOffset: '0x2b2f0ea'
     }
   })
   expect(winAv).toContain(
-    'Signature: crashed | 0xc0000005 STATUS_ACCESS_VIOLATION | Orca.exe+0x2b2f0ea'
+    'Signature: crashed | 0xc0000005 STATUS_ACCESS_VIOLATION | Whale.exe+0x2b2f0ea'
   )
 
   const winCheck = formatCrashReportText({
@@ -52,7 +52,7 @@ it('emits deterministic Signature lines across Windows minidump, non-minidump, a
     details: {
       minidumpCheckFile: 'node.cc',
       minidumpCheckLine: 123,
-      minidumpFaultingModule: 'Orca.exe',
+      minidumpFaultingModule: 'Whale.exe',
       minidumpFaultingModuleOffset: '0x100'
     }
   })
@@ -77,12 +77,12 @@ it('emits deterministic Signature lines across Windows minidump, non-minidump, a
     exitCode: -1,
     details: {
       minidumpExceptionCode: '0xc0000005',
-      minidumpFaultingModule: 'Orca.exe',
+      minidumpFaultingModule: 'Whale.exe',
       minidumpFaultingModuleOffset: '0x42'
     }
   })
   expect(winMaskedExit).toContain(
-    'Signature: crashed | 0xffffffff | exception=0xc0000005 STATUS_ACCESS_VIOLATION | Orca.exe+0x42'
+    'Signature: crashed | 0xffffffff | exception=0xc0000005 STATUS_ACCESS_VIOLATION | Whale.exe+0x42'
   )
 
   const winNullExitWithDump = formatCrashReportText({

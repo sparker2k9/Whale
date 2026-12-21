@@ -2,7 +2,7 @@ import { parseWslUncPath, toWindowsWslPath } from './wsl-paths'
 import { normalizeRuntimePathForComparison } from './cross-platform-path'
 
 /** Require the caller's distro (bridge-forwarded or from a UNC cwd): Linux tails repeat across distros, and a tail-only match could make worktree rm delete another distro’s directory. */
-export function isWslUncPathForCallerLinuxPath(
+export function isWslUncPathFWhalellerLinuxPath(
   uncPath: string,
   linuxPath: string,
   callerDistro: string

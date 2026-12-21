@@ -1,11 +1,11 @@
 // Store and layout-owner main derive generated tab titles by the same rule.
 
 import { deriveGeneratedTabTitle } from './agent-tab-title'
-import { getOrcaDispatchBriefPointerDispatchId } from '../../orchestration/workers/orca-dispatch-status-prompt'
+import { getwhaledispatchBriefPointerDispatchId } from '../../orchestration/workers/whale-dispatch-status-prompt'
 import {
   getAgentRowGeneratedTitleText,
-  getOrcaDispatchTaskId,
-  isOrcaDispatchPrompt,
+  getwhaledispatchTaskId,
+  iswhaledispatchPrompt,
   orchestrationLabelsMatchLiveDispatch
 } from './agent-row-primary-text'
 import type { AgentStatusEntry } from '../contracts/agent-status-types'
@@ -30,11 +30,11 @@ export function generatedTitleReplacesExisting(entry: TitleStatus): boolean {
     (entry.orchestration?.displayName?.trim() || entry.orchestration?.taskTitle?.trim()) &&
     orchestrationLabelsMatchLiveDispatch(entry)
   )
-  const liveDispatchId = getOrcaDispatchBriefPointerDispatchId(entry.prompt)
+  const liveDispatchId = getwhaledispatchBriefPointerDispatchId(entry.prompt)
   const stickyOrchestrationDispatchId = entry.orchestration?.dispatchId?.trim() || null
   const liveDispatchTaskId =
-    !liveDispatchId && isOrcaDispatchPrompt(entry.prompt)
-      ? getOrcaDispatchTaskId(entry.prompt)
+    !liveDispatchId && iswhaledispatchPrompt(entry.prompt)
+      ? getwhaledispatchTaskId(entry.prompt)
       : null
   const stickyOrchestrationTaskId = entry.orchestration?.taskId?.trim() || null
   return (
@@ -52,7 +52,7 @@ export function generatedTitleReplacesExisting(entry: TitleStatus): boolean {
 
 /** The text a status's title is derived from: a dispatch's task, not its preamble. */
 export function generatedTitleSourceText(entry: TitleStatus): string {
-  return isOrcaDispatchPrompt(entry.prompt) ? getAgentRowGeneratedTitleText(entry) : entry.prompt
+  return iswhaledispatchPrompt(entry.prompt) ? getAgentRowGeneratedTitleText(entry) : entry.prompt
 }
 
 export function generatedTabTitleForStatus(

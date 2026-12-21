@@ -1,4 +1,4 @@
-// Owning-bot attribution for Orca-authored item mail and passive item notes, distinct from transport senders.
+// Owning-bot attribution for Whale-authored item mail and passive item notes, distinct from transport senders.
 import * as z from 'zod'
 import { normalizeAgentSessionConversationName } from '../agent-session/conversation-naming/agent-session-conversation-name'
 import type { AgentMessageSource } from '../agent-session/journal/agent-session-message-source'
@@ -32,7 +32,7 @@ export const botItemOwnerSchema = lazyZodSchema(() =>
   })
 )
 
-/** True when a message source carries only Orca's reserved item-mail sender. */
+/** True when a message source carries only Whale's reserved item-mail sender. */
 export function isBotItemMailSource(from: AgentMessageSource | undefined): boolean {
   const mail = from?.orchestration
   return (
@@ -43,7 +43,7 @@ export function isBotItemMailSource(from: AgentMessageSource | undefined): boole
   )
 }
 
-/** True when every entry on an Orca item-mail notice carries the host's owner-only stamp. */
+/** True when every entry on an Whale item-mail notice carries the host's owner-only stamp. */
 export function isOwnerSourcedBotItemMail(from: AgentMessageSource | undefined): boolean {
   return (
     isBotItemMailSource(from) &&
@@ -52,7 +52,7 @@ export function isOwnerSourcedBotItemMail(from: AgentMessageSource | undefined):
   )
 }
 
-/** The single owning bot recorded on an Orca-authored item-mail notice, if known. */
+/** The single owning bot recorded on an Whale-authored item-mail notice, if known. */
 export function botItemMailOwner(from: AgentMessageSource | undefined): BotItemOwner | null {
   if (!isBotItemMailSource(from) || from?.orchestration?.message !== 'mail-notice') {
     return null
@@ -96,13 +96,13 @@ function botItemMailPayload(payload: string | null | undefined, field: string): 
   return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : null
 }
 
-/** Read the optional Orca-authored owning-bot descriptor persisted in an item-mail JSON payload. */
+/** Read the optional Whale-authored owning-bot descriptor persisted in an item-mail JSON payload. */
 export function parseBotItemMailOwner(payload: string | null | undefined): BotItemOwner | null {
   const parsed = botItemMailPayload(payload, 'itemOwner')
   return parsed && 'itemOwner' in parsed ? readBotItemOwner(parsed.itemOwner) : null
 }
 
-/** Whether an item-mail JSON payload carries Orca's owner-only stamp. */
+/** Whether an item-mail JSON payload carries Whale's owner-only stamp. */
 export function parseBotItemMailOwnerSourced(payload: string | null | undefined): boolean {
   const parsed = botItemMailPayload(payload, 'ownerSourced')
   return parsed !== null && 'ownerSourced' in parsed && parsed.ownerSourced === true

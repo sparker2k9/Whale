@@ -25,7 +25,7 @@ export function resolveBotProjectContext(args: {
   projects: readonly Project[]
   /** Required: non-owner turns (e.g. teammates in Slack/Linear) must explicitly pass false so secrets never leak. */
   isOwnerTurn: boolean
-  /** Optional secret names declared in repo `orca.yaml` in addition to `project.config.secretDeclarations`. */
+  /** Optional secret names declared in repo `whale.yaml` in addition to `project.config.secretDeclarations`. */
   extraDeclaredSecretNames?: readonly string[]
 }): ResolvedBotProjectContext {
   const explicitSkillRepos = args.bot.skillProjects ?? []

@@ -1,11 +1,11 @@
 import {
-  ORCA_EDITOR_PREPARE_HOT_EXIT_EVENT,
+  WHALE_EDITOR_PREPARE_HOT_EXIT_EVENT,
   type EditorPrepareHotExitDetail
 } from '../../editor/saving/editor-save-events'
 import {
   consumeShutdownCheckpointFailureReason,
-  ORCA_RENDERER_SHUTDOWN_CHECKPOINT_ABORTED_EVENT,
-  ORCA_RENDERER_SHUTDOWN_CHECKPOINT_FAILED_EVENT
+  WHALE_RENDERER_SHUTDOWN_CHECKPOINT_ABORTED_EVENT,
+  WHALE_RENDERER_SHUTDOWN_CHECKPOINT_FAILED_EVENT
 } from './renderer-shutdown-events'
 import type { UpdateStatus } from '../../updater/update-status-types'
 
@@ -21,7 +21,7 @@ function requestEditorHotExitBackup(eventTarget: EventTarget): Promise<void> {
   return new Promise<void>((resolve, reject) => {
     let claimed = false
     eventTarget.dispatchEvent(
-      new CustomEvent<EditorPrepareHotExitDetail>(ORCA_EDITOR_PREPARE_HOT_EXIT_EVENT, {
+      new CustomEvent<EditorPrepareHotExitDetail>(WHALE_EDITOR_PREPARE_HOT_EXIT_EVENT, {
         detail: {
           claim: () => {
             claimed = true
@@ -57,7 +57,7 @@ export async function prepareRendererForAppRestart(
       checkpointFailed = true
     }
     eventTarget.addEventListener(
-      ORCA_RENDERER_SHUTDOWN_CHECKPOINT_FAILED_EVENT,
+      WHALE_RENDERER_SHUTDOWN_CHECKPOINT_FAILED_EVENT,
       markCheckpointFailed
     )
     try {
@@ -65,7 +65,7 @@ export async function prepareRendererForAppRestart(
       eventTarget.dispatchEvent(new Event('beforeunload', { cancelable: true }))
     } finally {
       eventTarget.removeEventListener(
-        ORCA_RENDERER_SHUTDOWN_CHECKPOINT_FAILED_EVENT,
+        WHALE_RENDERER_SHUTDOWN_CHECKPOINT_FAILED_EVENT,
         markCheckpointFailed
       )
     }
@@ -84,7 +84,7 @@ export async function prepareRendererForAppRestart(
     // Preserve the retry-then-degrade budget for the next user restart attempt.
     eventTarget.dispatchEvent(
       new Event(
-        checkpointFailed ? ORCA_RENDERER_SHUTDOWN_CHECKPOINT_ABORTED_EVENT : abortedEventName
+        checkpointFailed ? WHALE_RENDERER_SHUTDOWN_CHECKPOINT_ABORTED_EVENT : abortedEventName
       )
     )
     throw error

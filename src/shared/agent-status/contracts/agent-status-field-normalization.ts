@@ -1,6 +1,6 @@
 // Share single-line previews and multiline bodies with surrogate-safe cuts; agent-status-types.ts owns payload shapes and caps.
 
-import { compactDispatchPromptForStatus } from '../../orchestration/workers/orca-dispatch-status-prompt'
+import { compactDispatchPromptForStatus } from '../../orchestration/workers/whale-dispatch-status-prompt'
 import { BOT_CREATED_STATUS_LABEL, isBotCreatedKickoff } from '../../bot-created-kickoff'
 import { tookOverStatusLabel } from '../../native-chat/took-over-notice'
 
@@ -36,7 +36,7 @@ function normalizeField(value: unknown, maxLength: number = AGENT_STATUS_MAX_FIE
   return normalizeSingleLinePreview(value, maxLength)
 }
 
-/** Normalize the agent prompt field, compacting Orca dispatch preambles. */
+/** Normalize the agent prompt field, compacting Whale dispatch preambles. */
 export function normalizePromptField(value: unknown): string {
   if (typeof value !== 'string') {
     return ''

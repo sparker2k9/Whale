@@ -21,8 +21,8 @@ it('matches a title that has every query word at a word start', () => {
   expect(matches('Security review', 'security? (review)')).toBe(true)
   expect(matches('Learn C++ basics', 'c++')).toBe(true)
   // Operators filter sessions; they are not title words.
-  expect(matches('Security review', 'repo:orca security')).toBe(true)
-  expect(matches('Security review', 'repo:orca')).toBe(false)
+  expect(matches('Security review', 'repo:whale security')).toBe(true)
+  expect(matches('Security review', 'repo:whale')).toBe(false)
   // No spaces between words: any position starts one.
   expect(matches('修复登录问题', '登录')).toBe(true)
   expect(matches('ÜBER uns', 'über')).toBe(true)

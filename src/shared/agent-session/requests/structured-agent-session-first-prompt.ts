@@ -1,7 +1,7 @@
 import type { AgentJournalRenderItem } from '../journal/agent-session-journal-types'
 import { isRootAgentJournalItem } from '../journal/agent-session-journal-producer'
 import { connectorMessageShownBlocks } from '../../connector-asker-prompt'
-import { antigravityUserDisplayText } from '../view/messages/antigravity-orca-context-prefix'
+import { antigravityUserDisplayText } from '../view/messages/antigravity-whale-context-prefix'
 import { isStructuredAgentSessionCommandEntry } from './structured-agent-session-command-entry'
 import { sliceAtCodeUnitLimit } from '../../text/surrogate-safe-text-slice'
 import { splitBotMentions } from '../../bots/bot-mention-context'
@@ -23,7 +23,7 @@ export function firstStructuredAgentSessionPrompt(
       body.role !== 'user' ||
       !isRootAgentJournalItem(item) ||
       isStructuredAgentSessionCommandEntry(body) ||
-      // Orca's own turns (a bot's kickoff, a card click, a takeover) are not what was asked.
+      // Whale's own turns (a bot's kickoff, a card click, a takeover) are not what was asked.
       (body.origin !== undefined && body.origin !== 'connector')
     ) {
       continue

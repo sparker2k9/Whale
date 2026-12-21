@@ -27,7 +27,7 @@ describe('RepoRefMaintenance pack-index admission', () => {
   })
 
   it('runs pack-index maintenance while agents are working, and defers pack-refs until idle', async () => {
-    tempDir = mkdtempSync(join(tmpdir(), 'orca-ref-maint-'))
+    tempDir = mkdtempSync(join(tmpdir(), 'whale-ref-maint-'))
     writeFileSync(join(tempDir, 'ref-a'), '0000000000000000000000000000000000000000\n')
     let agentsWorking = true
     let packIndexBusy = false
@@ -89,7 +89,7 @@ describe('RepoRefMaintenance pack-index admission', () => {
   })
 
   it('still runs pack-refs when the pack-index probe times out, and retries MIDX after the 30m failure cooldown', async () => {
-    tempDir = mkdtempSync(join(tmpdir(), 'orca-ref-maint-'))
+    tempDir = mkdtempSync(join(tmpdir(), 'whale-ref-maint-'))
     writeFileSync(join(tempDir, 'ref-a'), '0000000000000000000000000000000000000000\n')
     let packIndexCalls = 0
     let packRefsCalls = 0
@@ -133,7 +133,7 @@ describe('RepoRefMaintenance pack-index admission', () => {
   })
 
   it('defers geometric repack while agents work, runs it before MIDX once idle, and skips duplicate MIDX write', async () => {
-    tempDir = mkdtempSync(join(tmpdir(), 'orca-ref-maint-'))
+    tempDir = mkdtempSync(join(tmpdir(), 'whale-ref-maint-'))
     writeFileSync(join(tempDir, 'ref-a'), '0000000000000000000000000000000000000000\n')
     let agentsWorking = true
     const order: string[] = []
@@ -186,7 +186,7 @@ describe('RepoRefMaintenance pack-index admission', () => {
   })
 
   it('falls back to MIDX when geometric repack fails and cools repack down for 24h', async () => {
-    tempDir = mkdtempSync(join(tmpdir(), 'orca-ref-maint-'))
+    tempDir = mkdtempSync(join(tmpdir(), 'whale-ref-maint-'))
     writeFileSync(join(tempDir, 'ref-a'), '0000000000000000000000000000000000000000\n')
     let repackCalls = 0
     let midxCalls = 0
@@ -238,7 +238,7 @@ describe('RepoRefMaintenance pack-index admission', () => {
   })
 
   it('preserves the 24h repack failure cooldown even when a new arm supersedes the in-flight attempt', async () => {
-    tempDir = mkdtempSync(join(tmpdir(), 'orca-ref-maint-'))
+    tempDir = mkdtempSync(join(tmpdir(), 'whale-ref-maint-'))
     writeFileSync(join(tempDir, 'ref-a'), '0000000000000000000000000000000000000000\n')
     let repackCalls = 0
 
@@ -276,7 +276,7 @@ describe('RepoRefMaintenance pack-index admission', () => {
   })
 
   it('does not run packRefs early when repack defers while refs are on cooldown, and retries repack', async () => {
-    tempDir = mkdtempSync(join(tmpdir(), 'orca-ref-maint-'))
+    tempDir = mkdtempSync(join(tmpdir(), 'whale-ref-maint-'))
     writeFileSync(join(tempDir, 'ref-a'), '0000000000000000000000000000000000000000\n')
     let repackCalls = 0
     let packRefCalls = 0
@@ -336,7 +336,7 @@ describe('RepoRefMaintenance pack-index admission', () => {
   })
 
   it('retries deferred repack after settling due refs and repairs repacked_unindexed despite an earlier MIDX cooldown', async () => {
-    tempDir = mkdtempSync(join(tmpdir(), 'orca-ref-maint-'))
+    tempDir = mkdtempSync(join(tmpdir(), 'whale-ref-maint-'))
     writeFileSync(join(tempDir, 'ref-a'), '0000000000000000000000000000000000000000\n')
     let busy = true
     let repackCalls = 0
@@ -395,7 +395,7 @@ describe('RepoRefMaintenance pack-index admission', () => {
   })
 
   it('rearms promisor MIDX repair after attempt-deadline completion or failed repair, and avoids 24h penalty on pre-spawn deadline deferral', async () => {
-    tempDir = mkdtempSync(join(tmpdir(), 'orca-ref-maint-'))
+    tempDir = mkdtempSync(join(tmpdir(), 'whale-ref-maint-'))
     writeFileSync(join(tempDir, 'ref-a'), '0000000000000000000000000000000000000000\n')
     let repackCalls = 0
     let midxCalls = 0
@@ -480,7 +480,7 @@ describe('RepoRefMaintenance pack-index admission', () => {
   })
 
   it.each(['idle', 'active'])('cools severe checks while %s', async (activity) => {
-    tempDir = mkdtempSync(join(tmpdir(), 'orca-ref-maint-'))
+    tempDir = mkdtempSync(join(tmpdir(), 'whale-ref-maint-'))
     writeFileSync(join(tempDir, 'ref-a'), '0000000000000000000000000000000000000000\n')
     let repoAgentBusy = true
     let hardBusy = false

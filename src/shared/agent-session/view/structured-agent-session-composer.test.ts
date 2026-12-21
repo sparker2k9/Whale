@@ -132,7 +132,7 @@ describe('/new alias for clear', () => {
         [{ name: 'new', kind: 'command', description: 'Agent new' }]
       )
       expect(commands.filter((entry) => entry.name === 'new')).toEqual([
-        { name: 'new', description: 'Start a new chat', orcaOwned: true }
+        { name: 'new', description: 'Start a new chat', whaleOwned: true }
       ])
     }
 
@@ -179,7 +179,7 @@ describe('/new alias for clear', () => {
 })
 
 describe('agent-advertised /compact pass-through', () => {
-  // What an agent reports for its `/` menu; Orca adds the same rows for Claude and Codex.
+  // What an agent reports for its `/` menu; Whale adds the same rows for Claude and Codex.
   const advertisedCommands = [
     { name: 'clear', kind: 'command' as const, description: 'Clear context' },
     { name: 'compact', kind: 'command' as const, description: 'Compact conversation context' }

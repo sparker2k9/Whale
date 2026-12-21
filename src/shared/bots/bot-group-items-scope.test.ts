@@ -327,11 +327,11 @@ describe('group Items scope rules', () => {
       sourceOf(
         {
           kind: 'session',
-          row: row({ key: 'w-handed', origin: { kind: 'session', label: 'orca-app' } })
+          row: row({ key: 'w-handed', origin: { kind: 'session', label: 'whale-app' } })
         },
         null
       )
-    ).toBe('orca-app')
+    ).toBe('whale-app')
     expect(sourceOf({ kind: 'chat' }, 'home-k')).toBe('Home Chat')
     expect(sourceOf({ kind: 'side-chat', sessionId: 'unknown-side' }, 'unknown-side')).toBe('Chat')
     expect(sourceOf({ kind: 'connector' }, null)).toBe('Bot settings')

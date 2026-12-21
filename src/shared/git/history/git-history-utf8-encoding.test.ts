@@ -3,7 +3,7 @@ import { loadGitHistoryFromExecutor } from './git-history-execution'
 import { createRealGitHistoryFixture } from './git-history-real-git.test-fixture'
 
 it('reads author names and commit messages as UTF-8 when i18n.logOutputEncoding is non-UTF-8', async () => {
-  const { root: directory, git, cleanup } = await createRealGitHistoryFixture('orca-history-utf8-')
+  const { root: directory, git, cleanup } = await createRealGitHistoryFixture('whale-history-utf8-')
 
   try {
     await git(['init', '--quiet'], directory)

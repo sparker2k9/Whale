@@ -141,13 +141,13 @@ export function projectQueuedMessageCards(
     submissions.filter((submission) => submission.dispatchState !== 'rejected')
   )
   const sorted = [...(queuedMessages ?? [])].sort((left, right) => left.position - right.position)
-  // Only the queue's next card may interrupt; cards not drawn here (mail, Orca's own sends) count.
+  // Only the queue's next card may interrupt; cards not drawn here (mail, Whale's own sends) count.
   const leading = sorted.find(
     (message) => message.state === 'waiting' && !message.paused && !handedOff.has(message.messageId)
   )?.messageId
   const ordered = sorted
     .filter((message) => !session.steersInTranscript || !queuedMessageSteersIn(message, session))
-    // Orca's own sends and automation runs are not the person's, so they wait unseen; one on hold needs the person, so it shows.
+    // Whale's own sends and automation runs are not the person's, so they wait unseen; one on hold needs the person, so it shows.
     .filter((message) => queuedMessageShowsAsCard(message, session.queuePaused === true))
   // Establish semantic membership before handoff filtering, including during catch-up.
   let agent = session.chatAgent
@@ -235,11 +235,11 @@ export function queuedMessageShowsAsCard(
     message.state === 'returned' ||
     !!message.paused ||
     queuedMessageShowsQueuePause(message, queuePaused) ||
-    !ORCA_SENDS.has(message.body.origin)
+    !WHALE_SENDS.has(message.body.origin)
   )
 }
 
-const ORCA_SENDS = new Set<unknown>(['bot-created', 'card-answer', 'took-over', 'automation-run'])
+const WHALE_SENDS = new Set<unknown>(['bot-created', 'card-answer', 'took-over', 'automation-run'])
 
 /** Later sends queue behind commands even with follow-ups off; individually held cards do not block them. */
 function commandCardWaiting(

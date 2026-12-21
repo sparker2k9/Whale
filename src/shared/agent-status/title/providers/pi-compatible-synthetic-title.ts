@@ -9,11 +9,11 @@ const PI_COMPATIBLE_SYNTHETIC_TITLE_RE =
 const LEGACY_PI_COMPATIBLE_TITLE_RE = /^\s*(?:[\u2800-\u28ff]\s+)?\u03C0(?:\s*[-:]|\s)\s*.*$/u
 // State follows the brand (π ! label, OMP > label); accept owner-rewritten brands only in exact profile casing.
 // Require a delimited separator so ordinary pi prose and omp-harness do not become state titles.
-// A leading spinner needs Orca's ` - ` working frame, so Claude tasks like `⠂ OMP: fix` stay Claude's.
+// A leading spinner needs Whale's ` - ` working frame, so Claude tasks like `⠂ OMP: fix` stay Claude's.
 const PI_COMPATIBLE_SEPARATOR_RE =
   /^\s*(?:[\u2800-\u28ff]\s+(?=\S+\s+-(?:\s|$)))?(\u03C0|Pi|OMP)(?::|\s+([!>:\-\u2800-\u28ff]))(?=\s|$)/u
 
-// Only Orca's leading spinner distinguishes maintenance from a native session named "~ ...".
+// Only Whale's leading spinner distinguishes maintenance from a native session named "~ ...".
 export const PI_IDLE_COMPACTION_TITLE_RE = /^\s*[\u2800-\u28ff] (\u03C0|Pi|OMP) ~ /u
 
 const PI_COMPATIBLE_LEADING_BRAND_RE = /^(\s*(?:[\u2800-\u28ff]\s+)?)(?:\u03C0|Pi|OMP)/u

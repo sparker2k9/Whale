@@ -2,15 +2,15 @@ import { describe, expect, it } from 'vitest'
 import { buildWindowsDispatchBriefPointer } from '../../orchestration/workers/dispatch-brief-pointer'
 import {
   compactDispatchPromptForStatus,
-  getOrcaDispatchBriefPointerDispatchId
-} from '../../orchestration/workers/orca-dispatch-status-prompt'
+  getwhaledispatchBriefPointerDispatchId
+} from '../../orchestration/workers/whale-dispatch-status-prompt'
 import { AGENT_STATUS_MAX_FIELD_LENGTH } from '../contracts/agent-status-field-normalization'
 import type { AgentStatusOrchestrationContext } from '../contracts/agent-status-types'
 import { generatedTabTitleForStatus } from './agent-generated-tab-title-rules'
 import {
   getAgentRowGeneratedTitleText,
   getAgentRowPrimaryText,
-  isOrcaDispatchPrompt,
+  iswhaledispatchPrompt,
   orchestrationLabelsMatchLiveDispatch
 } from './agent-row-primary-text'
 
@@ -31,11 +31,11 @@ function makeOrchestration(
 }
 
 describe('sidebar and tab labels for brief-pointer prompts and legacy saved prompts', () => {
-  it('recognizes brief-pointer prompts (orca and orca-dev) and matches on dispatchId', () => {
-    for (const cli of ['orca', 'orca-dev'] as const) {
+  it('recognizes brief-pointer prompts (whale and whale-dev) and matches on dispatchId', () => {
+    for (const cli of ['whale', 'whale-dev'] as const) {
       const pointer = buildWindowsDispatchBriefPointer('ctx_7a1e3c9b4d2f', cli)
-      expect(getOrcaDispatchBriefPointerDispatchId(pointer)).toBe('ctx_7a1e3c9b4d2f')
-      expect(isOrcaDispatchPrompt(pointer)).toBe(true)
+      expect(getwhaledispatchBriefPointerDispatchId(pointer)).toBe('ctx_7a1e3c9b4d2f')
+      expect(iswhaledispatchPrompt(pointer)).toBe(true)
 
       const matching = { prompt: pointer, orchestration: makeOrchestration() }
       expect(orchestrationLabelsMatchLiveDispatch(matching)).toBe(true)
@@ -72,25 +72,25 @@ describe('sidebar and tab labels for brief-pointer prompts and legacy saved prom
     }
 
     // Ordinary prompts that merely quote the brief command must not be treated as dispatch pointers.
-    const quoted = 'Explain "orca orchestration brief --dispatch ctx_7a1e3c9b4d2f"; do not run it.'
-    expect(getOrcaDispatchBriefPointerDispatchId(quoted)).toBeNull()
-    expect(isOrcaDispatchPrompt(quoted)).toBe(false)
+    const quoted = 'Explain "whale orchestration brief --dispatch ctx_7a1e3c9b4d2f"; do not run it.'
+    expect(getwhaledispatchBriefPointerDispatchId(quoted)).toBeNull()
+    expect(iswhaledispatchPrompt(quoted)).toBe(false)
     expect(getAgentRowPrimaryText({ prompt: quoted, orchestration: makeOrchestration() })).toBe(
       quoted
     )
   })
 
   it('recognizes brief-pointer prompts carrying a same-line trailing hint for sidebar and tab titles', () => {
-    const hinted = `${buildWindowsDispatchBriefPointer('ctx_7a1e3c9b4d2f', 'orca')} On Windows, re-run with escalated permissions.`
-    expect(getOrcaDispatchBriefPointerDispatchId(hinted)).toBe('ctx_7a1e3c9b4d2f')
-    expect(isOrcaDispatchPrompt(hinted)).toBe(true)
+    const hinted = `${buildWindowsDispatchBriefPointer('ctx_7a1e3c9b4d2f', 'whale')} On Windows, re-run with escalated permissions.`
+    expect(getwhaledispatchBriefPointerDispatchId(hinted)).toBe('ctx_7a1e3c9b4d2f')
+    expect(iswhaledispatchPrompt(hinted)).toBe(true)
     const compacted = compactDispatchPromptForStatus(
       hinted,
       AGENT_STATUS_MAX_FIELD_LENGTH,
       normalizeSingleLine
     )
     expect(compacted).not.toBeNull()
-    expect(getOrcaDispatchBriefPointerDispatchId(compacted!)).toBe('ctx_7a1e3c9b4d2f')
+    expect(getwhaledispatchBriefPointerDispatchId(compacted!)).toBe('ctx_7a1e3c9b4d2f')
     expect(getAgentRowPrimaryText({ prompt: compacted!, orchestration: makeOrchestration() })).toBe(
       'Fix Windows worker delivery'
     )
@@ -100,7 +100,7 @@ describe('sidebar and tab labels for brief-pointer prompts and legacy saved prom
   })
 
   it('preserves --dispatch <id> when compacting pointer prompts wrapped in pasted_content tags', () => {
-    const pointer = buildWindowsDispatchBriefPointer('ctx_7a1e3c9b4d2f', 'orca')
+    const pointer = buildWindowsDispatchBriefPointer('ctx_7a1e3c9b4d2f', 'whale')
     const wrapped = `${'<pasted_content id="1"> '.repeat(6)}${pointer}</pasted_content>`
     const compacted = compactDispatchPromptForStatus(
       wrapped,
@@ -109,7 +109,7 @@ describe('sidebar and tab labels for brief-pointer prompts and legacy saved prom
     )
     expect(compacted).not.toBeNull()
     expect(compacted!.length).toBeLessThanOrEqual(AGENT_STATUS_MAX_FIELD_LENGTH)
-    expect(getOrcaDispatchBriefPointerDispatchId(compacted!)).toBe('ctx_7a1e3c9b4d2f')
+    expect(getwhaledispatchBriefPointerDispatchId(compacted!)).toBe('ctx_7a1e3c9b4d2f')
     expect(getAgentRowPrimaryText({ prompt: compacted!, orchestration: makeOrchestration() })).toBe(
       'Fix Windows worker delivery'
     )
@@ -117,7 +117,7 @@ describe('sidebar and tab labels for brief-pointer prompts and legacy saved prom
 
   it('keeps old saved multiline preambles and compacted legacy previews rendering identically', () => {
     const legacyMultiline = [
-      'You are working inside Orca, a multi-agent IDE. You are a dispatched worker.',
+      'You are working inside Whale, a multi-agent IDE. You are a dispatched worker.',
       'Your coordinator receives mail you send with no recipient.',
       'Your task ID is: task_legacy_42',
       '',
@@ -131,7 +131,7 @@ describe('sidebar and tab labels for brief-pointer prompts and legacy saved prom
       normalizeSingleLine
     )
     expect(legacyCompacted).toBe(
-      'You are working inside Orca, a multi-agent IDE. Your task ID is: task_legacy_42 === TASK === Audit legacy sidebar title compatibility'
+      'You are working inside Whale, a multi-agent IDE. Your task ID is: task_legacy_42 === TASK === Audit legacy sidebar title compatibility'
     )
 
     for (const savedPrompt of [legacyMultiline, legacyCompacted!]) {
@@ -143,7 +143,7 @@ describe('sidebar and tab labels for brief-pointer prompts and legacy saved prom
           taskTitle: 'Legacy Task Title'
         })
       }
-      expect(isOrcaDispatchPrompt(savedPrompt)).toBe(true)
+      expect(iswhaledispatchPrompt(savedPrompt)).toBe(true)
       expect(orchestrationLabelsMatchLiveDispatch(matchingLegacy)).toBe(true)
       expect(getAgentRowPrimaryText(matchingLegacy)).toBe('Legacy Task Title')
 
@@ -158,7 +158,7 @@ describe('sidebar and tab labels for brief-pointer prompts and legacy saved prom
       prompt: 'fix the sidebar padding',
       orchestration: makeOrchestration({ dispatchStatus: 'completed' })
     }
-    expect(isOrcaDispatchPrompt(followUpUserPrompt.prompt)).toBe(false)
+    expect(iswhaledispatchPrompt(followUpUserPrompt.prompt)).toBe(false)
     expect(orchestrationLabelsMatchLiveDispatch(followUpUserPrompt)).toBe(false)
     expect(getAgentRowPrimaryText(followUpUserPrompt)).toBe('fix the sidebar padding')
   })

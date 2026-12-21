@@ -6,15 +6,18 @@ import {
   relativePathInsideRoot,
   resolveRuntimePath
 } from './cross-platform-path'
-import { isWslUncPathForCallerLinuxPath, isWslUncPathForLinuxMountedPath } from './wsl-path-aliases'
+import {
+  isWslUncPathFWhalellerLinuxPath,
+  isWslUncPathForLinuxMountedPath
+} from './wsl-path-aliases'
 
-describe('isWslUncPathForCallerLinuxPath', () => {
+describe('isWslUncPathFWhalellerLinuxPath', () => {
   const UBUNTU = 'Ubuntu-24.04'
 
   // The destructive case: this feeds `worktree rm`, so a tail-only match deletes the wrong distro.
   it('refuses a Linux path another distro spells identically', () => {
     expect(
-      isWslUncPathForCallerLinuxPath(
+      isWslUncPathFWhalellerLinuxPath(
         '\\\\wsl.localhost\\Debian\\home\\neil\\qa-repo',
         '/home/neil/qa-repo',
         UBUNTU
@@ -24,18 +27,18 @@ describe('isWslUncPathForCallerLinuxPath', () => {
 
   it('keeps the Linux tail case-sensitive and refuses a non-WSL path', () => {
     expect(
-      isWslUncPathForCallerLinuxPath(
+      isWslUncPathFWhalellerLinuxPath(
         '\\\\wsl.localhost\\Ubuntu-24.04\\home\\Neil\\qa-repo',
         '/home/neil/qa-repo',
         UBUNTU
       )
     ).toBe(false)
-    expect(isWslUncPathForCallerLinuxPath('/home/neil/qa-repo', '/home/neil/qa-repo', UBUNTU)).toBe(
-      false
-    )
-    expect(isWslUncPathForCallerLinuxPath('C:\\repos\\qa-repo', '/home/neil/qa-repo', UBUNTU)).toBe(
-      false
-    )
+    expect(
+      isWslUncPathFWhalellerLinuxPath('/home/neil/qa-repo', '/home/neil/qa-repo', UBUNTU)
+    ).toBe(false)
+    expect(
+      isWslUncPathFWhalellerLinuxPath('C:\\repos\\qa-repo', '/home/neil/qa-repo', UBUNTU)
+    ).toBe(false)
   })
 })
 

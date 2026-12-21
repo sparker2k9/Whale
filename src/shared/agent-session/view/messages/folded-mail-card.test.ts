@@ -23,7 +23,7 @@ function buildFoldedPayload(
   senders: readonly AgentMessageSender[],
   entries: readonly TestMailEntry[]
 ): { blocks: [{ type: 'text'; text: string }]; from: AgentMessageSource } {
-  let text = `[Orca: ${entries.length} messages, oldest first; a later message from the same sender may supersede an earlier one.]`
+  let text = `[Whale: ${entries.length} messages, oldest first; a later message from the same sender may supersede an earlier one.]`
   const messages: OrchestrationMailMessage[] = entries.map((entry) => {
     const header = `──── From: ${entry.from.toUpperCase()} (${entry.from}) (${entry.type}) ────`
     const subjectLine = `Subject: ${entry.subject}`
@@ -40,7 +40,7 @@ function buildFoldedPayload(
       lines.push(entry.body)
       bodyRange = [bodyStart, bodyStart + entry.body.length]
     }
-    lines.push(`[Reply: orca orchestration reply --id ${entry.id} --body "..."]`)
+    lines.push(`[Reply: whale orchestration reply --id ${entry.id} --body "..."]`)
     lines.push('─'.repeat(60))
     text = `${text}\n\n${lines.join('\n')}`
     return {
@@ -60,7 +60,7 @@ function buildFoldedPayload(
       senders,
       orchestration: {
         message: 'mail-notice',
-        mailbox: 'orca_session_id:11111111-1111-4111-8111-111111111111',
+        mailbox: 'whale_session_id:11111111-1111-4111-8111-111111111111',
         dispatchId: null,
         messages
       }
@@ -77,7 +77,7 @@ function makeSender(
     party: {
       address,
       terminalHandle: address.startsWith('term_') ? address : null,
-      orcaSessionId: null
+      whaleSessionId: null
     },
     name,
     ...extra
@@ -144,14 +144,14 @@ describe('foldedMailCard', () => {
       makeSender('term_alpha', 'Worker Alpha', { agent: 'claude' }),
       makeSender('term_beta', 'Worker Beta', { agent: 'codex' }),
       makeSender('term_gamma', 'Worker Gamma', { agent: 'antigravity' }),
-      makeSender('orca_session_id:22222222-2222-4222-8222-222222222222', 'Release Lead', {
+      makeSender('whale_session_id:22222222-2222-4222-8222-222222222222', 'Release Lead', {
         bot: true
       }),
       makeSender('qa-gate', null),
       makeSender('term_delta', 'Worker Delta', { agent: 'codex' }),
       makeSender('term_epsilon', 'Worker Epsilon', { agent: 'antigravity' }),
       makeSender('term_zeta', 'Worker Zeta', { agent: 'claude' }),
-      makeSender('orca_session_id:33333333-3333-4333-8333-333333333333', 'Perf bot', { bot: true })
+      makeSender('whale_session_id:33333333-3333-4333-8333-333333333333', 'Perf bot', { bot: true })
     ]
     const { blocks, from } = buildFoldedPayload(senders, [
       { id: 'm1', from: 'term_alpha', type: 'status', subject: 'API migration complete' },
@@ -170,7 +170,7 @@ describe('foldedMailCard', () => {
       },
       {
         id: 'm5',
-        from: 'orca_session_id:22222222-2222-4222-8222-222222222222',
+        from: 'whale_session_id:22222222-2222-4222-8222-222222222222',
         type: 'status',
         subject: 'Release branch cut at 4 PM'
       },
@@ -181,7 +181,7 @@ describe('foldedMailCard', () => {
       { id: 'm10', from: 'term_beta', type: 'status', subject: 'Perf scan clean' },
       {
         id: 'm11',
-        from: 'orca_session_id:33333333-3333-4333-8333-333333333333',
+        from: 'whale_session_id:33333333-3333-4333-8333-333333333333',
         type: 'status',
         subject: 'Main is green again'
       }
@@ -230,7 +230,7 @@ describe('foldedMailCard', () => {
     expect(model.items[2]!.typeLabel).toBe('done')
   })
 
-  it('identifies self-named script senders and excludes Orca-minted or bot/agent addresses', () => {
+  it('identifies self-named script senders and excludes Whale-minted or bot/agent addresses', () => {
     const script = makeSender('qa-gate', null)
     expect(isSelfNamedScriptSender(script)).toBe(true)
     expect(foldedMailSenderLabel(script, null, 'an agent')).toBe('qa-gate')
@@ -255,7 +255,7 @@ describe('foldedMailCard', () => {
       ],
       orchestration: {
         message: 'mail-notice',
-        mailbox: 'orca_session_id:11111111-1111-4111-8111-111111111111',
+        mailbox: 'whale_session_id:11111111-1111-4111-8111-111111111111',
         dispatchId: null,
         messages: [
           { messageId: 'm1', runId: 'r1', from: 'term_a' },
@@ -267,7 +267,7 @@ describe('foldedMailCard', () => {
       [
         {
           type: 'text',
-          text: 'You have 2 orchestration messages (m1, m2). Run `orca orchestration check`.'
+          text: 'You have 2 orchestration messages (m1, m2). Run `whale orchestration check`.'
         }
       ],
       from

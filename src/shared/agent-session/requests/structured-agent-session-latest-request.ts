@@ -31,7 +31,7 @@ import { isQuietAssistantRow, rootAssistantProse } from './structured-agent-sess
 import { tookOverPrompt } from '../../native-chat/took-over-notice'
 import { BOT_CREATED_STATUS_LABEL } from '../../bot-created-kickoff'
 import { stripQuietBotMarker } from '../../bot-quiet-result'
-import { antigravityUserDisplayText } from '../view/messages/antigravity-orca-context-prefix'
+import { antigravityUserDisplayText } from '../view/messages/antigravity-whale-context-prefix'
 
 export { rootAssistantProse }
 
@@ -200,7 +200,7 @@ export function latestStructuredAgentSessionPrompt(
   if (!item || body?.kind !== 'message') {
     return ''
   }
-  // Orca's kickoff to a new bot is not the owner's words; a hand-over's goal is.
+  // Whale's kickoff to a new bot is not the owner's words; a hand-over's goal is.
   if (body.origin === 'bot-created') {
     return BOT_CREATED_STATUS_LABEL
   }

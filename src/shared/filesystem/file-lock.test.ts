@@ -8,7 +8,7 @@ const tempDirs: string[] = []
 const STALE_EPOCH = new Date('2020-01-01T00:00:00.000Z')
 
 async function createTempDir(): Promise<string> {
-  const dir = await mkdtemp(join(tmpdir(), 'orca-file-lock-'))
+  const dir = await mkdtemp(join(tmpdir(), 'whale-file-lock-'))
   tempDirs.push(dir)
   return dir
 }

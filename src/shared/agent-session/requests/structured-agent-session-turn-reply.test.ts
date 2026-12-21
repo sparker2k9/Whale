@@ -18,7 +18,7 @@ const say = (text: string): AgentJournalItemBody => ({
 const call: AgentJournalItemBody = {
   kind: 'tool-call',
   name: 'Bash',
-  input: { command: 'orca bot reply --react :+1:' },
+  input: { command: 'whale bot reply --react :+1:' },
   state: 'completed'
 }
 const diff: AgentJournalItemBody = {
