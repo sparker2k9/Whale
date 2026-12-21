@@ -1,5 +1,5 @@
-// Bundle the files Orca ships for components panels into resources/plugins/declarative/:
-// the guest `orca` module, the `orca/testing` kit, and the Node hooks `orca plugin test` runs with.
+// Bundle the files Whale ships for components panels into resources/plugins/declarative/:
+// the guest `whale` module, the `whale/testing` kit, and the Node hooks `whale plugin test` runs with.
 // `--check` fails when a checked-in file is stale instead of rewriting it.
 import { readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
@@ -10,14 +10,14 @@ const OUTPUT_DIR = path.join(ROOT, 'resources', 'plugins', 'declarative')
 const DECLARATIVE = path.join(ROOT, 'src', 'shared', 'plugins', 'declarative')
 const TESTING = path.join(ROOT, 'src', 'main', 'plugins', 'testing')
 
-export const DECLARATIVE_RUNTIME_OUTPUT = path.join(OUTPUT_DIR, 'orca-runtime.mjs')
+export const DECLARATIVE_RUNTIME_OUTPUT = path.join(OUTPUT_DIR, 'whale-runtime.mjs')
 
 /** The kit and the panel must share one runtime instance, so the kit imports the shipped file. */
 const runtimeAsSibling = {
-  name: 'orca-runtime-as-sibling',
+  name: 'whale-runtime-as-sibling',
   setup(builder) {
-    builder.onResolve({ filter: /runtime\/orca-module$/ }, () => ({
-      path: './orca-runtime.mjs',
+    builder.onResolve({ filter: /runtime\/whale-module$/ }, () => ({
+      path: './whale-runtime.mjs',
       external: true
     }))
   }
@@ -25,26 +25,26 @@ const runtimeAsSibling = {
 
 const BUNDLES = [
   {
-    file: 'orca-runtime.mjs',
-    entry: path.join(DECLARATIVE, 'runtime', 'orca-module.ts'),
+    file: 'whale-runtime.mjs',
+    entry: path.join(DECLARATIVE, 'runtime', 'whale-module.ts'),
     source: 'src/shared/plugins/declarative/runtime/',
     platform: 'browser'
   },
   {
-    file: 'orca-testing.mjs',
-    entry: path.join(DECLARATIVE, 'testing', 'orca-testing.ts'),
+    file: 'whale-testing.mjs',
+    entry: path.join(DECLARATIVE, 'testing', 'whale-testing.ts'),
     source: 'src/shared/plugins/declarative/testing/',
     platform: 'node',
     plugins: [runtimeAsSibling]
   },
   {
-    file: 'orca-test-hooks.mjs',
+    file: 'whale-test-hooks.mjs',
     entry: path.join(TESTING, 'plugin-test-hooks.ts'),
     source: 'src/main/plugins/testing/',
     platform: 'node'
   },
   {
-    file: 'orca-test-register.mjs',
+    file: 'whale-test-register.mjs',
     entry: path.join(TESTING, 'plugin-test-register.ts'),
     source: 'src/main/plugins/testing/',
     platform: 'node'

@@ -1,8 +1,8 @@
 import { once } from 'node:events'
 import { MOBILE_WEB_PAGE_ROUTES } from '../../build/mobile-web-app/mobile-web-page-routes.mjs'
 
-const DEFAULT_WORKTREE_ID = 'repo-1::/tmp/orca-mobile-repro/orca/worktrees/manta-1'
-const FORKED_WORKTREE_ID = 'repo-1::/tmp/orca-mobile-repro/orca/worktrees/forks'
+const DEFAULT_WORKTREE_ID = 'repo-1::/tmp/whale-mobile-repro/whale/worktrees/manta-1'
+const FORKED_WORKTREE_ID = 'repo-1::/tmp/whale-mobile-repro/whale/worktrees/forks'
 
 const encodedDefaultWorktree = encodeURIComponent(DEFAULT_WORKTREE_ID)
 const encodedForkedWorktree = encodeURIComponent(FORKED_WORKTREE_ID)
@@ -87,7 +87,7 @@ export const MOBILE_WEB_SESSION_SCENARIOS = [
       pathname: `/h/mock-host/session/${encodedDefaultWorktree}`,
       params: { name: 'manta-1' }
     },
-    initialStorage: { 'orca:defaultSessionView': 'chat' },
+    initialStorage: { 'whale:defaultSessionView': 'chat' },
     mockOptions: { nativeChat: { enabled: true, chatAgent: 'omp' } },
     async run(ctx) {
       const { page, post, calls, subscriptions } = ctx
@@ -224,9 +224,9 @@ export const MOBILE_WEB_SESSION_SCENARIOS = [
     initialRoute: { pathname: '/h/mock-host/new-workspace' },
     async run(ctx) {
       const { page } = ctx
-      await page.getByText('orca', { exact: true }).first().waitFor()
+      await page.getByText('whale', { exact: true }).first().waitFor()
       await cycleReconnect(ctx)
-      await page.getByText('orca', { exact: true }).first().waitFor()
+      await page.getByText('whale', { exact: true }).first().waitFor()
     }
   }
 ]

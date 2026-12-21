@@ -60,7 +60,7 @@ export const NEVER_TRANSLATE_VALUES = new Set([
   'OpenClaw',
   'OpenCode',
   'OpenCode Go',
-  'Orca',
+  'Whale',
   'Pi',
   'PostHog',
   'Qwen Code',
@@ -157,7 +157,7 @@ export const NEVER_TRANSLATE_VALUES = new Set([
   '/home/user',
   '/home/user/project',
   '/path/to/destination',
-  '.orca/issue-command',
+  '.whale/issue-command',
   'PLAN.md',
   'feat/mobile-page',
   'sk-...',
@@ -209,11 +209,11 @@ export const NEVER_TRANSLATE_VALUES = new Set([
   '/signup',
   'npm run dev',
   'nbformat',
-  'orca.yaml',
+  'whale.yaml',
   'upstream',
   'LIN-329',
   'GH #1799',
-  'orca · zsh'
+  'whale · zsh'
 ])
 
 export const NATIVE_PICKER_LABELS = {
@@ -269,7 +269,7 @@ export function shouldPreserveEnglishValue(enValue, key = '') {
   if (!enValue?.trim()) {
     return true
   }
-  if (/^https?:\/\//.test(enValue) || enValue.startsWith('orca://')) {
+  if (/^https?:\/\//.test(enValue) || enValue.startsWith('whale://')) {
     return true
   }
   if (isEnglishOnlyKey(key)) {
@@ -367,8 +367,8 @@ function applyCjkLatinTermSpacing(localeValue, locale) {
       '$1 $2'
     )
   if (locale === 'ko') {
-    // Re-glue Korean particles only at whole-token boundaries (Orca 에/PR 을); keep content-word spaces (Jira 이슈/Orca 로고/agent 에뮬레이터).
-    // Suffixes, the copula and hedged particles (Orca 용/Orca 입니다/GitHub 나/GitHub 이(가)) stay outside the repeating group so 용 cannot chain with 도 and glue Orca 용도.
+    // Re-glue Korean particles only at whole-token boundaries (Whale 에/PR 을); keep content-word spaces (Jira 이슈/Whale 로고/agent 에뮬레이터).
+    // Suffixes, the copula and hedged particles (Whale 용/Whale 입니다/GitHub 나/GitHub 이(가)) stay outside the repeating group so 용 cannot chain with 도 and glue Whale 용도.
     result = result.replace(
       new RegExp(
         `(${CJK_LATIN_SPACED_TERM_PATTERN}) ((?:에서|에게|에는|에선|으로|로서|로써|부터|까지|보다|처럼|은|는|이|가|을|를|와|과|의|에|로|도|만)+|용이?|입니다|이?나|이\\(가\\)|을\\(를\\)|은\\(는\\)|와\\(과\\))(?=$|[\\s.,!?…·:;)\\]}"'」』])`,
@@ -443,19 +443,19 @@ export function repairTranslatedValue({ key, enValue, localeValue, locale }) {
     result = applyCjkLatinTermSpacing(result, locale)
   }
 
-  if (enValue.includes('orca://')) {
-    result = result.replace(/虎鲸:\/\//g, 'orca://')
+  if (enValue.includes('whale://')) {
+    result = result.replace(/虎鲸:\/\//g, 'whale://')
   }
 
-  if (enValue === 'Orca' || enValue.startsWith('Orca ')) {
+  if (enValue === 'Whale' || enValue.startsWith('Whale ')) {
     result = result
-      .replaceAll('虎鲸', 'Orca')
-      .replaceAll('逆戟鲸', 'Orca')
-      .replaceAll('シャチ', 'Orca')
+      .replaceAll('虎鲸', 'Whale')
+      .replaceAll('逆戟鲸', 'Whale')
+      .replaceAll('シャチ', 'Whale')
   }
 
-  if (enValue.includes('orca://')) {
-    result = result.replace(/シャチ:\/\//g, 'orca://')
+  if (enValue.includes('whale://')) {
+    result = result.replace(/シャチ:\/\//g, 'whale://')
   }
 
   return result
@@ -517,22 +517,22 @@ export function repairCatalog(enCatalog, localeCatalog, locale) {
 
   if (localeCatalog.menu) {
     if (locale === 'zh') {
-      if (localeCatalog.menu.exploreOrca !== '探索 Orca') {
-        localeCatalog.menu.exploreOrca = '探索 Orca'
+      if (localeCatalog.menu.exploreWhale !== '探索 Whale') {
+        localeCatalog.menu.exploreWhale = '探索 Whale'
         repaired += 1
       }
-      if (localeCatalog.menu.gettingStarted !== 'Orca 入门') {
-        localeCatalog.menu.gettingStarted = 'Orca 入门'
+      if (localeCatalog.menu.gettingStarted !== 'Whale 入门') {
+        localeCatalog.menu.gettingStarted = 'Whale 入门'
         repaired += 1
       }
     }
     if (locale === 'ko') {
-      if (localeCatalog.menu.exploreOrca !== 'Orca 둘러보기') {
-        localeCatalog.menu.exploreOrca = 'Orca 둘러보기'
+      if (localeCatalog.menu.exploreWhale !== 'Whale 둘러보기') {
+        localeCatalog.menu.exploreWhale = 'Whale 둘러보기'
         repaired += 1
       }
-      if (localeCatalog.menu.gettingStarted !== 'Orca 시작하기') {
-        localeCatalog.menu.gettingStarted = 'Orca 시작하기'
+      if (localeCatalog.menu.gettingStarted !== 'Whale 시작하기') {
+        localeCatalog.menu.gettingStarted = 'Whale 시작하기'
         repaired += 1
       }
     }

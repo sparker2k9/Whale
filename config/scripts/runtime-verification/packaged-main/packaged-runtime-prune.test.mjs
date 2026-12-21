@@ -34,7 +34,7 @@ describe('packaged runtime node_modules prune', () => {
   })
 
   it('flags only imports whose target the prune deleted', () => {
-    resourcesDir = realpathSync(mkdtempSync(join(tmpdir(), 'orca-runtime-prune-')))
+    resourcesDir = realpathSync(mkdtempSync(join(tmpdir(), 'whale-runtime-prune-')))
     const nodeModulesDir = join(resourcesDir, 'node_modules')
     const packageDir = join(nodeModulesDir, 'ffi')
     mkdirSync(join(packageDir, 'src'), { recursive: true })
@@ -61,7 +61,7 @@ describe('packaged runtime node_modules prune', () => {
   })
 
   it('scopes exemptPaths to package.json exports so retained JS imports to pruned files still fail', () => {
-    resourcesDir = realpathSync(mkdtempSync(join(tmpdir(), 'orca-runtime-prune-')))
+    resourcesDir = realpathSync(mkdtempSync(join(tmpdir(), 'whale-runtime-prune-')))
     const nodeModulesDir = join(resourcesDir, 'node_modules')
     const sdkDir = join(nodeModulesDir, '@anthropic-ai', 'claude-agent-sdk')
     mkdirSync(sdkDir, { recursive: true })
@@ -108,7 +108,7 @@ describe('packaged runtime node_modules prune', () => {
       return buf
     }
 
-    resourcesDir = realpathSync(mkdtempSync(join(tmpdir(), 'orca-runtime-prune-')))
+    resourcesDir = realpathSync(mkdtempSync(join(tmpdir(), 'whale-runtime-prune-')))
     const nodePtyDir = join(resourcesDir, 'node_modules', 'node-pty')
     mkdirSync(join(nodePtyDir, 'build', 'Release', 'obj.target'), { recursive: true })
     mkdirSync(join(nodePtyDir, 'build', 'Debug', 'obj.target'), { recursive: true })
@@ -138,7 +138,7 @@ describe('packaged runtime node_modules prune', () => {
   })
 
   it('keeps every file the installed runtime packages import', { timeout: 120_000 }, () => {
-    resourcesDir = realpathSync(mkdtempSync(join(tmpdir(), 'orca-runtime-prune-')))
+    resourcesDir = realpathSync(mkdtempSync(join(tmpdir(), 'whale-runtime-prune-')))
     for (const { from, to } of createPackagedRuntimeNodeModuleResources(process.platform)) {
       cpSync(from, join(resourcesDir, to), {
         recursive: true,
@@ -162,24 +162,24 @@ describe('packaged runtime node_modules prune', () => {
   })
 
   it('prunes stray MSVC .obj build intermediates alongside .pdb/.lib/.exp while keeping .node binaries', () => {
-    resourcesDir = realpathSync(mkdtempSync(join(tmpdir(), 'orca-runtime-prune-')))
-    const addonDir = join(resourcesDir, 'node_modules', '@orca', 'windows-security')
+    resourcesDir = realpathSync(mkdtempSync(join(tmpdir(), 'whale-runtime-prune-')))
+    const addonDir = join(resourcesDir, 'node_modules', '@whale', 'windows-security')
     const objDir = join(addonDir, 'build', 'Release', 'obj', 'windows_security')
     mkdirSync(objDir, { recursive: true })
-    writeFileSync(join(addonDir, 'package.json'), '{"name":"@orca/windows-security"}')
-    writeFileSync(join(addonDir, 'build', 'Release', 'orca_windows_security.node'), 'addon-binary')
-    writeFileSync(join(addonDir, 'build', 'Release', 'orca_windows_security.pdb'), 'pdb')
+    writeFileSync(join(addonDir, 'package.json'), '{"name":"@whale/windows-security"}')
+    writeFileSync(join(addonDir, 'build', 'Release', 'whale_windows_security.node'), 'addon-binary')
+    writeFileSync(join(addonDir, 'build', 'Release', 'whale_windows_security.pdb'), 'pdb')
     writeFileSync(join(objDir, 'security.obj'), 'msvc-object-file')
 
     prunePackagedRuntimeNodeModules(resourcesDir, 'win32', 'x64')
 
-    expect(existsSync(join(addonDir, 'build', 'Release', 'orca_windows_security.node'))).toBe(true)
-    expect(existsSync(join(addonDir, 'build', 'Release', 'orca_windows_security.pdb'))).toBe(false)
+    expect(existsSync(join(addonDir, 'build', 'Release', 'whale_windows_security.node'))).toBe(true)
+    expect(existsSync(join(addonDir, 'build', 'Release', 'whale_windows_security.pdb'))).toBe(false)
     expect(existsSync(join(objDir, 'security.obj'))).toBe(false)
   })
 
   it('keeps shared worker entries spawned by path, and their reachable files', () => {
-    resourcesDir = realpathSync(mkdtempSync(join(tmpdir(), 'orca-runtime-prune-')))
+    resourcesDir = realpathSync(mkdtempSync(join(tmpdir(), 'whale-runtime-prune-')))
     const outDir = join(resourcesDir, 'app.asar.unpacked', 'out')
     const hostStoreDir = join(outDir, 'shared', 'remote-runtime', 'host-store')
     mkdirSync(join(outDir, 'cli'), { recursive: true })

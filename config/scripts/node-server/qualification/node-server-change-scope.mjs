@@ -7,13 +7,13 @@ import { classifyNativeCompatChanges } from './node-server-native-compat-scope.m
 
 const ROOT = resolve(import.meta.dirname, '../../../..')
 const BUILD_SCRIPTS = [
-  'config/scripts/orcad-distribution/prebuilds/build-orcad-node.mjs',
-  'config/scripts/orcad-distribution/prebuilds/server-build-target.mjs',
-  'config/scripts/orcad-distribution/prebuilds/pinned-node-downloads.mjs',
-  'config/scripts/orcad-distribution/server-bundle/build-orcad.mjs',
-  'config/scripts/orcad-distribution/prebuilds/build-orcad-prebuilds.mjs',
-  'config/scripts/orcad-distribution/prebuilds/orcad-windows-prebuild-cache.mjs',
-  'config/scripts/orcad-distribution/prebuilds/orcad-prebuild-smoke-child.cjs',
+  'config/scripts/whaled-distribution/prebuilds/build-whaled-node.mjs',
+  'config/scripts/whaled-distribution/prebuilds/server-build-target.mjs',
+  'config/scripts/whaled-distribution/prebuilds/pinned-node-downloads.mjs',
+  'config/scripts/whaled-distribution/server-bundle/build-whaled.mjs',
+  'config/scripts/whaled-distribution/prebuilds/build-whaled-prebuilds.mjs',
+  'config/scripts/whaled-distribution/prebuilds/whaled-windows-prebuild-cache.mjs',
+  'config/scripts/whaled-distribution/prebuilds/whaled-prebuild-smoke-child.cjs',
   'config/scripts/native-build/windows/build-windows-process-tree-addon.mjs',
   'config/scripts/native-build/windows/build-windows-cli-launcher.mjs',
   'config/scripts/native-build/windows/build-windows-security-addon.mjs',
@@ -52,11 +52,11 @@ const ALWAYS_PREFIXES = [
   '.github/actions/restore-pnpm-verification/',
   '.github/actions/prepare-headless-compiler/',
   '.github/actions/prepare-native-runtime/',
-  '.github/actions/prepare-orcad-prebuilds/',
+  '.github/actions/prepare-whaled-prebuilds/',
   // These areas also contain worker paths and fixtures opened without an import.
   'src/main/persistence/',
   'src/main/sqlite/',
-  'src/main/orcad/',
+  'src/main/whaled/',
   'src/main/runtime/',
   'src/main/claude/',
   'src/main/daemon/pty-subprocess/conpty-startup-input-reader.ts',
@@ -93,11 +93,11 @@ export function discoverNodeServerTests(root = ROOT) {
 export async function collectNodeServerInputs({ root = ROOT, entryPoints } = {}) {
   const [
     { build },
-    { externalNativeAddons, ORCAD_CHILD_ENTRY_POINTS, ORCAD_LAUNCHER_ENTRY_POINT },
+    { externalNativeAddons, WHALED_CHILD_ENTRY_POINTS, WHALED_LAUNCHER_ENTRY_POINT },
     { createWorkspaceSourceResolver }
   ] = await Promise.all([
     import('esbuild'),
-    import('../../orcad-distribution/server-bundle/orcad-entry-build.mjs'),
+    import('../../whaled-distribution/server-bundle/whaled-entry-build.mjs'),
     import('../../workspace/source-exports/workspace-source-exports.mjs')
   ])
   const workspace = createWorkspaceSourceResolver(root)
@@ -115,11 +115,11 @@ export async function collectNodeServerInputs({ root = ROOT, entryPoints } = {})
       })
     }
   }
-  // General src/main/ bundle/boot regressions are covered by pr.yml's orcad terminal smoke;
+  // General src/main/ bundle/boot regressions are covered by pr.yml's whaled terminal smoke;
   // trace the launcher, child workers, build scripts, and node-server test suites here.
   const entries = entryPoints ?? [
-    ORCAD_LAUNCHER_ENTRY_POINT,
-    ...Object.values(ORCAD_CHILD_ENTRY_POINTS),
+    WHALED_LAUNCHER_ENTRY_POINT,
+    ...Object.values(WHALED_CHILD_ENTRY_POINTS),
     ...BUILD_SCRIPTS,
     ...discoverNodeServerTests(root)
   ]
@@ -185,7 +185,7 @@ export async function classifyNodeServerChanges(
     (file) =>
       ALWAYS_FILES.has(file) ||
       (ALWAYS_PREFIXES.some((prefix) => file.startsWith(prefix)) && !isSourceUnitTest(file)) ||
-      /^config\/scripts\/(?:release\/workflow-contracts\/|orcad-distribution\/qualification\/)?(?:orcad-distribution\/prebuilds\/|orcad-distribution\/template\/|orcad-distribution\/server-bundle\/|orcad-distribution\/qualification\/)?(?:test-runtime\/environment\/)?[^/]*orcad[^/]*$/.test(
+      /^config\/scripts\/(?:release\/workflow-contracts\/|whaled-distribution\/qualification\/)?(?:whaled-distribution\/prebuilds\/|whaled-distribution\/template\/|whaled-distribution\/server-bundle\/|whaled-distribution\/qualification\/)?(?:test-runtime\/environment\/)?[^/]*whaled[^/]*$/.test(
         file
       ) ||
       selectors.some((selector) => file.includes(selector))

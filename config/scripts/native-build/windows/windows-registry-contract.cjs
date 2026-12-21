@@ -11,11 +11,11 @@ const FAIL_CLOSED_ERROR_MARKER = Buffer.from(FAIL_CLOSED_ERROR_MARKER_TEXT)
 const CONTRACT_VERSION_EXPORT_MARKER_TEXT = 'contractVersion'
 const CONTRACT_VERSION_EXPORT_MARKER = Buffer.from(CONTRACT_VERSION_EXPORT_MARKER_TEXT)
 
-// electron-builder's Arch enum values for the Windows slices Orca packages.
+// electron-builder's Arch enum values for the Windows slices Whale packages.
 const ARCH_BY_ELECTRON_BUILDER_ENUM = { 1: 'x64', 3: 'arm64' }
 
 function windowsRegistryAddonPath(packageDir) {
-  return join(packageDir, 'build', 'Release', 'orca_windows_registry.node')
+  return join(packageDir, 'build', 'Release', 'whale_windows_registry.node')
 }
 
 function assertWindowsRegistryAddonBinary({
@@ -32,7 +32,7 @@ function assertWindowsRegistryAddonBinary({
     binary = readFileSync(addonPath)
   } catch (error) {
     throw new Error(
-      `Cannot read @orca/windows-registry native addon at ${addonPath}: ${error.message}. ` +
+      `Cannot read @whale/windows-registry native addon at ${addonPath}: ${error.message}. ` +
         'Refusing to accept an unreadable binary because managed policy depends on its fail-closed contract.'
     )
   }
@@ -40,8 +40,8 @@ function assertWindowsRegistryAddonBinary({
     const machine = readPeMachine(addonPath)
     if (machine !== PE_MACHINE[arch]) {
       throw new Error(
-        `@orca/windows-registry addon at ${addonPath} is ${describePeMachine(machine)}, ` +
-          `expected win32-${arch} (0x${PE_MACHINE[arch].toString(16)}). Rebuild @orca/windows-registry.`
+        `@whale/windows-registry addon at ${addonPath} is ${describePeMachine(machine)}, ` +
+          `expected win32-${arch} (0x${PE_MACHINE[arch].toString(16)}). Rebuild @whale/windows-registry.`
       )
     }
   }
@@ -59,12 +59,12 @@ function assertWindowsRegistryAddonBinary({
         .join(
           ', '
         )}); older builds return null for unreadable keys and fail open for managed policy. ` +
-        'Rebuild @orca/windows-registry.'
+        'Rebuild @whale/windows-registry.'
     )
   }
 }
 
-function probeWindowsRegistryModule(req, moduleName = '@orca/windows-registry') {
+function probeWindowsRegistryModule(req, moduleName = '@whale/windows-registry') {
   const registry = req(moduleName)
   // Why: the package defers loading its .node addon until the first registry call.
   registry.getRegistryKey(registry.HK.CU, 'Environment')
@@ -81,13 +81,13 @@ function assertRebuiltWindowsRegistryAddon(
 ) {
   if (
     rebuildPlatform !== 'win32' ||
-    !modulesToRebuild.includes('@orca/windows-registry') ||
-    !existsSync(join(projectDir, 'node_modules', '@orca', 'windows-registry', 'package.json'))
+    !modulesToRebuild.includes('@whale/windows-registry') ||
+    !existsSync(join(projectDir, 'node_modules', '@whale', 'windows-registry', 'package.json'))
   ) {
     return
   }
   assertWindowsRegistryAddonBinary({
-    packageDir: resolve(projectDir, 'node_modules', '@orca', 'windows-registry'),
+    packageDir: resolve(projectDir, 'node_modules', '@whale', 'windows-registry'),
     platform: rebuildPlatform,
     arch: rebuildArch
   })
@@ -97,11 +97,11 @@ function assertPackagedWindowsRegistryAddon(resourcesDir, electronBuilderArch) {
   const arch = ARCH_BY_ELECTRON_BUILDER_ENUM[electronBuilderArch]
   if (arch === undefined) {
     throw new Error(
-      `Packaged @orca/windows-registry check received unsupported electron-builder arch ${String(electronBuilderArch)}`
+      `Packaged @whale/windows-registry check received unsupported electron-builder arch ${String(electronBuilderArch)}`
     )
   }
   assertWindowsRegistryAddonBinary({
-    packageDir: join(resourcesDir, 'node_modules', '@orca', 'windows-registry'),
+    packageDir: join(resourcesDir, 'node_modules', '@whale', 'windows-registry'),
     platform: 'win32',
     arch
   })

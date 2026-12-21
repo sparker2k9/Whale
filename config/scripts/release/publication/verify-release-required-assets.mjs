@@ -25,24 +25,24 @@ export function getRequiredReleaseAssetNames(tag) {
     WINDOWS_X64_BRIDGE_MANIFEST_ASSET,
     WINDOWS_ARM64_MANIFEST_ASSET,
     WINDOWS_ARM64_BRIDGE_MANIFEST_ASSET,
-    'orca-linux.AppImage',
-    'orca-linux-arm64.AppImage',
-    `orca-ide_${version}_amd64.deb`,
-    `orca-ide_${version}_arm64.deb`,
-    `orca-ide-${version}.x86_64.rpm`,
-    `orca-ide-${version}.aarch64.rpm`,
-    'orca-windows-setup.exe',
-    'orca-windows-setup.exe.blockmap',
-    'orca-windows-setup-arm64.exe',
-    'orca-windows-setup-arm64.exe.blockmap',
-    `Orca-${version}-mac.zip`,
-    `Orca-${version}-mac.zip.blockmap`,
-    `Orca-${version}-arm64-mac.zip`,
-    `Orca-${version}-arm64-mac.zip.blockmap`,
-    'orca-macos-x64.dmg',
-    'orca-macos-x64.dmg.blockmap',
-    'orca-macos-arm64.dmg',
-    'orca-macos-arm64.dmg.blockmap'
+    'whale-linux.AppImage',
+    'whale-linux-arm64.AppImage',
+    `whale-ide_${version}_amd64.deb`,
+    `whale-ide_${version}_arm64.deb`,
+    `whale-ide-${version}.x86_64.rpm`,
+    `whale-ide-${version}.aarch64.rpm`,
+    'whale-windows-setup.exe',
+    'whale-windows-setup.exe.blockmap',
+    'whale-windows-setup-arm64.exe',
+    'whale-windows-setup-arm64.exe.blockmap',
+    `Whale-${version}-mac.zip`,
+    `Whale-${version}-mac.zip.blockmap`,
+    `Whale-${version}-arm64-mac.zip`,
+    `Whale-${version}-arm64-mac.zip.blockmap`,
+    'whale-macos-x64.dmg',
+    'whale-macos-x64.dmg.blockmap',
+    'whale-macos-arm64.dmg',
+    'whale-macos-arm64.dmg.blockmap'
   ]
 }
 
@@ -272,7 +272,7 @@ async function main() {
   if (!token) {
     throw new Error('GH_TOKEN or GITHUB_TOKEN must be set')
   }
-  const repo = process.env.GITHUB_REPOSITORY || 'stablyai/orca'
+  const repo = process.env.GITHUB_REPOSITORY || 'sparker2k9/Whale'
   const requireFreshWindowsArm64 =
     requireFreshFlag || process.env.REQUIRE_FRESH_WINDOWS_ARM64 === 'true'
   const result = await verifyRequiredReleaseAssets({

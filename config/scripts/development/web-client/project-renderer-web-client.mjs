@@ -152,7 +152,7 @@ includePdfjsViewerAssets()
 if (manifestOnly) {
   // Packaged builds exclude out/web and serve allowlisted files directly from out/renderer.
   writeFileSync(
-    join(rendererOutput, '.orca-web-client-files.json'),
+    join(rendererOutput, '.whale-web-client-files.json'),
     JSON.stringify([...selectedFiles].sort())
   )
   const outputBytes = [...selectedFiles].reduce(
@@ -175,7 +175,7 @@ if (manifestOnly) {
     renameSync(stagingOutput, webOutput)
     // The installed browser client shares renderer bytes; only its selected files may be served.
     writeFileSync(
-      join(rendererOutput, '.orca-web-client-files.json'),
+      join(rendererOutput, '.whale-web-client-files.json'),
       JSON.stringify([...selectedFiles].sort())
     )
   } finally {

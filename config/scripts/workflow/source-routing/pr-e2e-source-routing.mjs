@@ -88,7 +88,7 @@ export const PR_E2E_SOURCE_ROUTES = [
       'tests/layout-owner-e2e/layout-compat-old-desktop-on-new-server.spec.ts',
       'tests/layout-owner-e2e/layout-compat-old-phone-on-new-server.spec.ts'
     ],
-    // Covers released desktop/CLI and older phone compatibility against current serve and orcad.
+    // Covers released desktop/CLI and older phone compatibility against current serve and whaled.
     matches: (file) =>
       isProductSource(file) &&
       /^(?:src\/shared\/workspace-layout\/(?:old-client|published-layout)\/|src\/shared\/rpc-contract\/workspace-layout\/|src\/main\/runtime\/rpc\/methods\/(?:workspace-layout|session-tabs)\/|src\/main\/runtime\/session-lifecycle\/close\/close-mobile-session-tab\.ts$|src\/main\/runtime\/session-tabs\/(?:layout|publication)\/|src\/main\/runtime\/terminal\/surface\/mobile-session-|tests\/layout-owner-e2e\/(?:layout-compat-baselines\.json$|helpers\/(?:layout-compat-baseline|headless-layout-oracle-hosts)\.ts$))/.test(
@@ -105,7 +105,7 @@ export const PR_E2E_SOURCE_ROUTES = [
     // Covers current desktop paired to released or upgrading/rebooting remote servers.
     matches: (file) =>
       isProductSource(file) &&
-      /^(?:src\/main\/runtime\/workspace-layout\/|src\/renderer\/src\/runtime\/workspace-layout\/server\/|src\/main\/ipc\/runtime-environments\/runtime-environments\.ts$|src\/main\/runtime\/terminal\/surface\/(?:remote-layout-subscription-pool|remote-pane-handles)\.ts$|src\/shared\/workspace-layout\/published-layout\/(?:layout-intents-capability|server-layout-ids)\.ts$|src\/shared\/workspace-session\/pure-client-desktop-overlay\.ts$|tests\/layout-owner-e2e\/(?:layout-compat-baselines\.json$|helpers\/(?:layout-compat-baseline|packaged-old-orca|paired-desktop-server|paired-server-new-path-probes|headless-paired-runtime)))/.test(
+      /^(?:src\/main\/runtime\/workspace-layout\/|src\/renderer\/src\/runtime\/workspace-layout\/server\/|src\/main\/ipc\/runtime-environments\/runtime-environments\.ts$|src\/main\/runtime\/terminal\/surface\/(?:remote-layout-subscription-pool|remote-pane-handles)\.ts$|src\/shared\/workspace-layout\/published-layout\/(?:layout-intents-capability|server-layout-ids)\.ts$|src\/shared\/workspace-session\/pure-client-desktop-overlay\.ts$|tests\/layout-owner-e2e\/(?:layout-compat-baselines\.json$|helpers\/(?:layout-compat-baseline|packaged-old-whale|paired-desktop-server|paired-server-new-path-probes|headless-paired-runtime)))/.test(
         file
       )
   },
@@ -115,13 +115,13 @@ export const PR_E2E_SOURCE_ROUTES = [
     // Covers current desktop paired to a released server: paired/remote client, wire translation, server-layout ids, and session protocol.
     matches: (file) =>
       isProductSource(file) &&
-      /^(?:src\/shared\/(?:remote-runtime\/(?:(?:pairing|protocol|requests|rpc|session-graph|host-status)\/|control\/remote-runtime-shared-control-(?:reconnect|frame-dispatch)\.ts$|remote-runtime-(?:client-|pty-id|sealed-frame|passthrough-socket|socket-|connect-bound))|workspace-layout\/(?:published-layout\/(?:layout-intents-capability|server-layout-ids|workspace-layout-stream-frames|workspace-layout-published|workspace-layout-from-published)\.ts$|terminal-surface-id\.ts$)|rpc-contract\/(?:workspace-layout|session-tabs)\/)|src\/main\/(?:runtime\/(?:client\/(?:runtime-client-(?:state|disconnect)\.ts$|runtime-subscription-registry\.ts$|events\/|navigation\/client-session-tab-)|workspace-layout\/)|ipc\/runtime-environments\/(?:runtime-environments\.ts$|(?:catalog|connections|pairing|requests|status|subscriptions|workspace-layout)\/))|src\/renderer\/src\/runtime\/(?:web-session-tabs-sync\/|workspace-layout\/server\/|rpc\/)|tests\/layout-owner-e2e\/(?:paired-new-desktop-on-released-server\.spec\.ts$|helpers\/(?:packaged-old-orca(?:-serve)?|paired-electron-client|paired-client-runtime-environment|paired-host-terminal|paired-desktop-server-layout)\.ts$))/.test(
+      /^(?:src\/shared\/(?:remote-runtime\/(?:(?:pairing|protocol|requests|rpc|session-graph|host-status)\/|control\/remote-runtime-shared-control-(?:reconnect|frame-dispatch)\.ts$|remote-runtime-(?:client-|pty-id|sealed-frame|passthrough-socket|socket-|connect-bound))|workspace-layout\/(?:published-layout\/(?:layout-intents-capability|server-layout-ids|workspace-layout-stream-frames|workspace-layout-published|workspace-layout-from-published)\.ts$|terminal-surface-id\.ts$)|rpc-contract\/(?:workspace-layout|session-tabs)\/)|src\/main\/(?:runtime\/(?:client\/(?:runtime-client-(?:state|disconnect)\.ts$|runtime-subscription-registry\.ts$|events\/|navigation\/client-session-tab-)|workspace-layout\/)|ipc\/runtime-environments\/(?:runtime-environments\.ts$|(?:catalog|connections|pairing|requests|status|subscriptions|workspace-layout)\/))|src\/renderer\/src\/runtime\/(?:web-session-tabs-sync\/|workspace-layout\/server\/|rpc\/)|tests\/layout-owner-e2e\/(?:paired-new-desktop-on-released-server\.spec\.ts$|helpers\/(?:packaged-old-whale(?:-serve)?|paired-electron-client|paired-client-runtime-environment|paired-host-terminal|paired-desktop-server-layout)\.ts$))/.test(
         file
       )
   }
 ]
 
-const ORCAD_E2E_SPEC_PATTERN =
+const WHALED_E2E_SPEC_PATTERN =
   /^tests\/layout-owner-e2e\/layout-compat-(?:old-desktop-on-new-server|old-phone-on-new-server)\.spec\.ts$/
 
 export const OLD_RELEASE_E2E_SPECS = new Set([
@@ -168,9 +168,9 @@ export function hasWslSourceChange(changedPaths) {
   return changedPaths.some(route.matches)
 }
 
-export function needsOrcadForPrE2e(changedPaths, options = {}) {
+export function needsWhaledForPrE2e(changedPaths, options = {}) {
   return selectPrE2eSpecs(changedPaths, undefined, options).some((spec) =>
-    ORCAD_E2E_SPEC_PATTERN.test(spec)
+    WHALED_E2E_SPEC_PATTERN.test(spec)
   )
 }
 
@@ -224,8 +224,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     process.stdout.write(`${shouldRunReusablePrE2e(changedPaths, options)}\n`)
   } else if (process.argv.includes('--wsl-source')) {
     process.stdout.write(`${hasWslSourceChange(changedPaths)}\n`)
-  } else if (process.argv.includes('--needs-orcad')) {
-    process.stdout.write(`${needsOrcadForPrE2e(changedPaths, options)}\n`)
+  } else if (process.argv.includes('--needs-whaled')) {
+    process.stdout.write(`${needsWhaledForPrE2e(changedPaths, options)}\n`)
   } else if (process.argv.includes('--needs-old-release')) {
     process.stdout.write(`${needsOldReleaseForPrE2e(changedPaths, options)}\n`)
   } else if (process.argv.includes('--layout-cache-oracle')) {

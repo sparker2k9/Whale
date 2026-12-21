@@ -2,7 +2,7 @@
 import { mkdir } from 'node:fs/promises'
 import { resolve, join } from 'node:path'
 import { lock } from '../../../src/shared/filesystem/file-lock.ts'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 
 export async function reclaimWorktreeSpace({
   repoRoot = process.cwd(),
@@ -39,7 +39,7 @@ export async function reclaimWorktreeSpace({
     }
     commonDirectory = resolve(repoRoot, result.stdout.trim())
   }
-  const cacheRoot = join(commonDirectory, 'orca-cache')
+  const cacheRoot = join(commonDirectory, 'whale-cache')
   const lockPath = join(cacheRoot, 'storage-cleanup')
   await mkdir(cacheRoot, { recursive: true })
   let release

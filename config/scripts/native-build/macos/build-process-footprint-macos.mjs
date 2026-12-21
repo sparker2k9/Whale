@@ -3,6 +3,6 @@ import { buildSwiftCliHelper } from './swift-cli-helper-macos.mjs'
 
 buildSwiftCliHelper({
   nativeDir: 'process-footprint-macos',
-  executable: 'orca-process-footprint',
+  executable: 'whale-process-footprint',
   argv: process.argv.slice(2)
 })

@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Compile the read-only registry addon for pinned-Node orcad slots, which ship no node_modules package.
+// Compile the read-only registry addon for pinned-Node whaled slots, which ship no node_modules package.
 // Built in a private copy so the desktop's host addon stays; Windows x64 cross-compiles arm64. Usage: --arch=arm64.
 import { copyFileSync, cpSync, existsSync, mkdirSync, rmSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { runProcessSync } from '@orca/process-host'
-import { ORCAD_WINDOWS_REGISTRY_FILENAME } from '../../../../src/shared/remote-runtime/orcad-distribution/orcad-artifacts.ts'
+import { runProcessSync } from '@whale/process-host'
+import { WHALED_WINDOWS_REGISTRY_FILENAME } from '../../../../src/shared/remote-runtime/whaled-distribution/whaled-artifacts.ts'
 
 const { PE_MACHINE, describePeMachine, readPeMachine } = createRequire(import.meta.url)(
   './windows-pe-machine.cjs'
@@ -18,7 +18,7 @@ const WINDOWS_REGISTRY_CONTRACT_VERSION = 2
 const SUPPORTED_ARCHES = ['x64', 'arm64']
 
 export function windowsRegistryAddonOutput(root, arch) {
-  return join(root, '.build', 'windows-registry', arch, ORCAD_WINDOWS_REGISTRY_FILENAME)
+  return join(root, '.build', 'windows-registry', arch, WHALED_WINDOWS_REGISTRY_FILENAME)
 }
 
 /**
@@ -35,7 +35,7 @@ export function reusePreparedWindowsRegistryAddon(
   }
   const candidate = resolve(
     root,
-    'native/windows-registry/build/Release/orca_windows_registry.node'
+    'native/windows-registry/build/Release/whale_windows_registry.node'
   )
   try {
     if (readPeMachine(candidate) !== PE_MACHINE[arch]) {
@@ -100,7 +100,7 @@ export function buildWindowsRegistryAddon(
   if (result.code !== 0) {
     throw new Error(`node-gyp failed for ${arch} with exit ${result.code}`)
   }
-  const built = join(workDir, 'build', 'Release', 'orca_windows_registry.node')
+  const built = join(workDir, 'build', 'Release', 'whale_windows_registry.node')
   if (!existsSync(built)) {
     throw new Error(`node-gyp reported success but ${built} is missing.`)
   }

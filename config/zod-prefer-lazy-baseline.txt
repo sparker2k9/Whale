@@ -38,7 +38,7 @@
 10 src/shared/plugins/workers/plugin-host-api.ts
 1 src/shared/remote-runtime/host-status/runtime-host-descriptor.ts
 1 src/shared/remote-runtime/host-store/runtime-environment-sidecar.ts
-1 src/shared/remote-runtime/orcad-distribution/orcad-profile-preflight.ts
+1 src/shared/remote-runtime/whaled-distribution/whaled-profile-preflight.ts
 2 src/shared/rpc-contract/artifacts/artifacts-params.ts
 1 src/shared/rpc-contract/bots-tools-params.ts
 1 src/shared/rpc-contract/browser/browser-observation-params.ts

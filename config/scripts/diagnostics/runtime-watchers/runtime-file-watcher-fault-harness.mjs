@@ -99,7 +99,7 @@ async function main() {
   watcherError.catch(() => undefined)
 
   try {
-    createdRootPath = await mkdtemp(join(tmpdir(), 'orca-runtime-watcher-fault-'))
+    createdRootPath = await mkdtemp(join(tmpdir(), 'whale-runtime-watcher-fault-'))
     // Why: the supervisor forks its entry from its own __dirname (#54378), so the bundle must sit in out/main.
     supervisorBundlePath = join(
       MAIN_BUNDLE_DIR,

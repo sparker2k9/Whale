@@ -143,7 +143,7 @@ export function Safe() {
   })
 
   it('fails closed before writing en.json or en-runtime-required.json in --fix mode', async () => {
-    const root = await fs.mkdtemp(path.join(os.tmpdir(), 'orca-raw-element-guard-'))
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), 'whale-raw-element-guard-'))
     tempDirs.push(root)
 
     const localesDir = path.join(root, 'src', 'renderer', 'src', 'i18n', 'locales')

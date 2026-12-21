@@ -14,47 +14,47 @@ const SCRIPT_DIR = import.meta.dirname
 const REPO_ROOT = path.resolve(SCRIPT_DIR, '../../..', '..')
 
 const CANONICAL_GUIDE_NAMES = [
-  'orca-computer-use',
+  'whale-computer-use',
   'jira-tickets',
   'linear-tickets',
-  'orca-cli',
-  'orca-emulator',
-  'orca-emulator-android',
-  'orca-jira',
-  'orca-linear',
-  'orca-per-workspace-env',
-  'orca-plugin-authoring',
+  'whale-cli',
+  'whale-emulator',
+  'whale-emulator-android',
+  'whale-jira',
+  'whale-linear',
+  'whale-per-workspace-env',
+  'whale-plugin-authoring',
   'orchestration'
 ]
 
 // Aliases preserve renamed discovery stubs; append ledger entries, never remove them.
 const GUIDE_ALIASES = {
-  'orca-computer-use': skillRenames['orca-computer-use'],
+  'whale-computer-use': skillRenames['whale-computer-use'],
   'jira-tickets': [],
   'linear-tickets': [],
-  'orca-cli': [],
-  'orca-emulator': [],
-  'orca-emulator-android': [],
-  'orca-jira': [],
-  'orca-linear': [],
-  'orca-per-workspace-env': [],
-  'orca-plugin-authoring': [],
+  'whale-cli': [],
+  'whale-emulator': [],
+  'whale-emulator-android': [],
+  'whale-jira': [],
+  'whale-linear': [],
+  'whale-per-workspace-env': [],
+  'whale-plugin-authoring': [],
   orchestration: []
 }
 
 // Stubbed topics install thin projections but skills get serves full version-matched guides.
 // Only add topics so older full installs can migrate to stubs.
 const STUB_TOPICS = [
-  'orca-computer-use',
+  'whale-computer-use',
   'jira-tickets',
   'linear-tickets',
-  'orca-cli',
-  'orca-emulator',
-  'orca-emulator-android',
-  'orca-jira',
-  'orca-linear',
-  'orca-per-workspace-env',
-  'orca-plugin-authoring',
+  'whale-cli',
+  'whale-emulator',
+  'whale-emulator-android',
+  'whale-jira',
+  'whale-linear',
+  'whale-per-workspace-env',
+  'whale-plugin-authoring',
   'orchestration'
 ]
 

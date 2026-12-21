@@ -1,5 +1,5 @@
 // Pure parsing and integrity checks for Windows ARM64 release sets
-// (orca-windows-setup-arm64.exe, orca-windows-setup-arm64.exe.blockmap, latest-arm64.yml, stable-arm64.yml).
+// (whale-windows-setup-arm64.exe, whale-windows-setup-arm64.exe.blockmap, latest-arm64.yml, stable-arm64.yml).
 // Uses only Node built-ins so workflow jobs without pnpm install can import it directly.
 
 import { createHash } from 'node:crypto'
@@ -7,13 +7,13 @@ import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { gunzipSync } from 'node:zlib'
 
-export const WINDOWS_X64_INSTALLER_ASSET = 'orca-windows-setup.exe'
-export const WINDOWS_X64_BLOCKMAP_ASSET = 'orca-windows-setup.exe.blockmap'
+export const WINDOWS_X64_INSTALLER_ASSET = 'whale-windows-setup.exe'
+export const WINDOWS_X64_BLOCKMAP_ASSET = 'whale-windows-setup.exe.blockmap'
 export const WINDOWS_X64_MANIFEST_ASSET = 'latest.yml'
 export const WINDOWS_X64_BRIDGE_MANIFEST_ASSET = 'stable.yml'
 
-export const WINDOWS_ARM64_INSTALLER_ASSET = 'orca-windows-setup-arm64.exe'
-export const WINDOWS_ARM64_BLOCKMAP_ASSET = 'orca-windows-setup-arm64.exe.blockmap'
+export const WINDOWS_ARM64_INSTALLER_ASSET = 'whale-windows-setup-arm64.exe'
+export const WINDOWS_ARM64_BLOCKMAP_ASSET = 'whale-windows-setup-arm64.exe.blockmap'
 export const WINDOWS_ARM64_MANIFEST_ASSET = 'latest-arm64.yml'
 export const WINDOWS_ARM64_BRIDGE_MANIFEST_ASSET = 'stable-arm64.yml'
 export const WINDOWS_ARM64_ASSET_NAMES = [

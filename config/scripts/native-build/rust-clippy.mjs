@@ -7,8 +7,8 @@ const root = resolve(import.meta.dirname, '../../..')
 const { version: appVersion } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
 const cargoEnv = {
   ...process.env,
-  ORCA_HOOK_BUILD_VERSION: process.env.ORCA_HOOK_BUILD_VERSION ?? appVersion,
-  ORCA_LAUNCHER_VERSION: process.env.ORCA_LAUNCHER_VERSION ?? appVersion
+  WHALE_HOOK_BUILD_VERSION: process.env.WHALE_HOOK_BUILD_VERSION ?? appVersion,
+  WHALE_LAUNCHER_VERSION: process.env.WHALE_LAUNCHER_VERSION ?? appVersion
 }
 const args = new Set(process.argv.slice(2))
 const runTests = args.has('--test')

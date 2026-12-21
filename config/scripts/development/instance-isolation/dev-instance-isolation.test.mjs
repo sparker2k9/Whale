@@ -20,21 +20,21 @@ import {
 } from './dev-instance-isolation.mjs'
 
 const projectDir = path.resolve(import.meta.dirname, '../../../..')
-const nodeExecutable = process.env.ORCA_TEST_NODE_EXECUTABLE ?? process.execPath
+const nodeExecutable = process.env.WHALE_TEST_NODE_EXECUTABLE ?? process.execPath
 const launcherFiles = [
-  'config/scripts/development/launch/orca-dev.mjs',
+  'config/scripts/development/launch/whale-dev.mjs',
   'config/scripts/development/launch/dev-cli-terminal-wrapper.mjs',
   'config/scripts/development/instance-isolation/dev-instance-isolation.mjs'
 ]
 
 function expectedSharedProfile(homeEnv, platform = process.platform) {
   if (platform === 'darwin') {
-    return path.join(homeEnv.HOME, 'Library', 'Application Support', 'orca-dev')
+    return path.join(homeEnv.HOME, 'Library', 'Application Support', 'whale-dev')
   }
   if (platform === 'win32') {
-    return path.join(homeEnv.APPDATA, 'orca-dev')
+    return path.join(homeEnv.APPDATA, 'whale-dev')
   }
-  return path.join(homeEnv.XDG_CONFIG_HOME, 'orca-dev')
+  return path.join(homeEnv.XDG_CONFIG_HOME, 'whale-dev')
 }
 
 function createFakeCheckout(root, name, { linkedWorktree = false } = {}) {
@@ -48,7 +48,7 @@ function createFakeCheckout(root, name, { linkedWorktree = false } = {}) {
   }
   return {
     dir: realpathSync.native(dir),
-    launcher: path.join(dir, 'config/scripts/development/launch/orca-dev.mjs')
+    launcher: path.join(dir, 'config/scripts/development/launch/whale-dev.mjs')
   }
 }
 
@@ -80,7 +80,7 @@ describe('dev-instance-isolation path equality and profile precedence', { timeou
   let stubViteCli
 
   beforeAll(() => {
-    root = realpathSync.native(mkdtempSync(path.join(tmpdir(), 'orca-dev-profile-precedence-')))
+    root = realpathSync.native(mkdtempSync(path.join(tmpdir(), 'whale-dev-profile-precedence-')))
     homeRoot = path.join(root, 'home')
     mkdirSync(homeRoot, { recursive: true })
     homeEnv = baseProcessEnv(homeRoot)
@@ -97,8 +97,8 @@ describe('dev-instance-isolation path equality and profile precedence', { timeou
         "import { writeFileSync } from 'node:fs'",
         'if (process.env.TEST_MARKER) writeFileSync(process.env.TEST_MARKER, "ran")',
         'process.stdout.write(JSON.stringify({',
-        '  userData: process.env.ORCA_USER_DATA_PATH,',
-        '  repoRoot: process.env.ORCA_DEV_REPO_ROOT',
+        '  userData: process.env.WHALE_USER_DATA_PATH,',
+        '  repoRoot: process.env.WHALE_DEV_REPO_ROOT',
         '}))'
       ].join('\n')
     )
@@ -108,9 +108,9 @@ describe('dev-instance-isolation path equality and profile precedence', { timeou
       stubViteCli,
       [
         'process.stdout.write(JSON.stringify({',
-        '  userData: process.env.ORCA_DEV_USER_DATA_PATH,',
-        '  repoRoot: process.env.ORCA_DEV_REPO_ROOT,',
-        '  devProfile: process.env.ORCA_DEV_PROFILE ?? null',
+        '  userData: process.env.WHALE_DEV_USER_DATA_PATH,',
+        '  repoRoot: process.env.WHALE_DEV_REPO_ROOT,',
+        '  devProfile: process.env.WHALE_DEV_PROFILE ?? null',
         '}))'
       ].join('\n')
     )
@@ -141,9 +141,9 @@ describe('dev-instance-isolation path equality and profile precedence', { timeou
 
     const sameCheckoutEnv = {
       ...homeEnv,
-      ORCA_DEV_REPO_ROOT: symlinkToA,
-      ORCA_USER_DATA_PATH: sessionProfile,
-      ORCA_DEV_USER_DATA_PATH: sessionProfile
+      WHALE_DEV_REPO_ROOT: symlinkToA,
+      WHALE_USER_DATA_PATH: sessionProfile,
+      WHALE_DEV_USER_DATA_PATH: sessionProfile
     }
     expect(resolveDevCliUserDataPath({ repoRoot: checkoutA.dir, env: sameCheckoutEnv })).toBe(
       sessionProfile
@@ -151,34 +151,34 @@ describe('dev-instance-isolation path equality and profile precedence', { timeou
 
     const otherCheckoutEnv = {
       ...homeEnv,
-      ORCA_DEV_REPO_ROOT: checkoutA.dir,
-      ORCA_USER_DATA_PATH: sessionProfile,
-      ORCA_DEV_USER_DATA_PATH: `${sessionProfile}${path.sep}`
+      WHALE_DEV_REPO_ROOT: checkoutA.dir,
+      WHALE_USER_DATA_PATH: sessionProfile,
+      WHALE_DEV_USER_DATA_PATH: `${sessionProfile}${path.sep}`
     }
     const resolvedB = resolveDevCliUserDataPath({
       repoRoot: checkoutB.dir,
       env: otherCheckoutEnv
     })
-    expect(otherCheckoutEnv.ORCA_DEV_USER_DATA_PATH).toBeUndefined()
-    expect(otherCheckoutEnv.ORCA_DEV_REPO_ROOT).toBeUndefined()
+    expect(otherCheckoutEnv.WHALE_DEV_USER_DATA_PATH).toBeUndefined()
+    expect(otherCheckoutEnv.WHALE_DEV_REPO_ROOT).toBeUndefined()
     expect(resolvedB).not.toBe(sessionProfile)
     expect(path.dirname(resolvedB)).toBe(
-      path.join(path.dirname(expectedSharedProfile(homeEnv)), 'orca-dev-wt')
+      path.join(path.dirname(expectedSharedProfile(homeEnv)), 'whale-dev-wt')
     )
   })
 
-  it('honors mode: shared inside a same-checkout session, validates invalid ORCA_DEV_PROFILE with an explicit path, and preserves explicit matching paths outside a session', () => {
+  it('honors mode: shared inside a same-checkout session, validates invalid WHALE_DEV_PROFILE with an explicit path, and preserves explicit matching paths outside a session', () => {
     const wtProfile = path.join(root, 'wt-profile')
     const sameCheckoutEnv = {
       ...homeEnv,
-      ORCA_DEV_REPO_ROOT: checkoutA.dir,
-      ORCA_DEV_BRANCH: 'feat/test',
-      ORCA_USER_DATA_PATH: wtProfile,
-      ORCA_DEV_USER_DATA_PATH: wtProfile
+      WHALE_DEV_REPO_ROOT: checkoutA.dir,
+      WHALE_DEV_BRANCH: 'feat/test',
+      WHALE_USER_DATA_PATH: wtProfile,
+      WHALE_DEV_USER_DATA_PATH: wtProfile
     }
     dropInheritedDevInstanceEnv(sameCheckoutEnv, checkoutA.dir, { mode: 'shared' })
-    expect(sameCheckoutEnv.ORCA_DEV_USER_DATA_PATH).toBeUndefined()
-    expect(sameCheckoutEnv.ORCA_DEV_BRANCH).toBe('feat/test')
+    expect(sameCheckoutEnv.WHALE_DEV_USER_DATA_PATH).toBeUndefined()
+    expect(sameCheckoutEnv.WHALE_DEV_BRANCH).toBe('feat/test')
     expect(
       resolveDevProfile({ repoRoot: checkoutA.dir, mode: 'shared', env: sameCheckoutEnv })
     ).toEqual({
@@ -191,18 +191,18 @@ describe('dev-instance-isolation path equality and profile precedence', { timeou
         repoRoot: checkoutA.dir,
         env: {
           ...homeEnv,
-          ORCA_DEV_USER_DATA_PATH: path.join(root, 'explicit-profile'),
-          ORCA_DEV_PROFILE: 'bogus'
+          WHALE_DEV_USER_DATA_PATH: path.join(root, 'explicit-profile'),
+          WHALE_DEV_PROFILE: 'bogus'
         }
       })
-    ).toThrow(/ORCA_DEV_PROFILE must be one of/)
+    ).toThrow(/WHALE_DEV_PROFILE must be one of/)
 
     const explicitBoth = path.join(root, 'explicit-outside-session')
     const outsideSessionEnv = {
       ...homeEnv,
-      ORCA_USER_DATA_PATH: explicitBoth,
-      ORCA_DEV_USER_DATA_PATH: explicitBoth,
-      ORCA_DEV_PROFILE: 'shared'
+      WHALE_USER_DATA_PATH: explicitBoth,
+      WHALE_DEV_USER_DATA_PATH: explicitBoth,
+      WHALE_DEV_PROFILE: 'shared'
     }
     dropInheritedDevInstanceEnv(outsideSessionEnv, checkoutA.dir)
     expect(resolveDevProfile({ repoRoot: checkoutA.dir, env: outsideSessionEnv })).toEqual({
@@ -211,19 +211,19 @@ describe('dev-instance-isolation path equality and profile precedence', { timeou
     })
   })
 
-  it('honors ORCA_DEV_PROFILE, rejects invalid values before spawning, and exports canonical ORCA_DEV_REPO_ROOT across checkouts in orca-dev', () => {
+  it('honors WHALE_DEV_PROFILE, rejects invalid values before spawning, and exports canonical WHALE_DEV_REPO_ROOT across checkouts in whale-dev', () => {
     const wtProfile = path.join(root, 'session-wt-profile')
     mkdirSync(wtProfile, { recursive: true })
 
     const sharedRun = spawnSync(nodeExecutable, [checkoutA.launcher, 'status'], {
       env: {
         ...homeEnv,
-        ORCA_DEV_CLI_ENTRY_PATH: stubCli,
-        ORCA_DEV_REPO_ROOT: checkoutA.dir,
-        ORCA_USER_DATA_PATH: wtProfile,
-        ORCA_DEV_USER_DATA_PATH: wtProfile,
-        ORCA_DEV_PROFILE: 'shared',
-        ORCA_APP_EXECUTABLE: path.join(root, 'Electron')
+        WHALE_DEV_CLI_ENTRY_PATH: stubCli,
+        WHALE_DEV_REPO_ROOT: checkoutA.dir,
+        WHALE_USER_DATA_PATH: wtProfile,
+        WHALE_DEV_USER_DATA_PATH: wtProfile,
+        WHALE_DEV_PROFILE: 'shared',
+        WHALE_APP_EXECUTABLE: path.join(root, 'Electron')
       },
       encoding: 'utf8'
     })
@@ -237,28 +237,28 @@ describe('dev-instance-isolation path equality and profile precedence', { timeou
     const bogusRun = spawnSync(nodeExecutable, [checkoutA.launcher, 'status'], {
       env: {
         ...homeEnv,
-        ORCA_DEV_CLI_ENTRY_PATH: stubCli,
+        WHALE_DEV_CLI_ENTRY_PATH: stubCli,
         TEST_MARKER: stubMarker,
-        ORCA_DEV_REPO_ROOT: checkoutA.dir,
-        ORCA_USER_DATA_PATH: wtProfile,
-        ORCA_DEV_USER_DATA_PATH: wtProfile,
-        ORCA_DEV_PROFILE: 'bogus',
-        ORCA_APP_EXECUTABLE: path.join(root, 'Electron')
+        WHALE_DEV_REPO_ROOT: checkoutA.dir,
+        WHALE_USER_DATA_PATH: wtProfile,
+        WHALE_DEV_USER_DATA_PATH: wtProfile,
+        WHALE_DEV_PROFILE: 'bogus',
+        WHALE_APP_EXECUTABLE: path.join(root, 'Electron')
       },
       encoding: 'utf8'
     })
     expect(bogusRun.status).not.toBe(0)
     expect(existsSync(stubMarker)).toBe(false)
 
-    // Launch A's orca-dev to get the ORCA_DEV_REPO_ROOT a serve runtime exports to its sessions.
+    // Launch A's whale-dev to get the WHALE_DEV_REPO_ROOT a serve runtime exports to its sessions.
     const serveProfile = path.join(root, 'serve-profile-a')
     mkdirSync(serveProfile, { recursive: true })
     const serveLaunch = spawnSync(nodeExecutable, [checkoutA.launcher, 'serve'], {
       env: {
         ...homeEnv,
-        ORCA_DEV_CLI_ENTRY_PATH: stubCli,
-        ORCA_DEV_USER_DATA_PATH: serveProfile,
-        ORCA_APP_EXECUTABLE: path.join(root, 'Electron')
+        WHALE_DEV_CLI_ENTRY_PATH: stubCli,
+        WHALE_DEV_USER_DATA_PATH: serveProfile,
+        WHALE_APP_EXECUTABLE: path.join(root, 'Electron')
       },
       encoding: 'utf8'
     })
@@ -271,11 +271,11 @@ describe('dev-instance-isolation path equality and profile precedence', { timeou
 
     const serveSessionEnv = {
       ...homeEnv,
-      ORCA_DEV_CLI_ENTRY_PATH: stubCli,
-      ORCA_DEV_REPO_ROOT: exportedFromA.repoRoot,
-      ORCA_USER_DATA_PATH: serveProfile,
-      ORCA_DEV_USER_DATA_PATH: serveProfile,
-      ORCA_APP_EXECUTABLE: path.join(root, 'Electron')
+      WHALE_DEV_CLI_ENTRY_PATH: stubCli,
+      WHALE_DEV_REPO_ROOT: exportedFromA.repoRoot,
+      WHALE_USER_DATA_PATH: serveProfile,
+      WHALE_DEV_USER_DATA_PATH: serveProfile,
+      WHALE_APP_EXECUTABLE: path.join(root, 'Electron')
     }
 
     const sameCheckoutRun = spawnSync(nodeExecutable, [checkoutA.launcher, 'status'], {
@@ -295,11 +295,11 @@ describe('dev-instance-isolation path equality and profile precedence', { timeou
     expect(otherCheckoutRun.status).toBe(0)
     const otherCheckoutOutput = JSON.parse(otherCheckoutRun.stdout)
     expect(otherCheckoutOutput.userData).not.toBe(serveProfile)
-    expect(otherCheckoutOutput.userData).toContain(`${path.sep}orca-dev-wt${path.sep}`)
+    expect(otherCheckoutOutput.userData).toContain(`${path.sep}whale-dev-wt${path.sep}`)
     expect(otherCheckoutOutput.repoRoot).toBe(checkoutB.dir)
   })
 
-  it('passes --shared-profile through in run-electron-vite-dev, preserves explicit matching paths outside sessions, and canonicalizes ORCA_DEV_REPO_ROOT', () => {
+  it('passes --shared-profile through in run-electron-vite-dev, preserves explicit matching paths outside sessions, and canonicalizes WHALE_DEV_REPO_ROOT', () => {
     const runnerPath = path.join(
       projectDir,
       'config/scripts/development/launch/run-electron-vite-dev.mjs'
@@ -314,20 +314,20 @@ describe('dev-instance-isolation path equality and profile precedence', { timeou
 
     const runnerBaseEnv = {
       ...homeEnv,
-      ORCA_ELECTRON_VITE_CLI: stubViteCli,
-      ORCA_VITE_CLI: stubViteCli,
-      ORCA_SKIP_DEV_CLI_PREPARE: '1',
-      ORCA_SKIP_DEV_ELECTRON_APP_PREPARE: '1',
-      ORCA_SKIP_DEV_WEB_PREPARE: '1'
+      WHALE_ELECTRON_VITE_CLI: stubViteCli,
+      WHALE_VITE_CLI: stubViteCli,
+      WHALE_SKIP_DEV_CLI_PREPARE: '1',
+      WHALE_SKIP_DEV_ELECTRON_APP_PREPARE: '1',
+      WHALE_SKIP_DEV_WEB_PREPARE: '1'
     }
 
     const wtProfile = path.join(root, 'runner-wt-profile')
     const sharedRunner = spawnSync(nodeExecutable, [runnerPath, '--shared-profile', '--help'], {
       env: {
         ...runnerBaseEnv,
-        ORCA_DEV_REPO_ROOT: canonicalProjectDir,
-        ORCA_USER_DATA_PATH: wtProfile,
-        ORCA_DEV_USER_DATA_PATH: wtProfile
+        WHALE_DEV_REPO_ROOT: canonicalProjectDir,
+        WHALE_USER_DATA_PATH: wtProfile,
+        WHALE_DEV_USER_DATA_PATH: wtProfile
       },
       encoding: 'utf8'
     })
@@ -344,7 +344,7 @@ describe('dev-instance-isolation path equality and profile precedence', { timeou
       {
         env: {
           ...runnerBaseEnv,
-          ORCA_DEV_PROFILE: 'shared'
+          WHALE_DEV_PROFILE: 'shared'
         },
         encoding: 'utf8'
       }
@@ -352,16 +352,16 @@ describe('dev-instance-isolation path equality and profile precedence', { timeou
     expect(flagOverridesEnvRunner.status).toBe(0)
     const flagOverridesOutput = JSON.parse(flagOverridesEnvRunner.stdout)
     expect(path.dirname(flagOverridesOutput.userData)).toBe(
-      path.join(path.dirname(expectedSharedProfile(homeEnv)), 'orca-dev-wt')
+      path.join(path.dirname(expectedSharedProfile(homeEnv)), 'whale-dev-wt')
     )
     expect(flagOverridesOutput.devProfile).toBeNull()
 
     const symlinkSameCheckoutRunner = spawnSync(nodeExecutable, [runnerPath, '--help'], {
       env: {
         ...runnerBaseEnv,
-        ORCA_DEV_REPO_ROOT: projectSymlink,
-        ORCA_USER_DATA_PATH: wtProfile,
-        ORCA_DEV_USER_DATA_PATH: wtProfile
+        WHALE_DEV_REPO_ROOT: projectSymlink,
+        WHALE_USER_DATA_PATH: wtProfile,
+        WHALE_DEV_USER_DATA_PATH: wtProfile
       },
       encoding: 'utf8'
     })
@@ -376,8 +376,8 @@ describe('dev-instance-isolation path equality and profile precedence', { timeou
     const explicitRunner = spawnSync(nodeExecutable, [runnerPath, '--help'], {
       env: {
         ...runnerBaseEnv,
-        ORCA_USER_DATA_PATH: explicitProfile,
-        ORCA_DEV_USER_DATA_PATH: explicitProfile
+        WHALE_USER_DATA_PATH: explicitProfile,
+        WHALE_DEV_USER_DATA_PATH: explicitProfile
       },
       encoding: 'utf8'
     })

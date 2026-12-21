@@ -11,14 +11,14 @@ import {
 import { tmpdir, userInfo } from 'node:os'
 import { join } from 'node:path'
 
-export const LEASE_SCHEMA = 'orca-typecheck-lease-v1'
-export const LEASE_FILE_PREFIX = 'orca-tc-'
+export const LEASE_SCHEMA = 'whale-typecheck-lease-v1'
+export const LEASE_FILE_PREFIX = 'whale-tc-'
 export const LEASE_SUFFIX = '.lease.json'
 export const WAITER_SUFFIX = '.wait.json'
 
-const LEASE_NAME_RE = /^orca-tc-\d{15}-\d+-[0-9a-f]{8}\.lease\.json$/
-const WAITER_NAME_RE = /^orca-tc-\d{15}-\d+-[0-9a-f]{8}\.wait\.json$/
-const TMP_NAME_RE = /^orca-tc-\d{15}-\d+-[0-9a-f]{8}\.(?:lease|wait)\.json\.[0-9a-f]{8}\.tmp$/
+const LEASE_NAME_RE = /^whale-tc-\d{15}-\d+-[0-9a-f]{8}\.lease\.json$/
+const WAITER_NAME_RE = /^whale-tc-\d{15}-\d+-[0-9a-f]{8}\.wait\.json$/
+const TMP_NAME_RE = /^whale-tc-\d{15}-\d+-[0-9a-f]{8}\.(?:lease|wait)\.json\.[0-9a-f]{8}\.tmp$/
 const MIN_RECYCLED_PID_CEILING_MS = 30 * 60_000
 const MIN_UNVERIFIED_ORPHAN_CHILD_CEILING_MS = 2 * 60 * 60_000
 const CHILD_PID_PERSIST_RETRY_DELAYS_MS = [25, 75, 150]
@@ -38,7 +38,7 @@ function resolveUserLeaseKey() {
   return raw.replace(/[^a-zA-Z0-9._-]/g, '_') || 'default'
 }
 
-export const DEFAULT_LEASE_DIR = join(tmpdir(), `orca-typecheck-leases-${resolveUserLeaseKey()}`)
+export const DEFAULT_LEASE_DIR = join(tmpdir(), `whale-typecheck-leases-${resolveUserLeaseKey()}`)
 
 export function isTransientLockError(error) {
   const code = error?.code

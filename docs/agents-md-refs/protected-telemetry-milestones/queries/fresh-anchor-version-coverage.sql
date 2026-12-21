@@ -4,7 +4,7 @@ WITH
     FROM events
     WHERE event IN ('first_agent_interaction', 'meaningful_activity_day')
       AND timestamp >= toDateTime('2026-11-08 00:00:00')
-      AND properties.install_id IS NOT NULL AND properties.orca_channel IS NOT NULL
+      AND properties.install_id IS NOT NULL AND properties.whale_channel IS NOT NULL
   ),
   anchors AS (
     SELECT
@@ -17,7 +17,7 @@ WITH
     WHERE event = 'onboarding_started'
       AND properties.cohort = 'fresh_install'
       AND timestamp >= toDateTime('2026-10-09 00:00:00')
-      AND properties.install_id IS NOT NULL AND properties.orca_channel IS NOT NULL
+      AND properties.install_id IS NOT NULL AND properties.whale_channel IS NOT NULL
     GROUP BY uid
   )
 SELECT

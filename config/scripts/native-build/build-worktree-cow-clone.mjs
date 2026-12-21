@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { runProcessSync } from '@orca/process-host'
+import { runProcessSync } from '@whale/process-host'
 import { linuxNativeToolchainImage } from './linux/build-wayland-clipboard.mjs'
 import glibcVerification from './linux/verify-linux-glibc-floor.cjs'
 import { MACOS_DEPLOYMENT_TARGET } from './posix/build-provider-exec.mjs'
@@ -125,11 +125,11 @@ export function buildWorktreeCowClone(
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (process.argv.includes('--desktop-linux')) {
     buildWorktreeCowClone(
-      resolve('native/worktree-cow-clone/.build', process.arch, 'orca-worktree-cow-clone'),
+      resolve('native/worktree-cow-clone/.build', process.arch, 'whale-worktree-cow-clone'),
       process.arch,
       { glibcFloor: 'desktop' }
     )
   } else {
-    buildWorktreeCowClone(resolve('native/worktree-cow-clone/.build', 'orca-worktree-cow-clone'))
+    buildWorktreeCowClone(resolve('native/worktree-cow-clone/.build', 'whale-worktree-cow-clone'))
   }
 }

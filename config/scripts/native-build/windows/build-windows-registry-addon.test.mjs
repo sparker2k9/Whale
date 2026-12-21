@@ -16,7 +16,7 @@ afterEach(() => {
 function preparedRoot() {
   const root = mkdtempSync(join(tmpdir(), 'windows-registry-reuse-'))
   roots.push(root)
-  const prepared = join(root, 'native/windows-registry/build/Release/orca_windows_registry.node')
+  const prepared = join(root, 'native/windows-registry/build/Release/whale_windows_registry.node')
   const header = Buffer.alloc(0x48)
   header.write('MZ', 0, 'latin1')
   header.writeUInt32LE(0x40, 0x3c)

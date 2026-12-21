@@ -1,4 +1,4 @@
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, realpathSync, rmSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
@@ -12,7 +12,7 @@ const reporters = process.argv.slice(2)
 if (reporters.some((argument) => !argument.startsWith('--reporter='))) {
   throw new Error('Only additional Vitest reporters are accepted')
 }
-const scratch = realpathSync(mkdtempSync(join(tmpdir(), 'orca-mobile-tests-')))
+const scratch = realpathSync(mkdtempSync(join(tmpdir(), 'whale-mobile-tests-')))
 const abort = new AbortController()
 const closed = new Set()
 let signalExitCode
@@ -81,8 +81,8 @@ async function runRole(role, program, runtimeArgs) {
         TMPDIR: owned,
         TMP: owned,
         TEMP: owned,
-        ORCA_BACKGROUND_LAUNCH: '1',
-        ORCA_MOBILE_CI_CACHE_DIR: join(owned, 'cache')
+        WHALE_BACKGROUND_LAUNCH: '1',
+        WHALE_MOBILE_CI_CACHE_DIR: join(owned, 'cache')
       },
       stdio: 'inherit',
       timeoutMs: null,

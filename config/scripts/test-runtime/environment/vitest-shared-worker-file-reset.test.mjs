@@ -1,4 +1,4 @@
-// @orca-isolated-worker
+// @whale-isolated-worker
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const MODULE_PATH = './vitest-shared-worker-file-reset.mjs'
@@ -66,7 +66,7 @@ describe('vitest-shared-worker-file-reset', () => {
     globalThis.setInterval = originalTimers.setInterval
     globalThis.clearTimeout = originalTimers.clearTimeout
     globalThis.clearInterval = originalTimers.clearInterval
-    delete globalThis.__orcaTestLateGlobal
+    delete globalThis.__whaleTestLateGlobal
   })
 
   async function runSetupFile() {
@@ -76,7 +76,7 @@ describe('vitest-shared-worker-file-reset', () => {
 
   it('invalidates evaluated modules when dropping a late global between files', async () => {
     const setupModule = makeNode({ evaluated: true, exports: { readiness: true } })
-    const mocker = createFakeMocker([['/app/orcad-readiness.ts', setupModule]])
+    const mocker = createFakeMocker([['/app/whaled-readiness.ts', setupModule]])
     globalThis.__vitest_mocker__ = mocker
 
     // First file initializes per-worker state and records baseline globalKeys and setupModuleIds.
@@ -98,12 +98,12 @@ describe('vitest-shared-worker-file-reset', () => {
     mocker.evaluatedModules.idToModuleMap.set('/node_modules/vitest/dist/chunk.js', vitestInternal)
 
     // Simulate a late import installing a configurable global between files.
-    globalThis.__orcaTestLateGlobal = 'leaked'
+    globalThis.__whaleTestLateGlobal = 'leaked'
 
     // Next file's setup should drop the global and invalidate evaluated app modules.
     await runSetupFile()
 
-    expect('__orcaTestLateGlobal' in globalThis).toBe(false)
+    expect('__whaleTestLateGlobal' in globalThis).toBe(false)
     expect(cachedModule.evaluated).toBe(false)
     expect(cachedModule.promise).toBeUndefined()
     expect(cachedModule.exports).toBeUndefined()
@@ -128,7 +128,7 @@ describe('vitest-shared-worker-file-reset', () => {
 
     const owner = makeNode({ evaluated: true, exports: { owner: true } })
     mocker.evaluatedModules.idToModuleMap.set('/app/non-configurable-owner.ts', owner)
-    Object.defineProperty(globalThis, '__orcaTestNonConfigurableGlobal', {
+    Object.defineProperty(globalThis, '__whaleTestNonConfigurableGlobal', {
       value: 'fixed',
       configurable: false
     })
@@ -138,7 +138,7 @@ describe('vitest-shared-worker-file-reset', () => {
     expect(owner.evaluated).toBe(true)
 
     await runSetupFile()
-    expect(globalThis.__orcaTestNonConfigurableGlobal).toBe('fixed')
+    expect(globalThis.__whaleTestNonConfigurableGlobal).toBe('fixed')
     expect(owner.evaluated).toBe(true)
     expect(owner.exports).toEqual({ owner: true })
     expect(owner.importers.size).toBe(1)

@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import * as processHost from '@orca/process-host'
+import * as processHost from '@whale/process-host'
 import { readGitBaselineSources } from './git-baseline-sources.mjs'
 
 const roots = []
@@ -17,7 +17,7 @@ afterEach(() => {
 })
 
 function fixture() {
-  const root = mkdtempSync(join(tmpdir(), 'orca-git-baseline-sources-'))
+  const root = mkdtempSync(join(tmpdir(), 'whale-git-baseline-sources-'))
   roots.push(root)
   vi.stubEnv('GIT_CONFIG_GLOBAL', join(root, 'no-global-config'))
   vi.stubEnv('GIT_CONFIG_NOSYSTEM', '1')

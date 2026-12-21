@@ -104,7 +104,7 @@ export function annotateJavascriptParityFiles(root, files) {
       content = JSON.stringify(
         normalizeManifestSourcePaths(JSON.parse(content), normalizeReferences)
       )
-    } else if (file.path === 'renderer/.orca-web-client-files.json') {
+    } else if (file.path === 'renderer/.whale-web-client-files.json') {
       const members = JSON.parse(content)
       assert(Array.isArray(members) && members.every((member) => typeof member === 'string'))
       // Asset aliases can change the order of this file inventory after hash normalization.

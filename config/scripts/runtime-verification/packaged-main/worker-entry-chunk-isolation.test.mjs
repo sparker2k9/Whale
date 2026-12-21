@@ -26,7 +26,7 @@ afterEach(() => {
 })
 
 function makeTempOutMain() {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-worker-chunk-isolation-'))
+  const dir = mkdtempSync(join(tmpdir(), 'whale-worker-chunk-isolation-'))
   tempDirs.push(dir)
   mkdirSync(join(dir, 'chunks'), { recursive: true })
   return dir
@@ -229,7 +229,7 @@ describe('main-build worker and plain-Node entry isolation', () => {
       join(dir, 'cli.js'),
       `
       const child = { ...process.env }
-      delete child.ORCA_PANE_KEY
+      delete child.WHALE_PANE_KEY
       process.env.UNRELATED = "value"
       process.on("exit", () => delete process.env.UNRELATED)
     `
@@ -239,25 +239,25 @@ describe('main-build worker and plain-Node entry isolation', () => {
 
   it.each([
     ['delete process.env.GLIBC_TUNABLES', /CLI_ENV_MUTATED cli GLIBC_TUNABLES/],
-    ['process.env.ORCA_PANE_KEY ??= "oops"', /CLI_ENV_MUTATED cli ORCA_PANE_KEY/],
+    ['process.env.WHALE_PANE_KEY ??= "oops"', /CLI_ENV_MUTATED cli WHALE_PANE_KEY/],
     [
-      'if (process.env.GLIBC_TUNABLES && !process.env.ORCA_HOST_MALLOC_TUNABLES) delete process.env.GLIBC_TUNABLES',
+      'if (process.env.GLIBC_TUNABLES && !process.env.WHALE_HOST_MALLOC_TUNABLES) delete process.env.GLIBC_TUNABLES',
       /CLI_ENV_MUTATED cli GLIBC_TUNABLES/
     ],
     [
-      'if (process.env.ORCA_PANE_KEY) process.env.ORCA_PANE_KEY = process.env.ORCA_PANE_KEY',
-      /CLI_ENV_MUTATED cli ORCA_PANE_KEY/
+      'if (process.env.WHALE_PANE_KEY) process.env.WHALE_PANE_KEY = process.env.WHALE_PANE_KEY',
+      /CLI_ENV_MUTATED cli WHALE_PANE_KEY/
     ],
     [
-      `const descriptor = Object.getOwnPropertyDescriptor(process.env, 'ORCA_PANE_KEY')
-      if (descriptor) Object.defineProperty(process.env, 'ORCA_PANE_KEY', descriptor)`,
-      /CLI_ENV_MUTATED cli ORCA_PANE_KEY/
+      `const descriptor = Object.getOwnPropertyDescriptor(process.env, 'WHALE_PANE_KEY')
+      if (descriptor) Object.defineProperty(process.env, 'WHALE_PANE_KEY', descriptor)`,
+      /CLI_ENV_MUTATED cli WHALE_PANE_KEY/
     ],
     [
       `process.once('beforeExit', () => setImmediate(() => {
-        process.once('exit', () => delete process.env.ORCA_PANE_KEY)
+        process.once('exit', () => delete process.env.WHALE_PANE_KEY)
       }))`,
-      /CLI_ENV_MUTATED cli ORCA_PANE_KEY/
+      /CLI_ENV_MUTATED cli WHALE_PANE_KEY/
     ],
     ['process.exit(0)', /CLI_ENV_FORCED_EXIT cli 0/],
     ['process.exitCode = 7', /exit 7/],
@@ -282,13 +282,13 @@ describe('main-build worker and plain-Node entry isolation', () => {
       `
       exports.createNodeServiceEnvironment = async () => {
         await new Promise(resolve => setImmediate(resolve))
-        delete process.env.ORCA_PANE_KEY
+        delete process.env.WHALE_PANE_KEY
       }
     `
     )
     await expect(
       smokeLoadCliEntriesPreserveEnv(dir, [name], { timeoutMs: 10_000, killGraceMs: 1_000 })
-    ).rejects.toThrow(/CLI_ENV_MUTATED backend\/node-service-environment ORCA_PANE_KEY/)
+    ).rejects.toThrow(/CLI_ENV_MUTATED backend\/node-service-environment WHALE_PANE_KEY/)
   })
 
   it('checks each CLI entry with a fresh module cache', async () => {
@@ -296,14 +296,14 @@ describe('main-build worker and plain-Node entry isolation', () => {
     writeFileSync(join(dir, 'first.js'), 'globalThis.initialized = true')
     writeFileSync(
       join(dir, 'second.js'),
-      'if (!globalThis.initialized) delete process.env.ORCA_PANE_KEY'
+      'if (!globalThis.initialized) delete process.env.WHALE_PANE_KEY'
     )
     await expect(
       smokeLoadCliEntriesPreserveEnv(dir, ['first', 'second'], {
         timeoutMs: 10_000,
         killGraceMs: 1_000
       })
-    ).rejects.toThrow(/CLI_ENV_MUTATED second ORCA_PANE_KEY/)
+    ).rejects.toThrow(/CLI_ENV_MUTATED second WHALE_PANE_KEY/)
   })
 
   it('verifies every guarded entry in built out/main when present on disk', () => {

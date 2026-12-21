@@ -18,9 +18,9 @@ import {
 } from './dev-cli-terminal-wrapper.mjs'
 
 const projectDir = path.resolve(import.meta.dirname, '../../../..')
-const nodeExecutable = process.env.ORCA_TEST_NODE_EXECUTABLE ?? process.execPath
+const nodeExecutable = process.env.WHALE_TEST_NODE_EXECUTABLE ?? process.execPath
 const launcherFiles = [
-  'config/scripts/development/launch/orca-dev.mjs',
+  'config/scripts/development/launch/whale-dev.mjs',
   'config/scripts/development/launch/dev-cli-terminal-wrapper.mjs',
   'config/scripts/development/instance-isolation/dev-instance-isolation.mjs'
 ]
@@ -34,11 +34,11 @@ function createFakeCheckout(root, name) {
   mkdirSync(path.join(dir, 'out', 'cli'), { recursive: true })
   writeFileSync(
     path.join(dir, 'out', 'cli', 'index.js'),
-    'process.stdout.write(JSON.stringify({ argv: process.argv.slice(2), userData: process.env.ORCA_USER_DATA_PATH, appExecutable: process.env.ORCA_APP_EXECUTABLE }))'
+    'process.stdout.write(JSON.stringify({ argv: process.argv.slice(2), userData: process.env.WHALE_USER_DATA_PATH, appExecutable: process.env.WHALE_APP_EXECUTABLE }))'
   )
   return {
     dir,
-    launcher: path.join(dir, 'config/scripts/development/launch/orca-dev.mjs')
+    launcher: path.join(dir, 'config/scripts/development/launch/whale-dev.mjs')
   }
 }
 
@@ -63,7 +63,7 @@ describe('dev-cli-terminal-wrapper quoting and shim ownership', { timeout: 60_00
   let checkoutB
 
   beforeAll(() => {
-    root = realpathSync.native(mkdtempSync(path.join(tmpdir(), 'orca-dev-shim-guard-')))
+    root = realpathSync.native(mkdtempSync(path.join(tmpdir(), 'whale-dev-shim-guard-')))
     const homeRoot = path.join(root, 'home')
     mkdirSync(homeRoot, { recursive: true })
     homeEnv = baseProcessEnv(homeRoot)
@@ -115,7 +115,7 @@ describe('dev-cli-terminal-wrapper quoting and shim ownership', { timeout: 60_00
   it("keeps another checkout's profile shim bytes untouched on non-runtime commands and updates them only for runtime-starting commands", () => {
     const profileP = path.join(root, 'profile-p')
     const shimNames =
-      process.platform === 'win32' ? ['orca.cmd', 'orca-dev.cmd'] : ['orca', 'orca-dev']
+      process.platform === 'win32' ? ['whale.cmd', 'whale-dev.cmd'] : ['whale', 'whale-dev']
 
     prepareDevCliTerminalWrappers({
       repoRoot: checkoutA.dir,
@@ -139,8 +139,8 @@ describe('dev-cli-terminal-wrapper quoting and shim ownership', { timeout: 60_00
       const run = spawnSync(nodeExecutable, [checkoutB.launcher, ...args], {
         env: {
           ...homeEnv,
-          ORCA_DEV_USER_DATA_PATH: profileP,
-          ORCA_APP_EXECUTABLE: path.join(checkoutB.dir, 'Electron')
+          WHALE_DEV_USER_DATA_PATH: profileP,
+          WHALE_APP_EXECUTABLE: path.join(checkoutB.dir, 'Electron')
         },
         encoding: 'utf8'
       })
@@ -164,8 +164,8 @@ describe('dev-cli-terminal-wrapper quoting and shim ownership', { timeout: 60_00
       {
         env: {
           ...homeEnv,
-          ORCA_DEV_USER_DATA_PATH: profileP,
-          ORCA_APP_EXECUTABLE: path.join(checkoutB.dir, 'Electron')
+          WHALE_DEV_USER_DATA_PATH: profileP,
+          WHALE_APP_EXECUTABLE: path.join(checkoutB.dir, 'Electron')
         },
         encoding: 'utf8'
       }
@@ -194,7 +194,7 @@ describe('dev-cli-terminal-wrapper quoting and shim ownership', { timeout: 60_00
       mkdirSync(path.join(trickyCheckout, 'out', 'cli'), { recursive: true })
       writeFileSync(
         path.join(trickyCheckout, 'out', 'cli', 'index.js'),
-        'process.stdout.write(JSON.stringify({ argv: process.argv.slice(2), userData: process.env.ORCA_USER_DATA_PATH, appExecutable: process.env.ORCA_APP_EXECUTABLE }))'
+        'process.stdout.write(JSON.stringify({ argv: process.argv.slice(2), userData: process.env.WHALE_USER_DATA_PATH, appExecutable: process.env.WHALE_APP_EXECUTABLE }))'
       )
 
       const { userDataBinDir } = prepareDevCliTerminalWrappers({
@@ -205,7 +205,7 @@ describe('dev-cli-terminal-wrapper quoting and shim ownership', { timeout: 60_00
 
       const result = spawnSync(
         'bash',
-        [path.join(userDataBinDir, 'orca-dev'), 'status', '--json'],
+        [path.join(userDataBinDir, 'whale-dev'), 'status', '--json'],
         {
           env: {
             PATH: `${path.dirname(nodeExecutable)}${path.delimiter}${process.env.PATH ?? '/usr/bin:/bin'}`,
@@ -227,14 +227,14 @@ describe('dev-cli-terminal-wrapper quoting and shim ownership', { timeout: 60_00
 
   it('escapes control characters in the in-session stderr notice', () => {
     const profileP = path.join(root, 'notice-profile')
-    const rawCliCommand = `/tmp/fake\x1b[31m\n\r\x9b2J/orca`
+    const rawCliCommand = `/tmp/fake\x1b[31m\n\r\x9b2J/whale`
     const run = spawnSync(nodeExecutable, [checkoutA.launcher, 'status'], {
       env: {
         ...homeEnv,
-        ORCA_CLI_COMMAND: rawCliCommand,
-        ORCA_USER_DATA_PATH: path.join(root, 'real-profile'),
-        ORCA_DEV_USER_DATA_PATH: profileP,
-        ORCA_APP_EXECUTABLE: path.join(checkoutA.dir, 'Electron')
+        WHALE_CLI_COMMAND: rawCliCommand,
+        WHALE_USER_DATA_PATH: path.join(root, 'real-profile'),
+        WHALE_DEV_USER_DATA_PATH: profileP,
+        WHALE_APP_EXECUTABLE: path.join(checkoutA.dir, 'Electron')
       },
       encoding: 'utf8'
     })

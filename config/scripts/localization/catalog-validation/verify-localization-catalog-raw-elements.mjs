@@ -117,7 +117,7 @@ function recordVariableTranslatorAliases(ts, node, state) {
   }
 }
 
-function isTranslatorCallExpression(ts, call, translatorNames) {
+function isTranslatWhalellExpression(ts, call, translatorNames) {
   const callee = unwrapExpression(ts, call.expression)
   if (ts.isIdentifier(callee)) {
     return translatorNames.has(callee.text)
@@ -136,7 +136,7 @@ function finalizeRawElementGuard(
     return
   }
   for (const { node, context } of pendingSinkCalls) {
-    if (!isTranslatorCallExpression(ts, node, guardState.translatorNames)) {
+    if (!isTranslatWhalellExpression(ts, node, guardState.translatorNames)) {
       continue
     }
     const position = sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile))

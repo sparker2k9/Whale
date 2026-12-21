@@ -17,7 +17,7 @@ const { mkdtempSync, rmSync } = process.getBuiltinModule('node:fs')
 let userData: string | undefined
 
 function userDataPath(): string {
-  return (userData ??= mkdtempSync(join(tmpdir(), 'orca-vitest-userdata-')))
+  return (userData ??= mkdtempSync(join(tmpdir(), 'whale-vitest-userdata-')))
 }
 
 afterAll(() => {

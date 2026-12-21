@@ -2,7 +2,7 @@ SELECT
   event,
   min(timestamp) AS first_seen_utc,
   argMin(toString(properties.app_version), timestamp) AS first_seen_version,
-  argMin(toString(properties.orca_channel), timestamp) AS first_seen_channel,
+  argMin(toString(properties.whale_channel), timestamp) AS first_seen_channel,
   uniq(toString(properties.app_version)) AS versions,
   count() AS events,
   uniq(distinct_id) AS installs,
@@ -17,5 +17,5 @@ SELECT
 FROM events
 WHERE event IN ('first_agent_interaction', 'meaningful_activity_day')
   AND timestamp >= toDateTime('2026-11-08 00:00:00')
-  AND properties.install_id IS NOT NULL AND properties.orca_channel IS NOT NULL
+  AND properties.install_id IS NOT NULL AND properties.whale_channel IS NOT NULL
 GROUP BY event

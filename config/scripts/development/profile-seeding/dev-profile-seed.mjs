@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Seeds an empty dev profile with a slim copy of another Orca profile's durable configuration.
+// Seeds an empty dev profile with a slim copy of another Whale profile's durable configuration.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import {
@@ -35,15 +35,15 @@ export const SEEDED_PROFILE_STATE_DOMAINS = [
   'deletedSshConfigAliases',
   'removedSshTargetTombstones'
 ]
-// Orca account session (encrypted with the app's safeStorage key).
+// Whale account session (encrypted with the app's safeStorage key).
 const SEEDED_PROFILE_FILES = ['account-session.json.enc']
 // Why Local State: on Windows it holds the DPAPI-wrapped key that decrypts safeStorage secrets.
 const SEEDED_ROOT_FILES = ['Local State']
-const PROFILE_INDEX_FILE = 'orca-profile-index.json'
-const LEGACY_DATA_FILE = 'orca-data.json'
+const PROFILE_INDEX_FILE = 'whale-profile-index.json'
+const LEGACY_DATA_FILE = 'whale-data.json'
 const PROFILE_STATE_DATABASE_FILE = 'profile-state.db'
 const PROFILE_ID_PATTERN = /^[A-Za-z0-9._-]+$/
-export const SEED_RECEIPT_FILE = 'orca-dev-seed.json'
+export const SEED_RECEIPT_FILE = 'whale-dev-seed.json'
 
 export function profileHasState(userDataPath) {
   return (
@@ -53,18 +53,18 @@ export function profileHasState(userDataPath) {
   )
 }
 
-/** Prefer orca-dev: dev builds share its safeStorage key, so its account session stays decryptable. */
+/** Prefer whale-dev: dev builds share its safeStorage key, so its account session stays decryptable. */
 export function getDefaultSeedSource(env = process.env, platform = process.platform) {
   const devProfile = getSharedDevUserDataPath(env, platform)
   if (profileHasState(devProfile)) {
     return devProfile
   }
-  return path.join(getAppDataDir(env, platform), 'orca')
+  return path.join(getAppDataDir(env, platform), 'whale')
 }
 
 async function readProfileStateDatabaseDomains(databasePath) {
   const { DatabaseSync } = await import('node:sqlite')
-  // Why readOnly: the source may belong to a running Orca; a reader never writes its pages.
+  // Why readOnly: the source may belong to a running Whale; a reader never writes its pages.
   const db = new DatabaseSync(databasePath, { readOnly: true })
   try {
     const domains = {}
@@ -122,7 +122,7 @@ function isInside(parent, child) {
 // Seed legacy JSON for first-launch SQLite migration; never copy live databases or write to sourceDir.
 export async function seedDevProfile({ sourceDir, targetDir, report = console.error }) {
   if (!profileHasState(sourceDir)) {
-    throw new Error(`Seed source has no Orca profile state: ${sourceDir}`)
+    throw new Error(`Seed source has no Whale profile state: ${sourceDir}`)
   }
   if (isInside(sourceDir, targetDir) || isInside(targetDir, sourceDir)) {
     throw new Error('Seed source and target must be separate directories')
@@ -153,7 +153,7 @@ export async function seedDevProfile({ sourceDir, targetDir, report = console.er
     }
     writePrivateJson(path.join(targetDir, PROFILE_INDEX_FILE), index)
   } else {
-    // Pre-profile layout: Orca migrates a root orca-data.json itself.
+    // Pre-profile layout: Whale migrates a root whale-data.json itself.
     const domains = JSON.parse(readFileSync(path.join(sourceDir, LEGACY_DATA_FILE), 'utf8'))
     writePrivateJson(path.join(targetDir, LEGACY_DATA_FILE), pickSeededDomains(domains))
   }
@@ -167,7 +167,7 @@ export async function seedDevProfile({ sourceDir, targetDir, report = console.er
     profiles: seededProfiles
   })
   report(
-    `[orca-dev] Seeded ${targetDir} from ${sourceDir} (${seededProfiles.length || 'legacy'} profile(s))`
+    `[whale-dev] Seeded ${targetDir} from ${sourceDir} (${seededProfiles.length || 'legacy'} profile(s))`
   )
 }
 
@@ -212,8 +212,8 @@ async function main() {
       [
         'Usage: pnpm dev:seed-profile [--from=<profile dir>] [--to=<profile dir>] [--reset]',
         '',
-        'Copies projects, workspaces, settings, SSH targets, and the Orca account session into an empty',
-        "dev profile. Default --from: orca-dev, else the installed app's profile. Default --to: this",
+        'Copies projects, workspaces, settings, SSH targets, and the Whale account session into an empty',
+        "dev profile. Default --from: whale-dev, else the installed app's profile. Default --to: this",
         "worktree's `pnpm dev` profile. --reset first deletes an existing per-worktree profile."
       ].join('\n')
     )
@@ -222,7 +222,7 @@ async function main() {
   const repoRoot = path.resolve(import.meta.dirname, '../../../..')
   const targetDir = path.resolve(
     options.to ??
-      resolveDevProfile({ repoRoot, instanceKey: process.env.ORCA_DEV_INSTANCE_KEY }).userDataPath
+      resolveDevProfile({ repoRoot, instanceKey: process.env.WHALE_DEV_INSTANCE_KEY }).userDataPath
   )
   const sourceDir = path.resolve(options.from ?? getDefaultSeedSource())
   if (options.reset && existsSync(targetDir)) {
@@ -234,7 +234,7 @@ async function main() {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) {
   main().catch((error) => {
-    console.error(`[orca-dev] ${error.message}`)
+    console.error(`[whale-dev] ${error.message}`)
     process.exitCode = 1
   })
 }

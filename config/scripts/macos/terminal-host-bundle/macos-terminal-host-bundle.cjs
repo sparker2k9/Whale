@@ -1,4 +1,4 @@
-// The signed `com.stablyai.orca` helper that runs the terminal daemon on the pinned Node.
+// The signed `com.sparker2k9.whale` helper that runs the terminal daemon on the pinned Node.
 const { spawnSync } = require('node:child_process')
 const {
   chmodSync,
@@ -19,8 +19,8 @@ const {
   giveMacExecutableUniqueUuid
 } = require('../../desktop-distribution/macos/macos-executable-uuid.cjs')
 
-const MAC_TERMINAL_HOST_NAME = 'Orca Agents'
-const MAC_TERMINAL_HOST_EXECUTABLE = 'Orca Agents'
+const MAC_TERMINAL_HOST_NAME = 'Whale Agents'
+const MAC_TERMINAL_HOST_EXECUTABLE = 'Whale Agents'
 const macTerminalHostSignIgnore = [`/Contents/Helpers/${MAC_TERMINAL_HOST_NAME}\\.app(/|$)`]
 const NODE_PTY_FILES = [
   'package.json',
@@ -28,7 +28,7 @@ const NODE_PTY_FILES = [
   join('build', 'Release', 'pty.node'),
   join('build', 'Release', 'spawn-helper')
 ]
-// A helper that claimed any of these could take `orca:` links or documents from Orca.app.
+// A helper that claimed any of these could take `whale:` links or documents from Whale.app.
 const FORBIDDEN_INFO_KEYS = [
   'CFBundleURLTypes',
   'CFBundleDocumentTypes',
@@ -70,7 +70,7 @@ function macTerminalHostPaths(appPath) {
     daemon,
     entry: join(daemon, 'out', 'main', 'daemon-entry.js'),
     outPackageJson: join(daemon, 'out', 'package.json'),
-    terminalHostBin: join(daemon, 'bin', 'orca-terminal-host'),
+    terminalHostBin: join(daemon, 'bin', 'whale-terminal-host'),
     nodePty: join(daemon, 'node_modules', 'node-pty'),
     ptyNode: join(ptyRelease, 'pty.node'),
     spawnHelper: join(ptyRelease, 'spawn-helper')
@@ -229,7 +229,7 @@ function buildMacTerminalHostInfo({ appInfo, usageDescriptions, minimumOs }) {
     CFBundlePackageType: 'APPL',
     CFBundleInfoDictionaryVersion: '6.0',
     CFBundleIconFile: 'icon.icns',
-    // Lower than the app's so LaunchServices ranks the helper below Orca.app among duplicates.
+    // Lower than the app's so LaunchServices ranks the helper below Whale.app among duplicates.
     CFBundleVersion: '0',
     CFBundleShortVersionString: appInfo.CFBundleShortVersionString,
     LSMinimumSystemVersion: minimumOs,
@@ -299,7 +299,7 @@ function assembleMacTerminalHost({ appPath, nodeExecutable, iconPath, info }) {
   const resourcesDir = join(appPath, 'Contents', 'Resources')
   const daemonOut = join(resourcesDir, 'app.asar.unpacked', 'out')
   const nodePty = join(resourcesDir, 'node_modules', 'node-pty')
-  const sourceTerminalHostBin = join(resourcesDir, 'bin', 'orca-terminal-host')
+  const sourceTerminalHostBin = join(resourcesDir, 'bin', 'whale-terminal-host')
   for (const required of [
     join(daemonOut, 'main', 'daemon-entry.js'),
     nodePty,
@@ -361,7 +361,7 @@ async function loadNodeRuntimePin() {
 async function pinnedDarwinNode(arch) {
   const { ensurePinnedNodeExecutable } = await import(
     pathToFileURL(
-      resolve(__dirname, '../../orcad-distribution/prebuilds/pinned-node-downloads.mjs')
+      resolve(__dirname, '../../whaled-distribution/prebuilds/pinned-node-downloads.mjs')
     ).href
   )
   return ensurePinnedNodeExecutable({ target: `darwin-${arch}` })
@@ -436,7 +436,7 @@ async function verifyMacTerminalHost({ appPath, arch, usageDescriptions, expecte
     problems.push('spawn-helper is not executable')
   }
   if (problems.length === 0 && (statSync(paths.terminalHostBin).mode & 0o111) === 0) {
-    problems.push('orca-terminal-host is not executable')
+    problems.push('whale-terminal-host is not executable')
   }
   if (problems.length > 0) {
     throw new Error(`[macos-terminal-host] ${problems.join('; ')}`)

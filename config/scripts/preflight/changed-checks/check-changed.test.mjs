@@ -10,8 +10,8 @@ import {
 } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
-import { runProcess } from '@orca/process-host'
-import { buildWindowsCmdShimCommandLine } from '@orca/process-host/windows-command-line'
+import { runProcess } from '@whale/process-host'
+import { buildWindowsCmdShimCommandLine } from '@whale/process-host/windows-command-line'
 import { afterEach, beforeEach, expect, it } from 'vitest'
 import { buildTasks, chunkMobileTestFiles, runTask } from './check-changed.mjs'
 import { runMobileTests, unreportedMobileTests } from './check-changed-mobile-tests.mjs'
@@ -34,7 +34,7 @@ function write(file, source = '') {
 function context() {
   return {
     root,
-    env: { ...process.env, ORCA_BACKGROUND_LAUNCH: '1' },
+    env: { ...process.env, WHALE_BACKGROUND_LAUNCH: '1' },
     runProcess,
     stepTimeoutMs: 10_000
   }
@@ -62,7 +62,7 @@ function writeMobileReporter() {
 }
 
 beforeEach(() => {
-  root = mkdtempSync(path.join(tmpdir(), 'orca-changed-test-'))
+  root = mkdtempSync(path.join(tmpdir(), 'whale-changed-test-'))
 })
 
 afterEach(() => rmSync(root, { recursive: true, force: true }))
@@ -156,9 +156,9 @@ it('selects the check-changed suite when only the mobile test helper changes', (
 
 it('compares Windows report paths across different separators and drive/path casing', () => {
   const missing = unreportedMobileTests(
-    'C:\\Dev\\Orca\\mobile',
+    'C:\\Dev\\Whale\\mobile',
     [mobileTest, 'src/dropped.test.ts'],
-    { testResults: [{ name: 'c:/dev/ORCA/mobile/SRC/device-key-proof.test.ts' }] },
+    { testResults: [{ name: 'c:/dev/WHALE/mobile/SRC/device-key-proof.test.ts' }] },
     'win32'
   )
   expect(missing).toEqual(['src/dropped.test.ts'])
@@ -173,7 +173,7 @@ it('keeps Windows chunks under the escaped cmd.exe limit without dropping paths'
   const chunks = chunkMobileTestFiles(files, 'win32')
   expect(chunks.flat()).toEqual(files)
   const command = 'C:\\Users\\Build Agent (CI)\\AppData\\Roaming\\npm\\pnpm.cmd'
-  const report = 'C:\\Users\\Build Agent (CI)\\AppData\\Local\\Temp\\orca-mobile\\results.json'
+  const report = 'C:\\Users\\Build Agent (CI)\\AppData\\Local\\Temp\\whale-mobile\\results.json'
   for (const chunk of chunks) {
     const line = buildWindowsCmdShimCommandLine(command, [
       '--dir',

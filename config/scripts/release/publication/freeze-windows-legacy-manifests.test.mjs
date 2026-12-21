@@ -65,21 +65,21 @@ describe('freeze-windows-legacy-manifests', () => {
     const bridgeTag = 'v1.4.310'
     const x64 = makeManifest({
       version: '1.4.310',
-      installerName: 'orca-windows-setup.exe',
+      installerName: 'whale-windows-setup.exe',
       daemonProtocolVersion: 65,
       eol: '\r\n'
     })
     const frozen = freezeWindowsLegacyManifest(x64.text, {
       bridgeTag,
-      expectedInstaller: 'orca-windows-setup.exe'
+      expectedInstaller: 'whale-windows-setup.exe'
     })
     const expectedUrl = buildFrozenWindowsInstallerUrl({
       bridgeTag,
-      installerName: 'orca-windows-setup.exe'
+      installerName: 'whale-windows-setup.exe'
     })
 
     expect(expectedUrl).toBe(
-      'https://github.com/stablyai/orca/releases/download/v1.4.310/orca-windows-setup.exe'
+      'https://github.com/sparker2k9/Whale/releases/download/v1.4.310/whale-windows-setup.exe'
     )
     expect(frozen.includes('\r\n')).toBe(true)
 
@@ -93,14 +93,14 @@ describe('freeze-windows-legacy-manifests', () => {
     expect(readManifestDaemonProtocolVersion(parsed)).toBe(65)
 
     // electron-updater resolves file URLs with new URL(file.url, baseUrl); absolute URL overrides base tag.
-    const newerFeedBase = new URL('https://github.com/stablyai/orca/releases/download/v1.4.320/')
+    const newerFeedBase = new URL('https://github.com/sparker2k9/Whale/releases/download/v1.4.320/')
     expect(new URL(parsed.files[0].url, newerFeedBase).href).toBe(expectedUrl)
-    expect(extractManifestAssetNames(frozen)).toEqual(['orca-windows-setup.exe'])
+    expect(extractManifestAssetNames(frozen)).toEqual(['whale-windows-setup.exe'])
 
     expect(
       validateFrozenWindowsLegacyManifest(frozen, {
         bridgeTag,
-        expectedInstaller: 'orca-windows-setup.exe'
+        expectedInstaller: 'whale-windows-setup.exe'
       })
     ).toEqual({
       version: '1.4.310',
@@ -114,7 +114,7 @@ describe('freeze-windows-legacy-manifests', () => {
     expect(
       freezeWindowsLegacyManifest(frozen, {
         bridgeTag,
-        expectedInstaller: 'orca-windows-setup.exe'
+        expectedInstaller: 'whale-windows-setup.exe'
       })
     ).toBe(frozen)
   })
@@ -122,25 +122,25 @@ describe('freeze-windows-legacy-manifests', () => {
   it('rejects freezing an older carried-forward ARM64 manifest onto a newer bridge tag', () => {
     const carriedArm64 = makeManifest({
       version: '1.4.304',
-      installerName: 'orca-windows-setup-arm64.exe'
+      installerName: 'whale-windows-setup-arm64.exe'
     })
     expect(() =>
       freezeWindowsLegacyManifest(carriedArm64.text, {
         bridgeTag: 'v1.4.310',
-        expectedInstaller: 'orca-windows-setup-arm64.exe'
+        expectedInstaller: 'whale-windows-setup-arm64.exe'
       })
     ).toThrow(/release_windows_arm64=true/)
   })
 
   it('freezes both latest.yml and latest-arm64.yml from a local dir and from GitHub', async () => {
-    rootDir = mkdtempSync(join(tmpdir(), 'orca-freeze-legacy-'))
+    rootDir = mkdtempSync(join(tmpdir(), 'whale-freeze-legacy-'))
     const fromDir = join(rootDir, 'in')
     const outLocalDir = join(rootDir, 'out-local')
     const outGhDir = join(rootDir, 'out-gh')
-    const x64 = makeManifest({ version: '1.4.310', installerName: 'orca-windows-setup.exe' })
+    const x64 = makeManifest({ version: '1.4.310', installerName: 'whale-windows-setup.exe' })
     const arm64 = makeManifest({
       version: '1.4.310',
-      installerName: 'orca-windows-setup-arm64.exe'
+      installerName: 'whale-windows-setup-arm64.exe'
     })
 
     mkdirSync(fromDir, { recursive: true })
@@ -155,19 +155,19 @@ describe('freeze-windows-legacy-manifests', () => {
     expect(
       validateFrozenWindowsLegacyManifest(readFileSync(join(outLocalDir, 'latest.yml'), 'utf8'), {
         bridgeTag: 'v1.4.310',
-        expectedInstaller: 'orca-windows-setup.exe'
+        expectedInstaller: 'whale-windows-setup.exe'
       }).url
-    ).toBe('https://github.com/stablyai/orca/releases/download/v1.4.310/orca-windows-setup.exe')
+    ).toBe('https://github.com/sparker2k9/Whale/releases/download/v1.4.310/whale-windows-setup.exe')
     expect(
       validateFrozenWindowsLegacyManifest(
         readFileSync(join(outLocalDir, 'latest-arm64.yml'), 'utf8'),
         {
           bridgeTag: 'v1.4.310',
-          expectedInstaller: 'orca-windows-setup-arm64.exe'
+          expectedInstaller: 'whale-windows-setup-arm64.exe'
         }
       ).url
     ).toBe(
-      'https://github.com/stablyai/orca/releases/download/v1.4.310/orca-windows-setup-arm64.exe'
+      'https://github.com/sparker2k9/Whale/releases/download/v1.4.310/whale-windows-setup-arm64.exe'
     )
 
     const fetchImpl = async (url) => {
@@ -178,11 +178,16 @@ describe('freeze-windows-legacy-manifests', () => {
             draft: false,
             assets: [
               { id: 1, name: 'latest.yml', size: 200, state: 'uploaded' },
-              { id: 2, name: 'orca-windows-setup.exe', size: 1000, state: 'uploaded' },
-              { id: 5, name: 'orca-windows-setup.exe.blockmap', size: 100, state: 'uploaded' },
+              { id: 2, name: 'whale-windows-setup.exe', size: 1000, state: 'uploaded' },
+              { id: 5, name: 'whale-windows-setup.exe.blockmap', size: 100, state: 'uploaded' },
               { id: 3, name: 'latest-arm64.yml', size: 200, state: 'uploaded' },
-              { id: 4, name: 'orca-windows-setup-arm64.exe', size: 1000, state: 'uploaded' },
-              { id: 6, name: 'orca-windows-setup-arm64.exe.blockmap', size: 100, state: 'uploaded' }
+              { id: 4, name: 'whale-windows-setup-arm64.exe', size: 1000, state: 'uploaded' },
+              {
+                id: 6,
+                name: 'whale-windows-setup-arm64.exe.blockmap',
+                size: 100,
+                state: 'uploaded'
+              }
             ]
           },
           { isJson: true }
@@ -223,30 +228,30 @@ describe('freeze-windows-legacy-manifests', () => {
               draft: false,
               assets: [
                 { id: 1, name: 'latest.yml', size: 200, state: 'uploaded' },
-                { id: 2, name: 'orca-windows-setup.exe', size: 1000, state: 'uploaded' },
+                { id: 2, name: 'whale-windows-setup.exe', size: 1000, state: 'uploaded' },
                 { id: 3, name: 'latest-arm64.yml', size: 200, state: 'uploaded' },
-                { id: 4, name: 'orca-windows-setup-arm64.exe', size: 1000, state: 'uploaded' }
+                { id: 4, name: 'whale-windows-setup-arm64.exe', size: 1000, state: 'uploaded' }
               ]
             },
             { isJson: true }
           )
       })
-    ).rejects.toThrow(/orca-windows-setup\.exe\.blockmap/)
+    ).rejects.toThrow(/whale-windows-setup\.exe\.blockmap/)
   })
 
   it('rejects non-canonical release repos and verifies the bridge client source ref', () => {
-    expect(CANONICAL_RELEASE_REPO).toBe('stablyai/orca')
+    expect(CANONICAL_RELEASE_REPO).toBe('sparker2k9/Whale')
     expect(() =>
       buildFrozenWindowsInstallerUrl({
-        repo: 'stablyai/orca-private',
+        repo: 'sparker2k9/Whale-private',
         bridgeTag: 'v1.4.310',
-        installerName: 'orca-windows-setup.exe'
+        installerName: 'whale-windows-setup.exe'
       })
-    ).toThrow(/stablyai\/orca/)
+    ).toThrow(/sparker2k9\/whale/)
 
     expect(() => assertBridgeClientRef(process.cwd())).not.toThrow()
 
-    rootDir = mkdtempSync(join(tmpdir(), 'orca-old-ref-'))
+    rootDir = mkdtempSync(join(tmpdir(), 'whale-old-ref-'))
     mkdirSync(join(rootDir, 'config'), { recursive: true })
     mkdirSync(join(rootDir, 'src', 'shared', 'updater'), { recursive: true })
     writeFileSync(

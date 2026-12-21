@@ -11,9 +11,9 @@ const platform = valueAfter('--platform')
 const dockerPlatformArgs = platform ? ['--platform', platform] : []
 
 const suffix = `${process.pid}-${Date.now()}`
-const artifactVolume = `orca-cli-contract-artifact-${suffix}`
+const artifactVolume = `whale-cli-contract-artifact-${suffix}`
 const tagArchitecture = platform?.split('/')[1] ?? process.arch
-const tag = `orca-cli-launch-contract:ubuntu-24.04-${tagArchitecture}-${suffix}`
+const tag = `whale-cli-launch-contract:ubuntu-24.04-${tagArchitecture}-${suffix}`
 const containers = new Set()
 let artifactVolumeCreated = false
 const CASE_TIMEOUT_MS = 90_000
@@ -34,7 +34,7 @@ const CASES = [
   {
     name: 'nofuse-nosandbox-direct-binary-skills',
     expectStatus: 0,
-    expectOutput: 'Usage: orca-ide skills',
+    expectOutput: 'Usage: whale-ide skills',
     why: 'A direct binary launch that reaches JavaScript must run the command, not boot a GUI (#14229).'
   },
   {
@@ -48,7 +48,7 @@ const CASES = [
 try {
   if (!appImage) {
     fail(
-      'Usage: run-linux-cli-launch-contract-docker.mjs --appimage /path/to/orca-linux.AppImage [--platform linux/amd64|linux/arm64]'
+      'Usage: run-linux-cli-launch-contract-docker.mjs --appimage /path/to/whale-linux.AppImage [--platform linux/amd64|linux/arm64]'
     )
   }
   if (commandArgs.includes('--platform') && !platform) {
@@ -118,7 +118,7 @@ function runContract() {
 }
 
 function runCase(caseName) {
-  const container = `orca-cli-contract-${caseName}-${suffix}`
+  const container = `whale-cli-contract-${caseName}-${suffix}`
   containers.add(container)
   // FUSE and extra capabilities would invalidate the test conditions.
   return docker(
@@ -142,8 +142,8 @@ function buildImage() {
   const buildArgs = [
     'build',
     ...dockerPlatformArgs,
-    ...(process.env.ORCA_CLI_FIXTURE_CACHE_IMAGE
-      ? ['--cache-from', process.env.ORCA_CLI_FIXTURE_CACHE_IMAGE]
+    ...(process.env.WHALE_CLI_FIXTURE_CACHE_IMAGE
+      ? ['--cache-from', process.env.WHALE_CLI_FIXTURE_CACHE_IMAGE]
       : []),
     '-f',
     'config/docker/cli-launch-contract/Dockerfile',
@@ -165,7 +165,7 @@ function buildImage() {
 // Extract unprivileged so chrome-sandbox is not root-owned setuid.
 function stageArtifacts() {
   console.log('Staging the AppImage payload…')
-  const container = `orca-cli-contract-stage-${suffix}`
+  const container = `whale-cli-contract-stage-${suffix}`
   containers.add(container)
   docker(
     [
@@ -177,19 +177,19 @@ function stageArtifacts() {
       '-v',
       `${artifactVolume}:/artifacts`,
       '-v',
-      `${appImage}:/input/orca-linux.AppImage:ro`,
+      `${appImage}:/input/whale-linux.AppImage:ro`,
       '--entrypoint',
       'bash',
       tag,
       '-lc',
       [
         'set -euo pipefail',
-        'cp /input/orca-linux.AppImage /artifacts/orca-linux.AppImage',
-        'chmod +x /artifacts/orca-linux.AppImage',
-        'chown -R orca:orca /artifacts',
+        'cp /input/whale-linux.AppImage /artifacts/whale-linux.AppImage',
+        'chmod +x /artifacts/whale-linux.AppImage',
+        'chown -R whale:whale /artifacts',
         // Use the AppImage runtime's no-FUSE extraction path.
-        'cd /artifacts && runuser --user orca -- ./orca-linux.AppImage --appimage-extract >/dev/null',
-        'test -x /artifacts/squashfs-root/resources/bin/orca-ide'
+        'cd /artifacts && runuser --user whale -- ./whale-linux.AppImage --appimage-extract >/dev/null',
+        'test -x /artifacts/squashfs-root/resources/bin/whale-ide'
       ].join(' && ')
     ],
     { timeoutMs: STAGING_TIMEOUT_MS }

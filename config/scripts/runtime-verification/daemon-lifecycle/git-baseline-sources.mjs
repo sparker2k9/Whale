@@ -1,4 +1,4 @@
-import { runProcessSync } from '@orca/process-host'
+import { runProcessSync } from '@whale/process-host'
 import { dirname, resolve } from 'node:path'
 
 // Why: in a blob:none checkout `git show` fetches the blob from the remote, so the
@@ -30,7 +30,7 @@ export function readGitBaselineSources(repo, ref, sources) {
       cwd: repo,
       timeoutMs: GIT_TIMEOUT_MS,
       maxOutputBytes,
-      env: { ...process.env, ORCA_BACKGROUND_LAUNCH: '1' }
+      env: { ...process.env, WHALE_BACKGROUND_LAUNCH: '1' }
     })
     if (result.code !== 0 || result.outputTruncated) {
       throw new Error(describeGitBaselineFailure(args, result, GIT_TIMEOUT_MS))

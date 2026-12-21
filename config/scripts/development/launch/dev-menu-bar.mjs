@@ -22,7 +22,7 @@ import {
 } from '../electron-bundle-cache/dev-electron-bundle-cache.mjs'
 
 const repoRoot = path.resolve(import.meta.dirname, '../../../..')
-// Each helper source change builds a new hash dir; keep the current one, any a running dev Orca still uses, and recent ones.
+// Each helper source change builds a new hash dir; keep the current one, any a running dev Whale still uses, and recent ones.
 function pruneStaleDevMenuBars(cacheRoot, currentDir, processTable = getDevBundleProcessTable()) {
   if (processTable === null) {
     return
@@ -68,25 +68,25 @@ export function prepareStandaloneDevMenuBar(
     processTable
   } = {}
 ) {
-  delete env.ORCA_DEV_MENU_BAR_EXECUTABLE
+  delete env.WHALE_DEV_MENU_BAR_EXECUTABLE
   // Dev versions keep the in-process icon unless asked, so don't build the helper by default.
   if (
     !enabled ||
     platform !== 'darwin' ||
-    env.ORCA_DEV_MENU_BAR_HELPER !== '1' ||
-    env.ORCA_SKIP_DEV_ELECTRON_APP_PREPARE === '1'
+    env.WHALE_DEV_MENU_BAR_HELPER !== '1' ||
+    env.WHALE_SKIP_DEV_ELECTRON_APP_PREPARE === '1'
   ) {
     return
   }
   const cacheRoot = path.join(root, 'native/menu-bar-macos/.build/dev')
   const cacheDir = path.join(cacheRoot, `${menuBarBuildIdentity(root)}-${process.arch}`)
-  const appPath = path.join(cacheDir, 'Orca Menu Bar.app')
+  const appPath = path.join(cacheDir, 'Whale Menu Bar.app')
   const files = menuBarAppFiles(appPath)
   if (!files.every(existsSync)) {
     mkdirSync(cacheRoot, { recursive: true })
     const staging = mkdtempSync(path.join(cacheRoot, 'staging-'))
     try {
-      const stagedApp = path.join(staging, 'Orca Menu Bar.app')
+      const stagedApp = path.join(staging, 'Whale Menu Bar.app')
       build({ appPath: stagedApp, bundleId: `${DEV_BUNDLE_ID}.menu-bar`, singleArch: true })
       signApp(stagedApp)
       renameSync(staging, cacheDir)
@@ -102,5 +102,5 @@ export function prepareStandaloneDevMenuBar(
   }
   touchDevBundle(cacheDir)
   pruneStaleDevMenuBars(cacheRoot, cacheDir, processTable)
-  env.ORCA_DEV_MENU_BAR_EXECUTABLE = files[0]
+  env.WHALE_DEV_MENU_BAR_EXECUTABLE = files[0]
 }

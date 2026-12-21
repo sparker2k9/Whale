@@ -13,7 +13,7 @@ import {
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, expect, it } from 'vitest'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { makeTreeReadOnly } from '../artifact-storage/reflink-copy/space-sharing-copy.mjs'
 import { reclaimElectronDists } from './reclaim-electron-dists.mjs'
 
@@ -25,7 +25,7 @@ afterEach(async () => {
 })
 
 async function createRepoFixture() {
-  const root = await mkdtemp(join(tmpdir(), 'orca-electron-cache-prune-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-electron-cache-prune-'))
   roots.push(root)
   const mainRepo = join(root, 'main')
   const sibling = join(root, 'sibling')
@@ -59,7 +59,7 @@ async function createRepoFixture() {
   await git('add', '.')
   await git('commit', '--quiet', '-m', 'init')
   await git('worktree', 'add', '--quiet', '--detach', sibling)
-  const cacheRoot = join(mainRepo, '.git', 'orca-cache', 'electron')
+  const cacheRoot = join(mainRepo, '.git', 'whale-cache', 'electron')
   await mkdir(cacheRoot, { recursive: true })
   return { root, mainRepo, sibling, cacheRoot }
 }
@@ -86,7 +86,7 @@ it('prunes unused old Electron cache entries and dead staging dirs while protect
   )
   await mkdir(join(sibling, 'node_modules', 'electron'), { recursive: true })
   await writeFile(
-    join(sibling, 'node_modules', 'electron', '.orca-shared-dist'),
+    join(sibling, 'node_modules', 'electron', '.whale-shared-dist'),
     '43.8.7-darwin-arm64'
   )
 

@@ -15,7 +15,7 @@ import {
 
 const BASELINE_PATH = 'config/raw-tab-list-read-baseline.txt'
 // The runtime owns the PTY records and the page registry; elsewhere `everyPage` is another API's.
-const SCAN_ROOTS = ['src/main/runtime', 'src/main/orcad']
+const SCAN_ROOTS = ['src/main/runtime', 'src/main/whaled']
 const FIX =
   "use pagesOf / ptyInList for a person's tabs; whole-workspace reads need an allow-list entry with a reason"
 // The runtime's PTY record map under every name it travels by: `ptysById` (and its backing

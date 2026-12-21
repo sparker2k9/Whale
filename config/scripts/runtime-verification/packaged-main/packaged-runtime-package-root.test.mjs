@@ -18,7 +18,7 @@ describe('readPackage', () => {
   })
 
   it('climbs past a nested dist/cjs marker when exports maps ./* onto dist/cjs', () => {
-    fixtureDir = realpathSync(mkdtempSync(join(tmpdir(), 'orca-package-root-')))
+    fixtureDir = realpathSync(mkdtempSync(join(tmpdir(), 'whale-package-root-')))
     const nodeModulesDir = join(fixtureDir, 'node_modules')
     const packageDir = join(nodeModulesDir, 'nested-marker')
     const consumerDir = join(nodeModulesDir, 'consumer')

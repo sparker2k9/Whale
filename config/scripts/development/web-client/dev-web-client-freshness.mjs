@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-const SNAPSHOT_FILENAME = '.orca-dev-web-inputs.json'
+const SNAPSHOT_FILENAME = '.whale-dev-web-inputs.json'
 const INPUT_PATHS = [
   'config/vite.web.config.ts',
   'src/renderer',

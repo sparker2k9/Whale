@@ -279,7 +279,7 @@ export async function reclaimReleaseTestCaches({
     }
   }
 
-  const shared = await descend(commonDirectory, ['orca-cache', 'release-source'])
+  const shared = await descend(commonDirectory, ['whale-cache', 'release-source'])
   if (shared) {
     for (const entry of await readdir(shared, { withFileTypes: true })) {
       if (!entry.isDirectory()) {
@@ -303,7 +303,7 @@ export async function reclaimReleaseTestCaches({
               format,
               async () =>
                 Boolean(
-                  await descend(commonDirectory, ['orca-cache', 'release-source', entry.name])
+                  await descend(commonDirectory, ['whale-cache', 'release-source', entry.name])
                 ),
               verifyLease
             )
@@ -372,7 +372,7 @@ export async function reclaimReleaseTestCaches({
           childMatch[1],
           Number(childMatch[2]),
           async () =>
-            Boolean(await descend(commonDirectory, ['orca-cache', 'release-source', entry.name]))
+            Boolean(await descend(commonDirectory, ['whale-cache', 'release-source', entry.name]))
         )
       }
       if (apply) {

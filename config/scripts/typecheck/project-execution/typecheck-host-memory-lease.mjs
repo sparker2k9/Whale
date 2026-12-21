@@ -276,7 +276,7 @@ function createFailOpenLease() {
 export async function acquireHostTypecheckLease({
   heapGib,
   budgetGib,
-  leaseDir = process.env.ORCA_TYPECHECK_LEASE_DIR || DEFAULT_LEASE_DIR,
+  leaseDir = process.env.WHALE_TYPECHECK_LEASE_DIR || DEFAULT_LEASE_DIR,
   pollMs = DEFAULT_POLL_MS,
   staleMs = DEFAULT_STALE_MS
 }) {

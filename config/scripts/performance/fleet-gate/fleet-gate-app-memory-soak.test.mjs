@@ -2,15 +2,15 @@ import { describe, expect, it } from 'vitest'
 import { followUpReceipts, showChat, soakCoverageGaps } from './fleet-gate-app-memory-soak.mjs'
 import {
   CensusUnsure,
-  LinuxOrcaCensus,
+  LinuxWhaleCensus,
   measureSample,
   stableLowest
-} from './fleet-gate-orca-process-census.mjs'
+} from './fleet-gate-whale-process-census.mjs'
 
 const APP = '/builds/abc'
 const HOME = '/runs/copy-1/home'
 const ELECTRON = `${APP}/node_modules/electron/dist/electron`
-const PROVIDER_EXEC = `${APP}/native/provider-exec/.build/orca-provider-exec`
+const PROVIDER_EXEC = `${APP}/native/provider-exec/.build/whale-provider-exec`
 
 // main 10 -> daemon 20 (Electron) -> supervisor 30 -> agent 40 -> watcher 50 (forked under the agent).
 function fakeProc() {
@@ -22,7 +22,7 @@ function fakeProc() {
     [40, { ppid: 30, exe: '/usr/bin/node', home: HOME, mb: 50 }],
     [50, { ppid: 40, exe: PROVIDER_EXEC, home: HOME, mb: 5 }],
     [60, { ppid: 1, exe: '/usr/bin/unrelated', home: '/home/me', mb: 10 }],
-    [70, { ppid: 1, exe: '/other/build/native/provider-exec/.build/orca-provider-exec', mb: 5 }],
+    [70, { ppid: 1, exe: '/other/build/native/provider-exec/.build/whale-provider-exec', mb: 5 }],
     // Another copy of the same build, launched by another gate.
     [90, { ppid: 1, exe: ELECTRON, home: '/runs/copy-2/home', mb: 600 }]
   ])
@@ -66,24 +66,24 @@ const discovered = (census, listed = [10, 11]) =>
     .map(({ pid }) => pid)
     .sort()
 
-describe('LinuxOrcaCensus', () => {
+describe('LinuxWhaleCensus', () => {
   it("counts this copy's daemon, provider supervisor and watcher, and no other copy or program", () => {
-    expect(discovered(new LinuxOrcaCensus(fakeProc()))).toEqual([20, 30, 50])
+    expect(discovered(new LinuxWhaleCensus(fakeProc()))).toEqual([20, 30, 50])
   })
 
   it('counts a helper whose parent exited (or whose parent pid was reused) when it carries this copy HOME', () => {
     const proc = fakeProc()
     proc.table.delete(40)
     proc.table.set(50, { ppid: 1, exe: PROVIDER_EXEC, home: HOME, mb: 5 })
-    expect(discovered(new LinuxOrcaCensus(proc))).toEqual([20, 30, 50])
+    expect(discovered(new LinuxWhaleCensus(proc))).toEqual([20, 30, 50])
   })
 
   it('counts a packaged build whose provider runs from resources/bin, outside the app folder', () => {
-    const packaged = '/opt/Orca/resources/bin/orca-provider-exec'
+    const packaged = '/opt/Whale/resources/bin/whale-provider-exec'
     const proc = fakeProc()
     proc.table.set(30, { ppid: 20, exe: packaged, home: HOME, mb: 5 })
     proc.table.set(50, { ppid: 40, exe: packaged, home: HOME, mb: 5 })
-    const census = new LinuxOrcaCensus(proc)
+    const census = new LinuxWhaleCensus(proc)
     const found = census
       .discover({ mainPid: 10, listed: new Set([10, 11]), providerExe: packaged, home: HOME })
       .map(({ pid }) => pid)
@@ -96,20 +96,20 @@ describe('LinuxOrcaCensus', () => {
     proc.table.set(80, { ppid: 1, exe: '/usr/bin/ssh-agent' })
     proc.faults.set('80:exe', 'EACCES')
     proc.faults.set('80:env', 'EACCES')
-    expect(discovered(new LinuxOrcaCensus(proc))).toEqual([20, 30, 50])
+    expect(discovered(new LinuxWhaleCensus(proc))).toEqual([20, 30, 50])
   })
 
   it('is unsure, not quietly smaller, when a never-counted process fails to read with anything but EACCES', () => {
     for (const fault of ['50:exe', '50:stat']) {
       const proc = fakeProc()
       proc.faults.set(fault, 'EIO')
-      expect(() => discovered(new LinuxOrcaCensus(proc))).toThrow(CensusUnsure)
+      expect(() => discovered(new LinuxWhaleCensus(proc))).toThrow(CensusUnsure)
     }
   })
 
   it('treats a counted pid reused by an unreadable process as a new process, not a counted one', () => {
     const proc = fakeProc()
-    const census = new LinuxOrcaCensus(proc)
+    const census = new LinuxWhaleCensus(proc)
     discovered(census)
     proc.table.set(30, { ppid: 1, exe: '/usr/bin/ssh-agent', start: 'reused' })
     proc.faults.set('30:exe', 'EACCES')
@@ -119,7 +119,7 @@ describe('LinuxOrcaCensus', () => {
   it('is unsure when a counted process becomes unreadable', () => {
     for (const fault of ['30:exe', '30:stat']) {
       const proc = fakeProc()
-      const census = new LinuxOrcaCensus(proc)
+      const census = new LinuxWhaleCensus(proc)
       discovered(census)
       proc.faults.set(fault, 'EACCES')
       expect(() => discovered(census)).toThrow(CensusUnsure)
@@ -128,7 +128,7 @@ describe('LinuxOrcaCensus', () => {
 
   it('is unsure when a counted process is still running but no longer matches', () => {
     const proc = fakeProc()
-    const census = new LinuxOrcaCensus(proc)
+    const census = new LinuxWhaleCensus(proc)
     discovered(census)
     proc.table.set(30, { ppid: 20, exe: '/usr/bin/node', home: HOME, mb: 5 })
     expect(() => discovered(census)).toThrow(CensusUnsure)
@@ -136,7 +136,7 @@ describe('LinuxOrcaCensus', () => {
 
   it('forgets a counted process that exited', () => {
     const proc = fakeProc()
-    const census = new LinuxOrcaCensus(proc)
+    const census = new LinuxWhaleCensus(proc)
     discovered(census)
     proc.table.delete(50)
     expect(discovered(census)).toEqual([20, 30])
@@ -152,7 +152,7 @@ describe('measureSample', () => {
 
   it("totals the listed processes and this copy's unlisted ones, and not another copy's", () => {
     const proc = fakeProc()
-    const result = measureSample({ proc, census: new LinuxOrcaCensus(proc), ...state, metrics })
+    const result = measureSample({ proc, census: new LinuxWhaleCensus(proc), ...state, metrics })
     expect(result.sample?.totalMb).toBe(300 + 200 + 100 + 5 + 5)
   })
 
@@ -163,18 +163,18 @@ describe('measureSample', () => {
         proc.faults.set('30:stat', 'EIO')
       }
     }
-    const result = measureSample({ proc, census: new LinuxOrcaCensus(proc), ...state, metrics })
+    const result = measureSample({ proc, census: new LinuxWhaleCensus(proc), ...state, metrics })
     expect(result.sample).toBeUndefined()
     expect(result.dropped).toMatch(/30/)
   })
 
   it('counts provider processes when a directory on the launch path is a symlink', () => {
     const proc = fakeProc()
-    const linked = '/home/me/orca-link/native/provider-exec/.build/orca-provider-exec'
+    const linked = '/home/me/whale-link/native/provider-exec/.build/whale-provider-exec'
     proc.links.set(linked, PROVIDER_EXEC)
     const result = measureSample({
       proc,
-      census: new LinuxOrcaCensus(proc),
+      census: new LinuxWhaleCensus(proc),
       ...state,
       providerExe: linked,
       metrics
@@ -189,7 +189,7 @@ describe('measureSample', () => {
         proc.table.set(30, { ppid: 1, exe: '/usr/bin/tiny', start: 'reused', mb: 1 })
       }
     }
-    const result = measureSample({ proc, census: new LinuxOrcaCensus(proc), ...state, metrics })
+    const result = measureSample({ proc, census: new LinuxWhaleCensus(proc), ...state, metrics })
     expect(result.sample).toBeUndefined()
   })
 })

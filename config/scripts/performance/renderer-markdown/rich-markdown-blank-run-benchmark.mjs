@@ -22,7 +22,7 @@ const oldProbe = String.raw`fenceProbe = index + normalizedContent.slice(index).
       fencePrefix.lastIndex = fenceProbe
       fenceMatch = fencePrefix.exec(normalizedContent)
       fenceLineStart = index`
-const temp = await mkdtemp(join(tmpdir(), 'orca-rich-blank-bench-'))
+const temp = await mkdtemp(join(tmpdir(), 'whale-rich-blank-bench-'))
 try {
   const scanners = {}
   for (const arm of ['baseline', 'current']) {

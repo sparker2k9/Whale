@@ -76,25 +76,25 @@ function writeExecutableFileAtomically(filePath, content) {
 
 function buildPosixDevCliWrapper({ userDataPath, electronExecutable, cliPath, launcherPath }) {
   const cliCommandLine = launcherPath
-    ? `export ORCA_CLI_COMMAND=${quotePosixShell(launcherPath)}\n`
+    ? `export WHALE_CLI_COMMAND=${quotePosixShell(launcherPath)}\n`
     : ''
-  return `#!/usr/bin/env bash\nexport ORCA_USER_DATA_PATH=${quotePosixShell(userDataPath)}\nexport ORCA_DEV_CLI_INVOCATION=1\n${cliCommandLine}export ORCA_APP_EXECUTABLE=${quotePosixShell(electronExecutable)}\nexport ORCA_APP_EXECUTABLE_NEEDS_APP_ROOT=1\nexec node ${quotePosixShell(cliPath)} "$@"\n`
+  return `#!/usr/bin/env bash\nexport WHALE_USER_DATA_PATH=${quotePosixShell(userDataPath)}\nexport WHALE_DEV_CLI_INVOCATION=1\n${cliCommandLine}export WHALE_APP_EXECUTABLE=${quotePosixShell(electronExecutable)}\nexport WHALE_APP_EXECUTABLE_NEEDS_APP_ROOT=1\nexec node ${quotePosixShell(cliPath)} "$@"\n`
 }
 
 function refreshStalePosixDevShim(content, launcherPath) {
   const isDevShim =
-    /^export ORCA_USER_DATA_PATH=/m.test(content) &&
-    (/^export ORCA_DEV_CLI_INVOCATION=1$/m.test(content) ||
+    /^export WHALE_USER_DATA_PATH=/m.test(content) &&
+    (/^export WHALE_DEV_CLI_INVOCATION=1$/m.test(content) ||
       content.includes('ELECTRON_RUN_AS_NODE=1 exec '))
   if (!isDevShim) {
     return null
   }
   const missing = []
-  if (!/^export ORCA_DEV_CLI_INVOCATION=1$/m.test(content)) {
-    missing.push('export ORCA_DEV_CLI_INVOCATION=1')
+  if (!/^export WHALE_DEV_CLI_INVOCATION=1$/m.test(content)) {
+    missing.push('export WHALE_DEV_CLI_INVOCATION=1')
   }
-  if (!/^export ORCA_CLI_COMMAND=/m.test(content)) {
-    missing.push(`export ORCA_CLI_COMMAND=${quotePosixShell(launcherPath)}`)
+  if (!/^export WHALE_CLI_COMMAND=/m.test(content)) {
+    missing.push(`export WHALE_CLI_COMMAND=${quotePosixShell(launcherPath)}`)
   }
   if (missing.length === 0) {
     return null
@@ -109,7 +109,7 @@ function refreshStalePosixDevShim(content, launcherPath) {
 }
 
 export function ensurePosixDevCliReplayShim({ repoRoot, userDataPath, electronExecutable }) {
-  const shimPath = path.resolve(userDataPath, 'cli', 'bin', 'orca-dev')
+  const shimPath = path.resolve(userDataPath, 'cli', 'bin', 'whale-dev')
   if (!existsSync(shimPath)) {
     mkdirSync(path.dirname(shimPath), { recursive: true })
     const content = buildPosixDevCliWrapper({
@@ -144,23 +144,23 @@ export function prepareDevCliTerminalWrappers({
   }
 
   if (platform === 'win32') {
-    const wrapperContent = `@echo off\r\nset "ORCA_USER_DATA_PATH=${escapeWindowsBatchValue(userDataPath)}"\r\nset "ORCA_DEV_CLI_INVOCATION=1"\r\nset "ORCA_APP_EXECUTABLE=${escapeWindowsBatchValue(electronExecutable)}"\r\nset "ORCA_APP_EXECUTABLE_NEEDS_APP_ROOT=1"\r\nnode "${escapeWindowsBatchValue(cliPath)}" %*\r\n`
+    const wrapperContent = `@echo off\r\nset "WHALE_USER_DATA_PATH=${escapeWindowsBatchValue(userDataPath)}"\r\nset "WHALE_DEV_CLI_INVOCATION=1"\r\nset "WHALE_APP_EXECUTABLE=${escapeWindowsBatchValue(electronExecutable)}"\r\nset "WHALE_APP_EXECUTABLE_NEEDS_APP_ROOT=1"\r\nnode "${escapeWindowsBatchValue(cliPath)}" %*\r\n`
     for (const targetDir of targetDirs) {
-      for (const commandName of ['orca-dev.cmd', 'orca.cmd']) {
+      for (const commandName of ['whale-dev.cmd', 'whale.cmd']) {
         writeFileSync(path.join(targetDir, commandName), wrapperContent, 'utf8')
       }
     }
   } else {
     for (const targetDir of targetDirs) {
       const isProfilePinnedDir = targetDir === userDataBinDir
-      for (const commandName of ['orca-dev', 'orca']) {
+      for (const commandName of ['whale-dev', 'whale']) {
         const wrapperPath = path.resolve(targetDir, commandName)
         const wrapperContent = buildPosixDevCliWrapper({
           userDataPath,
           electronExecutable,
           cliPath,
           // Only `<profile>/cli/bin` shims are permanently pinned to one profile; checkout-local `out/bin`
-          // shims are rewritten per run and must not overwrite an inherited profile-pinned ORCA_CLI_COMMAND.
+          // shims are rewritten per run and must not overwrite an inherited profile-pinned WHALE_CLI_COMMAND.
           launcherPath: isProfilePinnedDir ? wrapperPath : undefined
         })
         writeExecutableFileAtomically(wrapperPath, wrapperContent)

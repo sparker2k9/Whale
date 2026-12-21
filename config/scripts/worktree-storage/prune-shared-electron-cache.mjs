@@ -103,7 +103,7 @@ async function collectReferencedElectronEntries(worktrees) {
       }
     }
 
-    const marker = await readOptionalUtf8(path.join(electronPackageDir, '.orca-shared-dist'))
+    const marker = await readOptionalUtf8(path.join(electronPackageDir, '.whale-shared-dist'))
     if (marker.status === 'error') {
       return { complete: false, versions, entryNames }
     }
@@ -230,7 +230,7 @@ export async function pruneUnusedSharedElectronDists({
   if (!Number.isFinite(minAgeDays) || minAgeDays < 0) {
     throw new Error('--min-age-days requires a non-negative number')
   }
-  const cacheRoot = await descendDirectory(commonDirectory, ['orca-cache', 'electron'])
+  const cacheRoot = await descendDirectory(commonDirectory, ['whale-cache', 'electron'])
   if (!cacheRoot) {
     return { removed: 0, reclaimedBytes: 0, retained: 0, skipped: 0 }
   }
@@ -287,7 +287,7 @@ export async function pruneUnusedSharedElectronDists({
         continue
       }
       try {
-        if ((await descendDirectory(commonDirectory, ['orca-cache', 'electron'])) !== cacheRoot) {
+        if ((await descendDirectory(commonDirectory, ['whale-cache', 'electron'])) !== cacheRoot) {
           retained += 1
           continue
         }
@@ -349,7 +349,7 @@ export async function pruneUnusedSharedElectronDists({
       continue
     }
     try {
-      if ((await descendDirectory(commonDirectory, ['orca-cache', 'electron'])) !== cacheRoot) {
+      if ((await descendDirectory(commonDirectory, ['whale-cache', 'electron'])) !== cacheRoot) {
         retained += 1
         continue
       }

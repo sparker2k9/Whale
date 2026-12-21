@@ -30,7 +30,7 @@ export default defineConfig({
   // Keep direction selectors in sync with the desktop renderer.
   css: { lightningcss: { exclude: Features.DirSelector } },
   cacheDir: resolve('.cache/vite/web'),
-  // Resolve assets relatively for reverse-proxy pairing prefixes such as /orca/web-index.html.
+  // Resolve assets relatively for reverse-proxy pairing prefixes such as /whale/web-index.html.
   base: './',
   plugins: [
     createDarkBuildMarkerPlugin(),
@@ -47,7 +47,7 @@ export default defineConfig({
     createViteCacheRetentionPlugin()
   ],
   define: {
-    ORCA_BUILD_COMMIT: JSON.stringify(resolveBuildSourceCommit()),
+    WHALE_BUILD_COMMIT: JSON.stringify(resolveBuildSourceCommit()),
     ...darkBuildDefines()
   },
   resolve: {

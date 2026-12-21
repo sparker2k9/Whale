@@ -92,7 +92,7 @@ const RATCHET_INPUTS = {
   'check-vague-module-name-ratchet.mjs': [...SOURCE_ROOTS, 'cloud/'],
   'check-raw-tab-list-read-ratchet.mjs': [
     'src/main/runtime/',
-    'src/main/orcad/',
+    'src/main/whaled/',
     'config/raw-tab-list-read-baseline.txt'
   ],
   'check-whole-hot-map-selector-ratchet.mjs': [

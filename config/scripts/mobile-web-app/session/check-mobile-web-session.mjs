@@ -28,9 +28,9 @@ function parseCliArgs(argv) {
   const options = {
     bundleDir: join(projectDir, 'out', 'mobile-web'),
     scenarios: null,
-    artifactsDir: process.env.ORCA_MOBILE_WEB_CHECK_ARTIFACTS_DIR ?? null,
-    browser: process.env.ORCA_MOBILE_WEB_CHECK_BROWSER ?? 'webkit',
-    executablePath: process.env.ORCA_MOBILE_WEB_CHECK_EXECUTABLE ?? null
+    artifactsDir: process.env.WHALE_MOBILE_WEB_CHECK_ARTIFACTS_DIR ?? null,
+    browser: process.env.WHALE_MOBILE_WEB_CHECK_BROWSER ?? 'webkit',
+    executablePath: process.env.WHALE_MOBILE_WEB_CHECK_EXECUTABLE ?? null
   }
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i]
@@ -200,7 +200,7 @@ async function runScenario({ scenario, browser, origin, mockHost, artifactsDir }
     touch()
     return page
       .evaluate(
-        (data) => globalThis.orcaBridge.onmessage({ data }),
+        (data) => globalThis.whaleBridge.onmessage({ data }),
         JSON.stringify({ v: init.v, ...frame })
       )
       .then((value) => {
@@ -355,7 +355,7 @@ async function runScenario({ scenario, browser, origin, mockHost, artifactsDir }
     }
   })
   await page.addInitScript(() => {
-    globalThis.orcaBridge = {
+    globalThis.whaleBridge = {
       postMessage: (json) => globalThis.postToMockShell(json),
       onmessage: null
     }

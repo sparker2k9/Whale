@@ -43,11 +43,11 @@ export function buildSwiftCliHelper({ nativeDir, executable, argv, minimumMacOSV
 const DEV_SWIFT_CLI_HELPERS = [
   [
     'keyboard-layout-macos',
-    'orca-keyboard-layout',
+    'whale-keyboard-layout',
     'shifted Option composition stays conservative'
   ],
-  ['process-footprint-macos', 'orca-process-footprint', 'memory panel falls back to top'],
-  ['socket-owner-macos', 'orca-socket-owner', 'paired port forwards refuse to start']
+  ['process-footprint-macos', 'whale-process-footprint', 'memory panel falls back to top'],
+  ['socket-owner-macos', 'whale-socket-owner', 'paired port forwards refuse to start']
 ]
 
 /** Dev bundles build each helper for the host arch; a missing swiftc only degrades that helper's feature. */
@@ -61,7 +61,7 @@ export function buildDevSwiftCliHelpers(macOsDir) {
       })
     } catch (error) {
       console.warn(
-        `[orca-dev] ${executable} helper build failed (${fallback}): ${error?.message ?? error}`
+        `[whale-dev] ${executable} helper build failed (${fallback}): ${error?.message ?? error}`
       )
     }
   }

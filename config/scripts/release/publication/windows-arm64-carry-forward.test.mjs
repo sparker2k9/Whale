@@ -142,7 +142,7 @@ describe('windows-arm64-carry-forward', () => {
   })
 
   it('validates manifest, exe sha512, and blockmap round-trip and rejects tampered or mismatched triples', async () => {
-    rootDir = mkdtempSync(join(tmpdir(), 'orca-arm64-triple-'))
+    rootDir = mkdtempSync(join(tmpdir(), 'whale-arm64-triple-'))
     const triple = makeArm64Triple({ version: '1.4.304', includeBlockMapSize: true })
     writeFileSync(join(rootDir, WINDOWS_ARM64_MANIFEST_ASSET), triple.manifestBytes)
     writeFileSync(join(rootDir, WINDOWS_ARM64_BRIDGE_MANIFEST_ASSET), triple.manifestBytes)
@@ -254,7 +254,7 @@ describe('windows-arm64-carry-forward', () => {
   })
 
   it('carries forward byte-identical files and keeps the true ARM64 version across chained ARM64-off releases', async () => {
-    rootDir = mkdtempSync(join(tmpdir(), 'orca-arm64-download-'))
+    rootDir = mkdtempSync(join(tmpdir(), 'whale-arm64-download-'))
     // v1.4.305 already carried forward 1.4.304; v1.4.306 carries forward from v1.4.305 and preserves version 1.4.304.
     const triple = makeArm64Triple({ version: '1.4.304' })
     const assetBodies = new Map([
@@ -304,7 +304,7 @@ describe('windows-arm64-carry-forward', () => {
     }
 
     const result = await downloadCarryForwardWindowsArm64Assets({
-      repo: 'stablyai/orca',
+      repo: 'sparker2k9/Whale',
       targetTag: 'v1.4.306',
       destDir: rootDir,
       token: 'test-token',
@@ -373,7 +373,7 @@ describe('windows-arm64-carry-forward', () => {
     if (url.endsWith(`/git/commits/${commitSha}`)) {
       return makeMockResponse({ sha: commitSha, parents: [{ sha: sourceSha }] }, { isJson: true })
     }
-    if (url.endsWith('/repos/stablyai/orca')) {
+    if (url.endsWith('/repos/sparker2k9/Whale')) {
       return makeMockResponse({ default_branch: 'main' }, { isJson: true })
     }
     if (url.endsWith('/releases/generate-notes')) {
@@ -430,7 +430,7 @@ describe('windows-arm64-carry-forward', () => {
     }
 
     const baseArgs = {
-      repo: 'stablyai/orca',
+      repo: 'sparker2k9/Whale',
       tag: 'v1.4.306',
       token: 'test-token',
       targetCommitish: commitSha,
@@ -527,7 +527,7 @@ describe('windows-arm64-carry-forward', () => {
         getManifestFetches: () => manifestFetches,
         create: () =>
           createDraftRelease({
-            repo: 'stablyai/orca',
+            repo: 'sparker2k9/Whale',
             tag: 'v1.4.306',
             token: 'test-token',
             targetCommitish: commitSha,
@@ -558,7 +558,7 @@ describe('windows-arm64-carry-forward', () => {
     wrongExe[0] ^= 0xff
     const verify = (triple, opts) =>
       verifyDraftWindowsArm64Triple({
-        repo: 'stablyai/orca',
+        repo: 'sparker2k9/Whale',
         targetTag: 'v1.4.306',
         token: 'test-token',
         fetchImpl: runRecoveryWithDraftTriple(triple, opts).fetchImpl

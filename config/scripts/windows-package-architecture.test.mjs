@@ -13,11 +13,11 @@ function loadBuilderConfigWithEnv(overrides) {
   const configPath = require.resolve('../electron-builder.config.cjs')
   const saved = new Map()
   for (const key of [
-    'ORCA_WIN_HOURLY',
-    'ORCA_WIN_ADHOC',
-    'ORCA_HOURLY_BUILD_VERSION',
-    'ORCA_ADHOC_BUILD_VERSION',
-    'ORCA_WINDOWS_ARM64_BUILD'
+    'WHALE_WIN_HOURLY',
+    'WHALE_WIN_ADHOC',
+    'WHALE_HOURLY_BUILD_VERSION',
+    'WHALE_ADHOC_BUILD_VERSION',
+    'WHALE_WINDOWS_ARM64_BUILD'
   ]) {
     saved.set(key, process.env[key])
     delete process.env[key]
@@ -42,21 +42,21 @@ function loadBuilderConfigWithEnv(overrides) {
 
 describe('Windows package architecture', () => {
   it('gives native ARM64 installers a distinct name', () => {
-    expect(getWindowsInstallerArtifactName({ ORCA_WINDOWS_ARM64_BUILD: '1' })).toBe(
-      'orca-windows-setup-arm64.${ext}'
+    expect(getWindowsInstallerArtifactName({ WHALE_WINDOWS_ARM64_BUILD: '1' })).toBe(
+      'whale-windows-setup-arm64.${ext}'
     )
-    expect(getWindowsInstallerArtifactName({})).toBe('orca-windows-setup.${ext}')
+    expect(getWindowsInstallerArtifactName({})).toBe('whale-windows-setup.${ext}')
   })
 
   it('publishes native ARM64 installers on their own update channel', () => {
-    expect(getWindowsUpdateChannelPublishOptions({ ORCA_WINDOWS_ARM64_BUILD: '1' })).toEqual({
+    expect(getWindowsUpdateChannelPublishOptions({ WHALE_WINDOWS_ARM64_BUILD: '1' })).toEqual({
       channel: 'latest-arm64'
     })
     expect(getWindowsUpdateChannelPublishOptions({})).toEqual({})
   })
 
   it('keeps arm64 binaries decodable by the NSIS installer extractor on x64 and arm64 builds', () => {
-    const arm64Env = { ORCA_WINDOWS_ARM64_BUILD: '1' }
+    const arm64Env = { WHALE_WINDOWS_ARM64_BUILD: '1' }
     applyWindowsInstallerArchiveFilter(arm64Env)
     expect(arm64Env.ELECTRON_BUILDER_7Z_FILTER).toBe('BCJ2')
 
@@ -90,8 +90,8 @@ describe('Windows package architecture', () => {
     expect(publishers.includes(azureSubject.get('CN'))).toBe(true)
 
     for (const devEnv of [
-      { ORCA_WIN_HOURLY: '1', ORCA_HOURLY_BUILD_VERSION: '1.4.306-hourly.202612110100' },
-      { ORCA_WIN_ADHOC: '1', ORCA_ADHOC_BUILD_VERSION: '1.4.306-adhoc.20261211010000' }
+      { WHALE_WIN_HOURLY: '1', WHALE_HOURLY_BUILD_VERSION: '1.4.306-hourly.202612110100' },
+      { WHALE_WIN_ADHOC: '1', WHALE_ADHOC_BUILD_VERSION: '1.4.306-adhoc.20261211010000' }
     ]) {
       const devConfig = loadBuilderConfigWithEnv(devEnv)
       expect(devConfig.win.signtoolOptions.publisherName).toBeUndefined()

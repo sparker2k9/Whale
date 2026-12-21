@@ -32,7 +32,7 @@ export async function runMobileTests({ root, env, runProcess, timeoutMs }, files
       'Mobile Vitest is missing. Run `pnpm --dir mobile install --frozen-lockfile` and rerun.'
     )
   }
-  const scratch = mkdtempSync(path.join(tmpdir(), 'orca-check-changed-mobile-'))
+  const scratch = mkdtempSync(path.join(tmpdir(), 'whale-check-changed-mobile-'))
   try {
     const reportFile = path.join(scratch, 'results.json')
     // Direct Node invocation keeps metacharacters out of the Windows shell.

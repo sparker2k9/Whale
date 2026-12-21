@@ -1,9 +1,13 @@
-// Whole-app memory soak: Orca's own processes must stay flat over hours with chats running at fleet scale. NEW only.
+// Whole-app memory soak: Whale's own processes must stay flat over hours with chats running at fleet scale. NEW only.
 import fs from 'node:fs'
 import path from 'node:path'
 import { idleLiveChatCount, liveChatCount } from './fleet-gate-chat-memory.mjs'
 import { copyProfile } from './fleet-gate-copies.mjs'
-import { LinuxOrcaCensus, measureSample, stableLowest } from './fleet-gate-orca-process-census.mjs'
+import {
+  LinuxWhaleCensus,
+  measureSample,
+  stableLowest
+} from './fleet-gate-whale-process-census.mjs'
 import {
   createChatBurst,
   pointClaudeAtStub,
@@ -39,7 +43,7 @@ const FOLLOW_UP = /fleet gate soak turn, long-reply, chat (\d+)/
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
 /**
- * Every Orca process (main, renderers, GPU, utility, and on Linux the unlisted ones above) after a GC and a
+ * Every Whale process (main, renderers, GPU, utility, and on Linux the unlisted ones above) after a GC and a
  * memory-pressure signal, as the lowest steady total of 12 samples over a minute, with its split by type. Off
  * Linux it is Electron's working-set size of the listed processes (shown, not judged).
  */
@@ -60,10 +64,10 @@ async function sampleAppMb(electronApp, page, census) {
       mainPid: process.pid,
       // The path the app launches it from, as resolveProviderExecPath (provider-exec-path.ts) picks it.
       providerExe: !app.isPackaged
-        ? `${app.getAppPath()}/native/provider-exec/.build/${process.platform}-${process.arch}/orca-provider-exec`
+        ? `${app.getAppPath()}/native/provider-exec/.build/${process.platform}-${process.arch}/whale-provider-exec`
         : process.resourcesPath
-          ? `${process.resourcesPath}/bin/orca-provider-exec`
-          : `${app.getAppPath()}/bin/orca-provider-exec`,
+          ? `${process.resourcesPath}/bin/whale-provider-exec`
+          : `${app.getAppPath()}/bin/whale-provider-exec`,
       home: process.env.HOME ?? '',
       metrics: app.getAppMetrics().map((metric) => ({
         pid: metric.pid,
@@ -260,7 +264,7 @@ async function sendTurn(page, sessionId, text) {
   )
 }
 
-/** Orca's footprint at 10 shown chats, then after 190 more start and all 200 take turns and are shown for N hours. */
+/** Whale's footprint at 10 shown chats, then after 190 more start and all 200 take turns and are shown for N hours. */
 export async function appMemorySoakOnce({
   launchCopy,
   arm,
@@ -286,7 +290,7 @@ export async function appMemorySoakOnce({
   const stub = writeClaudeStub(path.join(runDir, 'stub'), repoRoot)
   const label = `soak-${arm}-${sha.slice(0, 11)}`
   // One census for the whole soak, so a process counted at the baseline can't silently drop out later.
-  const census = process.platform === 'linux' ? new LinuxOrcaCensus() : null
+  const census = process.platform === 'linux' ? new LinuxWhaleCensus() : null
   const copy = await launchCopy({
     buildDir,
     runDir,
@@ -533,7 +537,7 @@ export function appMemorySoakRows(results) {
   const end = run.end?.totalMb
   const growth = typeof baseline === 'number' && typeof end === 'number' ? end - baseline : null
   const bound = Math.max((baseline ?? 0) * MAX_GROWTH_SHARE, MIN_GROWTH_BOUND_MB)
-  // Off Linux the reading is resident memory without Orca's Node children, so it is shown but not judged.
+  // Off Linux the reading is resident memory without Whale's Node children, so it is shown but not judged.
   const judged = growth !== null && run.incomplete.length === 0 && run.platform === 'linux'
   return [
     {

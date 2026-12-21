@@ -130,7 +130,7 @@ describe('verify-release-required-assets', () => {
     }
 
     const okResult = await verifyRequiredReleaseAssets({
-      repo: 'stablyai/orca',
+      repo: 'sparker2k9/Whale',
       tag,
       token: 'test-token',
       requireFreshWindowsArm64: false,
@@ -145,7 +145,7 @@ describe('verify-release-required-assets', () => {
 
     await expect(
       verifyRequiredReleaseAssets({
-        repo: 'stablyai/orca',
+        repo: 'sparker2k9/Whale',
         tag,
         token: 'test-token',
         requireFreshWindowsArm64: true,
@@ -157,7 +157,7 @@ describe('verify-release-required-assets', () => {
     wrongExe[0] ^= 0xff
     await expect(
       verifyRequiredReleaseAssets({
-        repo: 'stablyai/orca',
+        repo: 'sparker2k9/Whale',
         tag,
         token: 'test-token',
         requireFreshWindowsArm64: false,
@@ -167,7 +167,7 @@ describe('verify-release-required-assets', () => {
 
     await expect(
       verifyRequiredReleaseAssets({
-        repo: 'stablyai/orca',
+        repo: 'sparker2k9/Whale',
         tag,
         token: 'test-token',
         requireFreshWindowsArm64: false,
@@ -179,7 +179,7 @@ describe('verify-release-required-assets', () => {
 
     await expect(
       verifyRequiredReleaseAssets({
-        repo: 'stablyai/orca',
+        repo: 'sparker2k9/Whale',
         tag,
         token: 'test-token',
         fetchImpl: buildMockFetch({ omitAssets: [WINDOWS_X64_BRIDGE_MANIFEST_ASSET] })
@@ -188,7 +188,7 @@ describe('verify-release-required-assets', () => {
 
     await expect(
       verifyRequiredReleaseAssets({
-        repo: 'stablyai/orca',
+        repo: 'sparker2k9/Whale',
         tag,
         token: 'test-token',
         fetchImpl: buildMockFetch({ omitAssets: [WINDOWS_ARM64_BRIDGE_MANIFEST_ASSET] })
@@ -197,7 +197,7 @@ describe('verify-release-required-assets', () => {
 
     await expect(
       verifyRequiredReleaseAssets({
-        repo: 'stablyai/orca',
+        repo: 'sparker2k9/Whale',
         tag,
         token: 'test-token',
         fetchImpl: buildMockFetch({
@@ -208,7 +208,7 @@ describe('verify-release-required-assets', () => {
 
     await expect(
       verifyRequiredReleaseAssets({
-        repo: 'stablyai/orca',
+        repo: 'sparker2k9/Whale',
         tag,
         token: 'test-token',
         fetchImpl: buildMockFetch({
@@ -220,7 +220,7 @@ describe('verify-release-required-assets', () => {
 
   it('skips a bridge carry-forward candidate with mismatched stable-arm64.yml in favor of an earlier valid release', async () => {
     const triple = makeArm64Triple('1.4.304')
-    const outDir = mkdtempSync(join(tmpdir(), 'orca-arm64-download-bridge-'))
+    const outDir = mkdtempSync(join(tmpdir(), 'whale-arm64-download-bridge-'))
     try {
       const mismatchedBytes = Buffer.concat([triple.manifestBytes, Buffer.from('\n')])
       const baseAssets = [
@@ -281,7 +281,7 @@ describe('verify-release-required-assets', () => {
         [105, triple.manifestBytes]
       ])
       const result = await downloadCarryForwardWindowsArm64Assets({
-        repo: 'stablyai/orca',
+        repo: 'sparker2k9/Whale',
         targetTag: 'v1.4.307',
         destDir: outDir,
         token: 'test-token',
