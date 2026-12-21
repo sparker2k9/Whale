@@ -1,4 +1,4 @@
-// What `orca mcp connect` bridges an agent to, decided on the host for the session that started it.
+// What `whale mcp connect` bridges an agent to, decided on the host for the session that started it.
 // Only this host's own agents ask (the bridge always runs beside them), and never a Look around or a
 // bot that hasn't opted in to the host list: those sessions get no host servers at launch either.
 import {
@@ -48,7 +48,7 @@ type CallerRuntime = {
   listVisibleProjectHostSetups?: () => readonly ProjectHostSetup[]
 }
 
-const notForCaller = (message: string): McpServersError =>
+const notFWhaleller = (message: string): McpServersError =>
   new McpServersError('mcp_server_not_for_caller', message)
 
 /** Where the caller's session may take servers from, and who owns its relay token. */
@@ -58,7 +58,7 @@ function callerTarget(
   relay: Pick<BotToolRelay, 'botOf'>
 ): { workspace: { key: string | null }; relayOwner: string; botFolder: string | undefined } {
   if (caller.pairedDeviceId !== undefined) {
-    throw notForCaller('Only agents on this host connect to its MCP servers.')
+    throw notFWhaleller('Only agents on this host connect to its MCP servers.')
   }
   const session = caller.callerSessionId
   if (
@@ -66,11 +66,11 @@ function callerTarget(
     (runtime.lookAround.botOfLook(session) !== null ||
       runtime.lookAround.botOfTidyUp(session) !== null)
   ) {
-    throw notForCaller('A read-only session gets no MCP servers.')
+    throw notFWhaleller('A read-only session gets no MCP servers.')
   }
   const byToken = botOfToken(runtime, caller.botToken, undefined, relay)
   if (byToken.kind === 'ended') {
-    throw notForCaller('This bot run’s Orca token has ended.')
+    throw notFWhaleller('This bot run’s Whale token has ended.')
   }
   // An agent that starts its MCP servers with a bare environment drops the token and session id;
   // its working folder still names the bot's home.
@@ -83,7 +83,7 @@ function callerTarget(
           : null))
   if (bot) {
     if (!bot.hostMcpServers) {
-      throw notForCaller(`${bot.name} doesn’t use this host’s MCP servers.`)
+      throw notFWhaleller(`${bot.name} doesn’t use this host’s MCP servers.`)
     }
     // Derive scope from the host's bot record (bound project primary repo, or bot home folder) so a caller cannot spoof another workspace.
     return {
@@ -142,7 +142,7 @@ export async function mcpServerConnection(
       latest.relayOwner !== relayOwner ||
       (hostGen !== undefined && relay.hostRevocationGeneration?.(latest.relayOwner) !== hostGen)
     ) {
-      throw notForCaller('This bot no longer uses this host’s MCP servers.')
+      throw notFWhaleller('This bot no longer uses this host’s MCP servers.')
     }
     const { origin, token } = await relay.grant(
       latest.relayOwner,
@@ -159,7 +159,7 @@ export async function mcpServerConnection(
     }
   }
   if (!('url' in server)) {
-    // A command Orca runs once for every agent is reached through the relay, as chats reach it.
+    // A command Whale runs once for every agent is reached through the relay, as chats reach it.
     return (await sharedMcpProcessServer(caller.id, folder))?.name === server.name
       ? viaRelay((origin) => relayProcessUrl(origin, caller.id))
       : { on: true, command: server.command, args: server.args, env: server.env ?? {} }

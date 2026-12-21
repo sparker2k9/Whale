@@ -10,7 +10,7 @@ import {
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { powerShellScriptFileCommand } from '../../ssh/remote-exec/ssh-remote-powershell'
 import {
   windowsInstallLockStaleProbeCommand,
@@ -26,7 +26,7 @@ afterEach(() => {
 })
 
 function stage(): string {
-  const directory = mkdtempSync(join(tmpdir(), 'orca script file '))
+  const directory = mkdtempSync(join(tmpdir(), 'whale script file '))
   directories.push(directory)
   return directory
 }
@@ -38,7 +38,7 @@ async function run(command: string): Promise<{ code: number | null; lines: strin
 }
 
 async function runScriptFile(directory: string, script: string): ReturnType<typeof run> {
-  const scriptPath = join(directory, 'orca-script-test.txt')
+  const scriptPath = join(directory, 'whale-script-test.txt')
   writeFileSync(scriptPath, script)
   const result = await run(powerShellScriptFileCommand(scriptPath))
   expect(existsSync(scriptPath)).toBe(false)

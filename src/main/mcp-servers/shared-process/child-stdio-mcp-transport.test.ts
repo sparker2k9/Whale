@@ -1,5 +1,5 @@
 import { once } from 'node:events'
-import { spawnProcess } from '@orca/process-host'
+import { spawnProcess } from '@whale/process-host'
 import { ErrorCode, ResultSchema } from '@modelcontextprotocol/sdk/types.js'
 import { expect, it } from 'vitest'
 import { ChildStdioMcpTransport } from './child-stdio-mcp-transport'
@@ -7,7 +7,7 @@ import { McpPeer } from './shared-mcp-peer'
 
 function spawnNode(script: string) {
   const child = spawnProcess({
-    program: process.env.ORCA_TEST_NODE_EXECUTABLE ?? process.execPath,
+    program: process.env.WHALE_TEST_NODE_EXECUTABLE ?? process.execPath,
     args: ['-e', script],
     stdio: 'pipe',
     timeoutMs: null

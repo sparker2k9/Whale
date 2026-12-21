@@ -3,11 +3,11 @@
 import { createHash } from 'node:crypto'
 import { parse as parseJsonc, type ParseError } from 'jsonc-parser'
 import { parse as parseToml } from 'smol-toml'
-import { rawOrcaBridgeEntry } from '../../../shared/mcp/agent-mcp-bridge-entry'
+import { rawWhaleBridgeEntry } from '../../../shared/mcp/agent-mcp-bridge-entry'
 import {
   agentMcpConfigEntry,
   agentMcpServerMergeKey,
-  isOrcaOwnedAgentMcpServer,
+  isWhaleOwnedAgentMcpServer,
   type AgentMcpConfigEntry
 } from '../../../shared/mcp/agent-mcp-config-entry'
 import type { BotToolServer } from '../../../shared/bot-tools'
@@ -34,7 +34,7 @@ export type AgentMcpConfigSource = AgentMcpConfigLocation & {
 
 export type AgentMcpConfigServer = AgentMcpConfigEntry & { source: AgentMcpConfigSource }
 
-/** A name an agent's file holds, whether or not Orca can read its entry. */
+/** A name an agent's file holds, whether or not Whale can read its entry. */
 export type AgentMcpConfigName = AgentMcpEntryState & {
   name: string
   scope: AgentMcpConfigLocation['scope']
@@ -42,7 +42,7 @@ export type AgentMcpConfigName = AgentMcpEntryState & {
   projectPath?: string
 }
 
-/** An Orca-owned bridge entry found in an agent's file, even with user-added flags or tool filters. */
+/** An Whale-owned bridge entry found in an agent's file, even with user-added flags or tool filters. */
 export type AgentMcpBridgeEntry = {
   configName: string
   env?: Record<string, string>
@@ -96,12 +96,12 @@ export function valueAtKeyPath(root: unknown, path: readonly string[]): unknown 
   return value
 }
 
-/** Every server in one file's text that Orca can carry; null when the file doesn't parse. */
+/** Every server in one file's text that Whale can carry; null when the file doesn't parse. */
 export function agentMcpConfigServersIn(
   location: AgentMcpConfigLocation,
   text: string,
   skipProject: (projectPath: string) => boolean = () => false,
-  withOrcaOwned = false
+  withWhaleOwned = false
 ): AgentMcpConfigServer[] | null {
   const parsed = parseAgentMcpConfigText(text, location.format)
   if (!parsed) {
@@ -111,7 +111,7 @@ export function agentMcpConfigServersIn(
     location,
     parsed,
     agentMcpServerBlocks(location, parsed, skipProject),
-    withOrcaOwned
+    withWhaleOwned
   )
 }
 
@@ -119,14 +119,14 @@ function serversInBlocks(
   location: AgentMcpConfigLocation,
   parsed: Record<string, unknown>,
   blocks: readonly AgentMcpServerBlock[],
-  withOrcaOwned: boolean
+  withWhaleOwned: boolean
 ): AgentMcpConfigServer[] {
   return blocks.flatMap((block) =>
     Object.entries(record(valueAtKeyPath(parsed, block.path)) ?? {}).flatMap(([name, raw]) => {
       const entry = agentMcpConfigEntry(name, raw, block.dialect)
       if (
         !entry ||
-        (!withOrcaOwned && isOrcaOwnedAgentMcpServer(entry.server)) ||
+        (!withWhaleOwned && isWhaleOwnedAgentMcpServer(entry.server)) ||
         block.restrictedNames?.has(name)
       ) {
         return []
@@ -148,7 +148,7 @@ async function readLocationText(
 ): Promise<string | null> {
   const recoverHeld = allowHeldRecovery && location.scope === 'user'
   try {
-    // Orca only publishes writable user configs, never project, managed, or read-only launch probes.
+    // Whale only publishes writable user configs, never project, managed, or read-only launch probes.
     return location.inlineText ?? (await readAgentConfigText(location.path, { recoverHeld }))
   } catch (error) {
     console.warn(`[mcp-servers] Couldn't read ${location.path}:`, error)
@@ -162,13 +162,13 @@ const warnUnparsed = (location: AgentMcpConfigLocation): void =>
 async function readLocation(
   location: AgentMcpConfigLocation,
   skipProject?: (projectPath: string) => boolean,
-  withOrcaOwned?: boolean
+  withWhaleOwned?: boolean
 ): Promise<AgentMcpConfigServer[]> {
   const text = await readLocationText(location)
   if (text === null) {
     return []
   }
-  const servers = agentMcpConfigServersIn(location, text, skipProject, withOrcaOwned)
+  const servers = agentMcpConfigServersIn(location, text, skipProject, withWhaleOwned)
   if (!servers) {
     warnUnparsed(location)
   }
@@ -187,7 +187,7 @@ export async function readAgentProjectMcpServers(
 }
 
 /**
- * Every server name the agent's own files in `projectPath`'s repo define, whether or not Orca can
+ * Every server name the agent's own files in `projectPath`'s repo define, whether or not Whale can
  * carry the entry (e.g. `${VAR}` or SSE entries); its user files go unread.
  */
 export async function readAgentProjectMcpServerNames(
@@ -209,7 +209,7 @@ export async function readAgentProjectMcpServerNames(
       return blocks.flatMap((block) =>
         Object.entries(record(valueAtKeyPath(parsed, block.path)) ?? {}).flatMap(([name, raw]) => {
           const entry = agentMcpConfigEntry(name, raw, block.dialect)
-          return entry && isOrcaOwnedAgentMcpServer(entry.server) ? [] : [name]
+          return entry && isWhaleOwnedAgentMcpServer(entry.server) ? [] : [name]
         })
       )
     })
@@ -219,7 +219,7 @@ export async function readAgentProjectMcpServerNames(
 
 /**
  * The servers one agent loads from its own config: its user files, and with `projectPath` that
- * repo's files too. Orca's own bridge entries are left out unless `withOrcaOwned`.
+ * repo's files too. Whale's own bridge entries are left out unless `withWhaleOwned`.
  */
 export async function readAgentMcpServers(
   agent: McpConfigAgent,
@@ -227,20 +227,20 @@ export async function readAgentMcpServers(
   options: {
     projectPath?: string
     skipProject?: (projectPath: string) => boolean
-    withOrcaOwned?: boolean
+    withWhaleOwned?: boolean
   } = {}
 ): Promise<AgentMcpConfigServer[]> {
   const locations = await agentMcpConfigLocations(agent, context, options.projectPath)
   const read = await Promise.all(
-    locations.map((location) => readLocation(location, options.skipProject, options.withOrcaOwned))
+    locations.map((location) => readLocation(location, options.skipProject, options.withWhaleOwned))
   )
   return read.flat()
 }
 
 /**
- * Every server name one agent's config holds, whether or not Orca could carry the entry (a name the
- * agent already uses is taken even when its entry has fields Orca can't read), and the servers it
- * can carry with Orca's own bridge entries, from one read of each file.
+ * Every server name one agent's config holds, whether or not Whale could carry the entry (a name the
+ * agent already uses is taken even when its entry has fields Whale can't read), and the servers it
+ * can carry with Whale's own bridge entries, from one read of each file.
  */
 export async function readAgentMcpServerNames(
   agent: McpConfigAgent,
@@ -285,7 +285,7 @@ export async function readAgentMcpServerNames(
         bridges: blocks.flatMap((block) =>
           Object.entries(record(valueAtKeyPath(parsed, block.path)) ?? {}).flatMap(
             ([name, raw]): AgentMcpBridgeEntry[] => {
-              const bridge = rawOrcaBridgeEntry(raw, block.dialect)
+              const bridge = rawWhaleBridgeEntry(raw, block.dialect)
               return bridge
                 ? [
                     {
@@ -325,7 +325,7 @@ const discoveryKey = (mergeKey: string): string =>
 
 /**
  * "In your agents": every agent's user-level servers (Claude's per-project ones included), one row
- * per name and URL or command. The first agent in Orca's order names the row's config.
+ * per name and URL or command. The first agent in Whale's order names the row's config.
  */
 export async function discoverAgentMcpServers(
   context: AgentMcpConfigContext,

@@ -29,7 +29,7 @@ export const createHttpTransport = (connection: HttpConnection): UpstreamTranspo
 export const HANDSHAKE_TIMEOUT_MS = 30_000
 /** Bound best-effort DELETE session teardown so SIGTERM/SIGINT/EOF never hangs on a stalled server. */
 export const TERMINATE_SESSION_TIMEOUT_MS = 2_000
-export const RECONNECT_ID = 'orca-reconnect-'
+export const RECONNECT_ID = 'whale-reconnect-'
 
 /**
  * Rejects once `ms` have passed, until cancelled. Its rejection is already handled, so losing a
@@ -76,7 +76,7 @@ export const waitForShutdown = (): Promise<void> =>
   })
 
 /**
- * The server never ran the message: nothing listened (Orca restarted, so its relay moved), or it
+ * The server never ran the message: nothing listened (Whale restarted, so its relay moved), or it
  * refused the token or session before running anything.
  */
 export function neverReachedServer(error: unknown): boolean {

@@ -7,7 +7,7 @@ import type { CrashReportDetailValue } from '../../shared/crash-reporting/crash-
 // Names what main allocates in a spike, for one bounded window; records hold names only, never arguments or paths.
 
 /** Opt-in: stopping the sampler forces a full GC (~100 ms at 400 MB of heap, ~270 ms at 1.2 GB). */
-export const MAIN_ALLOCATION_SAMPLING_ENV = 'ORCA_MAIN_ALLOCATION_SAMPLING'
+export const MAIN_ALLOCATION_SAMPLING_ENV = 'WHALE_MAIN_ALLOCATION_SAMPLING'
 export const MAIN_ALLOCATION_WINDOW_MS = 15_000
 /** Mean bytes between samples; coarse enough that ~250 MB of churn yields ~500 samples. */
 const SAMPLING_INTERVAL_BYTES = 512 * 1024

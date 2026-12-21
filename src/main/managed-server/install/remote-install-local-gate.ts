@@ -6,10 +6,10 @@ import {
   remoteDirname,
   type RemoteHostPlatform
 } from '../../ssh/remote-host/ssh-remote-platform'
-import { ORCAD_INSTALL_MODEL, remoteInstallVersionDirRegex } from './remote-install-model'
+import { WHALED_INSTALL_MODEL, remoteInstallVersionDirRegex } from './remote-install-model'
 import { posixWriteBootIdentity } from './remote-install-lock-boot-identity'
 import type { InstallLockOwnerFile } from './remote-install-lock-commands'
-import { ORCAD_FENCE_OWNER_FILENAME } from '../activation/orcad-activation-fence-scope'
+import { WHALED_FENCE_OWNER_FILENAME } from '../activation/whaled-activation-fence-scope'
 
 export const LOCAL_INSTALL_OWNER_PREFIX = 'local-install-'
 export const LOCAL_INSTALL_GATE_FILENAME = '.local-install-fence'
@@ -79,7 +79,7 @@ export function localInstallGateStatement(
     return ''
   }
   const slot = remoteDirname(lock, host)
-  if (!remoteInstallVersionDirRegex(ORCAD_INSTALL_MODEL).test(slot.split('/').at(-1) ?? '')) {
+  if (!remoteInstallVersionDirRegex(WHALED_INSTALL_MODEL).test(slot.split('/').at(-1) ?? '')) {
     return ''
   }
   const gate = localInstallGateFile(host, slot)
@@ -87,7 +87,7 @@ export function localInstallGateStatement(
   if (required) {
     return `if [ -f ${gate} ]; then ${acquire} ${afterLock} fi;`
   }
-  const owner = quotePosixShell(joinRemotePath(host, lock, ORCAD_FENCE_OWNER_FILENAME))
+  const owner = quotePosixShell(joinRemotePath(host, lock, WHALED_FENCE_OWNER_FILENAME))
   // A leftover gate alone does not opt a shared home in. Without flock, leave a local owner alone.
   return [
     `if [ -f ${gate} ] && [ -f ${owner} ]; then`,
@@ -107,7 +107,7 @@ export function posixLocalTakeoverEligibility(
   const lock = quotePosixShell(lockDir)
   const record = quotePosixShell(`${lockDir}/${owner.fileName}`)
   const unverified = localInstallLockFailure(
-    `Cannot verify the owner of stale Orca install lock ${lockDir}. Confirm the installer has stopped before clearing the lock.`
+    `Cannot verify the owner of stale Whale install lock ${lockDir}. Confirm the installer has stopped before clearing the lock.`
   )
   // An ownerless legacy lock can still belong to a direct writer.
   return [
@@ -125,7 +125,7 @@ export function posixPublishLocalLock(lockDir: string, owner: InstallLockOwnerFi
   const pending = quotePosixShell(pendingDir)
   const record = quotePosixShell(`${pendingDir}/${owner.fileName}`)
   const fail = localInstallLockFailure(
-    `Could not publish the owner of Orca install lock ${lockDir}.`
+    `Could not publish the owner of Whale install lock ${lockDir}.`
   )
   return [
     `[ "$local_gate_held" = 1 ] || { ${fail}; };`,

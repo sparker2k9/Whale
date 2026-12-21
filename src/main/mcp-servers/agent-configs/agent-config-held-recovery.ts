@@ -1,5 +1,5 @@
 // Per-publish held file naming and crash recovery for agent config edits, ensuring concurrent
-// Orca processes never clobber each other's in-flight hold.
+// Whale processes never clobber each other's in-flight hold.
 import { createHash, randomUUID } from 'node:crypto'
 import { readdir, readFile, rm } from 'node:fs/promises'
 import { basename, dirname, join } from 'node:path'
@@ -7,9 +7,9 @@ import { isDefinitiveAbsence } from '../../../shared/errors/definitive-filesyste
 import { errnoCodeOrUnknown } from '../../../shared/errors/errno-code'
 import { linkWithoutReplacing } from '../../filesystem/link-without-replacing'
 
-const HELD_MARKER = '.orca-publishing'
+const HELD_MARKER = '.whale-publishing'
 
-/** Per-publish held path so concurrent Orca processes never clobber each other's in-flight hold. */
+/** Per-publish held path so concurrent Whale processes never clobber each other's in-flight hold. */
 export const newHeldPathOf = (target: string): string =>
   `${target}${HELD_MARKER}.${process.pid}.${randomUUID()}`
 
@@ -29,7 +29,7 @@ function isPidAlive(pid: number): boolean {
   }
 }
 
-/** Puts a held file back at `target`, or beside it as `<target>.orca-kept-<hash>` if replaced. */
+/** Puts a held file back at `target`, or beside it as `<target>.whale-kept-<hash>` if replaced. */
 export async function restoreHeldAgentConfigAt(held: string, target: string): Promise<boolean> {
   let bytes: Buffer
   try {
@@ -40,7 +40,7 @@ export async function restoreHeldAgentConfigAt(held: string, target: string): Pr
     }
     throw error
   }
-  const kept = `${target}.orca-kept-${createHash('sha256').update(bytes).digest('hex').slice(0, 16)}`
+  const kept = `${target}.whale-kept-${createHash('sha256').update(bytes).digest('hex').slice(0, 16)}`
   for (const dest of [target, kept]) {
     const there = await readFile(dest).catch(() => null)
     if (there?.equals(bytes) || (there === null && (await linkWithoutReplacing(held, dest)))) {
@@ -55,8 +55,8 @@ export async function restoreHeldAgentConfigAt(held: string, target: string): Pr
 }
 
 /**
- * Restores held configs left behind by a crashed Orca publish without touching another live
- * Orca's in-flight hold. Caller must hold `oneAtATime(target)`.
+ * Restores held configs left behind by a crashed Whale publish without touching another live
+ * Whale's in-flight hold. Caller must hold `oneAtATime(target)`.
  */
 export async function recoverStaleHeldConfigs(
   target: string

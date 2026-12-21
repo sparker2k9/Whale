@@ -11,7 +11,7 @@ import { providerRelayRoute } from '../provider-relay/provider-relay-route'
 
 const SECRET_FILE = 'mcp-server-set-key.sealed'
 const SECRET_HEX = /^[0-9a-f]{64}$/
-const DAEMON_START_KEY_INFO = 'orca mcp-server-set-key v1'
+const DAEMON_START_KEY_INFO = 'whale mcp-server-set-key v1'
 
 let secret: Promise<Buffer | null> | null = null
 let runOnly: Buffer | null = null
@@ -21,10 +21,10 @@ let inFlightDaemonKey: Promise<Buffer> | null = null
 
 /**
  * This install's key for `mcpServerSetKey`: 32 random bytes kept in userData sealed by the OS
- * keychain through Orca's secret store, so the file itself needs no privacy. Where nothing can seal
+ * keychain through Whale's secret store, so the file itself needs no privacy. Where nothing can seal
  * it (a host with no keychain, such as an SSH host or a keyring-less Linux desktop), the key belongs
  * to the daemon start new chats go to: derived in memory from that authenticated start's private
- * token and its launch nonce, so an agent it kept still matches after the app or orcad restarts, a
+ * token and its launch nonce, so an agent it kept still matches after the app or whaled restarts, a
  * new daemon start gets a new key, and nothing is written. With no daemon either, it lives in memory
  * for this run alone: a kept agent's next launch then reads as changed and gets a fresh agent, which
  * is safe.

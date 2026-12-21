@@ -5,8 +5,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { getRemoteHostPlatform } from '../../ssh/remote-host/ssh-remote-platform'
-import type { OrcadHostTransport } from './orcad-host-transport'
-import { createLocalOrcadHostTransport } from './orcad-local-host-transport'
+import type { WhaledHostTransport } from './whaled-host-transport'
+import { createLocalWhaledHostTransport } from './whaled-local-host-transport'
 import { RelayGcClaimBusyError, waitForRelayGcClaimRelease } from './remote-install-gc-claim'
 import { RemoteInstallLockBusyError } from './remote-install-lock'
 
@@ -21,8 +21,8 @@ afterEach(() => {
 })
 
 /** Every command answers with neither LOCKED nor OPEN (nor a steal's OK): an unusable probe. */
-function unreadableHost(): OrcadHostTransport {
-  const base = createLocalOrcadHostTransport()
+function unreadableHost(): WhaledHostTransport {
+  const base = createLocalWhaledHostTransport()
   return Object.create(base, {
     exec: { value: (_command: string, options?: object) => base.exec('echo UNREADABLE', options) },
     execWithClosedStdin: { value: undefined }

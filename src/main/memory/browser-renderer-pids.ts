@@ -27,8 +27,8 @@ function addWebContentsPids<TSession>(
  * Collects OS PIDs of Chromium renderers belonging exclusively to embedded browser sessions
  * (local/remote/SSH browser tabs, offscreen serve pages, browser popups, and extension pages/popouts).
  *
- * Non-browser surfaces (Orca main/popout windows, plugin frames, doc previews, native-chat embeds)
- * run in non-browser sessions; any PID hosting one stays attributed to Orca so UI windows are never
+ * Non-browser surfaces (Whale main/popout windows, plugin frames, doc previews, native-chat embeds)
+ * run in non-browser sessions; any PID hosting one stays attributed to Whale so UI windows are never
  * misclassified. Note: MV3 extension service workers do not expose an OS PID in Electron's public API.
  */
 export function collectBrowserRendererPids<TSession>(
@@ -36,7 +36,7 @@ export function collectBrowserRendererPids<TSession>(
   isBrowserSession: (session: TSession) => boolean
 ): Set<number> {
   const browserPids = new Set<number>()
-  const orcaUiPids = new Set<number>()
+  const whaleUiPids = new Set<number>()
   const sessionCache = new Map<TSession, boolean>()
 
   const classifySession = (candidate: TSession): boolean => {
@@ -59,14 +59,14 @@ export function collectBrowserRendererPids<TSession>(
       if (wc.isDestroyed?.()) {
         continue
       }
-      const target = classifySession(wc.session) ? browserPids : orcaUiPids
+      const target = classifySession(wc.session) ? browserPids : whaleUiPids
       addWebContentsPids(target, wc)
     } catch {
       // Skip WebContents torn down concurrently while snapshotting.
     }
   }
 
-  for (const pid of orcaUiPids) {
+  for (const pid of whaleUiPids) {
     browserPids.delete(pid)
   }
   return browserPids

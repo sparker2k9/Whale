@@ -10,17 +10,17 @@ const calendar: BotToolServer = {
   credential: 'calendar-credential'
 }
 
-describe('a launch bound to this run of Orca', () => {
+describe('a launch bound to this run of Whale', () => {
   it('holds only while a relay token reaches the agent, and strips token and NO_PROXY when shadowed', async () => {
     const host = { folder: '/tmp/host-list', servers: [calendar] }
     const codex = await SessionMcpTools.for(relay, { bot: null, agent: 'codex' }, { host })
     expect(codex.appBound).toBe(true)
     expect(codex.beside(['calendar']).tools.appBound).toBe(false)
 
-    // Env-referencing agents (Claude, Pi) carry ORCA_MCP_TOKEN in env; shadowing must strip it too.
+    // Env-referencing agents (Claude, Pi) carry WHALE_MCP_TOKEN in env; shadowing must strip it too.
     const claude = await SessionMcpTools.for(relay, { bot: null, agent: 'claude' }, { host })
     expect(claude.appBound).toBe(true)
-    expect(claude.env).toEqual({ ORCA_MCP_TOKEN: 'token' })
+    expect(claude.env).toEqual({ WHALE_MCP_TOKEN: 'token' })
     expect(claude.relayed).toBe(true)
     const shadowed = claude.beside(['calendar']).tools
     expect(shadowed.appBound).toBe(false)
@@ -34,7 +34,7 @@ describe('a launch bound to this run of Orca', () => {
     const botClaude = await SessionMcpTools.for(relay, { bot, agent: 'claude' }, { host })
     const botShadowed = botClaude.beside(['calendar']).tools
     expect(botShadowed.appBound).toBe(true)
-    expect(botShadowed.env).toEqual({ ORCA_BOT_TOOLS_TOKEN: 'token' })
+    expect(botShadowed.env).toEqual({ WHALE_BOT_TOOLS_TOKEN: 'token' })
     expect(botShadowed.relayed).toBe(false)
     expect(SessionMcpTools.none.appBound).toBe(false)
   })
@@ -65,7 +65,7 @@ describe('a launch bound to this run of Orca', () => {
         transport: 'http',
         headers: { authorization: 'Bearer token' }
       },
-      // Remote HTTP servers without an Orca credential stay direct so agent-managed sign-in works.
+      // Remote HTTP servers without an Whale credential stay direct so agent-managed sign-in works.
       publicHttp,
       {
         name: 'git',
@@ -82,14 +82,14 @@ describe('a launch bound to this run of Orca', () => {
         name: 'calendar',
         url: 'http://127.0.0.1:1/mcp-servers/calendar-credential/mcp',
         transport: 'http',
-        headers: { authorization: 'Bearer ${ORCA_MCP_TOKEN}' }
+        headers: { authorization: 'Bearer ${WHALE_MCP_TOKEN}' }
       },
       publicHttp,
       {
         name: 'git',
         url: 'http://127.0.0.1:1/mcp-processes/shared-git-id/mcp',
         transport: 'http',
-        headers: { authorization: 'Bearer ${ORCA_MCP_TOKEN}' }
+        headers: { authorization: 'Bearer ${WHALE_MCP_TOKEN}' }
       }
     ])
   })

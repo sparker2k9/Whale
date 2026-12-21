@@ -90,7 +90,7 @@ export function readElectronAppMetrics(
   processIndex: ProcIndex
 ): ElectronAppBuckets {
   const metrics = env.getAppMetrics()
-  // Skip WebContents enumeration on Node hosts (orcad) where getAppMetrics() is empty.
+  // Skip WebContents enumeration on Node hosts (whaled) where getAppMetrics() is empty.
   const browserPids =
     metrics.length > 0 ? (env.getBrowserRendererPids?.() ?? EMPTY_PIDS) : EMPTY_PIDS
   return bucketElectronMetrics(metrics, processIndex, browserPids)

@@ -4,7 +4,7 @@ import { getRemoteHostPlatform } from '../../ssh/remote-host/ssh-remote-platform
 import {
   windowsNodeRuntimePresentCommand,
   windowsNodeRuntimeProbeCommand
-} from './orcad-remote-node-runtime-windows'
+} from './whaled-remote-node-runtime-windows'
 import { probeRemoteInstallCompleteCommands } from './remote-install-completeness-command'
 import {
   tryCreateInstallLockCommand,
@@ -12,8 +12,8 @@ import {
 } from './remote-install-lock-commands'
 import { removeOwnedInstallLockCommand } from './remote-install-lock-owner-commands'
 import {
-  ORCAD_INSTALL_MODEL,
-  ORCAD_STANDALONE_INSTALL_MODEL,
+  WHALED_INSTALL_MODEL,
+  WHALED_STANDALONE_INSTALL_MODEL,
   RELAY_INSTALL_MODEL
 } from './remote-install-model'
 import {
@@ -25,7 +25,7 @@ describe('Windows install commands sent inline', () => {
   // A command over the limit fails only on a real Windows host: cmd.exe refuses it.
   it('fit the line sshd hands cmd.exe under a long home folder', () => {
     const host = getRemoteHostPlatform('win32-x64')
-    const base = `C:/Users/${'u'.repeat(64)}/.orca-remote`
+    const base = `C:/Users/${'u'.repeat(64)}/.whale-remote`
     const lock = `${base}/relay-9.9.999+0123456789ab.lock`
     const owner = { fileName: '.owner-token', token: 'f'.repeat(32) }
     const exitedOwner = { ...owner, quietSeconds: 30, mutationLock: `${base}/state/.mutation` }
@@ -41,36 +41,36 @@ describe('Windows install commands sent inline', () => {
         ...RELAY_INSTALL_MODEL.requiredArtifacts(host),
         RELAY_INSTALL_MODEL.installCompleteFilename
       ]),
-      ...probeRemoteInstallCompleteCommands(host, `${base}/orcad-0.1.0+0123456789ab`, [
-        ...ORCAD_INSTALL_MODEL.requiredArtifacts(host),
-        ORCAD_INSTALL_MODEL.installCompleteFilename
+      ...probeRemoteInstallCompleteCommands(host, `${base}/whaled-0.1.0+0123456789ab`, [
+        ...WHALED_INSTALL_MODEL.requiredArtifacts(host),
+        WHALED_INSTALL_MODEL.installCompleteFilename
       ]),
-      ...probeRemoteInstallCompleteCommands(host, `${base}/orcad-0.1.0+0123456789ab`, [
-        ...ORCAD_STANDALONE_INSTALL_MODEL.requiredArtifacts(host),
-        ORCAD_STANDALONE_INSTALL_MODEL.installCompleteFilename
+      ...probeRemoteInstallCompleteCommands(host, `${base}/whaled-0.1.0+0123456789ab`, [
+        ...WHALED_STANDALONE_INSTALL_MODEL.requiredArtifacts(host),
+        WHALED_STANDALONE_INSTALL_MODEL.installCompleteFilename
       ]),
       // Pre-lock reuse adds a cleanup-claim check to every batch.
       ...probeRemoteInstallCompleteCommands(
         host,
-        `${base}/orcad-0.1.0+0123456789ab`,
+        `${base}/whaled-0.1.0+0123456789ab`,
         [
-          ...ORCAD_INSTALL_MODEL.requiredArtifacts(host),
-          ORCAD_INSTALL_MODEL.installCompleteFilename
+          ...WHALED_INSTALL_MODEL.requiredArtifacts(host),
+          WHALED_INSTALL_MODEL.installCompleteFilename
         ],
         false,
-        `${base}/orcad-0.1.0+0123456789ab.gc-claim`
+        `${base}/whaled-0.1.0+0123456789ab.gc-claim`
       ),
-      powerShellScriptFileCommand(`${base}/orca-script-${'0'.repeat(36)}.txt`)
+      powerShellScriptFileCommand(`${base}/whale-script-${'0'.repeat(36)}.txt`)
     ]
     expect(Math.max(...commands.map((command) => command.length))).toBeLessThanOrEqual(8_000)
   })
 
   it('checks the cleanup claim in every Windows completeness batch', () => {
     const host = getRemoteHostPlatform('win32-x64')
-    const slot = `C:/Users/${'u'.repeat(64)}/.orca-remote/orcad-0.1.0+0123456789ab`
+    const slot = `C:/Users/${'u'.repeat(64)}/.whale-remote/whaled-0.1.0+0123456789ab`
     const files = [
-      ...ORCAD_INSTALL_MODEL.requiredArtifacts(host),
-      ORCAD_INSTALL_MODEL.installCompleteFilename
+      ...WHALED_INSTALL_MODEL.requiredArtifacts(host),
+      WHALED_INSTALL_MODEL.installCompleteFilename
     ]
     const claimed = probeRemoteInstallCompleteCommands(host, slot, files, false, `${slot}.gc-claim`)
     expect(claimed.length).toBeGreaterThan(0)

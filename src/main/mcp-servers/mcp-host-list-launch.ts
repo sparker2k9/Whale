@@ -23,7 +23,7 @@ import type { BotToolEntry } from '../bots/bot-tool-entry-extras'
 import { mcpHostListFolder } from './mcp-host-list-folder'
 import { sharedIds, type McpLaunchServers } from './mcp-shared-process-servers'
 
-// An entry whose workspaces Orca can't read is on nowhere, never everywhere.
+// An entry whose workspaces Whale can't read is on nowhere, never everywhere.
 const NO_WORKSPACES: McpServerWorkspaces = { later: false, on: [], off: [] }
 
 export type McpServerSettings = Pick<McpServer, 'agentsOff' | 'workspaces' | 'sharedProcess'>
@@ -179,13 +179,13 @@ async function launchEntries(
   folder: string,
   read: McpHostListRead = readBotToolsSnapshot
 ): Promise<LaunchEntries> {
-  // Read only: a launch never writes the list, even to give an entry edited outside Orca its id.
+  // Read only: a launch never writes the list, even to give an entry edited outside Whale its id.
   const snapshot = await read(folder)
   const all = botToolEntries(snapshot)
   return { snapshot, all, on: all.filter(({ extras }) => isOnForLaunch(extras, agent, workspace)) }
 }
 
-/** A server a launch gets, with its id (null for an entry edited outside Orca that has none yet). */
+/** A server a launch gets, with its id (null for an entry edited outside Whale that has none yet). */
 export type McpLaunchEntry = { id: string | null; server: BotToolServer }
 
 /** `mcpServersForLaunch` with each server's id: a repeated id names its first entry, as
@@ -239,14 +239,14 @@ const isEnoent = (error: unknown): boolean =>
   typeof error === 'object' && error !== null && 'code' in error && error.code === 'ENOENT'
 
 async function isLaunchBotToolsAbsent(launchDirectory: string): Promise<boolean> {
-  const launchOrcaState = await lstat(dirname(botToolsPath(launchDirectory))).then(
+  const launchWhaleState = await lstat(dirname(botToolsPath(launchDirectory))).then(
     (entry) => (entry.isDirectory() && !entry.isSymbolicLink() ? 'dir' : 'reject'),
     (error: unknown) => (isEnoent(error) ? 'absent' : 'reject')
   )
-  if (launchOrcaState === 'absent') {
+  if (launchWhaleState === 'absent') {
     return true
   }
-  if (launchOrcaState === 'reject') {
+  if (launchWhaleState === 'reject') {
     return false
   }
   return lstat(botToolsPath(launchDirectory)).then(
@@ -255,8 +255,8 @@ async function isLaunchBotToolsAbsent(launchDirectory: string): Promise<boolean>
   )
 }
 
-/** True only when `<hostFolder>`'s parent is reachable, `<hostFolder>/.orca` was never created,
- *  and `<launchDirectory>` has no `.orca/bot-tools.json`. Fails closed on any other error or symlink. */
+/** True only when `<hostFolder>`'s parent is reachable, `<hostFolder>/.whale` was never created,
+ *  and `<launchDirectory>` has no `.whale/bot-tools.json`. Fails closed on any other error or symlink. */
 export async function isHostMcpConfigDirAbsent(
   hostFolder: string,
   launchDirectory: string
@@ -281,12 +281,12 @@ export async function isHostMcpConfigDirAbsent(
   if (!hostDirAbsentOrPlainDir) {
     return false
   }
-  const [orcaDirAbsent, launchBotToolsAbsent] = await Promise.all([
+  const [whaledirAbsent, launchBotToolsAbsent] = await Promise.all([
     lstat(dirname(botToolsPath(hostFolder))).then(
       () => false,
       (error: unknown) => isEnoent(error)
     ),
     isLaunchBotToolsAbsent(launchDirectory)
   ])
-  return orcaDirAbsent && launchBotToolsAbsent
+  return whaledirAbsent && launchBotToolsAbsent
 }

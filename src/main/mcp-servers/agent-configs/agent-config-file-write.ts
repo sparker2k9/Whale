@@ -4,7 +4,7 @@
 // The agent or an editor can save at any moment, so the file is taken aside before its last check and
 // the edit goes in only where no newer save took the name: a save that lands meanwhile is kept.
 // (atomic-file-publication's guarded write is synchronous and repairs folder ACLs, which suits
-// Orca's own folders, not the user's home.)
+// Whale's own folders, not the user's home.)
 import { randomUUID } from 'node:crypto'
 import {
   chmod,
@@ -61,7 +61,7 @@ async function assertHardLinks(target: string): Promise<void> {
     await link(target, probe)
   } catch (error) {
     if (isHardLinkUnsupported(error)) {
-      throw Object.assign(new Error(`Orca can't edit ${target} safely on this drive`), {
+      throw Object.assign(new Error(`Whale can't edit ${target} safely on this drive`), {
         code: errnoCodeOrUnknown(error)
       })
     }
@@ -102,7 +102,7 @@ export async function readAgentConfigText(
           return null
         }
         if (attempt >= 5) {
-          throw new Error(`${target} is currently being updated by another Orca instance`)
+          throw new Error(`${target} is currently being updated by another Whale instance`)
         }
         await pause(20)
       }
@@ -282,7 +282,7 @@ export async function createAgentConfig(path: string, contents: string): Promise
 }
 
 export type AgentConfigRemoval = {
-  /** Where this Orca holds the file while comparing it; two Orcas never share one. */
+  /** Where this Whale holds the file while comparing it; two Whales never share one. */
   held: string
   /** The emptied text, which needs no write; on a drive without hard links (where a held file
    *  can't go back safely) any other text is refused like every edit there. */
@@ -350,7 +350,7 @@ export async function removeAgentConfigIfUnchanged(
 /**
  * Puts a file a stopped removal left held back at `path` (a dotfile symlink's target), never over
  * a newer save there; that one stays and the held bytes are kept beside it as
- * `<target>.orca-kept-<content hash>`, as the guarded sync helpers keep theirs. Throws, leaving it
+ * `<target>.whale-kept-<content hash>`, as the guarded sync helpers keep theirs. Throws, leaving it
  * held for the next try, when neither name is free.
  */
 export async function restoreHeldAgentConfig(held: string, path: string): Promise<void> {

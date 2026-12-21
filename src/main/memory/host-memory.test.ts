@@ -3,7 +3,7 @@ import { collectHostMemory } from './host-memory'
 
 const runProcess = vi.hoisted(() => vi.fn())
 
-vi.mock('@orca/process-host', () => ({ runProcess }))
+vi.mock('@whale/process-host', () => ({ runProcess }))
 vi.mock('node:os', () => {
   const os = {
     platform: () => 'darwin',

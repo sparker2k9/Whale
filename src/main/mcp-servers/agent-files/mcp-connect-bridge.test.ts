@@ -516,7 +516,7 @@ describe('HttpBridge reply routing', () => {
     const answered = deferred<void>()
     clientSide.onmessage = (message) => {
       answers.push(message)
-      if ('id' in message && message.id === 'orca-reconnect-client') {
+      if ('id' in message && message.id === 'whale-reconnect-client') {
         answered.resolve()
       }
     }
@@ -547,12 +547,12 @@ describe('HttpBridge reply routing', () => {
     ).run(shutdown.promise)
 
     await clientSide.send(INIT_REQUEST)
-    await clientSide.send({ jsonrpc: '2.0', id: 'orca-reconnect-client', method: 'tools/list' })
+    await clientSide.send({ jsonrpc: '2.0', id: 'whale-reconnect-client', method: 'tools/list' })
     await answered.promise
 
     expect(answers.at(-1)).toEqual({
       jsonrpc: '2.0',
-      id: 'orca-reconnect-client',
+      id: 'whale-reconnect-client',
       result: { tools: [] }
     })
     shutdown.resolve()
@@ -575,7 +575,7 @@ describe('HttpBridge reply routing', () => {
     await clientSide.start()
 
     // The first session installed is generation 1, so the replay on the next one uses this id.
-    const collidingId = 'orca-reconnect-2'
+    const collidingId = 'whale-reconnect-2'
     let created = 0
     let first: UpstreamTransport | null = null
     const second: UpstreamTransport = {

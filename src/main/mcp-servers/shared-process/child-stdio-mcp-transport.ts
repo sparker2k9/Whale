@@ -1,5 +1,5 @@
-// An MCP transport over a child Orca started itself, so the SDK's client speaks to it without the
-// SDK spawning anything: the child comes from @orca/process-host, which owns Windows quoting and hiding.
+// An MCP transport over a child Whale started itself, so the SDK's client speaks to it without the
+// SDK spawning anything: the child comes from @whale/process-host, which owns Windows quoting and hiding.
 import type { ChildProcessWithoutNullStreams } from 'node:child_process'
 import { ReadBuffer, serializeMessage } from '@modelcontextprotocol/sdk/shared/stdio.js'
 import type { Transport } from '@modelcontextprotocol/sdk/shared/transport.js'

@@ -17,7 +17,7 @@ import {
 export const PREVIEW_RANGE_READ_MAX_BYTES = 4 * 1024 * 1024
 
 /**
- * A document grant's bytes for the renderer that minted it, keeping orca-media free of fetch/CORS.
+ * A document grant's bytes for the renderer that minted it, keeping whale-media free of fetch/CORS.
  */
 export async function readPreviewGrantRange(
   sender: PreviewSender,

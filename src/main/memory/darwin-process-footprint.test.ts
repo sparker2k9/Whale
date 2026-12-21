@@ -1,10 +1,10 @@
 import { basename } from 'node:path'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import type { ProcessSpec } from '@orca/process-host/process-spec'
+import type { ProcessSpec } from '@whale/process-host/process-spec'
 
 const runProcess = vi.hoisted(() => vi.fn())
 const access = vi.hoisted(() => vi.fn())
-vi.mock('@orca/process-host', () => ({ runProcess }))
+vi.mock('@whale/process-host', () => ({ runProcess }))
 vi.mock(import('node:fs/promises'), async (importOriginal) => ({
   ...(await importOriginal()),
   access
@@ -53,7 +53,7 @@ function probeError(code: string): Error {
 
 it('retries failed footprint sources after a cooldown instead of disabling them for the session', async () => {
   const read = await loadReader()
-  failing.add('orca-process-footprint').add('top')
+  failing.add('whale-process-footprint').add('top')
   expect(await read(0)).toBeNull()
   expect(await read(59_999)).toBeNull()
   expect(runProcess).toHaveBeenCalledTimes(2)
@@ -71,7 +71,7 @@ it('ages samples and retry cooldowns by monotonic time when the wall clock moves
   expect(await read(0)).toEqual(HELPER)
 
   vi.setSystemTime(WALL_CLOCK_START - 3_600_000)
-  failing.add('orca-process-footprint').add('top')
+  failing.add('whale-process-footprint').add('top')
   expect(await read(10_000)).toEqual(HELPER)
   expect(await read(10_001)).toBeNull()
 

@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto'
 import { homedir } from 'node:os'
 import { isAbsolute, resolve as resolvePath } from 'node:path'
 import type { IncomingMessage, ServerResponse } from 'node:http'
-import { stripInheritedOrcaIdentityEnv } from '../../ipc/pty/host-env/inherited-orca-identity-env'
+import { stripInheritedWhaleIdentityEnv } from '../../ipc/pty/host-env/inherited-whale-identity-env'
 import { removeAppImageRuntimeEnv } from '../../pty/shell-startup/appimage-terminal-env'
 import { resolveCommandOnLocalPath } from '../../ipc/command-path/command-path-resolver'
 import {
@@ -87,7 +87,7 @@ export async function prepareMcpCommandLaunch(
     policy: { inheritAll: true, names: [] }
   })
   // It serves every session, so it carries none's identity or AppImage mount environment.
-  const env = stripInheritedOrcaIdentityEnv(baseEnv)
+  const env = stripInheritedWhaleIdentityEnv(baseEnv)
   removeAppImageRuntimeEnv(env)
   // Case-insensitive on Windows, so the server's `Path` replaces the shell's `PATH`.
   const withServer = overlayEnvironmentVariables(env, server.env ?? {}, process.platform)
@@ -229,7 +229,7 @@ export class SharedMcpProcesses {
     }
   }
 
-  /** Orca is quitting: every child is killed now. */
+  /** Whale is quitting: every child is killed now. */
   close(): void {
     for (const process of this.running.values()) {
       process.stop(true)

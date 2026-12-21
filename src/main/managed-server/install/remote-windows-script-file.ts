@@ -14,7 +14,7 @@ export async function runWindowsScriptFile(
   stagingDir: string,
   options?: { signal?: AbortSignal; timeoutMs?: number }
 ): Promise<string> {
-  const scriptPath = joinRemotePath(host, stagingDir, `orca-script-${randomUUID()}.txt`)
+  const scriptPath = joinRemotePath(host, stagingDir, `whale-script-${randomUUID()}.txt`)
   await writeRemoteInstallFile(conn, host, scriptPath, script, { signal: options?.signal })
   return execHostCommand(conn, host, powerShellScriptFileCommand(scriptPath), options)
 }

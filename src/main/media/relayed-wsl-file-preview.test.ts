@@ -122,7 +122,7 @@ function terminalGrant(browserPageId: string) {
   return {
     ...workspace,
     owner: { ...workspace.owner, fileAccess: 'terminal-artifact' as const },
-    root: '/home/me/.orca/attachments'
+    root: '/home/me/.whale/attachments'
   }
 }
 
@@ -147,7 +147,7 @@ describe('a file on a relayed WSL host’s worktree', () => {
       // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: a remote grant only carries the store along.
       {} as never
     )
-    expect(url?.mediaUrl).toMatch(/^orca-media:\/\/file\//)
+    expect(url?.mediaUrl).toMatch(/^whale-media:\/\/file\//)
     expect(sent.map(({ method }) => method)).toEqual(
       expect.arrayContaining(['files.stat', 'files.readChunk'])
     )
@@ -257,7 +257,7 @@ describe('a file on a relayed WSL host’s worktree', () => {
         worktreeRoot: '/home/me/repo',
         fileAccess: 'terminal-artifact'
       },
-      root: '/home/me/.orca/attachments',
+      root: '/home/me/.whale/attachments',
       entryRelativePath: 'notes.md',
       browserPageId: 'page-2'
     })

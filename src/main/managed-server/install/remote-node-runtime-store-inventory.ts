@@ -1,8 +1,8 @@
 import {
-  ORCAD_NODE_RUNTIME_DIR_PREFIX,
-  ORCAD_NODE_RUNTIME_MARKER_FILENAME,
-  ORCAD_RUNTIMES_DIRNAME
-} from '../../../shared/remote-runtime/orcad-distribution/orcad-artifacts'
+  WHALED_NODE_RUNTIME_DIR_PREFIX,
+  WHALED_NODE_RUNTIME_MARKER_FILENAME,
+  WHALED_RUNTIMES_DIRNAME
+} from '../../../shared/remote-runtime/whaled-distribution/whaled-artifacts'
 import { quotePosixShell } from '../../../shared/shell/launch/shell-argument-quoting'
 import { RELAY_REMOTE_DIR } from './remote-install-root'
 import { joinRemotePath, type RemoteHostPlatform } from '../../ssh/remote-host/ssh-remote-platform'
@@ -10,19 +10,19 @@ import { joinRemotePath, type RemoteHostPlatform } from '../../ssh/remote-host/s
 /** Empty per-version reference files protect runtimes from GC. */
 export const RUNTIME_REF_NODE_PREFIX = '.runtime-ref-node-'
 export const RUNTIME_STORE_TOMBSTONE_PREFIX = '.gc-tombstone-'
-export const INVENTORY_OK = '__ORCA_RUNTIME_STORE__OK'
-export const REFS_ERR = '__ORCA_RUNTIME_STORE__REFS_ERR'
+export const INVENTORY_OK = '__WHALE_RUNTIME_STORE__OK'
+export const REFS_ERR = '__WHALE_RUNTIME_STORE__REFS_ERR'
 export const MAX_DIRS = 512
 const SHA256 = /^[0-9a-f]{64}$/
 export const RUNTIME_STORE_ENTRY_NAME = new RegExp(
-  `^${ORCAD_NODE_RUNTIME_DIR_PREFIX}([0-9a-f]{64})$`
+  `^${WHALED_NODE_RUNTIME_DIR_PREFIX}([0-9a-f]{64})$`
 )
 export const RUNTIME_STORE_TOMBSTONE_NAME = new RegExp(
-  `^${RUNTIME_STORE_TOMBSTONE_PREFIX.replace(/\./g, '\\.')}${ORCAD_NODE_RUNTIME_DIR_PREFIX}([0-9a-f]{64})\\.[0-9]+\\.([0-9]+)$`
+  `^${RUNTIME_STORE_TOMBSTONE_PREFIX.replace(/\./g, '\\.')}${WHALED_NODE_RUNTIME_DIR_PREFIX}([0-9a-f]{64})\\.[0-9]+\\.([0-9]+)$`
 )
 // Windows process paths use backslashes.
 const HELD_PATH = new RegExp(
-  `[/\\\\]${ORCAD_RUNTIMES_DIRNAME}[/\\\\](?:${RUNTIME_STORE_TOMBSTONE_PREFIX.replace(/\./g, '\\.')})?${ORCAD_NODE_RUNTIME_DIR_PREFIX}([0-9a-f]{64})[./\\\\]`,
+  `[/\\\\]${WHALED_RUNTIMES_DIRNAME}[/\\\\](?:${RUNTIME_STORE_TOMBSTONE_PREFIX.replace(/\./g, '\\.')})?${WHALED_NODE_RUNTIME_DIR_PREFIX}([0-9a-f]{64})[./\\\\]`,
   'i'
 )
 
@@ -55,7 +55,7 @@ export function runtimeStoreInventoryCommand(
   const refPrefix = RUNTIME_REF_NODE_PREFIX
   return [
     `root=${quotePosixShell(root)}`,
-    `rt="$root"/${ORCAD_RUNTIMES_DIRNAME}`,
+    `rt="$root"/${WHALED_RUNTIMES_DIRNAME}`,
     `[ -d "$rt" ] || { printf '%s\\n' ${INVENTORY_OK}; exit 0; }`,
     `[ -r "$root" ] && [ -x "$root" ] || { printf '%s\\n' ${REFS_ERR}; exit 0; }`,
     'n=0',
@@ -66,13 +66,13 @@ export function runtimeStoreInventoryCommand(
     'for d in "$root"/* "$root"/.[!.]*; do',
     '  [ -d "$d" ] || continue',
     '  name=${d##*/}',
-    `  [ "$name" = ${ORCAD_RUNTIMES_DIRNAME} ] && continue`,
+    `  [ "$name" = ${WHALED_RUNTIMES_DIRNAME} ] && continue`,
     `  [ -r "$d" ] && [ -x "$d" ] || { printf '%s\\n' ${REFS_ERR}; exit 0; }`,
     '  n=$((n+1))',
     `  [ "$n" -le ${MAX_DIRS} ] || { printf '%s\\n' ${REFS_ERR}; exit 0; }`,
     `  printf 'DIR %s\\n' "$name"`,
-    `  if [ -e "$d"/${ORCAD_NODE_RUNTIME_MARKER_FILENAME} ]; then`,
-    `    sha=$(cat "$d"/${ORCAD_NODE_RUNTIME_MARKER_FILENAME}) || { printf '%s\\n' ${REFS_ERR}; exit 0; }`,
+    `  if [ -e "$d"/${WHALED_NODE_RUNTIME_MARKER_FILENAME} ]; then`,
+    `    sha=$(cat "$d"/${WHALED_NODE_RUNTIME_MARKER_FILENAME}) || { printf '%s\\n' ${REFS_ERR}; exit 0; }`,
     `    printf 'REF %s\\n' "$sha"`,
     ...(skipIdleProcs ? ['    refs="$refs$sha "'] : []),
     '  fi',
@@ -83,7 +83,7 @@ export function runtimeStoreInventoryCommand(
     ...(skipIdleProcs ? ['    refs="$refs$ref_sha "'] : []),
     '  done',
     'done',
-    `for e in "$rt"/${ORCAD_NODE_RUNTIME_DIR_PREFIX}* "$rt"/${RUNTIME_STORE_TOMBSTONE_PREFIX}${ORCAD_NODE_RUNTIME_DIR_PREFIX}*; do`,
+    `for e in "$rt"/${WHALED_NODE_RUNTIME_DIR_PREFIX}* "$rt"/${RUNTIME_STORE_TOMBSTONE_PREFIX}${WHALED_NODE_RUNTIME_DIR_PREFIX}*; do`,
     '  [ -d "$e" ] || continue',
     '  ename=${e##*/}',
     `  printf 'ENTRY %s\\n' "$ename"`,
@@ -91,7 +91,7 @@ export function runtimeStoreInventoryCommand(
       ? [`  case "$ename" in ${RUNTIME_STORE_TOMBSTONE_PREFIX}*) need_proc=1;; esac`]
       : []),
     'done',
-    `set -- "$rt"/${ORCAD_NODE_RUNTIME_DIR_PREFIX}*/.verified`,
+    `set -- "$rt"/${WHALED_NODE_RUNTIME_DIR_PREFIX}*/.verified`,
     'if [ -e "$1" ]; then',
     `  order=$(ls -1t -- "$@") || { printf '%s\\n' ${REFS_ERR}; exit 0; }`,
     // Avoid subshell pipeline so `need_proc` and `prev` updates survive the loop; disable globbing on `$order`.
@@ -102,7 +102,7 @@ export function runtimeStoreInventoryCommand(
     `    printf 'VERIFIED %s\\n' "$vname"`,
     ...(skipIdleProcs
       ? [
-          `    vsha=\${vname#${ORCAD_NODE_RUNTIME_DIR_PREFIX}}`,
+          `    vsha=\${vname#${WHALED_NODE_RUNTIME_DIR_PREFIX}}`,
           '    case "$pins" in',
           '      *" $vsha "*) ;;',
           '      *)',
@@ -122,16 +122,16 @@ export function runtimeStoreInventoryCommand(
     'if [ "$need_proc" = 1 ]; then',
     '  if ps_out=$(ps -e -o args= 2>/dev/null); then',
     "    printf 'PROCESS_CHECK ps\\n'",
-    `    printf '%s\\n' "$ps_out" | grep -F -- /${ORCAD_RUNTIMES_DIRNAME}/ | sed 's/^/HOLD /'`,
+    `    printf '%s\\n' "$ps_out" | grep -F -- /${WHALED_RUNTIMES_DIRNAME}/ | sed 's/^/HOLD /'`,
     '  fi',
     '  if [ -n "$(find /proc/self/ -maxdepth 1 -name exe -printf \'%l\\n\' 2>/dev/null)" ]; then',
     "    printf 'PROCESS_CHECK proc\\n'",
-    `    find /proc -maxdepth 2 -mindepth 2 -name exe -printf '%l\\n' 2>/dev/null | grep -F -- /${ORCAD_RUNTIMES_DIRNAME}/ | sed 's/^/HOLD /'`,
+    `    find /proc -maxdepth 2 -mindepth 2 -name exe -printf '%l\\n' 2>/dev/null | grep -F -- /${WHALED_RUNTIMES_DIRNAME}/ | sed 's/^/HOLD /'`,
     '  elif [ -n "$(readlink /proc/self/exe 2>/dev/null)" ]; then',
     "    printf 'PROCESS_CHECK proc\\n'",
     '    for p in /proc/[0-9]*/exe; do',
     '      t=$(readlink "$p" 2>/dev/null) || continue',
-    `      case "$t" in */${ORCAD_RUNTIMES_DIRNAME}/*) printf 'HOLD %s\\n' "$t";; esac`,
+    `      case "$t" in */${WHALED_RUNTIMES_DIRNAME}/*) printf 'HOLD %s\\n' "$t";; esac`,
     '    done',
     '  fi',
     'fi',

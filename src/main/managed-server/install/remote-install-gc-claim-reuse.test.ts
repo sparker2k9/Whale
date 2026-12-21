@@ -6,20 +6,20 @@ import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { RELAY_INSTALL_LOCK_NAME } from '../../../shared/remote-runtime/relay/relay-install-lock-name'
 import { getRemoteHostPlatform } from '../../ssh/remote-host/ssh-remote-platform'
-import type { OrcadHostTransport } from './orcad-host-transport'
-import { createLocalOrcadHostTransport } from './orcad-local-host-transport'
-import type * as RecordedProbe from './orcad-remote-node-runtime-recorded-probe'
-import { REMOTE_NODE_RUNTIME_READY } from './orcad-remote-node-runtime-report'
+import type { WhaledHostTransport } from './whaled-host-transport'
+import { createLocalWhaledHostTransport } from './whaled-local-host-transport'
+import type * as RecordedProbe from './whaled-remote-node-runtime-recorded-probe'
+import { REMOTE_NODE_RUNTIME_READY } from './whaled-remote-node-runtime-report'
 import {
   acquireInstallLockOrReuse,
   checkCachedSlotReuseBeforeLock,
   checkCompleteSlotReuseBeforeLock,
-  type InstallOrcadBundleOptions
-} from './orcad-remote-stage-reuse'
+  type InstallWhaledBundleOptions
+} from './whaled-remote-stage-reuse'
 import { relayGcClaimPath } from './remote-install-gc-claim'
-import { ORCAD_INSTALL_MODEL, RELAY_INSTALL_MODEL } from './remote-install-model'
+import { WHALED_INSTALL_MODEL, RELAY_INSTALL_MODEL } from './remote-install-model'
 
-vi.mock('./orcad-remote-node-runtime-recorded-probe', async (importOriginal) => ({
+vi.mock('./whaled-remote-node-runtime-recorded-probe', async (importOriginal) => ({
   ...(await importOriginal<typeof RecordedProbe>()),
   // The pinned runtime reads as cached, so only the slot half of the combined probe decides.
   recordedRemoteNodeRuntimeProbeCommand: () => `echo ${REMOTE_NODE_RUNTIME_READY}`
@@ -40,7 +40,7 @@ afterEach(() => {
 function completeSlot(files: readonly string[]): { slot: string; claim: string } {
   const root = mkdtempSync(join(tmpdir(), 'gc-claim-reuse-'))
   dirs.push(root)
-  const slot = join(root, 'orcad-1.0.0')
+  const slot = join(root, 'whaled-1.0.0')
   for (const file of files) {
     mkdirSync(join(slot, file, '..'), { recursive: true })
     writeFileSync(join(slot, file), '')
@@ -55,7 +55,7 @@ describeOnPosix('pre-lock reuse with a held cleanup claim', () => {
   ]
   const completeCheck = (slot: string) =>
     checkCompleteSlotReuseBeforeLock({
-      conn: createLocalOrcadHostTransport(),
+      conn: createLocalWhaledHostTransport(),
       host,
       remoteDir: slot,
       installModel: RELAY_INSTALL_MODEL,
@@ -71,18 +71,18 @@ describeOnPosix('pre-lock reuse with a held cleanup claim', () => {
 
   it('falls through to the lock path from the cached-slot probe', async () => {
     const { slot, claim } = completeSlot([
-      ...ORCAD_INSTALL_MODEL.requiredArtifacts(host, target),
-      ORCAD_INSTALL_MODEL.installCompleteFilename
+      ...WHALED_INSTALL_MODEL.requiredArtifacts(host, target),
+      WHALED_INSTALL_MODEL.installCompleteFilename
     ])
     // A remote slot: the local transport's cleanup hook would skip the cached fast path.
-    const conn: OrcadHostTransport = Object.create(createLocalOrcadHostTransport(), {
+    const conn: WhaledHostTransport = Object.create(createLocalWhaledHostTransport(), {
       cleanupTransport: { value: undefined }
     })
-    const options: InstallOrcadBundleOptions = {
+    const options: InstallWhaledBundleOptions = {
       conn,
       host,
       target,
-      localOrcadDir: slot,
+      localWhaledDir: slot,
       nodeRuntimeArchive: () => Promise.reject(new Error('a cached slot needs no runtime archive')),
       recordedNodeRuntimeProbe: true
     }
@@ -100,12 +100,12 @@ describeOnPosix('zero-wait sweep that loses its recheck to a cleanup claim', () 
       RELAY_INSTALL_MODEL.installCompleteFilename
     ])
     const lockDir = join(slot, RELAY_INSTALL_LOCK_NAME)
-    const base = createLocalOrcadHostTransport()
+    const base = createLocalWhaledHostTransport()
     let claimed = false
     let claimProbes = 0
     // GC claims the slot right after the sweep creates its lock (so the under-lock recheck loses),
     // then finishes before the full wait probes the claim again.
-    const conn: OrcadHostTransport = Object.create(base, {
+    const conn: WhaledHostTransport = Object.create(base, {
       exec: {
         value: async (command: string, options?: object) => {
           if (command.includes(claim) && command.includes('LOCKED') && ++claimProbes === 3) {

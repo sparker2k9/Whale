@@ -1,20 +1,20 @@
 /**
- * glibc keeps the ~70 MB V8 frees after compiling orcad's bundle stranded in its main arena; serving
- * allocations of 16 KB and up from mmap returns them (WSL host orcad 232 -> 192 MB, daemon 79 -> 71 MB
+ * glibc keeps the ~70 MB V8 frees after compiling whaled's bundle stranded in its main arena; serving
+ * allocations of 16 KB and up from mmap returns them (WSL host whaled 232 -> 192 MB, daemon 79 -> 71 MB
  * at idle, flood throughput unchanged). glibc reads GLIBC_TUNABLES only at exec, so the launch sets it
  * and each host process removes it at once: shells, agents and git must keep the user's malloc.
  */
-import type { OrcadLaunchEnvEntry } from '../managed-server/install/orcad-host-transport'
+import type { WhaledLaunchEnvEntry } from '../managed-server/install/whaled-host-transport'
 
 export const HOST_MALLOC_TUNABLES = 'glibc.malloc.mmap_threshold=16384'
 export const GLIBC_TUNABLES_ENV = 'GLIBC_TUNABLES'
 /** Says the launch, not the user, set GLIBC_TUNABLES; nothing else may be removed. */
-export const HOST_MALLOC_TUNABLES_ENV = 'ORCA_HOST_MALLOC_TUNABLES'
+export const HOST_MALLOC_TUNABLES_ENV = 'WHALE_HOST_MALLOC_TUNABLES'
 
 let claimed: string | null = null
 
 /** A GLIBC_TUNABLES the user already set (e.g. via WSLENV) wins; the claim then leaves it alone. */
-export function hostMallocTunablesLaunchEnv(): OrcadLaunchEnvEntry[] {
+export function hostMallocTunablesLaunchEnv(): WhaledLaunchEnvEntry[] {
   return [
     [GLIBC_TUNABLES_ENV, HOST_MALLOC_TUNABLES, 'keep-existing'],
     [HOST_MALLOC_TUNABLES_ENV, HOST_MALLOC_TUNABLES]
