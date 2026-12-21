@@ -122,7 +122,7 @@ export function ConnectorPageBrowserPicker({
             request.revealing = true
             beforeWorkspaceReveal?.()
           },
-          onOpenedInOrca: (page) => {
+          onOpenedInWhale: (page) => {
             localPage = page
           }
         })
@@ -182,10 +182,10 @@ export function ConnectorPageBrowserPicker({
       Icon: Globe
     },
     local: {
-      label: t('bots.connectorBrowser.localOrcaBrowser', 'Orca browser on this computer'),
+      label: t('bots.connectorBrowser.localWhaleBrowser', 'Whale browser on this computer'),
       description: t(
-        'bots.connectorBrowser.localOrcaSignIn',
-        '{{service}} sign-in in Orca on this computer.',
+        'bots.connectorBrowser.localWhaleSignIn',
+        '{{service}} sign-in in Whale on this computer.',
         {
           service
         }
@@ -193,10 +193,10 @@ export function ConnectorPageBrowserPicker({
       Icon: Monitor
     },
     paired: {
-      label: t('bots.connectorBrowser.pairedOrcaBrowser', 'Orca browser on {{host}}', { host }),
+      label: t('bots.connectorBrowser.pairedWhaleBrowser', 'Whale browser on {{host}}', { host }),
       description: t(
-        'bots.connectorBrowser.pairedOrcaSignIn',
-        '{{service}} sign-in in Orca for {{host}}.',
+        'bots.connectorBrowser.pairedWhaleSignIn',
+        '{{service}} sign-in in Whale for {{host}}.',
         {
           service,
           host

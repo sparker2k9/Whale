@@ -29,18 +29,18 @@ import {
 } from './browser/extensions/storage/browser-extension-storage-sync'
 
 /**
- * Orca's API shim for extension service workers, bundled into one standalone script that the
- * extension's own worker loads first (Orca puts an importScripts or side-effect import at its top).
+ * Whale's API shim for extension service workers, bundled into one standalone script that the
+ * extension's own worker loads first (Whale puts an importScripts or side-effect import at its top).
  * It installs the same `chrome.*` additions as the page preload, over fetch instead of IPC.
  */
 
 const FAILED: BrowserExtensionInvokeReply = {
   ok: false,
-  error: 'Orca could not handle this extension call'
+  error: 'Whale could not handle this extension call'
 }
 const RECONNECT_DELAY_MS = 1000
 
-// Why captured now: extension code that wraps fetch later must not see or break Orca's calls.
+// Why captured now: extension code that wraps fetch later must not see or break Whale's calls.
 const nativeFetch = globalThis.fetch.bind(globalThis)
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -192,7 +192,7 @@ const bridge: BrowserExtensionMainWorldBridge = {
   passesFilter: passesBrowserExtensionEventFilter
 }
 
-const INSTALLED = Symbol.for('orca.browserExtensionWorkerApi')
+const INSTALLED = Symbol.for('whale.browserExtensionWorkerApi')
 // Why only once, and only in the service worker: a second copy (the worker importing its own
 // script again, or a page's own Worker on that file) would take the event stream from the first.
 if (

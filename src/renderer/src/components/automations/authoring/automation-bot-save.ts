@@ -19,7 +19,7 @@ import { buildDraftSchedule, draftEdits } from './automation-draft-model'
 import {
   createAutomationOnDestination,
   saveExistingAutomation
-} from './automation-orca-save-operations'
+} from './automation-whale-save-operations'
 import { completeAutomationSave } from './automation-save-completion'
 import type { AutomationSaveContext } from './automation-save-context'
 import {
@@ -60,7 +60,7 @@ export function botHostUnavailableNotice(
     return {
       message: translate(
         'automations.botTarget.hostNeedsUpdate',
-        'Update the Orca server on {host} so its bots can have automations.'
+        'Update the Whale server on {host} so its bots can have automations.'
       ).replace('{host}', () => botHost.authorityLabel),
       recovery,
       severity: 'owner'

@@ -6,8 +6,8 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
-import { useOrcaTeamFeatureBlocked } from '@/lib/orca-team-policy'
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../shared/orca-profiles/orca-cloud-team-policy'
+import { useWhaleTeamFeatureBlocked } from '@/lib/whale-team-policy'
+import { WHALE_CLOUD_TEAM_POLICY_FLAGS } from '../../../../shared/whale-profiles/whale-cloud-team-policy'
 import { ArtifactPublishContent, type PublishedLinkLookup } from './ArtifactPublishContent'
 import { getPublishedArtifactLink } from './artifact-published-link-client'
 import {
@@ -62,12 +62,12 @@ export function ArtifactPublishButton({
   const lookupSequence = useRef(0)
   const popoverContentRef = useRef<HTMLDivElement>(null)
   const dismissedByExternalFocusRef = useRef(false)
-  const authStatus = useAppStoreKey('orcaProfileAuthStatus')
+  const authStatus = useAppStoreKey('whaleProfileAuthStatus')
   const openSettingsPage = appStoreActions.openSettingsPage
   const openSettingsTarget = appStoreActions.openSettingsTarget
   const settings = useAppStoreKey('settings')
   const signedIn = authStatus?.state === 'connected'
-  const teamBlocked = useOrcaTeamFeatureBlocked(ORCA_CLOUD_TEAM_POLICY_FLAGS.artifactSharing)
+  const teamBlocked = useWhaleTeamFeatureBlocked(WHALE_CLOUD_TEAM_POLICY_FLAGS.artifactSharing)
   const sharingEnabled = !teamBlocked && settings?.artifactSharingEnabled === true
   const accountKey =
     authStatus?.state === 'connected'

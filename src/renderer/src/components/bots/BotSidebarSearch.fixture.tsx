@@ -82,7 +82,7 @@ function store(hidePausedBots: boolean, bots: Bot[] = BOTS) {
         id: owner.folderWorkspaceId,
         projectGroupId: 'bots',
         name: owner.name,
-        folderPath: `/home/me/.orca/bots/${owner.folder}`
+        folderPath: `/home/me/.whale/bots/${owner.folder}`
       })
     )
   }
@@ -309,7 +309,7 @@ function capped(
           id: owner.folderWorkspaceId,
           projectGroupId: 'bots',
           name: owner.name,
-          folderPath: `/home/me/.orca/bots/${owner.folder}`
+          folderPath: `/home/me/.whale/bots/${owner.folder}`
         })
       )
     },
@@ -326,7 +326,7 @@ function capped(
           className="flex flex-col overflow-hidden bg-worktree-sidebar text-worktree-sidebar-foreground"
           style={{ height: options.windowHeight ?? 700 }}
         >
-          <div className="h-9 shrink-0 px-4 py-2 text-xs">Orca</div>
+          <div className="h-9 shrink-0 px-4 py-2 text-xs">Whale</div>
           <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
             <SidebarContentViewport>
               <SidebarNav />

@@ -36,7 +36,7 @@ describe('ZCode managed hooks', () => {
   let cliDir: string
 
   beforeEach(() => {
-    home = mkdtempSync(join(tmpdir(), 'orca-zcode-hooks-'))
+    home = mkdtempSync(join(tmpdir(), 'whale-zcode-hooks-'))
     cliDir = join(home, '.zcode', 'cli')
     mkdirSync(cliDir, { recursive: true })
     homedirMock.mockReturnValue(home)
@@ -48,7 +48,7 @@ describe('ZCode managed hooks', () => {
     rmSync(home, { recursive: true, force: true })
   })
 
-  // npm zcode-app-cli reads only setting.json and creates it on first launch, so Orca must never create it.
+  // npm zcode-app-cli reads only setting.json and creates it on first launch, so Whale must never create it.
   it('installs into an existing setting.json, locally and remotely, without creating one', async () => {
     const configPath = join(cliDir, 'config.json')
     const settingsPath = join(cliDir, 'setting.json')

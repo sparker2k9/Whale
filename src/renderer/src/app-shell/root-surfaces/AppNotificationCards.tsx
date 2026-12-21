@@ -42,7 +42,7 @@ const UnexpectedSignoutCard = lazy(() =>
 
 export const AGENT_CLI_INVITE_AFTER_ONBOARDING_MS = 48 * 60 * 60 * 1000
 
-/** New users get the auto-update ask once they've lived with Orca for two days. */
+/** New users get the auto-update ask once they've lived with Whale for two days. */
 export function isAgentCliInviteAllowed(onboardingClosedAt: number | null, now: number): boolean {
   return (
     onboardingClosedAt !== null && now - onboardingClosedAt >= AGENT_CLI_INVITE_AFTER_ONBOARDING_MS
@@ -51,13 +51,13 @@ export function isAgentCliInviteAllowed(onboardingClosedAt: number | null, now: 
 
 // The CLI invitation is independent of the app updater's sidebar pill.
 function agentCliCardGate(
-  { agentCliUpdates, settings, orcaProfileAuthStatus }: AppState,
+  { agentCliUpdates, settings, whaleProfileAuthStatus }: AppState,
   inviteAllowed: boolean | null
 ) {
   if (!agentCliUpdates.size) {
     return null
   }
-  const policy = agentCliPolicy(orcaProfileAuthStatus)
+  const policy = agentCliPolicy(whaleProfileAuthStatus)
   const mode = effectiveAgentCliUpdateMode(settings, policy)
   if (mode === 'off' && agentCliUpdates.size === 1 && agentCliUpdates.has('')) {
     return null

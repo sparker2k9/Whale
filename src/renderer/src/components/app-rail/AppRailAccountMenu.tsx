@@ -3,7 +3,7 @@ import { Settings } from 'lucide-react'
 import { useAppStore } from '@/store/index'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { cn } from '@/lib/class-names'
-import type { OrcaProfileCloudSummary } from '../../../../shared/orca-profiles/orca-profiles'
+import type { WhaleProfileCloudSummary } from '../../../../shared/whale-profiles/whale-profiles'
 import { useTranslate } from '@/i18n/use-translate'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { DropdownMenu, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
@@ -25,19 +25,19 @@ const LazyAppRailAccountMenuContent = lazyWithRetry(
   { reloadKey: 'app-rail-account-menu-content' }
 )
 
-const LazyOrcaProfileSignOutConfirmDialog = lazyWithRetry(
+const LazyWhaleProfileSignOutConfirmDialog = lazyWithRetry(
   () =>
-    import('@/components/orca-profiles/OrcaProfileSignOutConfirmDialog').then((module) => ({
-      default: module.OrcaProfileSignOutConfirmDialog
+    import('@/components/whale-profiles/WhaleProfileSignOutConfirmDialog').then((module) => ({
+      default: module.WhaleProfileSignOutConfirmDialog
     })),
-  { reloadKey: 'orca-profile-sign-out-confirm-dialog' }
+  { reloadKey: 'whale-profile-sign-out-confirm-dialog' }
 )
 
 export type AppRailAccount = { name: string; email: string | undefined; initial: string }
 
 /** How the signed-in account reads on the rail: its name (else email, else `fallbackName`) and that name's initial. */
 export function appRailAccount(
-  cloud: OrcaProfileCloudSummary | undefined,
+  cloud: WhaleProfileCloudSummary | undefined,
   fallbackName: string
 ): AppRailAccount {
   const email = cloud?.email.trim() || undefined
@@ -69,15 +69,15 @@ export function AppRailAccountMenu({
 }): React.JSX.Element {
   const t = useTranslate()
   const signedIn = useAppStoreKey(
-    'orcaProfileAuthStatus',
-    (orcaProfileAuthStatus) => orcaProfileAuthStatus?.state === 'connected'
+    'whaleProfileAuthStatus',
+    (whaleProfileAuthStatus) => whaleProfileAuthStatus?.state === 'connected'
   )
   // A stable store reference, so the rail re-renders only when the auth status changes.
   const cloud = useAppStoreKey(
-    'orcaProfileAuthStatus',
-    (orcaProfileAuthStatus) => orcaProfileAuthStatus?.cloud
+    'whaleProfileAuthStatus',
+    (whaleProfileAuthStatus) => whaleProfileAuthStatus?.cloud
   )
-  const fallbackName = t('auto.components.settings.orcaAccount.account', 'Orca account')
+  const fallbackName = t('auto.components.settings.whaleAccount.account', 'Whale account')
   const account = useMemo(
     () => (signedIn ? appRailAccount(cloud, fallbackName) : null),
     [signedIn, cloud, fallbackName]
@@ -104,7 +104,7 @@ export function AppRailAccountMenu({
       return
     }
     setSigningOut(true)
-    const result = await useAppStore.getState().signOutCurrentOrcaProfile()
+    const result = await useAppStore.getState().signOutCurrentWhaleProfile()
     setSigningOut(false)
     if (result) {
       setSignOutOpen(false)
@@ -195,7 +195,7 @@ export function AppRailAccountMenu({
       ) : null}
       {hasOpenedSignOut ? (
         <React.Suspense fallback={null}>
-          <LazyOrcaProfileSignOutConfirmDialog
+          <LazyWhaleProfileSignOutConfirmDialog
             open={signOutOpen}
             onOpenChange={setSignOutOpen}
             onConfirm={() => void confirmSignOut()}

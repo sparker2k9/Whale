@@ -8,11 +8,11 @@ import type { Bot } from '../../../../../shared/bot-types'
 import type { ExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import { automationWontFire } from './automation-wont-fire'
 import { AttentionDot } from '@/components/bots/AttentionDot'
-import { useOrcaCloudSignedOut } from '../../bots/orca-cloud-signed-out'
+import { useWhaleCloudSignedOut } from '../../bots/whale-cloud-signed-out'
 
 type WontFireProps = { automation: Pick<Automation, 'bot' | 'on' | 'dtstart'> }
 
-/** The host of the automation's bot, whose Orca Cloud says whether webhooks run. */
+/** The host of the automation's bot, whose Whale Cloud says whether webhooks run. */
 function automationBotHost(
   automation: WontFireProps['automation'],
   bots: readonly Bot[]
@@ -30,7 +30,7 @@ export function AutomationWontFireMark({
     automation,
     useBotsEnabled() ? bots : [],
     webhooks,
-    useOrcaCloudSignedOut()
+    useWhaleCloudSignedOut()
   )
   if (!wontFire) {
     return null
@@ -61,7 +61,7 @@ export function AutomationWontFireNote({ automation }: WontFireProps): React.JSX
     automation,
     bots,
     useBotWebhooks(automationBotHost(automation, bots)),
-    useOrcaCloudSignedOut()
+    useWhaleCloudSignedOut()
   )
   if (!wontFire) {
     return null

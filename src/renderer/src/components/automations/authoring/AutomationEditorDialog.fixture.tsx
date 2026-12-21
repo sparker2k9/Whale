@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../shared/whale-profiles/constants'
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import type { Worktree } from '../../../../../shared/worktree/types'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
@@ -10,8 +10,8 @@ import { AutomationEditorDialog, type AutomationDraft } from './AutomationEditor
 
 const REPO: Repo = {
   id: 'repo-1',
-  path: '/Users/me/orca',
-  displayName: 'orca',
+  path: '/Users/me/whale',
+  displayName: 'whale',
   badgeColor: '',
   addedAt: 1
 }
@@ -113,7 +113,7 @@ export const medium = editorFixture(600)
 export const narrowLongName = editorFixture(360, {
   ...DRAFT,
   name: 'Weekday dependency audit across every repository',
-  scheduleWarning: 'This schedule was edited outside Orca and will be replaced on save.'
+  scheduleWarning: 'This schedule was edited outside Whale and will be replaced on save.'
 })
 
 /** The default 1080px dialog keeps its two columns. */

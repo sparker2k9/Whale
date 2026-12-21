@@ -16,7 +16,7 @@ import {
   type BackendConnectionStatus,
   type BackendConnectionListener
 } from '../../shared/backend/backend-service-constants'
-import { ORCA_DESKTOP_CORE_OWNER_IS_BACKEND } from '../../shared/backend/desktop-core-owner-switch'
+import { WHALE_DESKTOP_CORE_OWNER_IS_BACKEND } from '../../shared/backend/desktop-core-owner-switch'
 import { acquireBackendPort } from '../backend/acquire-backend-port'
 
 let connection: BackendPortRpc | undefined
@@ -103,7 +103,7 @@ function runAttempt(
         adaptRendererPort(port),
         'toRenderer',
         (frame) => {
-          if (!ORCA_DESKTOP_CORE_OWNER_IS_BACKEND || connection !== client) {
+          if (!WHALE_DESKTOP_CORE_OWNER_IS_BACKEND || connection !== client) {
             return false
           }
           client.notePeerActivity()
@@ -128,7 +128,7 @@ function runAttempt(
           }
         },
         incarnation,
-        ORCA_DESKTOP_CORE_OWNER_IS_BACKEND
+        WHALE_DESKTOP_CORE_OWNER_IS_BACKEND
           ? {
               limits: BACKEND_DOCUMENT_RPC_LIMITS,
               stallTimeoutMs: 30_000,
@@ -204,8 +204,8 @@ ipcRenderer.on(BACKEND_CONNECTION_CHANGED, (_event, state: BackendConnectionStat
 })
 
 export function invokeDirect(method: string, params?: unknown): Promise<unknown> {
-  if (!ORCA_DESKTOP_CORE_OWNER_IS_BACKEND || !isDirectMethod(method)) {
-    return Promise.reject(new Error('This operation is not available to Orca windows.'))
+  if (!WHALE_DESKTOP_CORE_OWNER_IS_BACKEND || !isDirectMethod(method)) {
+    return Promise.reject(new Error('This operation is not available to Whale windows.'))
   }
   if (!connection && method === 'terminalPreview:fit') {
     return Promise.resolve(null)
@@ -243,7 +243,7 @@ export function unsubscribePreview(ptyId: string): Promise<void> {
 }
 
 export function sendStream(frame: BackendStreamFrame): boolean {
-  if (!ORCA_DESKTOP_CORE_OWNER_IS_BACKEND || !transport) {
+  if (!WHALE_DESKTOP_CORE_OWNER_IS_BACKEND || !transport) {
     return false
   }
   return transport.sendStream(frame)
@@ -265,7 +265,7 @@ export function streamListenerCount(channel: string): number {
 }
 
 export function onStream(channel: string, listener: (payload: unknown) => void): () => void {
-  if (ORCA_DESKTOP_CORE_OWNER_IS_BACKEND && !streamListeners.size && !connection) {
+  if (WHALE_DESKTOP_CORE_OWNER_IS_BACKEND && !streamListeners.size && !connection) {
     void connect().catch(() => {})
   }
   const listeners = streamListeners.get(channel) ?? new Set()

@@ -9,7 +9,7 @@ import {
 import { guestFocusTakesTyping } from '../../../shared/browser/element-grab/browser-grab-native-keys'
 import { BrowserPickerFrameDom } from '../../../shared/browser/element-grab/browser-picker-frame-dom'
 
-const HOST_ID = '__orca-grab-host'
+const HOST_ID = '__whale-grab-host'
 
 /** The page world's description of a picked element's target, as the overlay script built it. */
 export type PageTargetDescription = Record<string, unknown>

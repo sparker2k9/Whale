@@ -13,7 +13,7 @@ import { makeTestBot } from '../../../../shared/bots/bot.test-fixture'
 import type { Bot } from '../../../../shared/bot-types'
 import type { BotGroup } from '../../../../shared/bots/bot-group'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../shared/execution-host/execution-host'
-import { getDefaultSettings } from '../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../shared/whale-profiles/constants'
 import { SidebarBotsSection } from './SidebarBotsSection'
 
 vi.mock('./team-share/BotTeamShareDialogHost', () => ({

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AlertCircle, Loader2 } from 'lucide-react'
-import { ORCA_BROWSER_GUEST_WEB_PREFERENCES_ATTRIBUTE } from '../../../../shared/browser/guest-lifecycle/browser-guest-web-preferences'
+import { WHALE_BROWSER_GUEST_WEB_PREFERENCES_ATTRIBUTE } from '../../../../shared/browser/guest-lifecycle/browser-guest-web-preferences'
 import { moveFocusToRendererBeforeWebviewDetach } from '@/components/browser-pane/host-guest/webview-registry'
 import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
@@ -36,7 +36,7 @@ function attachArtifactWebview({
 }): () => void {
   const webview = document.createElement('webview') as Electron.WebviewTag
   webview.setAttribute('partition', partition)
-  webview.setAttribute('webpreferences', ORCA_BROWSER_GUEST_WEB_PREFERENCES_ATTRIBUTE)
+  webview.setAttribute('webpreferences', WHALE_BROWSER_GUEST_WEB_PREFERENCES_ATTRIBUTE)
   webview.setAttribute(
     'aria-label',
     translate('auto.components.artifacts.preview', 'Artifact preview')

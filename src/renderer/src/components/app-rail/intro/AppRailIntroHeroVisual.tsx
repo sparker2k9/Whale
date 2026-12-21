@@ -21,7 +21,7 @@ function MiniRailIcon({
     >
       <Icon size={12} strokeWidth={1.75} />
       {dot ? (
-        <span className="orca-app-rail-intro-dot absolute top-[3px] right-[3px] size-1.5 rounded-full bg-unread ring-2 ring-worktree-sidebar" />
+        <span className="whale-app-rail-intro-dot absolute top-[3px] right-[3px] size-1.5 rounded-full bg-unread ring-2 ring-worktree-sidebar" />
       ) : null}
     </span>
   )
@@ -37,7 +37,7 @@ function MiniRow({
   detail: string
 }): React.JSX.Element {
   return (
-    <div className="orca-app-rail-intro-row flex items-start gap-[7px] rounded-[7px] bg-foreground/5 px-[7px] py-1.5">
+    <div className="whale-app-rail-intro-row flex items-start gap-[7px] rounded-[7px] bg-foreground/5 px-[7px] py-1.5">
       <span
         className={cn(
           'mt-1 size-1.5 shrink-0 rounded-full',
@@ -61,7 +61,7 @@ export function AppRailIntroHeroVisual(): React.JSX.Element {
       className="relative h-[11rem] overflow-hidden border-b border-(--notice-border) bg-[radial-gradient(120%_100%_at_0%_0%,color-mix(in_srgb,var(--unread)_24%,transparent),transparent_55%),radial-gradient(90%_90%_at_100%_100%,color-mix(in_srgb,var(--agent-question)_14%,transparent),transparent_60%)]"
     >
       <div className="absolute top-6 left-6 flex h-[10.5rem] w-[18.75rem] overflow-hidden rounded-[10px] border border-(--notice-border) bg-worktree-sidebar text-foreground shadow-floating">
-        <div className="orca-app-rail-intro-rail flex w-[2.125rem] shrink-0 flex-col items-center gap-[9px] border-r border-worktree-sidebar-border pt-3">
+        <div className="whale-app-rail-intro-rail flex w-[2.125rem] shrink-0 flex-col items-center gap-[9px] border-r border-worktree-sidebar-border pt-3">
           <MiniRailIcon icon={Layers} />
           <MiniRailIcon icon={Bell} active dot />
           <MiniRailIcon icon={List} />

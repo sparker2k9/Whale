@@ -2,7 +2,7 @@
 import { expect, it, vi } from 'vitest'
 import { useAppStore } from '@/store/index'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
-import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../shared/whale-profiles/constants'
 import { keepAppRail } from './app-rail-intro-actions'
 
 it('applies a rail edit made while Keep is saving on top of the kept settings', async () => {

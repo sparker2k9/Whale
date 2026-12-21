@@ -15,11 +15,11 @@ import {
   getDraftExtraAgentArgsError,
   parseDraftTime
 } from './automation-draft-model'
-import { saveOrcaAutomation } from './automation-orca-save'
+import { saveWhaleAutomation } from './automation-whale-save'
 import { botTargetError, saveBotAutomation } from './automation-bot-save'
 import type { AutomationSaveContext } from './automation-save-context'
 
-/** Validates editor input then runs the Orca save transaction. */
+/** Validates editor input then runs the Whale save transaction. */
 export function createAutomationSaveAction(context: AutomationSaveContext) {
   return async function saveAutomation(now = Date.now()): Promise<void> {
     const { store, local, destinationForm, destination } = context
@@ -171,7 +171,7 @@ export function createAutomationSaveAction(context: AutomationSaveContext) {
         )
         return
       }
-      await saveOrcaAutomation(context, { hour, minute, now, surface })
+      await saveWhaleAutomation(context, { hour, minute, now, surface })
     } catch (error) {
       toast.error(
         error instanceof Error

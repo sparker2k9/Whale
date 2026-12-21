@@ -24,10 +24,10 @@ const longProposal: BotProposal = {
   name: 'Eng-Bot-Builder',
   mascot: 'B1',
   purpose:
-    'I build Orca bots for Carol, and every bot I recruit follows ~/.orca/bots/company_guide.md.',
+    'I build Whale bots for Carol, and every bot I recruit follows ~/.whale/bots/company_guide.md.',
   watches:
-    'Requests to create, revise, or retire an Orca bot, plus the roster in ~/.orca/bots so a new bot never duplicates one that already exists, and any change to ~/.orca/bots/company_guide.md.',
-  does: "Checks the roster so it does not duplicate a bot, drafts the new bot's purpose and SOUL.md, and proposes it as a card. Every bot it recruits has to follow ~/.orca/bots/company_guide.md: GitHub comments and pull requests only as carol-gh, and community pull requests get credit to their original author in the description.",
+    'Requests to create, revise, or retire an Whale bot, plus the roster in ~/.whale/bots so a new bot never duplicates one that already exists, and any change to ~/.whale/bots/company_guide.md.',
+  does: "Checks the roster so it does not duplicate a bot, drafts the new bot's purpose and SOUL.md, and proposes it as a card. Every bot it recruits has to follow ~/.whale/bots/company_guide.md: GitHub comments and pull requests only as carol-gh, and community pull requests get credit to their original author in the description.",
   reports:
     'A Create-bot card for Carol to accept, then which bot was made, what it watches, and anything in the company guide it could not follow.'
 }
@@ -97,7 +97,7 @@ export const proposalLongPurpose = defineFixture({
     {
       ...longProposal,
       purpose:
-        'I build Orca bots for Carol, and every bot I recruit follows ~/.orca/bots/company_guide.md, checks the roster first, and never duplicates a bot that already exists here.'
+        'I build Whale bots for Carol, and every bot I recruit follows ~/.whale/bots/company_guide.md, checks the roster first, and never duplicates a bot that already exists here.'
     },
     'Proposed by CoS'
   )
@@ -115,7 +115,7 @@ const HERMES_SOURCES = [
 const withNudge = (): void => {
   seedNewBotFixture()()
   try {
-    localStorage.removeItem('orca.bots.import-nudge-dismissed')
+    localStorage.removeItem('whale.bots.import-nudge-dismissed')
   } catch {
     // The nudge stays hidden; the shot shows it missing.
   }

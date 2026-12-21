@@ -17,7 +17,7 @@ import { BotUpNextSection } from './BotUpNextSection'
 import { botUpNextGlowScope } from './bot-up-next-reveal'
 
 const bot = makeTestBot()
-const link = 'https://github.com/stablyai/orca/pull/1'
+const link = 'https://github.com/sparker2k9/Whale/pull/1'
 const suggestion: Suggestion = {
   id: 's1',
   title: 'Review PR 1',

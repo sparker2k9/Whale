@@ -126,7 +126,7 @@ export type CachedPluginAppTheme = {
   tokens: Record<string, string>
 }
 
-/** What an app theme paint needs: a plugin theme, or one Orca synthesizes (Match Terminal). */
+/** What an app theme paint needs: a plugin theme, or one Whale synthesizes (Match Terminal). */
 export type AppThemePaint = Pick<PluginThemeRegistration, 'base' | 'tokens'> & {
   id: string
   revision: string
@@ -143,7 +143,7 @@ const PUBLIC_TOKENS = new Set<string>(PLUGIN_APP_THEME_TOKENS)
 const appliedPluginTokens = new WeakMap<object, readonly string[]>()
 // Why: plugin themes load after discovery and Match Terminal after settings; repainting from
 // this cache before first paint avoids flashing the built-in theme on every launch.
-const PLUGIN_THEME_CACHE_KEY = 'orca.pluginAppTheme.lastApplied'
+const PLUGIN_THEME_CACHE_KEY = 'whale.pluginAppTheme.lastApplied'
 
 function setPluginTokens(root: PluginThemeRoot, tokens: Record<string, string>): void {
   for (const token of appliedPluginTokens.get(root) ?? []) {
@@ -187,7 +187,7 @@ function withFloatingSurfaces(tokens: Record<string, string>): Record<string, st
 const MAX_WARNED_TOKENS = 8
 let lastUnpaintableWarning = ''
 
-/** One dev warning per theme that sets colors Orca won't paint; names only, values are the
+/** One dev warning per theme that sets colors Whale won't paint; names only, values are the
  *  plugin's own text. */
 function warnUnpaintableTokens(themeId: string, tokens: Readonly<Record<string, string>>): void {
   const names = Object.keys(tokens).filter((token) => !isPaintableThemeColorValue(tokens[token]))
@@ -203,7 +203,7 @@ function warnUnpaintableTokens(themeId: string, tokens: Readonly<Record<string, 
   const shown = names.slice(0, MAX_WARNED_TOKENS).join(', ')
   const more = names.length > MAX_WARNED_TOKENS ? ` +${names.length - MAX_WARNED_TOKENS}` : ''
   console.warn(
-    `[plugin-theme] ${names.length} token(s) keep Orca's colors because their values change with the color scheme or are not plain colors: ${shown}${more}`
+    `[plugin-theme] ${names.length} token(s) keep Whale's colors because their values change with the color scheme or are not plain colors: ${shown}${more}`
   )
 }
 

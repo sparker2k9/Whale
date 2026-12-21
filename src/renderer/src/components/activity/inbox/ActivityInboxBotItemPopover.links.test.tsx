@@ -49,7 +49,7 @@ vi.mock('@/lib/browser/navigation/app-http-link-open', async (orig) => {
 })
 vi.mock('@/lib/browser/navigation/http-link-destinations', async (orig) => {
   const actual = await orig<Record<string, unknown>>()
-  return { ...actual, openRoutedHttpLink: vi.fn(() => 'orca') }
+  return { ...actual, openRoutedHttpLink: vi.fn(() => 'whale') }
 })
 vi.mock('@/components/terminal-pane/links/files/terminal-file-open-routing', () => ({
   openDetectedFilePath: vi.fn()
@@ -78,12 +78,12 @@ const MOCK_FILE_CONTEXT: BotItemFileContext = {
 const SAMPLE_LINKS: readonly BotItemLinkView[] = [
   {
     kind: 'pr',
-    ref: 'stablyai/orca#66465',
+    ref: 'sparker2k9/Whale#66465',
     pr: {
       shown: true,
-      ref: 'stablyai/orca#66465',
+      ref: 'sparker2k9/Whale#66465',
       number: 66465,
-      url: 'https://github.com/stablyai/orca/pull/66465',
+      url: 'https://github.com/sparker2k9/Whale/pull/66465',
       state: 'open',
       checks: null,
       review: null,
@@ -192,7 +192,7 @@ let windowOpenSpy: { mockRestore: () => void } | null = null
 
 beforeEach(() => {
   vi.clearAllMocks()
-  vi.stubGlobal('navigator', { userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X) Orca' })
+  vi.stubGlobal('navigator', { userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X) Whale' })
   windowOpenSpy = vi.spyOn(window, 'open').mockImplementation(() => null)
   Object.defineProperty(window, 'api', {
     configurable: true,
@@ -243,7 +243,7 @@ describe('ActivityInboxBotItemPopover link dismissal', () => {
     // Direct click on PR chip closes the popover.
     fireEvent.click(screen.getByRole('button', { name: /Fix popover link close/ }))
     expect(openRoutedHttpLink).toHaveBeenCalledWith(
-      'https://github.com/stablyai/orca/pull/66465',
+      'https://github.com/sparker2k9/Whale/pull/66465',
       expect.anything()
     )
     expect(onOpenChange).toHaveBeenCalledWith(false)
@@ -396,7 +396,7 @@ describe('ActivityInboxBotItemPopover link dismissal', () => {
     const onOpenChange = vi.fn()
     render(
       <PopoverLinkHarness onOpenChangeSpy={onOpenChange}>
-        <BotItemMarkdown text="See [PR #66465](https://github.com/stablyai/orca/pull/66465), [email](mailto:hi@example.com), and [section](#details)." />
+        <BotItemMarkdown text="See [PR #66465](https://github.com/sparker2k9/Whale/pull/66465), [email](mailto:hi@example.com), and [section](#details)." />
       </PopoverLinkHarness>
     )
 

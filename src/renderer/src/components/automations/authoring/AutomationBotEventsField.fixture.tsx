@@ -9,7 +9,7 @@ import { AutomationBotEventsField } from './AutomationBotEventsField'
 
 const THREAD = 'slack:T0ACME:C0DEPLOYS:1793590000.000100'
 const CHANNEL = 'slack:T0ACME:C0DEPLOYS'
-const NAMES = { [THREAD]: '#orca', [CHANNEL]: '#orca', U0NORA: 'Nora' }
+const NAMES = { [THREAD]: '#whale', [CHANNEL]: '#whale', U0NORA: 'Nora' }
 
 // Saved with names, as a save on this build keeps them.
 const named: AutomationConnectorEventTrigger[] = [
@@ -34,7 +34,7 @@ const named: AutomationConnectorEventTrigger[] = [
     source: 'github',
     event: 'pr_opened',
     in: ['github:42:777'],
-    names: { 'github:42:777': 'stablyai/orca' }
+    names: { 'github:42:777': 'sparker2k9/Whale' }
   },
   {
     id: 'on-4',
@@ -59,7 +59,7 @@ function Panel({ triggers }: { triggers: AutomationEventTrigger[] }): React.JSX.
           resultsTo: 'thread',
           automation: {
             id: 'auto-1',
-            name: 'Answer Nora in #orca',
+            name: 'Answer Nora in #whale',
             enabled: true,
             nextRunAt: 0,
             updatedAt: 0,

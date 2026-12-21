@@ -2,7 +2,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { makeAutomation } from '../automations-page-fixtures'
 import { buildAutomationHostCatalog } from '../hosts/automation-host-catalog'
 import { resolveAutomationCreateDestination } from './automation-create-destination'
-import { moveAutomationToDestination } from './automation-orca-save-operations'
+import { moveAutomationToDestination } from './automation-whale-save-operations'
 
 const NOW = Date.parse('2026-06-01T12:00:00Z')
 

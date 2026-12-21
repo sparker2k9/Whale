@@ -3,7 +3,7 @@ import { useTeamSharingOffered } from '@/runtime/hosts/shared-bot-hosts/shared-b
 import { Check, Users } from 'lucide-react'
 import { DropdownMenuItem, DropdownMenuSeparator } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'
-import { useBotHostOrcaAccount } from '@/lib/bot-host-orca-account'
+import { useBotHostWhaleAccount } from '@/lib/bot-host-whale-account'
 import type { Bot } from '../../../../shared/bot-types'
 import { botAccountDisplayName } from '../../../../shared/bots/bot-home-of'
 import {
@@ -16,7 +16,7 @@ import { BotOwnerAvatar } from './bot-connector-people'
 /** The owner as the pick names them: "<name> (you)", else "You". `read` false skips the sign-in read. */
 export function useBotOwnPersonLabel(bot: Bot, read = true): string {
   const t = useTranslate()
-  const account = useBotHostOrcaAccount(bot.hostId, read)
+  const account = useBotHostWhaleAccount(bot.hostId, read)
   const ownName = account?.state === 'signed-in' ? botAccountDisplayName(account) : null
   return ownName
     ? t('bots.teamShare.you', '{{name}} (you)', { name: ownName })

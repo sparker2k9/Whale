@@ -28,7 +28,7 @@ export type StarNagApi = {
   complete: () => Promise<void>
   disable: () => Promise<void>
   openWeb: () => Promise<void>
-  starOrca: () => Promise<boolean>
+  starWhale: () => Promise<boolean>
   forceShow: () => Promise<void>
   onRecorderChanged: (callback: (enabled: boolean) => void) => () => void
   agentValueMoment: (count: number) => Promise<StarNagAgentValueMomentResult>

@@ -1,6 +1,6 @@
 // Activity marks leave the persisted UI writer per key, never as whole maps: the host applies other devices'
 // changes to the same maps, and a whole-map write would undo the ones this window hasn't seen yet.
-import type { PersistedUIState } from '../../../../shared/orca-profiles/persisted-ui-state-types'
+import type { PersistedUIState } from '../../../../shared/whale-profiles/persisted-ui-state-types'
 import {
   ACTIVITY_MARK_EVICT_TO,
   ACTIVITY_MARK_FIELDS,

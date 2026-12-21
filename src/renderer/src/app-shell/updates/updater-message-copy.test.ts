@@ -28,20 +28,20 @@ Object.assign(
 const SENT_ENGLISH: [UpdaterFailureCode, string][] = [
   [
     'restartToInstallFailedMac',
-    'Could not restart to install the update. Quit and reopen Orca, then try again.'
+    'Could not restart to install the update. Quit and reopen Whale, then try again.'
   ],
-  ['installerStartFailed', 'Could not start the update installer. Orca remains open.'],
+  ['installerStartFailed', 'Could not start the update installer. Whale remains open.'],
   [
     'runningInstancesCheckFailed',
-    'Could not check for other running Orca instances. Orca remains open. Try again. If the check keeps failing, close the other Orca instances and background orca serve servers, then quit Orca to let the update install on exit. Reopen Orca afterwards.'
+    'Could not check for other running Whale instances. Whale remains open. Try again. If the check keeps failing, close the other Whale instances and background whale serve servers, then quit Whale to let the update install on exit. Reopen Whale afterwards.'
   ],
   [
     'serveRestartPrepareFailed',
-    'Could not prepare the supervised server restart. Orca remains running.'
+    'Could not prepare the supervised server restart. Whale remains running.'
   ],
   [
     'serveNotSupervised',
-    'This orca serve process was not started by an update-capable supervisor. Keep it running and update Orca through its service manager.'
+    'This whale serve process was not started by an update-capable supervisor. Keep it running and update Whale through its service manager.'
   ],
   [
     'serveUpdateIncomplete',

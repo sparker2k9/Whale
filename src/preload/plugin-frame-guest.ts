@@ -64,10 +64,10 @@ function refuse(message: unknown, refusal: PluginFrameSendRefusal): void {
     retryable: refusal.code === 'rate_limited',
     ...(refusal.code === 'rate_limited' ? { retryAfterMs: refusal.retryAfterMs } : {})
   }
-  queueMicrotask(() => deliver({ orca: 1, kind: 'res', id, error }))
+  queueMicrotask(() => deliver({ whale: 1, kind: 'res', id, error }))
 }
 
-// Why only HTML in the top frame: Orca's shell, which takes and hides the transport before plugin
+// Why only HTML in the top frame: Whale's shell, which takes and hides the transport before plugin
 // code runs, is injected only into HTML it serves. An SVG or XML document never gets one.
 if (process.isMainFrame && document.contentType === 'text/html') {
   contextBridge.executeInMainWorld({

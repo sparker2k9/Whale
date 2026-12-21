@@ -4,7 +4,7 @@ import { subscribeAutoAckPresenceSignals } from './agent-auto-ack-presence'
 import { useAppStore } from '@/store/index'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { startOnScreenAttentionScan } from './on-screen-attention-scan'
-import { ORCA_SIDEBAR_INPUTS_IS_MAIN } from '../../../shared/sidebar-list/feed/sidebar-inputs-switch'
+import { WHALE_SIDEBAR_INPUTS_IS_MAIN } from '../../../shared/sidebar-list/feed/sidebar-inputs-switch'
 import {
   createClientWorkspaceViewReporter,
   subscribeViewReportPresenceSignals
@@ -18,7 +18,7 @@ export function useReadOnScreenAttention(): void {
           ? null
           : async () => window.api?.notifications?.getDesktopAwayState?.(),
         subscribeStructuredViews: subscribeStructuredAttentionViews,
-        ...(ORCA_SIDEBAR_INPUTS_IS_MAIN
+        ...(WHALE_SIDEBAR_INPUTS_IS_MAIN
           ? {
               subscribePresenceSignals: subscribeViewReportPresenceSignals,
               viewReporter: createClientWorkspaceViewReporter()

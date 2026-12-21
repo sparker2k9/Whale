@@ -5,8 +5,8 @@ export const QuickOpen = lazy(() => import('../../components/file-actions/quick-
 export const WorkspaceCleanupDialog = lazy(
   () => import('../../components/workspace-cleanup/WorkspaceCleanupDialog')
 )
-export const DeleteOldOrcaChatsDialog = lazy(
-  () => import('../../components/perf-notices/DeleteOldOrcaChatsDialog')
+export const DeleteOldWhaleChatsDialog = lazy(
+  () => import('../../components/perf-notices/DeleteOldWhaleChatsDialog')
 )
 export const StatusBar = lazy(() =>
   import('../../components/status-bar/StatusBar').then((module) => ({ default: module.StatusBar }))

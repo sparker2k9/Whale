@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import type { OrcaProfileCloudSummary } from '../../../../shared/orca-profiles/orca-profiles'
+import type { WhaleProfileCloudSummary } from '../../../../shared/whale-profiles/whale-profiles'
 import { appRailAccount } from './AppRailAccountMenu'
 
-const CLOUD: OrcaProfileCloudSummary = {
+const CLOUD: WhaleProfileCloudSummary = {
   cloudProfileId: 'c1',
   userId: 'u1',
   email: 'alex@example.com',
@@ -12,16 +12,16 @@ const CLOUD: OrcaProfileCloudSummary = {
 
 describe('appRailAccount', () => {
   it('prefers the display name, then the email, then the fallback', () => {
-    expect(appRailAccount(CLOUD, 'Orca account')).toEqual({
+    expect(appRailAccount(CLOUD, 'Whale account')).toEqual({
       name: 'Alex Chen',
       email: 'alex@example.com',
       initial: 'A'
     })
-    expect(appRailAccount({ ...CLOUD, displayName: '  ' }, 'Orca account').name).toBe(
+    expect(appRailAccount({ ...CLOUD, displayName: '  ' }, 'Whale account').name).toBe(
       'alex@example.com'
     )
-    expect(appRailAccount(undefined, 'Orca account')).toEqual({
-      name: 'Orca account',
+    expect(appRailAccount(undefined, 'Whale account')).toEqual({
+      name: 'Whale account',
       email: undefined,
       initial: 'O'
     })

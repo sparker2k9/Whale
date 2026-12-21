@@ -1,6 +1,6 @@
 import { afterEach, expect, it, vi, type Mock } from 'vitest'
-import { ORCA_RENDERER_UNLOAD_PREVENTED_EVENT } from '../../../../shared/app-lifecycle/shutdown/renderer-shutdown-events'
-import { ORCA_APP_RESTART_ABORTED_EVENT } from '../../../../shared/updater/updater-renderer-events'
+import { WHALE_RENDERER_UNLOAD_PREVENTED_EVENT } from '../../../../shared/app-lifecycle/shutdown/renderer-shutdown-events'
+import { WHALE_APP_RESTART_ABORTED_EVENT } from '../../../../shared/updater/updater-renderer-events'
 import {
   isIntentionalAppRestartInProgress,
   registerUpdaterBeforeUnloadBypass
@@ -43,7 +43,7 @@ it('contains Vite CSS preload failures from replaced app.asar bundles as LazyChu
   const cssPreloadFailure = (): Promise<never> =>
     Promise.reject(
       new Error(
-        'Unable to preload CSS for file:///Applications/Orca.app/Contents/Resources/app.asar/out/renderer/assets/foo.css'
+        'Unable to preload CSS for file:///Applications/Whale.app/Contents/Resources/app.asar/out/renderer/assets/foo.css'
       )
     )
 
@@ -57,9 +57,9 @@ function createRecoveryWindow(appOverrides: Record<string, unknown> = {}) {
   let finishCheckpoint: () => void = () => undefined
   const win = new EventTarget()
   const aborted = vi.fn()
-  win.addEventListener(ORCA_APP_RESTART_ABORTED_EVENT, aborted)
+  win.addEventListener(WHALE_APP_RESTART_ABORTED_EVENT, aborted)
   // Refuse navigation the way a vetoed beforeunload does, so the request settles without a grace wait.
-  const reload = vi.fn(() => win.dispatchEvent(new Event(ORCA_RENDERER_UNLOAD_PREVENTED_EVENT)))
+  const reload = vi.fn(() => win.dispatchEvent(new Event(WHALE_RENDERER_UNLOAD_PREVENTED_EVENT)))
   const checkpointStarted = vi.fn()
   Object.assign(win, {
     sessionStorage: {
@@ -155,7 +155,7 @@ it('restarts the app instead of reloading once the installed bundle was replaced
   const { load, ChunkError } = await freshLoader()
   // Main quits after restart() resolves; a close guard vetoing that quit settles the request.
   const restart = vi.fn(async () => {
-    setTimeout(() => window.dispatchEvent(new Event(ORCA_RENDERER_UNLOAD_PREVENTED_EVENT)))
+    setTimeout(() => window.dispatchEvent(new Event(WHALE_RENDERER_UNLOAD_PREVENTED_EVENT)))
   })
   const recoveryWindow = createRecoveryWindow({
     isInstalledBundleReplaced: async () => true,
@@ -210,7 +210,7 @@ it('restarts instead of reloading when the bundle is replaced while the checkpoi
   const isInstalledBundleReplaced = vi.fn(async () => replaced)
   const restart = vi.fn(async () => {
     restartLatchDuringRestartCall = isIntentionalAppRestartInProgress()
-    setTimeout(() => window.dispatchEvent(new Event(ORCA_RENDERER_UNLOAD_PREVENTED_EVENT)))
+    setTimeout(() => window.dispatchEvent(new Event(WHALE_RENDERER_UNLOAD_PREVENTED_EVENT)))
   })
   const recoveryWindow = createRecoveryWindow({
     isInstalledBundleReplaced,
@@ -239,13 +239,13 @@ it('restarts when the bundle is replaced after an earlier reload already landed 
   const { load, ChunkError } = await freshLoader()
   const isInstalledBundleReplaced = vi.fn(async () => true)
   const restart = vi.fn(async () => {
-    setTimeout(() => window.dispatchEvent(new Event(ORCA_RENDERER_UNLOAD_PREVENTED_EVENT)))
+    setTimeout(() => window.dispatchEvent(new Event(WHALE_RENDERER_UNLOAD_PREVENTED_EVENT)))
   })
   const recoveryWindow = createRecoveryWindow({
     isInstalledBundleReplaced,
     restart
   })
-  recoveryWindow.storage.set('orca:lazy-chunk-reload-attempted', 'prior-document')
+  recoveryWindow.storage.set('whale:lazy-chunk-reload-attempted', 'prior-document')
 
   await expect(load(chunkFailure, { retries: 0 })).rejects.toBeInstanceOf(ChunkError)
 
@@ -267,7 +267,7 @@ it('contains chunk evaluation ReferenceErrors once bundle replacement is confirm
         throw new Error('checkpoint failed')
       }
     })
-    recoveryWindow.storage.set('orca:lazy-chunk-reload-attempted', 'prior-document')
+    recoveryWindow.storage.set('whale:lazy-chunk-reload-attempted', 'prior-document')
 
     await expect(load(referenceFailure, { retries: 0 })).rejects.toBeInstanceOf(ChunkError)
   }
@@ -278,7 +278,7 @@ it('contains chunk evaluation ReferenceErrors once bundle replacement is confirm
     const recoveryWindow = createRecoveryWindow({
       isInstalledBundleReplaced: async () => false
     })
-    recoveryWindow.storage.set('orca:lazy-chunk-reload-attempted', 'prior-document')
+    recoveryWindow.storage.set('whale:lazy-chunk-reload-attempted', 'prior-document')
 
     await expect(load(referenceFailure, { retries: 0 })).rejects.toBeInstanceOf(ReferenceError)
   }
@@ -293,7 +293,7 @@ it('bounds retries to two restart attempts and does not loop after refusals in a
     isInstalledBundleReplaced: async () => true,
     restart
   })
-  recoveryWindow.storage.set('orca:lazy-chunk-reload-attempted', 'prior-document')
+  recoveryWindow.storage.set('whale:lazy-chunk-reload-attempted', 'prior-document')
 
   await expect(load(chunkFailure, { retries: 0 })).rejects.toBeInstanceOf(ChunkError)
   await expect(load(chunkFailure, { retries: 0 })).rejects.toBeInstanceOf(ChunkError)
@@ -341,7 +341,7 @@ it('coalesces concurrent reload-landed failures into a single restart attempt', 
     isInstalledBundleReplaced,
     restart
   })
-  recoveryWindow.storage.set('orca:lazy-chunk-reload-attempted', 'prior-document')
+  recoveryWindow.storage.set('whale:lazy-chunk-reload-attempted', 'prior-document')
 
   const first = load(chunkFailure, { retries: 0 })
   const second = load(() => Promise.reject(new ReferenceError('staleExport is not defined')), {
@@ -503,7 +503,7 @@ it('gives a failure that lands while a withdrawn request is still unwinding its 
   const second = load(secondFactory, { retries: 0, canRecover: () => true })
   // Fail the second chunk after the withdrawal decision, before the first loader unwinds.
   window.addEventListener(
-    ORCA_APP_RESTART_ABORTED_EVENT,
+    WHALE_APP_RESTART_ABORTED_EVENT,
     () => failSecond(new TypeError('Failed to fetch dynamically imported module: /assets/y.js')),
     { once: true }
   )

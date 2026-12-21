@@ -11,9 +11,9 @@ function createProbeEventName(): string {
     for (const byte of bytes) {
       hex += byte.toString(16).padStart(2, '0')
     }
-    return `orca-ep-${hex}`
+    return `whale-ep-${hex}`
   }
-  return `orca-ep-${Math.random().toString(36).slice(2)}-${Date.now()}`
+  return `whale-ep-${Math.random().toString(36).slice(2)}-${Date.now()}`
 }
 
 /** Private preload state: page code cannot report itself clean or read the challenge. */

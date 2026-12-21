@@ -12,7 +12,7 @@ type HistorySwipeIpc = {
 
 const HIDDEN_OVERFLOW = /^(hidden|clip)$/
 const SCROLLABLE_OVERFLOW = /^(auto|scroll|overlay)$/
-const HISTORY_SWIPE_IGNORE_ATTR = 'data-orca-history-swipe-ignore'
+const HISTORY_SWIPE_IGNORE_ATTR = 'data-whale-history-swipe-ignore'
 const VERTICAL_WRITING_MODE = /^(?:vertical|sideways)-(?:rl|lr)$|^tb(?:-rl)?$/
 const RIGHT_BLOCK_START_WRITING_MODE = /^(?:vertical|sideways)-rl$|^tb(?:-rl)?$/
 const CONTAINER_SIZE_TYPE = /\b(?:size|inline-size)\b/

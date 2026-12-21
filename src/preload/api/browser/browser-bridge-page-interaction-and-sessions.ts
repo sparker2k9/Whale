@@ -144,14 +144,14 @@ export const browserPageInteractionAndSessionsApi = {
     ) => callback(data)
     return subscribeToIpc('browser:pane-focus', listener)
   },
-  onOpenLinkInOrcaTab: (
+  onOpenLinkInWhaleTab: (
     callback: (event: { browserPageId: string; url: string; activate?: boolean }) => void
   ): (() => void) => {
     const listener = (
       _event: Electron.IpcRendererEvent,
       data: { browserPageId: string; url: string; activate?: boolean }
     ) => callback(data)
-    return subscribeToIpc('browser:open-link-in-orca-tab', listener)
+    return subscribeToIpc('browser:open-link-in-whale-tab', listener)
   },
   cancelDownload: (args: { downloadId: string }): Promise<boolean> =>
     ipcRenderer.invoke('browser:cancelDownload', args),

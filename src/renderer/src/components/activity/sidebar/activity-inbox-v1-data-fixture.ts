@@ -18,8 +18,8 @@ export const MIN = 60_000
 
 const REPO = {
   id: 'inbox-repo',
-  path: '/projects/orca',
-  displayName: 'orca',
+  path: '/projects/whale',
+  displayName: 'whale',
   badgeColor: 'var(--muted-foreground)',
   addedAt: 0
 }
@@ -59,7 +59,7 @@ function thread(spec: ThreadSpec): AgentPaneThread {
     worktree: {
       id: `inbox-wt-${spec.id}`,
       repoId: REPO.id,
-      path: `/projects/orca/${spec.workspace}`,
+      path: `/projects/whale/${spec.workspace}`,
       head: 'abc123',
       branch: spec.workspace,
       isBare: false,

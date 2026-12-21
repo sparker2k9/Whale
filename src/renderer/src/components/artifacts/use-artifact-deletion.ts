@@ -127,7 +127,7 @@ export function useArtifactDeletion({
     }
     const bulk = items.length > 1
     const requestedAccountIsCurrent = (): boolean =>
-      artifactAccountIdentity(useAppStore.getState().orcaProfileAuthStatus) === requestedIdentity
+      artifactAccountIdentity(useAppStore.getState().whaleProfileAuthStatus) === requestedIdentity
 
     const confirmed = async (): Promise<boolean> => {
       if (!artifactDeleteNeedsConfirm(items.length, settings?.skipDeleteArtifactConfirm ?? false)) {

@@ -34,7 +34,7 @@ export function AgentCliAutoUpdateOptInCard({
     let active = true
     onClaim(offerKey)
     const request = () => {
-      if (agentCliPolicy(useAppStore.getState().orcaProfileAuthStatus) !== 'member') {
+      if (agentCliPolicy(useAppStore.getState().whaleProfileAuthStatus) !== 'member') {
         onFinish()
         return
       }
@@ -60,7 +60,7 @@ export function AgentCliAutoUpdateOptInCard({
           }
           if (
             !claimed ||
-            agentCliPolicy(useAppStore.getState().orcaProfileAuthStatus) !== 'member'
+            agentCliPolicy(useAppStore.getState().whaleProfileAuthStatus) !== 'member'
           ) {
             onFinish()
             return
@@ -77,7 +77,7 @@ export function AgentCliAutoUpdateOptInCard({
     }
     const sync = (event: StorageEvent) => {
       if (
-        event.key === 'orca.agentCliUpdateCard.v1' &&
+        event.key === 'whale.agentCliUpdateCard.v1' &&
         readAgentCliUpdateCardMemory().seen.includes(offerKey)
       ) {
         onFinish()
@@ -96,7 +96,7 @@ export function AgentCliAutoUpdateOptInCard({
     return null
   }
   async function save(mode: AgentCliUpdateMode) {
-    if (agentCliPolicy(useAppStore.getState().orcaProfileAuthStatus) !== 'member') {
+    if (agentCliPolicy(useAppStore.getState().whaleProfileAuthStatus) !== 'member') {
       onFinish()
       return
     }

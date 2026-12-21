@@ -52,7 +52,7 @@ const builder = bot('builder', 'Builder bot 1')
 const paused = bot('paused', 'Disk Space', { paused: true })
 const docs = bot('docs', 'Docs bot')
 const linear = bot('linear', 'Triage bot')
-const replying = bot('replying', 'Orca bot')
+const replying = bot('replying', 'Whale bot')
 const cos = bot('cos', 'CoS')
 const quiet = bot('quiet', 'Quarterly planning and investor update assistant')
 
@@ -149,8 +149,8 @@ const sessions = [
 
 const repo: Repo = {
   id: 'bot-row-preview',
-  path: '/preview/orca',
-  displayName: 'orca',
+  path: '/preview/whale',
+  displayName: 'whale',
   badgeColor: '',
   addedAt: 1
 }
@@ -159,7 +159,7 @@ function worker(id: string, displayName: string): Worktree {
     id,
     displayName,
     repoId: repo.id,
-    path: `/preview/orca/${id}`,
+    path: `/preview/whale/${id}`,
     branch: id,
     head: 'abc123',
     isBare: false,
@@ -245,12 +245,12 @@ const CASES: [string, number, React.ReactNode][] = [
   ['Working in its Chat', 280, row(triage, { isActive: true })],
   ['3 threads, one unread', 280, releaseRow],
   [
-    'Slack thread, latest turn typed in Orca',
+    'Slack thread, latest turn typed in Whale',
     280,
     row(release, {
       home: home(release, {
         externalConversations: [
-          thread('slack-release', 'slack', 'Can you cut the release?', '#releases', 'orca')
+          thread('slack-release', 'slack', 'Can you cut the release?', '#releases', 'whale')
         ]
       })
     })
@@ -305,7 +305,7 @@ const CASES: [string, number, React.ReactNode][] = [
     280,
     row(docs, {
       home: home(docs, {
-        externalConversations: [thread('github-docs', 'github', 'Typo in README', 'orca#3412')]
+        externalConversations: [thread('github-docs', 'github', 'Typo in README', 'whale#3412')]
       })
     })
   ],

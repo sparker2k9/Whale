@@ -198,9 +198,9 @@ export function installBrowserGuestExecution(
           request.capturePick &&
           value &&
           typeof value === 'object' &&
-          '__orcaCancelled' in value &&
-          value.__orcaCancelled === true &&
-          !('__orcaPreserveOverlay' in value && value.__orcaPreserveOverlay === true) &&
+          '__whaleCancelled' in value &&
+          value.__whaleCancelled === true &&
+          !('__whalePreserveOverlay' in value && value.__whalePreserveOverlay === true) &&
           overlay === selectedOverlay
         ) {
           retireNativePolicy()
@@ -254,7 +254,7 @@ export function installBrowserGuestExecution(
           : {}
       const target = element && authority ? authority.trustedTarget(element, described) : null
       if (authority && !target) {
-        return kind === 'held' ? { __orcaCancelled: true } : null
+        return kind === 'held' ? { __whaleCancelled: true } : null
       }
       picks[kind] = { id, control, overlayId: owner?.id ?? null, element }
       const payload = {
@@ -263,9 +263,9 @@ export function installBrowserGuestExecution(
         page: { ...source.page, selectionId: id }
       }
       return 'contextMenu' in result && result.contextMenu === true
-        ? { __orcaContextMenu: true, payload }
+        ? { __whaleContextMenu: true, payload }
         : 'additive' in result && result.additive === true
-          ? { __orcaAdditive: true, payload }
+          ? { __whaleAdditive: true, payload }
           : payload
     }
 

@@ -1,7 +1,7 @@
 import type { BrowserExtensionMainWorldBridge } from '../api/browser-extension-main-world'
 
-/** Main-only namespace listing a tab's frames with Orca's documentIds; never on `chrome`. */
-export const PRELOAD_DOCUMENT_TARGETS_NAMESPACE = 'orcaDocumentTargets'
+/** Main-only namespace listing a tab's frames with Whale's documentIds; never on `chrome`. */
+export const PRELOAD_DOCUMENT_TARGETS_NAMESPACE = 'whaledocumentTargets'
 
 type ApiObject = Record<string, unknown>
 type ExtensionCallable = (...args: unknown[]) => unknown
@@ -10,11 +10,11 @@ type ExtensionCallable = (...args: unknown[]) => unknown
 export const PRELOAD_FIRST_DISCARDED_TAB_ID = 1_000_000_000
 
 /**
- * Orca names documents itself in webNavigation and webRequest (Electron gives main no Chromium
+ * Whale names documents itself in webNavigation and webRequest (Electron gives main no Chromium
  * document id), but Electron's native scripting and tabs.sendMessage resolve only Chromium's ids.
- * Side-effect-free probes resolve Orca's ids to native document ids before dispatch. Only proven
+ * Side-effect-free probes resolve Whale's ids to native document ids before dispatch. Only proven
  * document pairs name executeScript results. It also answers calls to a
- * discarded tab, whose id only Orca knows, with Chrome's errors instead of Electron's "No tab".
+ * discarded tab, whose id only Whale knows, with Chrome's errors instead of Electron's "No tab".
  *
  * Self-contained for the same reason as installBrowserExtensionApis: pages serialize it.
  */
@@ -36,15 +36,15 @@ export function installBrowserExtensionDocumentTargets(
   const tabs = isObject(chromeApi.tabs) ? chromeApi.tabs : null
   const nativeSendMessage = tabs?.sendMessage
   const nativeMessages = isObject(runtime.onMessage) ? runtime.onMessage : null
-  const probeKey = 'orcaDocumentTargetProbe'
+  const probeKey = 'whaledocumentTargetProbe'
 
-  /** frameId → Orca's documentId for the tab's current documents. */
+  /** frameId → Whale's documentId for the tab's current documents. */
   const framesOf = async (tabId: unknown): Promise<Map<number, string>> => {
     const frames = new Map<number, string>()
     if (typeof tabId !== 'number') {
       return frames
     }
-    const reply = await bridge.call('orcaDocumentTargets', 'frames', [tabId]).catch(() => null)
+    const reply = await bridge.call('whaledocumentTargets', 'frames', [tabId]).catch(() => null)
     if (reply?.ok && Array.isArray(reply.value)) {
       for (const entry of reply.value) {
         if (
@@ -58,7 +58,7 @@ export function installBrowserExtensionDocumentTargets(
     }
     return frames
   }
-  const withOrcaDocumentIds = (documents: Map<string, string>, results: unknown): unknown =>
+  const withwhaledocumentIds = (documents: Map<string, string>, results: unknown): unknown =>
     Array.isArray(results)
       ? results.map((result) =>
           isObject(result) &&
@@ -172,15 +172,15 @@ export function installBrowserExtensionDocumentTargets(
       }
     }
     const current = selected.length > 0 ? await framesOf(tabId) : frames
-    const nativeByOrca = new Map<string, string>()
-    for (const [frameId, orcaId] of selected) {
+    const nativeByWhale = new Map<string, string>()
+    for (const [frameId, whaleId] of selected) {
       const nativeId = resolved.get(frameId)
-      if (!nativeId || current.get(frameId) !== orcaId) {
-        throw new Error(`No matching document with id ${orcaId}`)
+      if (!nativeId || current.get(frameId) !== whaleId) {
+        throw new Error(`No matching document with id ${whaleId}`)
       }
-      nativeByOrca.set(orcaId, nativeId)
+      nativeByWhale.set(whaleId, nativeId)
     }
-    return nativeByOrca
+    return nativeByWhale
   }
 
   /** Null when the call goes to native untouched (and synchronously). */
@@ -202,13 +202,13 @@ export function installBrowserExtensionDocumentTargets(
       if (error || !documentIds) {
         return { args, documents: new Map(), error }
       }
-      const nativeByOrca = await nativeDocuments(tabId, documentIds, false)
+      const nativeByWhale = await nativeDocuments(tabId, documentIds, false)
       const nativeIds = documentIds.map((id) =>
-        typeof id === 'string' ? (nativeByOrca.get(id) ?? id) : id
+        typeof id === 'string' ? (nativeByWhale.get(id) ?? id) : id
       )
       return {
         args: [{ ...injection, target: { ...target, documentIds: nativeIds } }, ...args.slice(1)],
-        documents: new Map([...nativeByOrca].map(([orcaId, nativeId]) => [nativeId, orcaId]))
+        documents: new Map([...nativeByWhale].map(([whaleId, nativeId]) => [nativeId, whaleId]))
       }
     })()
   }
@@ -226,12 +226,12 @@ export function installBrowserExtensionDocumentTargets(
       if (error || typeof documentId !== 'string' || !isObject(options)) {
         return { args, documents: new Map(), error }
       }
-      const nativeByOrca = await nativeDocuments(tabId, [documentId], true)
+      const nativeByWhale = await nativeDocuments(tabId, [documentId], true)
       return {
         args: [
           tabId,
           args[1],
-          { ...options, documentId: nativeByOrca.get(documentId) ?? documentId },
+          { ...options, documentId: nativeByWhale.get(documentId) ?? documentId },
           ...args.slice(3)
         ],
         documents: new Map()
@@ -264,7 +264,7 @@ export function installBrowserExtensionDocumentTargets(
     if (!isCallable(native) || wrapped.has(native)) {
       return
     }
-    const replacement = function orcaDocumentTarget(...input: unknown[]): unknown {
+    const replacement = function whaledocumentTarget(...input: unknown[]): unknown {
       const args = [...input]
       const callback = isCallable(args.at(-1)) ? args.pop() : undefined
       const prepared = retarget(args)
@@ -283,7 +283,7 @@ export function installBrowserExtensionDocumentTargets(
             try {
               native.call(owner, ...nativeArgs, (result: unknown) => {
                 calledBack = true
-                callback(mapsResults ? withOrcaDocumentIds(documents, result) : result)
+                callback(mapsResults ? withwhaledocumentIds(documents, result) : result)
               })
             } catch (error) {
               if (calledBack) {
@@ -302,7 +302,7 @@ export function installBrowserExtensionDocumentTargets(
           throw new Error(error)
         }
         const result: unknown = await native.apply(owner, nativeArgs)
-        return mapsResults ? withOrcaDocumentIds(documents, result) : result
+        return mapsResults ? withwhaledocumentIds(documents, result) : result
       })
     }
     wrapped.add(replacement)

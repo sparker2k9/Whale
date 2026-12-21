@@ -94,7 +94,7 @@ export const otherPageNoReveal = defineFixture({
 
 // Signed in, so the bottom button is the account avatar that Reveal current sits above.
 const SIGNED_IN_STORE = {
-  orcaProfileAuthStatus: {
+  whaleProfileAuthStatus: {
     activeProfileId: 'fixture',
     configured: true,
     state: 'connected',

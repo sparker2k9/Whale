@@ -3,8 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { PluginThemeBackground } from '../../../../shared/plugins/artifacts/plugin-theme-background'
 import type { syncThemeBackgroundVideo } from './theme-background-video'
 
-const A: PluginThemeBackground = { url: 'orca-plugin-image://a/still.png', videoUrl: 'a.mp4' }
-const B: PluginThemeBackground = { url: 'orca-plugin-image://b/still.png', videoUrl: 'b.mp4' }
+const A: PluginThemeBackground = { url: 'whale-plugin-image://a/still.png', videoUrl: 'a.mp4' }
+const B: PluginThemeBackground = { url: 'whale-plugin-image://b/still.png', videoUrl: 'b.mp4' }
 
 function videoSrc(): string | null | undefined {
   return document.querySelector('.theme-background-video video')?.getAttribute('src')

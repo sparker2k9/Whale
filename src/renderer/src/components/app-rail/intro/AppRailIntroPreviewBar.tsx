@@ -37,7 +37,7 @@ export function AppRailIntroPreviewBar({
         role="region"
         aria-label={t('appRail.intro.previewRegion', 'App rail preview')}
         data-app-rail-intro-preview-bar=""
-        className="orca-app-rail-intro-bar titlebar-no-drag fixed top-1.5 left-1/2 z-50 flex min-h-11 w-max max-w-[calc(100vw-1.5rem)] -translate-x-1/2 flex-wrap justify-center max-sm:top-10 items-center gap-3 rounded-xl border border-[color-mix(in_srgb,var(--unread)_55%,transparent)] bg-[color-mix(in_srgb,var(--unread)_16%,var(--notice-surface))] pr-1.5 pl-2 whitespace-nowrap text-popover-foreground animate-in fade-in-0 motion-safe:slide-in-from-top-4"
+        className="whale-app-rail-intro-bar titlebar-no-drag fixed top-1.5 left-1/2 z-50 flex min-h-11 w-max max-w-[calc(100vw-1.5rem)] -translate-x-1/2 flex-wrap justify-center max-sm:top-10 items-center gap-3 rounded-xl border border-[color-mix(in_srgb,var(--unread)_55%,transparent)] bg-[color-mix(in_srgb,var(--unread)_16%,var(--notice-surface))] pr-1.5 pl-2 whitespace-nowrap text-popover-foreground animate-in fade-in-0 motion-safe:slide-in-from-top-4"
         onKeyDown={(event) => {
           if (event.key === 'Escape' && !saving) {
             event.stopPropagation()

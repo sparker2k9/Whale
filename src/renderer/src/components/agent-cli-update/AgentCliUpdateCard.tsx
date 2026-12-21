@@ -27,7 +27,7 @@ import type { AgentCliUpdateToastItem } from './AgentCliUpdateToastList'
 import { openAgentCliUpdateFailure } from './agent-cli-update-failure-modal'
 import { useAgentCliUpdateGroups } from './use-agent-cli-update-groups'
 
-// Same pause as Orca's "you're up to date" card before it leaves on its own.
+// Same pause as Whale's "you're up to date" card before it leaves on its own.
 const DONE_HIDE_MS = 3000
 const EXIT_MS = 150
 
@@ -45,7 +45,7 @@ export function AgentCliUpdateCard({
   const groups = useAgentCliUpdateGroups()
   const prefersReducedMotion = usePrefersReducedMotion()
   const allRows = useMemo(() => groups.flatMap((group) => group.rows), [groups])
-  // A row Orca can only explain stays in the status bar list; a popup would offer nothing to do.
+  // A row Whale can only explain stays in the status bar list; a popup would offer nothing to do.
   const rows = useMemo(() => allRows.filter((row) => !row.update?.message), [allRows])
   const offerKeys = useMemo(() => rows.flatMap((row) => agentCliUpdateOfferKey(row) ?? []), [rows])
   const [memory, setMemory] = useState<AgentCliUpdateCardMemory>(readAgentCliUpdateCardMemory)
@@ -238,7 +238,7 @@ export function AgentCliUpdateCard({
           onOpenFailure: failure(target.hostKey, target.agent, () => retry(target))
         }))
   const closeShown = (): void => close(session?.shownKeys ?? offerKeys)
-  // Scoped to the card like Orca's update card: a global Escape would also fire for terminals and chats.
+  // Scoped to the card like Whale's update card: a global Escape would also fire for terminals and chats.
   const onKeyDown = (event: React.KeyboardEvent): void => {
     if (event.key !== 'Escape') {
       return

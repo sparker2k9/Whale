@@ -23,7 +23,7 @@ import { ZoomOverlay } from './chrome/ZoomOverlay'
 import { HistorySwipeIndicator } from './chrome/HistorySwipeIndicator'
 import { WslMoveDialogHost } from '../components/wsl-move/WslMoveDialog'
 import { AgentCliUpdateFailedDialogHost } from '../components/agent-cli-update/AgentCliUpdateFailedDialogHost'
-import { OrcaYamlTrustDialogHost } from '../components/sidebar/workspace-creation/hook-trust/OrcaYamlTrustDialogHost'
+import { WhaleYamlTrustDialogHost } from '../components/sidebar/workspace-creation/hook-trust/WhaleYamlTrustDialogHost'
 import { MacosUpdateRequirementHost } from '../components/macos-update-requirement/MacosUpdateRequirementHost'
 import { shouldRenderPetOverlay } from '../components/pet/pet-overlay-visibility'
 import {
@@ -50,7 +50,7 @@ import {
   AddProjectFromFolderDialog,
   AddRepoDialog,
   ContextualTourOverlay,
-  DeleteOldOrcaChatsDialog,
+  DeleteOldWhaleChatsDialog,
   DeleteWorktreeDialog,
   DiagramViewerModal,
   DictationController,
@@ -310,9 +310,9 @@ export const AppRootSurfaces = memo(function AppRootSurfaces({
         <HistorySwipeIndicator />
       </OverlayBoundary>
       <Suspense fallback={null}>
-        {activeModal === 'delete-old-orca-chats' ? (
-          <ModalBoundary boundaryId="modal.delete-old-orca-chats" resetKey>
-            <DeleteOldOrcaChatsDialog />
+        {activeModal === 'delete-old-whale-chats' ? (
+          <ModalBoundary boundaryId="modal.delete-old-whale-chats" resetKey>
+            <DeleteOldWhaleChatsDialog />
           </ModalBoundary>
         ) : null}
         {activeModal === 'delete-worktree' ? (
@@ -325,7 +325,7 @@ export const AppRootSurfaces = memo(function AppRootSurfaces({
             <PreservedBranchBatchReviewModal />
           </ModalBoundary>
         ) : null}
-        <OrcaYamlTrustDialogHost />
+        <WhaleYamlTrustDialogHost />
       </Suspense>
       {hasSshCredentialRequest ? (
         <Suspense fallback={null}>

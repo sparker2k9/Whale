@@ -198,7 +198,7 @@ export const ghSignedOutGitHubPage = defineFixture({
   width: 420,
   setup: () => fresh({ linearLinked: true, composio: false, ghSignedOut: true }),
   render: () => <Panel bot={base} />,
-  interact: () => openRow('GitHub · stablyai')
+  interact: () => openRow('GitHub · sparker2k9')
 })
 
 /** A connector's own page, opened from its row. */
@@ -275,7 +275,7 @@ export const googlePage = defineFixture({
   interact: () => openRow('Google')
 })
 
-/** Signed in, with a setup left open from before: no Setting up, as `orca bot connectors` says. */
+/** Signed in, with a setup left open from before: no Setting up, as `whale bot connectors` says. */
 export const googlePageSetupLeftOpen = defineFixture({
   width: 720,
   setup: () => fresh({ linearLinked: true, composio: false, googleSetupRunning: true }),
@@ -305,7 +305,7 @@ export const gitHubPageMenu = defineFixture({
   width: 420,
   setup: () => fresh({ linearLinked: true, composio: false }),
   render: () => <Panel bot={base} />,
-  interact: () => openPageMenu('GitHub · stablyai', 'GitHub · stablyai')
+  interact: () => openPageMenu('GitHub · sparker2k9', 'GitHub · sparker2k9')
 })
 
 /** Add to <bot>, Google signed in here: Add continues to which accounts the bot may use. */

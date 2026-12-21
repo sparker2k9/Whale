@@ -184,7 +184,7 @@ export const browserGuestRegistrationAndDownloadsApi = {
     callback: (event: {
       browserPageId: string
       origin: string
-      action: 'opened-in-orca' | 'opened-external' | 'blocked'
+      action: 'opened-in-whale' | 'opened-external' | 'blocked'
     }) => void
   ): (() => void) => {
     const listener = (
@@ -192,7 +192,7 @@ export const browserGuestRegistrationAndDownloadsApi = {
       data: {
         browserPageId: string
         origin: string
-        action: 'opened-in-orca' | 'opened-external' | 'blocked'
+        action: 'opened-in-whale' | 'opened-external' | 'blocked'
       }
     ) => callback(data)
     return subscribeToIpc('browser:popup', listener)

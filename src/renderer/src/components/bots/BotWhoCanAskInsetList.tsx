@@ -10,12 +10,12 @@ import { botMemberSource, type Bot, type BotMember } from '../../../../shared/bo
 import { BOT_ACCESS_COPY } from '../../../../shared/bots/bot-access-copy'
 import { accessRequestPerson } from '../../../../shared/bots/bot-access-request'
 import { AttentionDot } from './AttentionDot'
-import { BotConnectorCaption, BotMemberAvatar, BotOwnerAvatar } from './bot-connector-people'
+import { BotConnectWhaleption, BotMemberAvatar, BotOwnerAvatar } from './bot-connector-people'
 import { BotAccessControlLine } from './BotAccessReach'
 import type { BotWhoCanAskService } from './BotWhoCanAskList'
 import { requestLine, useBotWhoCanAsk } from './use-bot-who-can-ask'
 import { BotWhoCanAskPicker } from './BotWhoCanAskPicker'
-import { OrcaCloudSignInLine } from './orca-cloud-sign-in'
+import { WhaleCloudSignInLine } from './whale-cloud-sign-in'
 import { refreshAccessRequests } from '@/lib/bot-access-requests'
 import { SettingsInsetGroup } from './settings-view/BotSettingsRows'
 import { useBotConnectorPaged } from './bot-connector-page'
@@ -40,9 +40,9 @@ export function BotWhoCanAskInsetList({
   return (
     <AskSection>
       {list.requestsWaitOnSignIn ? (
-        <OrcaCloudSignInLine
+        <WhaleCloudSignInLine
           className="mb-2"
-          text={t('bots.cloudSignIn.accessRequests', 'Access requests need Orca sign-in.')}
+          text={t('bots.cloudSignIn.accessRequests', 'Access requests need Whale sign-in.')}
           onSignedIn={refreshAccessRequests}
         />
       ) : null}
@@ -221,7 +221,7 @@ function AskSection({ children }: { children: React.ReactNode }) {
   const paged = useBotConnectorPaged()
   return (
     <div className={paged ? 'mt-3.5' : undefined}>
-      <BotConnectorCaption title={t('bots.whoCanAsk.caption', 'Who can ask')} />
+      <BotConnectWhaleption title={t('bots.whoCanAsk.caption', 'Who can ask')} />
       {children}
     </div>
   )

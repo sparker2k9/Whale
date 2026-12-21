@@ -24,7 +24,7 @@ export function installBrowserGuestSharedWorkerGuard(isBlocked: () => boolean): 
   type Target = GuardWin | Node | Range | SharedWorker | CustomElementRegistry | Obj
   type Fn = (...a: unknown[]) => unknown
   type Apply = ProxyHandler<Fn>['apply']
-  const [MARKER, SEL] = [Symbol.for('orca.browserGuestSharedWorkerGuard'), 'iframe,frame,object']
+  const [MARKER, SEL] = [Symbol.for('whale.browserGuestSharedWorkerGuard'), 'iframe,frame,object']
   const TAG = /<(?:iframe|frame|object)\b/i
   const CE =
     'connected disconnected adopted connectedMove attributeChanged formAssociated formDisabled formReset formStateRestore'

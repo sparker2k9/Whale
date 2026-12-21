@@ -58,7 +58,7 @@ function setup(): void {
   useAppStore
     .getState()
     .setRuntimeEnvironments([
-      publicRuntimeEnvironment({ id: 'access-example', name: 'Orca Server', pairingRevision: 1 })
+      publicRuntimeEnvironment({ id: 'access-example', name: 'Whale Server', pairingRevision: 1 })
     ])
   useAppStore.getState().applyRuntimeHostStatusSnapshot({
     environmentId: 'access-example',
@@ -76,7 +76,7 @@ function setup(): void {
     result:
       method === 'status.get'
         ? status
-        : method === 'orcaAccount.status'
+        : method === 'whaleAccount.status'
           ? {
               state: 'signed-in',
               displayName: 'Alex Morgan',

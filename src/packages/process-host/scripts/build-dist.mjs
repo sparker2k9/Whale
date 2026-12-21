@@ -11,7 +11,7 @@ import {
 } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join, relative, resolve } from 'node:path'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { lock } from '../../../shared/filesystem/file-lock.ts'
 
 const STAGING_PREFIX = '.dist-staging-'

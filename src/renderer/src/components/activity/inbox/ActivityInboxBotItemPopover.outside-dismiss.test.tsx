@@ -41,10 +41,10 @@ async function flushTick(): Promise<void> {
 function makeLinkRequest(): LinkActionRequest {
   return {
     kind: 'url',
-    destination: 'https://github.com/stablyai/orca/pull/66528',
+    destination: 'https://github.com/sparker2k9/Whale/pull/66528',
     anchorX: 120,
     anchorY: 120,
-    primary: { label: 'Open in Orca Browser', external: false, run: vi.fn() },
+    primary: { label: 'Open in Whale Browser', external: false, run: vi.fn() },
     restoreFocus: vi.fn()
   }
 }

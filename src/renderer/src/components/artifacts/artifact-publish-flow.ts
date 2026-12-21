@@ -39,7 +39,7 @@ export class ArtifactPublishPreparationError extends Error {
 const POSIX_ERRNO_RE =
   /\b(ENOENT|EACCES|EPERM|EISDIR|ENOTDIR|ELOOP|ENAMETOOLONG|EIO|EBUSY|ETIMEDOUT|ECONNREFUSED|ECONNRESET|EHOSTUNREACH)\b/
 
-function describeErrorCause(cause: unknown): { name?: string; code?: string } | undefined {
+function describeErrWhaleuse(cause: unknown): { name?: string; code?: string } | undefined {
   if (cause === undefined) {
     return undefined
   }
@@ -114,14 +114,14 @@ export async function publishArtifactFromSurface(
       toast.error(
         translate(
           'auto.components.artifacts.artifact-publish-flow.bba20daa6d',
-          'Sign in to Orca and try again.'
+          'Sign in to Whale and try again.'
         )
       )
       return null
     }
   } catch (error) {
     if (error instanceof ArtifactPublishPreparationError) {
-      const cause = describeErrorCause(error.cause)
+      const cause = describeErrWhaleuse(error.cause)
       console.error('Failed to publish artifact:', {
         code: error.code,
         ...(cause ? { cause } : {})
@@ -147,14 +147,14 @@ export async function publishArtifactFromSurface(
 
 async function ensureArtifactAccountConnected(): Promise<boolean> {
   const state = useAppStore.getState()
-  if (state.orcaProfileAuthStatus?.state === 'connected') {
+  if (state.whaleProfileAuthStatus?.state === 'connected') {
     return true
   }
-  return (await state.connectCurrentOrcaProfile())?.status === 'connected'
+  return (await state.connectCurrentWhaleProfile())?.status === 'connected'
 }
 
 async function reconnectArtifactAccount(): Promise<boolean> {
-  return (await useAppStore.getState().connectCurrentOrcaProfile())?.status === 'connected'
+  return (await useAppStore.getState().connectCurrentWhaleProfile())?.status === 'connected'
 }
 
 function showArtifactPublishedToast(result: ArtifactPublishResult): void {
@@ -180,7 +180,7 @@ function artifactPreparationErrorDescription(code: ArtifactPublishPreparationErr
     case 'unreadable':
       return translate(
         'auto.components.artifacts.artifact-publish-flow.e2ed5acd8c',
-        "Orca couldn't read this file. Check that it still exists and you can open it, then try again."
+        "Whale couldn't read this file. Check that it still exists and you can open it, then try again."
       )
     case 'visual-unreadable':
       return translate(

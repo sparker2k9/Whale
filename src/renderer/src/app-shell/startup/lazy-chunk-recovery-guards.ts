@@ -1,7 +1,7 @@
 // Keep the reload guard across landed reloads, but let a surviving document clear its own token.
-const RELOAD_GUARD_KEY = 'orca:lazy-chunk-reload-attempted'
+const RELOAD_GUARD_KEY = 'whale:lazy-chunk-reload-attempted'
 // Kept across the session up to MAX_RESTART_ATTEMPTS_PER_SESSION so reload-landed recovery cannot loop.
-const RESTART_GUARD_KEY = 'orca:lazy-chunk-restart-attempted'
+const RESTART_GUARD_KEY = 'whale:lazy-chunk-restart-attempted'
 const MAX_RESTART_ATTEMPTS_PER_SESSION = 2
 // Reloading reevaluates this fallback, giving the new document a different token.
 const FALLBACK_RELOAD_TOKEN = `doc-${Math.random().toString(36).slice(2)}`

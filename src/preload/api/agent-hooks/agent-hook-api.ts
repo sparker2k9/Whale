@@ -1,10 +1,10 @@
-import type { OrcaHooks } from '../../../shared/workspace-setup/orca-yaml-hook-types'
+import type { WhaleHooks } from '../../../shared/workspace-setup/whale-yaml-hook-types'
 import type { ExecutionHostId } from '../../../shared/execution-host/execution-host'
 import type { SetupScriptImportCandidate } from '../../../shared/workspace-setup/setup-script-imports'
 import type { SetupHooksCreateSource } from '../../../shared/worktree/setup-hooks-create-source'
 
 export type HooksApi = {
-  /** `background`: a render-driven probe, refused (status 'error') rather than booting a stopped WSL distro. `createSource`: read orca.yaml at the ref a create checks out. */
+  /** `background`: a render-driven probe, refused (status 'error') rather than booting a stopped WSL distro. `createSource`: read whale.yaml at the ref a create checks out. */
   check: (args: {
     repoId: string
     hostId?: ExecutionHostId
@@ -13,7 +13,7 @@ export type HooksApi = {
   }) => Promise<{
     status?: 'ok' | 'error'
     hasHooks: boolean
-    hooks: OrcaHooks | null
+    hooks: WhaleHooks | null
     mayNeedUpdate: boolean
     /** A background check refused because the repo's WSL distro is stopped or didn't answer. */
     unavailable?: 'wsl-distro-stopped' | 'wsl-distro-unverifiable'

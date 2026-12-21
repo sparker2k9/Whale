@@ -67,7 +67,7 @@ export function useDocumentAppearance(): void {
     (settings) => settings?.terminalBackgroundOpacity ?? 1
   )
   useEffect(() => {
-    syncRootCssNumber('--orca-window-surface-opacity', surfaceOpacity, 1)
+    syncRootCssNumber('--whale-window-surface-opacity', surfaceOpacity, 1)
   }, [surfaceOpacity])
   // Why re-parse: the theme list keeps the registration as received, and a newer host may send
   // a background this build cannot paint; it must drop to no image, never reach CSS.

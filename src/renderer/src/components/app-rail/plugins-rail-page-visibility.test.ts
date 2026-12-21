@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import type { AppState } from '@/store/types'
-import { getDefaultSettings } from '../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../shared/whale-profiles/constants'
 import { sanitizeHydratedActiveView } from '@/store/slices/ui/ui-slice-hydration-sanitizers'
 import { selectShownRailDestinationsKey } from './app-rail-destinations'
 
