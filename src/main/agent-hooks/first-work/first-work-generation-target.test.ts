@@ -25,7 +25,7 @@ function resolvers(): CommitMessageAgentEnvironmentResolvers & {
     prepareForClaudeLaunch: vi.fn(async (target) => {
       const configDir =
         target?.runtime === 'wsl'
-          ? `/home/user/.local/share/orca/claude-profiles/${target.wslDistro}/home`
+          ? `/home/user/.local/share/whale/claude-profiles/${target.wslDistro}/home`
           : HOST_CONFIG_DIR
       return { configDir, envPatch: { CLAUDE_CONFIG_DIR: configDir }, provenance: 'test' }
     })
@@ -62,7 +62,7 @@ describe('prepareGenerationTarget', () => {
     const target = prepared.kind === 'ready' ? prepared.target : null
     expect(target).toMatchObject({ kind: 'local', cwd, wslDistro: 'Ubuntu' })
     expect(target?.kind === 'local' ? target.env?.CLAUDE_CONFIG_DIR : null).toBe(
-      '/home/user/.local/share/orca/claude-profiles/Ubuntu/home'
+      '/home/user/.local/share/whale/claude-profiles/Ubuntu/home'
     )
   })
 

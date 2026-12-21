@@ -52,15 +52,15 @@ export type AcpStructuredLaunch = StructuredAgentCommand &
     toolFree?: { cwd: string }
     /** The bot's own tools and `spec.ownMcpServers`, opened with each session; absent: none. */
     mcpServers?: McpServer[]
-    /** Names of Orca-delivered servers in `mcpServers` (excluding `spec.ownMcpServers`). */
-    orcaMcpServerNames?: readonly string[]
+    /** Names of Whale-delivered servers in `mcpServers` (excluding `spec.ownMcpServers`). */
+    whaleMcpServerNames?: readonly string[]
     /** Whether this launch runs in a bot home (tracks Antigravity MCP scope even when empty). */
     botScopedMcp?: true
-    /** True only when the non-bot host MCP config file and `.orca` directory are absent (`ENOENT`). */
+    /** True only when the non-bot host MCP config file and `.whale` directory are absent (`ENOENT`). */
     hostMcpConfigAbsent?: true
     /** Carries grants that end with this app (a bot's tool-relay token), so it can't outlive it. */
     appBoundGrants?: true
-    /** `mcpServerSetKey` of the servers Orca delivered, not the agent's own (its config's). */
+    /** `mcpServerSetKey` of the servers Whale delivered, not the agent's own (its config's). */
     toolsKey?: string
     /** The saved model the launch line carries. */
     launchModel?: string

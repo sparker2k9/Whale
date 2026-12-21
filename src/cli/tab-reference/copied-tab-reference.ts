@@ -1,9 +1,9 @@
 import type { RuntimeClient } from '../runtime/client'
 import { RuntimeClientError } from '../runtime/connection/types'
-import { ORCA_SESSION_ADDRESS_PREFIX } from '../../shared/agent-session/identity/orca-session-address-prefix'
+import { WHALE_SESSION_ADDRESS_PREFIX } from '../../shared/agent-session/identity/whale-session-address-prefix'
 
-// Copy Tab ID copies the workspace tab id (`orcaTabId`), while `--terminal`/`--to` expect a
-// terminal handle and `agent show`/`read`/`send` expect an Orca session id.
+// Copy Tab ID copies the workspace tab id (`whaleTabId`), while `--terminal`/`--to` expect a
+// terminal handle and `agent show`/`read`/`send` expect an Whale session id.
 
 type InventoryTab =
   | {
@@ -32,12 +32,12 @@ function copiedField(value: string, key: string): string | null {
   return null
 }
 
-/** The tab id of a pasted reference: its `orcaTabId` line, or the value itself when unlabeled. */
+/** The tab id of a pasted reference: its `whaleTabId` line, or the value itself when unlabeled. */
 export function copiedTabValue(value: string): string {
-  return copiedField(value, 'orcaTabId') ?? value.trim()
+  return copiedField(value, 'whaleTabId') ?? value.trim()
 }
 
-/** A pasted Copy Tab ID block, `orcaTabId: <id>` line, or padded id reads as the bare, lower-case UUID. */
+/** A pasted Copy Tab ID block, `whaleTabId: <id>` line, or padded id reads as the bare, lower-case UUID. */
 function copiedTabId(value: string): string | null {
   const id = copiedTabValue(value)
   return TAB_ID_RE.test(id) ? id.toLowerCase() : null
@@ -69,7 +69,7 @@ const CHAT_TAB_PREFIXES = ['structured-agent-session-', 'agent-session:']
 /** The chat session a copied chat tab id names, read from the id itself; null for anything else. */
 export function chatSessionForTabId(value: string): string | null {
   // Reopened chat tabs do not embed the session id, so the block's own line wins.
-  const copiedSession = copiedField(value, 'orcaSessionId')
+  const copiedSession = copiedField(value, 'whaleSessionId')
   if (copiedSession) {
     return copiedSession
   }
@@ -78,7 +78,7 @@ export function chatSessionForTabId(value: string): string | null {
   return prefix ? id.slice(prefix.length) || null : null
 }
 
-/** Normalize a copied chat tab id for `agent show`/`read`/`send`; Orca session ids pass through. */
+/** Normalize a copied chat tab id for `agent show`/`read`/`send`; Whale session ids pass through. */
 export function normalizeAgentReference(id: string): string {
   return chatSessionForTabId(id) ?? id
 }
@@ -91,7 +91,7 @@ export async function resolveRecipientReference(
 ): Promise<string> {
   const chatSession = chatSessionForTabId(to)
   if (chatSession) {
-    return `${ORCA_SESSION_ADDRESS_PREFIX}${chatSession}`
+    return `${WHALE_SESSION_ADDRESS_PREFIX}${chatSession}`
   }
   return options.remote ? to : resolveTerminalReference(client, to, options.flag ?? '--to')
 }
@@ -145,7 +145,7 @@ export async function resolveTerminalReference(
     throw new RuntimeClientError(
       'terminal_not_ready',
       `Tab ${tabId} has no running terminal yet.`,
-      { nextSteps: ['Open the tab in Orca, then retry.'] }
+      { nextSteps: ['Open the tab in Whale, then retry.'] }
     )
   }
   // A split tab holds several terminals; picking one would act on a pane the user did not mean.

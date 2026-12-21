@@ -3,7 +3,7 @@
 import { readdir, readFile, realpath } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import type { AgentCliUpdateAgent } from '../../shared/agent-launch/installation/agent-cli-update'
 import { isValidAppVersion } from '../../shared/app-lifecycle/identity/app-version'
 import { relativePathInsideRoot } from '../../shared/file-access/cross-platform-path'
@@ -192,7 +192,7 @@ export async function npmFailureReason(update: {
   /** Read after the update, and behind `latest` when both are known. */
   installed: string | null
   latest: string | null
-  /** False when Orca stopped the updater, which is then the reason. */
+  /** False when Whale stopped the updater, which is then the reason. */
   endedOnItsOwn: boolean
 }): Promise<string> {
   const { installed, latest } = update

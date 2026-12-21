@@ -4,7 +4,7 @@ import {
   effectiveAgentCliUpdateMode,
   agentCliUpdateSettingsForMode
 } from '../../shared/updater/agent-cli-update-mode'
-import { getActiveAgentCliPolicy } from '../orca-profiles/cloud-auth/active-team-capabilities'
+import { getActiveAgentCliPolicy } from '../whale-profiles/cloud-auth/active-team-capabilities'
 import { hostShellEnvironment } from '../runtime/agent-session/environment/structured-agent-shell-environment'
 import { CLAUDE_MANAGED_RUNTIME } from '../claude/managed-runtime/claude-managed-runtime'
 import { findOwnAgentCli } from './agent-cli-own-install'

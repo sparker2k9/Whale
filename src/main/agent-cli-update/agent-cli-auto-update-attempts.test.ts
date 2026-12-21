@@ -8,7 +8,7 @@ import {
 } from './agent-cli-auto-update-attempts'
 
 let root: string
-vi.mock('../orca-profiles/profile-storage-paths', () => ({ getProfileUserDataPath: () => root }))
+vi.mock('../whale-profiles/profile-storage-paths', () => ({ getProfileUserDataPath: () => root }))
 beforeEach(async () => {
   root = await mkdtemp(join(tmpdir(), 'cli-attempts-'))
 })

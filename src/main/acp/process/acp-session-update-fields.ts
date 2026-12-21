@@ -22,7 +22,7 @@ const FIELD_WINDOW_CHARS = 4096
 /** More open items than this can't be real; the oldest stay held, so nothing is acked past them. */
 export const ACP_MESSAGE_CHUNKS = new Set(['agent_message_chunk', 'agent_thought_chunk'])
 /** An OpenCode child's status report, read as an update of its session. */
-const CHILD_STATUS = 'orca:child_status'
+const CHILD_STATUS = 'whale:child_status'
 /** Updates after which no message of a session continues. A message with an id goes on past calls
  *  under that id (OpenCode keeps one per step) and may resume after another message; only these
  *  end it for good. */

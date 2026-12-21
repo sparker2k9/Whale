@@ -1,7 +1,7 @@
 import type { FolderWorkspace } from '../../shared/folder-workspaces/folder-workspace-types'
 import type { RuntimeWorktreeListResult } from '../../shared/worktree/catalog/runtime-worktree-contracts'
 import {
-  isWslUncPathForCallerLinuxPath,
+  isWslUncPathFWhalellerLinuxPath,
   isWslUncPathForLinuxMountedPath
 } from '../../shared/file-access/wsl-path-aliases'
 import type { RuntimeClient } from '../runtime/client'
@@ -55,7 +55,7 @@ export async function resolveCallerDistroPathSelector(
         (path) =>
           isLinuxMountedPath
             ? isWslUncPathForLinuxMountedPath(path, linuxPath)
-            : isWslUncPathForCallerLinuxPath(path, linuxPath, callerDistro!)
+            : isWslUncPathFWhalellerLinuxPath(path, linuxPath, callerDistro!)
       )
     )
   ]

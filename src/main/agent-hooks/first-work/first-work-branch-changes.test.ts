@@ -12,7 +12,7 @@ afterEach(async () => {
 })
 
 it('gives the naming prompt non-ASCII file names unquoted', async () => {
-  const repo = await mkdtemp(path.join(tmpdir(), 'orca-first-work-names-'))
+  const repo = await mkdtemp(path.join(tmpdir(), 'whale-first-work-names-'))
   tempRoots.push(repo)
   const git = (...args: string[]) => execFileSync('git', args, { cwd: repo })
   git('init', '-q')

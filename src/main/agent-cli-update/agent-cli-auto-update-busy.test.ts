@@ -11,7 +11,7 @@ import {
 import { agentSessionRecordFixture } from '../native-chat/testing/agent-session-record-test-fixture'
 import { agentSessionConversationView } from '../../shared/agent-session/lifecycle/leases/agent-session-conversation-view'
 import { bindPaneFirst } from '../runtime/terminal/layout/bind-first-pane.test-fixture'
-import { setupLayoutOwnerRuntime } from '../runtime/terminal/layout/orca-runtime-layout-owner-start-fixture'
+import { setupLayoutOwnerRuntime } from '../runtime/terminal/layout/whale-runtime-layout-owner-start-fixture'
 
 it('defers during recovery and distinguishes starts and children from saved records', async () => {
   const rig = await createRestTestRig()

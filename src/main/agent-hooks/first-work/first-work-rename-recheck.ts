@@ -30,7 +30,7 @@ function syncRenameGuards(
   if (isWslMoveRepoBlocked(repo)) {
     return defer('project-moving', 'a WSL move started before the branch rename')
   }
-  if (!deps.canRenameOrcaCreatedBranch(worktreeId)) {
+  if (!deps.canRenameWhaleCreatedBranch(worktreeId)) {
     return stop('name-chosen', 'worktree is not eligible for auto-rename', true)
   }
   return null
@@ -49,7 +49,7 @@ function renameGuardsPass(
     !!repo &&
     resolveGitRouteForHost(getRepoExecutionHostId(repo)).kind === 'local' &&
     !isWslMoveRepoBlocked(repo) &&
-    deps.canRenameOrcaCreatedBranch(worktreeId)
+    deps.canRenameWhaleCreatedBranch(worktreeId)
   )
 }
 

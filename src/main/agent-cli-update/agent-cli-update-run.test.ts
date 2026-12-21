@@ -30,11 +30,11 @@ const {
   runProcess: vi.fn()
 }))
 
-vi.mock('@orca/process-host', () => ({
+vi.mock('@whale/process-host', () => ({
   runProcess,
   spawnProcess: () => ({ pid: 123, once: vi.fn() })
 }))
-vi.mock('../orca-profiles/profile-storage-paths', () => ({ getProfileUserDataPath }))
+vi.mock('../whale-profiles/profile-storage-paths', () => ({ getProfileUserDataPath }))
 vi.mock('./agent-cli-own-install', () => ({ findOwnAgentCli }))
 vi.mock('../agent-launch/preflight/agent-cli-version-probe', () => ({ readAgentCliVersion }))
 // The launcher file stays put while the version behind it changes.
@@ -57,7 +57,7 @@ import { checkAgentCliUpdates, runAgentCliUpdate } from './agent-cli-update-serv
 import type { AgentCliReleaseSource } from './agent-cli-latest-release'
 import { AGENT_CLI_UPDATE_FINISH_EVENT_CLIENT_CAPABILITY } from '../../shared/agent-launch/installation/agent-cli-update'
 import { closeTestStores, createStore, testState } from '../persistence/persistence-test-harness'
-import { OrcaRuntimeService } from '../runtime/orca-runtime'
+import { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { RuntimeClientCapabilities } from '../runtime/rpc/callers/runtime-client-capabilities'
 import type { RpcContext } from '../runtime/rpc/core'
 import { AGENT_CLI_UPDATE_METHODS } from '../runtime/rpc/methods/host-management/agent-cli-update'
@@ -196,7 +196,7 @@ describe('runAgentCliUpdate', () => {
       throw new Error('agentCliUpdate.check method missing')
     }
     testState.dir = mkdtempSync(join(tmpdir(), 'cli-update-compat-'))
-    const runtime = new OrcaRuntimeService(createStore())
+    const runtime = new WhaleRuntimeService(createStore())
     onTestFinished(async () => {
       announceAgentCliUpdatesFinished(() => {})
       await closeTestStores()
@@ -359,7 +359,7 @@ describe('runAgentCliUpdate', () => {
     expect(await runAgentCliUpdate('opencode', {})).toEqual({ ok: true })
   })
 
-  it('names the CLI Orca reads when the update landed in a copy shadowed by it', async () => {
+  it('names the CLI Whale reads when the update landed in a copy shadowed by it', async () => {
     onDisk = new Map([
       ['/npm/bin/claude', '1.0.0'],
       ['/home/bin/claude', '1.0.0']
@@ -371,7 +371,7 @@ describe('runAgentCliUpdate', () => {
 
     expect(failed).toMatchObject({ ok: false })
     expect(failed.ok ? '' : failed.output).toContain(
-      'Orca reads Claude Code 1.0.0 from /npm/bin/claude; the latest release is 2.0.0.'
+      'Whale reads Claude Code 1.0.0 from /npm/bin/claude; the latest release is 2.0.0.'
     )
     // The user drops the shadowing PATH entry; the check now reads the updated copy at its latest release.
     found = '/home/bin/claude'

@@ -30,8 +30,8 @@ vi.mock('../../shared/shell/command-resolution/node-cli-command-async-resolution
 vi.mock('../runtime/agent-session/launch/structured-agent-launch-support', () => ({
   resolveHostStructuredAgentLaunchEnvironment: async () => launchEnv
 }))
-vi.mock('../orca-profiles/profile-storage-paths', () => ({
-  getProfileUserDataPath: () => join(tmpdir(), 'orca-profile')
+vi.mock('../whale-profiles/profile-storage-paths', () => ({
+  getProfileUserDataPath: () => join(tmpdir(), 'whale-profile')
 }))
 vi.mock('../acp/launch/acp-launch-registry', () => ({ acpLaunchSpecFor: () => null }))
 // The host's package managers are not part of these cases.

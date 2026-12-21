@@ -25,7 +25,7 @@ export {
   type AcpKeptUpdate
 } from './acp-kept-agent-state'
 
-/** A pid's start time; a kept agent that ended while Orca was closed still hands on its output,
+/** A pid's start time; a kept agent that ended while Whale was closed still hands on its output,
  *  under a start time no live process has, so recovery never mistakes another one for it. */
 export const keptAcpStartTime =
   (relayed: AcpRelayedProcess | null, read = readProcessStartTimeMs) =>
@@ -57,7 +57,7 @@ export function acpKeptLaunchStale(
     | 'spec'
     | 'antigravityChatAuth'
     | 'mcpServers'
-    | 'orcaMcpServerNames'
+    | 'whaleMcpServerNames'
     | 'botScopedMcp'
     | 'hostMcpConfigAbsent'
   >,
@@ -100,7 +100,7 @@ export async function launchRelayedAcpAgent(
     | 'spec'
     | 'antigravityChatAuth'
     | 'mcpServers'
-    | 'orcaMcpServerNames'
+    | 'whaleMcpServerNames'
     | 'botScopedMcp'
     | 'hostMcpConfigAbsent'
     | 'kept'
@@ -179,7 +179,7 @@ export async function launchRelayedAcpAgent(
     void relayed.managed.close().catch(() => undefined)
   }
   const noted = splitAccountNote(relayed?.child.attachResult?.launchNote)
-  // One launched with other MCP servers from Orca (one turned off since) lacks this launch's tools.
+  // One launched with other MCP servers from Whale (one turned off since) lacks this launch's tools.
   const stale = acpKeptLaunchStale(launch, relayed?.reattached === true, noted.note)
   return (
     relayed && {

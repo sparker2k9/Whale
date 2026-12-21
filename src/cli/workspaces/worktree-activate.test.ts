@@ -4,10 +4,10 @@ import { WORKTREE_ACTIVATE_HANDLERS } from './worktree-activate'
 
 // The clause that tells each host window outcome apart in the printed line.
 const OUTCOME_CLAUSE = {
-  requested: /^Asked the Orca window on /,
-  none: /^No Orca window is open on /,
-  unavailable: /^Could not reach the Orca window on /,
-  unreported: /^Asked (?!the Orca window)/
+  requested: /^Asked the Whale window on /,
+  none: /^No Whale window is open on /,
+  unavailable: /^Could not reach the Whale window on /,
+  unreported: /^Asked (?!the Whale window)/
 } as const
 
 // [pairing code, environment name, host window outcome, computer named, outcome branch]
@@ -15,7 +15,7 @@ it.each([
   [null, null, 'requested', 'this computer', 'requested'],
   [null, 'M4 Air', 'requested', 'M4 Air', 'requested'],
   ['pairing-code', null, 'requested', 'the paired computer', 'requested'],
-  // An empty ORCA_ENVIRONMENT beside a pairing code reaches the client as '' (src/cli/index.ts
+  // An empty WHALE_ENVIRONMENT beside a pairing code reaches the client as '' (src/cli/index.ts
   // treats it as unset, so RuntimeClient's own default reads it) and names no computer.
   ['pairing-code', '', 'requested', 'the paired computer', 'requested'],
   ['pairing-code', '', 'none', 'the paired computer', 'none'],

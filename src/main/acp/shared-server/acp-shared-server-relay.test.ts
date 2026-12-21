@@ -2,7 +2,7 @@ import { access, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:f
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV } from '../../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
+import { WHALE_AGENT_SESSION_SPAWN_TOKEN_ENV } from '../../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
 import {
   DaemonRequestTimeoutError,
   PROVIDER_RELAY_SPAWN_UNPROVEN
@@ -340,7 +340,7 @@ function openInput(
     sessionId: 'chat-1',
     credentialStoreKey: home,
     options: {
-      clientInfo: { name: 'orca-test', version: '1.0.0' },
+      clientInfo: { name: 'whale-test', version: '1.0.0' },
       clientCapabilities: {},
       onClose: () => {},
       onExit: () => {}
@@ -355,7 +355,7 @@ function openInput(
 
 describe('acp-shared-server-relay', () => {
   it('writes kept owner metadata, records distinct per-chat leases, refuses front-pinned chats without consuming pins on abort, and cleans up on proven exit', async () => {
-    const [dataDirectory, home] = await makeDirs('orca-relay-custody')
+    const [dataDirectory, home] = await makeDirs('whale-relay-custody')
     const daemon = createFakeRelayDaemon()
     installRoute([daemon.client])
 
@@ -397,7 +397,7 @@ describe('acp-shared-server-relay', () => {
         command: '/usr/bin/agy',
         args: ['acp'],
         cwd: home,
-        env: { HOME: home, [ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV]: 'tok-pin-1' }
+        env: { HOME: home, [WHALE_AGENT_SESSION_SPAWN_TOKEN_ENV]: 'tok-pin-1' }
       }
     }
     await expect(
@@ -415,7 +415,7 @@ describe('acp-shared-server-relay', () => {
   })
 
   it('falls back cleanly without writing any kept folder when the daemon lacks spawnFenceProof', async () => {
-    const [dataDirectory, home] = await makeDirs('orca-relay-legacy')
+    const [dataDirectory, home] = await makeDirs('whale-relay-legacy')
     const daemon = createFakeRelayDaemon({ legacyNoFence: true })
     installRoute([daemon.client])
 
@@ -432,7 +432,7 @@ describe('acp-shared-server-relay', () => {
   })
 
   it('Finding 3A: keeps aborted in-flight spawn fenced in the account gate until exact-close proof', async () => {
-    const [dataDirectory, home] = await makeDirs('orca-relay-f3a')
+    const [dataDirectory, home] = await makeDirs('whale-relay-f3a')
     const [spawnReceived, releaseSpawn] = [defer(), defer()]
     const daemon = createFakeRelayDaemon({
       closeProvesExit: false,
@@ -496,8 +496,8 @@ describe('acp-shared-server-relay', () => {
   })
 
   it('Finding 3B & 3C: fences same credential store across login revisions while allowing locally owned draining siblings', async () => {
-    const dataDirectory = await makeTempDir('orca-relay-f3bc-')
-    const home = await makeTempDir('orca-relay-f3bc-home-')
+    const dataDirectory = await makeTempDir('whale-relay-f3bc-')
+    const home = await makeTempDir('whale-relay-f3bc-home-')
     expect(
       acpCredentialStoreKey(
         { command: 'agy', args: ['--gemini-dir', 'C:\\Users\\Test\\.gemini\\'], cwd: 'C:\\other' },
@@ -549,8 +549,8 @@ describe('acp-shared-server-relay', () => {
   })
 
   it('Finding 4: protects Antigravity attempt from mixed-provider acting inventory before first attach and during transient reconnect, then releases claim on exit', async () => {
-    const dataDirectory = await makeTempDir('orca-relay-f4-')
-    const home = await makeTempDir('orca-relay-f4-home-')
+    const dataDirectory = await makeTempDir('whale-relay-f4-')
+    const home = await makeTempDir('whale-relay-f4-home-')
     const attachReached = Promise.withResolvers<void>()
     const releaseAttach = Promise.withResolvers<void>()
     let attachCount = 0
@@ -606,8 +606,8 @@ describe('acp-shared-server-relay', () => {
   })
 
   it('Finding 5: uses targeted per-relay close proof (no full daemon list), recovers missed exit events, sweeps 100 and 1,000 attempts in <= D full lists past blocked prefix, and releases gate/account registries', async () => {
-    const dataDirectory = await makeTempDir('orca-relay-f5-')
-    const home = await makeTempDir('orca-relay-f5-home-')
+    const dataDirectory = await makeTempDir('whale-relay-f5-')
+    const home = await makeTempDir('whale-relay-f5-home-')
 
     // 5A: individual close + missed exit event uses ONLY relayClose, ZERO relayList calls.
     const daemon = createFakeRelayDaemon({ omitExitEvent: true })
@@ -679,7 +679,7 @@ describe('acp-shared-server-relay', () => {
     ] as const
     for (const total of [100, 1_000]) {
       const root = await acpKeptTempRoot(
-        await makeTempDir(`orca-sweep-${total}-`),
+        await makeTempDir(`whale-sweep-${total}-`),
         'antigravity',
         'pool'
       )
@@ -743,7 +743,7 @@ describe('acp-shared-server-relay', () => {
   })
 
   it('recovers cleanly when the relayed helper process dies mid-operation and fences PROVIDER_RELAY_SPAWN_UNPROVEN until proven close', async () => {
-    const [dataDirectory, home] = await makeDirs('orca-relay-death')
+    const [dataDirectory, home] = await makeDirs('whale-relay-death')
     const daemon = createFakeRelayDaemon()
     installRoute([daemon.client])
     const pool = newPool()
@@ -797,7 +797,7 @@ describe('acp-shared-server-relay', () => {
       }
     })
     installRoute([raceDaemon.client])
-    const [raceDataDir, raceHome] = await makeDirs('orca-relay-race')
+    const [raceDataDir, raceHome] = await makeDirs('whale-relay-race')
     const racePool = newPool()
     const lease1 = await racePool.open(
       openInput(raceDataDir, raceHome, { sessionId: 'chat-r1', loginRevision: 1 })
@@ -827,7 +827,7 @@ describe('acp-shared-server-relay', () => {
       }
     })
     installRoute([closeRaceDaemon.client])
-    const [closeDataDir, closeHome] = await makeDirs('orca-relay-close-race')
+    const [closeDataDir, closeHome] = await makeDirs('whale-relay-close-race')
     const launched = await launchRelayedSharedServerProcess({
       launch: { command: '/usr/bin/agy', args: ['acp'], cwd: closeHome, env: { HOME: closeHome } },
       dataDirectory: closeDataDir,

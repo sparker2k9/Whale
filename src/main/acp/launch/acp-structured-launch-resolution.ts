@@ -230,12 +230,13 @@ export function acpStructuredLaunchPart(
       backgroundCompaction: deps.backgroundCompaction,
       inherited
     })
-    const { mcpServers, orcaMcpServerNames, toolsKey } = await launchMcp.resolveAcpLaunchMcpServers(
-      spec,
-      deps.dataDirectory,
-      mcp,
-      { cwd, env: launched.env, envToDelete: launched.envToDelete, inherited }
-    )
+    const { mcpServers, whaleMcpServerNames, toolsKey } =
+      await launchMcp.resolveAcpLaunchMcpServers(spec, deps.dataDirectory, mcp, {
+        cwd,
+        env: launched.env,
+        envToDelete: launched.envToDelete,
+        inherited
+      })
     const head = agentSessionProviderHandleChainHead(record.providerHandleChain)
     // A load restores the conversation's own model, and a stale role there would stop the agent
     // before it opens; resumed chats apply their model through the session instead.
@@ -269,7 +270,7 @@ export function acpStructuredLaunchPart(
         ...(allowUserOverrides ? {} : { allowUserOverrides: false }),
         ...visualsPack.fields,
         ...(mcpServers.length > 0 ? { mcpServers } : {}),
-        orcaMcpServerNames,
+        whaleMcpServerNames,
         ...(tools.botId || basis.readOnly ? { botScopedMcp: true as const } : {}),
         ...(tools.hostMcpConfigAbsent && !tools.botId && !basis.readOnly
           ? { hostMcpConfigAbsent: true as const }

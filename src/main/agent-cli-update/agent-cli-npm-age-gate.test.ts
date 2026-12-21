@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const { runProcess } = vi.hoisted(() => ({ runProcess: vi.fn() }))
-vi.mock('@orca/process-host', () => ({ runProcess }))
+vi.mock('@whale/process-host', () => ({ runProcess }))
 
 import { readNpmAgeGate } from './agent-cli-npm-age-gate'
 

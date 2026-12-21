@@ -9,7 +9,7 @@ const { runProcess, configReadGate } = vi.hoisted(() => {
   return { runProcess: vi.fn(), configReadGate }
 })
 
-vi.mock('@orca/process-host', () => ({ runProcess }))
+vi.mock('@whale/process-host', () => ({ runProcess }))
 vi.mock('../filesystem/local-file-io/local-regular-file-read', async (importOriginal) => {
   const actual = await importOriginal<typeof LocalRegularFileRead>()
   return {
@@ -41,7 +41,7 @@ describe('grokUpdateCheckRelease channel and config cache invalidation', () => {
     vi.resetAllMocks()
     vi.resetModules()
     configReadGate.next = null
-    grokHome = mkdtempSync(join(tmpdir(), 'orca-grok-check-'))
+    grokHome = mkdtempSync(join(tmpdir(), 'whale-grok-check-'))
   })
 
   afterEach(() => {

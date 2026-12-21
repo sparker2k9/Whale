@@ -55,7 +55,7 @@ async function showFolderWorkspace(
   })
 }
 
-/** Older Orcas edit the first folder that shares an id and delete every one, so they are refused before any change. */
+/** Older Whales edit the first folder that shares an id and delete every one, so they are refused before any change. */
 async function assertUniqueIdMutationSupported(client: RuntimeClient): Promise<RuntimeStatus> {
   const status = await client.call<RuntimeStatus>('status.get')
   if (
@@ -63,7 +63,7 @@ async function assertUniqueIdMutationSupported(client: RuntimeClient): Promise<R
   ) {
     throw new RuntimeClientError(
       'incompatible_runtime',
-      'This Orca cannot change folder workspaces from the CLI safely. Update Orca on the computer that owns the folder workspace. Nothing was changed.'
+      'This Whale cannot change folder workspaces from the CLI safely. Update Whale on the computer that owns the folder workspace. Nothing was changed.'
     )
   }
   return status.result
@@ -72,7 +72,7 @@ async function assertUniqueIdMutationSupported(client: RuntimeClient): Promise<R
 function folderGone(folderId: string): RuntimeClientError {
   return new RuntimeClientError(
     'selector_not_found',
-    `Folder workspace ${folderWorkspaceKey(folderId)} no longer exists. Run orca worktree ps --json to list workspaces.`
+    `Folder workspace ${folderWorkspaceKey(folderId)} no longer exists. Run whale worktree ps --json to list workspaces.`
   )
 }
 
@@ -100,12 +100,12 @@ async function setFolderWorkspace(
   refuseFolderFlags(flags, [
     [
       'parent-worktree',
-      `does not apply: a folder workspace cannot have a parent. To nest a worktree under it, run orca worktree set --worktree <child> --parent-worktree ${key}.`
+      `does not apply: a folder workspace cannot have a parent. To nest a worktree under it, run whale worktree set --worktree <child> --parent-worktree ${key}.`
     ],
     ['no-parent', 'does not apply: a folder workspace never has a parent.'],
     ...LINK_FLAGS.map((flag): [string, string] => [
       flag,
-      `does not apply to a folder workspace. Link it with orca reference add <url> --worktree ${key}.`
+      `does not apply to a folder workspace. Link it with whale reference add <url> --worktree ${key}.`
     ])
   ])
   const displayName = getOptionalStringFlagAllowingEmpty(flags, 'display-name')
@@ -139,7 +139,7 @@ async function setFolderWorkspace(
   return showFolderWorkspace(client, folderId)
 }
 
-/** `worktree rm` on a folder workspace: Orca forgets it; the folder stays on disk. False for any other selector. */
+/** `worktree rm` on a folder workspace: Whale forgets it; the folder stays on disk. False for any other selector. */
 export async function removeIfFolderWorkspace(
   client: RuntimeClient,
   flags: Flags,
@@ -155,7 +155,7 @@ export async function removeIfFolderWorkspace(
   printResult(result, json, (value) =>
     value.stopsCaller
       ? formatCallerStopAccepted('then stops listing it; the folder stays on disk.')
-      : 'removed: true\nOrca no longer lists this folder workspace; the folder stays on disk.'
+      : 'removed: true\nWhale no longer lists this folder workspace; the folder stays on disk.'
   )
   return true
 }
@@ -179,7 +179,7 @@ async function removeFolderWorkspace(
     if (!status.capabilities?.includes(PROJECT_GROUP_FOLDER_ARCHIVE_RUNTIME_CAPABILITY)) {
       throw new RuntimeClientError(
         'incompatible_runtime',
-        'Update Orca on the computer that owns this folder workspace to run its Archive script. Nothing was changed.'
+        'Update Whale on the computer that owns this folder workspace to run its Archive script. Nothing was changed.'
       )
     }
   }
@@ -229,6 +229,6 @@ async function removeFolderWorkspace(
 export function refuseFolderWorkspaceActivation(folderId: string): never {
   throw new RuntimeClientError(
     'invalid_argument',
-    `Activating a folder workspace from the CLI is not supported yet. Open it from the Orca sidebar, or inspect it with orca worktree show --worktree ${folderWorkspaceKey(folderId)} --json.`
+    `Activating a folder workspace from the CLI is not supported yet. Open it from the Whale sidebar, or inspect it with whale worktree show --worktree ${folderWorkspaceKey(folderId)} --json.`
   )
 }

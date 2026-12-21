@@ -9,7 +9,7 @@ describe('ACP model catalog stamp follows the files an agent lists models from',
   let home: string
 
   beforeEach(async () => {
-    home = await mkdtemp(join(tmpdir(), 'orca-acp-catalog-stamp-'))
+    home = await mkdtemp(join(tmpdir(), 'whale-acp-catalog-stamp-'))
   })
 
   afterEach(async () => {

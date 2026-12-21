@@ -230,7 +230,7 @@ afterEach(async () => {
 
 describe('STA-22445: unproven session/close retires shared ACP root and frees reopen & spawn window', () => {
   it('retires and stops a solo shared server on refused or timed-out session/close and unblocks immediate reopen', async () => {
-    const home = await mkdtemp(join(tmpdir(), 'orca-sta-22445-solo-'))
+    const home = await mkdtemp(join(tmpdir(), 'whale-sta-22445-solo-'))
     dirs.push(home)
     const spawned: ScriptedServer[] = []
     const refuseCloseIds = new Set(['reopen-me'])
@@ -293,7 +293,7 @@ describe('STA-22445: unproven session/close retires shared ACP root and frees re
   })
 
   it('keeps live sibling running on retired root, stops root immediately once last sibling closes, and never wedges same-account spawn window', async () => {
-    const home = await mkdtemp(join(tmpdir(), 'orca-sta-22445-sibling-'))
+    const home = await mkdtemp(join(tmpdir(), 'whale-sta-22445-sibling-'))
     dirs.push(home)
     const spawned: ScriptedServer[] = []
     const refuseCloseIds = new Set(['wedged-sess'])
@@ -474,7 +474,7 @@ describe('STA-22445: unproven session/close retires shared ACP root and frees re
   })
 
   it('drains on unresolved session/new timeout with a live sibling so new same-key opens do not park', async () => {
-    const home = await mkdtemp(join(tmpdir(), 'orca-sta-22445-unres-'))
+    const home = await mkdtemp(join(tmpdir(), 'whale-sta-22445-unres-'))
     dirs.push(home)
     const spawned: ScriptedServer[] = []
     let holdNew = true
@@ -531,7 +531,7 @@ describe('STA-22445: unproven session/close retires shared ACP root and frees re
 
 describe('STA-22446: direct agy login change reopens Antigravity chats on a fresh shared ACP process', () => {
   it('retires old-login shared servers immediately and routes reopens to a fresh process both within 60s idle grace and while a busy sibling runs', async () => {
-    const home = await mkdtemp(join(tmpdir(), 'orca-sta-22446-'))
+    const home = await mkdtemp(join(tmpdir(), 'whale-sta-22446-'))
     dirs.push(home)
     AGY_HOST_SELECTION.note({ selectedAccountId: null, accounts: [] })
     const spawned: ScriptedServer[] = []
@@ -700,7 +700,7 @@ describe('STA-22446: direct agy login change reopens Antigravity chats on a fres
   })
 
   it('keeps the account spawn window held when a solo shared root fails to prove exit, and retries failed draining stops', async () => {
-    const home = await mkdtemp(join(tmpdir(), 'orca-sta-22445-unproven-root-'))
+    const home = await mkdtemp(join(tmpdir(), 'whale-sta-22445-unproven-root-'))
     dirs.push(home)
     const spawned: ScriptedServer[] = []
     const refuseCloseIds = new Set(['stuck-sess'])

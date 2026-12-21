@@ -7,7 +7,7 @@ it.each([
   ['', 'Missing value for --cursor'],
   ['9007199254740993', '--cursor must be a non-negative safe integer']
 ])('rejects an invalid terminal stream cursor %j before reading', async (value, message) => {
-  const client = new RuntimeClient('/mock/orca')
+  const client = new RuntimeClient('/mock/whale')
   const rpc = vi
     .spyOn(client, 'call')
     .mockRejectedValue(new Error('terminal.read must not be called'))

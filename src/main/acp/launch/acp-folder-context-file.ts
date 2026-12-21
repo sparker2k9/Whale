@@ -18,36 +18,36 @@ import { errnoCodeOrUnknown } from '../../../shared/errors/errno-code'
 import { realFolderUnderRoot } from '../../filesystem/real-folder-under-root'
 
 const header = (agentName: string) =>
-  `<!-- Orca writes this file for ${agentName} chats in this folder; edits are replaced. -->`
+  `<!-- Whale writes this file for ${agentName} chats in this folder; edits are replaced. -->`
 
-const BLOCK_START = '<!-- orca:begin -->'
-const BLOCK_END = '<!-- orca:end -->'
+const BLOCK_START = '<!-- whale:begin -->'
+const BLOCK_END = '<!-- whale:end -->'
 
-/** Orca's own file is replaced whole; a file the user wrote keeps their text and gets Orca's block. */
-function withOrcaText(existing: string | null, rawText: string, agentName: string): string {
-  const text = rawText.replace(/<!--\s*orca:(begin|end)\s*-->/g, '')
+/** Whale's own file is replaced whole; a file the user wrote keeps their text and gets Whale's block. */
+function withWhaleText(existing: string | null, rawText: string, agentName: string): string {
+  const text = rawText.replace(/<!--\s*whale:(begin|end)\s*-->/g, '')
   if (existing === null || existing.startsWith(header(agentName))) {
     return `${header(agentName)}\n\n${text}\n`
   }
   const block = `${BLOCK_START}\n${text}\n${BLOCK_END}`
-  const range = orcaBlockRange(existing)
+  const range = whaleBlockRange(existing)
   if (range) {
     return existing.slice(0, range.start) + block + existing.slice(range.end)
   }
   return `${existing.trimEnd()}\n\n${block}\n`
 }
 
-function orcaBlockRange(existing: string): { start: number; end: number } | null {
+function whaleBlockRange(existing: string): { start: number; end: number } | null {
   // Only markers alone on their lines count, so text that quotes them is left alone; the last
   // pair wins, so a stray one the user wrote earlier cannot swallow their text.
-  const marks = [...existing.matchAll(/^<!-- orca:(begin|end) -->\r?$/gm)]
+  const marks = [...existing.matchAll(/^<!-- whale:(begin|end) -->\r?$/gm)]
   // Take the last begin that is followed by an end with no other begin between them.
   const start = marks.findLast((mark, i) => mark[1] === 'begin' && marks[i + 1]?.[1] === 'end')
   const end = start && marks[marks.indexOf(start) + 1]
   return start && end ? { start: start.index, end: end.index + end[0].length } : null
 }
 
-/** Writes Orca's text into `cwd`'s `path` whole, so the agent never reads a half-written file.
+/** Writes Whale's text into `cwd`'s `path` whole, so the agent never reads a half-written file.
  *  A symlink on the way, or a file that cannot be read as UTF-8, stays untouched. The result is readable
  *  only by this host's user, a file the user wrote included, since it now carries the bot's
  *  instructions. An inheritable ACL the user set on the folder still applies on top of that. */
@@ -77,12 +77,12 @@ export async function writeFolderContextFile(
       // A link may point outside the folder or into a tracked file, so it is left as the user's.
       return info.isSymbolicLink() ? undefined : readUtf8(target).catch(() => undefined)
     },
-    (existing) => withOrcaText(existing, text, agentName)
+    (existing) => withWhaleText(existing, text, agentName)
   )
 }
 
-/** Takes Orca's text back out of `cwd`'s `path`: deletes a file Orca wrote for `agentName`, or
- *  removes only Orca's block from a file the user wrote. A symlink, or a file that cannot be
+/** Takes Whale's text back out of `cwd`'s `path`: deletes a file Whale wrote for `agentName`, or
+ *  removes only Whale's block from a file the user wrote. A symlink, or a file that cannot be
  *  read as UTF-8, stays. */
 export async function removeFolderContextFile(
   cwd: string,
@@ -96,18 +96,18 @@ export async function removeFolderContextFile(
       const info = await lstat(target).catch(() => null)
       return info?.isFile() ? readUtf8(target).catch(() => undefined) : undefined
     },
-    (existing) => (existing === null ? undefined : withoutOrcaText(existing, agentName))
+    (existing) => (existing === null ? undefined : withoutWhaleText(existing, agentName))
   )
 }
 
-/** Orca's own file goes whole (null). From a file the user wrote only Orca's block goes, with the
- *  line break after it and the one blank line Orca put before it, so the user's bytes stay; with no
+/** Whale's own file goes whole (null). From a file the user wrote only Whale's block goes, with the
+ *  line break after it and the one blank line Whale put before it, so the user's bytes stay; with no
  *  block there is nothing to do (undefined). */
-function withoutOrcaText(existing: string, agentName: string): string | null | undefined {
+function withoutWhaleText(existing: string, agentName: string): string | null | undefined {
   if (existing.startsWith(header(agentName))) {
     return null
   }
-  const range = orcaBlockRange(existing)
+  const range = whaleBlockRange(existing)
   if (!range) {
     return undefined
   }

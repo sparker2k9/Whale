@@ -38,8 +38,8 @@ const panes: Record<
 }
 
 const chats: Record<string, string> = {
-  'orca_session_id:sess-self': 'repo-1::/work/probe',
-  'orca_session_id:sess-folder': 'folder:f1'
+  'whale_session_id:sess-self': 'repo-1::/work/probe',
+  'whale_session_id:sess-folder': 'folder:f1'
 }
 
 const lookupFailures: Record<string, string> = {
@@ -96,7 +96,7 @@ function makeHost(
       return { result: { terminal } }
     }
     const address = params.address ?? ''
-    if (address === 'orca_session_id:sess-unreachable') {
+    if (address === 'whale_session_id:sess-unreachable') {
       throw new RuntimeClientError('runtime_unavailable', 'runtime_unavailable')
     }
     const worktreeId = chats[address]
@@ -118,7 +118,7 @@ describe('findCallerInRemovalTarget', () => {
   const find = findCallerInRemovalTarget
 
   it('names the calling terminal when it belongs to the target worktree or folder workspace', async () => {
-    await expect(find(host, target, { ORCA_TERMINAL_HANDLE: 'term_self' })).resolves.toEqual({
+    await expect(find(host, target, { WHALE_TERMINAL_HANDLE: 'term_self' })).resolves.toEqual({
       kind: 'terminal',
       handle: 'term_self'
     })
@@ -126,66 +126,68 @@ describe('findCallerInRemovalTarget', () => {
       find(
         host,
         { id: 'repo-1::C:\\work\\probe', path: 'C:\\work\\probe', hostId: 'local' },
-        { ORCA_TERMINAL_HANDLE: 'term_win' }
+        { WHALE_TERMINAL_HANDLE: 'term_win' }
       )
     ).resolves.toEqual({ kind: 'terminal', handle: 'term_win' })
     await expect(
-      find(host, { id: 'folder:f1' }, { ORCA_TERMINAL_HANDLE: 'term_folder' })
+      find(host, { id: 'folder:f1' }, { WHALE_TERMINAL_HANDLE: 'term_folder' })
     ).resolves.toEqual({ kind: 'terminal', handle: 'term_folder' })
   })
 
-  it('recovers via ORCA_PANE_KEY when ORCA_TERMINAL_HANDLE is stale after a restart', async () => {
+  it('recovers via WHALE_PANE_KEY when WHALE_TERMINAL_HANDLE is stale after a restart', async () => {
     await expect(
       find(host, target, {
-        ORCA_TERMINAL_HANDLE: 'term_stale_after_restart',
-        ORCA_PANE_KEY: 'tab-1:leaf-1'
+        WHALE_TERMINAL_HANDLE: 'term_stale_after_restart',
+        WHALE_PANE_KEY: 'tab-1:leaf-1'
       })
     ).resolves.toEqual({ kind: 'terminal', handle: 'term_reminted' })
     await expect(
-      find(host, target, { ORCA_PANE_KEY: 'tab-dead:leaf-dead' })
+      find(host, target, { WHALE_PANE_KEY: 'tab-dead:leaf-dead' })
     ).resolves.toBeUndefined()
   })
 
-  it("recovers via the ORCA_AGENT_PANE alias over a Hermes gateway's stale ORCA_PANE_KEY", async () => {
+  it("recovers via the WHALE_AGENT_PANE alias over a Hermes gateway's stale WHALE_PANE_KEY", async () => {
     await expect(
       find(host, target, {
-        ORCA_TERMINAL_HANDLE: 'term_stale_after_restart',
-        ORCA_PANE_KEY: 'tab-gateway:leaf-gateway',
-        ORCA_AGENT_PANE: 'tab-1:leaf-1'
+        WHALE_TERMINAL_HANDLE: 'term_stale_after_restart',
+        WHALE_PANE_KEY: 'tab-gateway:leaf-gateway',
+        WHALE_AGENT_PANE: 'tab-1:leaf-1'
       })
     ).resolves.toEqual({ kind: 'terminal', handle: 'term_reminted' })
   })
 
   it('names a structured chat session that belongs to the target workspace on the same host', async () => {
-    const self = { kind: 'session', address: 'orca_session_id:sess-self' }
+    const self = { kind: 'session', address: 'whale_session_id:sess-self' }
     await expect(
       find(host, target, {
-        ORCA_TERMINAL_HANDLE: 'structworker_1',
-        ORCA_AGENT_SESSION_ID: 'sess-self'
+        WHALE_TERMINAL_HANDLE: 'structworker_1',
+        WHALE_AGENT_SESSION_ID: 'sess-self'
       })
     ).resolves.toEqual(self)
     await expect(
-      find(host, { id: 'folder:f1' }, { ORCA_AGENT_SESSION_ID: 'sess-folder' })
-    ).resolves.toEqual({ kind: 'session', address: 'orca_session_id:sess-folder' })
+      find(host, { id: 'folder:f1' }, { WHALE_AGENT_SESSION_ID: 'sess-folder' })
+    ).resolves.toEqual({ kind: 'session', address: 'whale_session_id:sess-folder' })
     await expect(
       find(
         host,
         { id: 'repo-1::/work/probe', hostId: 'ssh:box' },
-        { ORCA_AGENT_SESSION_ID: 'sess-self' }
+        { WHALE_AGENT_SESSION_ID: 'sess-self' }
       )
     ).resolves.toBeUndefined()
   })
 
-  it('finds no caller for another host, another Orca profile, remote targets, or no caller env', async () => {
-    await expect(find(host, target, { ORCA_TERMINAL_HANDLE: 'term_twin' })).resolves.toBeUndefined()
+  it('finds no caller for another host, another Whale profile, remote targets, or no caller env', async () => {
+    await expect(
+      find(host, target, { WHALE_TERMINAL_HANDLE: 'term_twin' })
+    ).resolves.toBeUndefined()
     await expect(find(host, target, {})).resolves.toBeUndefined()
     await expect(
-      find(makeHost({ isRemote: true }), target, { ORCA_TERMINAL_HANDLE: 'term_self' })
+      find(makeHost({ isRemote: true }), target, { WHALE_TERMINAL_HANDLE: 'term_self' })
     ).resolves.toBeUndefined()
     await expect(
       find(host, target, {
-        ORCA_PANE_KEY: 'tab-1:leaf-1',
-        ORCA_AGENT_SESSION_ID: 'sess-self',
+        WHALE_PANE_KEY: 'tab-1:leaf-1',
+        WHALE_AGENT_SESSION_ID: 'sess-self',
         [RUNTIME_SOURCE_ID_ENV]: 'other-install',
         [RUNTIME_SOURCE_INCARNATION_ENV]: 'inc-1',
         [RUNTIME_SOURCE_PROFILE_PATH_ENV]: '/profile/other'
@@ -195,12 +197,12 @@ describe('findCallerInRemovalTarget', () => {
 
   it('skips only missing-terminal/session errors and surfaces runtime_unavailable', async () => {
     await expect(
-      find(host, target, { ORCA_TERMINAL_HANDLE: 'structworker_1' })
+      find(host, target, { WHALE_TERMINAL_HANDLE: 'structworker_1' })
     ).resolves.toBeUndefined()
     for (const env of [
-      { ORCA_TERMINAL_HANDLE: 'term_unreachable' },
-      { ORCA_PANE_KEY: 'pane-unreachable' },
-      { ORCA_AGENT_SESSION_ID: 'sess-unreachable' }
+      { WHALE_TERMINAL_HANDLE: 'term_unreachable' },
+      { WHALE_PANE_KEY: 'pane-unreachable' },
+      { WHALE_AGENT_SESSION_ID: 'sess-unreachable' }
     ]) {
       await expect(find(host, target, env)).rejects.toMatchObject({ code: 'runtime_unavailable' })
     }

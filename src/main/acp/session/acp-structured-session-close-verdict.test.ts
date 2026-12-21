@@ -120,7 +120,7 @@ async function openChat(options: OpenOptions = {}) {
   const spec = { ...base, resumePreference: 'resume' as const }
   const agents: AcpScriptedAgent[] = []
   let getHost: (() => StructuredAgentSessionHost) | undefined
-  const appDataDir = await mkdtemp(join(tmpdir(), 'orca-acp-close-verdict-agy-'))
+  const appDataDir = await mkdtemp(join(tmpdir(), 'whale-acp-close-verdict-agy-'))
   disposals.push(() => rm(appDataDir, { recursive: true, force: true }))
   const launch = async (input?: {
     identity?: { providerHandle?: { nativeId: string } | null }
@@ -468,7 +468,7 @@ describe('ACP close wind-down vs person Stop turn verdicts', () => {
     expect(verdictOf(cutTurn!)).toBe('interruption')
     expect(
       itemsAfterUpdate.some(
-        (item) => item.body.kind === 'status' && item.body.orcaStop?.cause === 'update'
+        (item) => item.body.kind === 'status' && item.body.whaleStop?.cause === 'update'
       )
     ).toBe(true)
     expect(await chat.rig.restartOffers()).toMatchObject([

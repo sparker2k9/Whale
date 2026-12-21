@@ -40,7 +40,7 @@ export function backgroundOutputTail(output: string | undefined): string | undef
   if (output === undefined || output.length <= BACKGROUND_REPORT_MAX_CHARS) {
     return output
   }
-  // Escaped: the orcad server bundle must stay ASCII.
+  // Escaped: the whaled server bundle must stay ASCII.
   return `\u2026${sliceTailAtCodeUnitLimit(output, BACKGROUND_REPORT_MAX_CHARS - 1)}`
 }
 

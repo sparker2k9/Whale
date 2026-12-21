@@ -33,8 +33,8 @@ async function openCursorChat(
     complete?: boolean
   }
 ) {
-  const root = await mkdtemp(join(tmpdir(), 'orca-cursor-open-'))
-  const dataDirectory = await mkdtemp(join(tmpdir(), 'orca-cursor-data-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-cursor-open-'))
+  const dataDirectory = await mkdtemp(join(tmpdir(), 'whale-cursor-data-'))
   folders.push(root, dataDirectory)
   const cwd = options?.missingCwd ? join(root, 'deleted-worktree') : root
   if (options?.blockDotCursor) {

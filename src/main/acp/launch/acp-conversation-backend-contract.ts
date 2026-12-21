@@ -5,7 +5,7 @@ export type AcpConversationBackendLaunch = Pick<
   AcpStructuredLaunch,
   | 'antigravityChatAuth'
   | 'mcpServers'
-  | 'orcaMcpServerNames'
+  | 'whaleMcpServerNames'
   | 'botScopedMcp'
   | 'hostMcpConfigAbsent'
 > & {

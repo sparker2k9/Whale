@@ -1,4 +1,4 @@
-import { getProfileUserDataPath } from '../../orca-profiles/profile-storage-paths'
+import { getProfileUserDataPath } from '../../whale-profiles/profile-storage-paths'
 import { ACP_LAUNCH_SPECS } from '../launch/acp-launch-registry'
 import { sweepAcpTextTaskHomes } from './acp-text-task-launch'
 

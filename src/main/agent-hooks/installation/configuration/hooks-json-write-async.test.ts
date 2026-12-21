@@ -56,7 +56,7 @@ it.skipIf(process.platform === 'win32')(
   async () => {
     const target = join(dir, 'target.json')
     const link = join(dir, 'hooks.json')
-    writeFileSync(target, '{ "user":1e1, "orca":"old" }\n')
+    writeFileSync(target, '{ "user":1e1, "whale":"old" }\n')
     chmodSync(target, 0o600)
     symlinkSync(target, link)
 
@@ -64,14 +64,14 @@ it.skipIf(process.platform === 'win32')(
       link,
       {},
       {
-        expectedRaw: '{ "user":1e1, "orca":"old" }\n',
-        serialized: '{ "user":1e1, "orca":"new" }\n'
+        expectedRaw: '{ "user":1e1, "whale":"old" }\n',
+        serialized: '{ "user":1e1, "whale":"new" }\n'
       }
     )
 
     expect(lstatSync(link).isSymbolicLink()).toBe(true)
-    expect(readFileSync(target, 'utf8')).toBe('{ "user":1e1, "orca":"new" }\n')
-    expect(readFileSync(`${target}.bak`, 'utf8')).toBe('{ "user":1e1, "orca":"old" }\n')
+    expect(readFileSync(target, 'utf8')).toBe('{ "user":1e1, "whale":"new" }\n')
+    expect(readFileSync(`${target}.bak`, 'utf8')).toBe('{ "user":1e1, "whale":"old" }\n')
     expect(statSync(target).mode & 0o777).toBe(0o600)
   }
 )
@@ -79,7 +79,7 @@ it.skipIf(process.platform === 'win32')(
 it('preserves a concurrent save while a Windows publication retry yields', async () => {
   Object.defineProperty(process, 'platform', { configurable: true, value: 'win32' })
   const target = join(dir, 'hooks.json')
-  writeFileSync(target, '{ "orca":"old" }\n')
+  writeFileSync(target, '{ "whale":"old" }\n')
   let injected = false
   vi.mocked(fsPromises.rename).mockImplementation(async (from, to) => {
     if (to === target && !injected) {
@@ -94,9 +94,9 @@ it('preserves a concurrent save while a Windows publication retry yields', async
     writeHooksJsonAsync(
       target,
       {},
-      { expectedRaw: '{ "orca":"old" }\n', serialized: '{ "orca":"new" }\n' }
+      { expectedRaw: '{ "whale":"old" }\n', serialized: '{ "whale":"new" }\n' }
     )
-  ).rejects.toThrow('changed while Orca was updating it')
+  ).rejects.toThrow('changed while Whale was updating it')
 
   expect(readFileSync(target, 'utf8')).toBe('{ "user":"newer save" }\n')
 })
@@ -105,8 +105,8 @@ it('publishes over a read-only existing hooks.json.bak on Windows', async () => 
   Object.defineProperty(process, 'platform', { configurable: true, value: 'win32' })
   const target = join(dir, 'hooks.json')
   const backup = `${target}.bak`
-  writeFileSync(target, '{ "orca":"old" }\n')
-  writeFileSync(backup, '{ "orca":"older" }\n')
+  writeFileSync(target, '{ "whale":"old" }\n')
+  writeFileSync(backup, '{ "whale":"older" }\n')
   chmodSync(backup, 0o444)
 
   vi.mocked(fsPromises.rename).mockImplementation(async (from, to) => {
@@ -120,11 +120,11 @@ it('publishes over a read-only existing hooks.json.bak on Windows', async () => 
   await writeHooksJsonAsync(
     target,
     {},
-    { expectedRaw: '{ "orca":"old" }\n', serialized: '{ "orca":"new" }\n' }
+    { expectedRaw: '{ "whale":"old" }\n', serialized: '{ "whale":"new" }\n' }
   )
 
-  expect(readFileSync(target, 'utf8')).toBe('{ "orca":"new" }\n')
-  expect(readFileSync(backup, 'utf8')).toBe('{ "orca":"old" }\n')
+  expect(readFileSync(target, 'utf8')).toBe('{ "whale":"new" }\n')
+  expect(readFileSync(backup, 'utf8')).toBe('{ "whale":"old" }\n')
   expect(statSync(backup).mode & 0o200).not.toBe(0)
 })
 
@@ -140,7 +140,7 @@ it('uses kernel-atomic create-only publish when expectedRaw is null so racing cr
     expect(fulfilled, `round ${round}`).toHaveLength(1)
     expect(rejected, `round ${round}`).toHaveLength(1)
     if (rejected[0].status === 'rejected') {
-      expect(String(rejected[0].reason)).toContain('changed while Orca was updating it')
+      expect(String(rejected[0].reason)).toContain('changed while Whale was updating it')
     }
     const winning = results[0].status === 'fulfilled' ? 'A' : 'B'
     expect(JSON.parse(readFileSync(target, 'utf8'))).toEqual({ writer: winning })
@@ -151,7 +151,7 @@ it('keeps an existing .bak untouched when publish fails on a concurrent edit', a
   Object.defineProperty(process, 'platform', { configurable: true, value: 'win32' })
   const target = join(dir, 'hooks.json')
   const backup = `${target}.bak`
-  writeFileSync(target, '{ "orca":"old" }\n')
+  writeFileSync(target, '{ "whale":"old" }\n')
   writeFileSync(backup, '{ "known":"good-backup" }\n')
 
   let injected = false
@@ -168,9 +168,9 @@ it('keeps an existing .bak untouched when publish fails on a concurrent edit', a
     writeHooksJsonAsync(
       target,
       {},
-      { expectedRaw: '{ "orca":"old" }\n', serialized: '{ "orca":"new" }\n' }
+      { expectedRaw: '{ "whale":"old" }\n', serialized: '{ "whale":"new" }\n' }
     )
-  ).rejects.toThrow('changed while Orca was updating it')
+  ).rejects.toThrow('changed while Whale was updating it')
 
   expect(readFileSync(target, 'utf8')).toBe('{ "user":"concurrent" }\n')
   expect(readFileSync(backup, 'utf8')).toBe('{ "known":"good-backup" }\n')
@@ -178,7 +178,7 @@ it('keeps an existing .bak untouched when publish fails on a concurrent edit', a
 
 it('converts concurrent ENOENT deletion during mode lookup into a race error', async () => {
   const target = join(dir, 'hooks.json')
-  writeFileSync(target, '{ "orca":"old" }\n')
+  writeFileSync(target, '{ "whale":"old" }\n')
 
   vi.mocked(fsPromises.stat).mockImplementationOnce(async (path, options) => {
     if (path === target) {
@@ -192,9 +192,9 @@ it('converts concurrent ENOENT deletion during mode lookup into a race error', a
     writeHooksJsonAsync(
       target,
       {},
-      { expectedRaw: '{ "orca":"old" }\n', serialized: '{ "orca":"new" }\n' }
+      { expectedRaw: '{ "whale":"old" }\n', serialized: '{ "whale":"new" }\n' }
     )
-  ).rejects.toThrow('changed while Orca was updating it')
+  ).rejects.toThrow('changed while Whale was updating it')
 })
 
 it('serializes concurrent existing-file updates so racing writers lose 0 of 20 writes', async () => {
@@ -211,7 +211,7 @@ it('serializes concurrent existing-file updates so racing writers lose 0 of 20 w
     expect(fulfilled, `round ${round}`).toHaveLength(1)
     expect(rejected, `round ${round}`).toHaveLength(1)
     if (rejected[0].status === 'rejected') {
-      expect(String(rejected[0].reason)).toContain('changed while Orca was updating it')
+      expect(String(rejected[0].reason)).toContain('changed while Whale was updating it')
     }
     const winning = results[0].status === 'fulfilled' ? 'A' : 'B'
     expect(JSON.parse(readFileSync(target, 'utf8'))).toEqual({ writer: winning })
@@ -220,12 +220,12 @@ it('serializes concurrent existing-file updates so racing writers lose 0 of 20 w
 
 it('rejects a directory .bak before modifying hooks.json and preserves raw non-UTF-8 bytes in .bak', async () => {
   const dirTarget = join(dir, 'dir-bak-hooks.json')
-  writeFileSync(dirTarget, '{ "orca":"keep" }\n')
+  writeFileSync(dirTarget, '{ "whale":"keep" }\n')
   mkdirSync(`${dirTarget}.bak`)
   await expect(
-    writeHooksJsonAsync(dirTarget, { orca: 'new' }, { expectedRaw: '{ "orca":"keep" }\n' })
+    writeHooksJsonAsync(dirTarget, { whale: 'new' }, { expectedRaw: '{ "whale":"keep" }\n' })
   ).rejects.toMatchObject({ code: 'EISDIR' })
-  expect(readFileSync(dirTarget, 'utf8')).toBe('{ "orca":"keep" }\n')
+  expect(readFileSync(dirTarget, 'utf8')).toBe('{ "whale":"keep" }\n')
 
   const rawTarget = join(dir, 'raw-bytes-hooks.json')
   const rawOriginal = Buffer.concat([
@@ -257,7 +257,7 @@ it('fails cleanly without creating or deleting the live target when hard-link cr
 it('treats post-publish .bak rotation failure as non-fatal once hooks.json is live', async () => {
   const target = join(dir, 'immutable-bak.json')
   const backup = `${target}.bak`
-  writeFileSync(target, '{ "orca":"old" }\n')
+  writeFileSync(target, '{ "whale":"old" }\n')
   writeFileSync(backup, '{ "known":"good" }\n')
   vi.mocked(fsPromises.rename).mockImplementation(async (from, to) => {
     if (to === backup) {
@@ -268,9 +268,9 @@ it('treats post-publish .bak rotation failure as non-fatal once hooks.json is li
   const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
   try {
     await expect(
-      writeHooksJsonAsync(target, { orca: 'new' }, { expectedRaw: '{ "orca":"old" }\n' })
+      writeHooksJsonAsync(target, { whale: 'new' }, { expectedRaw: '{ "whale":"old" }\n' })
     ).resolves.toBeUndefined()
-    expect(JSON.parse(readFileSync(target, 'utf8'))).toEqual({ orca: 'new' })
+    expect(JSON.parse(readFileSync(target, 'utf8'))).toEqual({ whale: 'new' })
     expect(readFileSync(backup, 'utf8')).toBe('{ "known":"good" }\n')
     expect(warn).toHaveBeenCalledTimes(1)
   } finally {

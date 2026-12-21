@@ -178,7 +178,7 @@ describe('an Antigravity chat open', () => {
   })
 
   it('persists poisoned provider session state across an AcpStructuredChildren restart', async () => {
-    const stateDirectory = await mkdtemp(join(tmpdir(), 'orca-poisoned-restart-'))
+    const stateDirectory = await mkdtemp(join(tmpdir(), 'whale-poisoned-restart-'))
     folders.push(stateDirectory)
     const sessionId = 'chat-poison-restart'
     const nativeId = 'earlier-session'
@@ -243,7 +243,7 @@ describe('an Antigravity chat open', () => {
         await children.closeAll([])
         await events.drained()
 
-        // Fresh AcpStructuredChildren simulates an Orca restart with empty in-memory poison map.
+        // Fresh AcpStructuredChildren simulates an Whale restart with empty in-memory poison map.
         const freshChildren = new AcpStructuredChildren(
           // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: only the empty in-memory poison map is checked after restart.
           { spec: ANTIGRAVITY_LAUNCH_SPEC } as unknown as ConstructorParameters<

@@ -1,7 +1,7 @@
 // npm's age settings refuse versions newer than they allow, so an npm update can fail on a new release.
 // Read once npm has refused a release for its date, so the setting named is the one that did it.
 
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import type { AgentCliUpdateAgent } from '../../shared/agent-launch/installation/agent-cli-update'
 import { AGENT_CLI_PRODUCT_NAMES } from '../../shared/agent-launch/installation/agent-cli-product-names'
 import { englishTranslate } from '../../shared/i18n/english-translate'

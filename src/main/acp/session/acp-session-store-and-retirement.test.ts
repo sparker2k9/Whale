@@ -63,7 +63,7 @@ describe('ACP per-chat session store hooks and unpooled login retirement', () =>
         env: {},
         spec,
         sessionId: 'chat-1',
-        dataDirectory: '/tmp/orca',
+        dataDirectory: '/tmp/whale',
         release
       }),
       () => undefined
@@ -154,7 +154,7 @@ describe('ACP per-chat session store hooks and unpooled login retirement', () =>
       args: ['acp'],
       env: {},
       sessionId: 'chat-1',
-      dataDirectory: '/tmp/orca',
+      dataDirectory: '/tmp/whale',
       resume: { sessionId: 'old-conv', cursor, ...(poisoned ? { poisoned } : {}) },
       spec: {
         command: 'agy',

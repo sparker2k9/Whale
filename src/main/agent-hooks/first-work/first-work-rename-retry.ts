@@ -216,7 +216,7 @@ export async function getFirstWorkRetryAvailability(
     !worktreePath ||
     isFolderRepo(repo) ||
     resolveGitRouteForHost(getRepoExecutionHostId(repo)).kind !== 'local' ||
-    !deps.canRenameOrcaCreatedBranch(worktreeId)
+    !deps.canRenameWhaleCreatedBranch(worktreeId)
   ) {
     return unavailable
   }

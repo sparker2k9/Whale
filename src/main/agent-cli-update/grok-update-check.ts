@@ -2,7 +2,7 @@
 
 import { createHash } from 'node:crypto'
 import { homedir } from 'node:os'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { isValidAppVersion } from '../../shared/app-lifecycle/identity/app-version'
 import { waitForPromiseWithSignal } from '../../shared/concurrency/abort-signal-reason'
 import { statWithoutArchiveLock } from '../filesystem/asar-transparent-fs'

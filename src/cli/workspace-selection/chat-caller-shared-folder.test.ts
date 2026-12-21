@@ -9,7 +9,7 @@ import { RuntimeClient } from '../runtime/client'
 import { getBrowserWorktreeSelector } from './workspace-selector'
 
 const SESSION_ID = '3f2c9a1e-7b44-4d0a-9c1e-5a6b7c8d9e0f'
-const shared = mkdtempSync(join(tmpdir(), 'orca-shared-folder-'))
+const shared = mkdtempSync(join(tmpdir(), 'whale-shared-folder-'))
 const folder = (id: string) => ({
   id,
   projectGroupId: 'group',
@@ -33,7 +33,7 @@ function chatClient(): RuntimeClient {
   vi.spyOn(client, 'call').mockImplementation(async (method, params) => {
     if (
       method === 'orchestration.partyLocation' &&
-      JSON.stringify(params) !== JSON.stringify({ address: `orca_session_id:${SESSION_ID}` })
+      JSON.stringify(params) !== JSON.stringify({ address: `whale_session_id:${SESSION_ID}` })
     ) {
       throw new Error('unexpected party address')
     }
@@ -44,9 +44,9 @@ function chatClient(): RuntimeClient {
 
 beforeEach(() => {
   vi.stubEnv(RUNTIME_SOURCE_ID_ENV, '')
-  vi.stubEnv('ORCA_WORKTREE_ID', '')
-  vi.stubEnv('ORCA_WORKSPACE_ID', '')
-  vi.stubEnv('ORCA_AGENT_SESSION_ID', SESSION_ID)
+  vi.stubEnv('WHALE_WORKTREE_ID', '')
+  vi.stubEnv('WHALE_WORKSPACE_ID', '')
+  vi.stubEnv('WHALE_AGENT_SESSION_ID', SESSION_ID)
 })
 afterEach(() => vi.unstubAllEnvs())
 afterAll(() => rmSync(shared, { recursive: true, force: true }))

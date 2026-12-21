@@ -5,9 +5,9 @@ import { isSafeUnicodeWindowsBatchHookPath, wrapWindowsHookCommand } from './win
 // trailing slashes, extra colons, or cmd.exe/PowerShell metacharacters.
 const SAFE_WINDOWS_CMD_FILE_PATH = /^[A-Za-z]:\\(?:[A-Za-z0-9_.~-]+\\)*[A-Za-z0-9_.~-]+$/
 const SAFE_WINDOWS_CMD_EXE_PATH = /^[A-Za-z]:\\(?:[A-Za-z0-9_.~-]+\\)*System32\\cmd\.exe$/i
-const SAFE_ORCA_MANAGED_WINDOWS_CMD_PATH =
-  /^[A-Za-z]:\\(?:[A-Za-z0-9_.~-]+\\)*\.orca\\agent-hooks\\[A-Za-z0-9_.~-]+$/i
-const ORCA_AGENT_HOOKS_SEGMENT = /(?:^|[\\/])\.orca[\\/]agent-hooks[\\/][^\\/\s"']+$/i
+const SAFE_WHALE_MANAGED_WINDOWS_CMD_PATH =
+  /^[A-Za-z]:\\(?:[A-Za-z0-9_.~-]+\\)*\.whale\\agent-hooks\\[A-Za-z0-9_.~-]+$/i
+const WHALE_AGENT_HOOKS_SEGMENT = /(?:^|[\\/])\.whale[\\/]agent-hooks[\\/][^\\/\s"']+$/i
 
 const GUARDED_CMD_PATTERN =
   /^([^\s;&|<>\r\n"']+)\s+\/d\s+\/v:off\s+\/c\s+"if exist ([^\s;&|<>\r\n"'()^%!]+) \(call ([^\s;&|<>\r\n"'()^%!]+) 2>nul \|\| exit \/b 0\)(?: else \(echo \{\}\))?"$/i
@@ -65,7 +65,7 @@ export function wrapWindowsGuardedBatchHookCommand(
   )
 }
 
-/** Recovers the guarded script path only when the entire command is Orca's guarded cmd wrapper. */
+/** Recovers the guarded script path only when the entire command is Whale's guarded cmd wrapper. */
 export function parseWindowsGuardedCmdHookCommand(command: string): string | null {
   const match = command.trim().match(GUARDED_CMD_PATTERN)
   if (!match) {
@@ -75,7 +75,7 @@ export function parseWindowsGuardedCmdHookCommand(command: string): string | nul
   if (
     !SAFE_WINDOWS_CMD_EXE_PATH.test(cmdExe) ||
     checkPath !== callPath ||
-    !SAFE_ORCA_MANAGED_WINDOWS_CMD_PATH.test(checkPath)
+    !SAFE_WHALE_MANAGED_WINDOWS_CMD_PATH.test(checkPath)
   ) {
     return null
   }
@@ -97,9 +97,9 @@ function isSafeEncodedPowerShellGuard(command: string): boolean {
 }
 
 /**
- * True when an already-matched managed Windows command points into Orca's `.orca/agent-hooks`
+ * True when an already-matched managed Windows command points into Whale's `.whale/agent-hooks`
  * directory and lacks a non-hanging missing-script guard (so startup refresh should repair it
- * even after `~/.orca/agent-hooks` has been removed).
+ * even after `~/.whale/agent-hooks` has been removed).
  */
 export function shouldRepairOrphanedWindowsHookCommand(command: string): boolean {
   const trimmed = command.trim()
@@ -113,7 +113,7 @@ export function shouldRepairOrphanedWindowsHookCommand(command: string): boolean
   if (encodedMatch) {
     try {
       const decoded = Buffer.from(encodedMatch[1], 'base64').toString('utf16le')
-      return /[\\/]\.orca[\\/]agent-hooks[\\/]/i.test(decoded)
+      return /[\\/]\.whale[\\/]agent-hooks[\\/]/i.test(decoded)
     } catch {
       return false
     }
@@ -123,5 +123,5 @@ export function shouldRepairOrphanedWindowsHookCommand(command: string): boolean
     (trimmed.startsWith("'") && trimmed.endsWith("'"))
       ? trimmed.slice(1, -1)
       : trimmed
-  return ORCA_AGENT_HOOKS_SEGMENT.test(unquoted)
+  return WHALE_AGENT_HOOKS_SEGMENT.test(unquoted)
 }

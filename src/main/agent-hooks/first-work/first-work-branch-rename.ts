@@ -156,7 +156,7 @@ async function runAutoRename(
     // Any failed lookup pauses, not only a confirmed detached HEAD: the worst case is one 30 s wait.
     return { ...defer('interrupted', 'no checked-out branch'), noBranch: true }
   }
-  if (!deps.canRenameOrcaCreatedBranch(worktreeId)) {
+  if (!deps.canRenameWhaleCreatedBranch(worktreeId)) {
     return stop('name-chosen', 'worktree is not eligible for auto-rename', true)
   }
   const leaf = currentBranch.slice(currentBranch.lastIndexOf('/') + 1)

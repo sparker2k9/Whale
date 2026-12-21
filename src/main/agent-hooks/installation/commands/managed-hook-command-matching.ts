@@ -18,8 +18,8 @@ export type ManagedCommandPredicate = ((command: string | undefined) => boolean)
   readonly execForm?: (nativeExecutableArgs: readonly string[]) => boolean
 }
 
-// Match only commands whose ownership by Orca is established, so user-maintained or composite
-// commands that merely reference an Orca hook are never removed.
+// Match only commands whose ownership by Whale is established, so user-maintained or composite
+// commands that merely reference an Whale hook are never removed.
 export function createManagedCommandMatcher(scriptFileName: string): ManagedCommandPredicate {
   const scriptStem = scriptFileName.replace(/\.(?:cmd|ps1|sh)$/, '')
   // Sweep every platform suffix after a platform switch.

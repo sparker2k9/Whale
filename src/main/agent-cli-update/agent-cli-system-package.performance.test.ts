@@ -1,4 +1,4 @@
-import type * as ProcessHost from '@orca/process-host'
+import type * as ProcessHost from '@whale/process-host'
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const { runProcess } = vi.hoisted(() => ({ runProcess: vi.fn() }))
 
-vi.mock('@orca/process-host', async (importOriginal) => ({
+vi.mock('@whale/process-host', async (importOriginal) => ({
   ...(await importOriginal<typeof ProcessHost>()),
   runProcess
 }))

@@ -1,6 +1,6 @@
-// Pane, hook-root, hook-port, and HOME guards Orca emits, e.g. [ -n "${ORCA_PANE_KEY-}${ORCA_AGENT_PANE-}" ].
+// Pane, hook-root, hook-port, and HOME guards Whale emits, e.g. [ -n "${WHALE_PANE_KEY-}${WHALE_AGENT_PANE-}" ].
 const POSIX_ENV_GUARD_CLAUSE =
-  /^\[ -(?:n|z) "(?:\$\{(?:ORCA_PANE_KEY|ORCA_AGENT_PANE|ORCA_AGENT_HOOK_ROOT|ORCA_AGENT_HOOK_PORT|HOME)-\})+" \]$/
+  /^\[ -(?:n|z) "(?:\$\{(?:WHALE_PANE_KEY|WHALE_AGENT_PANE|WHALE_AGENT_HOOK_ROOT|WHALE_AGENT_HOOK_PORT|HOME)-\})+" \]$/
 const POSIX_SCRIPT_FILE_TEST_PREFIX = /^\[ -[frx] /
 // One `[ ... ]` test; quoted operands are whole tokens, so `]` or ` && ` inside a path stays put.
 const POSIX_TEST_CLAUSE = /^\[ (?:'[^']*'|"[^"]*"|\\.|[^'"\\\]])* \]/
@@ -79,8 +79,8 @@ export function unquoteSinglePosixToken(token: string): string | null {
   return trimmed
 }
 
-/** True when every clause is a guard Orca emits: a pane/HOME check or a test of the managed script. */
-export function isOrcaPosixCondition(
+/** True when every clause is a guard Whale emits: a pane/HOME check or a test of the managed script. */
+export function isWhalePosixCondition(
   condition: string,
   isManagedScriptPathToken: (token: string) => boolean
 ): boolean {

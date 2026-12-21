@@ -27,19 +27,19 @@ import { getPosixManagedCommand as getCopilotPosixManagedCommand } from '../../.
 import { quotePosixShell } from '../../../../shared/shell/launch/shell-argument-quoting'
 import { quoteStartupArg } from '../../../../shared/agent-launch/startup/tui-agent-startup-shell'
 
-describe('createManagedCommandMatcher ownership across Orca hook builders', () => {
+describe('createManagedCommandMatcher ownership across Whale hook builders', () => {
   it('matches Codex POSIX and Windows hook commands and keeps real-home planning idempotent', () => {
     const matchesCodex = createManagedCommandMatcher('codex-hook.sh')
     const posixCommand = buildCodexHookCommand(
-      '/Users/dev/.orca/agent-hooks/codex-hook.sh',
+      '/Users/dev/.whale/agent-hooks/codex-hook.sh',
       'darwin'
     )
     const windowsBare = buildCodexHookCommand(
-      'C:\\Users\\dev\\.orca\\agent-hooks\\codex-hook.cmd',
+      'C:\\Users\\dev\\.whale\\agent-hooks\\codex-hook.cmd',
       'win32'
     )
     const windowsSpaced = buildCodexHookCommand(
-      'C:\\Users\\Jane & Doe\\.orca\\agent-hooks\\codex-hook.cmd',
+      'C:\\Users\\Jane & Doe\\.whale\\agent-hooks\\codex-hook.cmd',
       'win32',
       { SystemRoot: 'C:\\Windows' }
     )
@@ -58,7 +58,7 @@ describe('createManagedCommandMatcher ownership across Orca hook builders', () =
       hooks: installed,
       sourcePath: '/Users/dev/.codex/hooks.json',
       material: { events: CODEX_EVENTS, command: posixCommand },
-      isOrcaCommand: matchesCodex,
+      isWhaleCommand: matchesCodex,
       convertOlderForms: false
     })
     expect(settled.kind).toBe('settle')
@@ -79,7 +79,7 @@ describe('createManagedCommandMatcher ownership across Orca hook builders', () =
       hooks: duplicated,
       sourcePath: '/Users/dev/.codex/hooks.json',
       material: { events: CODEX_EVENTS, command: posixCommand },
-      isOrcaCommand: matchesCodex,
+      isWhaleCommand: matchesCodex,
       convertOlderForms: false
     })
     expect(pruned.kind).toBe('prune')
@@ -93,19 +93,19 @@ describe('createManagedCommandMatcher ownership across Orca hook builders', () =
   it('matches Cursor POSIX (portable sh -c quoting) and Windows (direct .cmd and UTF-8 PowerShell) hook commands', () => {
     const posixWrapped = `/bin/sh -c ${quoteStartupArg(
       getCursorPosixManagedCommand(
-        '/Users/dev/.orca/agent-hooks/cursor-hook.sh',
+        '/Users/dev/.whale/agent-hooks/cursor-hook.sh',
         'beforeSubmitPrompt'
       ),
       'posix'
     )}`
     const windowsPromptDirect = getCursorWindowsManagedCommand(
-      'C:\\Users\\dev\\.orca\\agent-hooks\\cursor-hook.cmd',
+      'C:\\Users\\dev\\.whale\\agent-hooks\\cursor-hook.cmd',
       'beforeSubmitPrompt'
     )
     const legacyWindowsPs = wrapWindowsPowerShellEncodedCommand(
       `[Console]::InputEncoding = New-Object System.Text.UTF8Encoding; $OutputEncoding = [Console]::InputEncoding; ${buildWindowsHookPowerShellCommand(
-        'C:\\Users\\dev\\.orca\\agent-hooks\\cursor-hook.cmd',
-        { ORCA_CURSOR_HOOK_RESPONSE: '{"continue":true}' },
+        'C:\\Users\\dev\\.whale\\agent-hooks\\cursor-hook.cmd',
+        { WHALE_CURSOR_HOOK_RESPONSE: '{"continue":true}' },
         { fallbackStdout: '{"continue":true}' }
       )}`
     )
@@ -115,7 +115,7 @@ describe('createManagedCommandMatcher ownership across Orca hook builders', () =
     expect(
       isCursorManagedCommand(
         getCursorWindowsManagedCommand(
-          'C:\\Users\\dev\\.orca\\agent-hooks\\cursor-hook.cmd',
+          'C:\\Users\\dev\\.whale\\agent-hooks\\cursor-hook.cmd',
           'stop'
         )
       )
@@ -123,7 +123,7 @@ describe('createManagedCommandMatcher ownership across Orca hook builders', () =
     expect(
       isCursorManagedCommand(
         getCursorWindowsManagedCommand(
-          'C:\\Users\\Jane Doe\\.orca\\agent-hooks\\cursor-hook.cmd',
+          'C:\\Users\\Jane Doe\\.whale\\agent-hooks\\cursor-hook.cmd',
           'beforeSubmitPrompt'
         )
       )
@@ -137,20 +137,20 @@ describe('createManagedCommandMatcher ownership across Orca hook builders', () =
     expect(
       matchesCopilot(
         getCopilotPosixManagedCommand(
-          '/Users/dev/.orca/agent-hooks/copilot-hook.sh',
+          '/Users/dev/.whale/agent-hooks/copilot-hook.sh',
           'SessionStart'
         )
       )
     ).toBe(true)
     expect(
       matchesCopilot(
-        `${getWindowsSystem32Path('cmd.exe')} /d /c C:/Users/dev/.orca/agent-hooks/copilot-hook.cmd SessionStart`
+        `${getWindowsSystem32Path('cmd.exe')} /d /c C:/Users/dev/.whale/agent-hooks/copilot-hook.cmd SessionStart`
       )
     ).toBe(true)
     expect(
       matchesCopilot(
-        wrapWindowsHookCommand('C:\\Users\\Jane Doe\\.orca\\agent-hooks\\copilot-hook.cmd', {
-          ORCA_COPILOT_HOOK_EVENT: 'SessionStart'
+        wrapWindowsHookCommand('C:\\Users\\Jane Doe\\.whale\\agent-hooks\\copilot-hook.cmd', {
+          WHALE_COPILOT_HOOK_EVENT: 'SessionStart'
         })
       )
     ).toBe(true)
@@ -159,15 +159,15 @@ describe('createManagedCommandMatcher ownership across Orca hook builders', () =
     expect(
       matchesKiro(
         wrapPosixHookCommand(
-          '/Users/dev/.orca/agent-hooks/kiro-hook.sh',
+          '/Users/dev/.whale/agent-hooks/kiro-hook.sh',
           {},
-          { exitOutsideOrca: true }
+          { exitOutsideWhale: true }
         )
       )
     ).toBe(true)
     expect(
       matchesKiro(
-        `if defined ORCA_PANE_KEY ${wrapWindowsBatchHookCommand('C:\\Users\\Jane Doe\\.orca\\agent-hooks\\kiro-hook.cmd')}`
+        `if defined WHALE_PANE_KEY ${wrapWindowsBatchHookCommand('C:\\Users\\Jane Doe\\.whale\\agent-hooks\\kiro-hook.cmd')}`
       )
     ).toBe(true)
 
@@ -192,8 +192,8 @@ describe('createManagedCommandMatcher ownership across Orca hook builders', () =
 
     const matchesAntigravity = createManagedCommandMatcher('antigravity-hook.sh')
     const agyInner = wrapPosixHookCommand(
-      '/Users/dev/.orca/agent-hooks/antigravity-hook.sh',
-      { ORCA_ANTIGRAVITY_EVENT: 'pre_tool_use' },
+      '/Users/dev/.whale/agent-hooks/antigravity-hook.sh',
+      { WHALE_ANTIGRAVITY_EVENT: 'pre_tool_use' },
       { fallbackStdout: '{}', stdinMayStayOpen: true }
     )
     expect(
@@ -201,32 +201,35 @@ describe('createManagedCommandMatcher ownership across Orca hook builders', () =
     ).toBe(true)
   })
 
-  it('rejects composite or user-modified commands referencing Orca hook scripts', () => {
+  it('rejects composite or user-modified commands referencing Whale hook scripts', () => {
     const matchesCodex = createManagedCommandMatcher('codex-hook.sh')
     const matchesCursor = createManagedCommandMatcher('cursor-hook.sh')
     const matchesCopilot = createManagedCommandMatcher('copilot-hook.sh')
 
-    const codexPosix = buildCodexHookCommand('/Users/dev/.orca/agent-hooks/codex-hook.sh', 'darwin')
+    const codexPosix = buildCodexHookCommand(
+      '/Users/dev/.whale/agent-hooks/codex-hook.sh',
+      'darwin'
+    )
     expect(matchesCodex(`${codexPosix}; echo user`)).toBe(false)
     expect(
       matchesCodex(
-        'if [ -n "${MY_USER_VAR-}" ] && [ -f "/Users/dev/.orca/agent-hooks/codex-hook.sh" ]; then /bin/sh "/Users/dev/.orca/agent-hooks/codex-hook.sh"; fi'
+        'if [ -n "${MY_USER_VAR-}" ] && [ -f "/Users/dev/.whale/agent-hooks/codex-hook.sh" ]; then /bin/sh "/Users/dev/.whale/agent-hooks/codex-hook.sh"; fi'
       )
     ).toBe(false)
     expect(
       matchesCodex(
-        'C:\\Windows\\System32\\cmd.exe --% /d /v:off /c @"C:/Users/dev/.orca/agent-hooks/codex-hook.cmd" & echo user'
+        'C:\\Windows\\System32\\cmd.exe --% /d /v:off /c @"C:/Users/dev/.whale/agent-hooks/codex-hook.cmd" & echo user'
       )
     ).toBe(false)
     expect(
       matchesCopilot(
-        'C:/Windows/System32/cmd.exe /d /c C:/Users/dev/.orca/agent-hooks/copilot-hook.cmd SessionStart & echo user'
+        'C:/Windows/System32/cmd.exe /d /c C:/Users/dev/.whale/agent-hooks/copilot-hook.cmd SessionStart & echo user'
       )
     ).toBe(false)
     expect(
       matchesCursor(
         `/bin/sh -c ${quoteStartupArg(
-          getCursorPosixManagedCommand('/Users/dev/.orca/agent-hooks/cursor-hook.sh', 'stop'),
+          getCursorPosixManagedCommand('/Users/dev/.whale/agent-hooks/cursor-hook.sh', 'stop'),
           'posix'
         )}; echo user`
       )

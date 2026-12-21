@@ -5,7 +5,7 @@ import { homedir } from 'node:os'
 import {
   getActiveAgentCliPolicy,
   captureAgentCliPolicy
-} from '../orca-profiles/cloud-auth/active-team-capabilities'
+} from '../whale-profiles/cloud-auth/active-team-capabilities'
 import { effectiveAgentCliUpdateMode } from '../../shared/updater/agent-cli-update-mode'
 import {
   isAgentCliUpdateAgent,

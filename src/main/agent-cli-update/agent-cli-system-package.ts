@@ -4,7 +4,7 @@ import { access, realpath, stat } from 'node:fs/promises'
 import { constants } from 'node:fs'
 import { homedir } from 'node:os'
 import { posix } from 'node:path'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { compareAppVersions } from '../../shared/app-lifecycle/identity/app-version'
 import { isPathInsideOrEqual } from '../../shared/file-access/cross-platform-path'
 import { createAgentCliCachedLookup, type AgentCliCachedLookup } from './agent-cli-cached-lookup'
@@ -14,7 +14,7 @@ export type SystemPackage = {
   installedVersion: string
   /** The version the upgrade command installs, from the package lists already on this host. */
   candidateVersion: string
-  /** What the user runs; the package manager needs root, so Orca can't run it. */
+  /** What the user runs; the package manager needs root, so Whale can't run it. */
   upgradeCommand: string
 }
 

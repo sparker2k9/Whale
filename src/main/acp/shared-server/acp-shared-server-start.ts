@@ -25,8 +25,8 @@ export type AcpSharedServerPoolConfig = Pick<
 
 export const antigravityRelayOwnershipEnabled = (agent: string): boolean =>
   agent === 'antigravity' &&
-  Boolean(process.env.ORCA_E2E_USER_DATA_DIR) &&
-  process.env.ORCA_E2E_AGY_RELAY_OWNERSHIP === '1'
+  Boolean(process.env.WHALE_E2E_USER_DATA_DIR) &&
+  process.env.WHALE_E2E_AGY_RELAY_OWNERSHIP === '1'
 
 export function checkSharedRelayFrontPin(
   relayOwnership: boolean | undefined,

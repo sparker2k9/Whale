@@ -1,7 +1,7 @@
 import {
   captureAgentCliPolicy,
   onTeamCapabilitiesInvalidated
-} from '../orca-profiles/cloud-auth/active-team-capabilities'
+} from '../whale-profiles/cloud-auth/active-team-capabilities'
 import type { AgentCliAutoUpdateState } from '../../shared/updater/agent-cli-update-mode'
 import type { RuntimeStore } from '../runtime/construction/runtime-store-contract'
 import { consentWrite } from './agent-cli-consent'

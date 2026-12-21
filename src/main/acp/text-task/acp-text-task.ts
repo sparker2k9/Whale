@@ -28,7 +28,7 @@ import { grokTextTaskPreservesAccount, runGrokTextTask } from '../../grok/grok-t
 
 type TextInput = Parameters<NonNullable<StructuredAgentSessionAdapter['generateText']>>[0]
 
-const NAMING_CLIENT_INFO = { name: 'orca-chat-naming', version: '1' }
+const NAMING_CLIENT_INFO = { name: 'whale-chat-naming', version: '1' }
 
 /** Disposable native tasks belong to the adapter so shutdown also owns uncertain closes. */
 export class AcpTextTasks {
@@ -134,7 +134,7 @@ export class AcpTextTasks {
       if (!launch) {
         return null
       }
-      cwd = await mkdtemp(join(tmpdir(), 'orca-chat-name-'))
+      cwd = await mkdtemp(join(tmpdir(), 'whale-chat-name-'))
       if (spec.agent === 'grok') {
         cwd = await realpath(cwd)
       }

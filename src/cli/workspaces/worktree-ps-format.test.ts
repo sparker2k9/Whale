@@ -35,7 +35,7 @@ function psRow(
   return {
     worktreeId: `repo1::${path}`,
     repoId: 'repo1',
-    repo: 'orca',
+    repo: 'whale',
     path,
     branch: 'feature',
     isArchived: false,
@@ -78,7 +78,7 @@ function firstLookWorkspaceCount(output: string): number | undefined {
         source: 'transcript',
         timestamp: 1,
         blocks: [
-          { type: 'tool-call', name: 'Bash', callId: '1', input: { command: 'orca worktree ps' } },
+          { type: 'tool-call', name: 'Bash', callId: '1', input: { command: 'whale worktree ps' } },
           { type: 'tool-result', callId: '1', output, isError: false }
         ]
       }
@@ -108,16 +108,16 @@ it('counts a spaced-path workspace in the bot first look from the real ps text',
 it('counts a Windows-path workspace in the bot first look from the real ps text', () => {
   vi.spyOn(process, 'platform', 'get').mockReturnValue('win32')
   for (const name of [
-    'ORCA_CLI_WSL_DISTRO',
-    'ORCA_TERMINAL_WINDOWS_SHELL',
-    'ORCA_WINDOWS_SHELL',
+    'WHALE_CLI_WSL_DISTRO',
+    'WHALE_TERMINAL_WINDOWS_SHELL',
+    'WHALE_WINDOWS_SHELL',
     'MSYSTEM',
     'PROMPT'
   ]) {
     vi.stubEnv(name, '')
   }
-  const output = psText(psRow('C:\\Users\\me\\orca', { agents: [AGENT] }))
+  const output = psText(psRow('C:\\Users\\me\\whale', { agents: [AGENT] }))
 
-  expect(output.split('\n')).toContain('--worktree "id:repo1::C:\\Users\\me\\orca"')
+  expect(output.split('\n')).toContain('--worktree "id:repo1::C:\\Users\\me\\whale"')
   expect(firstLookWorkspaceCount(output)).toBe(1)
 })

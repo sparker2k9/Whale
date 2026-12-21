@@ -30,9 +30,9 @@ describe('resolveCallerDistroPathSelector from a WSL shell on a drive path', () 
   })
 
   it('matches a Linux selector to the caller distro worktree and folder workspace', async () => {
-    // The bridge keeps WSL_DISTRO_NAME as ORCA_CLI_WSL_DISTRO when /mnt/c makes cwd a drive path.
+    // The bridge keeps WSL_DISTRO_NAME as WHALE_CLI_WSL_DISTRO when /mnt/c makes cwd a drive path.
     Object.defineProperty(process, 'platform', { value: 'win32' })
-    vi.stubEnv('ORCA_CLI_WSL_DISTRO', 'Ubuntu')
+    vi.stubEnv('WHALE_CLI_WSL_DISTRO', 'Ubuntu')
     const client = clientWith({
       worktrees: ['\\\\wsl.localhost\\Ubuntu\\home\\u\\proj'],
       folders: ['\\\\wsl.localhost\\Ubuntu\\home\\u\\folder']

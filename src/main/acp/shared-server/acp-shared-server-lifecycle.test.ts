@@ -95,7 +95,7 @@ afterEach(async () => {
 
 describe('AcpSharedServerPool wire ordering and retirement lifecycle', () => {
   it('preserves wire order on single-chunk steering, paused creates, UTF-8 budget, rejected-open retries, and mid-resume transport loss', async () => {
-    const home = await mkdtemp(join(tmpdir(), 'orca-shared-acp-wire-'))
+    const home = await mkdtemp(join(tmpdir(), 'whale-shared-acp-wire-'))
     dirs.push(home)
     const spawned: ScriptedServer[] = []
     const closedIds: string[] = []
@@ -287,7 +287,7 @@ describe('AcpSharedServerPool wire ordering and retirement lifecycle', () => {
   })
 
   it('aborts retired waits, wakes on failed retirement, auto-releases cleaned orphans, and clears adapter closeAll after root exit', async () => {
-    const home = await mkdtemp(join(tmpdir(), 'orca-shared-acp-r4-'))
+    const home = await mkdtemp(join(tmpdir(), 'whale-shared-acp-r4-'))
     dirs.push(home)
     const spawned: ScriptedServer[] = []
     let heldCreate: Parameters<Parameters<AcpScriptedAgent['on']>[1]>[0] | null = null
@@ -382,15 +382,15 @@ describe('AcpSharedServerPool wire ordering and retirement lifecycle', () => {
       })
     ).rejects.toThrow(/could not be proven stopped/)
 
-    // 4. Visuals scratch note explicitly explains ORCA_CHAT_SCRATCH_DIR is unset on shared servers.
+    // 4. Visuals scratch note explicitly explains WHALE_CHAT_SCRATCH_DIR is unset on shared servers.
     const visualsMeta = deliverAntigravityInstructions.resumeVisualsMeta?.('/tmp/scratch-r4')
-    expect(JSON.stringify(visualsMeta)).toContain('ORCA_CHAT_SCRATCH_DIR')
+    expect(JSON.stringify(visualsMeta)).toContain('WHALE_CHAT_SCRATCH_DIR')
     expect(JSON.stringify(visualsMeta)).toContain('unset')
     expect(JSON.stringify(visualsMeta)).toContain('/tmp/scratch-r4')
   })
 
   it('recomputes binaryGeneration after retirement wait, isolates caller aborts, charges error data, tracks malformed creates, and stops retired roots with detached leases', async () => {
-    const home = await mkdtemp(join(tmpdir(), 'orca-shared-acp-r5-'))
+    const home = await mkdtemp(join(tmpdir(), 'whale-shared-acp-r5-'))
     dirs.push(home)
     const binDir = join(home, 'bin')
     await mkdir(binDir, { recursive: true })
@@ -618,7 +618,7 @@ describe('AcpSharedServerPool wire ordering and retirement lifecycle', () => {
   })
 
   it('guards delayed close acks by generation, clears local pre-wire rejects, retires on unrecoverable create, and blocks rival close', async () => {
-    const home = await mkdtemp(join(tmpdir(), 'orca-shared-acp-r6-'))
+    const home = await mkdtemp(join(tmpdir(), 'whale-shared-acp-r6-'))
     dirs.push(home)
     const spawned: ScriptedServer[] = []
     const closedIds: string[] = []

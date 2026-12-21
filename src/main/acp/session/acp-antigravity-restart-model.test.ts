@@ -130,7 +130,7 @@ async function createAntigravityRestartRig(input: {
     prepareSessionStore: undefined
   }
   const antigravityChatAuth = { method: 'oauth-personal' as const }
-  let orcaMcpServerNames = [...(input.initialMcpNames ?? [])]
+  let whaleMcpServerNames = [...(input.initialMcpNames ?? [])]
   let clock = HOST_TEST_NOW
   let openCount = 0
   let sessionCounter = 0
@@ -173,7 +173,7 @@ async function createAntigravityRestartRig(input: {
       },
       envToDelete: [],
       fullAccess: false,
-      orcaMcpServerNames: [...orcaMcpServerNames],
+      whaleMcpServerNames: [...whaleMcpServerNames],
       ...(record?.options?.model || record?.options?.effort
         ? { intendedOptions: { model: record.options.model, effort: record.options.effort } }
         : {}),
@@ -438,7 +438,7 @@ async function createAntigravityRestartRig(input: {
     sendAndComplete,
     sendExpectReturned,
     setMcpNames: (next: string[]) => {
-      orcaMcpServerNames = [...next]
+      whaleMcpServerNames = [...next]
     }
   }
 }

@@ -12,7 +12,7 @@ it('pins OMP ACP chats to the PI_CONFIG_DIR agent folder when PI_CODING_AGENT_DI
   vi.stubEnv('PI_CONFIG_DIR', undefined)
   const home = await acpLaunchSpecFor('omp')?.account.resolve({
     launchEnv: { PI_CONFIG_DIR: '.omp-work' },
-    stateDirectory: '/tmp/orca-state'
+    stateDirectory: '/tmp/whale-state'
   })
   expect(home).toEqual({
     variable: 'PI_CODING_AGENT_DIR',

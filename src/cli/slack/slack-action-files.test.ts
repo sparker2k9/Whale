@@ -18,7 +18,7 @@ let close: (() => Promise<void>) | undefined
 const received: { headers: IncomingHttpHeaders; body: Buffer }[] = []
 
 beforeAll(async () => {
-  dir = await mkdtemp(join(tmpdir(), 'orca-slack-upload-'))
+  dir = await mkdtemp(join(tmpdir(), 'whale-slack-upload-'))
   const server = createServer((request, response) => {
     const chunks: Buffer[] = []
     request.on('data', (chunk: Buffer) => chunks.push(chunk))
@@ -71,7 +71,7 @@ describe('uploadFile', () => {
   })
 })
 
-describe('localFile from a shell that set ORCA_CLI_CWD', () => {
+describe('localFile from a shell that set WHALE_CLI_CWD', () => {
   const realPlatform = Object.getOwnPropertyDescriptor(process, 'platform')!
 
   afterEach(() => {
@@ -82,12 +82,12 @@ describe('localFile from a shell that set ORCA_CLI_CWD', () => {
   it('reads a file for a WSL bridge shell but still refuses a shell with no WSL distro', async () => {
     Object.defineProperty(process, 'platform', { value: 'win32' })
     await writeFile(join(dir, 'note.txt'), 'hi')
-    vi.stubEnv('ORCA_CLI_CWD', dir)
-    vi.stubEnv('ORCA_CLI_WSL_DISTRO', 'Ubuntu')
+    vi.stubEnv('WHALE_CLI_CWD', dir)
+    vi.stubEnv('WHALE_CLI_WSL_DISTRO', 'Ubuntu')
 
     await expect(localFile(dir, 'note.txt')).resolves.toMatchObject({ name: 'note.txt', size: 2 })
 
-    vi.stubEnv('ORCA_CLI_WSL_DISTRO', '')
+    vi.stubEnv('WHALE_CLI_WSL_DISTRO', '')
     await expect(localFile(dir, 'note.txt')).rejects.toMatchObject({ code: 'invalid_environment' })
   })
 })

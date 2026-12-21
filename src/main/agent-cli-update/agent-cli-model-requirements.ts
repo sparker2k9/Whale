@@ -1,4 +1,4 @@
-// The CLI version each model on Orca's list needs, read from Orca's repo at most hourly.
+// The CLI version each model on Whale's list needs, read from Whale's repo at most hourly.
 
 import { z } from 'zod'
 import { lazyZodSchema } from '../../shared/schema/lazy-zod-schema'
@@ -13,7 +13,7 @@ import { createAgentCliCachedLookup } from './agent-cli-cached-lookup'
 
 // Every released app reads this path, so the file must stay where it is.
 const LIST_URL =
-  'https://raw.githubusercontent.com/stablyai/orca/main/src/main/agent-cli-update/agent-cli-model-requirements.json'
+  'https://raw.githubusercontent.com/sparker2k9/Whale/main/src/main/agent-cli-update/agent-cli-model-requirements.json'
 const LIST_TIMEOUT_MS = 10_000
 const ON_DEMAND_TTL_MS = 5 * 60_000
 

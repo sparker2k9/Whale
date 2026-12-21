@@ -57,7 +57,7 @@ function chunkFrame(kind: 'user' | 'agent', messageId: string, text: string): Ac
 }
 
 async function openHarness(options?: { withDividerForTurn?: string }) {
-  const root = await mkdtemp(join(tmpdir(), 'orca-acp-catch-up-batches-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-acp-catch-up-batches-'))
   const journal = await journals.open({
     identity: {
       sessionId: SESSION,
@@ -88,7 +88,7 @@ async function openHarness(options?: { withDividerForTurn?: string }) {
   const turnAddress = { namespace: PROVIDER_SESSION, key: providerKey('native-turn-1') }
   const nativeTurnIdentity = scheme.turn(turnAddress)
   const nativeTurnKey = agentJournalItemKey(nativeTurnIdentity)
-  const nativeUserIdentity = { provider: 'orca' as const, clientMessageId: 'native-user-1' }
+  const nativeUserIdentity = { provider: 'whale' as const, clientMessageId: 'native-user-1' }
   const nativeUserKey = agentJournalItemKey(nativeUserIdentity)
   const initialReplyIdentity = scheme.item({
     namespace: PROVIDER_SESSION,

@@ -76,7 +76,7 @@ function hermesModeConfig(currentValue: string): SessionConfigOption[] {
 }
 
 beforeEach(async () => {
-  root = await mkdtemp(join(tmpdir(), 'orca-scratch-edit-'))
+  root = await mkdtemp(join(tmpdir(), 'whale-scratch-edit-'))
   scratchRoot = join(root, 'chat-scratch')
   ownScratch = join(scratchRoot, '0123456789abcdef0123456789abcdef')
   siblingScratch = join(scratchRoot, 'fedcba9876543210fedcba9876543210')

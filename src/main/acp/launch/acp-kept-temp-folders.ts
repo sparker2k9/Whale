@@ -15,7 +15,7 @@ import { launchPreparationFailure } from '../../native-chat/agent-session-wire/p
 import type { StructuredAgentSessionLogger } from '../../native-chat/agent-session-wire/host/structured-agent-session-logger'
 import { resolveSharedServerTempRoot } from '../shared-server/acp-shared-server-process'
 
-export const ACP_KEPT_TEMP_OWNER_FILE = '.orca-owner.json'
+export const ACP_KEPT_TEMP_OWNER_FILE = '.whale-owner.json'
 const rootOperations = new Map<string, Promise<void>>()
 const activeFolders = new Set<string>()
 const heldFolders = new Map<string, () => void>()

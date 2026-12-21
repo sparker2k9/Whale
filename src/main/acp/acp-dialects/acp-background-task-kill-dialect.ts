@@ -2,7 +2,7 @@ import type { AgentJournalToolCallItem } from '../../../shared/agent-session/jou
 import type { ToolCallUpdate } from '../generated/acp-protocol.generated'
 import type { AcpAgentError } from '../transport/acp-errors'
 
-/** Orca's own stop of an agent's background task. */
+/** Whale's own stop of an agent's background task. */
 export type AcpBackgroundTaskStop = {
   /** Probe without a target to establish support without killing a task. */
   probe: { method: string; params: unknown }

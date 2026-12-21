@@ -50,8 +50,8 @@ function clientFailing(code: string): RuntimeClient {
 }
 
 describe('normalizeBrowserPageReference', () => {
-  it('strips a pasted orcaTabId label, padding, and casing without any RPC call', () => {
-    expect(normalizeBrowserPageReference(` orcaTabId: ${BROWSER_TAB.toUpperCase()} `)).toBe(
+  it('strips a pasted whaleTabId label, padding, and casing without any RPC call', () => {
+    expect(normalizeBrowserPageReference(` whaleTabId: ${BROWSER_TAB.toUpperCase()} `)).toBe(
       BROWSER_TAB
     )
     expect(normalizeBrowserPageReference('popup:12')).toBe('popup:12')
@@ -60,18 +60,18 @@ describe('normalizeBrowserPageReference', () => {
   it('reads the identifier each command needs out of a whole pasted Copy Tab ID block', async () => {
     expect(
       normalizeBrowserPageReference(
-        `orcaTabId: ${BROWSER_TAB}\ntabKind: browser\nbrowserPageId: page-9\n`
+        `whaleTabId: ${BROWSER_TAB}\ntabKind: browser\nbrowserPageId: page-9\n`
       )
     ).toBe('page-9')
-    expect(normalizeBrowserPageReference(`orcaTabId: ${BROWSER_TAB}\r\ntabKind: browser`)).toBe(
+    expect(normalizeBrowserPageReference(`whaleTabId: ${BROWSER_TAB}\r\ntabKind: browser`)).toBe(
       BROWSER_TAB
     )
     const { client } = clientReturning(inventory)
     await expect(
-      resolveTerminalReference(client, `orcaTabId: ${TERMINAL_TAB}\ntabKind: terminal`)
+      resolveTerminalReference(client, `whaleTabId: ${TERMINAL_TAB}\ntabKind: terminal`)
     ).resolves.toBe('term_one')
     expect(
-      chatSessionForTabId(`orcaTabId: agent-chat-tab-v1-1\ntabKind: chat\norcaSessionId: sess-42`)
+      chatSessionForTabId(`whaleTabId: agent-chat-tab-v1-1\ntabKind: chat\nwhaleSessionId: sess-42`)
     ).toBe('sess-42')
   })
 })
@@ -81,7 +81,7 @@ describe('resolveTerminalReference', () => {
     const { client } = clientReturning(inventory)
     await expect(resolveTerminalReference(client, TERMINAL_TAB)).resolves.toBe('term_one')
     await expect(
-      resolveTerminalReference(client, ` orcaTabId: ${TERMINAL_TAB.toUpperCase()} `)
+      resolveTerminalReference(client, ` whaleTabId: ${TERMINAL_TAB.toUpperCase()} `)
     ).resolves.toBe('term_one')
   })
 
@@ -113,9 +113,9 @@ describe('resolveTerminalReference', () => {
     })
   })
 
-  it('prefers terminalTabId over orcaTabId when a unified tab id differs from parentTabId', async () => {
+  it('prefers terminalTabId over whaleTabId when a unified tab id differs from parentTabId', async () => {
     const { client } = clientReturning(inventory)
-    const block = `orcaTabId: 99999999-9999-4999-8999-999999999999\ntabKind: terminal\nterminalTabId: ${TERMINAL_TAB.toUpperCase()}`
+    const block = `whaleTabId: 99999999-9999-4999-8999-999999999999\ntabKind: terminal\nterminalTabId: ${TERMINAL_TAB.toUpperCase()}`
     await expect(resolveTerminalReference(client, block)).resolves.toBe('term_one')
   })
 
@@ -132,7 +132,7 @@ describe('resolveTerminalReference', () => {
 describe('copied chat and recipient tab ids', () => {
   it('reads chat session ids from both copied and inventory forms', () => {
     expect(chatSessionForTabId(`structured-agent-session-${CHAT_SESSION}`)).toBe(CHAT_SESSION)
-    expect(chatSessionForTabId(`orcaTabId: agent-session:${CHAT_SESSION}`)).toBe(CHAT_SESSION)
+    expect(chatSessionForTabId(`whaleTabId: agent-session:${CHAT_SESSION}`)).toBe(CHAT_SESSION)
     expect(chatSessionForTabId(TERMINAL_TAB)).toBeNull()
   })
 
@@ -142,7 +142,7 @@ describe('copied chat and recipient tab ids', () => {
       resolveRecipientReference(client, `structured-agent-session-${CHAT_SESSION}`, {
         remote: true
       })
-    ).resolves.toBe(`orca_session_id:${CHAT_SESSION}`)
+    ).resolves.toBe(`whale_session_id:${CHAT_SESSION}`)
     await expect(resolveRecipientReference(client, TERMINAL_TAB, { remote: true })).resolves.toBe(
       TERMINAL_TAB
     )

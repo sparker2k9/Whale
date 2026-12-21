@@ -77,7 +77,7 @@ afterEach(async () => {
 })
 
 it('retires only matching accountKey or off-account shared servers, marks busy leases retired, and refreshes across switches', async () => {
-  const home = await mkdtemp(join(tmpdir(), 'orca-acp-account-retire-'))
+  const home = await mkdtemp(join(tmpdir(), 'whale-acp-account-retire-'))
   dirs.push(home)
   const spawned: ScriptedServer[] = []
   const pool = new AcpSharedServerPool({

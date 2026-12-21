@@ -113,9 +113,9 @@ it('never falls back to session/load when session/resume fails even if loadSessi
 })
 
 it('opens a session with only the MCP transports the agent advertises', async () => {
-  const orca: McpServer = {
+  const whale: McpServer = {
     type: 'http',
-    name: 'orca',
+    name: 'whale',
     url: 'http://127.0.0.1:9477/api/v1/agent/mcp',
     headers: []
   }
@@ -133,7 +133,7 @@ it('opens a session with only the MCP transports the agent advertises', async ()
     let sent: string[] = []
     await setupAcpSession(
       { ...INITIALIZED, agentCapabilities: { ...INITIALIZED.agentCapabilities, mcpCapabilities } },
-      { cwd: '/workspace', mcpServers: [orca, figma, events], sessionId },
+      { cwd: '/workspace', mcpServers: [whale, figma, events], sessionId },
       async (_method, params, schema) => {
         const { mcpServers } = NewSessionRequestSchema.parse(params)
         sent = mcpServers.map((server) => server.name)
@@ -142,10 +142,10 @@ it('opens a session with only the MCP transports the agent advertises', async ()
     )
     return sent
   }
-  expect(await open(undefined)).toEqual(['orca', 'figma', 'events'])
+  expect(await open(undefined)).toEqual(['whale', 'figma', 'events'])
   expect(await open({})).toEqual(['figma'])
   expect(await open({}, 'conv-1')).toEqual(['figma'])
-  expect(await open({ http: true })).toEqual(['orca', 'figma'])
+  expect(await open({ http: true })).toEqual(['whale', 'figma'])
 })
 
 it('forwards additionalDirectories on new, load, and resume only when advertised', async () => {
@@ -170,7 +170,7 @@ it('forwards additionalDirectories on new, load, and resume only when advertised
       },
       {
         cwd: '/workspace',
-        additionalDirectories: ['/orca/chat-scratch/abc'],
+        additionalDirectories: ['/whale/chat-scratch/abc'],
         mcpServers: [],
         ...opts
       },
@@ -195,14 +195,14 @@ it('forwards additionalDirectories on new, load, and resume only when advertised
   })
   expect(await send(true)).toEqual({
     method: 'session/new',
-    additionalDirectories: ['/orca/chat-scratch/abc']
+    additionalDirectories: ['/whale/chat-scratch/abc']
   })
   expect(await send(true, { sessionId: 'conv-1', resumePreference: 'load' })).toEqual({
     method: 'session/load',
-    additionalDirectories: ['/orca/chat-scratch/abc']
+    additionalDirectories: ['/whale/chat-scratch/abc']
   })
   expect(await send(true, { sessionId: 'conv-1', resumePreference: 'resume' })).toEqual({
     method: 'session/resume',
-    additionalDirectories: ['/orca/chat-scratch/abc']
+    additionalDirectories: ['/whale/chat-scratch/abc']
   })
 })

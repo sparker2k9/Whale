@@ -5,9 +5,9 @@ import { join, resolve } from 'node:path'
 import { PassThrough } from 'node:stream'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
-  ORCA_AGENT_SESSION_ID_ENV,
-  ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV,
-  ORCA_SHARED_TOOL_PROCESS_PROVIDER_ENV
+  WHALE_AGENT_SESSION_ID_ENV,
+  WHALE_AGENT_SESSION_SPAWN_TOKEN_ENV,
+  WHALE_SHARED_TOOL_PROCESS_PROVIDER_ENV
 } from '../../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
 import type { ProviderProcessExit } from '../../provider-process/managed-provider-process'
 import type { ProviderProcessLaunch } from '../../provider-process/provider-process-launch'
@@ -156,7 +156,7 @@ afterEach(async () => {
 
 describe('AcpSharedServerPool', () => {
   it('multiplexes concurrent sessions onto one process with isolated routing, cancel, close, and stripped per-chat env', async () => {
-    const home = await mkdtemp(join(tmpdir(), 'orca-shared-acp-'))
+    const home = await mkdtemp(join(tmpdir(), 'whale-shared-acp-'))
     dirs.push(home)
     const spawned: ScriptedServer[] = []
     let handlers!: ReturnType<typeof installDefaultAcpHandlers>
@@ -183,8 +183,8 @@ describe('AcpSharedServerPool', () => {
         cwd: join(home, 'wt-1'),
         env: {
           HOME: home,
-          [ORCA_AGENT_SESSION_ID_ENV]: 'chat-1',
-          [ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV]: 'tok-1'
+          [WHALE_AGENT_SESSION_ID_ENV]: 'chat-1',
+          [WHALE_AGENT_SESSION_SPAWN_TOKEN_ENV]: 'tok-1'
         }
       },
       options: { concurrentPrompts: true }
@@ -197,8 +197,8 @@ describe('AcpSharedServerPool', () => {
         cwd: join(home, 'wt-2'),
         env: {
           HOME: home,
-          [ORCA_AGENT_SESSION_ID_ENV]: 'chat-2',
-          [ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV]: 'tok-2'
+          [WHALE_AGENT_SESSION_ID_ENV]: 'chat-2',
+          [WHALE_AGENT_SESSION_SPAWN_TOKEN_ENV]: 'tok-2'
         }
       },
       options: { concurrentPrompts: true }
@@ -208,8 +208,8 @@ describe('AcpSharedServerPool', () => {
     expect(spawned).toHaveLength(1)
     expect(lease1.pid).toBe(lease2.pid)
     expect(spawned[0]!.launch.cwd).toBe(home)
-    expect(spawned[0]!.launch.env).not.toHaveProperty(ORCA_AGENT_SESSION_ID_ENV)
-    expect(spawned[0]!.launch.env).not.toHaveProperty(ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV)
+    expect(spawned[0]!.launch.env).not.toHaveProperty(WHALE_AGENT_SESSION_ID_ENV)
+    expect(spawned[0]!.launch.env).not.toHaveProperty(WHALE_AGENT_SESSION_SPAWN_TOKEN_ENV)
 
     const seen1: string[] = []
     const seen2: string[] = []
@@ -275,7 +275,7 @@ describe('AcpSharedServerPool', () => {
   })
 
   it('separates pools by permission flags and accountKey, and stops idle servers on launchGate.run', async () => {
-    const home = await mkdtemp(join(tmpdir(), 'orca-shared-acp-gate-'))
+    const home = await mkdtemp(join(tmpdir(), 'whale-shared-acp-gate-'))
     dirs.push(home)
     const gate = new AcpLaunchGate('Antigravity')
     const spawned: ScriptedServer[] = []
@@ -335,7 +335,7 @@ describe('AcpSharedServerPool', () => {
   })
 
   it('fans out unexpected server crash to every active lease', async () => {
-    const home = await mkdtemp(join(tmpdir(), 'orca-shared-acp-crash-'))
+    const home = await mkdtemp(join(tmpdir(), 'whale-shared-acp-crash-'))
     dirs.push(home)
     const spawned: ScriptedServer[] = []
     const pool = new AcpSharedServerPool({
@@ -368,7 +368,7 @@ describe('AcpSharedServerPool', () => {
   })
 
   it('keeps server keys stable across --gemini-dir mtime updates, stripped permission flags, and NO_PROXY variance', async () => {
-    const home = await mkdtemp(join(tmpdir(), 'orca-shared-key-'))
+    const home = await mkdtemp(join(tmpdir(), 'whale-shared-key-'))
     dirs.push(home)
     const geminiDir = join(home, 'managed-gemini')
     await mkdir(geminiDir, { recursive: true })
@@ -402,7 +402,7 @@ describe('AcpSharedServerPool', () => {
 
     expect(second.key).toBe(first.key)
     expect(second.launch.args).toEqual(['acp', '--gemini-dir', geminiDir])
-    expect(second.launch.env?.[ORCA_SHARED_TOOL_PROCESS_PROVIDER_ENV]).toBe('antigravity')
+    expect(second.launch.env?.[WHALE_SHARED_TOOL_PROCESS_PROVIDER_ENV]).toBe('antigravity')
 
     // Relative --log-file paths resolve against the chat's workspace cwd, not the shared server's $HOME.
     const worktree = join(home, 'wt-1')
@@ -431,7 +431,7 @@ describe('AcpSharedServerPool', () => {
   })
 
   it('isolates per-lease pauseReading, rejected resume fallback, refused session/close retry, and solo server retirement', async () => {
-    const home = await mkdtemp(join(tmpdir(), 'orca-shared-acp-invariants-'))
+    const home = await mkdtemp(join(tmpdir(), 'whale-shared-acp-invariants-'))
     dirs.push(home)
     const spawned: ScriptedServer[] = []
     let closeRejectOnce = true
@@ -536,7 +536,7 @@ describe('AcpSharedServerPool', () => {
   })
 
   it('orders paused prompt end_turn after queued updates, isolates paused buffer overflow, and rejects conflicting sessionId binds', async () => {
-    const home = await mkdtemp(join(tmpdir(), 'orca-shared-acp-pause-'))
+    const home = await mkdtemp(join(tmpdir(), 'whale-shared-acp-pause-'))
     dirs.push(home)
     const spawned: ScriptedServer[] = []
     const closedIds: string[] = []
@@ -655,7 +655,7 @@ describe('AcpSharedServerPool', () => {
   })
 
   it('guards retired/stopping servers across closeAll, frees abandoned session/new capacity, and retires on auth failure', async () => {
-    const home = await mkdtemp(join(tmpdir(), 'orca-shared-acp-lifecycle-'))
+    const home = await mkdtemp(join(tmpdir(), 'whale-shared-acp-lifecycle-'))
     dirs.push(home)
     const spawned: ScriptedServer[] = []
     let failAuth = true

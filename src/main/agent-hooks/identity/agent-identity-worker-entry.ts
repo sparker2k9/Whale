@@ -4,17 +4,17 @@ import { parentPort } from 'node:worker_threads'
 import SyncDatabase from '../../sqlite/sync-database'
 import { SqliteIdleShrinkTimer } from '../../sqlite/row-cache/sqlite-idle-shrink-timer'
 import { hardenSqliteDatabaseFiles } from '../../sqlite/harden-database-files'
-import * as OrcaAddress from '../../../shared/agent-session/identity/orca-session-address'
+import * as WhaleAddress from '../../../shared/agent-session/identity/whale-session-address'
 import type { AgentProviderKey } from './agent-provider-key'
 import * as Protocol from './agent-identity-worker-protocol'
 import { installWorkerSendLedger } from '../../worker-threads/worker-send-ledger'
 
-installWorkerSendLedger('orca-agent-identity')
+installWorkerSendLedger('whale-agent-identity')
 
 /** Bump only with additive DDL below; a newer file opens read-only, never rebuilt. */
 const SCHEMA_VERSION = 1
 const SCHEMA_SQL = `CREATE TABLE IF NOT EXISTS identities(
-  orca_session_id TEXT PRIMARY KEY,
+  whale_session_id TEXT PRIMARY KEY,
   agent TEXT NOT NULL,
   created_at INTEGER NOT NULL
 );
@@ -24,28 +24,28 @@ CREATE TABLE IF NOT EXISTS provider_links(
   agent TEXT NOT NULL,
   provider_session_id TEXT NOT NULL,
   locator TEXT NOT NULL,
-  orca_session_id TEXT NOT NULL REFERENCES identities(orca_session_id),
+  whale_session_id TEXT NOT NULL REFERENCES identities(whale_session_id),
   UNIQUE(execution_host, wsl_distro, agent, provider_session_id, locator)
 );`
 
-const SELECT_LINK = `SELECT orca_session_id FROM provider_links
+const SELECT_LINK = `SELECT whale_session_id FROM provider_links
   WHERE execution_host = ? AND wsl_distro = ? AND agent = ? AND provider_session_id = ? AND locator = ?`
-// Reverse lookups for `orca agent` reads: indexes only, so older builds open the file unchanged.
-const LOOKUP_INDEX_SQL = `CREATE INDEX IF NOT EXISTS provider_links_by_orca_session
-  ON provider_links(orca_session_id);
+// Reverse lookups for `whale agent` reads: indexes only, so older builds open the file unchanged.
+const LOOKUP_INDEX_SQL = `CREATE INDEX IF NOT EXISTS provider_links_by_whale_session
+  ON provider_links(whale_session_id);
 CREATE INDEX IF NOT EXISTS provider_links_by_provider_session
   ON provider_links(provider_session_id);`
 
-type ReverseLookupColumn = 'orca_session_id' | 'provider_session_id'
+type ReverseLookupColumn = 'whale_session_id' | 'provider_session_id'
 
 const PROVIDER_SESSION_ID_MATCH_LIMIT = 8
 
 function querySql(column: ReverseLookupColumn, index: string): string {
   const from = `FROM provider_links INDEXED BY ${quoteIdentifier(index)}`
-  return column === 'orca_session_id'
+  return column === 'whale_session_id'
     ? `SELECT execution_host, wsl_distro, agent, provider_session_id, locator ${from}
-       WHERE orca_session_id = ? LIMIT 1`
-    : `SELECT DISTINCT orca_session_id ${from}
+       WHERE whale_session_id = ? LIMIT 1`
+    : `SELECT DISTINCT whale_session_id ${from}
        WHERE provider_session_id = ? LIMIT ${PROVIDER_SESSION_ID_MATCH_LIMIT}`
 }
 
@@ -135,7 +135,7 @@ function escapeRegExp(text: string): string {
   return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
 
-/** Orca ids for provider conversations, which nothing can rebuild: the file is never deleted, and
+/** Whale ids for provider conversations, which nothing can rebuild: the file is never deleted, and
  *  an unreadable one throws so ids stay unavailable. A linked key is never relinked. Runs only in
  *  this worker, off the hook server's thread. */
 export class AgentIdentityStore {
@@ -160,16 +160,16 @@ export class AgentIdentityStore {
     })
   }
 
-  lookup(key: AgentProviderKey): OrcaAddress.OrcaSessionId | null {
+  lookup(key: AgentProviderKey): WhaleAddress.WhaleSessionId | null {
     const row = this.db.prepare(SELECT_LINK).get(...keyBindings(key))
-    const id = row?.orca_session_id
-    return typeof id === 'string' && OrcaAddress.isOrcaSessionId(id) ? id : null
+    const id = row?.whale_session_id
+    return typeof id === 'string' && WhaleAddress.isWhaleSessionId(id) ? id : null
   }
 
   /** The key's id, minting one on first sighting (null only for an unlinked key in a read-only
    *  file); concurrent first sightings converge on the
    *  committed link. Throws on lock or I/O failure so callers retry later. */
-  identify(key: AgentProviderKey): OrcaAddress.OrcaSessionId | null {
+  identify(key: AgentProviderKey): WhaleAddress.WhaleSessionId | null {
     const existing = this.lookup(key)
     if (existing || this.readOnly) {
       return existing
@@ -181,13 +181,13 @@ export class AgentIdentityStore {
         this.db.exec('COMMIT')
         return raced
       }
-      const minted = OrcaAddress.createOrcaSessionId(randomUUID)
+      const minted = WhaleAddress.createWhaleSessionId(randomUUID)
       this.db
-        .prepare('INSERT INTO identities(orca_session_id, agent, created_at) VALUES (?, ?, ?)')
+        .prepare('INSERT INTO identities(whale_session_id, agent, created_at) VALUES (?, ?, ?)')
         .run(minted, key.agent, Date.now())
       this.db
         .prepare(
-          `INSERT INTO provider_links(execution_host, wsl_distro, agent, provider_session_id, locator, orca_session_id)
+          `INSERT INTO provider_links(execution_host, wsl_distro, agent, provider_session_id, locator, whale_session_id)
            VALUES (?, ?, ?, ?, ?, ?)`
         )
         .run(...keyBindings(key), minted)
@@ -204,13 +204,13 @@ export class AgentIdentityStore {
   /** Whether this host minted `id`; terminal identities are never chat records. */
   has(id: string): boolean {
     return (
-      this.db.prepare('SELECT 1 FROM identities WHERE orca_session_id = ?').get(id) !== undefined
+      this.db.prepare('SELECT 1 FROM identities WHERE whale_session_id = ?').get(id) !== undefined
     )
   }
 
   /** The provider conversation `id` names: each mint links exactly one key. */
   providerKeyOf(id: string): AgentProviderKey | null | Protocol.ReverseLookupUnavailable {
-    const sql = this.reverse.sqlFor('orca_session_id')
+    const sql = this.reverse.sqlFor('whale_session_id')
     if (!sql) {
       return Protocol.REVERSE_LOOKUP_UNAVAILABLE
     }
@@ -226,10 +226,10 @@ export class AgentIdentityStore {
       : null
   }
 
-  /** Orca ids linked to a provider's own session id, so a caller can be told which to use. */
+  /** Whale ids linked to a provider's own session id, so a caller can be told which to use. */
   idsOfProviderSession(
     providerSessionId: string
-  ): OrcaAddress.OrcaSessionId[] | Protocol.ReverseLookupUnavailable {
+  ): WhaleAddress.WhaleSessionId[] | Protocol.ReverseLookupUnavailable {
     const sql = this.reverse.sqlFor('provider_session_id')
     if (!sql) {
       return Protocol.REVERSE_LOOKUP_UNAVAILABLE
@@ -237,10 +237,10 @@ export class AgentIdentityStore {
     return this.db
       .prepare(sql)
       .all(providerSessionId)
-      .map((row) => row.orca_session_id)
+      .map((row) => row.whale_session_id)
       .filter(
-        (id): id is OrcaAddress.OrcaSessionId =>
-          typeof id === 'string' && OrcaAddress.isOrcaSessionId(id)
+        (id): id is WhaleAddress.WhaleSessionId =>
+          typeof id === 'string' && WhaleAddress.isWhaleSessionId(id)
       )
   }
 
@@ -323,9 +323,9 @@ export function handleAgentIdentityRequest(
       case 'identify':
         return { id: request.id, ok: true, value: opened.identify(request.key) }
       case 'has':
-        return { id: request.id, ok: true, value: opened.has(request.orcaSessionId) }
+        return { id: request.id, ok: true, value: opened.has(request.whaleSessionId) }
       case 'providerKeyOf':
-        return { id: request.id, ok: true, value: opened.providerKeyOf(request.orcaSessionId) }
+        return { id: request.id, ok: true, value: opened.providerKeyOf(request.whaleSessionId) }
       case 'idsOfProviderSession':
         return {
           id: request.id,

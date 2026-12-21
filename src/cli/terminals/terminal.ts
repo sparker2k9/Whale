@@ -118,7 +118,7 @@ export const TERMINAL_HANDLERS: Record<string, CommandHandler> = {
     if (screen && result.result.terminal.source === undefined) {
       throw new RuntimeClientError(
         'incompatible_runtime',
-        'This Orca host does not support --screen reads, so it answered with accumulated output instead of the rendered screen. Update Orca on the host, or drop --screen to read accumulated output deliberately.'
+        'This Whale host does not support --screen reads, so it answered with accumulated output instead of the rendered screen. Update Whale on the host, or drop --screen to read accumulated output deliberately.'
       )
     }
     printResult(result, json, formatTerminalRead)
@@ -186,7 +186,7 @@ export const TERMINAL_HANDLERS: Record<string, CommandHandler> = {
       if (!status.result.runtime.reachable) {
         throw new RuntimeClientError(
           'runtime_unavailable',
-          'Orca could not verify --shell support on the execution host, so no terminal was created. Wait for the execution host to become reachable and retry.'
+          'Whale could not verify --shell support on the execution host, so no terminal was created. Wait for the execution host to become reachable and retry.'
         )
       }
       if (
@@ -196,11 +196,11 @@ export const TERMINAL_HANDLERS: Record<string, CommandHandler> = {
       ) {
         throw new RuntimeClientError(
           'incompatible_runtime',
-          'This Orca host does not support --shell, and would silently create a terminal running its default shell instead. No terminal was created; update Orca on the execution host.'
+          'This Whale host does not support --shell, and would silently create a terminal running its default shell instead. No terminal was created; update Whale on the execution host.'
         )
       }
     }
-    // The pane key, not ORCA_TAB_ID: a pane dragged to another tab keeps only its leaf id.
+    // The pane key, not WHALE_TAB_ID: a pane dragged to another tab keeps only its leaf id.
     const callerPaneKey = readCallerPaneKey(process.env)
     const result = await client.call<{ terminal: RuntimeTerminalCreate }>(
       'terminal.create',
@@ -222,7 +222,7 @@ export const TERMINAL_HANDLERS: Record<string, CommandHandler> = {
     if (typeof handle !== 'string' || !handle.trim()) {
       throw new RuntimeClientError(
         'invalid_runtime_response',
-        'The host returned no usable terminal handle. The terminal may exist. Check `orca terminal list` on the same host before retrying.'
+        'The host returned no usable terminal handle. The terminal may exist. Check `whale terminal list` on the same host before retrying.'
       )
     }
     printResult(result, json, formatTerminalCreate)
@@ -253,7 +253,7 @@ export const TERMINAL_HANDLERS: Record<string, CommandHandler> = {
       if (!status.result.runtime.reachable) {
         throw new RuntimeClientError(
           'runtime_unavailable',
-          'Orca could not verify --retry-split support on the execution host, so nothing was split. Wait for the execution host to become reachable and retry.'
+          'Whale could not verify --retry-split support on the execution host, so nothing was split. Wait for the execution host to become reachable and retry.'
         )
       }
       if (
@@ -262,7 +262,7 @@ export const TERMINAL_HANDLERS: Record<string, CommandHandler> = {
       ) {
         throw new RuntimeClientError(
           'incompatible_runtime',
-          'This Orca host does not support --retry-split and would split again. Nothing was split; check `orca terminal list --json` for the pane instead.'
+          'This Whale host does not support --retry-split and would split again. Nothing was split; check `whale terminal list --json` for the pane instead.'
         )
       }
     }

@@ -38,8 +38,8 @@ vi.mock('node:fs/promises', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   mkdir: mocks.mkdir
 }))
-vi.mock('../orcad/instance-lock/orcad-data-root-locality', () => ({
-  orcadDataRootIsOnLocalDisk: () => true
+vi.mock('../whaled/instance-lock/whaled-data-root-locality', () => ({
+  whaledDataRootIsOnLocalDisk: () => true
 }))
 
 vi.mock('../git/worktrees/catalog/worktree-scan-cache', async (importOriginal) => ({

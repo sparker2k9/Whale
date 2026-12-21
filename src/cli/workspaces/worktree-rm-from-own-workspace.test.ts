@@ -17,17 +17,17 @@ const WORKTREE_ID = 'repo-1::/work/probe'
 
 /** Runs `worktree rm` from a terminal inside the target against a host advertising `capabilities`. */
 async function runRmFromOwnTerminal(selector: string, capabilities: string[]) {
-  vi.stubEnv('ORCA_TERMINAL_HANDLE', 'term_self')
-  vi.stubEnv('ORCA_PANE_KEY', '')
-  vi.stubEnv('ORCA_AGENT_SESSION_ID', '')
+  vi.stubEnv('WHALE_TERMINAL_HANDLE', 'term_self')
+  vi.stubEnv('WHALE_PANE_KEY', '')
+  vi.stubEnv('WHALE_AGENT_SESSION_ID', '')
   // Any of these makes the client remote, and a remote client never looks for its caller.
-  vi.stubEnv('ORCA_ENVIRONMENT', '')
-  vi.stubEnv('ORCA_PAIRING_CODE', '')
-  vi.stubEnv('ORCA_REMOTE_PAIRING', '')
+  vi.stubEnv('WHALE_ENVIRONMENT', '')
+  vi.stubEnv('WHALE_PAIRING_CODE', '')
+  vi.stubEnv('WHALE_REMOTE_PAIRING', '')
   // A foreign runtime source makes the caller someone else's, so the lookup is skipped.
-  vi.stubEnv('ORCA_RUNTIME_SOURCE_ID', '')
-  vi.stubEnv('ORCA_RUNTIME_SOURCE_INCARNATION', '')
-  vi.stubEnv('ORCA_RUNTIME_SOURCE_PROFILE_PATH', '')
+  vi.stubEnv('WHALE_RUNTIME_SOURCE_ID', '')
+  vi.stubEnv('WHALE_RUNTIME_SOURCE_INCARNATION', '')
+  vi.stubEnv('WHALE_RUNTIME_SOURCE_PROFILE_PATH', '')
   const sent: { method: string; params: unknown }[] = []
   vi.spyOn(RuntimeClient.prototype, 'call').mockImplementation(
     async (method, params, options?: { requestSelection?: RuntimeRequestSelection }) => {

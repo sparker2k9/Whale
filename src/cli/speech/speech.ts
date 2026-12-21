@@ -22,7 +22,7 @@ export function readOpenAiKeyFromStdin(
   return readApiKeyFromStdin(
     {
       name: 'an OpenAI key',
-      pipeExample: 'printf %s "$OPENAI_API_KEY" | orca speech openai-key set',
+      pipeExample: 'printf %s "$OPENAI_API_KEY" | whale speech openai-key set',
       maxLength: OPENAI_SPEECH_KEY_MAX_LENGTH
     },
     stdin
@@ -42,7 +42,7 @@ export async function callOpenAiKeyMethod(
     if (error instanceof RuntimeClientError && error.code === 'method_not_found') {
       throw new RuntimeClientError(
         'incompatible_runtime',
-        'This Orca server cannot store a voice dictation key yet. Update Orca on the server and try again.'
+        'This Whale server cannot store a voice dictation key yet. Update Whale on the server and try again.'
       )
     }
     throw error

@@ -1,4 +1,4 @@
-// Which program an ACP chat runs: its Command setting, Orca's managed release, PATH, or a host backend.
+// Which program an ACP chat runs: its Command setting, Whale's managed release, PATH, or a host backend.
 
 import { delimiter, isAbsolute } from 'node:path'
 import { resolveCliCommandAsync } from '../../../shared/shell/command-resolution/node-cli-command-async-resolution'
@@ -144,7 +144,7 @@ const catalogSelections = new Map<
 >()
 
 /** The host answer for model catalogs; opening a picker reuses a recent one instead of probing. */
-export function selectAcpHostAccountHomeForCatalog(
+export function selectAcpHostAccountHomeFWhaletalog(
   spec: AcpLaunchSpec,
   shellEnv: Readonly<Record<string, string>>,
   stateDirectory: string,

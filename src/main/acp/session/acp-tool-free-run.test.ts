@@ -90,7 +90,7 @@ describe('a tool-free ACP run', () => {
     expect(settled).toEqual([
       {
         clientMessageId: 'tidy-1',
-        providerIdentity: { provider: 'orca', clientMessageId: 'tidy-1' }
+        providerIdentity: { provider: 'whale', clientMessageId: 'tidy-1' }
       }
     ])
     expect(session.journalClosed).not.toBeNull()

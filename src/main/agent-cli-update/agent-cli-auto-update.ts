@@ -12,7 +12,7 @@ import {
 import {
   getActiveAgentCliPolicy,
   captureAgentCliPolicy
-} from '../orca-profiles/cloud-auth/active-team-capabilities'
+} from '../whale-profiles/cloud-auth/active-team-capabilities'
 import { claudeUpdateChannel } from '../claude/managed-runtime/claude-managed-runtime'
 import { isAgentCliAutoUpdateEligible } from './agent-cli-auto-update-admission'
 import {

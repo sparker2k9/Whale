@@ -6,7 +6,7 @@ import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { z } from 'zod'
 import { writeDurableSecureJsonFile } from '../../shared/secure-storage/secure-file-async-write'
-import { getProfileUserDataPath } from '../orca-profiles/profile-storage-paths'
+import { getProfileUserDataPath } from '../whale-profiles/profile-storage-paths'
 import type { Receipt } from './agent-cli-auto-update-attempts'
 
 const detail = lazyZodSchema(() =>

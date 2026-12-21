@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import type { Repo } from '../../../shared/repository/repo-types'
 import type { WorktreeMeta } from '../../../shared/worktree/meta-types'
-import { getDefaultSettings } from '../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../shared/whale-profiles/constants'
 import { dismissFirstWorkRename } from './first-work-rename-dismiss'
 import { firstWorkDismissDeps, firstWorkRenameDeps } from './first-work-rename-runtime'
 import { getFirstWorkRetryAvailability } from './first-work-rename-retry'
@@ -23,8 +23,8 @@ const FAILED_META: WorktreeMeta = {
   isPinned: false,
   sortOrder: 0,
   lastActivityAt: 1,
-  orcaCreationSource: 'desktop',
-  orcaCreatedAt: 1,
+  whaleCreationSource: 'desktop',
+  whaleCreatedAt: 1,
   firstAgentMessageRenameError: 'Generation timed out after 60s.'
 }
 
@@ -79,7 +79,7 @@ describe('dismissFirstWorkRename', () => {
     // Restart: in-memory settling is gone, only the persisted mark remains.
     resetFirstWorkBranchRenameState()
     const deps = firstWorkRenameDeps(store, runtime)
-    expect(deps.canRenameOrcaCreatedBranch(WORKTREE_ID)).toBe(false)
+    expect(deps.canRenameWhaleCreatedBranch(WORKTREE_ID)).toBe(false)
     expect(await getFirstWorkRetryAvailability(WORKTREE_ID, 'local', deps)).toEqual({
       available: false,
       runningAttemptId: null

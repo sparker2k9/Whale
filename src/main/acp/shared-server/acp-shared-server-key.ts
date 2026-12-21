@@ -6,8 +6,8 @@ import { homedir } from 'node:os'
 import { isAbsolute, posix, win32 } from 'node:path'
 import {
   CALLER_IDENTITY_ENV,
-  ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV,
-  ORCA_SHARED_TOOL_PROCESS_PROVIDER_ENV
+  WHALE_AGENT_SESSION_SPAWN_TOKEN_ENV,
+  WHALE_SHARED_TOOL_PROCESS_PROVIDER_ENV
 } from '../../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
 import { withLoopbackNoProxy } from '../../mcp-servers/session-mcp-tools'
 import {
@@ -33,7 +33,7 @@ export { AcpSharedServerIdleTimers, withSharedServerTempDirectory } from './acp-
 
 const PER_CHAT_ENV_KEYS: readonly string[] = [
   ...CALLER_IDENTITY_ENV,
-  ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV,
+  WHALE_AGENT_SESSION_SPAWN_TOKEN_ENV,
   NATIVE_CHAT_SCRATCH_DIR_ENV,
   LEGACY_NATIVE_CHAT_VISUALS_DIR_ENV
 ]
@@ -119,7 +119,7 @@ export async function acpSharedServerSpec(input: {
     delete env[key]
   }
   if (input.sharedToolProvider) {
-    env[ORCA_SHARED_TOOL_PROCESS_PROVIDER_ENV] = input.sharedToolProvider
+    env[WHALE_SHARED_TOOL_PROCESS_PROVIDER_ENV] = input.sharedToolProvider
   }
   const args = input.resolveArgs
     ? [

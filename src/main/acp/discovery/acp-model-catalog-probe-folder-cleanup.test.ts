@@ -94,7 +94,7 @@ function makeFakeSessionConnection(options: {
 
 describe('createAcpModelCatalogProbe private folder cleanup', () => {
   it('awaits private folder removal before settling when the listing process has already exited without lastCloseResult', async () => {
-    const dataDirectory = await makeTempDir('orca-acp-probe-exited-')
+    const dataDirectory = await makeTempDir('whale-acp-probe-exited-')
     let observedCwd = ''
     let removeStarted = false
     let removeFinished = false
@@ -153,7 +153,7 @@ describe('createAcpModelCatalogProbe private folder cleanup', () => {
   })
 
   it('keeps the private folder while a listing process is still running and removes it on exit', async () => {
-    const dataDirectory = await makeTempDir('orca-acp-probe-running-')
+    const dataDirectory = await makeTempDir('whale-acp-probe-running-')
     let observedCwd = ''
     let fake: ReturnType<typeof makeFakeSessionConnection> | undefined
 
@@ -187,7 +187,7 @@ describe('createAcpModelCatalogProbe private folder cleanup', () => {
   })
 
   it('defers discardSession and removes the private folder only after deferred discard finishes on exit', async () => {
-    const dataDirectory = await makeTempDir('orca-acp-probe-deferred-discard-')
+    const dataDirectory = await makeTempDir('whale-acp-probe-deferred-discard-')
     let observedCwd = ''
     let fake: ReturnType<typeof makeFakeSessionConnection> | undefined
     const order: string[] = []

@@ -1,6 +1,6 @@
 // The files a bot's connector verbs carry, moved here, straight between this machine and the source:
-// one it attaches goes from disk to the source's upload URL, and one it downloads comes from Orca
-// Cloud's stream to disk. Neither passes through the host as bytes, and Orca sets no size cap.
+// one it attaches goes from disk to the source's upload URL, and one it downloads comes from Whale
+// Cloud's stream to disk. Neither passes through the host as bytes, and Whale sets no size cap.
 import { randomUUID } from 'node:crypto'
 import { openAsBlob } from 'node:fs'
 import { open, stat, unlink, type FileHandle } from 'node:fs/promises'
@@ -29,10 +29,10 @@ type Fetch = typeof fetch
 
 // A forwarded shell's files are on another machine, out of this process's reach; a WSL shell's are here.
 export function refuseForwardedShell(): void {
-  if (process.env.ORCA_CLI_CWD && !getWslCallerDistro()) {
+  if (process.env.WHALE_CLI_CWD && !getWslCallerDistro()) {
     throw new RuntimeClientError(
       'invalid_environment',
-      "This shell forwards orca to another machine, whose files this command can't reach. Run it from a shell on the machine that has them."
+      "This shell forwards whale to another machine, whose files this command can't reach. Run it from a shell on the machine that has them."
     )
   }
 }
@@ -131,7 +131,7 @@ async function openDownload(
   }
 }
 
-// Orca Cloud's own answers when it can't stream the file, as `{ error, message }`.
+// Whale Cloud's own answers when it can't stream the file, as `{ error, message }`.
 const DownloadErrorSchema = (body: unknown): { error: string; message?: string } | null =>
   body && typeof body === 'object' && 'error' in body && typeof body.error === 'string'
     ? {
@@ -148,7 +148,7 @@ async function downloadRefusal(response: Response, name: string): Promise<Runtim
   return response.status === 401 || response.status === 403
     ? new RuntimeClientError(
         'download_expired',
-        `The link to ${name} expired; run the same \`orca slack read --download\` again.`
+        `The link to ${name} expired; run the same \`whale slack read --download\` again.`
       )
     : new RuntimeClientError(
         'unavailable',
@@ -156,8 +156,8 @@ async function downloadRefusal(response: Response, name: string): Promise<Runtim
       )
 }
 
-/** A downloaded file, streamed from Orca Cloud to where the bot asked or beside it under its own
- *  name; never over a file, and never left half-written. Orca Cloud passes Slack's bytes through as
+/** A downloaded file, streamed from Whale Cloud to where the bot asked or beside it under its own
+ *  name; never over a file, and never left half-written. Whale Cloud passes Slack's bytes through as
  *  they come; when the stream breaks off (a long download outlives one request), the rest is asked
  *  for from where it stopped, for as long as each try brings more. */
 export async function saveDownload(
@@ -170,7 +170,7 @@ export async function saveDownload(
   if (file.data === undefined && !link) {
     throw new RuntimeClientError(
       'cloud_lacks_direct_files',
-      "Orca Cloud didn't send a link to the file; update Orca and try again."
+      "Whale Cloud didn't send a link to the file; update Whale and try again."
     )
   }
   const { path, handle } = await openDownload(cwd, out, file)
@@ -212,7 +212,7 @@ async function streamDownload(
       }
       throw new RuntimeClientError(
         'unavailable',
-        "Orca Cloud didn't answer; nothing was saved. Try again in a moment."
+        "Whale Cloud didn't answer; nothing was saved. Try again in a moment."
       )
     }
     if (!response.ok || !response.body) {
@@ -223,7 +223,7 @@ async function streamDownload(
       await response.body.cancel().catch(() => {})
       throw brokeOff(file.name, written)
     }
-    const total = Number(response.headers.get('x-orca-file-size') ?? Number.NaN)
+    const total = Number(response.headers.get('x-whale-file-size') ?? Number.NaN)
     if (Number.isSafeInteger(total)) {
       expected = total
     }

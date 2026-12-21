@@ -203,7 +203,7 @@ export async function acquireAcpStructuredSession(input: {
       onFailed: (reason) =>
         input.forceClose(
           sessionId,
-          `Orca stopped ${agentName} after its chat journal refused a write (${reason})`
+          `Whale stopped ${agentName} after its chat journal refused a write (${reason})`
         )
     })
     slot.open({
@@ -239,7 +239,7 @@ export async function acquireAcpStructuredSession(input: {
     spec,
     cwd: launch.cwd,
     ...childState.acpSpawnedChildFields(spawnedLaunch, connection.kept),
-    orcaCliCommand: spawnedLaunch.env.ORCA_CLI_COMMAND,
+    whaleCliCommand: spawnedLaunch.env.WHALE_CLI_COMMAND,
     windowsPathext: childState.readWindowsPathext(spawnedLaunch.env),
     hasActiveWorkerDispatch: () => deps.hasActiveWorkerDispatch?.(sessionId) === true,
     ...launchPermission,

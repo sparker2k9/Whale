@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { GENERIC_ACP_DIALECT } from '../acp-dialects/acp-dialect'
 import {
   ANTIGRAVITY_ACP_DIALECT,
-  ANTIGRAVITY_AGY_ORCA_HOME_DIALECT
+  ANTIGRAVITY_AGY_WHALE_HOME_DIALECT
 } from '../acp-dialects/antigravity-dialect'
 import { OMP_ACP_DIALECT } from '../acp-dialects/omp-dialect'
 import { AcpTimelineTranslator } from './acp-timeline-translator'
@@ -69,7 +69,7 @@ describe('ACP compaction context usage', () => {
   })
 
   it('drops agy pre-compaction summarization usage on success and preserves usage on failure or stop', () => {
-    for (const dialect of [ANTIGRAVITY_ACP_DIALECT, ANTIGRAVITY_AGY_ORCA_HOME_DIALECT]) {
+    for (const dialect of [ANTIGRAVITY_ACP_DIALECT, ANTIGRAVITY_AGY_WHALE_HOME_DIALECT]) {
       const lane = new AcpTimelineTranslator({ sessionId: SESSION, dialect })
       expect(compact(lane, [usage(195000)])).toEqual([{ kind: 'unknown', capturedAt: 6 }, 'end'])
 

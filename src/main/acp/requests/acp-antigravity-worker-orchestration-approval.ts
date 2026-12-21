@@ -5,8 +5,8 @@ import { posix, resolve, win32 } from 'node:path'
 import type { RequestPermissionRequest } from '../generated/acp-protocol.generated'
 import { tokenizeSimpleCommand } from './acp-simple-command-tokenizer'
 
-const BARE_ORCA_LAUNCHER_POSIX = /^orca(?:-dev|-ide)?$/
-const BARE_ORCA_LAUNCHER_WIN32 = /^orca(?:-dev|-ide)?(?:\.exe)?$/i
+const BARE_WHALE_LAUNCHER_POSIX = /^whale(?:-dev|-ide)?$/
+const BARE_WHALE_LAUNCHER_WIN32 = /^whale(?:-dev|-ide)?(?:\.exe)?$/i
 
 const COMMAND_INPUT_KEYS = ['CommandLine', 'command_line', 'commandLine', 'command'] as const
 const CWD_INPUT_KEYS = ['Cwd', 'WorkingDirectory', 'working_dir', 'workingDir', 'cwd'] as const
@@ -101,16 +101,16 @@ function canonicalAbsolutePath(filePath: string, platform: NodeJS.Platform): str
 }
 
 function expectedBareStem(
-  orcaCliCommand: string | undefined,
+  whaleCliCommand: string | undefined,
   platform: NodeJS.Platform
 ): string | null {
-  if (!orcaCliCommand) {
+  if (!whaleCliCommand) {
     return null
   }
   const pathOps = platform === 'win32' ? win32 : posix
-  const base = pathOps.basename(orcaCliCommand)
+  const base = pathOps.basename(whaleCliCommand)
   const stem = platform === 'win32' ? base.toLowerCase().replace(/\.(?:exe|cmd|bat)$/i, '') : base
-  return BARE_ORCA_LAUNCHER_POSIX.test(stem) ? stem : null
+  return BARE_WHALE_LAUNCHER_POSIX.test(stem) ? stem : null
 }
 
 function matchesPinnedBareStem(
@@ -121,39 +121,39 @@ function matchesPinnedBareStem(
   if (stem === pinnedStem) {
     return true
   }
-  // Packaged Linux desktops pin ORCA_CLI_COMMAND to `<shim>/orca` while worker prompts run `orca-ide`.
-  return platform === 'linux' && pinnedStem === 'orca' && stem === 'orca-ide'
+  // Packaged Linux desktops pin WHALE_CLI_COMMAND to `<shim>/whale` while worker prompts run `whale-ide`.
+  return platform === 'linux' && pinnedStem === 'whale' && stem === 'whale-ide'
 }
 
-function matchOrcaLauncher(
+function matchWhaleLauncher(
   token: string,
-  orcaCliCommand: string | undefined,
+  whaleCliCommand: string | undefined,
   platform: NodeJS.Platform
 ): { kind: 'bare'; stem: string } | { kind: 'exact' } | null {
-  // Fail closed if this host did not resolve and pin ORCA_CLI_COMMAND (e.g. Linux shim setup failed).
-  if (!orcaCliCommand) {
+  // Fail closed if this host did not resolve and pin WHALE_CLI_COMMAND (e.g. Linux shim setup failed).
+  if (!whaleCliCommand) {
     return null
   }
-  const pinnedStem = expectedBareStem(orcaCliCommand, platform)
+  const pinnedStem = expectedBareStem(whaleCliCommand, platform)
   if (pinnedStem !== null) {
     if (platform === 'win32') {
-      if (BARE_ORCA_LAUNCHER_WIN32.test(token)) {
+      if (BARE_WHALE_LAUNCHER_WIN32.test(token)) {
         const hasExeSuffix = /\.exe$/i.test(token)
         // Reject explicit `.exe` when the host pinned a `.cmd`/`.bat` dev shim so PATH cannot bypass it.
-        if (hasExeSuffix && !/\.exe$/i.test(win32.basename(orcaCliCommand))) {
+        if (hasExeSuffix && !/\.exe$/i.test(win32.basename(whaleCliCommand))) {
           return null
         }
         const stem = hasExeSuffix ? token.toLowerCase().slice(0, -4) : token.toLowerCase()
         return matchesPinnedBareStem(stem, pinnedStem, platform) ? { kind: 'bare', stem } : null
       }
-    } else if (BARE_ORCA_LAUNCHER_POSIX.test(token)) {
+    } else if (BARE_WHALE_LAUNCHER_POSIX.test(token)) {
       return matchesPinnedBareStem(token, pinnedStem, platform)
         ? { kind: 'bare', stem: token }
         : null
     }
   }
   const actual = canonicalAbsolutePath(token, platform)
-  const expected = canonicalAbsolutePath(orcaCliCommand, platform)
+  const expected = canonicalAbsolutePath(whaleCliCommand, platform)
   return actual !== null && expected !== null && actual === expected ? { kind: 'exact' } : null
 }
 
@@ -225,7 +225,7 @@ const isUnsafeWindowsPath = (filePath: string): boolean => /^[\\/]{2}/.test(file
 /** Synchronous command check; returns a Windows cwd-shadowing probe descriptor only when needed. */
 export function parseAllowedAntigravityWorkerOrchestrationCommand(
   request: RequestPermissionRequest,
-  target: { cwd: string; orcaCliCommand?: string; platform?: NodeJS.Platform }
+  target: { cwd: string; whaleCliCommand?: string; platform?: NodeJS.Platform }
 ): ParsedAntigravityWorkerOrchestrationCommand | null {
   if (request.toolCall.kind !== 'execute' || !isAntigravityAutoReviewEscalation(request)) {
     return null
@@ -244,7 +244,7 @@ export function parseAllowedAntigravityWorkerOrchestrationCommand(
   if (!tokens || tokens.length < 3) {
     return null
   }
-  const launcher = matchOrcaLauncher(tokens[0]!, target.orcaCliCommand, platform)
+  const launcher = matchWhaleLauncher(tokens[0]!, target.whaleCliCommand, platform)
   if (!launcher || !validateWorkerOrchestrationArgv(tokens.slice(1))) {
     return null
   }
@@ -316,7 +316,7 @@ export async function hasWindowsCwdShadowingLauncher(
 /** True only when an Antigravity execute permission request runs one safe worker orchestration CLI command. */
 export async function isAllowedAntigravityWorkerOrchestrationCommand(
   request: RequestPermissionRequest,
-  target: { cwd: string; orcaCliCommand?: string; platform?: NodeJS.Platform; pathext?: string }
+  target: { cwd: string; whaleCliCommand?: string; platform?: NodeJS.Platform; pathext?: string }
 ): Promise<boolean> {
   const parsed = parseAllowedAntigravityWorkerOrchestrationCommand(request, target)
   if (!parsed) {

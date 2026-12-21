@@ -23,7 +23,7 @@ async function resolveAcpLaunchInvocation(
   return resolution.resolveAcpLaunchInvocation(spec, accountHome, deps)
 }
 
-/** Under Orca's data folder: per-agent run homes for `AcpLaunchSpec.textTaskHome`. */
+/** Under Whale's data folder: per-agent run homes for `AcpLaunchSpec.textTaskHome`. */
 const TEXT_TASK_HOMES_FOLDER = 'acp-text-task-homes'
 
 const homesRoot = (dataDirectory: string, agent: string): string =>
@@ -130,10 +130,10 @@ export async function acpTextTaskLaunch(
     return null
   }
   await mkdir(homesRoot(deps.dataDirectory, spec.agent), { recursive: true, mode: 0o700 })
-  // A home made through a link would hold the login copy outside Orca's data folder.
+  // A home made through a link would hold the login copy outside Whale's data folder.
   const root = await realHomesRoot(deps.dataDirectory, spec.agent)
   if (!root) {
-    throw new Error("The text task homes folder isn't a plain folder in Orca's data folder")
+    throw new Error("The text task homes folder isn't a plain folder in Whale's data folder")
   }
   await sweepRoot(deps.dataDirectory, spec.agent)
   const home = join(root, `run-${randomUUID()}`)
