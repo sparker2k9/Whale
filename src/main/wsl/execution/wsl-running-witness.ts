@@ -1,5 +1,5 @@
 /**
- * Orca-owned wsl.exe processes alive in a distro, as witnesses that it runs: a background spawn
+ * Whale-owned wsl.exe processes alive in a distro, as witnesses that it runs: a background spawn
  * needs no running list while one lives. A stop kills every wsl.exe in the distro, and each
  * witness's exit notes the stop or ends its witness. Windows QA: owned wsl.exe exit within ~5 ms of
  * a terminate taking effect, while the list drops the distro 55-176 ms after the call, never first.

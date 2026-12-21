@@ -7,7 +7,7 @@ import type Database from '../../sqlite/sync-database'
 import type { AgentSessionRecord } from '../../../shared/agent-session/lifecycle/agent-session-record'
 import type { AutomationRun } from '../../../shared/automations/history/automation-run'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../shared/execution-host/execution-host'
-import type { PersistedState } from '../../../shared/orca-profiles/persisted-state-types'
+import type { PersistedState } from '../../../shared/whale-profiles/persisted-state-types'
 import type { PRInfo } from '../../../shared/github/pull-requests/pull-request-types'
 import type { Repo } from '../../../shared/repository/repo-types'
 import type { RuntimeWorktreePsSummary } from '../../../shared/worktree/catalog/runtime-worktree-contracts'
@@ -39,7 +39,7 @@ import {
   type BotUsageLimitHoldHost
 } from './workspace-cleanup-bot-usage-limit'
 import { evaluateCleanupUsageLimitWait } from '../../native-chat/agent-session-wire/recovery/structured-agent-session-usage-limit-disposition'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { withSidecarSnapshotQueue } from '../../filesystem/sidecar-snapshot-file'
 import { installRealWorkerThreadChildProcesses } from '../../worker-thread-child-process/worker-thread-child-process-real.test-fixtures'
 import { WorkspaceCleanupRunner } from './workspace-cleanup-runner'
@@ -105,8 +105,8 @@ describe('bot worktree auto-cleanup recheck and freshness invariants', () => {
     const effects = JSON.stringify([{ kind: 'worktree', id: worktreeId, action: 'created_child' }])
     db.db
       .prepare(
-        `INSERT INTO runs (id, objective, coordinator_orca_session_id)
-         VALUES ('run-bot', 'bot', 'orca-bot'), ('run-human', 'human', 'orca-human')`
+        `INSERT INTO runs (id, objective, coordinator_whale_session_id)
+         VALUES ('run-bot', 'bot', 'whale-bot'), ('run-human', 'human', 'whale-human')`
       )
       .run()
     db.db
@@ -347,7 +347,7 @@ describe('bot worktree auto-cleanup recheck and freshness invariants', () => {
     expect(ancestorKeys.has('/wt-deep')).toBe(true)
     expect(ancestorKeys.has('/wt-shallow')).toBe(true)
 
-    const dir = mkdtempSync(join(tmpdir(), 'orca-deep-file-hold-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-deep-file-hold-'))
     const botItemsStore = BotItemsStore.open(join(dir, 'bot-items.sqlite'))
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: test fixture stub provides the subset of fields exercised by this test.
     const db = (botItemsStore as unknown as { db: Database }).db
@@ -524,7 +524,7 @@ describe('bot worktree auto-cleanup recheck and freshness invariants', () => {
 
     // 4. An unrecorded scheduled pass still notifies when report() observed running: true, without persisting history,
     //    and a late report() queued right as the run finishes never returns running: true without a notification.
-    const historyDir = mkdtempSync(join(tmpdir(), 'orca-unrecorded-notify-'))
+    const historyDir = mkdtempSync(join(tmpdir(), 'whale-unrecorded-notify-'))
     openDbs.push({ close: () => rmSync(historyDir, { recursive: true, force: true }) })
     let releasePs!: () => void
     const psGate = new Promise<void>((resolve) => {
@@ -542,7 +542,7 @@ describe('bot worktree auto-cleanup recheck and freshness invariants', () => {
         getExistingOrchestrationDb: () => null,
         listHostPRCacheWorktrees: async () => ({ worktrees: [], repos: [] }),
         notifyWorkspaceCleanupRunFinished: notifySpy
-      } as unknown as OrcaRuntimeService,
+      } as unknown as WhaleRuntimeService,
       store: partialRuntimeStore({
         getRepos: () => [repo],
         getSettings: () => ({ workspaceCleanupPolicy: getDefaultWorkspaceCleanupRules() }),
@@ -600,7 +600,7 @@ describe('bot worktree auto-cleanup recheck and freshness invariants', () => {
   })
 
   it('scopes preview repoOverride to one repo, folder siblings, and bot PR backfill without mutating saved policy', async () => {
-    const root = realpathSync(mkdtempSync(join(tmpdir(), 'orca-cleanup-override-')))
+    const root = realpathSync(mkdtempSync(join(tmpdir(), 'whale-cleanup-override-')))
     const g = (cwd: string, ...a: string[]) =>
       execFileSync('git', ['-c', 'user.name=T', '-c', 'user.email=t@e', ...a], { cwd })
     // Why: the scan ids worktrees by Git's checkout spelling (C:/… under Git for Windows), not node:path's.
@@ -678,7 +678,7 @@ describe('bot worktree auto-cleanup recheck and freshness invariants', () => {
             verifiedAt: (_r: unknown, br: string, n: number) =>
               verifiedBot && br === `refs/heads/${botBr}` && n === 77 ? NOW : undefined
           }
-        } as unknown as OrcaRuntimeService,
+        } as unknown as WhaleRuntimeService,
         store: partialRuntimeStore({
           getSettings: () => ({ workspaceCleanupPolicy: globalPolicy }),
           getRepos: () => repos,

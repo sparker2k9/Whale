@@ -4,9 +4,9 @@ import { tmpdir, userInfo } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import {
-  ORCAD_WSL_HOLDER_BLOCKED_FILENAME,
-  ORCAD_WSL_HOLDER_RELEASE_FILENAME
-} from '../../../shared/remote-runtime/orcad-lifecycle/orcad-idle-exit'
+  WHALED_WSL_HOLDER_BLOCKED_FILENAME,
+  WHALED_WSL_HOLDER_RELEASE_FILENAME
+} from '../../../shared/remote-runtime/whaled-lifecycle/whaled-idle-exit'
 import { buildWslDistroHolderScript, WSL_DISTRO_HOLDER_MARKER } from './wsl-distro-holder-command'
 
 // The script runs inside the distro; any POSIX sh here runs the same text. A fake /proc stands in
@@ -21,8 +21,8 @@ const POLL_SECONDS = 0.1
 const RELEASE_BOUND_MS = 15_000
 
 beforeEach(() => {
-  home = mkdtempSync(join(tmpdir(), 'orca-holder-script-'))
-  mkdirSync(join(home, '.orca'))
+  home = mkdtempSync(join(tmpdir(), 'whale-holder-script-'))
+  mkdirSync(join(home, '.whale'))
   proc = join(home, 'proc')
   mkdirSync(proc)
   children = []
@@ -46,11 +46,11 @@ function fakeProcess(pid: number, fields: { name: string; ppid?: number; uid?: n
   )
 }
 
-const blockedPath = (): string => join(home, '.orca', ORCAD_WSL_HOLDER_BLOCKED_FILENAME)
+const blockedPath = (): string => join(home, '.whale', WHALED_WSL_HOLDER_BLOCKED_FILENAME)
 const readBlocked = (): string =>
   existsSync(blockedPath()) ? readFileSync(blockedPath(), 'utf8') : ''
 
-/** A holder past its start-up cleanup, then a release request from an orcad that has exited. */
+/** A holder past its start-up cleanup, then a release request from an whaled that has exited. */
 async function holderWithRequest(): Promise<{ exited: Promise<number | null> }> {
   const started = `${blockedPath()}.started`
   writeFileSync(started, '')
@@ -65,9 +65,9 @@ async function holderWithRequest(): Promise<{ exited: Promise<number | null> }> 
   fakeProcess(holder.pid ?? 0, { name: 'sh' })
   // Its start-up `rm -f` of stale notes is done once the sentinel is gone.
   await expect.poll(() => existsSync(started), { timeout: RELEASE_BOUND_MS }).toBe(false)
-  const orcad = spawn('/bin/sh', ['-c', 'exit 0'], { stdio: 'ignore' })
-  await new Promise((resolve) => orcad.once('exit', resolve))
-  writeFileSync(join(home, '.orca', ORCAD_WSL_HOLDER_RELEASE_FILENAME), `${orcad.pid}\n`)
+  const whaled = spawn('/bin/sh', ['-c', 'exit 0'], { stdio: 'ignore' })
+  await new Promise((resolve) => whaled.once('exit', resolve))
+  writeFileSync(join(home, '.whale', WHALED_WSL_HOLDER_RELEASE_FILENAME), `${whaled.pid}\n`)
   return { exited }
 }
 

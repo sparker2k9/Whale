@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { deferUntilWslDistroRunning } from '../discovery/wsl-background-distro-gate'
 import {
   createWslStoppedDistroRecheck,
   WSL_STOPPED_DISTRO_RECHECK_MS
 } from './wsl-stopped-distro-recheck'
 
-vi.mock('@orca/process-host', () => ({ runProcess: vi.fn(), runProcessSync: vi.fn() }))
+vi.mock('@whale/process-host', () => ({ runProcess: vi.fn(), runProcessSync: vi.fn() }))
 vi.mock('../discovery/wsl-installation', () => ({
   peekWslInstallation: vi.fn(() => 'present'),
   peekWslInstallationAndRefreshIfDue: vi.fn(() => 'present'),
@@ -72,7 +72,7 @@ it('keeps a stopped distro down and drains its deferral once started elsewhere',
   let clock = 0
   const recheck = createWslStoppedDistroRecheck(() => clock)
   const verify = vi.fn()
-  deferUntilWslDistroRunning(DISTRO, 'wsl-orcad-liveness:recheck', verify)
+  deferUntilWslDistroRunning(DISTRO, 'wsl-whaled-liveness:recheck', verify)
   await recheck(true)
   expect(verify).not.toHaveBeenCalled()
   running = [DISTRO]

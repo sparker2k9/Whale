@@ -8,7 +8,7 @@ import { buildLocalShellReadyWrapperFiles } from '../../providers/local-pty/loca
 import { getWslFishInitCommand } from '../../../shared/shell/wsl/wsl-login-shell-command'
 
 // oxlint-disable-next-line no-control-regex -- OSC markers are delimited by ESC and BEL bytes
-const EXIT_MARKER = /\x1b\]777;orca-shell-exit:(\d+)\x07/g
+const EXIT_MARKER = /\x1b\]777;whale-shell-exit:(\d+)\x07/g
 const has = (shell: string): boolean =>
   process.platform !== 'win32' && spawnSync(shell, ['--version']).status === 0
 
@@ -16,8 +16,8 @@ let root = ''
 let home = ''
 
 beforeAll(() => {
-  root = mkdtempSync(join(tmpdir(), 'orca-exit-hooks-'))
-  home = mkdtempSync(join(tmpdir(), 'orca-exit-home-'))
+  root = mkdtempSync(join(tmpdir(), 'whale-exit-hooks-'))
+  home = mkdtempSync(join(tmpdir(), 'whale-exit-home-'))
   for (const [path, content] of buildLocalShellReadyWrapperFiles(root)) {
     mkdirSync(dirname(path), { recursive: true })
     writeFileSync(path, content)
@@ -39,7 +39,7 @@ const LAUNCHES: Record<string, (status: number) => Launch> = {
   zsh: (status) => ({
     args: ['-i'],
     input: `true\nexit ${status}\n`,
-    env: { ZDOTDIR: join(root, 'zsh'), ORCA_SHELL_FEATURES: 'markers' }
+    env: { ZDOTDIR: join(root, 'zsh'), WHALE_SHELL_FEATURES: 'markers' }
   }),
   // bash as sh (POSIX mode): the only sh the ENV file arms.
   sh: (status) => ({
@@ -150,7 +150,7 @@ describe.skipIf(!DASH)('dash in a WSL bridge pane', () => {
           PATH: process.env.PATH ?? '/usr/bin:/bin',
           HOME: home,
           ENV: join(root, 'sh', 'env'),
-          ORCA_WSL_USER_ENV: userEnv,
+          WHALE_WSL_USER_ENV: userEnv,
           WSL_DISTRO_NAME: 'Ubuntu'
         }
       })

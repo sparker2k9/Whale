@@ -1,7 +1,7 @@
 import { expect, it, vi } from 'vitest'
 import { getDefaultWorkspaceCleanupRules } from '../../../shared/workspace-cleanup/workspace-cleanup-policy'
 import type { WorkspaceCleanupRunRow } from '../../../shared/workspace-cleanup/workspace-cleanup-run'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { partialRuntimeStore } from '../../runtime/construction/test-context/runtime-store-partial-fixture'
 import { summarizeWorkspaceCleanupRun } from './workspace-cleanup-run-summary'
 import type * as WorkspaceCleanupRunEvidence from './workspace-cleanup-run-evidence'
@@ -72,7 +72,7 @@ it('reports replacementCheckoutAtPath as failed instead of removed in automatic 
   const runtime = {
     getExistingOrchestrationDb: () => null,
     removeManagedWorktree: vi.fn(async () => ({ replacementCheckoutAtPath: true }))
-  } as unknown as OrcaRuntimeService
+  } as unknown as WhaleRuntimeService
 
   const results = await removeWorkspacesForCleanup({
     runtime,

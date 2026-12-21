@@ -1,5 +1,5 @@
 import type { RuntimeStore } from '../../runtime/construction/runtime-store-contract'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import {
   getRepoExecutionHostId,
   LOCAL_EXECUTION_HOST_ID
@@ -80,7 +80,7 @@ export function partitionDecidedWorkspaceCleanups(decided: readonly DecidedClean
 /** Every owned workspace with its verdict now; an hourly run may keep a row on evidence up to a day old. */
 export async function evaluateWorkspaceCleanupPass(args: {
   store: RuntimeStore
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
   historyDirectory: string
   globalRules: WorkspaceCleanupRules
   repoOverride?: WorkspaceCleanupRepoOverride

@@ -2,7 +2,7 @@
  * E9: a WSL host's automations run inside its distro, so a stopped distro misses them. While a host
  * is connected (and after this desktop changes its automations) the desktop learns its enabled
  * schedules and keeps them across restarts; when the soonest run comes due with the host off, this
- * boots the distro once and orcad's startup catch-up fires the run. A due run is the user's own
+ * boots the distro once and whaled's startup catch-up fires the run. A due run is the user's own
  * standing request, so it is the one non-interactive wake. Nothing here boots a distro to check.
  * A run due while this desktop last saw the host ready already ran there, so it never wakes it.
  */
@@ -23,7 +23,7 @@ export type WslHostAutomationSchedule = {
 
 export type WslHostAutomationDue = {
   nextRunAt: number
-  /** Past this, orcad would only record the run as missed, so a wake is pointless. */
+  /** Past this, whaled would only record the run as missed, so a wake is pointless. */
   wakeUntil: number
   /** Every enabled schedule, so the next due time survives a run handled while off. */
   schedules: WslHostAutomationSchedule[]
@@ -48,7 +48,7 @@ export type WslHostAutomationWakeDeps = {
 
 // Re-arm at least this often, so a clock change or sleep can't strand a far-off timer.
 const MAX_TIMER_MS = 60 * 60 * 1000
-// orcad's own tick jitter allowance and a run's spread on top of each automation's grace.
+// whaled's own tick jitter allowance and a run's spread on top of each automation's grace.
 const GRACE_SLACK_MS = 2 * 60 * 1000 + MAX_SCHEDULE_SPREAD_MS
 
 /** The soonest enabled run and the schedules behind it, or null when nothing is scheduled. */
@@ -232,7 +232,7 @@ function hasEligibleMissedRun(entry: WslHostAutomationDue, now: number): boolean
   if (entry.nextRunAt > entry.lastSeenReadyAt && now <= entry.wakeUntil) {
     return true
   }
-  // The saved first run may be stale; orcad catches up only the latest slot of each schedule.
+  // The saved first run may be stale; whaled catches up only the latest slot of each schedule.
   return entry.schedules.some((schedule) => {
     try {
       const latest = latestAutomationOccurrenceAtOrBefore(

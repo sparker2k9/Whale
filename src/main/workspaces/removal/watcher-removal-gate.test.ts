@@ -9,7 +9,7 @@ import {
 } from './watcher-removal-gate'
 
 const repo = path.resolve('/tmp/removal-gate-repo')
-const nested = path.join(repo, '.orca', 'workspaces', 'feature')
+const nested = path.join(repo, '.whale', 'workspaces', 'feature')
 
 describe('removal fence for terminals', () => {
   it('admits a terminal above the removed workspace but fences terminals inside it and ancestor watchers', () => {

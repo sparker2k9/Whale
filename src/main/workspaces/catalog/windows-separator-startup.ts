@@ -59,7 +59,7 @@ async function moveShellHistory(root: string, oldId: string, newId: string): Pro
   }
 }
 
-/** Only the authoritative desktop store on Windows re-keys; a runtime or orcad store never writes. */
+/** Only the authoritative desktop store on Windows re-keys; a runtime or whaled store never writes. */
 export async function rekeyWindowsSeparatorWorktreesForStartup(
   store: Store,
   context: { storageAuthority: string; platform?: NodeJS.Platform },

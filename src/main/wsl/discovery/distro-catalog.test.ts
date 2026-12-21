@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { runProcessSync } from '@orca/process-host'
+import { runProcessSync } from '@whale/process-host'
 import { runWslExe } from '../execution/wsl-exe-process'
 
-vi.mock('@orca/process-host', () => ({ runProcess: vi.fn(), runProcessSync: vi.fn() }))
+vi.mock('@whale/process-host', () => ({ runProcess: vi.fn(), runProcessSync: vi.fn() }))
 vi.mock('../execution/wsl-exe-process', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   runWslExe: vi.fn()

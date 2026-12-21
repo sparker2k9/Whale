@@ -7,7 +7,7 @@ import {
   parseWorktreePreparationOwnerPid,
   parseWorktreePreparationPathOwnerPid
 } from '../../../../shared/worktree/creation/create-preparation'
-import { orcadDataRootIsOnLocalDisk } from '../../../orcad/instance-lock/orcad-data-root-locality'
+import { whaledDataRootIsOnLocalDisk } from '../../../whaled/instance-lock/whaled-data-root-locality'
 import { profileStateAccessMachineIdentity } from '../../../persistence/profile-state/access/profile-state-access-identity'
 import type { AddWorktreeOptions } from '../../../git/worktrees/worktree-operation-options'
 import { listWorktreeGraph } from '../../../git/worktrees/catalog/worktree-scan-cache'
@@ -29,7 +29,7 @@ import { reclaimOrphanedPreparationDirectories } from './worktree-create-prepara
 const STALE_PREPARATION_CLEANUP_CONCURRENCY = 4
 // Matches machine-tagged, untagged, and legacy Linux nested CoW staging directories.
 const COW_STAGE_DIR_PATTERN =
-  /^\.orca-cow-stage\.(\d+)(?:\.([0-9a-f]{16}))?\.[0-9a-f]+(?:\.orca-cow-stage\.\d+\.[0-9a-f]+)?$/i
+  /^\.whale-cow-stage\.(\d+)(?:\.([0-9a-f]{16}))?\.[0-9a-f]+(?:\.whale-cow-stage\.\d+\.[0-9a-f]+)?$/i
 
 type StaleCleanupEntry = {
   scanned: Promise<void>
@@ -57,7 +57,7 @@ export type PreparationOwnerProbe = {
 
 const defaultOwnerProbe: PreparationOwnerProbe = {
   machineIdentity: profileStateAccessMachineIdentity,
-  repoIsOnLocalDisk: orcadDataRootIsOnLocalDisk,
+  repoIsOnLocalDisk: whaledDataRootIsOnLocalDisk,
   isProcessAlive
 }
 
@@ -109,7 +109,7 @@ export async function startStalePreparationCleanup(
   const pendingRoots = workspaceRoot ? [workspaceRoot] : []
   const cleanup = scan.then(async (worktrees) => {
     const staleWorktrees = worktrees.filter(isWorktreeCreatePreparation)
-    // Collect candidate .orca-preparing roots unconditionally so orphaned stages are reaped even without a dead lock.
+    // Collect candidate .whale-preparing roots unconditionally so orphaned stages are reaped even without a dead lock.
     const candidatePreparationRoots = new Set<string>()
     if (workspaceRoot) {
       candidatePreparationRoots.add(join(workspaceRoot, WORKTREE_CREATE_PREPARATION_DIRECTORY))
@@ -189,7 +189,7 @@ export async function startStalePreparationCleanup(
         defaultOwnerProbe
       ).catch(() => {})
     }
-    // Reap orphaned CoW staging dirs in .orca-preparing, verifying machine ownership or prepRoot locality.
+    // Reap orphaned CoW staging dirs in .whale-preparing, verifying machine ownership or prepRoot locality.
     const currentMachineTag = hashMachineIdentityTag(defaultOwnerProbe.machineIdentity())
     for (const prepRoot of candidatePreparationRoots) {
       const rootIsLocal =

@@ -46,14 +46,14 @@ vi.mock('../discovery/wsl-background-distro-gate', async (importOriginal) => ({
   ...(await importOriginal<typeof DistroGate>()),
   readWslDistroRunningState: async () => 'stopped'
 }))
-vi.mock('@orca/process-host', () => ({
+vi.mock('@whale/process-host', () => ({
   runProcess: async () => ({
     code: 0,
     timedOut: false,
-    stdout: 'L||\\\\wsl.localhost\\orca-qa-own'
+    stdout: 'L||\\\\wsl.localhost\\whale-qa-own'
   })
 }))
-vi.mock('@orca/process-host/windows-system-binary', () => ({ windowsPowerShellPath: () => 'ps' }))
+vi.mock('@whale/process-host/windows-system-binary', () => ({ windowsPowerShellPath: () => 'ps' }))
 
 const platform = process.platform
 const onDrive = (calls: unknown[][]): unknown[] =>
@@ -96,7 +96,7 @@ beforeEach(async () => {
   Object.defineProperty(process, 'platform', { value: 'win32' })
   const lastKnown = await import('./wsl-mapped-drive-last-known')
   lastKnown.seedWslMappedDriveAnswers([
-    { letter: 'L', share: '\\\\wsl.localhost\\orca-qa-own', at: 1, lookup: 'read' }
+    { letter: 'L', share: '\\\\wsl.localhost\\whale-qa-own', at: 1, lookup: 'read' }
   ])
 })
 

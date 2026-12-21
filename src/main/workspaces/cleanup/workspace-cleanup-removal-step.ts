@@ -1,4 +1,4 @@
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import type { RuntimeStore } from '../../runtime/construction/runtime-store-contract'
 import { getEffectiveHooksAsync } from '../../workspace-hooks/hooks'
 import {
@@ -39,7 +39,7 @@ import {
 
 /** The evaluator's verdict plus the checks only a live host can make; any doubt keeps the workspace. */
 async function decideWorkspaceCleanup(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   workspace: WorkspaceCleanupWorkspace,
   now: number,
   usageLimitChecker: BotUsageLimitHoldChecker | null
@@ -53,7 +53,7 @@ async function decideWorkspaceCleanup(
   }
   const { reason } = evaluation
   // An unattended run never runs repo scripts nobody approved, and never skips the teardown they do.
-  // The checkout's own orca.yaml can add one the repo root lacks.
+  // The checkout's own whale.yaml can add one the repo root lacks.
   if (
     (await getEffectiveHooksAsync(workspace.repo))?.scripts.archive ||
     (await getEffectiveHooksAsync(workspace.repo, workspace.ref.path))?.scripts.archive
@@ -91,7 +91,7 @@ async function decideWorkspaceCleanup(
 
 /** Every workspace's verdict, in order; a folder workspace's worktrees go together or not at all. */
 export async function decideWorkspaceCleanups(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   workspaces: readonly WorkspaceCleanupWorkspace[],
   now: number,
   options?: {
@@ -169,7 +169,7 @@ type FolderRecheckResult =
 /** Re-checks independent workspaces one at a time and each local folder group once (with a fresh
  * paired-server read), while strictly preserving the caller's deepest-path-first removal order. */
 export async function removeWorkspacesForCleanup<TRef>(args: {
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
   store: RuntimeStore
   globalRules: () => WorkspaceCleanupRules
   removals: readonly CleanupRemovalTarget<TRef>[]

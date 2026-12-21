@@ -7,7 +7,7 @@ import {
 } from '../../filesystem/sidecar-snapshot-file'
 import { isWorktreeTrashPath } from './worktree-trash-rename'
 
-const RECORDS_FILE_NAME = 'orca-worktree-removals.json'
+const RECORDS_FILE_NAME = 'whale-worktree-removals.json'
 const RECORDS_VERSION = 1
 
 /** Accepted choices needed to resume this host's removal after a restart. */
@@ -16,7 +16,7 @@ export type WorktreeRemovalRecord = {
   repoId: string
   repoPath: string
   worktreePath: string
-  /** Unique sibling `.orca-trash-<uuid>` path already moved aside; retries delete only this path. */
+  /** Unique sibling `.whale-trash-<uuid>` path already moved aside; retries delete only this path. */
   trashPath?: string
   /** Short branch name the checkout had; empty when detached. */
   branch: string

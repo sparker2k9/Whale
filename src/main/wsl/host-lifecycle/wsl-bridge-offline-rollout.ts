@@ -9,7 +9,7 @@
  * never touches a distro (E9).
  */
 // COMPAT(desktop-core-owner): neither this rollout nor Stage 2 runs in backend-owner mode
-// (ORCA_DESKTOP_CORE_OWNER=backend): no process there runs the move orchestrator, so offline stays
+// (WHALE_DESKTOP_CORE_OWNER=backend): no process there runs the move orchestrator, so offline stays
 // off. Both must be handed over to the backend before that flip makes it the default.
 import { wslMoveAutoMovesBridgeProjects } from '../../../shared/wsl-move/wsl-move-rollout-stage'
 import { noteWslBridgeOffline, wslBridgeOffline } from './wsl-bridge-offline'

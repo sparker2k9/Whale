@@ -7,10 +7,10 @@ import { getErrorCode } from '../../git/worktrees/worktree-operation-options'
 import { getPathOps } from './worktree-removal-home-guard'
 import { readCheckoutMarkerState } from './worktree-removal-gitdir-identity'
 
-export const WORKTREE_TRASH_SIBLING_PREFIX = '.orca-trash-'
+export const WORKTREE_TRASH_SIBLING_PREFIX = '.whale-trash-'
 export const WORKTREE_TRASH_SIBLING_PATTERN =
-  /^\.orca-trash-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
-const WORKTREE_TRASH_ROLLBACK_MARKER = '-orca-restored-'
+  /^\.whale-trash-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+const WORKTREE_TRASH_ROLLBACK_MARKER = '-whale-restored-'
 
 export type WorktreeTrashRenameVerification = {
   expectedRoot?: string
@@ -118,7 +118,7 @@ export async function renameDirectoryToWorktreeTrash(
         return null
       }
     } catch (error) {
-      // A replacement slipped in right before rename; move it back or out of `.orca-trash-*` so sweep can never delete it.
+      // A replacement slipped in right before rename; move it back or out of `.whale-trash-*` so sweep can never delete it.
       const restored = await rename(hostTrash, hostSource).then(
         () => true,
         () => false

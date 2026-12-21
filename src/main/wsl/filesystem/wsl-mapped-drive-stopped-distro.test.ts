@@ -18,16 +18,16 @@ vi.mock('../discovery/wsl-background-distro-gate', async (importOriginal) => ({
   ...(await importOriginal<typeof DistroGate>()),
   readWslDistroRunningState: readState
 }))
-vi.mock('@orca/process-host', () => ({ runProcess }))
+vi.mock('@whale/process-host', () => ({ runProcess }))
 vi.mock('../discovery/wsl-installation', () => ({
   peekWslInstallation: () => 'present',
   readWslInstallation: async () => 'present',
   wslServiceRegistryReadable: () => true
 }))
-vi.mock('@orca/process-host/windows-system-binary', () => ({ windowsPowerShellPath: () => 'ps' }))
+vi.mock('@whale/process-host/windows-system-binary', () => ({ windowsPowerShellPath: () => 'ps' }))
 
 const platform = process.platform
-const SHARE = '\\\\wsl.localhost\\orca-qa-own'
+const SHARE = '\\\\wsl.localhost\\whale-qa-own'
 
 function classifierSays(stdout: string): void {
   runProcess.mockResolvedValue({ code: 0, timedOut: false, stdout })
@@ -57,13 +57,13 @@ afterEach(() => {
 describe('a project on a drive letter mapped to a stopped distro', () => {
   it('is gated like its \\\\wsl.localhost path', async () => {
     const gate = await import('./wsl-unc-access-gate')
-    expect(gate.wslDistroForPath('L:\\src\\app')).toBe('orca-qa-own')
+    expect(gate.wslDistroForPath('L:\\src\\app')).toBe('whale-qa-own')
     expect(gate.wslDistroForPath('D:\\src\\app')).toBeNull()
     expect(gate.wslDistroForPath('Q:\\src\\app')).toBeNull()
     await expect(gate.assertWslUncPathRunning('L:\\src\\app')).rejects.toBeInstanceOf(
       gate.WslDistroStoppedError
     )
-    expect(readState).toHaveBeenCalledWith('orca-qa-own', expect.anything())
+    expect(readState).toHaveBeenCalledWith('whale-qa-own', expect.anything())
   })
 
   it('is not refused once the drive is remapped away from WSL', async () => {
@@ -142,7 +142,7 @@ describe('a project on a drive letter mapped to a stopped distro', () => {
       await import('../../daemon/providers/wsl/daemon-wsl-passive-restore-hold')
     const restore = { wslPassiveRestore: true as const, sessionId: 's1', cwd: 'L:\\src\\app' }
     await expect(holdPassiveRestoreOfStoppedWslDistro(restore, undefined)).rejects.toThrow(
-      /orca-qa-own/
+      /whale-qa-own/
     )
     classifierSays('L||\\\\nas\\projects')
     vi.resetModules()
@@ -176,7 +176,7 @@ describe("restoring a project's terminal on the drive, as the window asks main",
         resolveStartupCwd,
         wslStartHold: passive
       })
-    ).rejects.toThrow(/orca-qa-own/)
+    ).rejects.toThrow(/whale-qa-own/)
     expect(resolveStartupCwd).not.toHaveBeenCalled()
   })
 
@@ -201,7 +201,7 @@ describe("restoring a project's terminal on the drive, as the window asks main",
     const { holdPassiveRestoreOfStoppedWslDistro } =
       await import('../../daemon/providers/wsl/daemon-wsl-passive-restore-hold')
     await expect(holdPassiveRestoreOfStoppedWslDistro(passive, undefined)).rejects.toThrow(
-      /orca-qa-own/
+      /whale-qa-own/
     )
   })
 })
@@ -225,7 +225,7 @@ describe('user acts and live shells on the drive', () => {
       await import('../../daemon/providers/wsl/daemon-wsl-passive-restore-hold')
     const restore = { wslPassiveRestore: true as const, sessionId: 's1', cwd: 'L:\\src\\app' }
     await expect(holdPassiveRestoreOfStoppedWslDistro(restore, undefined)).rejects.toThrow(
-      /orca-qa-own/
+      /whale-qa-own/
     )
     await expect(
       holdPassiveRestoreOfStoppedWslDistro({ ...restore, isNewSession: true }, undefined)
@@ -242,7 +242,7 @@ describe('user acts and live shells on the drive', () => {
       distro: undefined,
       isSessionLive: () => Promise<boolean>
     ) => Promise<void> = holdPassiveRestoreOfStoppedWslDistro
-    await expect(hold(restore, undefined, async () => true)).rejects.toThrow(/orca-qa-own/)
+    await expect(hold(restore, undefined, async () => true)).rejects.toThrow(/whale-qa-own/)
   })
 })
 
@@ -252,7 +252,7 @@ describe('classifying project drive letters at launch', () => {
     const { classifyProjectDriveLetters } = await import('./wsl-mapped-drive-verification')
     const lastKnown = await import('./wsl-mapped-drive-last-known')
     await classifyProjectDriveLetters(['M:\\src\\app'])
-    expect(lastKnown.wslMappedDriveDistroForPath('M:\\src\\app')).toBe('orca-qa-own')
+    expect(lastKnown.wslMappedDriveDistroForPath('M:\\src\\app')).toBe('whale-qa-own')
     expect(String(runProcess.mock.calls[0]?.[0].args.at(-1))).toContain('EnumNetworkDrives')
   })
 

@@ -34,7 +34,7 @@ it('prefetches the archive when a user distro is registered', async () => {
   const { materialize } = await prefetch(['Ubuntu'])
   expect(materialize).toHaveBeenCalledExactlyOnceWith(
     'linux-x64-glibc',
-    join(userDataPath, 'orcad-artifacts'),
+    join(userDataPath, 'whaled-artifacts'),
     {}
   )
 })
@@ -42,7 +42,7 @@ it('prefetches the archive when a user distro is registered', async () => {
 it('reads neither the registry nor the network when the archive is already cached', async () => {
   const cached = nodeRuntimeArchiveCachePath(
     'linux-x64-glibc',
-    join(userDataPath, 'orcad-artifacts')
+    join(userDataPath, 'whaled-artifacts')
   )
   mkdirSync(dirname(cached), { recursive: true })
   writeFileSync(cached, '')

@@ -133,7 +133,7 @@ describe('bot workspace cleanup hold deadlocks', () => {
     await hc.backfill({ wait: true, worktreeIds: [w], includeClosedUnlinked: true })
     expect(held(now)).toBe(true)
 
-    const [eDir, dDir] = ['e-', 'd-'].map((p) => mkdtempSync(join(tmpdir(), `orca-ul-${p}`)))
+    const [eDir, dDir] = ['e-', 'd-'].map((p) => mkdtempSync(join(tmpdir(), `whale-ul-${p}`)))
     dirs.push(eDir, dDir)
     writeFileSync(join(dDir, 'agent-session-domain.db'), '')
     const chk = checkPersistedChatDatabaseExists

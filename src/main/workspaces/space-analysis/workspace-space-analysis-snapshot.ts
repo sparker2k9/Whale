@@ -23,8 +23,8 @@ import {
   WORKSPACE_SPACE_SNAPSHOT_VERSION
 } from './workspace-space-snapshot-rows'
 
-const SNAPSHOT_FILE_NAME = 'orca-workspace-space-analysis.json'
-const HOST_OWNED_SNAPSHOT_FILE_NAME = 'orca-workspace-space-analysis-host.json'
+const SNAPSHOT_FILE_NAME = 'whale-workspace-space-analysis.json'
+const HOST_OWNED_SNAPSHOT_FILE_NAME = 'whale-workspace-space-analysis-host.json'
 const ALL_SNAPSHOT_FILE_NAMES = [SNAPSHOT_FILE_NAME, HOST_OWNED_SNAPSHOT_FILE_NAME] as const
 
 export type WorkspaceSpaceAnalysisSnapshotPruneTarget = WorkspaceSnapshotPruneTarget

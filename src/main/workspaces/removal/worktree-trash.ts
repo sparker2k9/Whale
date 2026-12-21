@@ -42,7 +42,7 @@ export type {
   WorktreeTrashSweepRootInput
 } from './worktree-trash-directory-chain'
 
-export const WORKTREE_TRASH_DIR_NAME = '.orca-worktree-trash'
+export const WORKTREE_TRASH_DIR_NAME = '.whale-worktree-trash'
 
 // Only names produced by the retired rename scheme qualify for legacy cleanup.
 const TRASH_ENTRY_PATTERN = /^wt-\d+-[0-9a-f]{8}$/
@@ -57,7 +57,7 @@ type LegacyTrashCandidate = {
   chain: readonly VerifiedDirectoryStep[]
 }
 
-/** Delete legacy `.orca-worktree-trash/wt-*` entries from older releases; during startup, sibling `.orca-trash-*` folders are deleted only by recovery when durably recorded. */
+/** Delete legacy `.whale-worktree-trash/wt-*` entries from older releases; during startup, sibling `.whale-trash-*` folders are deleted only by recovery when durably recorded. */
 export async function sweepStaleWorktreeTrash(
   workspaceRoots: readonly WorktreeTrashSweepRootInput[],
   options: SweepWorktreeTrashOptions = {}
@@ -257,7 +257,7 @@ async function collectLegacyTrashRoots(
   return { candidates: [...candidates.values()], pinnedIdentities }
 }
 
-/** Workspace roots and verified real nested repo containers of local git repos — every place Orca sweeps for legacy worktree trash. */
+/** Workspace roots and verified real nested repo containers of local git repos — every place Whale sweeps for legacy worktree trash. */
 export async function collectWorktreeTrashSweepRoots(
   repos: readonly Repo[],
   settings: Pick<GlobalSettings, 'workspaceDir' | 'nestWorkspaces'>,

@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { Bot } from '../../../shared/bot-types'
 import type { PRInfo } from '../../../shared/github/pull-requests/pull-request-types'
 import type { Repo } from '../../../shared/repository/repo-types'
-import { getDefaultPersistedState } from '../../../shared/orca-profiles/constants'
+import { getDefaultPersistedState } from '../../../shared/whale-profiles/constants'
 import type { RuntimeWorktreePsSummary } from '../../../shared/worktree/catalog/runtime-worktree-contracts'
 import { composeWorktreeHostIdentity } from '../../../shared/worktree/host-qualified-identity'
 import { canonicalWorktreeIdentity } from '../../../shared/worktree/identity'
@@ -31,7 +31,7 @@ import { BotItemsHost, type BotItemsHostDeps } from '../../bots/bot-items-runtim
 import type { BotItemsRemote } from '../../bots/bot-items-ops'
 import { partialRuntimeStore } from '../../runtime/construction/test-context/runtime-store-partial-fixture'
 import type { RuntimeStore } from '../../runtime/construction/runtime-store-contract'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { WorkspaceLifecycleQueue } from '../../runtime/workspaces/lifecycle/workspace-lifecycle-queue'
 import { workspaceLifecycleKey } from '../../runtime/workspaces/lifecycle/workspace-lifecycle-commands'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../shared/execution-host/execution-host'
@@ -85,7 +85,7 @@ function createRealGitRepoAndWorktree(options?: {
   commitFeature?: boolean
   pushToRemote?: boolean
 }): { repo: Repo; worktreePath: string; worktreeId: string } {
-  const root = makeTempDir('orca-bot-cleanup-')
+  const root = makeTempDir('whale-bot-cleanup-')
   const remotePath = join(root, 'remote.git')
   const repoPath = join(root, 'repo')
   const worktreePath = join(root, 'wt-bot')
@@ -385,7 +385,7 @@ describe('dedicated bot worktree qualification and human-only fast path', () => 
             worktrees: [makeSummary({ worktreeId, repoId: repo.id, path, branch })]
           }),
           getExistingOrchestrationDb: () => db
-        } as unknown as OrcaRuntimeService,
+        } as unknown as WhaleRuntimeService,
         globalRules: getDefaultWorkspaceCleanupRules(),
         now: NOW,
         readPairedFolderChildren: async () => ({ complete: true, children: [] })
@@ -487,7 +487,7 @@ describe('dedicated bot worktree qualification and human-only fast path', () => 
               )
             : {}
         }
-      } as unknown as OrcaRuntimeService
+      } as unknown as WhaleRuntimeService
       const [workspace] = await collectWorkspaceCleanupWorkspaces({
         store,
         runtime,
@@ -692,7 +692,7 @@ describe('dedicated bot worktree qualification and human-only fast path', () => 
         git(repo.path, ['worktree', 'remove', worktreePath])
         return {}
       }
-    } as unknown as OrcaRuntimeService
+    } as unknown as WhaleRuntimeService
     const [workspace] = await collectWorkspaceCleanupWorkspaces({
       runtime,
       store,
@@ -783,7 +783,7 @@ describe('dedicated bot worktree qualification and human-only fast path', () => 
   })
 
   it('suppresses empty scheduled run-history writes and PR backfills on human-only hosts under defaults', async () => {
-    const historyDir = makeTempDir('orca-cleanup-history-')
+    const historyDir = makeTempDir('whale-cleanup-history-')
     const repo: Repo = {
       id: 'repo-human',
       path: historyDir,
@@ -825,7 +825,7 @@ describe('dedicated bot worktree qualification and human-only fast path', () => 
         listHostPRCacheWorktrees: backfillSpy,
         getRepoPRForBranch: vi.fn(),
         notifyWorkspaceCleanupRunFinished: notifySpy
-      } as unknown as OrcaRuntimeService,
+      } as unknown as WhaleRuntimeService,
       store,
       historyDirectory: historyDir
     })

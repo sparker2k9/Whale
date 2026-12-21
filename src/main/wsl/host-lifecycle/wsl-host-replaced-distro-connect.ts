@@ -12,17 +12,17 @@ import {
 import { parsePairingCode } from '../../../shared/remote-runtime/pairing/pairing'
 import type { WslHostDeploymentRecord } from '../../../shared/remote-runtime/host-store/wsl-host-deployment-store'
 import {
-  OrcadManagedIdentityError,
-  OrcadManagedPairingRejectedError
-} from '../../managed-server/lifecycle/orcad-managed-tunnel-identity'
-import { OrcadManagedPairingRepairFailedError } from '../../managed-server/lifecycle/orcad-managed-pairing-repair-failure'
+  WhaledManagedIdentityError,
+  WhaledManagedPairingRejectedError
+} from '../../managed-server/lifecycle/whaled-managed-tunnel-identity'
+import { WhaledManagedPairingRepairFailedError } from '../../managed-server/lifecycle/whaled-managed-pairing-repair-failure'
 import { readWslDistroRegistrations } from '../discovery/wsl-distro-registry-id'
-import { WslHostAccountChangedError } from '../orcad/wsl-orcad-account-facts'
-import type { WslOrcadConnectIntent } from '../orcad/wsl-orcad-connection-status'
-import type { WslOrcadConnection } from '../orcad/wsl-orcad-connection-types'
+import { WslHostAccountChangedError } from '../whaled/wsl-whaled-account-facts'
+import type { WslWhaledConnectIntent } from '../whaled/wsl-whaled-connection-status'
+import type { WslWhaledConnection } from '../whaled/wsl-whaled-connection-types'
 import { connectAsPairedWslAccount, findPairedWslAccount } from './wsl-host-account-migration'
 import { saveWslHostConnection } from './wsl-host-connection-record'
-import { wslHostSshManagedRefusal } from './wsl-host-ssh-orcad-conflict'
+import { wslHostSshManagedRefusal } from './wsl-host-ssh-whaled-conflict'
 import type { WslHostConnector, WslHostServiceDependencies } from './wsl-host-connector-contract'
 
 /** The registry's GUID when it differs from the recorded one; unknown either way is no change. */
@@ -54,24 +54,24 @@ async function readRegisteredGuid(distro: string): Promise<string | null> {
 function refusedOldPairing(error: unknown): boolean {
   return (
     error instanceof WslHostAccountChangedError ||
-    error instanceof OrcadManagedIdentityError ||
-    error instanceof OrcadManagedPairingRejectedError ||
-    error instanceof OrcadManagedPairingRepairFailedError
+    error instanceof WhaledManagedIdentityError ||
+    error instanceof WhaledManagedPairingRejectedError ||
+    error instanceof WhaledManagedPairingRepairFailedError
   )
 }
 
 export async function connectReplacedWslDistro(
   port: {
     deps: Pick<WslHostServiceDependencies, 'userDataPath' | 'pairingChanged'>
-    connector: Pick<WslHostConnector, 'get' | 'forgetPairingFailures' | 'readOrcadPublicKey'>
+    connector: Pick<WslHostConnector, 'get' | 'forgetPairingFailures' | 'readWhaledPublicKey'>
   },
   record: WslHostDeploymentRecord,
   replacedGuid: string,
-  connect: (signal?: AbortSignal, more?: WslOrcadConnectIntent) => Promise<WslOrcadConnection>
+  connect: (signal?: AbortSignal, more?: WslWhaledConnectIntent) => Promise<WslWhaledConnection>
 ): Promise<void> {
   const { environmentId } = record
   const userDataPath = port.deps.userDataPath()
-  const verified = (signal?: AbortSignal, more: WslOrcadConnectIntent = {}) =>
+  const verified = (signal?: AbortSignal, more: WslWhaledConnectIntent = {}) =>
     connect(signal, { ...more, requireVerifiedIdentity: true })
   try {
     await verified()
@@ -80,14 +80,14 @@ export async function connectReplacedWslDistro(
       throw error
     }
     const mismatch =
-      error instanceof WslHostAccountChangedError || error instanceof OrcadManagedIdentityError
+      error instanceof WslHostAccountChangedError || error instanceof WhaledManagedIdentityError
     const found =
       mismatch && !record.linuxUser ? await findPairedWslAccount(userDataPath, record) : null
-    // As an Add would: a server another Orca reaches over SSH is never taken over as a WSL host.
+    // As an Add would: a server another Whale reaches over SSH is never taken over as a WSL host.
     const sharing = found
       ? null
       : await wslHostSshManagedRefusal(record.distro, userDataPath, (distro) =>
-          port.connector.readOrcadPublicKey(distro)
+          port.connector.readWhaledPublicKey(distro)
         )
     if (sharing) {
       throw new Error(sharing.message)
@@ -104,7 +104,7 @@ export async function connectReplacedWslDistro(
   const saved = await findWslHostDeployment(userDataPath, environmentId)
   if (!key || saved?.pairingPublicKeyB64 !== key) {
     throw new Error(
-      `Orca connected to ${record.distro} but couldn't save its pairing, so nothing was changed. ` +
+      `Whale connected to ${record.distro} but couldn't save its pairing, so nothing was changed. ` +
         'Try again.'
     )
   }

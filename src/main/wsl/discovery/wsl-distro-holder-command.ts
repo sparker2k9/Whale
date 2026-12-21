@@ -1,18 +1,18 @@
 import {
-  ORCAD_WSL_HOLDER_BLOCKED_FILENAME,
-  ORCAD_WSL_HOLDER_RELEASE_FILENAME
-} from '../../../shared/remote-runtime/orcad-lifecycle/orcad-idle-exit'
+  WHALED_WSL_HOLDER_BLOCKED_FILENAME,
+  WHALED_WSL_HOLDER_RELEASE_FILENAME
+} from '../../../shared/remote-runtime/whaled-lifecycle/whaled-idle-exit'
 import { buildWslExecArgs } from '../../../shared/shell/wsl/wsl-login-shell-command'
-import { spawnDetachedWithoutInheritance } from '@orca/process-host/isolated-detached-spawn'
+import { spawnDetachedWithoutInheritance } from '@whale/process-host/isolated-detached-spawn'
 import { resolveWslInteropSpawnCwd } from '../execution/wsl-interop-spawn-directory'
 import { resolveWslExecutablePath } from '../execution/wsl-executable-path'
-import { pinnedWslHostLinuxUser } from '../orcad/wsl-orcad-host-user'
+import { pinnedWslHostLinuxUser } from '../whaled/wsl-whaled-host-user'
 import type { WslDistroHolderChild } from './wsl-distro-holder-types'
 
 /** `$0` of the holder's shell; the token that identifies our holder in a process command line. */
-export const WSL_DISTRO_HOLDER_MARKER = 'orca-wsl-distro-holder'
+export const WSL_DISTRO_HOLDER_MARKER = 'whale-wsl-distro-holder'
 
-/** How often the holder looks for orcad's release request; also the floor on how soon it ends. */
+/** How often the holder looks for whaled's release request; also the floor on how soon it ends. */
 export const WSL_DISTRO_HOLDER_POLL_SECONDS = 15
 
 /**
@@ -31,16 +31,16 @@ const LOGIN_SHELL_NAMES = ['bash', 'zsh', 'sh', 'dash', 'ksh', 'mksh', 'ash', 'f
 export const WSL_DISTRO_HOLDER_BLOCKED_NAMES_MAX = 5
 
 // Why short sleeps: busybox `sleep` (Alpine) rejects `infinity`. Why `rm` without -f: it claims the
-// request atomically, so an orcad that starts and clears it first keeps the holder (and the distro).
-// `~/.orca` is the WSL host's data root (orcad-remote-context); without HOME the path never exists.
+// request atomically, so an whaled that starts and clears it first keeps the holder (and the distro).
+// `~/.whale` is the WSL host's data root (whaled-remote-context); without HOME the path never exists.
 export function buildWslDistroHolderScript(
   pollSeconds = WSL_DISTRO_HOLDER_POLL_SECONDS,
   procRoot = '/proc'
 ): string {
   const ignored = WSL_DISTRO_HOLDER_IGNORED_PROCESS_NAMES.map((name) => `'${name}'`).join('|')
   return [
-    `f="$HOME/.orca/${ORCAD_WSL_HOLDER_RELEASE_FILENAME}"; b="$HOME/.orca/${ORCAD_WSL_HOLDER_BLOCKED_FILENAME}"; me=$(id -u)`,
-    // A new holder means a client wants the distro: an older orcad's request no longer stands.
+    `f="$HOME/.whale/${WHALED_WSL_HOLDER_RELEASE_FILENAME}"; b="$HOME/.whale/${WHALED_WSL_HOLDER_BLOCKED_FILENAME}"; me=$(id -u)`,
+    // A new holder means a client wants the distro: an older whaled's request no longer stands.
     // Also any note half-written by a holder killed mid-write.
     'rm -f "$f" "$b" "$b".*',
     // Fails toward holding: any live process of this user outside the holder itself counts, so a
@@ -87,7 +87,7 @@ export function buildWslDistroHolderScript(
 }
 
 /** `wsl.exe` argv for a holder. WSL keeps a distro up while a Windows-side client or anything started
- * through one still runs (orcad, its terminals); the holder covers the gaps when nothing does. */
+ * through one still runs (whaled, its terminals); the holder covers the gaps when nothing does. */
 export function buildWslDistroHolderArgs(distro: string, user?: string): string[] {
   return buildWslExecArgs(
     distro,
@@ -117,9 +117,9 @@ export function isWslDistroHolderForUser(commandLine: string, user: string | und
 
 /** Spawns a holder for `distro`; the production `spawnHolder`. */
 export function spawnDetachedHolder(distro: string): WslDistroHolderChild {
-  // Detached and broken away from Orca's jobs where they allow it, so a holder outlives a crash of
-  // Orca even inside a kill-on-close job (an OpenSSH session's); taskkill /T still reaches it.
-  // Inheriting none of Orca's handles keeps a launcher's pipe or a DevTools socket from outliving Orca.
+  // Detached and broken away from Whale's jobs where they allow it, so a holder outlives a crash of
+  // Whale even inside a kill-on-close job (an OpenSSH session's); taskkill /T still reaches it.
+  // Inheriting none of Whale's handles keeps a launcher's pipe or a DevTools socket from outliving Whale.
   return spawnDetachedWithoutInheritance({
     program: resolveWslExecutablePath(),
     // As the host's pinned account: it watches that account's release file and processes.

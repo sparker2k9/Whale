@@ -1,14 +1,14 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import type { PairingOffer } from '../../../shared/remote-runtime/pairing/mobile-relay-pairing-offer'
 import type { WslHostDeploymentRecord } from '../../../shared/remote-runtime/host-store/wsl-host-deployment-store'
-import { WslHostAccountChangedError } from '../orcad/wsl-orcad-account-facts'
-import { pinnedWslHostLinuxUser, pinWslHostLinuxUsers } from '../orcad/wsl-orcad-host-user'
-import { recoverWslOrcad } from '../orcad/wsl-orcad-liveness-recovery'
-import { WslOrcadReconnectBackoff } from '../orcad/wsl-orcad-reconnect-backoff'
-import type { WslOrcadConnectionStatus } from '../orcad/wsl-orcad-connection-status'
-import { UNVERIFIABLE_ORCAD_TERMINAL_CENSUS } from '../../../shared/remote-runtime/orcad-lifecycle/orcad-terminal-census'
+import { WslHostAccountChangedError } from '../whaled/wsl-whaled-account-facts'
+import { pinnedWslHostLinuxUser, pinWslHostLinuxUsers } from '../whaled/wsl-whaled-host-user'
+import { recoverWslWhaled } from '../whaled/wsl-whaled-liveness-recovery'
+import { WslWhaledReconnectBackoff } from '../whaled/wsl-whaled-reconnect-backoff'
+import type { WslWhaledConnectionStatus } from '../whaled/wsl-whaled-connection-status'
+import { UNVERIFIABLE_WHALED_TERMINAL_CENSUS } from '../../../shared/remote-runtime/whaled-lifecycle/whaled-terminal-census'
 import { retryableConnectFailure } from './wsl-host-connect-failure'
-import { OrcadManagedIdentityError } from '../../managed-server/lifecycle/orcad-managed-tunnel-identity'
+import { WhaledManagedIdentityError } from '../../managed-server/lifecycle/whaled-managed-tunnel-identity'
 import {
   accountHoldingKey,
   connectAsPairedWslAccount,
@@ -37,12 +37,12 @@ const record: WslHostDeploymentRecord = {
 describe('a WSL host whose default account no longer serves its pairing', () => {
   it('is final for runtime calls and liveness, which shows it instead of reconnecting', async () => {
     expect(retryableConnectFailure('Ubuntu-24.04', changed)).toBe(changed)
-    const published: WslOrcadConnectionStatus[] = []
+    const published: WslWhaledConnectionStatus[] = []
     let attempts = 0
-    await recoverWslOrcad(
+    await recoverWslWhaled(
       {
         distro: 'Ubuntu-24.04',
-        backoff: new WslOrcadReconnectBackoff(() => 0),
+        backoff: new WslWhaledReconnectBackoff(() => 0),
         now: () => 0,
         current: () => true,
         wait: async () => {},
@@ -51,11 +51,11 @@ describe('a WSL host whose default account no longer serves its pairing', () => 
           attempts += 1
           throw changed
         },
-        collectCensus: async () => UNVERIFIABLE_ORCAD_TERMINAL_CENSUS,
+        collectCensus: async () => UNVERIFIABLE_WHALED_TERMINAL_CENSUS,
         arm: async () => {},
         readRunning: async () => ({ status: 'confirmed', distros: ['Ubuntu-24.04'] })
       },
-      'orcad-exited'
+      'whaled-exited'
     )
     expect(attempts).toBe(1)
     expect(published.at(-1)).toMatchObject({ state: 'failed', reason: changed.message })
@@ -64,10 +64,10 @@ describe('a WSL host whose default account no longer serves its pairing', () => 
   it('keeps backing off on a guessed foreign answer but stops on a sealed one', async () => {
     const run = async (error: Error): Promise<number> => {
       let attempts = 0
-      await recoverWslOrcad(
+      await recoverWslWhaled(
         {
           distro: 'Ubuntu-24.04',
-          backoff: new WslOrcadReconnectBackoff(() => 0),
+          backoff: new WslWhaledReconnectBackoff(() => 0),
           now: () => 0,
           current: () => true,
           wait: async () => {},
@@ -76,19 +76,19 @@ describe('a WSL host whose default account no longer serves its pairing', () => 
             attempts += 1
             throw error
           },
-          collectCensus: async () => UNVERIFIABLE_ORCAD_TERMINAL_CENSUS,
+          collectCensus: async () => UNVERIFIABLE_WHALED_TERMINAL_CENSUS,
           arm: async () => {},
           readRunning: async () => ({ status: 'confirmed', distros: ['Ubuntu-24.04'] })
         },
-        'orcad-exited'
+        'whaled-exited'
       )
       return attempts
     }
     // A bridge port briefly answered by something else during a restart: not proof.
     expect(
-      await run(OrcadManagedIdentityError.foreignPort(6800, 'status.get failed'))
+      await run(WhaledManagedIdentityError.foreignPort(6800, 'status.get failed'))
     ).toBeGreaterThan(1)
-    expect(await run(OrcadManagedIdentityError.foreignPort(6800, 'closed 4003', true))).toBe(1)
+    expect(await run(WhaledManagedIdentityError.foreignPort(6800, 'closed 4003', true))).toBe(1)
   })
 })
 
@@ -100,7 +100,7 @@ describe('pinning the account behind an unpinned host', () => {
     expect(() => execFileSync('sh', ['-n', '-c', WSL_ACCOUNT_KEYS_COMMAND])).not.toThrow()
   })
 
-  it('pins only the one account whose orcad holds the paired key', () => {
+  it('pins only the one account whose whaled holds the paired key', () => {
     const keys = 'root AAAA\nqauser BBBB\n'
     expect(accountHoldingKey(keys, 'AAAA')).toBe('root')
     expect(accountHoldingKey(keys, 'CCCC')).toBeNull()

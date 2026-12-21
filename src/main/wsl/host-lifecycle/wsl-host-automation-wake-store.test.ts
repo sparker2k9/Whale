@@ -41,7 +41,7 @@ describe('WSL host automation wake store', () => {
   })
 
   it('keeps every learned wake time when a save fails partway', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-wsl-wake-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-wsl-wake-'))
     dirs.push(dir)
     const previous: Record<string, WslHostAutomationDue> = {
       'env-one': {

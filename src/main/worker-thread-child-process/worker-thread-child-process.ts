@@ -1,4 +1,4 @@
-import { assertWslNotLatchedAbsent } from '@orca/process-host/wsl-not-installed-latch'
+import { assertWslNotLatchedAbsent } from '@whale/process-host/wsl-not-installed-latch'
 import { LazyWorkerThreadHost } from '../worker-threads/lazy-worker-thread-host'
 import type { WorkerThreadFactory } from '../worker-threads/worker-thread-transport'
 import { createChildProcessWorker } from './child-process-worker-factory'
@@ -24,7 +24,7 @@ export { isWorkerChildStdinWriteError, WorkerThreadChildProcess }
 export const IDLE_TEARDOWN_MS = 45_000
 
 /** Error code for a child whose worker died: its pipes closed with the worker, but no close event will arrive. */
-export const WORKER_CHILD_ABANDONED_CODE = 'ERR_ORCA_WORKER_CHILD_ABANDONED'
+export const WORKER_CHILD_ABANDONED_CODE = 'ERR_WHALE_WORKER_CHILD_ABANDONED'
 
 export function isAbandonedWorkerChildError(error: unknown): boolean {
   return typeof error === 'object' && error !== null && 'code' in error
@@ -122,7 +122,7 @@ export class WorkerThreadChildProcessHost {
         id,
         error: {
           message: 'Child process worker is unavailable',
-          code: 'ERR_ORCA_WORKER_UNAVAILABLE'
+          code: 'ERR_WHALE_WORKER_UNAVAILABLE'
         }
       })
     )
@@ -299,7 +299,7 @@ export class WorkerThreadChildProcessHost {
 let sharedHost: WorkerThreadChildProcessHost | null = null
 const shared = (): WorkerThreadChildProcessHost =>
   (sharedHost ??= new WorkerThreadChildProcessHost())
-export const workerDisabled = (): boolean => process.env.ORCA_CHILD_PROCESS_WORKER_DISABLED === '1'
+export const workerDisabled = (): boolean => process.env.WHALE_CHILD_PROCESS_WORKER_DISABLED === '1'
 
 export function spawnProcessOnWorkerThread(
   spec: WorkerThreadChildSpec,

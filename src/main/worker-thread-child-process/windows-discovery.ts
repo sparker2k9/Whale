@@ -1,4 +1,4 @@
-import type { runProcess } from '@orca/process-host'
+import type { runProcess } from '@whale/process-host'
 import type { WorkerThreadChildProcess } from './worker-thread-child-stdin'
 import type {
   WorkerThreadChildSpec,

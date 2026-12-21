@@ -53,7 +53,7 @@ function makeStore(
     getSettings: () => ({
       workspaceDir: workspaces,
       nestWorkspaces: opts.nest ?? true,
-      deleteOrcaChatsWithWorkspace: true,
+      deleteWhaleChatsWithWorkspace: true,
       deleteAgentTranscriptsWithWorkspace: true,
       telemetry: {
         installId: 'test-install',
@@ -96,13 +96,13 @@ describe('chat_history_cleanup_run telemetry', () => {
     const base = {
       trigger: 'hourly',
       outcome: 'completed',
-      orca_chats_on: true,
+      whale_chats_on: true,
       transcripts_on: true,
       nested_parents_bucket: '1_10',
-      orca_chats_deleted_bucket: '0',
-      orca_chats_bytes_bucket: '0',
-      orca_chats_kept_bucket: '0',
-      orca_chats_failed_bucket: '0',
+      whale_chats_deleted_bucket: '0',
+      whale_chats_bytes_bucket: '0',
+      whale_chats_kept_bucket: '0',
+      whale_chats_failed_bucket: '0',
       claude_deleted_bucket: '1_10',
       claude_bytes_bucket: 'lt_10mb',
       claude_kept_bucket: '0',
@@ -127,10 +127,10 @@ describe('chat_history_cleanup_run telemetry', () => {
   })
 
   it('reports per-agent buckets, other_agents in gone folders, out_of_scope and top_kept_reason on completed run', async () => {
-    for (const envVar of ['CI', 'GITHUB_ACTIONS', 'DO_NOT_TRACK', 'ORCA_TELEMETRY_DISABLED']) {
+    for (const envVar of ['CI', 'GITHUB_ACTIONS', 'DO_NOT_TRACK', 'WHALE_TELEMETRY_DISABLED']) {
       vi.stubEnv(envVar, '')
     }
-    const root = makeTempDir('orca-telemetry-completed-')
+    const root = makeTempDir('whale-telemetry-completed-')
     const repoPath = join(root, 'repos', 'app')
     const workspaces = join(root, 'workspaces')
     const goneWs = join(workspaces, 'app', 'gone-ws')
@@ -142,7 +142,7 @@ describe('chat_history_cleanup_run telemetry', () => {
       store: makeStore(repoPath, workspaces, { liveWs }),
       now: NOW,
       isEnabled: () => true,
-      isOrcaChatsEnabled: () => true,
+      isWhaleChatsEnabled: () => true,
       listNativeChats: () => [
         makeNativeChat('nc-del', `r1::${goneWs}`),
         makeNativeChat('nc-folder', `r1::${goneWs}`, 'folder'),
@@ -220,7 +220,7 @@ describe('chat_history_cleanup_run telemetry', () => {
     reportChatHistoryCleanupRun({
       trigger: 'run-now',
       outcome: parts.telemetry!.outcome,
-      orcaChatsOn: true,
+      whaleChatsOn: true,
       transcriptsOn: true,
       telemetry: parts.telemetry,
       elapsedMs: 120
@@ -233,13 +233,13 @@ describe('chat_history_cleanup_run telemetry', () => {
     expect(payload).toEqual({
       trigger: 'run-now',
       outcome: 'completed',
-      orca_chats_on: true,
+      whale_chats_on: true,
       transcripts_on: true,
       nested_parents_bucket: '1_10',
-      orca_chats_deleted_bucket: '1_10',
-      orca_chats_bytes_bucket: '0',
-      orca_chats_kept_bucket: '1_10',
-      orca_chats_failed_bucket: '0',
+      whale_chats_deleted_bucket: '1_10',
+      whale_chats_bytes_bucket: '0',
+      whale_chats_kept_bucket: '1_10',
+      whale_chats_failed_bucket: '0',
       claude_deleted_bucket: '1_10',
       claude_bytes_bucket: 'lt_10mb',
       claude_kept_bucket: '1_10',
@@ -259,7 +259,7 @@ describe('chat_history_cleanup_run telemetry', () => {
   })
 
   it('reports skipped_no_nested_parents for flat layout', async () => {
-    const root = makeTempDir('orca-telemetry-skips-')
+    const root = makeTempDir('whale-telemetry-skips-')
     const repoPath = join(root, 'repos', 'app')
     const workspaces = join(root, 'workspaces')
     mkdirSync(repoPath, { recursive: true })
@@ -278,7 +278,7 @@ describe('chat_history_cleanup_run telemetry', () => {
   })
 
   it('reports skipped_catalog_incomplete for symlink loops', async (ctx) => {
-    const root = makeTempDir('orca-telemetry-skips-')
+    const root = makeTempDir('whale-telemetry-skips-')
     const workspaces = join(root, 'workspaces')
     mkdirSync(workspaces, { recursive: true })
     const loopA = join(root, 'loop-a')
@@ -312,10 +312,10 @@ describe('chat_history_cleanup_run telemetry', () => {
   })
 
   it('reports budget_resumed and skips other-agent folder probes when telemetry is off or paused on budget', async () => {
-    for (const envVar of ['CI', 'GITHUB_ACTIONS', 'DO_NOT_TRACK', 'ORCA_TELEMETRY_DISABLED']) {
+    for (const envVar of ['CI', 'GITHUB_ACTIONS', 'DO_NOT_TRACK', 'WHALE_TELEMETRY_DISABLED']) {
       vi.stubEnv(envVar, '')
     }
-    const root = makeTempDir('orca-telemetry-budget-')
+    const root = makeTempDir('whale-telemetry-budget-')
     const repoPath = join(root, 'repos', 'app')
     const workspaces = join(root, 'workspaces')
     mkdirSync(repoPath, { recursive: true })
@@ -382,7 +382,7 @@ describe('chat_history_cleanup_run telemetry', () => {
     vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout', 'performance'] })
     const store = partialRuntimeStore({
       getSettings: () => ({
-        deleteOrcaChatsWithWorkspace: true,
+        deleteWhaleChatsWithWorkspace: true,
         deleteAgentTranscriptsWithWorkspace: true
       })
     })
@@ -418,14 +418,14 @@ describe('chat_history_cleanup_run telemetry', () => {
 
     hung.resolve({
       transcripts: { deleted: 0, failed: 0, freedBytes: 0 },
-      orcaChats: { deleted: 0, failed: 0, freedBytes: 0 }
+      whaleChats: { deleted: 0, failed: 0, freedBytes: 0 }
     })
     abort.abort()
   })
 
   it('reports noWriterLocks instead of openInCodex when Codex homes lack thread-writer-locks', async () => {
-    const root = makeTempDir('orca-telemetry-nolocks-')
-    vi.stubEnv('ORCA_USER_DATA_PATH', join(root, 'user-data'))
+    const root = makeTempDir('whale-telemetry-nolocks-')
+    vi.stubEnv('WHALE_USER_DATA_PATH', join(root, 'user-data'))
     const homeWithoutLocks = join(root, 'codex-old')
     const homeWithLocks = join(root, 'codex-new')
     const id = '00000001-0000-4000-8000-000000000001'

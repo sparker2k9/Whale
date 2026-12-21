@@ -14,7 +14,7 @@ import {
   sweepDeletedWorkspaceChatHistory
 } from './deleted-workspace-chat-history'
 import { forgetHostNativeChats } from './deleted-workspace-native-chats'
-import { OldOrcaChats } from './old-orca-chats'
+import { OldWhaleChats } from './old-whale-chats'
 
 const host = vi.hoisted(() => ({
   deps: {
@@ -44,7 +44,7 @@ vi.mock('../../../native-chat/agent-session-wire/host/structured-agent-session-r
 
 vi.mock('../../../codex/history/cleanup/codex-archived-rollout-discovery', () => ({
   createHostChatHistorySessionLister: () => async () => {
-    throw new Error('A selected Orca chat sweep must never list transcripts')
+    throw new Error('A selected Whale chat sweep must never list transcripts')
   }
 }))
 
@@ -57,7 +57,7 @@ afterEach(() => {
 })
 
 function selectedChatsFixture() {
-  root = mkdtempSync(join(tmpdir(), 'orca-selected-chats-'))
+  root = mkdtempSync(join(tmpdir(), 'whale-selected-chats-'))
   const workspaceDir = join(root, 'workspaces')
   const repo = { id: 'demo', path: join(root, 'demo'), kind: 'git' }
   const parent = join(workspaceDir, 'demo')
@@ -72,7 +72,7 @@ function selectedChatsFixture() {
     getSettings: () => ({
       workspaceDir,
       nestWorkspaces: true,
-      deleteOrcaChatsWithWorkspace: true,
+      deleteWhaleChatsWithWorkspace: true,
       deleteAgentTranscriptsWithWorkspace: true
     })
   } as unknown as RuntimeStore
@@ -102,7 +102,7 @@ it('deletes only previewed chats whose workspace is gone, and refuses an unprova
   const ids = new Set(['gone-b', 'live'])
   const committed: string[] = []
   const options = {
-    orcaChatDeletion: {
+    whaleChatDeletion: {
       started: () => {},
       settled: (id: string, deleted: boolean | null) => {
         if (deleted) {
@@ -112,7 +112,7 @@ it('deletes only previewed chats whose workspace is gone, and refuses an unprova
     }
   }
   const result = await deleteChatHistoryOfDeletedWorkspaces(store, signal, ids, options)
-  expect(result.orcaChats.deleted).toBe(1)
+  expect(result.whaleChats.deleted).toBe(1)
   expect(committed).toEqual(['gone-b'])
   breakListing()
   const unchecked = await deleteChatHistoryOfDeletedWorkspaces(store, signal, ids, options)
@@ -133,7 +133,7 @@ it('reports uncertainty when the journal writer stops after accepting a delete',
   })
   const schedule = new ChatHistorySweepSchedule(store, signal)
   await expect(
-    schedule.deleteOrcaChats(picked, Date.now() + 600_000, async () => {})
+    schedule.deleteWhaleChats(picked, Date.now() + 600_000, async () => {})
   ).resolves.toEqual({
     status: 'reply-unknown'
   })
@@ -147,14 +147,14 @@ it('stops between native chat folders when their sweep budget is spent', async (
     new Set(['gone-a', 'gone-b']),
     { budgetEndsAt: 0 }
   )
-  expect(result.orcaChats.deleted).toBe(1)
+  expect(result.whaleChats.deleted).toBe(1)
 })
 
 it('rejects a preview after its expiresAt deadline passes', async () => {
   const { store, signal } = selectedChatsFixture()
   const readSettings = store.getSettings
-  store.getSettings = () => ({ ...readSettings(), deleteOrcaChatsWithWorkspace: false })
-  const oldChats = new OldOrcaChats(store, signal, new ChatHistorySweepSchedule(store, signal))
+  store.getSettings = () => ({ ...readSettings(), deleteWhaleChatsWithWorkspace: false })
+  const oldChats = new OldWhaleChats(store, signal, new ChatHistorySweepSchedule(store, signal))
   const preview = await oldChats.preview()
   expect(preview).not.toBeNull()
   vi.spyOn(Date, 'now').mockReturnValue(preview!.expiresAt)
@@ -199,7 +199,7 @@ it('drops a swept chat from the status readers, so its usage-limit stop goes too
 })
 
 it('sweeps deleted-bot native chats and transcripts while keeping live bots, kept folders, recent chats, and user folders', async () => {
-  root = mkdtempSync(join(tmpdir(), 'orca-deleted-bot-chats-'))
+  root = mkdtempSync(join(tmpdir(), 'whale-deleted-bot-chats-'))
   const botsRoot = join(root, 'bots')
   const [deletedBotHome, liveBotHome, pendingBotHome, keptFolderBotHome] = [
     'deleted-bot',
@@ -276,12 +276,12 @@ it('sweeps deleted-bot native chats and transcripts while keeping live bots, kep
     },
     deleteSessions: collect(deletedTranscripts, (target) => target.filePath),
     isEnabled: () => true,
-    isOrcaChatsEnabled: () => true
+    isWhaleChatsEnabled: () => true
   })
 
   expect([
     scopePathsSeen.includes(botsRoot),
-    swept.orcaChats.deleted,
+    swept.whaleChats.deleted,
     swept.transcripts.deleted
   ]).toEqual([true, 1, 1])
   expect(forgotten).toEqual(['deleted-bot-old'])

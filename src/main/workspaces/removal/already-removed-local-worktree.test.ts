@@ -45,7 +45,7 @@ async function git(args: string[], cwd: string): Promise<string> {
 
 beforeEach(async () => {
   calls = []
-  scratchDir = await realpath(await mkdtemp(join(tmpdir(), 'orca-already-removed-')))
+  scratchDir = await realpath(await mkdtemp(join(tmpdir(), 'whale-already-removed-')))
   repoPath = join(scratchDir, 'repo')
   worktreePath = join(scratchDir, 'feature')
   await mkdir(repoPath)

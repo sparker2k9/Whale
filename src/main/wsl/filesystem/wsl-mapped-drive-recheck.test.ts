@@ -20,7 +20,7 @@ vi.mock('../discovery/wsl-background-distro-gate', async (importOriginal) => ({
   ...(await importOriginal<typeof DistroGate>()),
   readWslDistroRunningState: readState
 }))
-vi.mock('@orca/process-host', () => ({ runProcess }))
+vi.mock('@whale/process-host', () => ({ runProcess }))
 const wsl = vi.hoisted((): WslSetup => ({
   installation: 'present',
   distros: ['Ubuntu'],
@@ -33,7 +33,7 @@ vi.mock('../discovery/wsl-installation', () => ({
   wslServiceRegistryReadable: () => wsl.registryReadable
 }))
 vi.mock('../discovery/distro-catalog', () => ({ getCachedWslDistros: () => wsl.distros }))
-vi.mock('@orca/process-host/windows-system-binary', () => ({ windowsPowerShellPath: () => 'ps' }))
+vi.mock('@whale/process-host/windows-system-binary', () => ({ windowsPowerShellPath: () => 'ps' }))
 
 const { classifierSays } = installMappedDriveClassifierHarness({
   readState,
@@ -46,7 +46,7 @@ describe('mid-session rechecks', () => {
     classifierSays(`D||${SHARE}`)
     const gate = await import('./wsl-unc-access-gate')
     expect(gate.wslDistroForPath('D:\\src\\app')).toBeNull()
-    await vi.waitFor(() => expect(gate.wslDistroForPath('D:\\src\\app')).toBe('orca-qa-own'))
+    await vi.waitFor(() => expect(gate.wslDistroForPath('D:\\src\\app')).toBe('whale-qa-own'))
     expect(runProcess).toHaveBeenCalledTimes(1)
   })
 
@@ -60,7 +60,7 @@ describe('mid-session rechecks', () => {
     // Once WSL is known, a later recheck runs: only for the letter it was asked about.
     wsl.installation = 'present'
     gate.wslDistroForPath('E:\\src\\app')
-    await vi.waitFor(() => expect(gate.wslDistroForPath('E:\\src\\app')).toBe('orca-qa-own'))
+    await vi.waitFor(() => expect(gate.wslDistroForPath('E:\\src\\app')).toBe('whale-qa-own'))
     expect(runProcess.mock.calls.map(([request]) => String(request.args.at(-1)))).not.toEqual(
       expect.arrayContaining([expect.stringContaining("'D'")])
     )
@@ -72,10 +72,10 @@ describe('mid-session rechecks', () => {
     lastKnown.seedWslMappedDriveAnswers([{ letter: 'D', share: null, at: 1, lookup: 'read' }])
     classifierSays(`D||${SHARE}`)
     const startup = await import('./wsl-mapped-drive-startup')
-    await startup.loadWslMappedDriveStartup('/nonexistent/orca-user-data')
+    await startup.loadWslMappedDriveStartup('/nonexistent/whale-user-data')
     const gate = await import('./wsl-unc-access-gate')
     expect(gate.wslDistroForPath('D:\\src\\app')).toBeNull()
-    await vi.waitFor(() => expect(gate.wslDistroForPath('D:\\src\\app')).toBe('orca-qa-own'))
+    await vi.waitFor(() => expect(gate.wslDistroForPath('D:\\src\\app')).toBe('whale-qa-own'))
   })
 
   it('holds a restored shell against the distro a drive was remapped into', async () => {

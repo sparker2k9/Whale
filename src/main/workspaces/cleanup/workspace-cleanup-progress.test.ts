@@ -10,7 +10,7 @@ import type { Worktree } from '../../../shared/worktree/types'
 import { createWorkspaceCleanupRepoRefs } from '../../ipc/workspace-cleanup/workspace-cleanup-merge-evidence'
 import { partialRuntimeStore } from '../../runtime/construction/test-context/runtime-store-partial-fixture'
 import { fixture } from '../../persistence/loading-store/profile-writing/profile-state-delayed-authority-fixture'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { WorkspaceLifecycleQueue } from '../../runtime/workspaces/lifecycle/workspace-lifecycle-queue'
 import { WorkspaceCleanupProgress } from './workspace-cleanup-progress'
 import { deferStartupRun } from './workspace-cleanup-run-schedule'
@@ -30,8 +30,8 @@ let progressFile: string
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date', 'performance'], now: T0 })
-  root = realpathSync(mkdtempSync(join(tmpdir(), 'orca-cleanup-progress-')))
-  progressFile = join(root, 'orca-workspace-cleanup-progress.json')
+  root = realpathSync(mkdtempSync(join(tmpdir(), 'whale-cleanup-progress-')))
+  progressFile = join(root, 'whale-workspace-cleanup-progress.json')
 })
 
 afterEach(() => {
@@ -152,7 +152,7 @@ it('durably saves the new rules before deleting only the confirmed workspace', a
         return {}
       },
       notifyWorkspaceCleanupRunFinished: () => {}
-    } as unknown as OrcaRuntimeService,
+    } as unknown as WhaleRuntimeService,
     store,
     historyDirectory: root
   })
@@ -351,7 +351,7 @@ it('never removes a dirty workspace that a saved answer calls clean', async () =
         listTerminals: async () => ({ terminals: [], truncated: false }),
         getLocalProvider: () => ({ listProcesses: async () => [] }),
         notifyWorkspaceCleanupRunFinished: () => {}
-      } as unknown as OrcaRuntimeService,
+      } as unknown as WhaleRuntimeService,
       store: partialRuntimeStore({
         getRepos: () => [repo],
         getSettings: () => ({

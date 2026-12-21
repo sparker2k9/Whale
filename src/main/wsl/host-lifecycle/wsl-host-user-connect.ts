@@ -13,9 +13,9 @@ import { connectAsPairedWslAccount, findPairedWslAccount } from './wsl-host-acco
 import {
   WslHostAccountChangedError,
   WslHostPairedAccountMissingError
-} from '../orcad/wsl-orcad-account-facts'
-import { OrcadManagedIdentityError } from '../../managed-server/lifecycle/orcad-managed-tunnel-identity'
-import type { WslOrcadConnectIntent } from '../orcad/wsl-orcad-connection-status'
+} from '../whaled/wsl-whaled-account-facts'
+import { WhaledManagedIdentityError } from '../../managed-server/lifecycle/whaled-managed-tunnel-identity'
+import type { WslWhaledConnectIntent } from '../whaled/wsl-whaled-connection-status'
 import { connectReplacedWslDistro, replacedWslDistroGuid } from './wsl-host-replaced-distro-connect'
 
 export type WslHostUserConnectPort = {
@@ -49,7 +49,7 @@ export async function connectWslHostForUser(
     const replacedGuid = acceptReplacedDistro
       ? await replacedWslDistroGuid(port.deps, record)
       : null
-    const connect = (signal?: AbortSignal, more: WslOrcadConnectIntent = {}) =>
+    const connect = (signal?: AbortSignal, more: WslWhaledConnectIntent = {}) =>
       port.connector.connect(distro, {
         ...(intent ? { intent } : {}),
         ...(pastLiveTerminals ? { pastLiveTerminals } : {}),
@@ -64,7 +64,7 @@ export async function connectWslHostForUser(
     await connect().catch(async (error: unknown) => {
       // #49180: an unpinned host's paired server may run under another Linux user of the distro.
       const mismatch =
-        error instanceof WslHostAccountChangedError || error instanceof OrcadManagedIdentityError
+        error instanceof WslHostAccountChangedError || error instanceof WhaledManagedIdentityError
       if (!mismatch || record.linuxUser) {
         throw error
       }
@@ -103,11 +103,11 @@ async function stopServerForRestart(
   if (!stop.stopped) {
     throw new Error(stop.reason)
   }
-  // Another Orca still uses it: this desktop only let go, and the same server would come back.
+  // Another Whale still uses it: this desktop only let go, and the same server would come back.
   if (stop.keptForOtherDesktops?.length) {
     throw new Error(
-      `Another Orca uses this server (${stop.keptForOtherDesktops.join(', ')}), so it kept ` +
-        'running. Close Orca there, then restart it as a WSL host again.'
+      `Another Whale uses this server (${stop.keptForOtherDesktops.join(', ')}), so it kept ` +
+        'running. Close Whale there, then restart it as a WSL host again.'
     )
   }
 }

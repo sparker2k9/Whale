@@ -7,7 +7,7 @@ const { loadWindowsNativeRegistry, runProcess } = vi.hoisted(() => ({
   runProcess: vi.fn()
 }))
 
-vi.mock('@orca/process-host', () => ({ runProcess }))
+vi.mock('@whale/process-host', () => ({ runProcess }))
 vi.mock('../../windows/windows-native-registry', () => ({ loadWindowsNativeRegistry }))
 
 const originalPlatform = process.platform
@@ -61,7 +61,7 @@ it('takes distro names from the registry addon, which keeps any character', asyn
 it('decodes a cp936 distro name from reg.exe where the addon is missing', async () => {
   regExePrints(lxssDump(Buffer.from([0xd6, 0xd0, 0xce, 0xc4])))
   loadWindowsNativeRegistry.mockImplementation(() => {
-    throw new Error("Cannot find module '@orca/windows-registry'")
+    throw new Error("Cannot find module '@whale/windows-registry'")
   })
 
   expect(await readWslDistroRegistrations()).toEqual([{ id: GUID, distro: '中文', version: 2 }])

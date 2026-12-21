@@ -60,7 +60,7 @@ function check(record = { repoPath: repo, worktreePath: vacated }, signal?: Abor
 }
 
 beforeEach(async () => {
-  scratch = await realpath(await mkdtemp(join(tmpdir(), 'orca-registration-after-trash-')))
+  scratch = await realpath(await mkdtemp(join(tmpdir(), 'whale-registration-after-trash-')))
   repo = join(scratch, 'repo')
   other = join(scratch, 'other')
   vacated = join(scratch, 'checkout')

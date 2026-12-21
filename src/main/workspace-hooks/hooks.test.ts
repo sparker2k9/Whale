@@ -21,7 +21,7 @@ vi.mock('../windows/windows-native-registry', () => ({
 import { getSetupCommandSourceAsync, readHooksFileAsync, runHook } from './hooks'
 import { getEffectiveHooksFromConfig } from './effective-hook-config'
 import { makeHookTestRepo } from './hooks-test-fixtures'
-import { parseOrcaYaml } from '../../shared/workspace-setup/orca-yaml'
+import { parseWhaleYaml } from '../../shared/workspace-setup/whale-yaml'
 
 const realPlatform = process.platform
 
@@ -48,14 +48,14 @@ function captureWindowsRunner(exitCode: number): { path?: string; text: string }
   return runner
 }
 
-function runArchiveHook(orcaYamlArchive: string, localArchive: string) {
+function runArchiveHook(whaleYamlArchive: string, localArchive: string) {
   const repo = makeHookTestRepo({
     commandSourcePolicy: 'run-both',
     scripts: { setup: '', archive: localArchive }
   })
   const hooks = getEffectiveHooksFromConfig(
     repo,
-    parseOrcaYaml(`scripts:\n  archive: |\n${orcaYamlArchive.replace(/^/gm, '    ')}\n`)
+    parseWhaleYaml(`scripts:\n  archive: |\n${whaleYamlArchive.replace(/^/gm, '    ')}\n`)
   )
   return runHook('archive', '/test/worktree', repo, undefined, undefined, {
     hooks: hooks ?? undefined
@@ -107,7 +107,7 @@ function runHookWithOutput(
     return child
   })
   const repo = makeHookTestRepo({ scripts: { setup: '', archive: '' } })
-  const hooks = parseOrcaYaml('scripts:\n  archive: cd\n')
+  const hooks = parseWhaleYaml('scripts:\n  archive: cd\n')
   return runHook('archive', '/test/worktree', repo, undefined, undefined, {
     hooks: hooks ?? undefined
   })
@@ -162,7 +162,7 @@ describe('readHooksFileAsync', () => {
   })
 
   function makeTempRepo(): string {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-hooks-async-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-hooks-async-'))
     tempDirs.push(dir)
     return dir
   }
@@ -173,17 +173,17 @@ describe('readHooksFileAsync', () => {
     await expect(readHooksFileAsync(repoDir)).resolves.toEqual({ exists: false, hooks: null })
   })
 
-  it('returns exists=true and hooks=null when orca.yaml is unreadable (non-ENOENT)', async () => {
+  it('returns exists=true and hooks=null when whale.yaml is unreadable (non-ENOENT)', async () => {
     const repoDir = makeTempRepo()
-    // Directory at orca.yaml yields EISDIR, not ENOENT, on every platform.
-    mkdirSync(join(repoDir, 'orca.yaml'))
+    // Directory at whale.yaml yields EISDIR, not ENOENT, on every platform.
+    mkdirSync(join(repoDir, 'whale.yaml'))
 
     await expect(readHooksFileAsync(repoDir)).resolves.toEqual({ exists: true, hooks: null })
   })
 
-  it('returns exists=true and parsed hooks for a valid orca.yaml', async () => {
+  it('returns exists=true and parsed hooks for a valid whale.yaml', async () => {
     const repoDir = makeTempRepo()
-    writeFileSync(join(repoDir, 'orca.yaml'), 'scripts:\n  setup: echo hi\n', 'utf-8')
+    writeFileSync(join(repoDir, 'whale.yaml'), 'scripts:\n  setup: echo hi\n', 'utf-8')
 
     const result = await readHooksFileAsync(repoDir)
     expect(result.exists).toBe(true)

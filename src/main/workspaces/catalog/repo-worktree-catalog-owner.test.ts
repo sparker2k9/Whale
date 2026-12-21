@@ -52,7 +52,7 @@ describe('worktree catalog freshness', () => {
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ['Date'] })
     vi.setSystemTime(0)
-    // An earlier OrcaRuntime in this worker may leave its route resolver installed, which skips the scans.
+    // An earlier WhaleRuntime in this worker may leave its route resolver installed, which skips the scans.
     setWorktreeCatalogRouteResolver(null)
     invalidateWorktreeCatalogForRepo(repo.id)
   })

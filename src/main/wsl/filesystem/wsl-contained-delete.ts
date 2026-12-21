@@ -1,7 +1,7 @@
 import { posix } from 'node:path'
 import type { WslUncPathInfo as WslPathInfo } from '../../../shared/file-access/wsl-paths'
 
-const REJECTION_PREFIX = 'ORCA_WSL_DELETE_REJECT:'
+const REJECTION_PREFIX = 'WHALE_WSL_DELETE_REJECT:'
 
 export type WslDeleteRejection = 'path-outside-known-roots' | 'unexpected-target-kind'
 
@@ -149,7 +149,7 @@ export function containedBatchDeleteCommand(
     'sh',
     '-c',
     WSL_CONTAINED_DELETE_SCRIPT,
-    'orca-wsl-delete',
+    'whale-wsl-delete',
     ...(entries.length > 1 || entries.some((entry) => entry.witnessOnly) ? ['batch'] : []),
     ...encoded
   ]

@@ -1,5 +1,5 @@
 import { ChildProcess } from 'node:child_process'
-import * as treeKill from '@orca/process-host/windows-tree-kill'
+import * as treeKill from '@whale/process-host/windows-tree-kill'
 import { installMainProcessLaunchers } from '../startup/main-process-launchers'
 import * as table from '../windows/windows-process-table'
 import * as guard from '../pty/process-retirement/own-chromium-tree-kill-guard'
@@ -8,13 +8,13 @@ import { setWindowsDiscovery } from './windows-discovery'
 import { launchProcessSpecOnWindowsWorker } from '../git/command-runner/process-capture/process-spec-worker-launch'
 import { Worker } from 'node:worker_threads'
 import { afterEach, assert, expect, it, vi } from 'vitest'
-import * as nativeSpawn from '@orca/process-host/native-process-spawn'
-import { setSyncSpawnBoundary } from '@orca/process-host/spawn-observer'
+import * as nativeSpawn from '@whale/process-host/native-process-spawn'
+import { setSyncSpawnBoundary } from '@whale/process-host/spawn-observer'
 import * as sync from '../diagnostics/main-sync-calls'
 import { createWorkerThreadChildProcessTestEntry } from './worker-thread-child-process-worker.test-fixtures'
 
 it('loads the bundled child worker and answers a configured shell request', async () => {
-  vi.stubEnv('ORCA_CHILD_PROCESS_WORKER_DISABLED', '0')
+  vi.stubEnv('WHALE_CHILD_PROCESS_WORKER_DISABLED', '0')
   const entry = await createWorkerThreadChildProcessTestEntry()
   const worker = new Worker(entry.entryPath)
   try {
@@ -55,7 +55,7 @@ afterEach(() => {
 function setup() {
   vi.useFakeTimers()
   Object.defineProperty(process, 'platform', { value: 'win32' })
-  vi.stubEnv('ORCA_CHILD_PROCESS_WORKER_DISABLED', '0')
+  vi.stubEnv('WHALE_CHILD_PROCESS_WORKER_DISABLED', '0')
   vi.spyOn(table, 'readWindowsProcessCreationTime').mockReturnValue(111)
   vi.spyOn(guard, 'admitSelfInitiatedTreeKill').mockReturnValue(true)
   vi.spyOn(process, 'kill').mockReturnValue(true)
@@ -98,7 +98,7 @@ it('waits for worker taskkill proof and bounds a lost close', async () => {
 it('leaves native cleanup local when disabled', () => {
   const install = vi.spyOn(treeKill, 'setDefaultWindowsTaskkillLauncher')
   setup()
-  vi.stubEnv('ORCA_CHILD_PROCESS_WORKER_DISABLED', '1')
+  vi.stubEnv('WHALE_CHILD_PROCESS_WORKER_DISABLED', '1')
   installMainProcessLaunchers()
   expect(install).toHaveBeenLastCalledWith(null)
 })

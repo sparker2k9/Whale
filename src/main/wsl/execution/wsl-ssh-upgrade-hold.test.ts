@@ -1,14 +1,14 @@
 import { once } from 'node:events'
-import { spawnProcess } from '@orca/process-host'
+import { spawnProcess } from '@whale/process-host'
 import { describe, expect, it, vi } from 'vitest'
 import { isLoopbackSshHost, waitForWslSshUpgradeHold } from './wsl-ssh-upgrade-hold'
 
 function startHoldingChild() {
   return spawnProcess({
-    program: process.env.ORCA_TEST_NODE_EXECUTABLE ?? process.execPath,
+    program: process.env.WHALE_TEST_NODE_EXECUTABLE ?? process.execPath,
     args: [
       '-e',
-      `process.stdout.write('ORCA_WSL_SSH_UPGRADE_READY\\n');
+      `process.stdout.write('WHALE_WSL_SSH_UPGRADE_READY\\n');
        process.stdin.once('data', () => process.exit(23));`
     ],
     stdio: 'pipe'

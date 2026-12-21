@@ -25,26 +25,26 @@ import {
   type WorktreeProofAccess
 } from './worktree-orphan-gitdir-proof'
 
-const ORCA_CREATION_SOURCES = new Set<NonNullable<WorktreeMeta['orcaCreationSource']>>([
+const WHALE_CREATION_SOURCES = new Set<NonNullable<WorktreeMeta['whaleCreationSource']>>([
   'desktop',
   'runtime',
   'cli',
   'ssh'
 ])
-const ORCA_OWNED_PROVENANCE_META_KEYS = [
-  'orcaCreatedAt',
-  'orcaCreationSource',
-  'orcaCreationWorkspaceLayout',
+const WHALE_OWNED_PROVENANCE_META_KEYS = [
+  'whaleCreatedAt',
+  'whaleCreationSource',
+  'whaleCreationWorkspaceLayout',
   'automationProvenance',
   'cliProvenance',
   'orchestrationProvenance',
   'creatorProvenance',
   'botOwner'
 ] as const
-type UnregisteredOrcaCleanupMeta = Pick<
+type UnregisteredWhaleCleanupMeta = Pick<
   WorktreeMeta,
-  | 'orcaCreatedAt'
-  | 'orcaCreationSource'
+  | 'whaleCreatedAt'
+  | 'whaleCreationSource'
   | 'createdAt'
   | 'createdWithAgent'
   | 'pushTarget'
@@ -197,33 +197,33 @@ export async function canSafelyRemoveOrphanedWorktreeDirectory(
   })
 }
 
-export function canCleanupUnregisteredOrcaWorktreeDirectory(args: {
-  meta: UnregisteredOrcaCleanupMeta | null | undefined
+export function canCleanupUnregisteredWhaleWorktreeDirectory(args: {
+  meta: UnregisteredWhaleCleanupMeta | null | undefined
 }): boolean {
-  if (hasCurrentOrcaCreationProvenance(args.meta)) {
+  if (hasCurrentWhaleCreationProvenance(args.meta)) {
     return true
   }
 
-  if (hasLegacyOrcaCreationEvidence(args.meta)) {
+  if (hasLegacyWhaleCreationEvidence(args.meta)) {
     return true
   }
 
-  // Users can create ordinary Git worktrees under Orca's root; path shape alone does not prove ownership.
+  // Users can create ordinary Git worktrees under Whale's root; path shape alone does not prove ownership.
   return false
 }
 
-function hasCurrentOrcaCreationProvenance(
-  meta: Pick<WorktreeMeta, 'orcaCreatedAt' | 'orcaCreationSource'> | null | undefined
+function hasCurrentWhaleCreationProvenance(
+  meta: Pick<WorktreeMeta, 'whaleCreatedAt' | 'whaleCreationSource'> | null | undefined
 ): boolean {
   return (
-    typeof meta?.orcaCreatedAt === 'number' &&
-    !!meta.orcaCreationSource &&
-    ORCA_CREATION_SOURCES.has(meta.orcaCreationSource)
+    typeof meta?.whaleCreatedAt === 'number' &&
+    !!meta.whaleCreationSource &&
+    WHALE_CREATION_SOURCES.has(meta.whaleCreationSource)
   )
 }
 
-function hasLegacyOrcaCreationEvidence(
-  meta: UnregisteredOrcaCleanupMeta | null | undefined
+function hasLegacyWhaleCreationEvidence(
+  meta: UnregisteredWhaleCleanupMeta | null | undefined
 ): boolean {
   return Boolean(
     meta?.createdAt ||
@@ -235,11 +235,11 @@ function hasLegacyOrcaCreationEvidence(
   )
 }
 
-export function stripOrcaProvenanceMetaUpdates(
+export function stripWhaleProvenanceMetaUpdates(
   updates: Partial<WorktreeMeta> | null | undefined
 ): Partial<WorktreeMeta> {
   const sanitized = { ...updates }
-  for (const key of ORCA_OWNED_PROVENANCE_META_KEYS) {
+  for (const key of WHALE_OWNED_PROVENANCE_META_KEYS) {
     delete sanitized[key]
   }
   return sanitized

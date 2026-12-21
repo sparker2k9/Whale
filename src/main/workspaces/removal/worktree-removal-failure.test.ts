@@ -13,11 +13,11 @@ const execFileAsync = promisify(execFile)
 installRealWorkerThreadChildProcesses()
 
 const hostPlatform = Object.getOwnPropertyDescriptor(process, 'platform')
-const worktreePath = join(tmpdir(), 'orca-missing-worktree-removal-failure')
+const worktreePath = join(tmpdir(), 'whale-missing-worktree-removal-failure')
 const record = {
   worktreeId: 'repo::wt',
   repoId: 'repo',
-  repoPath: join(tmpdir(), 'orca-missing-repo'),
+  repoPath: join(tmpdir(), 'whale-missing-repo'),
   worktreePath,
   branch: 'feature',
   head: '',
@@ -63,7 +63,7 @@ describe('failureLeftByGit', () => {
   })
 
   it('keeps unregistered markerless leftovers tracked while dropping replacement checkouts', async () => {
-    const scratch = await realpath(await mkdtemp(join(tmpdir(), 'orca-failure-leftover-')))
+    const scratch = await realpath(await mkdtemp(join(tmpdir(), 'whale-failure-leftover-')))
     try {
       const [repoPath, otherRepoPath, wtPath] = ['repo', 'other', 'wt'].map((n) => join(scratch, n))
       for (const dir of [repoPath, otherRepoPath]) {
@@ -96,7 +96,7 @@ describe('failureLeftByGit', () => {
       expect(await failureLeftByGit(leftoverRecord, refusal)).toBeUndefined()
       const trashRecord = {
         ...leftoverRecord,
-        trashPath: join(scratch, '.orca-trash-11111111-2222-4333-8444-555555555555')
+        trashPath: join(scratch, '.whale-trash-11111111-2222-4333-8444-555555555555')
       }
       expect((await failureLeftByGit(trashRecord, refusal))?.message).toContain(
         'A different checkout is now at'

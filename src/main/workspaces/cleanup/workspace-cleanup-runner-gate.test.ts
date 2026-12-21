@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { afterEach, expect, it, vi } from 'vitest'
 import type { RuntimeClientEvent } from '../../../shared/remote-runtime/session-graph/runtime-client-events'
 import { partialRuntimeStore } from '../../runtime/construction/test-context/runtime-store-partial-fixture'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { createWorkspaceCleanupRunnerGate } from './workspace-cleanup-runner-gate'
 import { getWorkspaceCleanupRunner } from './workspace-cleanup-runner-registry'
 import { startWorkspaceCleanupRunner } from './workspace-cleanup-runner-startup'
@@ -17,7 +17,7 @@ afterEach(() => {
 
 it('queues the settings run a launch-time runner would after cleanup is turned on later', async () => {
   vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] })
-  root = mkdtempSync(join(tmpdir(), 'orca-cleanup-gate-'))
+  root = mkdtempSync(join(tmpdir(), 'whale-cleanup-gate-'))
   const listeners = new Set<(event: RuntimeClientEvent) => void>()
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the gate and runner only subscribe to client events.
   const runtime = {
@@ -26,8 +26,8 @@ it('queues the settings run a launch-time runner would after cleanup is turned o
       return () => listeners.delete(listener)
     },
     notifyWorkspaceCleanupRunFinished: () => {}
-  } as unknown as OrcaRuntimeService
-  let settings = { deleteOrcaChatsWithWorkspace: false }
+  } as unknown as WhaleRuntimeService
+  let settings = { deleteWhaleChatsWithWorkspace: false }
   const store = partialRuntimeStore({
     getRepos: () => [],
     getSettings: () => settings,
@@ -44,11 +44,11 @@ it('queues the settings run a launch-time runner would after cleanup is turned o
   await gate.startAtLaunch()
   expect(getWorkspaceCleanupRunner(runtime)).toBeUndefined()
 
-  settings = { deleteOrcaChatsWithWorkspace: true }
+  settings = { deleteWhaleChatsWithWorkspace: true }
   const turnedOnAt = Date.now()
   const turnedOn: RuntimeClientEvent = {
     type: 'settingsChanged',
-    keys: ['deleteOrcaChatsWithWorkspace']
+    keys: ['deleteWhaleChatsWithWorkspace']
   }
   for (const listener of listeners) {
     listener(turnedOn)

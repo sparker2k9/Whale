@@ -8,7 +8,7 @@ vi.mock('../discovery/wsl-background-distro-gate', async (importOriginal) => ({
   ...(await importOriginal<typeof DistroGate>()),
   readWslDistroRunningState: probe
 }))
-vi.mock('@orca/process-host/wsl-distro-allowlist', () => ({ assertWslDistroAllowed: vi.fn() }))
+vi.mock('@whale/process-host/wsl-distro-allowlist', () => ({ assertWslDistroAllowed: vi.fn() }))
 const isDaemonSessionProvenLive = vi.hoisted(() => vi.fn(async () => false))
 vi.mock('../../runtime/terminal/stop/terminal-update-admission', () => ({
   isDaemonSessionProvenLive
@@ -186,13 +186,13 @@ describe('the offline end state for leftover bridge projects', () => {
   })
 
   it('reads the QA override on prerelease builds only', () => {
-    const env = { ORCA_QA_WSL_BRIDGE_OFFLINE: 'on' }
+    const env = { WHALE_QA_WSL_BRIDGE_OFFLINE: 'on' }
     expect(wslBridgeOfflineQaOverride(env, '1.4.400-rc.1')).toBe(true)
-    expect(wslBridgeOfflineQaOverride({ ORCA_QA_WSL_BRIDGE_OFFLINE: 'off' }, '1.4.400-rc.1')).toBe(
+    expect(wslBridgeOfflineQaOverride({ WHALE_QA_WSL_BRIDGE_OFFLINE: 'off' }, '1.4.400-rc.1')).toBe(
       false
     )
     expect(wslBridgeOfflineQaOverride(env, '1.4.400')).toBeNull()
-    expect(wslBridgeOfflineQaOverride({ ORCA_QA_WSL_BRIDGE_OFFLINE: 'yes' }, '1.4.400-rc.1')).toBe(
+    expect(wslBridgeOfflineQaOverride({ WHALE_QA_WSL_BRIDGE_OFFLINE: 'yes' }, '1.4.400-rc.1')).toBe(
       null
     )
   })

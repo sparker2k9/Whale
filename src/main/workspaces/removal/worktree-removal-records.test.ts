@@ -62,7 +62,7 @@ describe('worktree removal records group-commit persistence', () => {
   })
 
   it('does not resolve a durability-awaiting caller from a write that started before its change', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-removal-gc-order-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-removal-gc-order-'))
     createdDirs.push(dir)
     setWorktreeRemovalRecordsDirectory(dir)
 
@@ -124,7 +124,7 @@ describe('worktree removal records group-commit persistence', () => {
   })
 
   it('rejects every durable awaiter in a failed round and retries on the next write', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-removal-gc-fail-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-removal-gc-fail-'))
     createdDirs.push(dir)
     setWorktreeRemovalRecordsDirectory(dir)
 
@@ -176,7 +176,7 @@ describe('worktree removal records group-commit persistence', () => {
   })
 
   it('skips disk writes when nothing changed since the last successful write', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-removal-gc-noop-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-removal-gc-noop-'))
     createdDirs.push(dir)
     setWorktreeRemovalRecordsDirectory(dir)
 
@@ -190,7 +190,7 @@ describe('worktree removal records group-commit persistence', () => {
     await persistWorktreeRemovalRecords()
     expect(writeSpy).toHaveBeenCalledTimes(1)
 
-    const trashPath = '/ws/.orca-trash-11111111-2222-4333-8444-555555555555'
+    const trashPath = '/ws/.whale-trash-11111111-2222-4333-8444-555555555555'
     await recordWorktreeTrashPath(record.worktreeId, trashPath)
     expect(writeSpy).toHaveBeenCalledTimes(2)
 
@@ -201,7 +201,7 @@ describe('worktree removal records group-commit persistence', () => {
   })
 
   it('excludes unrelated unaccepted reservations and drains queued batches on close', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-removal-gc-close-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-removal-gc-close-'))
     createdDirs.push(dir)
     setWorktreeRemovalRecordsDirectory(dir)
 
@@ -241,7 +241,7 @@ describe('worktree removal records group-commit persistence', () => {
   })
 
   it('matches caller results to disk state when the directory session resets mid-write', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-removal-gc-reset-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-removal-gc-reset-'))
     createdDirs.push(dir)
     setWorktreeRemovalRecordsDirectory(dir)
 
@@ -280,7 +280,7 @@ describe('worktree removal records group-commit persistence', () => {
     expect(loaded.map((r) => r.worktreeId)).toEqual(['repo::wt-1'])
 
     // A subsequent checkpoint keeps the published record on disk instead of erasing it.
-    const trashPath = '/ws/.orca-trash-11111111-2222-4333-8444-555555555555'
+    const trashPath = '/ws/.whale-trash-11111111-2222-4333-8444-555555555555'
     await recordWorktreeTrashPath(publishedRecord.worktreeId, trashPath)
     const loadedAfterTrash = await readWorktreeRemovalRecords(dir)
     expect(loadedAfterTrash.map((r) => r.worktreeId)).toEqual(['repo::wt-1'])

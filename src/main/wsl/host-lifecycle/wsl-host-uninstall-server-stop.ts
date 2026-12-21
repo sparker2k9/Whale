@@ -1,4 +1,4 @@
-// Uninstall only: end each running WSL host's terminals and orcad, so its distro can stop.
+// Uninstall only: end each running WSL host's terminals and whaled, so its distro can stop.
 // No paired connection exists by then, so the server's own CLI inside the distro stands in for RPC.
 import { z } from 'zod'
 import { lazyZodSchema } from '../../../shared/schema/lazy-zod-schema'
@@ -9,20 +9,20 @@ import { execCommand } from '../../ssh/remote-exec/remote-exec-command'
 import { listRunningWslDistrosAsync } from '../discovery/distro-catalog'
 import { readWslHostRecordsQuietly } from './wsl-host-connection-record'
 import {
-  decommissionWslHostOrcad,
+  decommissionWslHostWhaled,
   stopWslHostServer,
   type WslHostTerminalLeftover
 } from './wsl-host-server-stop'
-import { defaultWslOrcadEnvironmentId } from '../orcad/wsl-orcad-deploy'
-import { createWslOrcadHostTransport } from '../orcad/wsl-orcad-host-transport'
-import type { WslOrcadHostTarget } from '../orcad/wsl-orcad-host-target'
+import { defaultWslWhaledEnvironmentId } from '../whaled/wsl-whaled-deploy'
+import { createWslWhaledHostTransport } from '../whaled/wsl-whaled-host-transport'
+import type { WslWhaledHostTarget } from '../whaled/wsl-whaled-host-target'
 
 /** Per distro; the uninstaller waits on the whole preflight. The guest steps below are a fixed
  * handful of wsl.exe calls whatever the terminal count, leaving most of this for decommission. */
 export const WSL_HOST_UNINSTALL_STOP_TIMEOUT_MS = 30_000
 
-/** orcad writes this launcher into its data root; older slots without a CLI have none. */
-const GUEST_CLI = '"$HOME/.orca/cli/bin/orca"'
+/** whaled writes this launcher into its data root; older slots without a CLI have none. */
+const GUEST_CLI = '"$HOME/.whale/cli/bin/whale"'
 
 const TerminalListSchema = lazyZodSchema(() =>
   z.object({
@@ -105,14 +105,14 @@ export async function stopWslHostServerFromGuest(
   distro: string,
   signal: AbortSignal
 ): Promise<WslHostServerStop> {
-  const target: WslOrcadHostTarget = {
+  const target: WslWhaledHostTarget = {
     kind: 'wsl',
-    id: defaultWslOrcadEnvironmentId(distro),
+    id: defaultWslWhaledEnvironmentId(distro),
     distro,
     label: distro
   }
   // The signal also ends decommission's own wsl.exe calls once the budget runs out.
-  const transport = createWslOrcadHostTransport({ target, commandLoops: false, signal })
+  const transport = createWslWhaledHostTransport({ target, commandLoops: false, signal })
   const run = (command: string): Promise<string> => execCommand(transport, command, { signal })
   const cli = async (args: string): Promise<unknown> =>
     parseCliJson(await run(`${GUEST_CLI} ${args} --json`))
@@ -138,7 +138,7 @@ export async function stopWslHostServerFromGuest(
       servingRuntimeId: async () =>
         StatusSchema.parse(await cli('status')).result.runtime.runtimeId ?? null,
       closeBridge: async () => {},
-      decommission: decommissionWslHostOrcad(target, transport)
+      decommission: decommissionWslHostWhaled(target, transport)
     })
   } finally {
     transport.dispose()

@@ -58,7 +58,7 @@ beforeEach(async () => {
   Object.defineProperty(process, 'platform', { value: 'win32' })
   const lastKnown = await import('./wsl-mapped-drive-last-known')
   lastKnown.seedWslMappedDriveAnswers([
-    { letter: 'L', share: '\\\\wsl.localhost\\orca-qa-own', at: 1, lookup: 'read' }
+    { letter: 'L', share: '\\\\wsl.localhost\\whale-qa-own', at: 1, lookup: 'read' }
   ])
 })
 
@@ -153,7 +153,7 @@ describe('launch-time sites for a project on a WSL-mapped drive letter', () => {
       projectRuntimeSource: { kind: 'sent', projectRuntime: undefined },
       wslStartHold: { wslPassiveRestore: true, sessionId: 'session-1' }
     })
-    await expect(target).rejects.toThrow(/orca-qa-own/)
+    await expect(target).rejects.toThrow(/whale-qa-own/)
     expect(stat).not.toHaveBeenCalled()
   })
 })

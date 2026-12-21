@@ -125,27 +125,27 @@ describe('the bridge offline gate at launch', () => {
   it('never turns on with the internal gate closed', async () => {
     cache({ bridgeOffline: true })
     vi.stubEnv(WSL_HOSTS_INTERNAL_GATE_ENV, '0')
-    vi.stubEnv('ORCA_QA_WSL_BRIDGE_OFFLINE', 'on')
+    vi.stubEnv('WHALE_QA_WSL_BRIDGE_OFFLINE', 'on')
     await launch(IN_STAGE2, PRERELEASE)
     expect(wslBridgeOffline()).toBe(false)
   })
 
   it('takes the QA override on a prerelease, either way, without waiting for Stage 2', async () => {
-    vi.stubEnv('ORCA_QA_WSL_BRIDGE_OFFLINE', 'on')
+    vi.stubEnv('WHALE_QA_WSL_BRIDGE_OFFLINE', 'on')
     await configureWslHostsGateFromDisk(userDataPath, PRERELEASE, PACKAGED)
     expect(wslBridgeOffline()).toBe(true)
     resolveWslBridgeOfflineForInstall(OUT_OF_STAGE2, CAN_MOVE)
     expect(wslBridgeOffline()).toBe(true)
     expect(wslBridgeOfflineState()).toBe('on')
     cache({ bridgeOffline: true }, 'next')
-    vi.stubEnv('ORCA_QA_WSL_BRIDGE_OFFLINE', 'off')
+    vi.stubEnv('WHALE_QA_WSL_BRIDGE_OFFLINE', 'off')
     await launch(IN_STAGE2, PRERELEASE)
     expect(wslBridgeOffline()).toBe(false)
   })
 
   it('never takes the QA override past a block', async () => {
     cache({ wslHosts: 'block' }, 'next')
-    vi.stubEnv('ORCA_QA_WSL_BRIDGE_OFFLINE', 'on')
+    vi.stubEnv('WHALE_QA_WSL_BRIDGE_OFFLINE', 'on')
     await configureWslHostsGateFromDisk(userDataPath, PRERELEASE, PACKAGED)
     expect(wslBridgeOffline()).toBe(false)
   })
@@ -223,7 +223,7 @@ describe('the bridge offline gate at launch', () => {
   })
 
   it('never takes the QA override on a packaged stable build', async () => {
-    vi.stubEnv('ORCA_QA_WSL_BRIDGE_OFFLINE', 'on')
+    vi.stubEnv('WHALE_QA_WSL_BRIDGE_OFFLINE', 'on')
     await launch(IN_STAGE2, STABLE)
     expect(wslBridgeOffline()).toBe(false)
     expect(wslBridgeOfflineState()).toBe('off')
@@ -252,7 +252,7 @@ describe('the bridge offline gate at launch', () => {
   })
 
   it('hands a backend core off when main never resolved (the backend owns the store)', async () => {
-    // With ORCA_DESKTOP_CORE_OWNER=backend main loads no store, so its rollout stays pending; the
+    // With WHALE_DESKTOP_CORE_OWNER=backend main loads no store, so its rollout stays pending; the
     // backend runs no move orchestrator either, so offline must stay off there.
     cache({ bridgeOffline: true })
     await configureWslHostsGateFromDisk(userDataPath, STABLE, PACKAGED)

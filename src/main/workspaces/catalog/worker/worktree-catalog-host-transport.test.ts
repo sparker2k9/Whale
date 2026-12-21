@@ -17,7 +17,7 @@ import { buildDetectedGitWorktrees } from '../../../ipc/worktrees/listing/ssh-wo
 import { isCapturedRepoCurrent } from '../../../ipc/worktrees/listing/worktree-host-ownership'
 import {
   META_FLAG_EXISTS,
-  META_FLAG_STRONG_ORCA,
+  META_FLAG_STRONG_WHALE,
   type BuildDetectedGitWorktreesRequest
 } from './worktree-catalog-worker-protocol'
 import { createWorktreeCatalogWorkerProcessor } from './worktree-catalog-worker-entry'
@@ -213,7 +213,7 @@ describe('worktree-catalog-host-transport', () => {
           hostId: 'local',
           projectId: 'proj-1',
           projectHostSetupId: 'setup-1',
-          orcaCreatedAt: 10
+          whaleCreatedAt: 10
         }),
         [externalId]: makeMeta({
           displayName: 'External',
@@ -243,7 +243,7 @@ describe('worktree-catalog-host-transport', () => {
 
     expect(workers).toHaveLength(1)
     const sent = workers[0].posted[0]
-    expect(sent.metaFlagsById[mainId]).toBe(META_FLAG_EXISTS | META_FLAG_STRONG_ORCA)
+    expect(sent.metaFlagsById[mainId]).toBe(META_FLAG_EXISTS | META_FLAG_STRONG_WHALE)
     expect(sent.metaFlagsById[externalId]).toBe(META_FLAG_EXISTS)
 
     // Compute worker reply from the pre-edit snapshot while concurrent pin/comment edits land on main.
@@ -272,7 +272,7 @@ describe('worktree-catalog-host-transport', () => {
     expect(pinRows![0].isPinned).toBe(true)
     expect(pinRows![0].comment).toBe('after')
 
-    // Concurrent ownership-changing edit (adding orcaCreatedAt) also takes effect instead of staying hidden.
+    // Concurrent ownership-changing edit (adding whaleCreatedAt) also takes effect instead of staying hidden.
     const pendingPromoteListing = buildDetectedGitWorktreesAsync(
       store,
       repo,
@@ -286,14 +286,14 @@ describe('worktree-catalog-host-transport', () => {
     const sent2 = workers[0].posted[1]
     const reply2 = await processor.process(structuredClone(sent2))
     store.setWorktreeMeta(hostWorktreeTarget({ id: externalId, hostId: 'local' }), {
-      orcaCreatedAt: 500,
+      whaleCreatedAt: 500,
       isPinned: true,
       comment: 'promoted'
     })
     workers[0].emit('message', structuredClone(reply2))
     const promotedRows = await pendingPromoteListing
     expect(promotedRows).toHaveLength(2)
-    expect(promotedRows![1].ownership).toBe('orca-managed')
+    expect(promotedRows![1].ownership).toBe('whale-managed')
     expect(promotedRows![1].visible).toBe(true)
     expect(promotedRows![1].isPinned).toBe(true)
     expect(promotedRows![1].comment).toBe('promoted')
@@ -391,7 +391,7 @@ describe('worktree-catalog-host-transport', () => {
         metaByHost[id] = makeMeta({
           displayName: `wt-${i}`,
           comment: withConnectorPayload ? 'secret-comment-'.repeat(500) : '',
-          orcaCreatedAt: 100,
+          whaleCreatedAt: 100,
           instanceId: `inst-${i}`,
           hostId: 'local',
           ...(withConnectorPayload
@@ -728,7 +728,7 @@ describe('worktree-catalog-host-transport', () => {
       allMeta: {
         'repo-1::/tmp/repo-1': makeMeta({
           displayName: 'Unstamped Legacy Other Host',
-          orcaCreatedAt: 10
+          whaleCreatedAt: 10
         })
       }
     })

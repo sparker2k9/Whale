@@ -8,7 +8,7 @@ const isDaemonSessionProvenLive = vi.hoisted(() => vi.fn(async () => false))
 vi.mock('../../runtime/terminal/stop/terminal-update-admission', () => ({
   isDaemonSessionProvenLive
 }))
-// Counts every process Orca could start (wsl.exe included) and every 9P stat or read.
+// Counts every process Whale could start (wsl.exe included) and every 9P stat or read.
 const spawned = vi.hoisted(() => vi.fn())
 vi.mock('node:child_process', async (importOriginal) => {
   const actual = await importOriginal<typeof ChildProcess>()
@@ -125,8 +125,8 @@ describe('the offline bridge around its chokepoint', () => {
     expect(touched).not.toHaveBeenCalled()
   })
 
-  it("skips a workspace's archive hook: no orca.yaml read over 9P, no script in the distro", async () => {
-    // A Settings archive script needs no orca.yaml read, so only the offline skip stops it.
+  it("skips a workspace's archive hook: no whale.yaml read over 9P, no script in the distro", async () => {
+    // A Settings archive script needs no whale.yaml read, so only the offline skip stops it.
     const hookSettings = { mode: 'auto' as const, scripts: { setup: '', archive: 'make clean' } }
     const result = await gateFolderWorkspaceRemovalOnArchiveHook({
       repo: { ...repo, hookSettings },

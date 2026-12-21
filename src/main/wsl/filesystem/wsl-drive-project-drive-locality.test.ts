@@ -29,7 +29,7 @@ describe('fresh drive locality for a new project', () => {
   })
 
   it('a letter just mapped into a distro is WSL; a local disk or other share is Windows', async () => {
-    const wsl = deps([{ letter: 'W', share: '\\\\wsl.localhost\\orca-qa-g16' }], true)
+    const wsl = deps([{ letter: 'W', share: '\\\\wsl.localhost\\whale-qa-g16' }], true)
     await expect(freshDriveLocality('W', wsl)).resolves.toBe(decided('wsl'))
     expect(wsl.classify).toHaveBeenCalledWith(['W'], 100)
     await expect(freshDriveLocality('D', deps([{ letter: 'D', share: null }], true))).resolves.toBe(

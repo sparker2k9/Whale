@@ -1,6 +1,6 @@
-/** R39: each ready control socket to a WSL host says which Orca installation it belongs to. */
+/** R39: each ready control socket to a WSL host says which Whale installation it belongs to. */
 import { getAppEnvironment } from '../../../shared/app-lifecycle/app-environment'
-import { ORCAD_DECLARE_CLIENT_METHOD } from '../../../shared/remote-runtime/orcad-lifecycle/orcad-peer-desktops-contract'
+import { WHALED_DECLARE_CLIENT_METHOD } from '../../../shared/remote-runtime/whaled-lifecycle/whaled-peer-desktops-contract'
 import { resolveEnvironment } from '../../../shared/remote-runtime/host-store/runtime-environment-store'
 import type { RuntimeRpcResponse } from '../../../shared/remote-runtime/rpc/runtime-rpc-envelope'
 import { wslHostClientInstanceId } from './wsl-host-client-instance'
@@ -23,14 +23,14 @@ export async function declareWslHostClient(
     return
   }
   void request(
-    ORCAD_DECLARE_CLIENT_METHOD,
+    WHALED_DECLARE_CLIENT_METHOD,
     { clientInstanceId: wslHostClientInstanceId() },
     DECLARE_TIMEOUT_MS
   )
     .then((response) => {
       // An older server lacks the method; it then has no peer check, so nothing reads the tag.
       if (!response.ok && response.error.code !== 'method_not_found') {
-        console.warn('[wsl-hosts] The WSL host did not note this Orca:', response.error.message)
+        console.warn('[wsl-hosts] The WSL host did not note this Whale:', response.error.message)
       }
     })
     .catch(() => {
@@ -44,7 +44,7 @@ async function isWslHostEnvironment(environmentId: string): Promise<boolean> {
       getAppEnvironment().getPath('userData'),
       environmentId
     )
-    return environment.orcadDeployment?.kind === 'wsl'
+    return environment.whaledDeployment?.kind === 'wsl'
   } catch {
     return false
   }

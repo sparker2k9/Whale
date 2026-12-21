@@ -11,7 +11,7 @@ import {
   WORKSPACE_CLEANUP_RULE_KEYS
 } from '../../../shared/workspace-cleanup/workspace-cleanup-policy'
 
-/** Repos whose checkouts this process owns; a host served by its own orcad is that server's to clean. */
+/** Repos whose checkouts this process owns; a host served by its own whaled is that server's to clean. */
 export function listWorkspaceCleanupOwnedRepos(store: RuntimeStore): Map<string, Repo> {
   const repos = new Map<string, Repo>()
   for (const repo of runtimeVisibleRepos(store)) {
@@ -25,7 +25,7 @@ export function listWorkspaceCleanupOwnedRepos(store: RuntimeStore): Map<string,
 const CLEANUP_SETTINGS_KEYS = new Set([
   'workspaceCleanupPolicy',
   'deleteAgentTranscriptsWithWorkspace',
-  'deleteOrcaChatsWithWorkspace'
+  'deleteWhaleChatsWithWorkspace'
 ])
 
 /** True when a runtime client event may have turned on or changed a workspace cleanup rule. */
@@ -55,11 +55,11 @@ export function listEnabledWorkspaceCleanupRules(store: RuntimeStore): Set<strin
 export function enabledChatHistoryCleanupParts(
   settings: Pick<
     GlobalSettings,
-    'deleteOrcaChatsWithWorkspace' | 'deleteAgentTranscriptsWithWorkspace'
+    'deleteWhaleChatsWithWorkspace' | 'deleteAgentTranscriptsWithWorkspace'
   >
-): ReadonlySet<'orca-chats' | 'transcripts'> {
+): ReadonlySet<'whale-chats' | 'transcripts'> {
   return new Set([
-    ...(settings.deleteOrcaChatsWithWorkspace === true ? (['orca-chats'] as const) : []),
+    ...(settings.deleteWhaleChatsWithWorkspace === true ? (['whale-chats'] as const) : []),
     ...(settings.deleteAgentTranscriptsWithWorkspace === true ? (['transcripts'] as const) : [])
   ])
 }

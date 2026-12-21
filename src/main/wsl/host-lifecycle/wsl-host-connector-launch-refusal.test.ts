@@ -1,25 +1,25 @@
 // Polls never launch past a held lasting launch refusal, however they reach the connector, and a
 // stop only a poll saw lets the distro's next run launch again.
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { OrcadLaunchBlockedError } from '../../managed-server/activation/orcad-launch-blocked'
-import { UNVERIFIABLE_ORCAD_TERMINAL_CENSUS } from '../../../shared/remote-runtime/orcad-lifecycle/orcad-terminal-census'
+import { WhaledLaunchBlockedError } from '../../managed-server/activation/whaled-launch-blocked'
+import { UNVERIFIABLE_WHALED_TERMINAL_CENSUS } from '../../../shared/remote-runtime/whaled-lifecycle/whaled-terminal-census'
 import { ensureWslHostForRuntimeCall, type WslHostRuntimeCallPort } from './wsl-host-runtime-call'
 
-const S2 = new OrcadLaunchBlockedError('S2', false)
+const S2 = new WhaledLaunchBlockedError('S2', false)
 const world = vi.hoisted(() => ({ launches: 0, running: true }))
 
-vi.mock('../orcad/wsl-orcad-deploy', async (importOriginal) => ({
+vi.mock('../whaled/wsl-whaled-deploy', async (importOriginal) => ({
   ...(await importOriginal<object>()),
-  deployAndLaunchWslOrcad: async () => {
+  deployAndLaunchWslWhaled: async () => {
     world.launches += 1
     throw S2
   }
 }))
-vi.mock('../orcad/wsl-orcad-liveness-wiring', async () => {
-  const { WslOrcadLivenessSupervisor } = await import('../orcad/wsl-orcad-liveness-supervisor')
+vi.mock('../whaled/wsl-whaled-liveness-wiring', async () => {
+  const { WslWhaledLivenessSupervisor } = await import('../whaled/wsl-whaled-liveness-supervisor')
   return {
-    createWslOrcadLivenessSupervisor: (options: { manager: never }) =>
-      new WslOrcadLivenessSupervisor({
+    createWslWhaledLivenessSupervisor: (options: { manager: never }) =>
+      new WslWhaledLivenessSupervisor({
         manager: options.manager,
         readRunning: async () => ({
           status: 'confirmed',
@@ -32,7 +32,7 @@ vi.mock('../orcad/wsl-orcad-liveness-wiring', async () => {
           close: () => {},
           proving: () => false
         }),
-        collectCensus: async () => UNVERIFIABLE_ORCAD_TERMINAL_CENSUS,
+        collectCensus: async () => UNVERIFIABLE_WHALED_TERMINAL_CENSUS,
         hasUserVisibleWork: () => true,
         deferUntilRunning: () => {},
         schedule: () => ({ cancel: () => {} })
@@ -62,7 +62,7 @@ function pollPort() {
     runtime: {
       isReady: async () => false,
       call: async () => null,
-      census: async () => UNVERIFIABLE_ORCAD_TERMINAL_CENSUS
+      census: async () => UNVERIFIABLE_WHALED_TERMINAL_CENSUS
     },
     isEnabled: () => true
   })

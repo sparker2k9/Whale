@@ -1,4 +1,4 @@
-// @orca-isolated-worker -- vi.mock replaces the environment store the launch module imports.
+// @whale-isolated-worker -- vi.mock replaces the environment store the launch module imports.
 // #49559: the service's launch connect, through its real gate (pending Remove) and status board.
 import { describe, expect, it, vi } from 'vitest'
 import type { WslHostDeploymentRecord } from '../../../shared/remote-runtime/host-store/wsl-host-deployment-store'
@@ -15,7 +15,7 @@ vi.mock('./wsl-host-connection-record', async (importOriginal) => ({
 vi.mock('../../../shared/remote-runtime/host-store/runtime-environment-store', () => ({
   resolveEnvironment: async (_path: string, id: string) => ({
     id,
-    orcadDeployment: {
+    whaledDeployment: {
       kind: 'wsl',
       distro: id === 'wsl:debian' ? 'Debian' : 'Ubuntu',
       localPort: 1,

@@ -6,7 +6,7 @@ describe('resolveBundledBunAotWorkerPath', () => {
     expect(
       resolveBundledBunAotWorkerPath('foreign-sqlite-reader-entry.js', {
         hasBundledWorkers: true,
-        bunMain: '/$bunfs/root/config/scripts/desktop-build/orca-runtime-bun-entry.ts'
+        bunMain: '/$bunfs/root/config/scripts/desktop-build/whale-runtime-bun-entry.ts'
       })
     ).toBe('/$bunfs/root/src/main/foreign-sqlite-readers/foreign-sqlite-reader-entry.js')
   })
@@ -15,7 +15,7 @@ describe('resolveBundledBunAotWorkerPath', () => {
     expect(
       resolveBundledBunAotWorkerPath('foreign-sqlite-reader-entry.js', {
         hasBundledWorkers: true,
-        bunMain: '/$bunfs/root/orca-runtime'
+        bunMain: '/$bunfs/root/whale-runtime'
       })
     ).toBe('/$bunfs/root/src/main/foreign-sqlite-readers/foreign-sqlite-reader-entry.js')
   })
@@ -24,7 +24,7 @@ describe('resolveBundledBunAotWorkerPath', () => {
     expect(
       resolveBundledBunAotWorkerPath('foreign-sqlite-reader-entry.js', {
         hasBundledWorkers: true,
-        bunMain: 'B:\\~BUN\\root\\config\\scripts\\desktop-build\\orca-runtime-bun-entry.ts'
+        bunMain: 'B:\\~BUN\\root\\config\\scripts\\desktop-build\\whale-runtime-bun-entry.ts'
       })
     ).toBe('B:\\~BUN\\root\\src\\main\\foreign-sqlite-readers\\foreign-sqlite-reader-entry.js')
   })
@@ -33,7 +33,7 @@ describe('resolveBundledBunAotWorkerPath', () => {
     expect(
       resolveBundledBunAotWorkerPath('foreign-sqlite-reader-entry.js', {
         hasBundledWorkers: true,
-        bunMain: '\\\\?\\B:\\~BUN\\root\\config\\scripts\\desktop-build\\orca-runtime-bun-entry.ts'
+        bunMain: '\\\\?\\B:\\~BUN\\root\\config\\scripts\\desktop-build\\whale-runtime-bun-entry.ts'
       })
     ).toBe(
       '\\\\?\\B:\\~BUN\\root\\src\\main\\foreign-sqlite-readers\\foreign-sqlite-reader-entry.js'

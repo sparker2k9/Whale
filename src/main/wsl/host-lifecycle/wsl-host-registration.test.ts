@@ -1,13 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { WslHostDistro } from '../../../shared/remote-runtime/wsl-hosts/wsl-host-types'
-import type { WslOrcadConnectionStatus } from '../orcad/wsl-orcad-connection-status'
+import type { WslWhaledConnectionStatus } from '../whaled/wsl-whaled-connection-status'
 import type { WslHostConnector, WslHostServiceDependencies } from './wsl-host-connector-contract'
-import type * as Conflict from './wsl-host-ssh-orcad-conflict'
+import type * as Conflict from './wsl-host-ssh-whaled-conflict'
 
 const sharing = vi.hoisted((): { refuse: boolean } => ({ refuse: false }))
 // The paired-server lookup is faked whole: the real one reads the environment store, whose worker
 // entry is a built .js file the plain node test pool can't load, so its failure would end the Add.
-vi.mock('./wsl-host-ssh-orcad-conflict', async (importOriginal) => ({
+vi.mock('./wsl-host-ssh-whaled-conflict', async (importOriginal) => ({
   ...(await importOriginal<typeof Conflict>()),
   wslHostSshManagedRefusal: async (
     distro: string,
@@ -29,13 +29,13 @@ afterEach(() => {
 
 type Harness = {
   calls: string[]
-  progress: WslOrcadConnectionStatus[]
+  progress: WslWhaledConnectionStatus[]
   add: (args?: { startIfStopped?: boolean }) => ReturnType<typeof registerWslHost>
 }
 
 function harness(state: WslHostDistro['state'], options: { startFails?: boolean } = {}): Harness {
   const calls: string[] = []
-  const progress: WslOrcadConnectionStatus[] = []
+  const progress: WslWhaledConnectionStatus[] = []
   const unused = async (): Promise<never> => {
     throw new Error('not used by Add')
   }
@@ -47,8 +47,8 @@ function harness(state: WslHostDistro['state'], options: { startFails?: boolean 
         throw new Error('WSL distro Ubuntu did not start within 60000 ms')
       }
     },
-    readOrcadPublicKey: async () => {
-      calls.push('readOrcadPublicKey')
+    readWhaledPublicKey: async () => {
+      calls.push('readWhaledPublicKey')
       return null
     },
     // Ends the Add after the steps under test; the connect is covered elsewhere.
@@ -69,7 +69,7 @@ function harness(state: WslHostDistro['state'], options: { startFails?: boolean 
   }
   const deps: WslHostServiceDependencies = {
     // Never read: the lookup is faked and the connect ends the Add before anything is saved.
-    userDataPath: () => '/nonexistent/orca-user-data',
+    userDataPath: () => '/nonexistent/whale-user-data',
     isEnabled: () => true,
     hasServerFiles: () => true,
     publish: () => {},
@@ -100,7 +100,7 @@ describe('adding a WSL host whose distro is stopped', () => {
   it('boots the distro under the holder before the 30 s key read, and says so', async () => {
     const h = harness('stopped')
     await h.add({ startIfStopped: true })
-    expect(h.calls.slice(0, 3)).toEqual(['startForAdd', 'readOrcadPublicKey', 'connect'])
+    expect(h.calls.slice(0, 3)).toEqual(['startForAdd', 'readWhaledPublicKey', 'connect'])
     expect(h.progress[0]).toMatchObject({ state: 'connecting', addStage: 'starting-distro' })
   })
 
@@ -125,7 +125,7 @@ describe('adding a WSL host whose distro is stopped', () => {
       kind: 'failed',
       message: expect.stringMatching(/did not start/)
     })
-    expect(h.calls).not.toContain('readOrcadPublicKey')
+    expect(h.calls).not.toContain('readWhaledPublicKey')
     expect(h.calls).toContain('releaseHolder')
   })
 
@@ -134,6 +134,6 @@ describe('adding a WSL host whose distro is stopped', () => {
     const h = harness('stopped')
     const result = await h.add({ startIfStopped: true })
     expect(result).toMatchObject({ ok: false, kind: 'ssh-managed' })
-    expect(h.calls).toEqual(['startForAdd', 'readOrcadPublicKey', 'disconnect', 'releaseHolder'])
+    expect(h.calls).toEqual(['startForAdd', 'readWhaledPublicKey', 'disconnect', 'releaseHolder'])
   })
 })

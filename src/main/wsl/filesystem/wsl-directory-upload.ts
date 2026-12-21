@@ -19,8 +19,8 @@ import {
   ustarPaddingBytes
 } from '../../archive/ustar-entry-header'
 
-export const WSL_GUEST_SOURCE_UNAVAILABLE = 'ORCA_WSL_GUEST_SOURCE_UNAVAILABLE'
-export const WSL_UPLOAD_PROMOTED = 'ORCA_WSL_UPLOAD_PROMOTED'
+export const WSL_GUEST_SOURCE_UNAVAILABLE = 'WHALE_WSL_GUEST_SOURCE_UNAVAILABLE'
+export const WSL_UPLOAD_PROMOTED = 'WHALE_WSL_UPLOAD_PROMOTED'
 
 type UploadOptions = { signal?: AbortSignal; privatePayload?: boolean }
 
@@ -184,7 +184,7 @@ export async function uploadDirectoryIntoWsl(
   const manifest = await digestManifest(plan, signal)
   const stage = options?.privatePayload
     ? remoteDir
-    : `${remoteDir.replace(/\/+$/, '')}/.orca-upload-${randomBytes(8).toString('hex')}`
+    : `${remoteDir.replace(/\/+$/, '')}/.whale-upload-${randomBytes(8).toString('hex')}`
   // Cold runtime deployment exceeds the 30s probe default; use the deploy timeout.
   const execOptions = { signal, timeoutMs: REMOTE_INSTALL_TIMEOUT_MS }
   const stagedFromGuest =

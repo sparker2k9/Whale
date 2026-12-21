@@ -24,7 +24,7 @@ import { BotItemsStore } from '../../bots/bot-items-store'
 import { OrchestrationDb } from '../../runtime/orchestration/db/orchestration-db'
 import { partialRuntimeStore } from '../../runtime/construction/test-context/runtime-store-partial-fixture'
 import type { RuntimeStore } from '../../runtime/construction/runtime-store-contract'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import {
   buildHeldFileWorktreeIds,
   collectWorktreePrItemRefs,
@@ -87,7 +87,7 @@ function createFeatureWorktree(branch: string): {
   worktreeId: string
   headOid: string
 } {
-  const root = makeTempDir('orca-bot-safety-')
+  const root = makeTempDir('whale-bot-safety-')
   const repoPath = join(root, 'repo')
   const worktreePath = join(root, 'wt-bot')
   execFileSync('git', ['init', '-b', 'main', repoPath], { encoding: 'utf8', env: testGitEnv() })
@@ -283,7 +283,7 @@ describe('bot worktree auto-cleanup mandatory safety invariants', () => {
         getExistingOrchestrationDb: () => {
           throw new Error('SQLITE_CORRUPT: database disk image is malformed')
         }
-      } as unknown as OrcaRuntimeService,
+      } as unknown as WhaleRuntimeService,
       globalRules: { ...getDefaultWorkspaceCleanupRules(), merged: { enabled: true } },
       now: NOW,
       readPairedFolderChildren: async () => ({ complete: true, children: [] })
@@ -478,7 +478,7 @@ describe('bot worktree auto-cleanup mandatory safety invariants', () => {
           worktrees: [makeSummary(worktreeId, repo.id, worktreePath, 'refs/heads/bot/auto-active')]
         }),
         getExistingOrchestrationDb: () => null
-      } as unknown as OrcaRuntimeService,
+      } as unknown as WhaleRuntimeService,
       globalRules: { ...getDefaultWorkspaceCleanupRules(), merged: { enabled: true } },
       now: NOW,
       readPairedFolderChildren: async () => ({ complete: true, children: [] })
@@ -505,7 +505,7 @@ describe('bot worktree auto-cleanup mandatory safety invariants', () => {
         status: 'working',
         links: [
           { kind: 'dispatch', ref: 'disp-1' },
-          { kind: 'pr', ref: 'stablyai/orca#48061' },
+          { kind: 'pr', ref: 'sparker2k9/Whale#48061' },
           { kind: 'file', ref: 'C:\\Users\\Bot\\WT\\notes.md' },
           { kind: 'file', ref: '\\\\wsl$\\Ubuntu\\home\\dev\\wt\\report.md' },
           { kind: 'file', ref: '/Users/Dev/WT/sub/../artifact.txt' }
@@ -521,12 +521,12 @@ describe('bot worktree auto-cleanup mandatory safety invariants', () => {
           data: makePR({
             number: 48061,
             state: 'merged',
-            url: 'https://github.com/stablyai/orca/pull/48061'
+            url: 'https://github.com/sparker2k9/Whale/pull/48061'
           })
         }
       }
     )
-    expect(collectedPrRefs).toContain('stablyai/orca#48061')
+    expect(collectedPrRefs).toContain('sparker2k9/Whale#48061')
 
     const whileOpen = await readBotItemsCleanupHolds({
       existingStore: async () => ({
@@ -540,7 +540,7 @@ describe('bot worktree auto-cleanup mandatory safety invariants', () => {
     expect(whileOpen.status).toBe('ok')
     if (whileOpen.status === 'ok') {
       expect(whileOpen.dispatches.has('disp-1')).toBe(true)
-      expect(whileOpen.prsLower.has('stablyai/orca#48061')).toBe(true)
+      expect(whileOpen.prsLower.has('sparker2k9/Whale#48061')).toBe(true)
       const heldFiles = buildHeldFileWorktreeIds(
         [
           { worktreeId: 'wt-win', path: 'c:/users/bot/wt' },
@@ -623,7 +623,7 @@ describe('bot worktree auto-cleanup mandatory safety invariants', () => {
       {
         listTerminals: async () => ({ truncated: false, terminals: [] }),
         getLocalProvider: () => ({ listProcesses: async () => [] })
-      } as unknown as OrcaRuntimeService,
+      } as unknown as WhaleRuntimeService,
       [
         {
           ref: {

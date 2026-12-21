@@ -5,8 +5,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { removeTempDirs } from '../../../shared/testing/remove-temp-dirs.test-support'
 import type { WslHostDeploymentRecord } from '../../../shared/remote-runtime/host-store/wsl-host-deployment-store'
 import type { WslHostConnector } from './wsl-host-connector-contract'
-import { pinnedWslHostLinuxUser, pinWslHostLinuxUsers } from '../orcad/wsl-orcad-host-user'
-import { OrcadManagedIdentityError } from '../../managed-server/lifecycle/orcad-managed-tunnel-identity'
+import { pinnedWslHostLinuxUser, pinWslHostLinuxUsers } from '../whaled/wsl-whaled-host-user'
+import { WhaledManagedIdentityError } from '../../managed-server/lifecycle/whaled-managed-tunnel-identity'
 
 const store = vi.hoisted((): { removed: string[]; pending: string[] } => ({
   removed: [],
@@ -37,7 +37,7 @@ function unreachableConnector(): WslHostConnector & { stopCalls: number } {
     stopCalls: 0,
     listDistros: unused,
     startForAdd: unused,
-    readOrcadPublicKey: unused,
+    readWhaledPublicKey: unused,
     connect: unused,
     get: () => null,
     isReachable: unused,
@@ -46,7 +46,7 @@ function unreachableConnector(): WslHostConnector & { stopCalls: number } {
     resolveDistroName: async () => 'Ubuntu-24.04',
     stopServer: async () => {
       connector.stopCalls += 1
-      throw new Error('orcad_identity_mismatch: the server on remote port 6800 is not this host’s')
+      throw new Error('whaled_identity_mismatch: the server on remote port 6800 is not this host’s')
     },
     disconnect: async () => {},
     releaseHolder: async () => {},
@@ -57,10 +57,10 @@ function unreachableConnector(): WslHostConnector & { stopCalls: number } {
 }
 
 // #49180: a host whose server can't be reached must never be stuck listed.
-describe('removing a WSL host whose server Orca cannot reach', () => {
+describe('removing a WSL host whose server Whale cannot reach', () => {
   let userDataPath: string
   beforeEach(() => {
-    userDataPath = mkdtempSync(join(tmpdir(), 'orca-wsl-removal-'))
+    userDataPath = mkdtempSync(join(tmpdir(), 'whale-wsl-removal-'))
     store.removed = []
     store.pending = []
   })
@@ -108,7 +108,7 @@ describe('removing a WSL host whose server Orca cannot reach', () => {
   it("removes it on the first Remove once its account's server holds another key", async () => {
     const connector = unreachableConnector()
     connector.stopServer = async () => {
-      throw OrcadManagedIdentityError.wslHostKeyChanged(record.distro, 'socket closed (1006)')
+      throw WhaledManagedIdentityError.wslHostKeyChanged(record.distro, 'socket closed (1006)')
     }
     const removal = await removeWslHostServer(userDataPath, connector, {
       ...record,
@@ -127,7 +127,7 @@ describe('removing a WSL host whose server Orca cannot reach', () => {
   it('keeps an older sealed port refusal pending, as any unproven stop', async () => {
     const connector = unreachableConnector()
     connector.stopServer = async () => {
-      throw OrcadManagedIdentityError.foreignPort(6800, 'socket closed (4003)', true)
+      throw WhaledManagedIdentityError.foreignPort(6800, 'socket closed (4003)', true)
     }
     const removal = await removeWslHostServer(userDataPath, connector, record)
     expect(removal.removed).toBe(false)

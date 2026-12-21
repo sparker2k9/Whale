@@ -46,44 +46,44 @@ describe('spawnWorkerThread heap limit', () => {
     const capped = spawnWorkerThread(ECHO_OR_EXHAUST, {
       eval: true,
       execArgv: [],
-      name: 'orca-port-scan'
+      name: 'whale-port-scan'
     })
     const writer = spawnWorkerThread(ECHO_OR_EXHAUST, {
       eval: true,
       execArgv: [],
-      name: 'orca-journal-sql-writer'
+      name: 'whale-journal-sql-writer'
     })
     Object.defineProperty(process, 'type', { value: 'utility', configurable: true })
     const utility = spawnWorkerThread(ECHO_OR_EXHAUST, {
       eval: true,
       execArgv: [],
-      name: 'orca-port-scan'
+      name: 'whale-port-scan'
     })
     const heavyUtility = spawnWorkerThread(ECHO_OR_EXHAUST, {
       eval: true,
       execArgv: [],
-      name: 'orca-journal-sql-reader'
+      name: 'whale-journal-sql-reader'
     })
     const usageScanUtility = spawnWorkerThread(ECHO_OR_EXHAUST, {
       eval: true,
       execArgv: [],
-      name: 'orca-usage-scan'
+      name: 'whale-usage-scan'
     })
     const rewindUtility = spawnWorkerThread(ECHO_OR_EXHAUST, {
       eval: true,
       execArgv: [],
-      name: 'orca-claude-rewind-transcript'
+      name: 'whale-claude-rewind-transcript'
     })
     const utilityWriter = spawnWorkerThread(ECHO_OR_EXHAUST, {
       eval: true,
       execArgv: [],
-      name: 'orca-journal-sql-writer'
+      name: 'whale-journal-sql-writer'
     })
     Object.defineProperty(process, 'type', { value: undefined, configurable: true })
     const plain = spawnWorkerThread(ECHO_OR_EXHAUST, {
       eval: true,
       execArgv: [],
-      name: 'orca-port-scan'
+      name: 'whale-port-scan'
     })
     try {
       expect(capped.resourceLimits?.maxOldGenerationSizeMb).toBe(MAIN_WORKER_HEAP_LIMIT_MB)
@@ -146,7 +146,7 @@ describe('spawnWorkerThread heap limit', () => {
         const worker = spawnWorkerThread(ECHO_OR_EXHAUST, {
           eval: true,
           execArgv: [],
-          name: 'orca-port-scan'
+          name: 'whale-port-scan'
         })
         // Uncapped, the exhaust request would grow to V8's multi-GB default instead of failing.
         if (worker.resourceLimits?.maxOldGenerationSizeMb !== MAIN_WORKER_HEAP_LIMIT_MB) {

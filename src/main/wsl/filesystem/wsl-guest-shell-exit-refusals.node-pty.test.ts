@@ -185,7 +185,7 @@ describe.skipIf(!SHELLS.includes('sh'))('bash as sh with a user INT trap that ex
       const removeUserFile = writeUserFile('user-env.sh', "trap 'exit' INT\n")
       try {
         const interrupt = (wsl: boolean) =>
-          signalThenLine('sh', wsl, 'SIGINT', { env: { ORCA_WSL_USER_ENV: '$HOME/user-env.sh' } })
+          signalThenLine('sh', wsl, 'SIGINT', { env: { WHALE_WSL_USER_ENV: '$HOME/user-env.sh' } })
         const withWrapper = await interrupt(true)
         const without = await interrupt(false)
         expect(without.exitCode).toBe(130)

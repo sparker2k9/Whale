@@ -1,4 +1,4 @@
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import type { RuntimeStore } from '../../runtime/construction/runtime-store-contract'
 import type { WorkspaceCleanupRunner } from './workspace-cleanup-runner'
 import { memoizeSuccessfulLoad } from '../../../shared/concurrency/memoize-successful-load'
@@ -9,7 +9,7 @@ import {
 } from './workspace-cleanup-rules-state'
 
 type GateDeps = {
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
   store: RuntimeStore
   isQuitting: () => boolean
   load: (afterRuleLessStartup: boolean) => Promise<WorkspaceCleanupRunner | null>

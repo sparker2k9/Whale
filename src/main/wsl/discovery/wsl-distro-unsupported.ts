@@ -1,21 +1,21 @@
 /**
- * Distros that can't host Orca's server, each refused with the step that fixes it. There is no
+ * Distros that can't host Whale's server, each refused with the step that fixes it. There is no
  * fallback once the WSL bridge is gone, so a refusal must say what to run, not only what failed.
  */
-import { OrcadHostUnsupportedError } from '../../orcad/diagnostics/orcad-host-unavailable'
-import { OrcadHostGlibcUnsupportedError } from '../../managed-server/lifecycle/orcad-runtime-target'
-import { RemoteNodeRuntimeSelfTestError } from '../../managed-server/install/orcad-remote-node-runtime-report'
+import { WhaledHostUnsupportedError } from '../../whaled/diagnostics/whaled-host-unavailable'
+import { WhaledHostGlibcUnsupportedError } from '../../managed-server/lifecycle/whaled-runtime-target'
+import { RemoteNodeRuntimeSelfTestError } from '../../managed-server/install/whaled-remote-node-runtime-report'
 import { wslHostAddRefusalText } from '../../../shared/remote-runtime/wsl-hosts/wsl-host-failure-copy'
 import { isWslDistroNotFoundText } from '../../../shared/terminal/pty/lifecycle/wsl-distro-not-found-output'
 
-/** Keeps OrcadHostUnsupportedError's name, so callers that classify by name still see it. */
-export class WslDistroVersion1Error extends OrcadHostUnsupportedError {
+/** Keeps WhaledHostUnsupportedError's name, so callers that classify by name still see it. */
+export class WslDistroVersion1Error extends WhaledHostUnsupportedError {
   constructor(readonly distro: string) {
     super(wslHostAddRefusalText('wsl1', { distro }).text)
   }
 }
 
-export class WslDistroNotRegisteredError extends OrcadHostUnsupportedError {
+export class WslDistroNotRegisteredError extends WhaledHostUnsupportedError {
   constructor(readonly distro: string) {
     super(wslHostAddRefusalText('notRegistered', { distro }).text)
   }
@@ -37,7 +37,7 @@ const NIXOS_STUB_LOADER = /NixOS cannot run dynamically linked executables/
 
 /** The shared server refusal plus the step that fixes it in a distro; null when there is none. */
 export function wslUnsupportedDistroFixMessage(error: unknown): string | null {
-  if (error instanceof OrcadHostGlibcUnsupportedError) {
+  if (error instanceof WhaledHostGlibcUnsupportedError) {
     return (
       `${error.message} Use a Linux release with glibc 2.28 or newer ` +
       '(for example Ubuntu 20.04 or Debian 10 and later).'
@@ -45,7 +45,7 @@ export function wslUnsupportedDistroFixMessage(error: unknown): string | null {
   }
   if (error instanceof RemoteNodeRuntimeSelfTestError && NIXOS_STUB_LOADER.test(error.output)) {
     return (
-      'NixOS can’t run Orca’s Node runtime as it is. Turn on nix-ld ' +
+      'NixOS can’t run Whale’s Node runtime as it is. Turn on nix-ld ' +
       '(programs.nix-ld.enable = true; in configuration.nix), run nixos-rebuild switch, ' +
       `then reconnect. (exit ${error.exitStatus ?? 'unknown'}: ${error.output})`
     )

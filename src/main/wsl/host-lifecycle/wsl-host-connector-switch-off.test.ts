@@ -1,11 +1,11 @@
-// Decision 4 with the bridge offline: a connect already waiting out an idle-stopped orcad's exit
+// Decision 4 with the bridge offline: a connect already waiting out an idle-stopped whaled's exit
 // when the WSL hosts switch turns off must not arm a liveness watch once the wait ends.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const exitWait = vi.hoisted(() => ({ release: () => {} }))
 vi.mock('./wsl-host-idle-stop', async (importOriginal) => ({
   ...(await importOriginal<object>()),
-  waitForIdleStoppedOrcadExit: () =>
+  waitForIdleStoppedWhaledExit: () =>
     new Promise<void>((resolve) => {
       exitWait.release = resolve
     })
@@ -16,8 +16,8 @@ const liveness = vi.hoisted(() => ({
   noteHolderExit: vi.fn(),
   isSettling: () => false
 }))
-vi.mock('../orcad/wsl-orcad-liveness-wiring', () => ({
-  createWslOrcadLivenessSupervisor: () => liveness
+vi.mock('../whaled/wsl-whaled-liveness-wiring', () => ({
+  createWslWhaledLivenessSupervisor: () => liveness
 }))
 vi.mock('../discovery/wsl-distro-holder', () => ({
   createWslDistroHolder: () => ({ ensureHeld: async () => {} })

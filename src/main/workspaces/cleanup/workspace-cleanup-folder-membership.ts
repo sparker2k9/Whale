@@ -1,6 +1,6 @@
 // Which worktrees one folder workspace lists, so cleanup removes them together or not at all (#44715).
 import { loadedBotGroupHomeFolderIds } from '../../bots/bot-group-runtime-registry'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import type { RuntimeStore } from '../../runtime/construction/runtime-store-contract'
 import type { Repo } from '../../../shared/repository/repo-types'
 import type { WorkspaceCleanupRepoOverride } from '../../../shared/workspace-cleanup/workspace-cleanup-policy'
@@ -48,14 +48,14 @@ export type FolderMembershipIndex = {
  * Control lists, attached worktrees and their lineage children alike, on any host. A bot's home is
  * not one piece of work, so its workspaces stay independent.
  *
- * A parent in another Orca store keeps that link only in the child's store, so each side sees half:
+ * A parent in another Whale store keeps that link only in the child's store, so each side sees half:
  * a child here whose parent is elsewhere may be in a folder there, so it is held (workers and bot
  * hand-overs aside), and this host's folders learn of children in paired servers' stores lazily via
  * `findPairedHeldFolders` only when a local folder actually has a removable member. */
 export function buildFolderMembership(
   store: RuntimeStore,
   summaries: readonly RuntimeWorktreePsSummary[],
-  runtime?: OrcaRuntimeService
+  runtime?: WhaleRuntimeService
 ): FolderMembershipIndex {
   const botHomes = new Set([
     ...(store.getBots?.() ?? []).map((bot) => folderWorkspaceKey(bot.folderWorkspaceId)),

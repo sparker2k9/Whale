@@ -21,7 +21,7 @@ const failure = vi.hoisted(() => ({ armWrite: false }))
 vi.mock('node:fs/promises', async (importOriginal) => {
   const actual = await importOriginal<typeof FsPromises>()
   const writeFile: typeof actual.writeFile = async (path, data, options) => {
-    if (failure.armWrite && String(path).includes('.orca-save-')) {
+    if (failure.armWrite && String(path).includes('.whale-save-')) {
       await actual.writeFile(path, 'half', options)
       throw Object.assign(new Error('no space left on device'), { code: 'ENOSPC' })
     }
@@ -35,9 +35,9 @@ describe('issue-command atomic write', () => {
   const commandPath = (): string => getIssueCommandFilePath(repoDir)
 
   beforeEach(() => {
-    repoDir = mkdtempSync(join(tmpdir(), 'orca-issue-cmd-atomic-'))
-    writeFileSync(join(repoDir, '.gitignore'), '.orca\n', 'utf8')
-    mkdirSync(join(repoDir, '.orca'))
+    repoDir = mkdtempSync(join(tmpdir(), 'whale-issue-cmd-atomic-'))
+    writeFileSync(join(repoDir, '.gitignore'), '.whale\n', 'utf8')
+    mkdirSync(join(repoDir, '.whale'))
   })
 
   afterEach(() => {
@@ -52,7 +52,7 @@ describe('issue-command atomic write', () => {
     await expect(writeIssueCommand(repoDir, 'echo new')).rejects.toThrow('no space left on device')
 
     expect(readFileSync(commandPath(), 'utf8')).toBe('echo old\n')
-    expect(readdirSync(join(repoDir, '.orca'))).toEqual(['issue-command'])
+    expect(readdirSync(join(repoDir, '.whale'))).toEqual(['issue-command'])
   })
 
   it.skipIf(process.platform === 'win32')('keeps the override file mode', async () => {

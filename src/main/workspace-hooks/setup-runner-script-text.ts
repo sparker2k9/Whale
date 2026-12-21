@@ -7,9 +7,9 @@ import { WINDOWS_RUNNER_MSYS_PATHCONV_RESTORE } from '../../shared/agent-launch/
 
 // Reject POSIX scripts before cmd can leave setup half-applied.
 const WINDOWS_RUNNER_SHEBANG_REFUSAL = [
-  'echo Orca setup: this script starts with a "#!" interpreter line, so it needs a POSIX shell. 1>&2',
-  'echo Orca setup: this worktree runs setup through cmd.exe, which cannot execute it. 1>&2',
-  'echo Orca setup: set the Windows terminal shell to Git Bash, or rewrite the script in cmd syntax. 1>&2',
+  'echo Whale setup: this script starts with a "#!" interpreter line, so it needs a POSIX shell. 1>&2',
+  'echo Whale setup: this worktree runs setup through cmd.exe, which cannot execute it. 1>&2',
+  'echo Whale setup: set the Windows terminal shell to Git Bash, or rewrite the script in cmd syntax. 1>&2',
   'exit /b 1',
   ''
 ].join('\r\n')
@@ -19,8 +19,8 @@ const WINDOWS_RUNNER_SHEBANG_REFUSAL = [
 // chcp prints "<localized text>: <page>" (some locales end with "."); skip the switch if that fails.
 const NON_ASCII_PATTERN = /[\u0080-\uffff]/
 const UTF8_CODE_PAGE_ENTRY =
-  'for /f "tokens=2 delims=:." %%c in (\'chcp\') do set /a orca_code_page=%%c\r\n' +
-  'if defined orca_code_page chcp 65001 >nul\r\n'
+  'for /f "tokens=2 delims=:." %%c in (\'chcp\') do set /a whale_code_page=%%c\r\n' +
+  'if defined whale_code_page chcp 65001 >nul\r\n'
 
 // Hooks stop at the first failing line; a precheck runs every line and reports the last one's code, as sh does.
 export function buildWindowsRunnerScript(script: string, failFast = true): string {
@@ -29,8 +29,8 @@ export function buildWindowsRunnerScript(script: string, failFast = true): strin
   // cmd /c reports the last command's code, not ERRORLEVEL, when exit /b runs inside a ( ) block.
   // Running the script as a subroutine makes the top-level exit /b report what the script set.
   let runnerScript = NON_ASCII_PATTERN.test(script)
-    ? `${header}${UTF8_CODE_PAGE_ENTRY}call :orca_setup_script\r\nchcp %orca_code_page% >nul & exit /b %errorlevel%\r\n:orca_setup_script\r\n`
-    : `${header}call :orca_setup_script\r\nexit /b %errorlevel%\r\n:orca_setup_script\r\n`
+    ? `${header}${UTF8_CODE_PAGE_ENTRY}call :whale_setup_script\r\nchcp %whale_code_page% >nul & exit /b %errorlevel%\r\n:whale_setup_script\r\n`
+    : `${header}call :whale_setup_script\r\nexit /b %errorlevel%\r\n:whale_setup_script\r\n`
   let isFirstLine = true
   let state: CmdParseState = { blockDepth: 0, inForSet: false }
   let continuedCommand = ''

@@ -1,10 +1,10 @@
-// @orca-isolated-worker -- vi.mock replaces the host records the service reads and writes.
+// @whale-isolated-worker -- vi.mock replaces the host records the service reads and writes.
 // With "WSL distros as hosts" off, only Connect makes a saved host's first connect this session;
 // a host that reached Ready reconnects, resumes and wakes as before.
 import { beforeEach, expect, it, vi } from 'vitest'
 import type { WslHostDeploymentRecord } from '../../../shared/remote-runtime/host-store/wsl-host-deployment-store'
 import type { WslHostConnector } from './wsl-host-connector-contract'
-import type { WslOrcadConnection } from '../orcad/wsl-orcad-connection-types'
+import type { WslWhaledConnection } from '../whaled/wsl-whaled-connection-types'
 import { WslHostService } from './wsl-host-service'
 import { noteWslHostIdleStop } from './wsl-host-idle-stop'
 import { resetWslHostSwitchOffStateReadsForTests } from './wsl-host-switch-off-gate'
@@ -28,7 +28,7 @@ vi.mock('./wsl-host-connection-record', async (importOriginal) => ({
 beforeEach(() => resetWslHostSwitchOffStateReadsForTests())
 
 // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the service only stores it
-const connection = {} as WslOrcadConnection
+const connection = {} as WslWhaledConnection
 
 function service(enabled: boolean, reachability: () => string = () => 'unreachable') {
   const connect = vi.fn(async () => connection)
@@ -72,7 +72,7 @@ it('refuses the user’s New Terminal on a host not connected this session, sayi
   const { created, connect } = service(false)
   created.setVisibleWork(['wsl:ubuntu'])
   await expect(created.ensureForRuntimeCall('wsl:ubuntu')).rejects.toThrow(
-    'The WSL host Ubuntu isn’t connected. Connect it in Settings → Remote Orca Servers.'
+    'The WSL host Ubuntu isn’t connected. Connect it in Settings → Remote Whale Servers.'
   )
   expect(connect).not.toHaveBeenCalled()
 })
@@ -118,6 +118,6 @@ it('wakes an idle-stopped host that reached Ready this session when its workspac
   await connectedThisSession(created)
   noteWslHostIdleStop('wsl:ubuntu')
   await created.focusHost('wsl:ubuntu')
-  // The wake is the one connect that may boot: Orca stopped this distro itself.
+  // The wake is the one connect that may boot: Whale stopped this distro itself.
   await vi.waitFor(() => expect(connect).toHaveBeenCalledWith('Ubuntu'))
 })

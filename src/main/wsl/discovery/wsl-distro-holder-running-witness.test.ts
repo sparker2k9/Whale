@@ -16,7 +16,7 @@ afterEach(async () => {
 })
 
 function holderWith(listRunningDistros: (child: WslDistroHolderChild) => Promise<string[]>) {
-  const userDataPath = mkdtempSync(join(tmpdir(), 'orca-wsl-holder-witness-'))
+  const userDataPath = mkdtempSync(join(tmpdir(), 'whale-wsl-holder-witness-'))
   dirs.push(userDataPath)
   const child = Object.assign(new EventEmitter(), {
     pid: 4300,

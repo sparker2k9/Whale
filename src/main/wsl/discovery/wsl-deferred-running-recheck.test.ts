@@ -26,7 +26,7 @@ function deps(state: { waiting: boolean; visible?: boolean }) {
 describe('the running recheck while refused work waits', () => {
   it('lists again after the first interval, then backs off to the cap', async () => {
     const recheck = deps({ waiting: true })
-    armWslDeferredRunningRecheck(recheck, 'orca-qa-a')
+    armWslDeferredRunningRecheck(recheck, 'whale-qa-a')
 
     await vi.advanceTimersByTimeAsync(WSL_DEFERRED_RECHECK_FIRST_MS - 1)
     expect(recheck.probe).not.toHaveBeenCalled()
@@ -42,7 +42,7 @@ describe('the running recheck while refused work waits', () => {
   it('stops once nothing waits', async () => {
     const state = { waiting: true }
     const recheck = deps(state)
-    armWslDeferredRunningRecheck(recheck, 'orca-qa-a')
+    armWslDeferredRunningRecheck(recheck, 'whale-qa-a')
     await vi.advanceTimersByTimeAsync(WSL_DEFERRED_RECHECK_FIRST_MS)
     state.waiting = false
     await vi.advanceTimersByTimeAsync(WSL_DEFERRED_RECHECK_MAX_MS * 5)
@@ -53,7 +53,7 @@ describe('the running recheck while refused work waits', () => {
   it('is not postponed by refusals that arrive faster than it fires', async () => {
     const recheck = deps({ waiting: true })
     for (let i = 0; i < 5; i++) {
-      armWslDeferredRunningRecheck(recheck, 'orca-qa-a')
+      armWslDeferredRunningRecheck(recheck, 'whale-qa-a')
       await vi.advanceTimersByTimeAsync(WSL_DEFERRED_RECHECK_FIRST_MS / 5)
     }
     expect(recheck.probe).toHaveBeenCalledTimes(1)
@@ -61,11 +61,11 @@ describe('the running recheck while refused work waits', () => {
 
   it('brings a backed-off recheck back to the first interval on a new refusal', async () => {
     const recheck = deps({ waiting: true })
-    armWslDeferredRunningRecheck(recheck, 'orca-qa-a')
+    armWslDeferredRunningRecheck(recheck, 'whale-qa-a')
     await vi.advanceTimersByTimeAsync(WSL_DEFERRED_RECHECK_FIRST_MS * 3)
     expect(recheck.probe).toHaveBeenCalledTimes(2)
     // Backed off to the cap now; a newly refused distro must not wait that long.
-    armWslDeferredRunningRecheck(recheck, 'orca-qa-b')
+    armWslDeferredRunningRecheck(recheck, 'whale-qa-b')
     await vi.advanceTimersByTimeAsync(WSL_DEFERRED_RECHECK_FIRST_MS)
     expect(recheck.probe).toHaveBeenCalledTimes(3)
   })
@@ -80,7 +80,7 @@ describe('the running recheck while refused work waits', () => {
     const start = Date.now()
     // A new wait on the same distro every minute (a different reader, or one pruned and back).
     for (let minute = 0; minute < 12; minute++) {
-      armWslDeferredRunningRecheck(recheck, minute % 2 ? 'Orca-QA-A' : 'orca-qa-a')
+      armWslDeferredRunningRecheck(recheck, minute % 2 ? 'Whale-QA-A' : 'whale-qa-a')
       await vi.advanceTimersByTimeAsync(60_000)
     }
     // One list per backoff step: 30 s, then 60 s, then every 120 s.
@@ -89,7 +89,7 @@ describe('the running recheck while refused work waits', () => {
 
   it('restarts at the first interval for a distro first refused while a tick lists', async () => {
     const recheck = deps({ waiting: true })
-    armWslDeferredRunningRecheck(recheck, 'orca-qa-a')
+    armWslDeferredRunningRecheck(recheck, 'whale-qa-a')
     await vi.advanceTimersByTimeAsync(WSL_DEFERRED_RECHECK_FIRST_MS * 3)
     expect(recheck.probe).toHaveBeenCalledTimes(2)
     let listed: () => void = () => {}
@@ -99,7 +99,7 @@ describe('the running recheck while refused work waits', () => {
     await vi.advanceTimersByTimeAsync(WSL_DEFERRED_RECHECK_MAX_MS)
     expect(recheck.probe).toHaveBeenCalledTimes(3)
     // Refused while that list was in flight: the list may predate the refusal.
-    armWslDeferredRunningRecheck(recheck, 'orca-qa-b')
+    armWslDeferredRunningRecheck(recheck, 'whale-qa-b')
     listed()
     await vi.advanceTimersByTimeAsync(WSL_DEFERRED_RECHECK_FIRST_MS)
     expect(recheck.probe).toHaveBeenCalledTimes(4)
@@ -108,7 +108,7 @@ describe('the running recheck while refused work waits', () => {
   it('pauses listing and pruning while no window is visible, backing off, then resumes', async () => {
     const state = { waiting: true, visible: false }
     const recheck = { ...deps(state), prune: vi.fn(() => Promise.resolve()) }
-    armWslDeferredRunningRecheck(recheck, 'orca-qa-a')
+    armWslDeferredRunningRecheck(recheck, 'whale-qa-a')
     await vi.advanceTimersByTimeAsync(WSL_DEFERRED_RECHECK_MAX_MS * 3)
     expect(recheck.probe).not.toHaveBeenCalled()
     // No registry read while hidden either, and ticks back off to the cap.
@@ -128,13 +128,13 @@ describe('the running recheck while refused work waits', () => {
       state.waiting = false
       return Promise.resolve([])
     })
-    armWslDeferredRunningRecheck(recheck, 'orca-qa-a')
+    armWslDeferredRunningRecheck(recheck, 'whale-qa-a')
     await vi.advanceTimersByTimeAsync(WSL_DEFERRED_RECHECK_FIRST_MS)
     expect(recheck.probe).toHaveBeenCalledTimes(1)
     expect(vi.getTimerCount()).toBe(0)
     // It stops and is refused again: a fresh run, first recheck at the first interval.
     state.waiting = true
-    armWslDeferredRunningRecheck(recheck, 'orca-qa-a')
+    armWslDeferredRunningRecheck(recheck, 'whale-qa-a')
     await vi.advanceTimersByTimeAsync(WSL_DEFERRED_RECHECK_FIRST_MS)
     expect(recheck.probe).toHaveBeenCalledTimes(2)
   })

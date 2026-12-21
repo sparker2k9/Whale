@@ -3,7 +3,7 @@ import type { WslHostsPolicyState } from '../../../shared/remote-runtime/wsl-hos
 
 // Main resolves the gate at launch and hands it to the backend core it spawns: every reader in the
 // backend must then answer as main's does, including serve-only and a cached policy block.
-const GATE_STATE_ENV = 'ORCA_WSL_HOSTS_GATE_STATE'
+const GATE_STATE_ENV = 'WHALE_WSL_HOSTS_GATE_STATE'
 
 // A fresh module graph per process: main's, then the backend's.
 async function processGate() {
@@ -55,7 +55,7 @@ const launches: {
 
 describe("the backend core adopts main's resolved WSL hosts gate", () => {
   it.each(launches)('answers as main does: $name', async (launch) => {
-    vi.stubEnv('ORCA_INTERNAL_WSL_HOSTS', launch.internalGate)
+    vi.stubEnv('WHALE_INTERNAL_WSL_HOSTS', launch.internalGate)
     const main = await processGate()
     main.shared.ignoreInheritedWslHostsGateState()
     await main.gate.configureWslHostsGate({

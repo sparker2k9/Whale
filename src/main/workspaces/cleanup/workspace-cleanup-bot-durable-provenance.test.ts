@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../shared/execution-host/execution-host'
 import type { PRInfo } from '../../../shared/github/pull-requests/pull-request-types'
-import { getDefaultPersistedState } from '../../../shared/orca-profiles/constants'
+import { getDefaultPersistedState } from '../../../shared/whale-profiles/constants'
 import type { Repo } from '../../../shared/repository/repo-types'
 import {
   evaluateWorkspaceCleanup,
@@ -24,7 +24,7 @@ import { BotItemsStore } from '../../bots/bot-items-store'
 import { peekWorktreeMetaForHost } from '../../persistence/loading-store/worktree-metadata/worktree-identity-metadata'
 import { mergeWorktreeMetaForWrite } from '../../persistence/loading-store/worktree-metadata/worktree-meta-write-normalization'
 import { partialRuntimeStore } from '../../runtime/construction/test-context/runtime-store-partial-fixture'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { retireSettledRun } from '../../runtime/orchestration/db/maintenance/settled-run-retirement'
 import { retireSettledRunWithHolds } from '../../runtime/orchestration/db/maintenance/settled-run-retirement-holds'
 import { OrchestrationDb } from '../../runtime/orchestration/db/orchestration-db'
@@ -63,7 +63,7 @@ const git = (cwd: string, ...args: string[]) =>
     encoding: 'utf8'
   }).trim()
 function createWt(branch: string, commit = false) {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'orca-bot-prov-')))
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'whale-bot-prov-')))
   closers.push(() => rmSync(root, { recursive: true, force: true }))
   const [repoPath, checkoutPath] = [join(root, 'repo'), join(root, 'wt')]
   execFileSync('git', ['init', '-b', 'main', repoPath])
@@ -219,7 +219,7 @@ async function runPass(wt: ReturnType<typeof createWt>, branch: string, a: PassO
     getExistingOrchestrationDb: () => a.db ?? null,
     ...(a.botItems ? { botItems: a.botItems } : {}),
     ...(hostPRCache ? { hostPRCache } : {})
-  } as unknown as OrcaRuntimeService
+  } as unknown as WhaleRuntimeService
   const [ws] = await collectWorkspaceCleanupWorkspaces({
     store,
     runtime,
@@ -294,8 +294,8 @@ describe('bot durable provenance, paired-server fail-closed, host-scoped meta, a
     const iRules = { ...mRules, inactive: inact }
     const merged = prOf('bot/remote', { headSha: wt.headOid })
     const open = prOf('bot/remote', { state: 'open', headSha: wt.headOid })
-    const onOrcad = (o?: PassOpts) =>
-      runPass(wt, 'refs/heads/bot/remote', { meta: fMeta, instId: 'orcad-inst', db, ...o })
+    const onWhaled = (o?: PassOpts) =>
+      runPass(wt, 'refs/heads/bot/remote', { meta: fMeta, instId: 'whaled-inst', db, ...o })
 
     const insAtt = `INSERT INTO remote_dispatch_attachments(dispatch_id,task_id,home_peer_fingerprint,runtime_epoch,state,stage,worktree_id,terminal_handle) VALUES('rd1','rt1','fp','ep','ready','ready',?,'tr1')`
     const insRes = `INSERT INTO worker_terminal_resources(id,origin_dispatch_id,owner_dispatch_id,worktree_id,terminal_handle,ownership_state,release_state) VALUES('rr1','rd1','rd1',?,'tr1','owned','retained')`
@@ -311,15 +311,15 @@ describe('bot durable provenance, paired-server fail-closed, host-scoped meta, a
       if (sql) {
         db.db.exec(sql)
       }
-      expect(await onOrcad({ rules: mRules, prCache: merged })).toEqual(mHold)
+      expect(await onWhaled({ rules: mRules, prCache: merged })).toEqual(mHold)
     }
     db.db.exec(`UPDATE federation_relay_items SET acked_at=datetime('now');`)
     const openHold = keep('open-pr', 'inactive')
-    expect(await onOrcad({ rules: iRules, prCache: open, now: OLD + 2 * DAY })).toEqual(openHold)
-    expect(await onOrcad({ prCache: merged })).toEqual(UNMATCHED)
+    expect(await onWhaled({ rules: iRules, prCache: open, now: OLD + 2 * DAY })).toEqual(openHold)
+    expect(await onWhaled({ prCache: merged })).toEqual(UNMATCHED)
     const clearSql = `DELETE FROM federation_relay_items; DELETE FROM remote_questions; DELETE FROM worker_terminal_resources; DELETE FROM remote_dispatch_attachments;`
     db.db.exec(clearSql)
-    expect(await onOrcad({ prCache: merged, now: D8 })).toEqual(UNMATCHED)
+    expect(await onWhaled({ prCache: merged, now: D8 })).toEqual(UNMATCHED)
   })
 
   it('isolates host meta, excludes federated_dispatches, clears stale botOwner, and enforces ancestor manual-reparent + atomic retirement holds', async () => {
@@ -367,7 +367,7 @@ describe('bot durable provenance, paired-server fail-closed, host-scoped meta, a
     const [wtFx, wtLeg, wtSsh] = ['repo-1::/tmp/fx', 'repo-1::/tmp/leg', 'repo-1::/tmp/ssh']
     const fxAt = Date.parse('2026-10-01T00:00:00Z')
     db.db.exec(
-      `INSERT INTO runs(id,objective) VALUES('rf','b'),('rfail','b'); INSERT INTO dispatch_contexts(id,run_id,task_id,status,origin_ref,created_at,completed_at,host_scope) VALUES('df','rf','tf','completed','bot-item:1','2026-10-01 00:00:00','2026-10-01 00:00:05',NULL),('dfx','rfail','t1','failed','bot-item:1','2026-10-01 00:00:00','2026-10-01 00:00:05',NULL),('dleg','rfail','t2','failed','bot-item:2','2026-10-02 00:00:00','2026-10-02 00:00:08',NULL),('dssh','rfail','t3','failed','bot-item:3','2026-10-03 00:00:00','2026-10-03 00:00:05','{"kind":"ssh","targetId":"b"}'); INSERT INTO federated_dispatches(dispatch_id,environment_id,environment_name,peer_fingerprint) VALUES('df','e1','orcad','fp');`
+      `INSERT INTO runs(id,objective) VALUES('rf','b'),('rfail','b'); INSERT INTO dispatch_contexts(id,run_id,task_id,status,origin_ref,created_at,completed_at,host_scope) VALUES('df','rf','tf','completed','bot-item:1','2026-10-01 00:00:00','2026-10-01 00:00:05',NULL),('dfx','rfail','t1','failed','bot-item:1','2026-10-01 00:00:00','2026-10-01 00:00:05',NULL),('dleg','rfail','t2','failed','bot-item:2','2026-10-02 00:00:00','2026-10-02 00:00:08',NULL),('dssh','rfail','t3','failed','bot-item:3','2026-10-03 00:00:00','2026-10-03 00:00:05','{"kind":"ssh","targetId":"b"}'); INSERT INTO federated_dispatches(dispatch_id,environment_id,environment_name,peer_fingerprint) VALUES('df','e1','whaled','fp');`
     )
     const insWd = `INSERT INTO worker_dispatches(dispatch_id,state,stage,worktree_id,effects,created_at) VALUES('df','succeeded','released',?,?,'2026-10-01 00:00:00'),('dfx','failed','worktree_created',?,?,'2026-10-01 00:00:00'),('dleg','failed','released',?,?,'2026-10-02 00:00:00'),('dssh','failed','released',?,?,'2026-10-03 00:00:00')`
     const fedFx = fx(wtId, { createdAt: OLD, hostScope: '{"kind":"local","hostId":"local"}' })
@@ -417,7 +417,7 @@ describe('bot durable provenance, paired-server fail-closed, host-scoped meta, a
     )
     Array.from({ length: 65 }, (_, i) => insPad.run(`dpad-${i}`, `tpad-${i}`))
     db.db.exec(
-      `INSERT INTO dispatch_contexts(id,run_id,task_id,status,origin_ref,created_at,completed_at) VALUES('dheld','rheld','th','completed','bot-item:h','${ts}','${ts}'); INSERT INTO federated_dispatches(dispatch_id,environment_id,environment_name,peer_fingerprint,created_at,updated_at) VALUES('dpad-0','e1','orcad','fp','${ts}','${ts}');`
+      `INSERT INTO dispatch_contexts(id,run_id,task_id,status,origin_ref,created_at,completed_at) VALUES('dheld','rheld','th','completed','bot-item:h','${ts}','${ts}'); INSERT INTO federated_dispatches(dispatch_id,environment_id,environment_name,peer_fingerprint,created_at,updated_at) VALUES('dpad-0','e1','whaled','fp','${ts}','${ts}');`
     )
     const insHeld = `INSERT INTO worker_dispatches(dispatch_id,state,stage,worktree_id,effects,created_at,updated_at) VALUES('dheld','succeeded','released',?,?,'${ts}','${ts}')`
     db.db.prepare(insHeld).run(wtHeld.id, fx(wtHeld.id))

@@ -18,7 +18,7 @@ import {
   agentJournalSubmissionKey
 } from '../../../shared/agent-session/journal/agent-session-journal-item-key'
 import { partialRuntimeStore } from '../../runtime/construction/test-context/runtime-store-partial-fixture'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { ensureAgentSessionAttachmentClaimTables } from '../../native-chat/agent-session-attachments/agent-session-attachment-claims'
 import { applyJournalDomainItem } from '../../native-chat/agent-session-journal/journal-domain-item'
 import { insertJournalDomainImportedSubmission } from '../../native-chat/agent-session-journal/journal-domain-import-submissions'
@@ -102,7 +102,7 @@ describe('bot worktree cleanup SQLite and automation-index N/10N bounds', () => 
           target,
           {
             kind: 'item',
-            identity: { provider: 'orca', clientMessageId: id },
+            identity: { provider: 'whale', clientMessageId: id },
             body,
             options: {
               fence: 1,
@@ -145,7 +145,7 @@ describe('bot worktree cleanup SQLite and automation-index N/10N bounds', () => 
         )
 
       const key = (clientMessageId: string) =>
-        agentJournalItemKey({ provider: 'orca', clientMessageId })
+        agentJournalItemKey({ provider: 'whale', clientMessageId })
       const prevTurnItemId = key('turn-prev')
       const prevResetsAt = NOW + 60_000
       const contMessageId = usageLimitContinueMessageId(
@@ -407,7 +407,7 @@ describe('bot worktree cleanup SQLite and automation-index N/10N bounds', () => 
     // 4. Verify exact SQLite VM-step constancy at N=1,000 vs 10N=10,000 via sqlite3 `.stats vmstep` on real migrated schema.
     if (spawnSync('sqlite3', ['--version'], { stdio: 'ignore' }).status === 0) {
       const measureVmSteps = (n: number): number[] => {
-        const dir = mkdtempSync(join(tmpdir(), 'orca-ul-vmstep-'))
+        const dir = mkdtempSync(join(tmpdir(), 'whale-ul-vmstep-'))
         const dbPath = join(dir, 'journal.db')
         try {
           const fileDb = new Database(dbPath)
@@ -676,7 +676,7 @@ describe('bot worktree cleanup SQLite and automation-index N/10N bounds', () => 
           }
           return {}
         }
-      } as unknown as OrcaRuntimeService
+      } as unknown as WhaleRuntimeService
 
       scanWorkspaceCleanupOverride = async (_s, scanArgs, scanOpts) => {
         const ids = scanArgs?.worktreeIds ?? []

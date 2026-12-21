@@ -22,7 +22,7 @@ import { scanWorkspaceCleanup } from '../../ipc/workspace-cleanup/workspace-clea
 import type { WorkspaceCleanupBotHoldsRuntime } from '../../ipc/workspace-cleanup/workspace-cleanup-scan-bot-holds'
 import type * as WorktreeListingModule from '../../ipc/workspace-cleanup/workspace-cleanup-worktree-listing'
 import { partialRuntimeStore } from '../../runtime/construction/test-context/runtime-store-partial-fixture'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { OrchestrationDb } from '../../runtime/orchestration/db/orchestration-db'
 import { listWorkerCreatedWorktrees } from '../../runtime/orchestration/db/worker-dispatch/worker-created-worktrees'
 import type { RepoWorktreeRowDeps } from '../../runtime/workspaces/catalog/repo-worktree-row-resolution'
@@ -82,7 +82,7 @@ afterEach(() => {
 
 describe('bot worktree cleanup removal-recheck O(1) bounds', () => {
   it('caches active bot-item file-link containment in-worker across 75 and 750 rechecks with 10k links and invalidates on writes', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-file-hold-perf-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-file-hold-perf-'))
     const dbPath = join(dir, 'bot-items.sqlite')
     const store = BotItemsStore.open(dbPath)
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: test fixture stub provides the subset of fields exercised by this test.
@@ -219,7 +219,7 @@ describe('bot worktree cleanup removal-recheck O(1) bounds', () => {
   })
 
   it('scopes listWorkerCreatedWorktrees and real scanWorkspaceCleanup to indexed seeks across N=1k and 10N=10k unrelated orchestration rows', async () => {
-    const root = realpathSync(mkdtempSync(join(tmpdir(), 'orca-scoped-worker-scan-')))
+    const root = realpathSync(mkdtempSync(join(tmpdir(), 'whale-scoped-worker-scan-')))
     cleanups.push(() => rmSync(root, { recursive: true, force: true }))
     const repoPath = join(root, 'repo')
     const worktreePath = join(root, 'wt-target')
@@ -392,7 +392,7 @@ describe('bot worktree cleanup removal-recheck O(1) bounds', () => {
 
   // Guards STA-25017 (regression from #61202): fast repos stream annotated rows before slow siblings finish listing.
   it('streams annotated fast-repo rows before a blocked sibling repo finishes listing', async () => {
-    const root = realpathSync(mkdtempSync(join(tmpdir(), 'orca-stream-barrier-')))
+    const root = realpathSync(mkdtempSync(join(tmpdir(), 'whale-stream-barrier-')))
     const db = new OrchestrationDb(':memory:')
     const items = BotItemsStore.open(':memory:')
     cleanups.push(() => {
@@ -638,7 +638,7 @@ describe('bot worktree cleanup removal-recheck O(1) bounds', () => {
       readStoreInstallationId: async () => 'i1',
       listConnectedClientSessions: () => [],
       getConnectedPairedServers: () => []
-    } as unknown as OrcaRuntimeService
+    } as unknown as WhaleRuntimeService
 
     const rules = {
       ...getDefaultWorkspaceCleanupRules(),

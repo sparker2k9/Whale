@@ -6,7 +6,7 @@ import { WORKSPACE_CLEANUP_RULE_GRACE_MS } from '../../../shared/workspace-clean
 import { BotItemsStore } from '../../bots/bot-items-store'
 import { OrchestrationDb } from '../../runtime/orchestration/db/orchestration-db'
 import { partialRuntimeStore } from '../../runtime/construction/test-context/runtime-store-partial-fixture'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { migrateJournalDomainSchema } from '../../native-chat/agent-session-journal/journal-domain-schema'
 import { JournalSqlScope } from '../../native-chat/agent-session-journal/journal-sql-scope'
 import {
@@ -347,7 +347,7 @@ describe('bot worktree cleanup N/10N performance contracts', () => {
     const runtimeStub = {
       listTerminals: async () => ({ truncated: false, terminals: [] }),
       getLocalProvider: () => ({ listProcesses: async () => [] })
-    } as unknown as OrcaRuntimeService
+    } as unknown as WhaleRuntimeService
     const heldWorkspaces = Array.from({ length: 750 }, (_, i) =>
       makeWorkspace(i, ['active-workspace'])
     )

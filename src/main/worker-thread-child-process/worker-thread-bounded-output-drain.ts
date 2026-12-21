@@ -5,7 +5,7 @@ import type { ChildProcess } from 'node:child_process'
 
 const EXIT_DRAIN_QUIET_MS = 1_000
 const EXIT_DRAIN_MAX_MS = 3_000
-const INCOMPLETE_STDOUT = 'ERR_ORCA_CHILD_STDOUT_DRAIN_INCOMPLETE'
+const INCOMPLETE_STDOUT = 'ERR_WHALE_CHILD_STDOUT_DRAIN_INCOMPLETE'
 
 /** A surviving pipe writer can withhold EOF after the child has already exited. */
 export function boundWorkerChildOutputAfterExit(

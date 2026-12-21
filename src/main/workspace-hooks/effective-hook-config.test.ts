@@ -2,12 +2,12 @@ import { describe, expect, it } from 'vitest'
 import type { WorkspaceHookOwner } from '../../shared/workspace-setup/hooks/workspace-hook-owner'
 import { getDefaultRepoHookSettings } from '../../shared/workspace-setup/repo-hook-settings-defaults'
 import {
-  withOrcaHookRepoAlwaysTrusted,
-  withOrcaHookScriptConfirmed
-} from '../../shared/workspace-setup/hooks/orca-hook-trust-entries'
+  withWhaleHookRepoAlwaysTrusted,
+  withWhaleHookScriptConfirmed
+} from '../../shared/workspace-setup/hooks/whale-hook-trust-entries'
 import {
   checkCreatedWorktreeSetupTrust,
-  hashOrcaHookTrustContent
+  hashWhaleHookTrustContent
 } from './created-worktree-setup-trust'
 import {
   formatUnattendedSetupSkipWarning,
@@ -55,21 +55,21 @@ describe('resolveUnattendedSetupLaunch', () => {
 
   it('runs shared hooks automatically when the repo is always-trusted, unless repo id collides across hosts', () => {
     const repo = makeRepo()
-    const trusted = withOrcaHookRepoAlwaysTrusted({}, repo.id, 1)
+    const trusted = withWhaleHookRepoAlwaysTrusted({}, repo.id, 1)
 
-    expect(resolveUnattendedSetupLaunch(repo, undefined, { trustedOrcaHooks: trusted })).toEqual({
+    expect(resolveUnattendedSetupLaunch(repo, undefined, { trustedWhaleHooks: trusted })).toEqual({
       decision: 'run'
     })
     // Respect explicit project skip-by-default even on trusted repos.
     expect(
       resolveUnattendedSetupLaunch(makeRepo({ setupRunPolicy: 'skip-by-default' }), undefined, {
-        trustedOrcaHooks: trusted
+        trustedWhaleHooks: trusted
       })
     ).toEqual({ decision: 'skip' })
     // Cross-host repo.id collision must not honor repo-wide trust without a setup hash.
     expect(
       resolveUnattendedSetupLaunch(repo, undefined, {
-        trustedOrcaHooks: trusted,
+        trustedWhaleHooks: trusted,
         repos: [{ id: repo.id }, { id: repo.id }]
       })
     ).toEqual({ decision: 'skip', skippedUnapprovedSharedHooks: true })
@@ -78,10 +78,10 @@ describe('resolveUnattendedSetupLaunch', () => {
   it('runs shared hooks with hash pinning when specific setup content was approved, blocking tampered branches', () => {
     const repo = makeRepo()
     const approvedScript = 'pnpm install'
-    const approvedHash = hashOrcaHookTrustContent(approvedScript)
-    const trusted = withOrcaHookScriptConfirmed({}, repo.id, 'setup', approvedHash, 1)
+    const approvedHash = hashWhaleHookTrustContent(approvedScript)
+    const trusted = withWhaleHookScriptConfirmed({}, repo.id, 'setup', approvedHash, 1)
 
-    const launch = resolveUnattendedSetupLaunch(repo, 'inherit', { trustedOrcaHooks: trusted })
+    const launch = resolveUnattendedSetupLaunch(repo, 'inherit', { trustedWhaleHooks: trusted })
     expect(launch).toEqual({ decision: 'run', approvedSetupHashes: [approvedHash] })
 
     // Matching branch passes trust check and runs setup.

@@ -7,7 +7,7 @@ import type { Repo } from '../../../shared/repository/repo-types'
 import type { PRCacheView } from '../../../shared/sidebar-list/feed-facts/workspace-review-facts'
 import type { RuntimeWorktreePsSummary } from '../../../shared/worktree/catalog/runtime-worktree-contracts'
 import type { RuntimeStore } from '../../runtime/construction/runtime-store-contract'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import type { BotOrchestrationSnapshot } from './workspace-cleanup-bot-orchestration'
 import {
   collectWorktreePrItemRefs,
@@ -123,7 +123,7 @@ export function collectWorktreeBotItemsCleanupQuery(args: {
 }
 
 export function readWorktreeBotItemsCleanupHolds(
-  args: Parameters<typeof collectWorktreeBotItemsCleanupQuery>[0] & { runtime: OrcaRuntimeService }
+  args: Parameters<typeof collectWorktreeBotItemsCleanupQuery>[0] & { runtime: WhaleRuntimeService }
 ): Promise<BotItemsCleanupHolds> {
   const botItemsHost = args.runtime.botItems
   return readBotItemsCleanupHolds({

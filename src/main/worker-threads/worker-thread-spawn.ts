@@ -25,17 +25,17 @@ export const UTILITY_WORKER_HEAP_LIMIT_MB = 256
 
 /** Owners of unflushed durable writes: losing one mid-session would drop writes silently. */
 const UNCAPPED_MAIN_ROLES: ReadonlySet<WorkerThreadRole> = new Set([
-  'orca-bots-db',
-  'orca-journal-sql-writer',
-  'orca-profile-state-backup',
-  'orca-profile-state-writer'
+  'whale-bots-db',
+  'whale-journal-sql-writer',
+  'whale-profile-state-backup',
+  'whale-profile-state-writer'
 ])
 
 /** Utility workers whose real-world corpora legitimately exceed 512 MB (large usage scans, legacy journal imports, full-transcript forks). */
 const UNCAPPED_UTILITY_ROLES: ReadonlySet<WorkerThreadRole> = new Set([
-  'orca-claude-rewind-transcript',
-  'orca-journal-sql-reader',
-  'orca-usage-scan'
+  'whale-claude-rewind-transcript',
+  'whale-journal-sql-reader',
+  'whale-usage-scan'
 ])
 
 /** Cap workers in Electron main and lightweight utility processes; leave durable writers, heavy corpus roles, and plain CLI/daemon uncapped. */

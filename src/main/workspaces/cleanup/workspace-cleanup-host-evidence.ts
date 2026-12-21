@@ -1,6 +1,6 @@
 // Host-level workspace filtering, Git-scan gating, and local editor/activity blockers for cleanup.
 import type { RuntimeStore } from '../../runtime/construction/runtime-store-contract'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { worktreeIdentityKey } from '../../../shared/worktree/id'
 import { summaryHostId } from './workspace-cleanup-folder-membership'
 import { listClientUnsavedEditorWorktreeIds } from './workspace-cleanup-client-unsaved-editors'
@@ -112,7 +112,7 @@ export function cleanupInputWithoutGit(
 /** Every connected window, this host's own included, reports its unsaved buffers; the session adds drafts no window holds open. Keyed by identity so path spellings match. */
 export function dirtyEditorWorktreeIds(
   store: RuntimeStore,
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
 ): Set<string> {
   const session = store.getWorkspaceSession?.(LOCAL_EXECUTION_HOST_ID)
   const ids = new Set([...listClientUnsavedEditorWorktreeIds(runtime)].map(worktreeIdentityKey))
@@ -172,7 +172,7 @@ export async function findBotCleanupPRBackfillIds(args: {
   repos: ReadonlyMap<string, Repo>
   policies: ReadonlyMap<string, ResolvedWorkspaceCleanupPolicy>
   store: RuntimeStore
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
   preGit: BotCleanupPreGitContext
   anyRuleEnabled: boolean
   anyGeneralRuleEnabled: boolean

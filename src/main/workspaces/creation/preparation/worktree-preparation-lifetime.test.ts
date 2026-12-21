@@ -1,7 +1,7 @@
 import { lstat, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { WorktreePreparationOperation } from '../../../git/worktrees/creation/worktree-preparation-operation'
 import { listPreparations, startPreparation } from './worktree-create-preparation-pool'
@@ -22,7 +22,7 @@ async function git(cwd: string, ...args: string[]): Promise<string> {
 }
 
 beforeEach(async () => {
-  root = await realpath(await mkdtemp(join(tmpdir(), 'orca-preparation-lifetime-')))
+  root = await realpath(await mkdtemp(join(tmpdir(), 'whale-preparation-lifetime-')))
   repoPath = join(root, 'repo')
   materialize = Promise.withResolvers<void>()
   await git(root, 'init', '--quiet', repoPath)

@@ -1,4 +1,4 @@
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import type { IPtyProvider } from '../../providers/pty/provider-contract'
 import { inspectPtyProviderProcess } from '../../providers/pty/process-inspection'
 import { worktreePtyOwnership } from '../../providers/pty/worktree-ownership'
@@ -183,7 +183,7 @@ export type WorkspaceCleanupRemovalEvidence = {
  * minutes old by then, and a turn that started since leaves the process tree unchanged. Null when the
  * row can't be read, so nothing can prove the workspace idle. */
 export async function readWorkspaceCleanupRemovalEvidence(
-  runtime: WorkspaceCleanupTerminalRuntime & Pick<OrcaRuntimeService, 'getWorktreePs'>,
+  runtime: WorkspaceCleanupTerminalRuntime & Pick<WhaleRuntimeService, 'getWorktreePs'>,
   worktreeId: string
 ): Promise<WorkspaceCleanupRemovalEvidence | null> {
   const inspection = await inspectWorkspaceCleanupTerminals(runtime, worktreeId)

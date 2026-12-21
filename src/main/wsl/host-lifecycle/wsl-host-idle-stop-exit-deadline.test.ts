@@ -1,9 +1,9 @@
-// #69749: a wake waits only what is left of the old orcad's shutdown window, measured from the
+// #69749: a wake waits only what is left of the old whaled's shutdown window, measured from the
 // first idle-stop close, not a fresh window per wake.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   noteWslHostIdleStop,
-  waitForIdleStoppedOrcadExit,
+  waitForIdleStoppedWhaledExit,
   withWslHostIdleStop
 } from './wsl-host-idle-stop'
 
@@ -19,7 +19,7 @@ function track(wait: Promise<void>): { done: () => boolean } {
   return { done: () => done }
 }
 
-describe('waiting out an idle-stopped orcad before a wake', () => {
+describe('waiting out an idle-stopped whaled before a wake', () => {
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'performance'] })
   })
@@ -32,7 +32,7 @@ describe('waiting out an idle-stopped orcad before a wake', () => {
   it('waits only the remainder of the window that began at the close', async () => {
     noteWslHostIdleStop(ENVIRONMENT_ID)
     await vi.advanceTimersByTimeAsync(10_000)
-    const wait = track(waitForIdleStoppedOrcadExit(ENVIRONMENT_ID))
+    const wait = track(waitForIdleStoppedWhaledExit(ENVIRONMENT_ID))
     await vi.advanceTimersByTimeAsync(5_900)
     expect(wait.done()).toBe(false)
     await vi.advanceTimersByTimeAsync(100)
@@ -43,7 +43,7 @@ describe('waiting out an idle-stopped orcad before a wake', () => {
     noteWslHostIdleStop(ENVIRONMENT_ID)
     await vi.advanceTimersByTimeAsync(12_000)
     noteWslHostIdleStop(ENVIRONMENT_ID)
-    const wait = track(waitForIdleStoppedOrcadExit(ENVIRONMENT_ID))
+    const wait = track(waitForIdleStoppedWhaledExit(ENVIRONMENT_ID))
     await vi.advanceTimersByTimeAsync(4_000)
     expect(wait.done()).toBe(true)
   })
@@ -51,14 +51,14 @@ describe('waiting out an idle-stopped orcad before a wake', () => {
   it('does not wait at all once the window has passed', async () => {
     noteWslHostIdleStop(ENVIRONMENT_ID)
     await vi.advanceTimersByTimeAsync(20_000)
-    const wait = track(waitForIdleStoppedOrcadExit(ENVIRONMENT_ID))
+    const wait = track(waitForIdleStoppedWhaledExit(ENVIRONMENT_ID))
     await vi.advanceTimersByTimeAsync(0)
     expect(wait.done()).toBe(true)
   })
 
-  it('still ends early when liveness sees the old orcad exit', async () => {
+  it('still ends early when liveness sees the old whaled exit', async () => {
     noteWslHostIdleStop(ENVIRONMENT_ID)
-    const wait = track(waitForIdleStoppedOrcadExit(ENVIRONMENT_ID))
+    const wait = track(waitForIdleStoppedWhaledExit(ENVIRONMENT_ID))
     await vi.advanceTimersByTimeAsync(1_000)
     expect(wait.done()).toBe(false)
     withWslHostIdleStop(DISTRO, null, { state: 'idle', terminals: 'unverifiable' })

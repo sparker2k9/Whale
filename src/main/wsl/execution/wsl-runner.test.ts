@@ -1,9 +1,9 @@
 import { afterEach, expect, it, vi } from 'vitest'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { getWslGuestEnvironment } from './wsl-guest-environment'
 import { runWslProcess } from './wsl-runner'
 
-vi.mock('@orca/process-host', () => ({ runProcess: vi.fn() }))
+vi.mock('@whale/process-host', () => ({ runProcess: vi.fn() }))
 vi.mock('./wsl-guest-environment', () => ({ getWslGuestEnvironment: vi.fn() }))
 
 afterEach(() => {

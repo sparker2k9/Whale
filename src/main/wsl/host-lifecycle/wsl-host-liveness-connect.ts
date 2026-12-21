@@ -1,7 +1,7 @@
 /** How the WSL host connector hands a connect to liveness. */
-import type { WslOrcadConnection } from '../orcad/wsl-orcad-connection-types'
-import type { WslOrcadConnectIntent } from '../orcad/wsl-orcad-connection-status'
-import { whileBackgroundFenced } from '../orcad/wsl-orcad-connect-stop-fence'
+import type { WslWhaledConnection } from '../whaled/wsl-whaled-connection-types'
+import type { WslWhaledConnectIntent } from '../whaled/wsl-whaled-connection-status'
+import { whileBackgroundFenced } from '../whaled/wsl-whaled-connect-stop-fence'
 
 /**
  * A no-boot connect holds a stop fence through its arm, so a terminate heard (or a wsl.exe it
@@ -9,12 +9,12 @@ import { whileBackgroundFenced } from '../orcad/wsl-orcad-connect-stop-fence'
  */
 export function connectWslHostLiveness(
   liveness: {
-    connect(distro: string, options: WslOrcadConnectIntent): Promise<WslOrcadConnection>
+    connect(distro: string, options: WslWhaledConnectIntent): Promise<WslWhaledConnection>
   },
   distro: string,
-  options: WslOrcadConnectIntent,
+  options: WslWhaledConnectIntent,
   noBoot: boolean
-): Promise<WslOrcadConnection> {
+): Promise<WslWhaledConnection> {
   return noBoot
     ? whileBackgroundFenced(distro, () => liveness.connect(distro, options))
     : liveness.connect(distro, options)

@@ -21,7 +21,7 @@ vi.mock('../discovery/wsl-background-distro-gate', async (importOriginal) => ({
 const { WslHostService } = await import('./wsl-host-service')
 const { ensureWslHostForRuntimeCall } = await import('./wsl-host-runtime-call')
 const { WSL_HOSTS_DISABLED_MESSAGE } = await import('./wsl-host-add-admission')
-const { OrcaRuntimeService } = await import('../../runtime/orca-runtime')
+const { WhaleRuntimeService } = await import('../../runtime/whale-runtime')
 const { partialRuntimeStore, storeFolderWorkspace } =
   await import('../../runtime/construction/test-context/runtime-store-partial-fixture')
 const { noteWslBridgeOffline, resetWslBridgeOfflineForTests, setWslBridgeOfflineProjectRoots } =
@@ -100,7 +100,7 @@ describe('the WSL hosts switch off once the bridge is offline', () => {
 
 describe("a folder workspace's background launch scope", () => {
   const FOLDER = '\\\\wsl.localhost\\Ubuntu\\home\\dev\\notes'
-  class Probe extends OrcaRuntimeService {
+  class Probe extends WhaleRuntimeService {
     scope(selector: string) {
       return this.resolveFolderWorkspaceLaunchScope(selector)
     }

@@ -98,7 +98,7 @@ export function listHostNativeChats(): AgentSessionRecord[] {
   return store && !store.readOnly ? store.listRecords() : []
 }
 
-export type OrcaChatDeletionObserver = {
+export type WhaleChatDeletionObserver = {
   started: (sessionId: string) => void
   settled: (sessionId: string, deleted: boolean | null) => void
 }
@@ -111,7 +111,7 @@ export type OrcaChatDeletionObserver = {
 export async function forgetHostNativeChats(
   chats: readonly AgentSessionRecord[],
   shouldForget: (chat: AgentSessionRecord) => Promise<boolean>,
-  observer?: OrcaChatDeletionObserver
+  observer?: WhaleChatDeletionObserver
 ): Promise<ChatHistorySweepResult> {
   const result: ChatHistorySweepResult = { deleted: 0, failed: 0, freedBytes: 0 }
   for (const chat of [...chats].sort((left, right) => right.createdAt - left.createdAt)) {
@@ -193,7 +193,7 @@ export async function sweepNativeChatsWithTelemetry(input: {
     chats: AgentSessionRecord[],
     shouldForget: (chat: AgentSessionRecord) => Promise<boolean>
   ) => Promise<ChatHistorySweepResult>
-  isOrcaChatsEnabled?: () => boolean
+  isWhaleChatsEnabled?: () => boolean
   nativeBudgetEndsAt?: number
 }): Promise<{
   result: ChatHistorySweepResult
@@ -211,8 +211,8 @@ export async function sweepNativeChatsWithTelemetry(input: {
   }
   const nativeKept = { idleGrace: 0, activeOrOpen: 0, uncopied: 0 }
   let outOfScope = 0
-  const { listNativeChats, forgetNativeChats, isOrcaChatsEnabled } = input
-  if (!listNativeChats || !forgetNativeChats || !isOrcaChatsEnabled?.()) {
+  const { listNativeChats, forgetNativeChats, isWhaleChatsEnabled } = input
+  if (!listNativeChats || !forgetNativeChats || !isWhaleChatsEnabled?.()) {
     return {
       result: { deleted: 0, failed: 0, freedBytes: 0 },
       totals,
@@ -240,7 +240,7 @@ export async function sweepNativeChatsWithTelemetry(input: {
       listed: input.listed,
       parentIds: input.parentIds,
       botsRoot: input.botsRoot,
-      isEnabled: isOrcaChatsEnabled,
+      isEnabled: isWhaleChatsEnabled,
       budgetEndsAt: input.nativeBudgetEndsAt,
       kept: groupKept,
       onKept: () => {

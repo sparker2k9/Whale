@@ -6,9 +6,9 @@ import {
   isBunVirtualPath
 } from '../../shared/runtime/bun-compiled-executable'
 
-declare const __ORCA_BUNDLED_AOT_WORKERS__: boolean | undefined
+declare const __WHALE_BUNDLED_AOT_WORKERS__: boolean | undefined
 
-/** Repo-relative `.js` paths bundled into desktop `orca-runtime` beside `Bun.main`. */
+/** Repo-relative `.js` paths bundled into desktop `whale-runtime` beside `Bun.main`. */
 export const BUNDLED_BUN_AOT_WORKER_ENTRIES: Readonly<Record<string, string>> = {
   'usage-scan-worker-entry.js': 'src/main/usage/scan-worker/usage-scan-worker-entry.js',
   'session-search-worker-entry.js':
@@ -43,8 +43,8 @@ export function resolveBundledBunAotWorkerPath(
   const hasBundledWorkers =
     options.hasBundledWorkers ??
     (isBunAotExecutable() &&
-      typeof __ORCA_BUNDLED_AOT_WORKERS__ === 'boolean' &&
-      __ORCA_BUNDLED_AOT_WORKERS__)
+      typeof __WHALE_BUNDLED_AOT_WORKERS__ === 'boolean' &&
+      __WHALE_BUNDLED_AOT_WORKERS__)
   if (!hasBundledWorkers) {
     return null
   }
@@ -82,7 +82,7 @@ export function resolveWorkerThreadEntryPath(
   if (bundledAotPath) {
     return bundledAotPath
   }
-  // Plain-Node orcad can be packaged without Electron resources; its workers live beside the module.
+  // Plain-Node whaled can be packaged without Electron resources; its workers live beside the module.
   if (layout.isPackaged && layout.resourcesPath) {
     return join(layout.resourcesPath, 'app.asar', 'out', 'main', entryFileName)
   }
@@ -112,7 +112,7 @@ export function currentWorkerEntryLayout(moduleDir: string): WorkerEntryLayout {
 
 /**
  * Checkout root for dev-only helper lookups, or null. Never process.cwd(): a cloned repo could plant
- * native/... there. Only an unpackaged `<checkout>/out/main` bundle qualifies, so orcad installs and
+ * native/... there. Only an unpackaged `<checkout>/out/main` bundle qualifies, so whaled installs and
  * app-less children of a packaged app (isPackaged is false without an AppEnvironment) get none.
  */
 export function resolveDevCheckoutRoot(layout: WorkerEntryLayout): string | null {

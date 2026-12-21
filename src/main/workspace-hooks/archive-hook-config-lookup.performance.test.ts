@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, rm, utimes, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { MAX_ORCA_YAML_BYTES } from '../../shared/workspace-setup/orca-yaml-file-limit'
+import { MAX_WHALE_YAML_BYTES } from '../../shared/workspace-setup/whale-yaml-file-limit'
 import type { WorkspaceHookOwner } from '../../shared/workspace-setup/hooks/workspace-hook-owner'
 import type * as BoundedFileReader from '../../shared/file-content/node-bounded-file-reader'
 
@@ -46,27 +46,27 @@ const makeRepo = async (name: string, yaml?: string) => {
   const p = join(scratchDir, name)
   await mkdir(p, { recursive: true })
   if (yaml !== undefined) {
-    await writeFile(join(p, 'orca.yaml'), yaml)
+    await writeFile(join(p, 'whale.yaml'), yaml)
   }
   return p
 }
 
 beforeEach(async () => {
   reads.count = 0
-  scratchDir = await mkdtemp(join(tmpdir(), 'orca-archive-hook-perf-'))
+  scratchDir = await mkdtemp(join(tmpdir(), 'whale-archive-hook-perf-'))
 })
 afterEach(() => rm(scratchDir, { recursive: true, force: true }))
 
 describe('hasEffectiveArchiveScriptAsync performance contracts', () => {
-  it('reads unchanged orca.yaml once across N=10 and 10N=100 lookups, and invalidates on change', async () => {
+  it('reads unchanged whale.yaml once across N=10 and 10N=100 lookups, and invalidates on change', async () => {
     const p = await makeRepo('cached', 'scripts:\n  archive: echo cleanup\n')
     for (let i = 0; i < 110; i += 1) {
       expect(await check(p)).toBe(true)
     }
     expect(reads.count).toBe(1)
 
-    await writeFile(join(p, 'orca.yaml'), 'scripts:\n  setup: echo setup-only\n')
-    await utimes(join(p, 'orca.yaml'), new Date(2e12), new Date(2e12))
+    await writeFile(join(p, 'whale.yaml'), 'scripts:\n  setup: echo setup-only\n')
+    await utimes(join(p, 'whale.yaml'), new Date(2e12), new Date(2e12))
     for (let i = 0; i < 10; i += 1) {
       expect(await check(p)).toBe(false)
     }
@@ -75,7 +75,7 @@ describe('hasEffectiveArchiveScriptAsync performance contracts', () => {
 
   it('skips file reads for absent, oversized, local-only, run-both-local, and blocked filesystems', async () => {
     const absent = await makeRepo('absent')
-    const pad = 'x'.repeat(MAX_ORCA_YAML_BYTES + 1024)
+    const pad = 'x'.repeat(MAX_WHALE_YAML_BYTES + 1024)
     const oversized = await makeRepo('oversized', `scripts:\n  archive: echo hi\n# ${pad}\n`)
     const shared = await makeRepo('shared', 'scripts:\n  archive: echo shared\n')
     const canReadFilesystem = vi.fn(async () => false)
@@ -118,8 +118,8 @@ describe('hasEffectiveArchiveScriptAsync performance contracts', () => {
     pauseNext.gate = gate.promise
     const first = check(p)
     await vi.waitFor(() => expect(reads.count).toBe(2))
-    await writeFile(join(p, 'orca.yaml'), 'scripts:\n  archive: echo v2\n')
-    await utimes(join(p, 'orca.yaml'), new Date(2.1e12), new Date(2.1e12))
+    await writeFile(join(p, 'whale.yaml'), 'scripts:\n  archive: echo v2\n')
+    await utimes(join(p, 'whale.yaml'), new Date(2.1e12), new Date(2.1e12))
     expect(await check(p)).toBe(true)
     expect(reads.count).toBe(3)
     gate.resolve()

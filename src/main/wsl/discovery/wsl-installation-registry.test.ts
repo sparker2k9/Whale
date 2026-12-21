@@ -7,7 +7,7 @@ const { getRegistryKey } = vi.hoisted(() => ({
 vi.mock('../../windows/windows-native-registry', () => ({
   loadWindowsNativeRegistry: () => ({ HK: { CU: 1, LM: 2 }, getRegistryKey })
 }))
-vi.mock('@orca/process-host', () => ({ runProcess: vi.fn() }))
+vi.mock('@whale/process-host', () => ({ runProcess: vi.fn() }))
 
 const platform = process.platform
 

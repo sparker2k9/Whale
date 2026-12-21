@@ -39,7 +39,7 @@ async function findForRemoval() {
 }
 
 beforeEach(async () => {
-  scratchDir = await realpath(await mkdtemp(join(tmpdir(), 'orca-died-add-lock-')))
+  scratchDir = await realpath(await mkdtemp(join(tmpdir(), 'whale-died-add-lock-')))
   repoPath = join(scratchDir, 'repo')
   worktreePath = join(scratchDir, 'feature')
   await mkdir(repoPath, { recursive: true })

@@ -16,7 +16,7 @@ vi.mock('./deleted-workspace-folders', async (importOriginal) => {
   return { ...real, listedCatalogFingerprint: vi.fn(real.listedCatalogFingerprint) }
 })
 
-// The one repo whose Orca workspace folder holds the gone worktree.
+// The one repo whose Whale workspace folder holds the gone worktree.
 let repoPath = ''
 vi.mock('../workspace-cleanup-run-evidence', () => ({
   listWorkspaceCleanupOwnedRepos: () => new Map([['repo', { id: 'repo', path: repoPath }]])
@@ -26,7 +26,7 @@ let root = ''
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
 it('re-checks every deletion fresh, rebuilding only what changed', async () => {
-  root = mkdtempSync(join(tmpdir(), 'orca-gone-groups-'))
+  root = mkdtempSync(join(tmpdir(), 'whale-gone-groups-'))
   repoPath = join(root, 'src', 'repo')
   const parent = join(root, 'workspaces', 'repo')
   for (let index = 0; index < 50; index++) {
@@ -92,7 +92,7 @@ it('re-checks every deletion fresh, rebuilding only what changed', async () => {
 })
 
 it('notices a symlinked folder above a listed path being retargeted', async () => {
-  root = mkdtempSync(join(tmpdir(), 'orca-listed-links-'))
+  root = mkdtempSync(join(tmpdir(), 'whale-listed-links-'))
   for (const folder of ['a/child', 'b/child']) {
     mkdirSync(join(root, folder), { recursive: true })
   }

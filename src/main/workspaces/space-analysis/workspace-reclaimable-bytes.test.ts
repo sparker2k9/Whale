@@ -7,7 +7,7 @@ import { measureWorkspaceReclaimableBytes } from './workspace-reclaimable-bytes'
 import * as scanWorker from './workspace-space-scan-worker-client'
 
 it('keeps measured exclusive checkout bytes when a later checkout hits the deadline', async () => {
-  const fixture = await mkdtemp(join(tmpdir(), 'orca-reclaimable-'))
+  const fixture = await mkdtemp(join(tmpdir(), 'whale-reclaimable-'))
   try {
     const root = join(fixture, 'checkout')
     const store = join(fixture, 'store')

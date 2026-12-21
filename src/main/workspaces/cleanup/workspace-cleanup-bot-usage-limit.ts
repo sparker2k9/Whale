@@ -16,7 +16,7 @@ import {
   journalDatabasePath,
   journalDomainDatabasePath
 } from '../../native-chat/agent-session-journal/database/journal-host-database'
-import { getProfileUserDataPath } from '../../orca-profiles/profile-storage-paths'
+import { getProfileUserDataPath } from '../../whale-profiles/profile-storage-paths'
 import {
   createOpenWorkspaceChatIndex,
   type OpenChatIndexStore

@@ -113,7 +113,7 @@ describe('Stage 2’s rollout in code', () => {
   })
 
   it('stays off when the launch environment closed the gate', async () => {
-    vi.stubEnv('ORCA_INTERNAL_WSL_HOSTS', '0')
+    vi.stubEnv('WHALE_INTERNAL_WSL_HOSTS', '0')
     await configureWslHostsGateFromDisk(userDataPath, '1.2.3', PACKAGED)
     expect(wslMoveAutoMovesBridgeProjectsForInstall(INSIDE)).toBe(false)
   })

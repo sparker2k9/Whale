@@ -9,7 +9,7 @@ import type { WslHostDeploymentRecord } from '../../../shared/remote-runtime/hos
 import { resolveEnvironment } from '../../../shared/remote-runtime/host-store/runtime-environment-store'
 import { isWslHostRuntimeEnvironment } from '../../../shared/remote-runtime/host-catalog/runtime-environments'
 import type { WslHostStatus } from '../../../shared/remote-runtime/wsl-hosts/wsl-host-types'
-import type { WslOrcadConnectionStatus } from '../orcad/wsl-orcad-connection-status'
+import type { WslWhaledConnectionStatus } from '../whaled/wsl-whaled-connection-status'
 import {
   deferUntilWslDistroRunning,
   readConfirmedRunningWslDistros
@@ -18,8 +18,8 @@ import { readWslDistroRegistryIdShared } from '../discovery/wsl-distro-registry-
 import type { WslHostConnector, WslHostServiceDependencies } from './wsl-host-connector-contract'
 import { sameWslDistro } from './wsl-host-add-admission'
 import { isWslHostIdleStopped } from './wsl-host-idle-stop'
-import type { WslOrcadConnection } from '../orcad/wsl-orcad-connection-types'
-import { isNoBootRefusal } from '../orcad/wsl-orcad-connection-errors'
+import type { WslWhaledConnection } from '../whaled/wsl-whaled-connection-types'
+import { isNoBootRefusal } from '../whaled/wsl-whaled-connection-errors'
 
 export type WslHostLaunchPort = {
   deps: WslHostServiceDependencies
@@ -31,8 +31,8 @@ export type WslHostLaunchPort = {
   status: (environmentId: string) => WslHostStatus | undefined
   publish: (
     record: WslHostDeploymentRecord,
-    status: WslOrcadConnectionStatus,
-    connection?: WslOrcadConnection | null
+    status: WslWhaledConnectionStatus,
+    connection?: WslWhaledConnection | null
   ) => void
   onStatusesChanged: (listener: () => void) => () => void
 }
@@ -44,10 +44,10 @@ export type WslHostLaunchSkip =
   | 'update-pending'
   | 'already-handled'
 
-const CONNECTING: WslOrcadConnectionStatus = { state: 'connecting' }
-const READY: WslOrcadConnectionStatus = { state: 'ready', census: null }
-const CLOSED: WslOrcadConnectionStatus = { state: 'closed' }
-const STOPPED: WslOrcadConnectionStatus = {
+const CONNECTING: WslWhaledConnectionStatus = { state: 'connecting' }
+const READY: WslWhaledConnectionStatus = { state: 'ready', census: null }
+const CLOSED: WslWhaledConnectionStatus = { state: 'closed' }
+const STOPPED: WslWhaledConnectionStatus = {
   state: 'distro-stopped',
   terminals: 'exited',
   recovering: false
@@ -65,11 +65,11 @@ export function wslHostLaunchSkip(
   if (record.connectOnLaunch === false) {
     return 'opted-out'
   }
-  // Turned off in Settings → Remote Orca servers: the row disables Connect, so launch connects nothing.
+  // Turned off in Settings → Remote Whale servers: the row disables Connect, so launch connects nothing.
   if (!port.deps.isEnabled() || !port.mayWake(record)) {
     return 'gated'
   }
-  // Orca stopped it idle: only the user wakes it (#46567). A deferral never outlives a Ready, so
+  // Whale stopped it idle: only the user wakes it (#46567). A deferral never outlives a Ready, so
   // a host held after one is never re-dialed from here.
   if (isWslHostIdleStopped(record.environmentId)) {
     return 'idle-stopped'
@@ -214,7 +214,7 @@ async function pairedAsWslHost(
     const environment = await resolveEnvironment(port.deps.userDataPath(), record.environmentId)
     return (
       isWslHostRuntimeEnvironment(environment) &&
-      sameWslDistro(environment.orcadDeployment.distro, record.distro)
+      sameWslDistro(environment.whaledDeployment.distro, record.distro)
     )
   } catch {
     return false

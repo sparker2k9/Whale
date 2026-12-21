@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { GlobalSettings } from '../../../shared/settings/global-settings-types'
-import { getDefaultSettings } from '../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../shared/whale-profiles/constants'
 import { workspaceCreatedSchema } from '../../../shared/telemetry/schemas/telemetry-app-event-schemas'
 import { multiRepoProjectChangedSchema } from '../../../shared/telemetry/schemas/telemetry-repository-event-schemas'
 import type { TaskFolderMemberCheckout } from '../../../shared/project/task-folder/task-folder-types'
@@ -70,7 +70,7 @@ vi.mock('../../git/worktrees/creation/create-event-repo-probe', () => ({
 }))
 
 const CLEAR_ENV_VARS = [
-  'ORCA_TELEMETRY_DISABLED',
+  'WHALE_TELEMETRY_DISABLED',
   'DO_NOT_TRACK',
   'CI',
   'GITHUB_ACTIONS',
@@ -173,8 +173,8 @@ describe('workspace create and multi-repo telemetry emission', () => {
   beforeEach(() => {
     vi.resetModules()
     fakeInstances.length = 0
-    vi.stubGlobal('ORCA_BUILD_IDENTITY', 'stable')
-    vi.stubGlobal('ORCA_POSTHOG_WRITE_KEY', 'phc_test_key')
+    vi.stubGlobal('WHALE_BUILD_IDENTITY', 'stable')
+    vi.stubGlobal('WHALE_POSTHOG_WRITE_KEY', 'phc_test_key')
     for (const envVar of CLEAR_ENV_VARS) {
       vi.stubEnv(envVar, '')
     }

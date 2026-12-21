@@ -117,7 +117,7 @@ describeOnPosix('WSL command loop pool: loop exits nobody asked for', { timeout:
     let notes = 0
     const pool = createWslCommandLoopPool({
       spawnLoop: () => {
-        const child = spawn('/nonexistent/orca-wsl-loop-stand-in')
+        const child = spawn('/nonexistent/whale-wsl-loop-stand-in')
         // Listen from the start: under bun, 'close' follows the spawn error before run() returns.
         // Not events.once: it rejects on the 'error' this child is meant to emit.
         closed = new Promise((resolve) => child.once('close', () => resolve()))

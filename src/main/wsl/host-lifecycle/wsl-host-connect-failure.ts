@@ -1,16 +1,16 @@
 import { errorMessage } from '../../../shared/errors/error-message'
 import { RemoteRuntimeClientError } from '../../../shared/remote-runtime/remote-runtime-client-error'
-import { OrcadHostUnsupportedError } from '../../orcad/diagnostics/orcad-host-unavailable'
+import { WhaledHostUnsupportedError } from '../../whaled/diagnostics/whaled-host-unavailable'
 import {
   WslDistroNotRunningError,
-  WslOrcadLaunchDeferredError
-} from '../orcad/wsl-orcad-connection-errors'
+  WslWhaledLaunchDeferredError
+} from '../whaled/wsl-whaled-connection-errors'
 import {
-  OrcadManagedIdentityError,
-  OrcadManagedPairingRejectedError
-} from '../../managed-server/lifecycle/orcad-managed-tunnel-identity'
-import { OrcadManagedPairingRepairFailedError } from '../../managed-server/lifecycle/orcad-managed-pairing-repair-failure'
-import { orcadLaunchBlockedCause } from '../../managed-server/activation/orcad-launch-blocked'
+  WhaledManagedIdentityError,
+  WhaledManagedPairingRejectedError
+} from '../../managed-server/lifecycle/whaled-managed-tunnel-identity'
+import { WhaledManagedPairingRepairFailedError } from '../../managed-server/lifecycle/whaled-managed-pairing-repair-failure'
+import { whaledLaunchBlockedCause } from '../../managed-server/activation/whaled-launch-blocked'
 
 /**
  * Liveness keeps reconnecting a running host whose connect failed, so a call that met the failure
@@ -19,16 +19,16 @@ import { orcadLaunchBlockedCause } from '../../managed-server/activation/orcad-l
  */
 export function retryableConnectFailure(distro: string, error: unknown): unknown {
   if (
-    error instanceof WslOrcadLaunchDeferredError ||
-    error instanceof OrcadHostUnsupportedError ||
+    error instanceof WslWhaledLaunchDeferredError ||
+    error instanceof WhaledHostUnsupportedError ||
     error instanceof WslDistroNotRunningError ||
     // A foreign or unpaired server, or a failed re-pair, needs the user (as on the SSH tunnel path);
     // retrying would run a full deploy per pane until the deadline.
-    error instanceof OrcadManagedIdentityError ||
-    error instanceof OrcadManagedPairingRejectedError ||
-    error instanceof OrcadManagedPairingRepairFailedError ||
+    error instanceof WhaledManagedIdentityError ||
+    error instanceof WhaledManagedPairingRejectedError ||
+    error instanceof WhaledManagedPairingRepairFailedError ||
     // A launch check that won't clear by itself (or repeated past the limit) needs the user too.
-    orcadLaunchBlockedCause(error)?.retry === false
+    whaledLaunchBlockedCause(error)?.retry === false
   ) {
     return error
   }
@@ -44,7 +44,7 @@ function notReachableYet(distro: string, reason: string): RemoteRuntimeClientErr
   return new RemoteRuntimeClientError(
     'remote_runtime_unavailable',
     // Why this wording: subscriptions cross IPC as a message, and renderers match this phrase.
-    `Could not connect to the remote Orca runtime in ${distro} yet: ${reason}`
+    `Could not connect to the remote Whale runtime in ${distro} yet: ${reason}`
   )
 }
 

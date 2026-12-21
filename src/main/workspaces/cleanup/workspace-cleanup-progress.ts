@@ -20,7 +20,7 @@ import {
 } from '../../ipc/workspace-cleanup/workspace-cleanup-git-evidence-reuse'
 import { reusesEvidence, ScheduledCleanupPacer } from './workspace-cleanup-run-schedule'
 
-const FILE_NAME = 'orca-workspace-cleanup-progress.json'
+const FILE_NAME = 'whale-workspace-cleanup-progress.json'
 const MAX_FILE_BYTES = 16 * 1024 * 1024
 const MAX_ROWS = 5_000
 

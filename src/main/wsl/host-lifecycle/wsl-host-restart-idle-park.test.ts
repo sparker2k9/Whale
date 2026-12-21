@@ -1,9 +1,9 @@
-// @orca-isolated-worker -- vi.mock replaces the host records the service reads and writes.
+// @whale-isolated-worker -- vi.mock replaces the host records the service reads and writes.
 // A stopped host whose distro restarts with nothing visible ends idle, as after an idle stop: not parked.
 import { expect, it, vi } from 'vitest'
 import type { WslHostDeploymentRecord } from '../../../shared/remote-runtime/host-store/wsl-host-deployment-store'
 import type { WslHostConnector } from './wsl-host-connector-contract'
-import type { WslOrcadConnection } from '../orcad/wsl-orcad-connection-types'
+import type { WslWhaledConnection } from '../whaled/wsl-whaled-connection-types'
 import { WslHostService } from './wsl-host-service'
 import type * as ConnectionRecord from './wsl-host-connection-record'
 
@@ -24,7 +24,7 @@ vi.mock('./wsl-host-connection-record', async (importOriginal) => ({
 
 it('lets a call reconnect a host that went idle after its stopped distro restarted', async () => {
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the service only stores it
-  const connect = vi.fn(async () => ({}) as WslOrcadConnection)
+  const connect = vi.fn(async () => ({}) as WslWhaledConnection)
   const created = new WslHostService({
     userDataPath: () => '/profile',
     isEnabled: () => true,
@@ -39,7 +39,7 @@ it('lets a call reconnect a host that went idle after its stopped distro restart
   created.attach({
     get: () => null,
     isSettling: () => false,
-    // The distro runs again; orcad is not up yet.
+    // The distro runs again; whaled is not up yet.
     reachability: async () => 'unreachable',
     connect
   } as unknown as WslHostConnector)

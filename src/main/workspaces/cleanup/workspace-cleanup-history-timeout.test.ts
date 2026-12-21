@@ -9,7 +9,7 @@ import type { CodexRolloutReferencesRequest } from '../../codex/history/cleanup/
 import { listAiVaultSessions } from '../../ai-vault/listing/cached-session-list'
 import { listHostCodexRolloutHomes } from '../../codex/history/cleanup/codex-host-rollout-homes'
 import { partialRuntimeStore } from '../../runtime/construction/test-context/runtime-store-partial-fixture'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { spawnWorkerThread } from '../../worker-threads/worker-thread-spawn'
 import { WorkspaceCleanupRunner } from './workspace-cleanup-runner'
 import { ChatHistorySweepSchedule } from './chat-history/chat-history-sweep-schedule'
@@ -29,8 +29,8 @@ vi.mock(import('../../worker-threads/worker-thread-spawn'), async (original) => 
 
 it('releases the hourly cleanup schedule when a Codex fork check never replies', async () => {
   vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout', 'performance'] })
-  const root = mkdtempSync(join(tmpdir(), 'orca-cleanup-history-timeout-'))
-  vi.stubEnv('ORCA_USER_DATA_PATH', root)
+  const root = mkdtempSync(join(tmpdir(), 'whale-cleanup-history-timeout-'))
+  vi.stubEnv('WHALE_USER_DATA_PATH', root)
   const workspaces = join(root, 'workspaces')
   const repoPath = join(root, 'repos', 'app')
   const cwd = join(workspaces, 'app', 'gone')
@@ -128,7 +128,7 @@ it('releases the hourly cleanup schedule when a Codex fork check never replies',
           hourly.resolve(run)
         }
       }
-    } as unknown as OrcaRuntimeService,
+    } as unknown as WhaleRuntimeService,
     store: partialRuntimeStore({
       getRepos: () => [
         { id: 'app', path: repoPath, displayName: 'app', badgeColor: '', addedAt: 0 }
@@ -183,8 +183,8 @@ it('releases the hourly cleanup schedule when a Codex fork check never replies',
 
 it('pauses a budgeted chat history sweep cleanly, resumes after the cursor, and advances once done', async () => {
   vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout', 'performance'] })
-  const root = mkdtempSync(join(tmpdir(), 'orca-cleanup-history-budget-'))
-  vi.stubEnv('ORCA_USER_DATA_PATH', root)
+  const root = mkdtempSync(join(tmpdir(), 'whale-cleanup-history-budget-'))
+  vi.stubEnv('WHALE_USER_DATA_PATH', root)
   const workspaces = join(root, 'workspaces')
   const repoPath = join(root, 'repos', 'app')
   const codexHome = join(root, 'codex')

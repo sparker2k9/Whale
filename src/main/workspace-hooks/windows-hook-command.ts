@@ -15,7 +15,7 @@ export async function resolveHookCommand(
   if (!/[\r\n]/.test(script)) {
     return { command: script }
   }
-  const dir = await mkdtemp(join(tmpdir(), 'orca-hook-'))
+  const dir = await mkdtemp(join(tmpdir(), 'whale-hook-'))
   const cleanup = (): Promise<void> => rm(dir, { recursive: true, force: true }).catch(() => {})
   const runnerPath = join(dir, 'runner.cmd')
   try {

@@ -16,8 +16,8 @@ import { getStructuredAgentSessionHost } from '../../../native-chat/agent-sessio
 import { waitForPromiseWithSignal } from '../../../../shared/concurrency/abort-signal-reason'
 import { withSpan } from '../../../observability/tracer'
 import { errorMessage } from '../../../../shared/errors/error-message'
-import type { OldOrcaChatsDeletion } from '../../../../shared/workspace-cleanup/old-orca-chats'
-import { deleteOldOrcaChats, type OldOrcaChatSelection } from './old-orca-chats'
+import type { OldWhaleChatsDeletion } from '../../../../shared/workspace-cleanup/old-whale-chats'
+import { deleteOldWhaleChats, type OldWhaleChatSelection } from './old-whale-chats'
 import { enabledChatHistoryCleanupParts } from '../workspace-cleanup-rules-state'
 
 // Listing every transcript costs a stat and a cache read per file, so hourly runs sweep chats less often.
@@ -65,7 +65,7 @@ export class ChatHistorySweepSchedule {
   }
 
   /** Which parts are on: turning on another part sweeps again, even while one already was. */
-  enabledParts(): ReadonlySet<'orca-chats' | 'transcripts'> {
+  enabledParts(): ReadonlySet<'whale-chats' | 'transcripts'> {
     return enabledChatHistoryCleanupParts(this.store.getSettings())
   }
 
@@ -95,13 +95,13 @@ export class ChatHistorySweepSchedule {
     return this.exclusive(() => this.sweepWhenDue(trigger, now))
   }
 
-  deleteOrcaChats(
-    selected: OldOrcaChatSelection,
+  deleteWhaleChats(
+    selected: OldWhaleChatSelection,
     replyBy: number,
     turnOn: () => Promise<void>
-  ): Promise<OldOrcaChatsDeletion> {
+  ): Promise<OldWhaleChatsDeletion> {
     return this.exclusive(() =>
-      deleteOldOrcaChats(
+      deleteOldWhaleChats(
         this.store,
         this.signal,
         selected,
@@ -139,7 +139,7 @@ export class ChatHistorySweepSchedule {
     // Listening from the start: a chat skipped early may be copied before the sweep ends.
     try {
       this.listenForCopies()
-      const { transcripts, orcaChats, resumeAfter, telemetry } = await this.runSweep(undefined, {
+      const { transcripts, whaleChats, resumeAfter, telemetry } = await this.runSweep(undefined, {
         resumeAfter: this.resumeAfter ?? undefined,
         budgetEndsAt: started + CHAT_HISTORY_SWEEP_BUDGET_MS
       })
@@ -150,12 +150,12 @@ export class ChatHistorySweepSchedule {
       const outcome = telemetry?.outcome ?? (resumeAfter ? 'budget_resumed' : 'completed')
       this.reportRun(trigger, outcome, started, settings, telemetry)
       this.lastAttemptAt = performance.now()
-      this.leaveSkipped(orcaChats.skipped ?? [])
+      this.leaveSkipped(whaleChats.skipped ?? [])
       return {
         chatHistory: {
-          deleted: transcripts.deleted + orcaChats.deleted,
-          failed: transcripts.failed + orcaChats.failed,
-          freedBytes: transcripts.freedBytes + orcaChats.freedBytes,
+          deleted: transcripts.deleted + whaleChats.deleted,
+          failed: transcripts.failed + whaleChats.failed,
+          freedBytes: transcripts.freedBytes + whaleChats.freedBytes,
           ...(transcripts.codexReconciliation
             ? { codexReconciliation: transcripts.codexReconciliation }
             : {})
@@ -167,7 +167,7 @@ export class ChatHistorySweepSchedule {
       }
       const timedOut = error instanceof ChatHistorySweepTimeout
       this.reportRun(trigger, timedOut ? 'timed_out' : 'failed', started, settings)
-      if (timedOut && this.store.getSettings().deleteOrcaChatsWithWorkspace === true) {
+      if (timedOut && this.store.getSettings().deleteWhaleChatsWithWorkspace === true) {
         // The timed-out sweep may not have returned its skipped chats yet.
         this.leaveSkipped([...this.skipped, ...this.copied])
       }
@@ -183,7 +183,7 @@ export class ChatHistorySweepSchedule {
     }
   }
 
-  private runSweep(onlyOrcaChats?: ReadonlySet<string>, options?: ChatHistorySweepOptions) {
+  private runSweep(onlyWhaleChats?: ReadonlySet<string>, options?: ChatHistorySweepOptions) {
     return withSpan('workspaceCleanup.chatHistory', async () => {
       if (this.draining.size > 0) {
         throw new Error('Previous chat history sweep is still stopping.')
@@ -193,7 +193,7 @@ export class ChatHistorySweepSchedule {
       const timer = setTimeout(() => {
         deadline.abort(new ChatHistorySweepTimeout())
       }, CHAT_HISTORY_SWEEP_TIMEOUT_MS)
-      const work = deleteChatHistoryOfDeletedWorkspaces(this.store, signal, onlyOrcaChats, options)
+      const work = deleteChatHistoryOfDeletedWorkspaces(this.store, signal, onlyWhaleChats, options)
       try {
         return await waitForPromiseWithSignal(work, signal)
       } finally {
@@ -276,7 +276,7 @@ export class ChatHistorySweepSchedule {
       this.sweeping ||
       this.draining.size > 0 ||
       this.copied.size === 0 ||
-      settings.deleteOrcaChatsWithWorkspace !== true ||
+      settings.deleteWhaleChatsWithWorkspace !== true ||
       this.signal.aborted
     ) {
       return
@@ -287,11 +287,11 @@ export class ChatHistorySweepSchedule {
     this.lastAttemptAt = performance.now()
     const started = performance.now()
     try {
-      const { orcaChats, resumeAfter, telemetry } = await this.runSweep(ids)
+      const { whaleChats, resumeAfter, telemetry } = await this.runSweep(ids)
       const outcome = telemetry?.outcome ?? (resumeAfter ? 'budget_resumed' : 'completed')
       this.reportRun('retry', outcome, started, settings, telemetry)
       if (generation === this.generation) {
-        const left = new Set(orcaChats.skipped)
+        const left = new Set(whaleChats.skipped)
         this.leaveSkipped([...this.skipped].filter((id) => !ids.has(id) || left.has(id)))
       }
     } catch (error) {
@@ -317,7 +317,7 @@ export class ChatHistorySweepSchedule {
     reportChatHistoryCleanupRun({
       trigger,
       outcome,
-      orcaChatsOn: settings.deleteOrcaChatsWithWorkspace === true,
+      whaleChatsOn: settings.deleteWhaleChatsWithWorkspace === true,
       transcriptsOn: settings.deleteAgentTranscriptsWithWorkspace === true,
       telemetry,
       elapsedMs: performance.now() - started

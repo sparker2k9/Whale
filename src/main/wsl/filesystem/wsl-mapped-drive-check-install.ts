@@ -10,7 +10,7 @@ import {
 } from './wsl-mapped-drive-wsl-letter-recheck'
 
 /**
- * For the process that owns the store (main, or a backend or orcad core): gives the access gate
+ * For the process that owns the store (main, or a backend or whaled core): gives the access gate
  * its mapped-drive checks without importing them into workers.
  */
 export function installMainWslMappedDriveChecks(): void {

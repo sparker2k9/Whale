@@ -12,7 +12,7 @@ import {
 import { resolveRunningWslDistros } from './wsl-running-distro-cache'
 import { runAsWslUserAct } from '../filesystem/wsl-unc-access-gate'
 import { blockedWslDistroForPath } from '../filesystem/wsl-path-blocked-distro'
-import { EXIT_SETTLE_MS } from '../orcad/wsl-orcad-liveness-evidence'
+import { EXIT_SETTLE_MS } from '../whaled/wsl-whaled-liveness-evidence'
 
 const wsl = vi.hoisted((): { listed: string[]; lists: number; held: Promise<void> | null } => ({
   listed: [],
@@ -62,7 +62,7 @@ describe('settledWslRunningReadAnchor', () => {
   })
 
   // Liveness anchors a read at exit + EXIT_SETTLE_MS; a larger window would be clamped short silently.
-  it('allows a settle window as long as the orcad liveness one', () => {
+  it('allows a settle window as long as the whaled liveness one', () => {
     expect(EXIT_SETTLE_MS).toBeLessThanOrEqual(WSL_STOP_SETTLE_MS)
   })
 })

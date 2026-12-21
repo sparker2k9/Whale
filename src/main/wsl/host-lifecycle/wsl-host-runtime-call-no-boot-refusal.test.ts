@@ -5,7 +5,7 @@ import { ensureWslHostForRuntimeCall, type WslHostRuntimeCallPort } from './wsl-
 import {
   WslDistroConfirmedStoppedError,
   WslDistroNotRunningError
-} from '../orcad/wsl-orcad-connection-errors'
+} from '../whaled/wsl-whaled-connection-errors'
 
 const ENVIRONMENT_ID = 'wsl:ubuntu-72824'
 
@@ -69,7 +69,7 @@ it('serves the call when the host is ready again by the re-read', async () => {
 it('refuses as retryable, without parking, when the distro still reads running', async () => {
   const { value, publishStopped } = port('unreachable')
   await expect(ensureWslHostForRuntimeCall(ENVIRONMENT_ID, value)).rejects.toThrow(
-    'Could not connect to the remote Orca runtime in Ubuntu yet'
+    'Could not connect to the remote Whale runtime in Ubuntu yet'
   )
   expect(publishStopped).not.toHaveBeenCalled()
   expect(value.parked.has(ENVIRONMENT_ID)).toBe(false)

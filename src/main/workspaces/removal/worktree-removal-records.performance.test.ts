@@ -29,7 +29,7 @@ function makeRecord(index: number): WorktreeRemovalRecord {
 }
 
 function makeTrashPath(index: number): string {
-  return `/ws/.orca-trash-00000000-0000-4000-8000-${String(index).padStart(12, '0')}`
+  return `/ws/.whale-trash-00000000-0000-4000-8000-${String(index).padStart(12, '0')}`
 }
 
 describe('worktree removal records group-commit perf contract', () => {
@@ -47,7 +47,7 @@ describe('worktree removal records group-commit perf contract', () => {
   })
 
   it('bounds snapshot writes across 750 concurrent removals and their 3 checkpoints', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-removal-gc-perf-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-removal-gc-perf-'))
     createdDirs.push(dir)
     setWorktreeRemovalRecordsDirectory(dir)
 

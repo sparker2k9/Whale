@@ -66,7 +66,7 @@ describe('ReaderRequestAnnotator', () => {
     now += 1
     vi.advanceTimersByTime(1)
     expect(addExtraParameter).toHaveBeenCalledTimes(1)
-    expect(addExtraParameter.mock.calls[0]?.[0]).toBe('orca-reader-1')
+    expect(addExtraParameter.mock.calls[0]?.[0]).toBe('whale-reader-1')
     expect(addExtraParameter.mock.calls[0]?.[1]).toContain('domain-history chat=abcd1234 queued=2')
 
     // Read finishes at 600 ms -> cleared immediately so a crash at 601 ms never blames it, and timer stops.
@@ -74,7 +74,7 @@ describe('ReaderRequestAnnotator', () => {
     vi.advanceTimersByTime(100)
     annotator.record(1, null)
     expect(removeExtraParameter).toHaveBeenCalledTimes(1)
-    expect(removeExtraParameter).toHaveBeenCalledWith('orca-reader-1')
+    expect(removeExtraParameter).toHaveBeenCalledWith('whale-reader-1')
     expect(vi.getTimerCount()).toBe(0)
     annotator.dispose()
   })
@@ -93,7 +93,7 @@ describe('ReaderRequestAnnotator', () => {
     now += 500
     vi.advanceTimersByTime(500)
     expect(addExtraParameter).toHaveBeenCalledTimes(1)
-    expect(addExtraParameter.mock.calls[0]?.[0]).toBe('orca-reader-0')
+    expect(addExtraParameter.mock.calls[0]?.[0]).toBe('whale-reader-0')
 
     now += 500
     vi.advanceTimersByTime(500)
@@ -111,7 +111,7 @@ describe('ReaderRequestAnnotator', () => {
     now += 1
     vi.advanceTimersByTime(1)
     expect(addExtraParameter).toHaveBeenCalledTimes(2)
-    expect(addExtraParameter.mock.calls[1]?.[0]).toBe('orca-reader-1')
+    expect(addExtraParameter.mock.calls[1]?.[0]).toBe('whale-reader-1')
     expect(addExtraParameter.mock.calls[1]?.[1]).toContain('point:outline chat=abcd1234 queued=3')
 
     // Finishing reader 1 at +1,750 ms clears its annotation immediately while reader 0 stays attributed.
@@ -119,11 +119,11 @@ describe('ReaderRequestAnnotator', () => {
     vi.advanceTimersByTime(249)
     annotator.record(1, null)
     expect(removeExtraParameter).toHaveBeenCalledTimes(1)
-    expect(removeExtraParameter).toHaveBeenCalledWith('orca-reader-1')
+    expect(removeExtraParameter).toHaveBeenCalledWith('whale-reader-1')
 
     annotator.record(0, null)
     expect(removeExtraParameter).toHaveBeenCalledTimes(2)
-    expect(removeExtraParameter).toHaveBeenCalledWith('orca-reader-0')
+    expect(removeExtraParameter).toHaveBeenCalledWith('whale-reader-0')
     expect(vi.getTimerCount()).toBe(0)
     annotator.dispose()
   })

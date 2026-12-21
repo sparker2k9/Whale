@@ -16,7 +16,7 @@ vi.mock('../../ipc/preflight/preflight-wsl-refusal-retry', async (importOriginal
   ...(await importOriginal<typeof Preflight>()),
   broadcastWhenWslDistroRunning: broadcast
 }))
-// Every orca.yaml read a hook path could make over 9P.
+// Every whale.yaml read a hook path could make over 9P.
 const touched = vi.hoisted(() => vi.fn())
 vi.mock('node:fs', async (importOriginal) => {
   const actual = await importOriginal<typeof Fs>()
@@ -145,7 +145,7 @@ describe('the offline bridge at its seams', () => {
     expect(probe).not.toHaveBeenCalled()
   })
 
-  it('reads no orca.yaml over 9P: loadHooks, loadHooksAsync and the Settings inspection', async () => {
+  it('reads no whale.yaml over 9P: loadHooks, loadHooksAsync and the Settings inspection', async () => {
     expect(loadHooks(REPO)).toBeNull()
     await expect(loadHooksAsync(REPO)).resolves.toBeNull()
     await expect(inspectWorkspaceHooks({ path: REPO, kind: 'git' })).resolves.toMatchObject({

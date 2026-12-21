@@ -10,7 +10,7 @@ import { buildLocalShellReadyWrapperFiles } from '../../providers/local-pty/loca
 import { getWslFishInitCommand } from '../../../shared/shell/wsl/wsl-login-shell-command'
 
 // oxlint-disable-next-line no-control-regex -- OSC markers are delimited by ESC and BEL bytes
-export const EXIT_MARKER = /\x1b\]777;orca-shell-exit:(\d+)\x07/g
+export const EXIT_MARKER = /\x1b\]777;whale-shell-exit:(\d+)\x07/g
 // Shell startup on a loaded CI host; each step below waits on output or exit, never on a clock.
 export const SHELL_TEST_TIMEOUT_MS = 20_000
 
@@ -22,8 +22,8 @@ export const dirs = { root: '', home: '' }
 /** Writes the pane's startup files and a scratch home for the calling test file. */
 export function setUpGuestShellDirs(): void {
   beforeAll(() => {
-    dirs.root = mkdtempSync(join(tmpdir(), 'orca-exit-shells-'))
-    dirs.home = mkdtempSync(join(tmpdir(), 'orca-exit-shells-home-'))
+    dirs.root = mkdtempSync(join(tmpdir(), 'whale-exit-shells-'))
+    dirs.home = mkdtempSync(join(tmpdir(), 'whale-exit-shells-home-'))
     for (const [path, content] of buildLocalShellReadyWrapperFiles(dirs.root)) {
       mkdirSync(dirname(path), { recursive: true })
       writeFileSync(path, content)
@@ -54,7 +54,7 @@ export const LAUNCHES: Record<string, (wsl: boolean) => Launch> = {
   zsh: () => ({
     file: 'zsh',
     args: ['-i'],
-    env: { ZDOTDIR: join(dirs.root, 'zsh'), ORCA_SHELL_FEATURES: 'markers' }
+    env: { ZDOTDIR: join(dirs.root, 'zsh'), WHALE_SHELL_FEATURES: 'markers' }
   }),
   // bash as sh: the only sh the ENV file arms (dash has no $BASHPID to skip a subshell's exit).
   sh: () => ({ file: 'bash', args: ['--posix', '-i'], env: { ENV: join(dirs.root, 'sh', 'env') } }),

@@ -14,7 +14,7 @@ export type WslSetup = {
   registryReadable: boolean
 }
 
-export const SHARE = '\\\\wsl.localhost\\orca-qa-own'
+export const SHARE = '\\\\wsl.localhost\\whale-qa-own'
 
 type Mocks = {
   readState: Mock<(distro: string) => Promise<'running' | 'stopped'>>

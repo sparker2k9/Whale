@@ -227,7 +227,7 @@ export async function verifyDirectoryChain(
       ...(current.canonicalPath ? { canonicalPath: current.canonicalPath } : {})
     })
   }
-  // Defer O(1) alias fallback probes until every step in the chain exists, avoiding extra stats when `.orca-worktree-trash` is absent.
+  // Defer O(1) alias fallback probes until every step in the chain exists, avoiding extra stats when `.whale-worktree-trash` is absent.
   if (pins && unpinnedCanonicalChecks.length > 0) {
     for (const { normalizedCanonical, identity } of unpinnedCanonicalChecks) {
       if (await hasConflictingCanonicalAlias(normalizedCanonical, identity, pins)) {

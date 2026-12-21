@@ -16,14 +16,14 @@ import type { WslHostConnector } from './wsl-host-connector-contract'
 import { noteWslHostUserAction } from './wsl-host-user-actions'
 import { forgetWslHostKeptForPeers, recordWslHostKeptForPeers } from './wsl-host-kept-for-peers'
 import { stopAsHostAccount } from './wsl-host-account-migration'
-import { isWslHostKeyChangedRefusal } from '../../managed-server/lifecycle/orcad-managed-tunnel-identity'
+import { isWslHostKeyChangedRefusal } from '../../managed-server/lifecycle/whaled-managed-tunnel-identity'
 
 export type WslHostRemoval = { serverStop: WslHostServerStop; removed: boolean }
 
 const FORGOTTEN: WslHostServerStop = {
   stopped: false,
   verdict: 'unverifiable',
-  reason: 'Orca didn’t contact the distro, so its server may still be running there.',
+  reason: 'Whale didn’t contact the distro, so its server may still be running there.',
   forgotten: true
 }
 
@@ -62,7 +62,7 @@ export async function removeWslHostServer(
       )
     }
     await connector.disconnect(record.distro)
-    // Without its holder the distro stops once nothing started in it (a peer's orcad, user jobs) runs.
+    // Without its holder the distro stops once nothing started in it (a peer's whaled, user jobs) runs.
     await connector.releaseHolder(record.distro)
   }
   serverStop = noteServerKeptForPeers(userDataPath, record.environmentId, serverStop)
@@ -87,12 +87,12 @@ export async function removeWslHostServer(
   return { serverStop: { ...serverStop, kept: true }, removed: false }
 }
 
-/** A repeated Remove drops the host only when Orca couldn't reach it, never past proven live work. */
+/** A repeated Remove drops the host only when Whale couldn't reach it, never past proven live work. */
 function mayForgetOnRetry(serverStop: Extract<WslHostServerStop, { stopped: false }>): boolean {
   return serverStop.verdict !== 'live' && serverStop.reasonCode !== 'removalUnrecorded'
 }
 
-/** R39: undo of a move onto this host must not read a server kept for another Orca as stopped. */
+/** R39: undo of a move onto this host must not read a server kept for another Whale as stopped. */
 function noteServerKeptForPeers(
   userDataPath: string,
   environmentId: string,

@@ -1,9 +1,9 @@
 // E9: a paired client's automatic reads (catalog loads, status syncs, tagged as polls) never wake a
-// WSL host Orca stopped idle (waking may boot the distro); a person's call through the relay does.
+// WSL host Whale stopped idle (waking may boot the distro); a person's call through the relay does.
 import { describe, expect, it, vi } from 'vitest'
 import { noteWslHostIdleStop } from './wsl-host-idle-stop'
 import { phoneWakeFor, WslHostPhoneGate } from './wsl-host-phone-reach'
-import type { WslOrcadConnection } from '../orcad/wsl-orcad-connection-types'
+import type { WslWhaledConnection } from '../whaled/wsl-whaled-connection-types'
 
 vi.mock('../../ipc/runtime-environments/status/runtime-environment-contact-loss', () => ({
   clearRuntimeEnvironmentContactLoss: () => {}
@@ -88,7 +88,7 @@ describe('a stream a paired client reopens on its own the moment its host stops'
     const environmentId = `wsl-idle-bg-${++next}`
     noteWslHostIdleStop(environmentId)
     const reachability = vi.fn(async () => 'available' as const)
-    const bridged: WslOrcadConnection = {
+    const bridged: WslWhaledConnection = {
       distro: 'Ubuntu',
       environmentId,
       localPort: 4000,

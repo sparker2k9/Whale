@@ -2,12 +2,12 @@ import type { Repo } from '../../../../shared/repository/repo-types'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 import type { WorktreeMeta } from '../../../../shared/worktree/meta-types'
 import type { GitWorktreeInfo, WorktreeOwnership } from '../../../../shared/worktree/types'
-import { hasStrongOrcaMetadata } from '../../../../shared/worktree/visibility/ownership'
+import { hasStrongWhaleMetadata } from '../../../../shared/worktree/visibility/ownership'
 import { folderUpgradeBridgeOffline } from '../folder-upgrade-worktree-path'
 import type { WorktreeVisibilitySourceMatch } from '../../../../shared/worktree/visibility/visibility-sources'
 
 export const META_FLAG_EXISTS = 1
-export const META_FLAG_STRONG_ORCA = 2
+export const META_FLAG_STRONG_WHALE = 2
 export const MAX_CACHED_IMPORTED_PATH_REPOS = 512
 
 export function toDetectedListingRepoSnapshot(r: Repo) {
@@ -79,7 +79,7 @@ export type WorktreeCatalogWorkerResponse =
   | { type: 'listing:buildDetectedGitError'; reqId: number; message: string; code?: string }
 
 export const computeWorktreeListingMetaFlags = (meta: WorktreeMeta | undefined): number =>
-  !meta ? 0 : META_FLAG_EXISTS | (hasStrongOrcaMetadata(meta) ? META_FLAG_STRONG_ORCA : 0)
+  !meta ? 0 : META_FLAG_EXISTS | (hasStrongWhaleMetadata(meta) ? META_FLAG_STRONG_WHALE : 0)
 
 export function setBoundedLruEntry<K, V>(map: Map<K, V>, key: K, value: V, limit: number): void {
   map.delete(key)

@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { FOLDER_WORKSPACE_INSTANCE_SEPARATOR } from '../../shared/worktree/id'
 import { windowsFsPath } from '../wsl/filesystem/wsl-unc-drive-fs-path'
 
-const FOLDER_RUNNER_DIR = '.orca'
+const FOLDER_RUNNER_DIR = '.whale'
 const RUNNER_DIR_PREFIX = 'setup-runner-'
 
 // One directory per workspace, so removal deletes it without listing its siblings' runners.
@@ -37,23 +37,23 @@ export function newFolderSetupRunnerPath(
 const RUNNER_GITIGNORE = `${RUNNER_DIR_PREFIX}*\n.gitignore\n`
 
 /** A folder may itself be a Git checkout; keep its runners out of `git status` without editing its files. */
-export async function ignoreFolderSetupRunners(orcaDirFsPath: string): Promise<void> {
-  await writeFile(join(orcaDirFsPath, '.gitignore'), RUNNER_GITIGNORE, {
+export async function ignoreFolderSetupRunners(whaledirFsPath: string): Promise<void> {
+  await writeFile(join(whaledirFsPath, '.gitignore'), RUNNER_GITIGNORE, {
     flag: 'wx'
   }).catch(() => undefined)
 }
 
 const RUNNER_FILE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(sh|cmd)$/
 
-/** Drops the runners and ignore file Orca wrote in a Task Folder root's `.orca/`, leaving anything else. */
-export async function removeTaskFolderSetupRunners(orcaDir: string): Promise<void> {
-  const entries = await readdir(orcaDir, { withFileTypes: true }).catch(() => [])
+/** Drops the runners and ignore file Whale wrote in a Task Folder root's `.whale/`, leaving anything else. */
+export async function removeTaskFolderSetupRunners(whaledir: string): Promise<void> {
+  const entries = await readdir(whaledir, { withFileTypes: true }).catch(() => [])
   for (const entry of entries) {
     if (!entry.isDirectory() || !entry.name.startsWith(RUNNER_DIR_PREFIX)) {
       continue
     }
-    // Never recursive: if .orca/ is swapped mid-cleanup, only runner-named files can go.
-    const runnerDir = join(orcaDir, entry.name)
+    // Never recursive: if .whale/ is swapped mid-cleanup, only runner-named files can go.
+    const runnerDir = join(whaledir, entry.name)
     const runners = await readdir(runnerDir, { withFileTypes: true }).catch(() => [])
     for (const runner of runners) {
       if (runner.isFile() && RUNNER_FILE.test(runner.name)) {
@@ -62,7 +62,7 @@ export async function removeTaskFolderSetupRunners(orcaDir: string): Promise<voi
     }
     await rmdir(runnerDir).catch(() => undefined)
   }
-  const gitignore = join(orcaDir, '.gitignore')
+  const gitignore = join(whaledir, '.gitignore')
   const ignoreStat = await lstat(gitignore).catch(() => null)
   const ignoreText = ignoreStat?.isFile()
     ? await readFile(gitignore, 'utf-8').catch(() => null)

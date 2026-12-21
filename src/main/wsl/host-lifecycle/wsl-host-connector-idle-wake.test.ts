@@ -1,7 +1,7 @@
-// #69749: a plain connect made while another waits out an idle-stopped orcad's exit must share
+// #69749: a plain connect made while another waits out an idle-stopped whaled's exit must share
 // that connect's replacement, not get the fenced incumbent the manager still names.
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { WslOrcadConnection } from '../orcad/wsl-orcad-connection-types'
+import type { WslWhaledConnection } from '../whaled/wsl-whaled-connection-types'
 import { noteWslHostIdleStop, withWslHostIdleStop } from './wsl-host-idle-stop'
 
 const manager = vi.hoisted(() => ({
@@ -9,8 +9,8 @@ const manager = vi.hoisted(() => ({
   ensure: vi.fn(),
   isConnecting: vi.fn(() => false)
 }))
-vi.mock('../orcad/wsl-orcad-connection', () => ({
-  WslOrcadConnectionManager: class {
+vi.mock('../whaled/wsl-whaled-connection', () => ({
+  WslWhaledConnectionManager: class {
     get = manager.get
     ensure = manager.ensure
     isConnecting = manager.isConnecting
@@ -23,8 +23,8 @@ const liveness = vi.hoisted(() => ({
   noteHolderExit: vi.fn(),
   isSettling: () => false
 }))
-vi.mock('../orcad/wsl-orcad-liveness-wiring', () => ({
-  createWslOrcadLivenessSupervisor: () => liveness
+vi.mock('../whaled/wsl-whaled-liveness-wiring', () => ({
+  createWslWhaledLivenessSupervisor: () => liveness
 }))
 vi.mock('../discovery/wsl-distro-holder', () => ({
   createWslDistroHolder: () => ({ ensureHeld: async () => {} })
@@ -34,9 +34,9 @@ const { createWslHostConnector } = await import('./wsl-host-connector')
 
 const DISTRO = 'Ubuntu'
 
-function connection(pid: number): WslOrcadConnection {
+function connection(pid: number): WslWhaledConnection {
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the connector reads only pid here
-  return { distro: DISTRO, environmentId: 'wsl:ubuntu', pid } as unknown as WslOrcadConnection
+  return { distro: DISTRO, environmentId: 'wsl:ubuntu', pid } as unknown as WslWhaledConnection
 }
 
 const connector = () =>
@@ -67,7 +67,7 @@ describe('concurrent connects to an idle-stopped WSL host', () => {
 
     const first = hosts.connect(DISTRO)
     const second = hosts.connect(DISTRO)
-    // Liveness saw the old orcad exit, which releases the first connect's wait.
+    // Liveness saw the old whaled exit, which releases the first connect's wait.
     withWslHostIdleStop(DISTRO, null, { state: 'idle', terminals: 'unverifiable' })
 
     expect((await Promise.all([first, second])).map((c) => c.pid)).toEqual([2, 2])
@@ -125,7 +125,7 @@ describe('concurrent connects to an idle-stopped WSL host', () => {
   it('outside an idle stop keeps returning the live connection', async () => {
     const live = connection(1)
     manager.get.mockReturnValue(live)
-    const pending = Promise.withResolvers<WslOrcadConnection>()
+    const pending = Promise.withResolvers<WslWhaledConnection>()
     liveness.connect.mockReturnValue(pending.promise)
     const hosts = connector()
 

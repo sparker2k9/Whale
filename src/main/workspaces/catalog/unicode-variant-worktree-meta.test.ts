@@ -20,7 +20,7 @@ describe('adoptUnicodeVariantWorktreeMeta shared metadata read and empty-listing
 
   beforeEach(() => {
     Object.defineProperty(process, 'platform', { configurable: true, value: 'darwin' })
-    testState.dir = mkdtempSync(join(tmpdir(), 'orca-unicode-index-'))
+    testState.dir = mkdtempSync(join(tmpdir(), 'whale-unicode-index-'))
   })
 
   afterEach(async () => {

@@ -41,7 +41,7 @@ async function replaceMarkerWithSymlink(worktreePath: string, target: string): P
 
 beforeEach(async () => {
   // Deliberately not realpath'd: macOS tmpdir() sits behind the /var -> /private/var symlink.
-  scratchDir = await mkdtemp(join(tmpdir(), 'orca-gitdir-identity-'))
+  scratchDir = await mkdtemp(join(tmpdir(), 'whale-gitdir-identity-'))
   repoPath = join(scratchDir, 'repo')
   await mkdir(repoPath)
   await git(['init', '-q'], repoPath)

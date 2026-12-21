@@ -15,13 +15,13 @@ vi.mock('../../../telemetry/deleted-chats-telemetry', () => ({
 }))
 
 const empty = { deleted: 0, failed: 0, freedBytes: 0 }
-const swept = { transcripts: empty, orcaChats: empty }
+const swept = { transcripts: empty, whaleChats: empty }
 const selected = new Map([['chat', { bytes: 1024, lastUsedAt: 1 }]])
 
 function fixture() {
   const settings = {
     deleteAgentTranscriptsWithWorkspace: true,
-    deleteOrcaChatsWithWorkspace: false
+    deleteWhaleChatsWithWorkspace: false
   }
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: only settings are read by the schedule.
   const store = { getSettings: () => settings } as unknown as RuntimeStore
@@ -40,7 +40,7 @@ it('does not start deleting until the settings write resolves, and leaves chats 
   const { schedule, settings, replyBy } = fixture()
   const write = Promise.withResolvers<void>()
   const writing = Promise.withResolvers<void>()
-  const result = schedule.deleteOrcaChats(selected, replyBy, () => {
+  const result = schedule.deleteWhaleChats(selected, replyBy, () => {
     writing.resolve()
     return write.promise
   })
@@ -48,14 +48,14 @@ it('does not start deleting until the settings write resolves, and leaves chats 
   expect(deleteChatHistoryOfDeletedWorkspaces).not.toHaveBeenCalled()
   write.reject(new Error('Settings write failed'))
   expect(await result).toEqual({ status: 'failed' })
-  expect(settings.deleteOrcaChatsWithWorkspace).toBe(false)
+  expect(settings.deleteWhaleChatsWithWorkspace).toBe(false)
   expect(deleteChatHistoryOfDeletedWorkspaces).not.toHaveBeenCalled()
 })
 
 it('reports that the setting outcome is unknown when its writer loses the reply', async () => {
   const { schedule, replyBy, settings } = fixture()
-  const result = await schedule.deleteOrcaChats(selected, replyBy, async () => {
-    settings.deleteOrcaChatsWithWorkspace = true
+  const result = await schedule.deleteWhaleChats(selected, replyBy, async () => {
+    settings.deleteWhaleChatsWithWorkspace = true
     throw new ProfileStateWriterError('worker-exit', 'Write reply lost', 'indeterminate')
   })
   expect(result).toEqual({ status: 'setting-unknown' })
@@ -69,13 +69,13 @@ it('reports background cleanup only when the host has a deletion in flight', asy
   const work = Promise.withResolvers<typeof swept>()
   vi.mocked(deleteChatHistoryOfDeletedWorkspaces).mockImplementation(
     (_store, _signal, _ids, options) => {
-      options!.orcaChatDeletion!.started('chat')
+      options!.whaleChatDeletion!.started('chat')
       started.resolve()
       return work.promise
     }
   )
-  const result = schedule.deleteOrcaChats(selected, replyBy, async () => {
-    settings.deleteOrcaChatsWithWorkspace = true
+  const result = schedule.deleteWhaleChats(selected, replyBy, async () => {
+    settings.deleteWhaleChatsWithWorkspace = true
   })
   await started.promise
   await vi.advanceTimersByTimeAsync(15 * 60_000)
@@ -87,13 +87,13 @@ it('counts an acknowledged commit when the sweep stops before finishing post-com
   const { schedule, replyBy, abort } = fixture()
   vi.mocked(deleteChatHistoryOfDeletedWorkspaces).mockImplementation(
     async (_store, _signal, _ids, options) => {
-      options!.orcaChatDeletion!.started('chat')
-      options!.orcaChatDeletion!.settled('chat', true)
+      options!.whaleChatDeletion!.started('chat')
+      options!.whaleChatDeletion!.settled('chat', true)
       abort.abort()
       return swept
     }
   )
-  expect(await schedule.deleteOrcaChats(selected, replyBy, async () => {})).toEqual({
+  expect(await schedule.deleteWhaleChats(selected, replyBy, async () => {})).toEqual({
     status: 'done',
     deleted: 1,
     bytes: 1024,
@@ -112,14 +112,14 @@ it('refuses a confirmation that expired behind a transcript sweep', async () => 
   })
   const scheduled = schedule.sweepIfDue('startup', Date.now())
   await started.promise
-  const result = schedule.deleteOrcaChats(selected, replyBy, async () => {
-    settings.deleteOrcaChatsWithWorkspace = true
+  const result = schedule.deleteWhaleChats(selected, replyBy, async () => {
+    settings.deleteWhaleChatsWithWorkspace = true
   })
   vi.setSystemTime(replyBy)
   transcriptSweep.resolve(swept)
   await scheduled
   expect(await result).toEqual({ status: 'failed' })
-  expect(settings.deleteOrcaChatsWithWorkspace).toBe(false)
+  expect(settings.deleteWhaleChatsWithWorkspace).toBe(false)
   expect(deleteChatHistoryOfDeletedWorkspaces).toHaveBeenCalledTimes(1)
 })
 
@@ -129,8 +129,8 @@ it('reports the chats as not checked when the sweep throws before deleting them'
     new Error('Previous sweep is still stopping')
   )
   expect(
-    await schedule.deleteOrcaChats(selected, replyBy, async () => {
-      settings.deleteOrcaChatsWithWorkspace = true
+    await schedule.deleteWhaleChats(selected, replyBy, async () => {
+      settings.deleteWhaleChatsWithWorkspace = true
     })
   ).toEqual({ status: 'not-checked', left: 1 })
 })
