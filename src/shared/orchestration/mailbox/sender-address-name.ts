@@ -1,10 +1,10 @@
 import { agentMessageSenderName } from '../../agent-session/journal/agent-session-message-source'
-import { parseOrcaSessionAddress } from '../../agent-session/identity/orca-session-address'
-import { ORCA_SESSION_ADDRESS_PREFIX } from '../../agent-session/identity/orca-session-address-prefix'
+import { parseWhaleSessionAddress } from '../../agent-session/identity/whale-session-address'
+import { WHALE_SESSION_ADDRESS_PREFIX } from '../../agent-session/identity/whale-session-address-prefix'
 import { isTerminalHandle } from '../../terminal/terminal-handle-prefix'
 
 const SHOWN_SESSION_ID_LENGTH = 8
-const ORCA_ADDRESS = new RegExp(`^(dispatch:|run:|${ORCA_SESSION_ADDRESS_PREFIX})`)
+const WHALE_ADDRESS = new RegExp(`^(dispatch:|run:|${WHALE_SESSION_ADDRESS_PREFIX})`)
 /** What a send with no `--from` is recorded as; it names no one. */
 const UNNAMED_SENDER = 'unknown'
 /** A paired computer's mail is labelled `<address> on <computer>`; an address has no spaces. */
@@ -25,16 +25,16 @@ export function senderAddressName(address: string): string | null {
     return null
   }
   const { own, suffix } = pairedLabelParts(address)
-  const sessionId = parseOrcaSessionAddress(own)
+  const sessionId = parseWhaleSessionAddress(own)
   const name = sessionId
     ? sessionId.slice(0, SHOWN_SESSION_ID_LENGTH)
-    : own.replace(ORCA_ADDRESS, '')
+    : own.replace(WHALE_ADDRESS, '')
   return agentMessageSenderName(`${name}${suffix}`)
 }
 
-/** The name a sender gave itself with `--from` (a script, a CLI tool); null for an address Orca
+/** The name a sender gave itself with `--from` (a script, a CLI tool); null for an address Whale
  *  gave one of its own agents, whose id names no one to a reader. */
 export function selfNamedSenderName(address: string): string | null {
   const { own } = pairedLabelParts(address)
-  return ORCA_ADDRESS.test(own) || isTerminalHandle(own) ? null : senderAddressName(address)
+  return WHALE_ADDRESS.test(own) || isTerminalHandle(own) ? null : senderAddressName(address)
 }

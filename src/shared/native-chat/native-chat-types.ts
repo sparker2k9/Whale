@@ -17,7 +17,7 @@ import type {
   AgentSessionBackgroundTaskRunState
 } from '../agent-session/background-tasks/agent-session-background-task-wire'
 import type { AgentSessionTokenUsage } from '../agent-session/conversation-context/agent-session-context-usage'
-import type { AgentSessionOrcaStop } from '../agent-session/lifecycle/stopping/agent-session-orca-stop'
+import type { AgentSessionWhaleStop } from '../agent-session/lifecycle/stopping/agent-session-whale-stop'
 import type { AgentSessionFailureFact } from '../agent-session/failures/agent-session-failure'
 import type {
   AgentJournalBoundedPayload,
@@ -33,7 +33,7 @@ import type {
   AgentJournalAutomationSavedItem,
   AgentJournalWaitEndedItem,
   AutomationRunNotStartedRow
-} from '../agent-journal-orca-card-items'
+} from '../agent-journal-whale-card-items'
 import type { AutomationRunMessage } from '../automations/automation-run-message'
 import type { BotItemOwner } from '../bots/bot-item-owner'
 import type { WaitEnding } from '../automation-once'
@@ -75,10 +75,10 @@ export type NativeChatTextBlock = {
   failure?: AgentSessionFailureFact
   /** Host also published live retry activity for this root retry row; transcript hides it. */
   liveRetryShown?: true
-  /** On a CI result line: when Orca recorded the result, shown as the line's time. */
+  /** On a CI result line: when Whale recorded the result, shown as the line's time. */
   ciResultAt?: number
-  /** On the line about a reply Orca's own stop cut off: why, and the turn it cut. */
-  orcaStop?: AgentSessionOrcaStop & { turnItemId?: string }
+  /** On the line about a reply Whale's own stop cut off: why, and the turn it cut. */
+  whaleStop?: AgentSessionWhaleStop & { turnItemId?: string }
   /** On the "Forked from" divider: the source chat it links to. */
   forkedFrom?: AgentSessionForkedFromMark
   /** On a harness-switched divider: which harnesses the chat switched between. */
@@ -287,9 +287,9 @@ export type NativeChatMessage = NativeChatJournalRowFields & {
   completedAt?: number
   /** On a conversation command the user sent, such as `/compact`: the command it names. */
   command?: { name: string }
-  /** On a user-role message another agent sent through Orca: who, as the journal recorded it. */
+  /** On a user-role message another agent sent through Whale: who, as the journal recorded it. */
   from?: AgentMessageSource
-  /** On a user-role message Orca delivered from a connector: who asked and where, for its tag. */
+  /** On a user-role message Whale delivered from a connector: who asked and where, for its tag. */
   asker?: ConnectorMessageAsker
   /** On a person's message typed on a paired computer under a named account; drawn only when that is
    *  not the viewer (`typistOtherThanViewer`). */
@@ -299,10 +299,10 @@ export type NativeChatMessage = NativeChatJournalRowFields & {
   /** What the chat draws in place of its text, which stays the readable form copy and titles use:
    *  a Slack message's markup as Slack shows it (see `slackMarkupShownText`). Display only. */
   drawnMarkdown?: string
-  /** On Orca's own turn to a bot it just created: a notice row, never the person's bubble. On an
-   *  owner's card answer: nothing, since the card shows its receipt. On Orca's turn handing the bot a
+  /** On Whale's own turn to a bot it just created: a notice row, never the person's bubble. On an
+   *  owner's card answer: nothing, since the card shows its receipt. On Whale's turn handing the bot a
    *  workspace: a divider, and the owner's goal as their words. */
-  orcaNotice?: 'bot-created' | 'card-answer' | 'took-over'
+  whaleNotice?: 'bot-created' | 'card-answer' | 'took-over'
   restartContinuation?: true
   /** Beside `took-over`: what its divider and goal show. */
   tookOver?: TookOverNotice

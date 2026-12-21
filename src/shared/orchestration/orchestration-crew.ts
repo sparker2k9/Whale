@@ -1,7 +1,7 @@
 import * as z from 'zod'
 import { isPublicOrchestrationAddress } from './mailbox/orchestration-agent-reference'
 import { WorkerApprovalPayloadSchema } from './approvals/worker-approval-payload'
-import { parseOrcaSessionAddress } from '../agent-session/identity/orca-session-address'
+import { parseWhaleSessionAddress } from '../agent-session/identity/whale-session-address'
 import { lazyZodSchema } from '../schema/lazy-zod-schema'
 
 export const CrewParty = lazyZodSchema(() => z.string().refine(isPublicOrchestrationAddress))
@@ -62,7 +62,7 @@ export type OrchestrationCrewSnapshot = z.infer<typeof CrewSnapshot>
 /** A chat coordinator's worker approvals alone. */
 export const WorkerApprovalsSubscribeParams = lazyZodSchema(() =>
   z.object({
-    party: CrewParty.refine((party) => parseOrcaSessionAddress(party) !== null)
+    party: CrewParty.refine((party) => parseWhaleSessionAddress(party) !== null)
   })
 )
 /** Ends one approvals stream on this connection, named by its subscribe request's id. */

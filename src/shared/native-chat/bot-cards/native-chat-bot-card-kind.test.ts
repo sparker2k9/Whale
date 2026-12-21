@@ -23,7 +23,7 @@ const offer: BotCreateOfferRecord = {
 function block(head: string, truncated = false) {
   return {
     providerFrame: {
-      provider: 'orca',
+      provider: 'whale',
       kind: BOT_CREATE_OFFER_DESTINATION_FRAME_KIND,
       payload: { head, byteLength: head.length, digest: '', truncated }
     }

@@ -53,11 +53,11 @@ function summaryLine(element: TestElement, tabs: ReadonlyMap<string, string>): s
 /**
  * What a person would notice first in a drawn panel, one short line each: headings, callouts,
  * empty states, tables and trees with their size, the selected tab, loading placeholders and
- * danger or warning text or boxes. For `orca plugin check` and quick test assertions.
+ * danger or warning text or boxes. For `whale plugin check` and quick test assertions.
  */
 export function summarizeElements(
   elements: readonly TestElement[],
-  /** The selected tab's label per Tabs path, as Orca shows it. */
+  /** The selected tab's label per Tabs path, as Whale shows it. */
   tabs: ReadonlyMap<string, string>
 ): string[] {
   const lines: string[] = []

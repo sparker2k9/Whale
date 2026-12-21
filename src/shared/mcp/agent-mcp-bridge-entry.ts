@@ -1,12 +1,12 @@
-// Inspects raw agent MCP config entries for tool restrictions and Orca-owned stdio bridges,
-// including entries carrying user-added flags or filters that Orca intentionally refuses to import.
+// Inspects raw agent MCP config entries for tool restrictions and Whale-owned stdio bridges,
+// including entries carrying user-added flags or filters that Whale intentionally refuses to import.
 import {
   agentMcpConfigEntryDisabled,
-  hasOrcaBridgeWords,
+  hasWhaleBridgeWords,
   type AgentMcpConfigDialect
 } from './agent-mcp-config-entry'
 
-export type RawOrcaBridgeEntry = {
+export type RawWhaleBridgeEntry = {
   env?: Record<string, string>
   disabled: boolean
   restricted: boolean
@@ -53,13 +53,13 @@ function stringEntries(value: unknown): Record<string, string> | undefined {
 }
 
 /**
- * Recognizes an Orca-owned stdio bridge entry even when the user added fields Orca won't import
+ * Recognizes an Whale-owned stdio bridge entry even when the user added fields Whale won't import
  * (such as `disabledTools` or `enabledTools`), so delivery can keep its disable/filter intact.
  */
-export function rawOrcaBridgeEntry(
+export function rawWhaleBridgeEntry(
   raw: unknown,
   dialect: AgentMcpConfigDialect
-): RawOrcaBridgeEntry | null {
+): RawWhaleBridgeEntry | null {
   const entry = record(raw)
   if (!entry) {
     return null
@@ -91,7 +91,7 @@ export function rawOrcaBridgeEntry(
     words = [entry.command, ...args]
     env = stringEntries(entry.env)
   }
-  if (env?.ORCA_USER_DATA_PATH === undefined && !hasOrcaBridgeWords(words)) {
+  if (env?.WHALE_USER_DATA_PATH === undefined && !hasWhaleBridgeWords(words)) {
     return null
   }
   return {

@@ -8,7 +8,7 @@ import {
   resolvePluginPanelPathIcon
 } from '../contributions/plugin-panel-path-icon'
 import { stripUnsafeDisplayCharacters } from '../../text/display-text-safety'
-import { orcaEngineRangeSchema, satisfiesOrcaEngineRange } from './plugin-manifest-engine-range'
+import { whaleEngineRangeSchema, satisfiesWhaleEngineRange } from './plugin-manifest-engine-range'
 import { isPluginJsonObject } from './plugin-json-object'
 import { PLUGIN_PANEL_PATH_ICON_SINCE } from './plugin-schema-field-docs'
 
@@ -88,7 +88,7 @@ function legacyPanelIconWarnings(raw: unknown): string[] {
   })
 }
 
-/** Drops format 2 panel icons Orca cannot draw, so the panel shows `puzzle` instead of the
+/** Drops format 2 panel icons Whale cannot draw, so the panel shows `puzzle` instead of the
  *  whole plugin failing to load, and warns about format 1 icons it drops on its own. */
 export function withDrawablePluginPanelIcons(raw: unknown): { raw: unknown; warnings: string[] } {
   if (!isPluginJsonObject(raw) || raw.manifestVersion !== 2) {
@@ -122,17 +122,17 @@ export function withDrawablePluginPanelIcons(raw: unknown): { raw: unknown; warn
     : { raw, warnings }
 }
 
-/** Why from the raw manifest: a dropped icon never reaches the engine-floor walk, yet Orca
+/** Why from the raw manifest: a dropped icon never reaches the engine-floor walk, yet Whale
  *  before the path icon release refuses any object or `.svg` icon, failing the whole plugin. */
 export function pluginPanelIconEngineFloorError(raw: unknown): string | null {
   if (!isPluginJsonObject(raw) || raw.manifestVersion !== 2 || !isPluginJsonObject(raw.engines)) {
     return null
   }
-  const declared = raw.engines.orca
-  if (typeof declared !== 'string' || !orcaEngineRangeSchema.safeParse(declared).success) {
+  const declared = raw.engines.whale
+  if (typeof declared !== 'string' || !whaleEngineRangeSchema.safeParse(declared).success) {
     return null
   }
-  if (satisfiesOrcaEngineRange(declared.slice(2), `>=${PLUGIN_PANEL_PATH_ICON_SINCE}`)) {
+  if (satisfiesWhaleEngineRange(declared.slice(2), `>=${PLUGIN_PANEL_PATH_ICON_SINCE}`)) {
     return null
   }
   const index = rawPanels(raw).findIndex(
@@ -140,5 +140,5 @@ export function pluginPanelIconEngineFloorError(raw: unknown): string | null {
   )
   return index === -1
     ? null
-    : `engines.orca: must be at least >=${PLUGIN_PANEL_PATH_ICON_SINCE}, because contributes.panels[${index}].icon needs Orca ${PLUGIN_PANEL_PATH_ICON_SINCE}`
+    : `engines.whale: must be at least >=${PLUGIN_PANEL_PATH_ICON_SINCE}, because contributes.panels[${index}].icon needs Whale ${PLUGIN_PANEL_PATH_ICON_SINCE}`
 }

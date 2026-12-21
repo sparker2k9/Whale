@@ -1,5 +1,5 @@
 import type { AgentMessageSender } from '../../agent-session/journal/agent-session-message-source'
-import { parseOrcaSessionAddress } from '../../agent-session/identity/orca-session-address'
+import { parseWhaleSessionAddress } from '../../agent-session/identity/whale-session-address'
 import { sameAgentIdentity } from '../../agent-status/title/agent-title-owner'
 import type { AgentSenderAssociation } from './agent-sender-associations'
 
@@ -11,7 +11,7 @@ export type AgentSenderResolution<TLocation> =
   /** The host runs nothing under the identities the card saved: a closed chat, a terminal that
    *  exited or was respawned, or a sender with no identity this host can name. */
   | { kind: 'gone'; sender: 'chat' | 'terminal' | 'other' }
-  /** The host publishes nothing: an older Orca, read through its own lookup. */
+  /** The host publishes nothing: an older Whale, read through its own lookup. */
   | { kind: 'legacy' }
 
 const AMBIGUOUS: AgentSenderResolution<never> = Object.freeze({ kind: 'ambiguous' })
@@ -23,11 +23,11 @@ export function agentSenderIdentities(
   sender: AgentMessageSender,
   dispatchId: string | undefined
 ): string[] {
-  const { address, orcaSessionId, terminalHandle } = sender.party
-  const sessionId = orcaSessionId ?? parseOrcaSessionAddress(address)
+  const { address, whaleSessionId, terminalHandle } = sender.party
+  const sessionId = whaleSessionId ?? parseWhaleSessionAddress(address)
   return [
     dispatchId ? `dispatch:${dispatchId}` : undefined,
-    sessionId ? `orca_session_id:${sessionId}` : undefined,
+    sessionId ? `whale_session_id:${sessionId}` : undefined,
     terminalHandle && !terminalHandle.startsWith('dispatch:') ? terminalHandle : undefined,
     address.startsWith('dispatch:') ? address : undefined
   ].filter((identity): identity is string => Boolean(identity))
@@ -41,16 +41,16 @@ export function agentMessageActivitySender(
   if (!sender) {
     return undefined
   }
-  const session = sender.party.orcaSessionId ?? parseOrcaSessionAddress(sender.party.address)
+  const session = sender.party.whaleSessionId ?? parseWhaleSessionAddress(sender.party.address)
   const address = session
-    ? `orca_session_id:${session}`
+    ? `whale_session_id:${session}`
     : dispatchId
       ? `dispatch:${dispatchId}`
       : sender.party.address.startsWith('dispatch:')
         ? sender.party.address
         : undefined
   return address
-    ? { ...sender, party: { address, orcaSessionId: session, terminalHandle: null } }
+    ? { ...sender, party: { address, whaleSessionId: session, terminalHandle: null } }
     : undefined
 }
 
@@ -73,8 +73,8 @@ export function resolveAgentSenderAssociation<
   sender: AgentMessageSender,
   dispatchId?: string
 ): AgentSenderResolution<TLocation> {
-  const { address, orcaSessionId, terminalHandle } = sender.party
-  const sessionId = orcaSessionId ?? parseOrcaSessionAddress(address)
+  const { address, whaleSessionId, terminalHandle } = sender.party
+  const sessionId = whaleSessionId ?? parseWhaleSessionAddress(address)
   if (address.startsWith('run:') && !sessionId && !terminalHandle) {
     return { kind: 'gone', sender: 'other' }
   }
@@ -88,7 +88,7 @@ export function resolveAgentSenderAssociation<
     }
     if (location) {
       const role = address.startsWith('dispatch:') || dispatchId !== undefined
-      const stableSession = identity.startsWith('orca_session_id:')
+      const stableSession = identity.startsWith('whale_session_id:')
       if (
         (identity.startsWith('dispatch:') || (role && !stableSession)) &&
         location.dispatchActor !== true

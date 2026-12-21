@@ -1,4 +1,4 @@
-export const ORCA_OS_CA_POLICY_SET_ENV = 'ORCA_OS_CA_POLICY_SET'
+export const WHALE_OS_CA_POLICY_SET_ENV = 'WHALE_OS_CA_POLICY_SET'
 
 // Matches Node/Bun CA policy and config-file flags (`_` is interchangeable with `-`); a false match only skips.
 export const CA_POLICY_FLAG_RE =
@@ -14,7 +14,7 @@ export function hasStrippedCaPolicy(
   strippedKeys: readonly string[],
   parentExecArgv: readonly string[] = []
 ): boolean {
-  if (env[ORCA_OS_CA_POLICY_SET_ENV] === '1') {
+  if (env[WHALE_OS_CA_POLICY_SET_ENV] === '1') {
     return true
   }
   if (hasCaPolicyFlagInArgs(parentExecArgv)) {

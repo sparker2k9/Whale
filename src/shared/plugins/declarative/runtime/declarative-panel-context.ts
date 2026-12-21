@@ -1,15 +1,15 @@
 import { hostAtom, hydrateAtoms } from './declarative-atoms'
 import { readHostMessage, readStoredValues } from './declarative-host-messages'
-import type { OrcaPanelContext } from './declarative-runtime-types'
+import type { WhalePanelContext } from './declarative-runtime-types'
 
 /**
- * The `setup(ctx)` context, and hydration: panel id, visibility and persisted atoms from Orca.
- * `onRetain` runs when Orca asks for keyed memory atoms, to hand them to a dev hot reload.
+ * The `setup(ctx)` context, and hydration: panel id, visibility and persisted atoms from Whale.
+ * `onRetain` runs when Whale asks for keyed memory atoms, to hand them to a dev hot reload.
  */
 export function createPanelContext(onRetain?: () => void) {
   const visibility = hostAtom(true)
   const lifetime = new AbortController()
-  const context: OrcaPanelContext = {
+  const context: WhalePanelContext = {
     subscriptions: [],
     signal: lifetime.signal,
     visible: visibility.atom,

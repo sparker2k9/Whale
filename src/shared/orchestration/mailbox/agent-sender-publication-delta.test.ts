@@ -12,7 +12,7 @@ import {
 
 function makeRow(i: number, suffix = ''): AgentSenderAssociation {
   return {
-    identity: `orca_session_id:s-${i}${suffix}`,
+    identity: `whale_session_id:s-${i}${suffix}`,
     paneKey: `structured-agent-session-s-${i}${suffix}:leaf`,
     worktreeId: `wt-${i}`,
     sessionId: `s-${i}${suffix}`

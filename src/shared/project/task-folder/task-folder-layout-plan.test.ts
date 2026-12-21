@@ -4,7 +4,7 @@ import { planTaskFolderLayout } from './task-folder-layout-plan'
 describe('planTaskFolderLayout', () => {
   it('returns null for single-repo projects to preserve the single-worktree fast path', () => {
     const plan = planTaskFolderLayout({
-      taskRootPath: '/home/dev/orca/workspaces/app/feat-x',
+      taskRootPath: '/home/dev/whale/workspaces/app/feat-x',
       members: [
         { memberId: 'm1', displayName: 'app', kind: 'git', sourcePath: '/home/dev/code/app' }
       ],
@@ -15,7 +15,7 @@ describe('planTaskFolderLayout', () => {
 
   it('mirrors deepest common ancestor relative paths for sibling repos', () => {
     const plan = planTaskFolderLayout({
-      taskRootPath: '/home/dev/orca/workspaces/acme/feat-auth',
+      taskRootPath: '/home/dev/whale/workspaces/acme/feat-auth',
       members: [
         {
           memberId: 'm1',
@@ -35,14 +35,14 @@ describe('planTaskFolderLayout', () => {
 
     expect(plan?.anchorPath).toBe('/home/dev/code/acme')
     expect(plan?.members.map((m) => [m.relativePath, m.checkoutPath])).toEqual([
-      ['services/api', '/home/dev/orca/workspaces/acme/feat-auth/services/api'],
-      ['apps/web', '/home/dev/orca/workspaces/acme/feat-auth/apps/web']
+      ['services/api', '/home/dev/whale/workspaces/acme/feat-auth/services/api'],
+      ['apps/web', '/home/dev/whale/workspaces/acme/feat-auth/apps/web']
     ])
   })
 
   it('falls back to flat unique mount paths across Windows drives or colliding names', () => {
     const plan = planTaskFolderLayout({
-      taskRootPath: 'C:\\orca\\workspaces\\acme\\feat-auth',
+      taskRootPath: 'C:\\whale\\workspaces\\acme\\feat-auth',
       members: [
         { memberId: 'm1', displayName: 'app', kind: 'git', sourcePath: 'C:\\work\\app' },
         { memberId: 'm2', displayName: 'app', kind: 'git', sourcePath: 'D:\\other\\app' }
@@ -52,8 +52,8 @@ describe('planTaskFolderLayout', () => {
 
     expect(plan?.anchorPath).toBeNull()
     expect(plan?.members.map((m) => [m.relativePath, m.checkoutPath])).toEqual([
-      ['app', 'C:\\orca\\workspaces\\acme\\feat-auth\\app'],
-      ['app-2', 'C:\\orca\\workspaces\\acme\\feat-auth\\app-2']
+      ['app', 'C:\\whale\\workspaces\\acme\\feat-auth\\app'],
+      ['app-2', 'C:\\whale\\workspaces\\acme\\feat-auth\\app-2']
     ])
   })
 

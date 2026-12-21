@@ -9,7 +9,7 @@ export type ProjectSecretProviderKind =
 export type HostSecretBindingValue =
   | {
       kind: 'host-vault'
-      /** Opaque host-local key inside Electron safeStorage or orcad's host vault. Never crosses hosts. */
+      /** Opaque host-local key inside Electron safeStorage or whaled's host vault. Never crosses hosts. */
       sealedRef: string
     }
   | {

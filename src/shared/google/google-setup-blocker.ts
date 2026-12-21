@@ -1,5 +1,5 @@
 // Where a bot's Google setup is stuck, and the one thing the owner can press to move it on. The setup
-// cards draw it and `orca bot google-setup show` prints it, so the bot names only buttons that exist.
+// cards draw it and `whale bot google-setup show` prints it, so the bot names only buttons that exist.
 import type { GoogleAccountView, GoogleStatusView } from './google-connect-types'
 import { GOOGLE_CHOICE_SERVICES, type GoogleServiceChoice } from './google-scopes'
 import {
@@ -154,7 +154,7 @@ function accountBlocker(run: GoogleSetupRun, google: SetupGoogle): GoogleSetupBl
     }
   }
   const off = choicesIn(run, account, 'api-disabled')
-  // Orca never hears Google's switch flip or an admin's approval, so each fix comes with Check again.
+  // Whale never hears Google's switch flip or an admin's approval, so each fix comes with Check again.
   const recheck = { id: 'check-again' } as const
   if (off.length > 0) {
     return { kind: 'api-off', services: off, actions: [{ id: 'turn-on', services: off }, recheck] }
@@ -192,7 +192,7 @@ export function googleSetupBlocker(input: GoogleSetupBlockerInput): GoogleSetupB
   if (run.state !== 'running') {
     return null
   }
-  // A key is due once client is done, or once Orca saw it fail to arrive.
+  // A key is due once client is done, or once Whale saw it fail to arrive.
   if (google && (finished(run, 'client') || run.keyMissed)) {
     const key = keyBlocker(run, google)
     if (key) {
@@ -319,7 +319,7 @@ export function googleSetupBlockerLine(blocker: GoogleSetupBlocker): string {
     case 'needs-user':
       return blocker.note ?? `Your owner's turn: ${blocker.step}.`
     case 'no-key':
-      return "Orca needs the app's key first."
+      return "Whale needs the app's key first."
     case 'key-gone':
       return "This app's key no longer works: it was removed in Google Cloud."
     case 'key-other-project':
@@ -335,6 +335,6 @@ export function googleSetupBlockerLine(blocker: GoogleSetupBlocker): string {
     case 'admin-blocked':
       return `The company's Google admin blocked ${googleSetupChoicesWords(blocker.services)}.`
     case 'check-failed':
-      return `Orca couldn't check ${googleSetupChoicesWords(blocker.services)}.`
+      return `Whale couldn't check ${googleSetupChoicesWords(blocker.services)}.`
   }
 }

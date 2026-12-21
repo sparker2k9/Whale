@@ -40,9 +40,9 @@ const advisor = (note: string): NativeChatBlock => ({
 
 const replyBoundary: NativeChatBlock = {
   type: 'text',
-  text: 'orca · reply-boundary',
+  text: 'whale · reply-boundary',
   providerFrame: {
-    provider: 'orca',
+    provider: 'whale',
     kind: 'reply-boundary',
     payload: { head: '', byteLength: 0, digest: '', truncated: false }
   }

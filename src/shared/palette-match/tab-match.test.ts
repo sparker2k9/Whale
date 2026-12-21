@@ -20,7 +20,7 @@ function match(
     containerSecondaryTexts: paths.container,
     worktreeName: 'Notification revamp',
     branch: 'demo/notification-revamp',
-    repoName: 'acme/orca'
+    repoName: 'acme/whale'
   })
   return matchPaletteTabDocument(document, prepared)
 }

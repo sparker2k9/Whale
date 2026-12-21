@@ -11,7 +11,7 @@ const LINKABLE_GIT_HOSTS = new Set(['github.com', 'gitlab.com'])
 // Why any name of these characters but `.` and `..`: repositories such as `.github` exist.
 const PATH_SEGMENT_RE = /^(?!\.\.?$)[\w.-]+$/
 
-/** The web page of the git repository Orca installs a plugin from, built by Orca itself; null
+/** The web page of the git repository Whale installs a plugin from, built by Whale itself; null
  *  unless it is on github.com or gitlab.com. Why: plugin- and catalog-supplied URLs are never
  *  opened, so a listing cannot turn its page into a link to anywhere. */
 export function pluginRepositoryPageUrl(gitUrl: string): string | null {
@@ -91,7 +91,7 @@ export function pluginListingRepositoryUrl(listing: {
   return listing.source.url
 }
 
-/** Orca's own reading of a Git URL: `host/owner/repo` plus the owner, never the manifest's claim. */
+/** Whale's own reading of a Git URL: `host/owner/repo` plus the owner, never the manifest's claim. */
 export function pluginRepositoryOrigin(
   url: string,
   path?: string
@@ -104,10 +104,10 @@ export function pluginRepositoryOrigin(
   return { owner: identity.owner, repository: path ? `${repository} (${path})` : repository }
 }
 
-/** Who an install confirmation asks the reader to trust: the repository owner Orca parsed, else
- *  the publisher. Why the community catalog's Orca-hosted sources name the publisher: Orca mirrors
- *  community plugins there, so the owner would read stablyai; any other catalog cannot use an
- *  Orca repository to put a publisher of its choosing in the prompt. */
+/** Who an install confirmation asks the reader to trust: the repository owner Whale parsed, else
+ *  the publisher. Why the community catalog's Whale-hosted sources name the publisher: Whale mirrors
+ *  community plugins there, so the owner would read sparker2k9; any other catalog cannot use an
+ *  Whale repository to put a publisher of its choosing in the prompt. */
 export function pluginInstallTrustee(source: {
   url: string
   publisher: string | null

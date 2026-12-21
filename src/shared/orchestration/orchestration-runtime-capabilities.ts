@@ -40,7 +40,7 @@ export const ORCHESTRATION_PAIRED_WORKER_APPROVALS_RUNTIME_CAPABILITY =
 /** A person on a paired window may Clear and Stop a chat's workers in its dock, as on this computer. */
 export const ORCHESTRATION_PAIRED_WORKER_DOCK_OWNER_RUNTIME_CAPABILITY =
   'orchestration.paired-worker-dock-owner.v1' as const
-/** Sent by a paired window or phone, never by the orca CLI: its approvals are the person's. */
+/** Sent by a paired window or phone, never by the whale CLI: its approvals are the person's. */
 export const ORCHESTRATION_PERSON_APPROVALS_CLIENT_CAPABILITY =
   'orchestration.person-approvals.v1' as const
 export const ORCHESTRATION_FEDERATION_CONTROL_MAIL_PROTOCOL_VERSION = 2 as const
@@ -54,7 +54,7 @@ export const ORCHESTRATION_REPLAY_ONLY_CONTRACT_VERSION = 2 as const
 export const ORCHESTRATION_REPLAY_ONLY_RETRY_RUNTIME_CAPABILITY =
   'orchestration.replay-only-retry.v1' as const
 export const ORCHESTRATION_CONTRACT_RUNTIME_CAPABILITY = 'orchestration.contract.v1' as const
-/** Receives agent mail a paired Orca carries for its agents, and queues replies for it to pull. */
+/** Receives agent mail a paired Whale carries for its agents, and queues replies for it to pull. */
 export const ORCHESTRATION_PEER_MAIL_RUNTIME_CAPABILITY = 'orchestration.peer-mail.v1' as const
 /** Peer mail also carries ordinary questions, dispatch instructions and merge-ready messages. */
 export const ORCHESTRATION_PEER_MAIL_TYPES_RUNTIME_CAPABILITY =
@@ -65,17 +65,17 @@ export const ORCHESTRATION_PEER_BOT_MAIL_RUNTIME_CAPABILITY =
 /** Peer mail about a bot's item also carries files uploaded here for that item's chat. */
 export const ORCHESTRATION_PEER_MAIL_FILES_RUNTIME_CAPABILITY =
   'orchestration.peer-mail-files.v1' as const
-/** Runs the workers a paired Orca places here as its own, coordinated from that Orca (wire v1). */
+/** Runs the workers a paired Whale places here as its own, coordinated from that Whale (wire v1). */
 export const ORCHESTRATION_REMOTE_OWNED_WORKERS_RUNTIME_CAPABILITY =
   'orchestration.remote-owned-workers.v1' as const
-/** A paired Orca's chat-lineage start (`chatLineage`) starts here as a chat, and so do the workers it starts. */
+/** A paired Whale's chat-lineage start (`chatLineage`) starts here as a chat, and so do the workers it starts. */
 export const ORCHESTRATION_CHAT_LINEAGE_RUNTIME_CAPABILITY =
   'orchestration.chat-lineage.v1' as const
 /** Its agents can message agents on a paired computer that pulls with `clientAsks`
  *  (`send --on-client`); replies come back by `peerMailReturn`. */
 export const ORCHESTRATION_CLIENT_AGENT_ASKS_RUNTIME_CAPABILITY =
   'orchestration.client-agent-asks.v1' as const
-/** A teammate's Orca may send, pull and return peer mail over the share of an agent shared with them,
+/** A teammate's Whale may send, pull and return peer mail over the share of an agent shared with them,
  *  for that agent; an older host refuses every peer-mail call from a teammate. */
 export const ORCHESTRATION_TEAMMATE_PEER_MAIL_RUNTIME_CAPABILITY =
   'orchestration.teammate-peer-mail.v1' as const

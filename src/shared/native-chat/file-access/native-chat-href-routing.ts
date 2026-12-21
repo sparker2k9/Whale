@@ -20,8 +20,8 @@ export type NativeChatHrefRoute =
 
 const WEB_SCHEME_PATTERN = /^(?:https?|mailto):/i
 const SCHEME_PATTERN = /^[A-Za-z][A-Za-z0-9+.-]*:/
-export const NATIVE_CHAT_FILE_HREF_PREFIX = '#orca-native-chat-file='
-const NATIVE_CHAT_LITERAL_FILE_HREF_PREFIX = '#orca-native-chat-file-path='
+export const NATIVE_CHAT_FILE_HREF_PREFIX = '#whale-native-chat-file='
+const NATIVE_CHAT_LITERAL_FILE_HREF_PREFIX = '#whale-native-chat-file-path='
 const MAX_NATIVE_CHAT_FILE_HREF_DECODES = 4
 
 /** Location text keeps reply parsing; known tool paths retain every filename character. */

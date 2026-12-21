@@ -3,7 +3,7 @@ import { lazyZodSchema } from '../../schema/lazy-zod-schema'
 
 // Why: v0 supports only the ">=x.y.z" form. A closed grammar keeps the gate
 // predictable; richer ranges can be added without breaking old manifests.
-export const orcaEngineRangeSchema = lazyZodSchema(() =>
+export const whaleEngineRangeSchema = lazyZodSchema(() =>
   z
     .string()
     .max(64)
@@ -17,7 +17,7 @@ const LOCAL_BUILD_SUFFIX = /[-.]local\.\d+\.[0-9A-Za-z-]+$/
 /** v0 engines gate: supports the ">=x.y.z" grammar the schema enforces. A prerelease host
  *  (`1.5.0-rc.1`) ranks below its release, as in semver; build metadata (`+…`) and the local
  *  build suffix are ignored. */
-export function satisfiesOrcaEngineRange(hostVersion: string, range: string): boolean {
+export function satisfiesWhaleEngineRange(hostVersion: string, range: string): boolean {
   const minimum = range.slice(2)
   const parse = (value: string): number[] =>
     value

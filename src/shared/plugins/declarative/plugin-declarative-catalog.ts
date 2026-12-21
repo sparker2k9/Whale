@@ -254,7 +254,7 @@ export type PluginDeclarativeProps<T extends PluginDeclarativeComponentName> = z
 >
 export type PluginDeclarativeTone = (typeof PLUGIN_DECLARATIVE_TONES)[number]
 
-/** A component this Orca does not know (a newer catalog, or a typo): drawn as a neutral placeholder. */
+/** A component this Whale does not know (a newer catalog, or a typo): drawn as a neutral placeholder. */
 export type PluginDeclarativeUnsupportedNode = {
   type: 'Unsupported'
   key?: string

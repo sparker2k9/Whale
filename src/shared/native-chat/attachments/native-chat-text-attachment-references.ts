@@ -65,7 +65,7 @@ export function nativeChatTextAttachmentParts(
 
 export function chatTextAttachmentName(path: string, pastedText = 'Pasted text'): string {
   const name = path.split(/[\\/]/).at(-1) ?? path
-  return /^orca-paste-.*\.txt$/.test(name) ? pastedText : name
+  return /^whale-paste-.*\.txt$/.test(name) ? pastedText : name
 }
 
 const EDGE_BLANK_LINES = /^(?:[ \t]*\r?\n)+|(?:\r?\n[ \t]*)+$/g

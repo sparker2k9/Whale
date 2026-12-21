@@ -7,7 +7,7 @@ import {
 } from '../contributions/plugin-status-bar-item-contribution'
 import { PLUGIN_SCHEMA_NEWEST_SINCE } from '../installation/plugin-host-version'
 import { parsePluginManifest } from './plugin-manifest'
-import { satisfiesOrcaEngineRange } from './plugin-manifest-engine-range'
+import { satisfiesWhaleEngineRange } from './plugin-manifest-engine-range'
 import { pluginEngineFloor } from './plugin-engine-floor'
 import {
   PLUGIN_PANEL_PATH_ICON_SINCE,
@@ -15,7 +15,7 @@ import {
   PLUGIN_SCHEMA_SINCE_V1
 } from './plugin-schema-field-docs'
 
-const since = (version: string) => ({ 'x-orca-since': version })
+const since = (version: string) => ({ 'x-whale-since': version })
 
 // Why synthetic: each option and field carries its own release, so the floor shows which
 // option the walk took.
@@ -102,7 +102,7 @@ describe('pluginEngineFloor for real panel icons', () => {
 })
 
 describe('status bar item alignment', () => {
-  const parseItems = (orca: string, ...alignments: string[]) =>
+  const parseItems = (whale: string, ...alignments: string[]) =>
     parsePluginManifest({
       manifestVersion: 2,
       execution: 'declarative',
@@ -110,7 +110,7 @@ describe('status bar item alignment', () => {
       publisher: 'samples',
       name: 'Demo',
       version: '1.0.0',
-      engines: { orca },
+      engines: { whale },
       contributes: {
         statusBarItems: alignments.length
           ? alignments.map((alignment, index) => ({ id: `mode-${index}`, text: 'Mode', alignment }))
@@ -120,7 +120,10 @@ describe('status bar item alignment', () => {
 
   it('requires the alignment engine floor only when declared, covers this build, and forbids runtime patches', () => {
     expect(
-      satisfiesOrcaEngineRange(PLUGIN_SCHEMA_NEWEST_SINCE, `>=${PLUGIN_STATUS_BAR_ALIGNMENT_SINCE}`)
+      satisfiesWhaleEngineRange(
+        PLUGIN_SCHEMA_NEWEST_SINCE,
+        `>=${PLUGIN_STATUS_BAR_ALIGNMENT_SINCE}`
+      )
     ).toBe(true)
     expect(parseItems('>=1.4.248')).toMatchObject({ ok: true })
     expect(parseItems('>=1.4.248', 'left')).toMatchObject({

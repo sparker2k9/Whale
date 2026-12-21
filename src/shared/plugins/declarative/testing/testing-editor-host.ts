@@ -25,7 +25,7 @@ import {
 } from '../../frames/plugin-protocol'
 
 /**
- * A stand-in for Orca's custom editor host: runs the frame shell's real `window.orca` (document
+ * A stand-in for Whale's custom editor host: runs the frame shell's real `window.whale` (document
  * API and session included) against an in-memory file, so editor sync logic tests in plain Node.
  */
 
@@ -44,9 +44,9 @@ export type MockEditorEdit = {
   refused?: string
 }
 export type MockEditorHost = {
-  /** The frame API, also installed as `globalThis.orca`. */
-  readonly orca: MockEditorFrameApi
-  /** The file as Orca holds it now: text, or undefined for a bytes file. */
+  /** The frame API, also installed as `globalThis.whale`. */
+  readonly whale: MockEditorFrameApi
+  /** The file as Whale holds it now: text, or undefined for a bytes file. */
   readonly text: string | undefined
   readonly bytes: Uint8Array | undefined
   /** Rises with each document sent to the editor. */
@@ -58,7 +58,7 @@ export type MockEditorHost = {
   /** Refuses the next edit with `conflict`, after landing `outside` first when given. */
   conflictNext(outside?: string | ArrayBuffer | Uint8Array): void
   /** As a save does: asks the editor to post pending edits, and waits for its answer; rejects
-   *  after an edit too large to apply, as Orca then refuses to save. */
+   *  after an edit too large to apply, as Whale then refuses to save. */
   flush(): Promise<void>
   setTheme(colorScheme: 'light' | 'dark'): void
   dispose(): void
@@ -93,14 +93,14 @@ function copy(content: CustomEditorContent): CustomEditorContent {
   return content.kind === 'text' ? content : { kind: 'bytes', bytes: content.bytes.slice(0) }
 }
 
-/** Installs `globalThis.orca` for a custom editor over `file`; one at a time, like `mount`. */
+/** Installs `globalThis.whale` for a custom editor over `file`; one at a time, like `mount`. */
 export function mockEditorHost(
   file: MockEditorFile,
   options: MockEditorHostOptions = {}
 ): MockEditorHost {
   current?.dispose()
   if (!SHELL_SCRIPT) {
-    throw new Error('orca/testing: the frame shell script is missing')
+    throw new Error('whale/testing: the frame shell script is missing')
   }
   let content = toContent('text' in file ? file.text : file.bytes)
   const kind = content.kind
@@ -116,7 +116,7 @@ export function mockEditorHost(
   const deliver = (message: Record<string, unknown>): void => {
     queueMicrotask(() => {
       if (!disposed) {
-        receive({ orca: PLUGIN_PROTOCOL_VERSION, ...message })
+        receive({ whale: PLUGIN_PROTOCOL_VERSION, ...message })
       }
     })
   }
@@ -135,7 +135,7 @@ export function mockEditorHost(
   }
   const theme = () => ({ colorScheme, tokens: '' })
 
-  // As Orca's host: an oversized edit is refused before it is read, and blocks saving until a
+  // As Whale's host: an oversized edit is refused before it is read, and blocks saving until a
   // later edit lands, because the buffer lacks the editor's newest change.
   let lostEdit = false
   const applyEdit = (message: FrameMessage): PluginError | null => {
@@ -205,7 +205,7 @@ export function mockEditorHost(
   })
 
   const frameWindow: MockEditorShellWindow = {
-    __orcaPluginFrameTransport: {
+    __whalePluginFrameTransport: {
       send: (message) => fromFrame(isFrameMessage(message) ? message : {}),
       subscribe: (fn: (message: unknown) => void) => {
         receive = fn
@@ -227,14 +227,14 @@ export function mockEditorHost(
     `(function (window, document, navigator) {\n'use strict'\n${SHELL_SCRIPT}\n})`
   )
   run(frameWindow, frameDocument, { language: options.locale ?? 'en-US' })
-  const orca: unknown = Object.getOwnPropertyDescriptor(frameWindow, 'orca')?.value
-  if (!isMockEditorFrameApi(orca)) {
-    throw new Error('orca/testing: the frame shell did not define window.orca')
+  const whale: unknown = Object.getOwnPropertyDescriptor(frameWindow, 'whale')?.value
+  if (!isMockEditorFrameApi(whale)) {
+    throw new Error('whale/testing: the frame shell did not define window.whale')
   }
-  Object.defineProperty(globalThis, 'orca', { value: orca, configurable: true, writable: true })
+  Object.defineProperty(globalThis, 'whale', { value: whale, configurable: true, writable: true })
 
   const host: MockEditorHost = {
-    orca,
+    whale,
     get text() {
       return content.kind === 'text' ? content.text : undefined
     },
@@ -268,7 +268,7 @@ export function mockEditorHost(
           if (error) {
             reject(new Error(`editor.flush failed: ${JSON.stringify(error)}`))
           } else if (lostEdit) {
-            reject(new Error("Orca would not save: the editor's newest edit was too large"))
+            reject(new Error("Whale would not save: the editor's newest edit was too large"))
           } else {
             resolve()
           }
@@ -283,8 +283,8 @@ export function mockEditorHost(
     dispose() {
       disposed = true
       flushes.clear()
-      if (Object.getOwnPropertyDescriptor(globalThis, 'orca')?.value === orca) {
-        Reflect.deleteProperty(globalThis, 'orca')
+      if (Object.getOwnPropertyDescriptor(globalThis, 'whale')?.value === whale) {
+        Reflect.deleteProperty(globalThis, 'whale')
       }
       if (current === host) {
         current = null

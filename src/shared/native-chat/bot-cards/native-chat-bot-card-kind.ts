@@ -22,7 +22,7 @@ export type NativeChatBotCardBlock = NativeChatBotCardFields &
 
 function readCreateOffer(block: NativeChatBotCardBlock): BotCreateOfferRecord | undefined {
   const frame = block.providerFrame
-  if (frame?.provider !== 'orca' || frame.kind !== BOT_CREATE_OFFER_DESTINATION_FRAME_KIND) {
+  if (frame?.provider !== 'whale' || frame.kind !== BOT_CREATE_OFFER_DESTINATION_FRAME_KIND) {
     return block.botCreateOffer
   }
   try {

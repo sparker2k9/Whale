@@ -2,7 +2,7 @@ import type { ExecutionHostId } from '../execution-host/execution-host'
 import type { RepoIcon } from '../repository/appearance/repo-icon'
 import type { GitRemoteIdentity } from '../git/remotes/git-remote-identity'
 import type { LocalWindowsRuntimePreference } from '../execution-host/project-runtime-preference'
-import type { RepoHookSettings } from '../workspace-setup/orca-yaml-hook-types'
+import type { RepoHookSettings } from '../workspace-setup/whale-yaml-hook-types'
 import type { RepoSourceControlAiOverrides } from '../source-control/ai/settings/source-control-ai-settings-types'
 import type { Repo, RepoKind } from '../repository/repo-types'
 import type { ProjectHostSetupTarget } from './host-setup/project-host-setup-target'
@@ -44,7 +44,7 @@ export type Project = {
   badgeColor: string
   repoIcon?: RepoIcon | null
   kind?: RepoKind
-  /** Short uppercase prefix for workspace/thread references (e.g. ORCA). */
+  /** Short uppercase prefix for workspace/thread references (e.g. WHALE). */
   shortCode?: string
   /** True for user-created standalone (repoless or multi-member) projects that survive repo projection sync. */
   isStandalone?: boolean
@@ -52,7 +52,7 @@ export type Project = {
   members?: ProjectMember[]
   /** Portable project-level configuration overrides (never holds raw secret values). */
   config?: ProjectConfig
-  /** Optional Orca Cloud execution target configuration (replaces standalone Cloud environments/projects). */
+  /** Optional Whale Cloud execution target configuration (replaces standalone Cloud environments/projects). */
   cloudTarget?: ProjectCloudTarget
   /** Monotonic timestamp of the latest portable config/member edit for field-wise cross-host merge. */
   configUpdatedAt?: number

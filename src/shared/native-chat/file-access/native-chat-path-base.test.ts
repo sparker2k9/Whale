@@ -16,42 +16,42 @@ describe('nativeChatPathBase', () => {
   it.each([
     {
       name: 'multi-repo Task Folder root with no pinned launchDirectory',
-      workspace: '/tasks/improve-mobile-chat-ui/orca',
+      workspace: '/tasks/improve-mobile-chat-ui/whale',
       launch: null,
       taskFolderRoot: '/tasks/improve-mobile-chat-ui',
       expected: '/tasks/improve-mobile-chat-ui'
     },
     {
       name: 'trailing slash and whitespace around taskFolderRoot',
-      workspace: '/tasks/improve-mobile-chat-ui/orca',
+      workspace: '/tasks/improve-mobile-chat-ui/whale',
       launch: undefined,
       taskFolderRoot: '  /tasks/improve-mobile-chat-ui/  ',
       expected: '/tasks/improve-mobile-chat-ui/'
     },
     {
       name: 'Windows separators and drive casing on taskFolderRoot',
-      workspace: 'C:\\tasks\\feat\\orca',
+      workspace: 'C:\\tasks\\feat\\whale',
       launch: null,
       taskFolderRoot: 'c:/tasks/feat/',
       expected: 'c:/tasks/feat/'
     },
     {
       name: 'adopted sub-folder inside taskFolderRoot wins over taskFolderRoot',
-      workspace: '/tasks/feat/orca',
-      launch: '/tasks/feat/orca-cloud/app',
+      workspace: '/tasks/feat/whale',
+      launch: '/tasks/feat/whale-cloud/app',
       taskFolderRoot: '/tasks/feat',
-      expected: '/tasks/feat/orca-cloud/app'
+      expected: '/tasks/feat/whale-cloud/app'
     },
     {
       name: 'launchDirectory equal to taskFolderRoot keeps taskFolderRoot',
-      workspace: '/tasks/feat/orca',
+      workspace: '/tasks/feat/whale',
       launch: '/tasks/feat/',
       taskFolderRoot: '/tasks/feat',
       expected: '/tasks/feat'
     },
     {
       name: 'unrelated launchDirectory outside taskFolderRoot falls back to taskFolderRoot',
-      workspace: '/tasks/feat/orca',
+      workspace: '/tasks/feat/whale',
       launch: '/elsewhere/pkg',
       taskFolderRoot: '/tasks/feat',
       expected: '/tasks/feat'
@@ -65,17 +65,17 @@ describe('nativeChatPathBase', () => {
     },
     {
       name: 'non-ancestor taskFolderRoot is ignored',
-      workspace: '/tasks/feat/orca',
+      workspace: '/tasks/feat/whale',
       launch: null,
       taskFolderRoot: '/other/feat',
       expected: null
     },
     {
       name: 'blank taskFolderRoot is ignored',
-      workspace: '/tasks/feat/orca',
-      launch: '/tasks/feat/orca/sub',
+      workspace: '/tasks/feat/whale',
+      launch: '/tasks/feat/whale/sub',
       taskFolderRoot: '   ',
-      expected: '/tasks/feat/orca/sub'
+      expected: '/tasks/feat/whale/sub'
     }
   ])('$name', ({ workspace, launch, taskFolderRoot, expected }) => {
     expect(nativeChatPathBase(workspace, launch, taskFolderRoot)).toBe(expected)

@@ -34,9 +34,9 @@ const testLinkOwnerOf = new WeakMap<RemoteRuntimeSharedControlConnection, string
 let testLinkOwners = 0
 
 // Test-only: direct hosts use one link too, so the paired suites run in both modes.
-const ONE_LINK_TEST_SWITCH = 'ORCA_TEST_REMOTE_RUNTIME_ONE_LINK'
+const ONE_LINK_TEST_SWITCH = 'WHALE_TEST_REMOTE_RUNTIME_ONE_LINK'
 // Support's local off switch: every host keeps a socket per stream, as before one link.
-const ONE_LINK_LOCAL_KILL = 'ORCA_DISABLE_REMOTE_RUNTIME_ONE_LINK'
+const ONE_LINK_LOCAL_KILL = 'WHALE_DISABLE_REMOTE_RUNTIME_ONE_LINK'
 
 function envFlag(name: string): boolean {
   return typeof process !== 'undefined' && process.env?.[name] === '1'

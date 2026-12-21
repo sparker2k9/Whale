@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest'
 import {
   buildAwsOidcTrustPolicyJson,
   buildProjectOidcClaims,
-  ORCA_CLOUD_OIDC_AUDIENCE,
-  ORCA_CLOUD_OIDC_ISSUER
+  WHALE_CLOUD_OIDC_AUDIENCE,
+  WHALE_CLOUD_OIDC_ISSUER
 } from './project-cloud-oidc-contract'
 import {
   resolveCloudSnapshotBuildPolicy,
@@ -19,8 +19,8 @@ describe('Project Cloud OIDC contract & snapshot hygiene', () => {
       principalId: 'bot_deploy',
       nowSeconds: 1_700_000_000
     })
-    expect(claims.iss).toBe(ORCA_CLOUD_OIDC_ISSUER)
-    expect(claims.aud).toBe(ORCA_CLOUD_OIDC_AUDIENCE)
+    expect(claims.iss).toBe(WHALE_CLOUD_OIDC_ISSUER)
+    expect(claims.aud).toBe(WHALE_CLOUD_OIDC_AUDIENCE)
     expect(claims.sub).toBe('org:org_acme:project:proj_123:principal:bot:bot_deploy')
     expect(claims.exp - claims.iat).toBe(300)
 
@@ -32,9 +32,9 @@ describe('Project Cloud OIDC contract & snapshot hygiene', () => {
       })
     )
     expect(policy.Statement[0].Principal.Federated).toBe(
-      'arn:aws:iam::123456789012:oidc-provider/oidc.orca.dev'
+      'arn:aws:iam::123456789012:oidc-provider/oidc.whale.dev'
     )
-    expect(policy.Statement[0].Condition.StringLike['oidc.orca.dev:sub']).toBe(
+    expect(policy.Statement[0].Condition.StringLike['oidc.whale.dev:sub']).toBe(
       'org:org_acme:project:proj_123:principal:*'
     )
   })

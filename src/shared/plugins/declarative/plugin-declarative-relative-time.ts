@@ -9,7 +9,7 @@ export type PluginRelativeTimeFormat = (typeof PLUGIN_RELATIVE_TIME_FORMATS)[num
 export const pluginRelativeTimeAt = lazyZodSchema(() =>
   z.number().refine(Number.isFinite, 'must be a finite time in milliseconds')
 )
-/** A Table cell Orca keeps current: `{ type: 'relative', at }`. */
+/** A Table cell Whale keeps current: `{ type: 'relative', at }`. */
 export const pluginRelativeTimeCellSchema = lazyZodSchema(() =>
   z
     .object({
@@ -45,7 +45,7 @@ export function pluginRelativeTimeTickMs(diffMs: number): number {
   return size < 60_000 ? 1000 : size < 3_600_000 ? 15_000 : 300_000
 }
 
-/** The words for `at` seen at `now`, in `locale`; the host and `orca/testing` share this. */
+/** The words for `at` seen at `now`, in `locale`; the host and `whale/testing` share this. */
 export function formatPluginRelativeTime(
   at: number,
   now: number,

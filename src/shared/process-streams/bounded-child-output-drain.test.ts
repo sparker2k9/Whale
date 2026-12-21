@@ -26,6 +26,6 @@ it('closes paused pipes after exit and reports incomplete stdout', async () => {
   expect(stdout.destroyed).toBe(true)
   expect(stderr.destroyed).toBe(true)
   expect(errors).toEqual([
-    expect.objectContaining({ code: 'ERR_ORCA_CHILD_STDOUT_DRAIN_INCOMPLETE' })
+    expect.objectContaining({ code: 'ERR_WHALE_CHILD_STDOUT_DRAIN_INCOMPLETE' })
   ])
 })

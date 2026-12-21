@@ -1,7 +1,7 @@
 import * as z from 'zod'
 import { lazyZodSchema } from '../../schema/lazy-zod-schema'
 
-/** Marks a prompt Orca answered from a coordinator's chat, so the chat's own closer leaves it alone.
+/** Marks a prompt Whale answered from a coordinator's chat, so the chat's own closer leaves it alone.
  *  Builds before the answerer was named wrote it bare, for the coordinator and a person alike. */
 export const ORCHESTRATION_APPROVAL_CALLER_PREFIX = 'trusted-local:orchestration:approval:'
 /** Answered by the coordinator agent. */
@@ -20,8 +20,8 @@ export const WorkerApprovalAnswerDecisionSchema = lazyZodSchema(() =>
 )
 export type WorkerApprovalAnswerDecision = z.infer<typeof WorkerApprovalAnswerDecisionSchema>
 
-/** Who settled it: a person (in Orca), the coordinator agent, someone in the worker's own chat or
- *  terminal, the agent's own timeout, or no one Orca can name. `terminal-only`: closed for Orca while
+/** Who settled it: a person (in Whale), the coordinator agent, someone in the worker's own chat or
+ *  terminal, the agent's own timeout, or no one Whale can name. `terminal-only`: closed for Whale while
  *  the prompt is still up; only a person at the worker's terminal can answer it. `worker-ended`: its
  *  Dispatch stopped running, so nothing is left to answer. */
 export const WorkerApprovalAnswererSchema = lazyZodSchema(() =>
@@ -66,15 +66,15 @@ export const WorkerApprovalPayloadSchema = lazyZodSchema(() =>
       detail: z.string().nullable(),
       reason: z.string().nullable()
     }),
-    /** The decisions Orca can apply to this prompt now; empty once it is closed. */
+    /** The decisions Whale can apply to this prompt now; empty once it is closed. */
     allowedActions: z.array(WorkerApprovalDecisionSchema),
     /** Present when the prompt also offers its own session-scoped allow option; kept separate from
      *  `allowedActions` so older v1 readers still parse the card with Allow and Deny. */
     allowForSession: z.literal(true).optional(),
-    /** A helper agent inside the worker asked: Claude shows it in the worker's terminal only once Orca
+    /** A helper agent inside the worker asked: Claude shows it in the worker's terminal only once Whale
      *  stops holding it unanswered, about 2 minutes on. */
     fromHelper: z.literal(true).optional(),
-    /** The worker's agent lets only a person allow it: Orca refuses an agent's allow. */
+    /** The worker's agent lets only a person allow it: Whale refuses an agent's allow. */
     personOnly: z.literal(true).optional(),
     /** When the agent decides on its own, read from its screen; only while that countdown is shown. */
     expiresAt: z.string().optional(),

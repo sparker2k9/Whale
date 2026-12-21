@@ -8,28 +8,28 @@ import {
   pluginSourceHistoryUrl
 } from './plugin-repository-link'
 
-const MIRROR_URL = 'https://github.com/stablyai/orca-community-mirror.git'
+const MIRROR_URL = 'https://github.com/sparker2k9/Whale-community-mirror.git'
 const COMMIT = '87d2b2227e4aeb3816864d8d96b03ae276342da2'
 
 describe('pluginInstallTrustee', () => {
-  it('names the publisher of a community plugin mirrored in Orca’s organization (#50922)', () => {
+  it('names the publisher of a community plugin mirrored in Whale’s organization (#50922)', () => {
     expect(
       pluginInstallTrustee({
         url: MIRROR_URL,
         publisher: 'harsh97',
-        catalogUrl: 'https://github.com/stablyai/orca-community-plugins.git'
+        catalogUrl: 'https://github.com/sparker2k9/Whale-community-plugins.git'
       })
     ).toBe('harsh97')
   })
 
-  it('names the repository owner for an Orca repository listed by any other catalog', () => {
+  it('names the repository owner for an Whale repository listed by any other catalog', () => {
     expect(
       pluginInstallTrustee({
         url: MIRROR_URL,
         publisher: 'harsh97',
-        catalogUrl: 'https://github.com/mallory/orca-catalog.git'
+        catalogUrl: 'https://github.com/mallory/whale-catalog.git'
       })
-    ).toBe('stablyai')
+    ).toBe('sparker2k9')
   })
 
   it('names the repository owner elsewhere, whatever publisher a catalog claims', () => {
@@ -37,7 +37,7 @@ describe('pluginInstallTrustee', () => {
       pluginInstallTrustee({
         url: 'git@github.com:mallory/plugin.git',
         publisher: 'harsh97',
-        catalogUrl: 'https://github.com/stablyai/orca-community-plugins.git'
+        catalogUrl: 'https://github.com/sparker2k9/Whale-community-plugins.git'
       })
     ).toBe('mallory')
   })
@@ -88,7 +88,7 @@ describe('pluginSourceHistoryUrl', () => {
 
   it('keeps the fetch source when the release names another owner', () => {
     expect(mirroredUpdateHistory('https://github.com/mallory/demo')).toBe(
-      `https://github.com/stablyai/orca-community-mirror/commits/${COMMIT}/plugins/demo`
+      `https://github.com/sparker2k9/Whale-community-mirror/commits/${COMMIT}/plugins/demo`
     )
   })
 })

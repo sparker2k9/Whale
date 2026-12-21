@@ -1,6 +1,6 @@
-export const ORCA_CLOUD_OIDC_ISSUER = 'https://oidc.orca.dev'
-export const ORCA_CLOUD_OIDC_AUDIENCE = 'sts.amazonaws.com'
-export const ORCA_CLOUD_OIDC_TTL_SECONDS = 300
+export const WHALE_CLOUD_OIDC_ISSUER = 'https://oidc.whale.dev'
+export const WHALE_CLOUD_OIDC_AUDIENCE = 'sts.amazonaws.com'
+export const WHALE_CLOUD_OIDC_TTL_SECONDS = 300
 
 export type ProjectOidcPrincipalKind = 'user-workspace' | 'bot' | 'snapshot-build'
 
@@ -36,10 +36,10 @@ export function buildProjectOidcClaims(args: {
   audience?: string
 }): ProjectOidcClaims {
   const iat = Math.floor(args.nowSeconds ?? Date.now() / 1000)
-  const ttl = Math.max(60, Math.min(900, args.ttlSeconds ?? ORCA_CLOUD_OIDC_TTL_SECONDS))
+  const ttl = Math.max(60, Math.min(900, args.ttlSeconds ?? WHALE_CLOUD_OIDC_TTL_SECONDS))
   return {
-    iss: args.issuer ?? ORCA_CLOUD_OIDC_ISSUER,
-    aud: args.audience ?? ORCA_CLOUD_OIDC_AUDIENCE,
+    iss: args.issuer ?? WHALE_CLOUD_OIDC_ISSUER,
+    aud: args.audience ?? WHALE_CLOUD_OIDC_AUDIENCE,
     sub: buildProjectOidcSubject(args),
     org_id: args.orgId,
     project_id: args.projectId,
@@ -50,7 +50,7 @@ export function buildProjectOidcClaims(args: {
   }
 }
 
-/** Generates a least-privilege AWS IAM OIDC trust policy scoped to a single Orca Project. */
+/** Generates a least-privilege AWS IAM OIDC trust policy scoped to a single Whale Project. */
 export function buildAwsOidcTrustPolicyJson(args: {
   projectId: string
   orgId?: string
@@ -58,15 +58,15 @@ export function buildAwsOidcTrustPolicyJson(args: {
   issuer?: string
   audience?: string
 }): string {
-  const issuer = args.issuer ?? ORCA_CLOUD_OIDC_ISSUER
+  const issuer = args.issuer ?? WHALE_CLOUD_OIDC_ISSUER
   const issuerHost = issuer.replace(/^https?:\/\//, '').replace(/\/+$/, '')
-  const audience = args.audience ?? ORCA_CLOUD_OIDC_AUDIENCE
+  const audience = args.audience ?? WHALE_CLOUD_OIDC_AUDIENCE
   const accountId = args.awsAccountId?.trim() || '<YOUR_AWS_ACCOUNT_ID>'
   const rawOrg = args.orgId?.trim()
   if (rawOrg === '*') {
     throw new Error('Wildcard orgId is not permitted in an AWS OIDC trust policy')
   }
-  const orgSegment = rawOrg || '<YOUR_ORCA_ORG_ID>'
+  const orgSegment = rawOrg || '<YOUR_WHALE_ORG_ID>'
   const policy = {
     Version: '2012-10-17',
     Statement: [

@@ -1,4 +1,4 @@
-// @orca-isolated-worker
+// @whale-isolated-worker
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { expect, it } from 'vitest'
@@ -20,14 +20,14 @@ function copyingWalk(catalog: Record<string, unknown>, prefix = ''): [string, st
 }
 
 class CatalogNode {
-  title = 'Orca'
+  title = 'Whale'
 }
 
 const english: Record<string, unknown> = JSON.parse(
   readFileSync(resolve('src/renderer/src/i18n/locales/en.json'), 'utf8')
 )
 const nullPrototype: Record<string, unknown> = Object.assign(Object.create(null), {
-  title: 'Orca'
+  title: 'Whale'
 })
 
 it.each([

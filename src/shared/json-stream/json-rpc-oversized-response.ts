@@ -6,7 +6,7 @@ export function oversizedResponseLine(id: number, observedBytes: number, maxByte
     error: {
       code: -32001,
       message: `response over the ${maxBytes} byte relay limit`,
-      data: { orcaOversizedResponse: { observedBytes, maxBytes } }
+      data: { whaleOversizedResponse: { observedBytes, maxBytes } }
     }
   })
 }
@@ -19,7 +19,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 export function readOversizedResponse(
   error: Record<string, unknown>
 ): { observedBytes: number; maxBytes: number } | null {
-  const sizes = isRecord(error.data) ? error.data.orcaOversizedResponse : undefined
+  const sizes = isRecord(error.data) ? error.data.whaleOversizedResponse : undefined
   return isRecord(sizes) &&
     typeof sizes.observedBytes === 'number' &&
     typeof sizes.maxBytes === 'number'

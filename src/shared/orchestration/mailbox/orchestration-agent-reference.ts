@@ -1,4 +1,4 @@
-import { parseOrcaSessionAddress } from '../../agent-session/identity/orca-session-address'
+import { parseWhaleSessionAddress } from '../../agent-session/identity/whale-session-address'
 
 export type OrchestrationAgentReference = {
   label: string
@@ -11,7 +11,7 @@ export type OrchestrationAgentReference = {
 export function isPublicOrchestrationAddress(address: string): boolean {
   return (
     /^(?:term_[a-zA-Z0-9_-]+|(?:dispatch|run):[a-zA-Z0-9_-]+)$/.test(address) ||
-    parseOrcaSessionAddress(address) !== null
+    parseWhaleSessionAddress(address) !== null
   )
 }
 
@@ -25,7 +25,7 @@ export function printableAgentLabel(label: string): string {
 }
 
 // Every printed reference carries this; a draft without it holds no agent reference.
-const AGENT_REFERENCE_MARK = ' (Orca agent '
+const AGENT_REFERENCE_MARK = ' (Whale agent '
 
 export function mayHoldAgentReferences(text: string): boolean {
   return text.includes(AGENT_REFERENCE_MARK)
@@ -37,7 +37,7 @@ export function agentReferenceToken(reference: OrchestrationAgentReference): str
 
 /** The routing line a sent message ends with, one per mentioned agent. */
 export function agentReferenceNote(label: string, address: string): string {
-  return `[Orca agent "${label}": ${address} — message it with orca orchestration send --to ${address} --subject '<topic>' --body '<message>']`
+  return `[Whale agent "${label}": ${address} — message it with whale orchestration send --to ${address} --subject '<topic>' --body '<message>']`
 }
 
 export function terminalAgentReference(reference: OrchestrationAgentReference): string | null {

@@ -6,7 +6,7 @@ import { AGENT_SESSION_COMPACTION_SKIPPED_PRESENTATION } from '../../../agent-se
 import { AGENT_SESSION_HOOK_SENT_BACK_PRESENTATION } from '../../../agent-session/journal/agent-session-hook-outcome'
 import { AGENT_SESSION_GOAL_CHECK_PRESENTATION } from '../../../agent-session/thread-goals/agent-session-goal-check-display'
 import { NATIVE_CHAT_GOAL_CHECK_SUMMARY } from '../turns/native-chat-thread-goal-rows'
-import { AGENT_SESSION_ORCA_STOP_PRESENTATION } from '../../../agent-session/lifecycle/stopping/agent-session-orca-stop'
+import { AGENT_SESSION_WHALE_STOP_PRESENTATION } from '../../../agent-session/lifecycle/stopping/agent-session-whale-stop'
 import { AGENT_SESSION_TURN_NOTICE_PRESENTATION } from '../../../agent-session/journal/agent-session-turn-notice'
 import { isAgentSessionReplyBoundaryBlock } from '../../../agent-session/journal/agent-session-reply-boundary'
 import { isQuietBotResult } from '../../../bot-quiet-result'
@@ -29,7 +29,7 @@ import {
   type NativeChatMessage,
   type NativeChatRole
 } from '../../native-chat-types'
-import { isNativeChatOrcaCard } from '../../native-chat-orca-card'
+import { isNativeChatWhaleCard } from '../../native-chat-whale-card'
 
 /** Each surface supplies its own row-content results so folding sees exactly the prose it renders. */
 export type NativeChatTurnFoldRow = {
@@ -72,7 +72,7 @@ function isFailedHookBlock(block: NativeChatBlock): boolean {
   )
 }
 
-/** A failure about a reply that finished (calls it could not check) explains the turn like Orca's
+/** A failure about a reply that finished (calls it could not check) explains the turn like Whale's
  *  stop row: it stays visible and leaves that reply the turn's answer. */
 function reportsOnFinishedReply(block: NativeChatBlock): boolean {
   return block.type === 'text' && block.failure?.kind === 'permissionCheckUnavailable'
@@ -116,11 +116,11 @@ function deriveTurnFoldRow(
     role: message.role,
     rendersProse: nativeChatRowRendersProse(message) && !message.blocks.some(isImageOperation),
     draws:
-      hasReceipt || isNativeChatOrcaCard(message) || nativeChatRowRendersContent(message.blocks),
+      hasReceipt || isNativeChatWhaleCard(message) || nativeChatRowRendersContent(message.blocks),
     // Use raw roster blocks: empty rosters render no block, making their plain-text twin the sole spawn record.
     // An MCP App is the call's result the person works in, so it stays out too.
     outlivesTurn:
-      isNativeChatOrcaCard(message) ||
+      isNativeChatWhaleCard(message) ||
       message.blocks.some(
         (block) =>
           isSubagentGroupBlock(block) ||
@@ -128,12 +128,12 @@ function deriveTurnFoldRow(
           isStoppedBeforeStartBlock(block) ||
           (isToolCallBlock(block) && block.mcpApp !== undefined)
       ),
-    // A row about Orca's own stop is stored red for clients that predate it; it reports no failure.
+    // A row about Whale's own stop is stored red for clients that predate it; it reports no failure.
     reportsFailure: message.blocks.some(
       (block) =>
         block.type === 'text' &&
         (block.tone === 'error' || block.failure?.kind === 'usageLimitReached') &&
-        block.presentation !== AGENT_SESSION_ORCA_STOP_PRESENTATION &&
+        block.presentation !== AGENT_SESSION_WHALE_STOP_PRESENTATION &&
         !reportsOnFinishedReply(block) &&
         !isFailedHookBlock(block)
     ),
@@ -144,7 +144,7 @@ function deriveTurnFoldRow(
           (block.presentation === 'plan-document' ||
             block.presentation === 'compaction' ||
             block.presentation === AGENT_SESSION_COMPACTION_SKIPPED_PRESENTATION ||
-            block.presentation === AGENT_SESSION_ORCA_STOP_PRESENTATION ||
+            block.presentation === AGENT_SESSION_WHALE_STOP_PRESENTATION ||
             block.presentation === AGENT_SESSION_TURN_NOTICE_PRESENTATION ||
             block.presentation === AGENT_SESSION_HOOK_SENT_BACK_PRESENTATION ||
             block.presentation === AGENT_SESSION_GOAL_CHECK_PRESENTATION ||

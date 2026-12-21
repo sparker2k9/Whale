@@ -21,7 +21,7 @@ async function git(args: string[], cwd: string = repoPath): Promise<string> {
 }
 
 beforeEach(async () => {
-  scratchDir = await realpath(await mkdtemp(join(tmpdir(), 'orca-branch-usage-')))
+  scratchDir = await realpath(await mkdtemp(join(tmpdir(), 'whale-branch-usage-')))
   repoPath = join(scratchDir, 'repo')
   await mkdir(repoPath, { recursive: true })
   await git(['init', '-q'])

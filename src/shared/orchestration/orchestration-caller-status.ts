@@ -1,7 +1,7 @@
-/** Host-resolved Orca session identity comes from the injected environment, never flags. Terminal agents lack it;
- * orca status --json publishes it as caller. */
+/** Host-resolved Whale session identity comes from the injected environment, never flags. Terminal agents lack it;
+ * whale status --json publishes it as caller. */
 export type OrchestrationCallerSession = {
-  orcaSessionId: string
+  whaleSessionId: string
   live: boolean
 }
 
@@ -14,15 +14,15 @@ export type OrchestrationCallerRefusal = {
 /** Absent for non-session callers, unreachable runtimes or hosts predating orchestration.callerShow. */
 export type CliStatusCaller = OrchestrationCallerSession | OrchestrationCallerRefusal
 
-/** `null`: the caller is not an Orca session. */
+/** `null`: the caller is not an Whale session. */
 export type OrchestrationCallerShowResult = {
   caller: OrchestrationCallerSession | null
-  /** True when this Orca verified the calling terminal agent's launch. Absent from older Orcas. */
+  /** True when this Whale verified the calling terminal agent's launch. Absent from older Whales. */
   terminal?: boolean
 }
 
-/** `orchestration.sessionAddress`: a session's Orca session ID, its `/clear` root's. */
-export type OrchestrationSessionAddressResult = { orcaSessionId: string }
+/** `orchestration.sessionAddress`: a session's Whale session ID, its `/clear` root's. */
+export type OrchestrationSessionAddressResult = { whaleSessionId: string }
 
 /** Where a party is now: a chat at its `/clear` lineage's live session, or a terminal. */
 export type OrchestrationPartyLocation =

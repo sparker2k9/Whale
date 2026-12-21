@@ -8,11 +8,11 @@ import type { PairedRuntimeConnection } from '../pairing/paired-runtime-connecti
 import { RemoteRuntimeClientError } from '../remote-runtime-client-error'
 import { remoteRuntimeUnavailableError } from '../requests/remote-runtime-request-frames'
 import {
-  isOrcadIdleStopClose,
-  ORCAD_IDLE_STOP_CLOSE_CODE,
+  isWhaledIdleStopClose,
+  WHALED_IDLE_STOP_CLOSE_CODE,
   RUNTIME_IDLE_STOPPED_ERROR_CODE,
   RUNTIME_IDLE_STOPPED_MESSAGE
-} from '../orcad-lifecycle/orcad-idle-stop-signal'
+} from '../whaled-lifecycle/whaled-idle-stop-signal'
 import {
   openRemoteRuntimeWebSocket,
   type RemoteRuntimeWebSocket
@@ -66,7 +66,7 @@ export function openSharedControlSocket(
       if (callbacks.getCurrentSocket() === ws) {
         callbacks.onSocketClosed(
           // Pending requests fail with this code, which tells callers they were never dispatched.
-          code === ORCAD_IDLE_STOP_CLOSE_CODE
+          code === WHALED_IDLE_STOP_CLOSE_CODE
             ? new RemoteRuntimeClientError(
                 RUNTIME_IDLE_STOPPED_ERROR_CODE,
                 RUNTIME_IDLE_STOPPED_MESSAGE
@@ -127,7 +127,7 @@ export function openSharedControlSocket(
       }
       callbacks.onSocketClosed(
         remoteRuntimeUnavailableError(
-          'Remote Orca runtime stopped responding; resetting the control connection.'
+          'Remote Whale runtime stopped responding; resetting the control connection.'
         ),
         cause
       )
@@ -183,9 +183,9 @@ export async function openPreparedSharedControlChannel(
       ...args.events,
       onClosed: (error, cause, close) => {
         // Before the close is handled, so the retry it schedules already sees the hold. A 1012
-        // "orcad stopping" is the same idle stop with a request still running: its requests fail
+        // "whaled stopping" is the same idle stop with a request still running: its requests fail
         // as possibly run (above), but the host is held down all the same.
-        if (isOrcadIdleStopClose(close?.code, close?.reason)) {
+        if (isWhaledIdleStopClose(close?.code, close?.reason)) {
           options.onIdleStop?.()
         }
         onClosed(error, cause, close)

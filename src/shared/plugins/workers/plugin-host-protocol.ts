@@ -16,7 +16,7 @@ import { sliceAtCodeUnitLimit } from '../../text/surrogate-safe-text-slice'
  * the methods and events below are the host's lifecycle traffic.
  */
 
-export const PLUGIN_HOST_STRUCTURED_IPC_ENV = 'ORCA_PLUGIN_HOST_STRUCTURED_IPC'
+export const PLUGIN_HOST_STRUCTURED_IPC_ENV = 'WHALE_PLUGIN_HOST_STRUCTURED_IPC'
 
 export const WORKER_EVENTS = {
   /** host → worker, {@link PluginWorkerInit}. */
@@ -26,7 +26,7 @@ export const WORKER_EVENTS = {
   log: 'log',
   fatal: 'fatal',
   shutdown: 'shutdown',
-  /** worker → host, {@link PluginWorkerPanelPost}: `orca.panels.post`. */
+  /** worker → host, {@link PluginWorkerPanelPost}: `whale.panels.post`. */
   panelPost: 'panel.post',
   /** host → worker, {@link PluginDataChanged}: a panel or the person changed storage or settings. */
   dataChanged: 'data.changed'
@@ -36,7 +36,7 @@ export const WORKER_EVENTS = {
 export const WORKER_METHODS = {
   invokeCommand: 'command.invoke',
   deliverEvent: 'event.deliver',
-  /** A panel's `plugin.request`, answered by the handler from `orca.panels.handle`. */
+  /** A panel's `plugin.request`, answered by the handler from `whale.panels.handle`. */
   panelRequest: 'panel.request',
   /** One hook, answered with a decision (plugin-worker-hooks.ts). */
   runHook: 'hook.run'

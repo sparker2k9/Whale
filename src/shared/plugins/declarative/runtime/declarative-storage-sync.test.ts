@@ -1,13 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { atom, read, set, update } from './declarative-atoms'
-import type { OrcaBridge } from './declarative-runtime-types'
+import type { WhaleBridge } from './declarative-runtime-types'
 import { createDeclarativePersistence } from './declarative-storage-sync'
 
 function storageBridge() {
   const reads: ((value: unknown) => void)[] = []
   const saved: [string, unknown][] = []
   let notify: (change: { key: string }) => void = () => {}
-  const bridge: OrcaBridge = {
+  const bridge: WhaleBridge = {
     storage: {
       get: () => new Promise((resolve) => reads.push(resolve)),
       set: async (key, value) => {

@@ -3,12 +3,12 @@ import { readCallerPaneKey } from '../agent-hook-listener/transport/agent-hook-s
 const MAX_EVIDENCE_FIELD_LENGTH = 4_096
 
 export const ORCHESTRATION_COMPATIBILITY_HOST_KIND_ENV =
-  'ORCA_ORCHESTRATION_COMPATIBILITY_HOST_KIND'
-export const ORCHESTRATION_COMPATIBILITY_HOST_ID_ENV = 'ORCA_ORCHESTRATION_COMPATIBILITY_HOST_ID'
+  'WHALE_ORCHESTRATION_COMPATIBILITY_HOST_KIND'
+export const ORCHESTRATION_COMPATIBILITY_HOST_ID_ENV = 'WHALE_ORCHESTRATION_COMPATIBILITY_HOST_ID'
 export const ORCHESTRATION_COMPATIBILITY_HOST_INCARNATION_ENV =
-  'ORCA_ORCHESTRATION_COMPATIBILITY_HOST_INCARNATION'
+  'WHALE_ORCHESTRATION_COMPATIBILITY_HOST_INCARNATION'
 export const ORCHESTRATION_COMPATIBILITY_ATTACHMENT_ENV =
-  'ORCA_ORCHESTRATION_COMPATIBILITY_ATTACHMENT'
+  'WHALE_ORCHESTRATION_COMPATIBILITY_ATTACHMENT'
 
 export type OrchestrationCompatibilityHostStamp =
   | {
@@ -28,7 +28,7 @@ export type OrchestrationCompatibilityEvidence = {
   paneKey?: string
   launchToken?: string
   host?: OrchestrationCompatibilityHostStamp
-  /** Injected Orca session identity is authoritative when present; dispatch resolves it and validates any declared handle against it. */
+  /** Injected Whale session identity is authoritative when present; dispatch resolves it and validates any declared handle against it. */
   agentSessionId?: string
 }
 
@@ -38,7 +38,7 @@ const SECRET_KEYS = new Set([
   'attachmentId',
   'compatibilityEvidence',
   'orchestrationCompatibilityEvidence',
-  'ORCA_AGENT_LAUNCH_TOKEN',
+  'WHALE_AGENT_LAUNCH_TOKEN',
   ORCHESTRATION_COMPATIBILITY_HOST_INCARNATION_ENV,
   ORCHESTRATION_COMPATIBILITY_ATTACHMENT_ENV
 ])
@@ -51,9 +51,9 @@ function boundedValue(value: string | undefined): string | undefined {
 export function readOrchestrationCompatibilityEvidence(
   env: Readonly<Record<string, string | undefined>>
 ): OrchestrationCompatibilityEvidence | undefined {
-  const terminalHandle = boundedValue(env.ORCA_TERMINAL_HANDLE)
+  const terminalHandle = boundedValue(env.WHALE_TERMINAL_HANDLE)
   const paneKey = boundedValue(readCallerPaneKey(env))
-  const launchToken = boundedValue(env.ORCA_AGENT_LAUNCH_TOKEN)
+  const launchToken = boundedValue(env.WHALE_AGENT_LAUNCH_TOKEN)
   const host = readHostStamp(env)
   if (!terminalHandle && !paneKey && !launchToken && !host) {
     return undefined

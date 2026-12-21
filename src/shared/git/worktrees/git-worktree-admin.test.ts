@@ -8,9 +8,9 @@ import { doesLinkedWorktreeAdminMatchPath } from './git-worktree-admin'
 let adminDir = ''
 
 beforeEach(async () => {
-  adminDir = await mkdtemp(join(tmpdir(), 'orca-worktree-admin-'))
+  adminDir = await mkdtemp(join(tmpdir(), 'whale-worktree-admin-'))
   // macOS Git writes the realpath backlink even when the worktree was added through /tmp.
-  await writeFile(join(adminDir, 'gitdir'), '/private/tmp/orca-alias/feature/.git\n')
+  await writeFile(join(adminDir, 'gitdir'), '/private/tmp/whale-alias/feature/.git\n')
 })
 
 afterEach(async () => {
@@ -22,7 +22,7 @@ afterEach(async () => {
 
 describe('doesLinkedWorktreeAdminMatchPath', () => {
   it('matches a /tmp spelling against a /private/tmp backlink on macOS only', async () => {
-    const savedPath = '/tmp/orca-alias/feature'
+    const savedPath = '/tmp/whale-alias/feature'
     expect(
       await doesLinkedWorktreeAdminMatchPath(adminDir, savedPath, { platform: 'darwin' })
     ).toBe(true)

@@ -25,7 +25,7 @@ describe('buildExcludePathPrefixes', () => {
 
 describe('buildRgArgsForQuickOpen', () => {
   it('excludes a nested worktree only at the root, not same-named folders deeper', () => {
-    const root = mkdtempSync(join(tmpdir(), 'orca-quick-open-exclude-'))
+    const root = mkdtempSync(join(tmpdir(), 'whale-quick-open-exclude-'))
     try {
       for (const file of ['wt/inside.ts', 'src/wt/keep.ts', 'top.ts']) {
         mkdirSync(join(root, file, '..'), { recursive: true })

@@ -34,7 +34,7 @@ function readMode(value: unknown): AgentChatPermissionChoice | null {
 export function readAgentPermissionNextMessageFrame(
   frame: NativeChatTextBlock['providerFrame']
 ): AgentPermissionNextMessageNotice | null {
-  if (frame?.provider !== 'orca' || frame.kind !== AGENT_PERMISSION_NEXT_MESSAGE_FRAME_KIND) {
+  if (frame?.provider !== 'whale' || frame.kind !== AGENT_PERMISSION_NEXT_MESSAGE_FRAME_KIND) {
     return null
   }
   if (frame.payload.truncated) {

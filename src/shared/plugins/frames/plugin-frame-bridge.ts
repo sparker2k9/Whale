@@ -7,12 +7,12 @@ import { PLUGIN_PROTOCOL_VERSION } from './plugin-protocol'
  * Host side of plugin frames (panels and custom editors). A frame has an opaque origin
  * (sandbox="allow-scripts"), so neither side can use origins for trust: the host verifies the
  * sending window and re-validates every envelope; main re-checks capabilities before executing.
- * Frames speak the shared envelope (plugin-protocol.ts) through the shell's `window.orca`.
+ * Frames speak the shared envelope (plugin-protocol.ts) through the shell's `window.whale`.
  */
 
-export const PLUGIN_PANEL_FRAME_NAME_PREFIX = 'orca-plugin-panel:'
+export const PLUGIN_PANEL_FRAME_NAME_PREFIX = 'whale-plugin-panel:'
 
-/** Envelope names private to frames; plugin code only sees `window.orca`. */
+/** Envelope names private to frames; plugin code only sees `window.whale`. */
 export const FRAME_EVENTS = {
   /** frame → host, payload `{ protocol }`: the shell is listening. */
   ready: 'ready',
@@ -22,7 +22,7 @@ export const FRAME_EVENTS = {
   theme: 'theme',
   ping: 'ping',
   pong: 'pong',
-  /** frame → host: a modifier chord, so Orca's save shortcut works inside an editor. */
+  /** frame → host: a modifier chord, so Whale's save shortcut works inside an editor. */
   editorKeydown: 'editor.keydown',
   /** host → frame: the document, on ready and whenever it changes outside the frame. */
   editorDocument: 'editor.document',
@@ -50,7 +50,7 @@ export type PluginFrameHello = {
   api: { major: number; minor: number }
   methods: string[]
   theme: PluginFrameTheme
-  /** Orca's UI locale (BCP-47); Chromium's `navigator.language` does not follow it. */
+  /** Whale's UI locale (BCP-47); Chromium's `navigator.language` does not follow it. */
   locale?: string
 }
 
@@ -76,7 +76,7 @@ export const panelActionCallSchema = lazyZodSchema(() =>
       sessionToken: panelSessionTokenSchema,
       action: z.string().min(1),
       params: z.unknown().optional(),
-      /** Set by Orca's renderer for a Link or Markdown link click; frames cannot supply it. */
+      /** Set by Whale's renderer for a Link or Markdown link click; frames cannot supply it. */
       click: z
         .strictObject({ metaKey: z.boolean(), ctrlKey: z.boolean(), shiftKey: z.boolean() })
         .optional()
@@ -98,7 +98,7 @@ export type PluginFrameEntry = {
   sessionToken: string
   /** Desktop IPC only: browser clients never get one and keep the srcdoc iframe. */
   guest?: PluginFrameGuest
-  /** A declarative panel: the guest runs a module and Orca renders its tree; `html` is empty. */
+  /** A declarative panel: the guest runs a module and Whale renders its tree; `html` is empty. */
   ui?: 'components'
 }
 
@@ -106,7 +106,7 @@ export type PluginFrameEntry = {
 export function readPanelPongId(data: unknown): number | null {
   if (
     !isPluginJsonObject(data) ||
-    data.orca !== PLUGIN_PROTOCOL_VERSION ||
+    data.whale !== PLUGIN_PROTOCOL_VERSION ||
     data.kind !== 'evt' ||
     data.event !== FRAME_EVENTS.pong
   ) {

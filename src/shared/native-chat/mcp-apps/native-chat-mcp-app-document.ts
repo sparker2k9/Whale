@@ -2,9 +2,9 @@
 
 import type { McpAppCsp } from './native-chat-mcp-app'
 
-export const MCP_APP_DOCUMENT_HANDSHAKE = 'orca-mcp-app-document'
+export const MCP_APP_DOCUMENT_HANDSHAKE = 'whale-mcp-app-document'
 
-/** Only declared origins; never Orca's own, and no nested frames, which the host frame guard blocks. */
+/** Only declared origins; never Whale's own, and no nested frames, which the host frame guard blocks. */
 export function mcpAppContentSecurityPolicy(csp: McpAppCsp | undefined): string {
   const resources = csp?.resourceDomains?.join(' ') ?? ''
   const listOr = (domains: string[] | undefined, fallback: string): string =>
@@ -42,7 +42,7 @@ function bootstrapScript(proof: string): string {
 try{void document.cookie;}catch(e){if(e&&e.name==="SecurityError"){Object.defineProperty(document,"cookie",{configurable:true,get:function(){return "";},set:function(){}});}}
 var host=window.parent,channel=new MessageChannel(),port=channel.port1,live=true;
 var post=port.postMessage.bind(port),close=port.close.bind(port);
-var check=new Event("orca-mcp-app-document-check"),confirmed=false;
+var check=new Event("whale-mcp-app-document-check"),confirmed=false;
 var checkDocument=document.dispatchEvent.bind(document);
 document.addEventListener(check.type,function(event){if(event===check)confirmed=true;},true);
 document.currentScript.remove();
@@ -60,7 +60,7 @@ port.onmessage=function(event){
     window.dispatchEvent(new MessageEvent("message",{data:data.message,origin:data.origin,source:host}));
   }
 };
-host.postMessage({orca:${JSON.stringify(MCP_APP_DOCUMENT_HANDSHAKE)},proof:${JSON.stringify(proof)}},"*",[channel.port2]);
+host.postMessage({whale:${JSON.stringify(MCP_APP_DOCUMENT_HANDSHAKE)},proof:${JSON.stringify(proof)}},"*",[channel.port2]);
 })();</script>`
 }
 

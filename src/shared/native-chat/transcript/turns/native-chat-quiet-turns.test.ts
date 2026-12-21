@@ -231,7 +231,7 @@ it('preserves an earlier reply across a reply boundary or durable task card when
         type: 'background-task',
         taskId: 't1',
         kind: 'command',
-        label: 'orca worktree rm',
+        label: 'whale worktree rm',
         state: 'done'
       }
     ]

@@ -2,7 +2,7 @@ import type { ChildProcess } from 'node:child_process'
 
 const EXIT_DRAIN_QUIET_MS = 1_000
 const EXIT_DRAIN_MAX_MS = 3_000
-const INCOMPLETE_STDOUT = 'ERR_ORCA_CHILD_STDOUT_DRAIN_INCOMPLETE'
+const INCOMPLETE_STDOUT = 'ERR_WHALE_CHILD_STDOUT_DRAIN_INCOMPLETE'
 
 export function isIncompleteChildOutput(error: unknown): boolean {
   return (

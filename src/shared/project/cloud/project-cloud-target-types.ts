@@ -5,7 +5,7 @@ export type ProjectCloudSecretProviderMode = 'cloud-vault' | 'external-vault' | 
 export type ProjectCloudExternalVaultConfig =
   | {
       provider: 'aws-secrets-manager'
-      /** IAM role ARN assumed via OIDC in Orca Cloud (no static AWS keys stored). */
+      /** IAM role ARN assumed via OIDC in Whale Cloud (no static AWS keys stored). */
       roleArn: string
       region: string
     }
@@ -24,6 +24,6 @@ export type ProjectCloudTarget = {
   githubInstallationId?: string
   secretProviderMode: ProjectCloudSecretProviderMode
   externalVault?: ProjectCloudExternalVaultConfig
-  /** Optional cloud-specific build script override when not authored in orca.yaml `scripts.initialize`. */
+  /** Optional cloud-specific build script override when not authored in whale.yaml `scripts.initialize`. */
   installScriptOverride?: string
 }

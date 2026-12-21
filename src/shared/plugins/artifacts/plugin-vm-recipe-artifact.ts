@@ -1,7 +1,10 @@
 import { z } from 'zod'
 import { lazyZodSchema } from '../../schema/lazy-zod-schema'
-import { ORCA_VM_RECIPE_ID_PATTERN, ORCA_VM_RECIPE_ID_RULE } from '../../workspace-setup/orca-yaml'
-import type { OrcaVmRecipe } from '../../workspace-setup/orca-yaml-hook-types'
+import {
+  WHALE_VM_RECIPE_ID_PATTERN,
+  WHALE_VM_RECIPE_ID_RULE
+} from '../../workspace-setup/whale-yaml'
+import type { WhaleVmRecipe } from '../../workspace-setup/whale-yaml-hook-types'
 
 const recipeCommandSchema = lazyZodSchema(() =>
   z
@@ -16,10 +19,10 @@ const pluginVmRecipeArtifactSchema = lazyZodSchema(() =>
   z
     .object({
       schemaVersion: z.literal(1),
-      id: z.string().regex(ORCA_VM_RECIPE_ID_PATTERN, ORCA_VM_RECIPE_ID_RULE),
+      id: z.string().regex(WHALE_VM_RECIPE_ID_PATTERN, WHALE_VM_RECIPE_ID_RULE),
       name: z.string().trim().min(1).max(128),
       description: z.string().trim().min(1).max(1024).optional(),
-      checkoutMode: z.enum(['orca-worktree', 'provisioned-root']).optional(),
+      checkoutMode: z.enum(['whale-worktree', 'provisioned-root']).optional(),
       create: recipeCommandSchema,
       suspend: recipeCommandSchema.optional(),
       resume: recipeCommandSchema.optional(),
@@ -42,7 +45,7 @@ export type PluginVmRecipeCommand = {
   command: string
 }
 
-export function parsePluginVmRecipeArtifact(raw: string): OrcaVmRecipe {
+export function parsePluginVmRecipeArtifact(raw: string): WhaleVmRecipe {
   const parsed = pluginVmRecipeArtifactSchema.parse(JSON.parse(raw))
   const destroyDisabled = parsed.destroy === 'none'
   return {
@@ -58,7 +61,7 @@ export function parsePluginVmRecipeArtifact(raw: string): OrcaVmRecipe {
   }
 }
 
-export function listPluginVmRecipeCommands(recipe: OrcaVmRecipe): PluginVmRecipeCommand[] {
+export function listPluginVmRecipeCommands(recipe: WhaleVmRecipe): PluginVmRecipeCommand[] {
   return [
     { phase: 'create', command: recipe.create },
     ...(recipe.suspend ? [{ phase: 'suspend' as const, command: recipe.suspend }] : []),

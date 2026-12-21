@@ -16,14 +16,14 @@ export {
 const INERT_BASE = '<base href="about:srcdoc">'
 
 /** Frame names carry this prefix so the main process registers them before content runs. */
-export const NATIVE_CHAT_VISUAL_FRAME_NAME_PREFIX = 'orca-chat-visual:'
+export const NATIVE_CHAT_VISUAL_FRAME_NAME_PREFIX = 'whale-chat-visual:'
 
-export const NATIVE_CHAT_VISUAL_SIZE_TYPE = 'orca-visual-size'
-export const NATIVE_CHAT_VISUAL_OPEN_LINK_TYPE = 'orca-visual-open-link'
-export const NATIVE_CHAT_VISUAL_THEME_TYPE = 'orca-visual-theme'
-export const NATIVE_CHAT_VISUAL_PING_TYPE = 'orca-visual-ping'
-export const NATIVE_CHAT_VISUAL_PONG_TYPE = 'orca-visual-pong'
-export const NATIVE_CHAT_VISUAL_READER_SCROLL_TYPE = 'orca-visual-reader-scroll'
+export const NATIVE_CHAT_VISUAL_SIZE_TYPE = 'whale-visual-size'
+export const NATIVE_CHAT_VISUAL_OPEN_LINK_TYPE = 'whale-visual-open-link'
+export const NATIVE_CHAT_VISUAL_THEME_TYPE = 'whale-visual-theme'
+export const NATIVE_CHAT_VISUAL_PING_TYPE = 'whale-visual-ping'
+export const NATIVE_CHAT_VISUAL_PONG_TYPE = 'whale-visual-pong'
+export const NATIVE_CHAT_VISUAL_READER_SCROLL_TYPE = 'whale-visual-reader-scroll'
 /** Visuals' own wait for an answer: at 1 s, a busy visual in WebKit answered too late. */
 export const NATIVE_CHAT_VISUAL_PONG_TIMEOUT_MS = 5_000
 
@@ -50,7 +50,7 @@ export type NativeChatVisualGuestTheme = { css: string; colorScheme: 'light' | '
 // Grow frames to fit, hide their scrollbar unless capped, and inherit the thread background; later visual CSS may override defaults.
 function visualBaseCss(fitFrame: boolean): string {
   const scrollbars = fitFrame
-    ? '}html:not(.orca-visual-capped){scrollbar-width:none}html:not(.orca-visual-capped)::-webkit-scrollbar{display:none}'
+    ? '}html:not(.whale-visual-capped){scrollbar-width:none}html:not(.whale-visual-capped)::-webkit-scrollbar{display:none}'
     : '}'
   return `html{background:var(--background);color:var(--foreground);font-family:var(--font-sans);font-size:14px;line-height:1.5${scrollbars}body{margin:0}code,pre,kbd,samp{font-family:var(--font-mono)}`
 }
@@ -118,7 +118,7 @@ document.addEventListener('click', function (event) {
 }, true)
 document.addEventListener('submit', function (event) { event.preventDefault() }, true)
 // Only the host window may restyle the visual, or ask whether this document still runs the shell.
-var themeStyle = document.getElementById('orca-visual-theme')
+var themeStyle = document.getElementById('whale-visual-theme')
 window.addEventListener('message', function (event) {
   var data = event.data
   if (event.source !== host || !data || data.channel !== C.channel) return
@@ -180,7 +180,7 @@ function measure(force) {
   if (body && body.scrollHeight > body.clientHeight) height = Math.max(height, body.getBoundingClientRect().height + (body.scrollHeight - body.clientHeight))
   height = Math.ceil(height)
   // One-way latch prevents classic-scrollbar width oscillation near maxHeight.
-  if (height > C.maxHeight) docEl.classList.add('orca-visual-capped')
+  if (height > C.maxHeight) docEl.classList.add('whale-visual-capped')
   if ((force === true || height !== reported) && height > 0) { reported = height; send({ type: C.size, height: height }) }
 }
 function schedule() {
@@ -235,7 +235,7 @@ export function buildNativeChatVisualDocument(args: {
 ${INERT_BASE}
 <meta http-equiv="Content-Security-Policy" content="${csp}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<style id="orca-visual-theme">${nativeChatVisualThemeCss(args.theme)}</style>
+<style id="whale-visual-theme">${nativeChatVisualThemeCss(args.theme)}</style>
 <style>${BASE_CSS}</style>
 ${scriptOpen}${bootstrapScript(args.channel)}</script>
 </head>

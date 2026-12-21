@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { pluginPanelContributionSchema } from './plugin-panel-contribution'
 import { PLUGIN_PANEL_WHEN_HIDDEN_SINCE } from '../manifest/plugin-schema-field-docs'
 import { PLUGIN_SCHEMA_NEWEST_SINCE } from '../installation/plugin-host-version'
-import { satisfiesOrcaEngineRange } from '../manifest/plugin-manifest-engine-range'
+import { satisfiesWhaleEngineRange } from '../manifest/plugin-manifest-engine-range'
 import { pluginEngineFloor } from '../manifest/plugin-engine-floor'
 import { parsePluginManifest } from '../manifest/plugin-manifest'
 
@@ -16,7 +16,7 @@ function manifestWith(panels: unknown[]): Record<string, unknown> {
     id: 'player',
     name: 'Player',
     version: '1.0.0',
-    engines: { orca: `>=${PLUGIN_PANEL_WHEN_HIDDEN_SINCE}` },
+    engines: { whale: `>=${PLUGIN_PANEL_WHEN_HIDDEN_SINCE}` },
     pluginApi: 1,
     contributes: { panels },
     capabilities: []
@@ -59,7 +59,7 @@ describe('panel whenHidden', () => {
 
   it('is read by this build', () => {
     expect(
-      satisfiesOrcaEngineRange(PLUGIN_SCHEMA_NEWEST_SINCE, `>=${PLUGIN_PANEL_WHEN_HIDDEN_SINCE}`)
+      satisfiesWhaleEngineRange(PLUGIN_SCHEMA_NEWEST_SINCE, `>=${PLUGIN_PANEL_WHEN_HIDDEN_SINCE}`)
     ).toBe(true)
   })
 
@@ -73,7 +73,7 @@ describe('panel whenHidden', () => {
     }
     const floorTooLow = parsePluginManifest({
       ...manifestWith([{ ...panel, whenHidden: 'keep' }]),
-      engines: { orca: '>=1.4.290' }
+      engines: { whale: '>=1.4.290' }
     })
     expect(floorTooLow).toMatchObject({ ok: false })
   })

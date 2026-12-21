@@ -94,4 +94,4 @@ export type ProjectConfig = {
   secretConnectors?: ProjectSecretConnectorsConfig
 }
 
-export type ProjectConfigSource = 'project' | 'host' | 'orca.yaml' | 'default'
+export type ProjectConfigSource = 'project' | 'host' | 'whale.yaml' | 'default'

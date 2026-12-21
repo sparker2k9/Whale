@@ -143,7 +143,7 @@ export function isNativeChatPickedSkillDraft(
   return false
 }
 
-/** Orca's rows replace the agent's own `side` and `btw`; while unavailable they say why. */
+/** Whale's rows replace the agent's own `side` and `btw`; while unavailable they say why. */
 export function withNativeChatSideChatCommands(
   commands: readonly SlashCommandSuggestion[],
   copy: { side: string; btw: string; argumentHint: string; unavailableReason: string | null }
@@ -152,8 +152,8 @@ export function withNativeChatSideChatCommands(
     name,
     description: copy.unavailableReason ?? copy[name],
     argumentHint: copy.argumentHint,
-    orcaOwned: true
+    whaleOwned: true
   }))
-  // Ahead of the agent's own, as Orca's built-ins are, so a long catalog never pushes them out.
+  // Ahead of the agent's own, as Whale's built-ins are, so a long catalog never pushes them out.
   return [...rows, ...commands.filter(({ name }) => !isNativeChatSideChatCommand(name))]
 }

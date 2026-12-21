@@ -49,18 +49,18 @@ const agentsListResult = lazyZodSchema(() =>
       .array(
         z.object({
           /** Its terminal, as `workspace.readContext` and `terminal.sendText` name it; null when
-           *  Orca cannot tie the agent's pane to a terminal it lists. */
+           *  Whale cannot tie the agent's pane to a terminal it lists. */
           terminalId: z.string().min(1).max(1024).nullable(),
           title: z.string().max(512).nullable(),
-          /** Which agent runs there (`claude`, `codex`, ...), when Orca knows. */
+          /** Which agent runs there (`claude`, `codex`, ...), when Whale knows. */
           agent: z.string().max(128).nullable(),
           state: z.enum(AGENT_STATUS_STATES),
           /** When it entered `state`, in ms since the epoch. */
           stateStartedAt: z.number().finite(),
-          /** The agent's own session id, which `agent.resume` takes; null when Orca has none.
+          /** The agent's own session id, which `agent.resume` takes; null when Whale has none.
            *  Absent before host API 1.8. */
           sessionId: pluginAgentSessionIdSchema.nullable().optional(),
-          /** The orchestration task Orca dispatched to this agent and that is still open, with its
+          /** The orchestration task Whale dispatched to this agent and that is still open, with its
            *  title (`''` when the task has none); null when it runs none, including once its task
            *  completed or failed. Absent before host API 1.9. */
           task: z
@@ -82,7 +82,7 @@ const eventsSubscribeResult = lazyZodSchema(() => z.object({ ok: z.literal(true)
 export const PLUGIN_PANEL_BRIDGE_API = {
   'plugin.request': spec({
     summary:
-      "Asks the plugin's own worker to run the handler it registered with `orca.panels.handle(name)`, starting the worker if needed; resolves with what the handler returned. `unknown_method` when no handler has that name.",
+      "Asks the plugin's own worker to run the handler it registered with `whale.panels.handle(name)`, starting the worker if needed; resolves with what the handler returned. `unknown_method` when no handler has that name.",
     since: 2,
     scope: 'plugin-private',
     capability: null,
@@ -105,7 +105,7 @@ export const PLUGIN_PANEL_BRIDGE_API = {
   }),
   'events.subscribe': spec({
     summary:
-      "Delivers a workspace, agent or editor event to this panel as `orca.on(event)`; needs the event's read capability, when it has one. The frame APIs call it for you.",
+      "Delivers a workspace, agent or editor event to this panel as `whale.on(event)`; needs the event's read capability, when it has one. The frame APIs call it for you.",
     since: 2,
     scope: 'plugin-private',
     capability: null,

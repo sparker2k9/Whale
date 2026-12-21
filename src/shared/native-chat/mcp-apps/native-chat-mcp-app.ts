@@ -4,7 +4,7 @@ export const MCP_APP_PROTOCOL_VERSION = '2026-01-26'
 export const MCP_APP_MIME_TYPE = 'text/html;profile=mcp-app'
 export const MCP_APP_RESOURCE_SCHEME = 'ui://'
 /** Frame names carry this prefix so the main process contains their navigation from creation. */
-export const MCP_APP_FRAME_NAME_PREFIX = 'orca-mcp-app:'
+export const MCP_APP_FRAME_NAME_PREFIX = 'whale-mcp-app:'
 /** A snapshot travels in one remote reply, whose JSON is capped at 4 MiB. */
 export const MCP_APP_MAX_SNAPSHOT_BYTES = 3 * 1024 * 1024
 
