@@ -34,7 +34,7 @@ export type UsageReadingsStoreOptions = {
   now?: () => number
 }
 
-/** Local 14-day history of provider rate-limit readings, stored in userData/orca-usage-readings.json. */
+/** Local 14-day history of provider rate-limit readings, stored in userData/whale-usage-readings.json. */
 export class UsageReadingsStore {
   private readonly writer: AtomicSnapshotWriter
   private readonly debounceMs: number

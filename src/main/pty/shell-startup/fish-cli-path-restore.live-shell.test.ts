@@ -25,7 +25,7 @@ import { POSIX_SHELL_STARTUP_COMMAND_ENV } from './posix-shell-startup-command'
 import { getFishShellReadyInitCommand } from './shell-templates'
 
 const fishLookup = resolveFishBinary(3)
-const PROMPT_SENTINEL = '@@ORCA-FISH-PROMPT@@'
+const PROMPT_SENTINEL = '@@WHALE-FISH-PROMPT@@'
 
 function quoteFish(value: string): string {
   return `'${value.replaceAll('\\', '\\\\').replaceAll("'", "\\'")}'`
@@ -105,16 +105,16 @@ async function runFishPty(options: {
   }
 }
 
-function makeStubOrca(dir: string): string {
+function makeStubWhale(dir: string): string {
   mkdirSync(dir, { recursive: true })
-  const binPath = join(dir, 'orca')
+  const binPath = join(dir, 'whale')
   writeFileSync(binPath, '#!/bin/sh\necho stub\n')
   chmodSync(binPath, 0o755)
   return binPath
 }
 
 describe('fish CLI PATH restore', () => {
-  it('satisfies ORCA_REQUIRE_FISH when set', () => {
+  it('satisfies WHALE_REQUIRE_FISH when set', () => {
     expect(fishRequirementViolation(fishLookup)).toBeNull()
   })
 
@@ -127,23 +127,23 @@ describe('fish CLI PATH restore', () => {
       : ''
     let root = ''
     let wrapperRoot = ''
-    let orcaCliBinDir = ''
-    let orcaCliBin = ''
+    let whaleCliBinDir = ''
+    let whaleCliBin = ''
     let shadowBinDir = ''
     let managedAgentDirA = ''
     let managedAgentDirB = ''
 
     beforeAll(() => {
-      root = realpathSync(mkdtempSync(join(tmpdir(), 'orca-fish-cli-path-')))
+      root = realpathSync(mkdtempSync(join(tmpdir(), 'whale-fish-cli-path-')))
       wrapperRoot = join(root, 'wrappers')
       const [snippetPath, snippetContent] = buildFishVendorConfWrapperFile(wrapperRoot)
       mkdirSync(dirname(snippetPath), { recursive: true })
       writeFileSync(snippetPath, snippetContent, 'utf8')
 
-      orcaCliBinDir = join(root, 'orca-cli-bin')
-      orcaCliBin = makeStubOrca(orcaCliBinDir)
+      whaleCliBinDir = join(root, 'whale-cli-bin')
+      whaleCliBin = makeStubWhale(whaleCliBinDir)
       shadowBinDir = join(root, 'shadow-bin')
-      makeStubOrca(shadowBinDir)
+      makeStubWhale(shadowBinDir)
       managedAgentDirA = join(root, 'managed-agents-a')
       managedAgentDirB = join(root, 'managed-agents-b')
       mkdirSync(managedAgentDirA, { recursive: true })
@@ -180,7 +180,7 @@ describe('fish CLI PATH restore', () => {
           XDG_CONFIG_HOME: configHome,
           XDG_DATA_HOME: dataHome,
           TERM: 'dumb',
-          PATH: `${orcaCliBinDir}:/usr/bin:/bin`
+          PATH: `${whaleCliBinDir}:/usr/bin:/bin`
         }
       }
     }
@@ -188,11 +188,11 @@ describe('fish CLI PATH restore', () => {
     function probeCommands(resultPath: string): string[] {
       const target = quoteFish(resultPath)
       return [
-        `begin; printf 'ORCA=<%s>\\n' (command -v orca); printf 'USER_PATHS=<%s>\\n' (string join ':' -- $fish_user_paths); printf 'PATH=<%s>\\n' (string join ':' -- $PATH); end > ${target}`
+        `begin; printf 'WHALE=<%s>\\n' (command -v whale); printf 'USER_PATHS=<%s>\\n' (string join ':' -- $fish_user_paths); printf 'PATH=<%s>\\n' (string join ':' -- $PATH); end > ${target}`
       ]
     }
 
-    it('restores ORCA_CLI_BIN_DIR ahead of config.fish fish_add_path without modifying $fish_user_paths', async () => {
+    it('restores WHALE_CLI_BIN_DIR ahead of config.fish fish_add_path without modifying $fish_user_paths', async () => {
       const { baseEnv, resultPath } = setupFishCase(
         'vendor-restore',
         `fish_add_path ${quoteFish(shadowBinDir)}`
@@ -204,24 +204,24 @@ describe('fish CLI PATH restore', () => {
           ...baseEnv,
           PATH: `${baseEnv.PATH}:${managedAgentDirA}`,
           ...getFishXdgDataDirsLaunchEnv(wrapperRoot, undefined),
-          ORCA_CLI_BIN_DIR: orcaCliBinDir,
-          ORCA_MANAGED_AGENT_PATH: `${managedAgentDirA}:${managedAgentDirB}`
+          WHALE_CLI_BIN_DIR: whaleCliBinDir,
+          WHALE_MANAGED_AGENT_PATH: `${managedAgentDirA}:${managedAgentDirB}`
         },
         commands: probeCommands(resultPath),
         resultPath
       })
 
-      expect(values.ORCA).toBe(orcaCliBin)
+      expect(values.WHALE).toBe(whaleCliBin)
       expect(values.USER_PATHS).toBe(shadowBinDir)
       const pathEntries = (values.PATH ?? '').split(':')
-      expect(pathEntries[0]).toBe(orcaCliBinDir)
-      expect(pathEntries.filter((entry) => entry === orcaCliBinDir)).toHaveLength(1)
+      expect(pathEntries[0]).toBe(whaleCliBinDir)
+      expect(pathEntries.filter((entry) => entry === whaleCliBinDir)).toHaveLength(1)
       expect(pathEntries.filter((entry) => entry === managedAgentDirA)).toHaveLength(1)
       expect(pathEntries.filter((entry) => entry === managedAgentDirB)).toHaveLength(1)
       expect(pathEntries.at(-1)).toBe(managedAgentDirB)
     })
 
-    it('leaves PATH and $fish_user_paths unchanged when ORCA_CLI_BIN_DIR is unset or empty', async () => {
+    it('leaves PATH and $fish_user_paths unchanged when WHALE_CLI_BIN_DIR is unset or empty', async () => {
       const customUserPath = join(root, 'custom-user-path')
       mkdirSync(customUserPath, { recursive: true })
       const configBody = [
@@ -240,7 +240,7 @@ describe('fish CLI PATH restore', () => {
 
       const variants: { name: string; extra: Record<string, string> }[] = [
         { name: 'unset-with-handoff', extra: {} },
-        { name: 'empty-with-handoff', extra: { ORCA_CLI_BIN_DIR: '' } }
+        { name: 'empty-with-handoff', extra: { WHALE_CLI_BIN_DIR: '' } }
       ]
       for (const variant of variants) {
         const testCase = setupFishCase(variant.name, configBody)
@@ -255,19 +255,19 @@ describe('fish CLI PATH restore', () => {
           commands: probeCommands(testCase.resultPath),
           resultPath: testCase.resultPath
         })
-        expect(run.values.ORCA).toBe(join(shadowBinDir, 'orca'))
+        expect(run.values.WHALE).toBe(join(shadowBinDir, 'whale'))
         expect(run.values.PATH).toBe(baselineRun.values.PATH)
         expect(run.values.USER_PATHS).toBe(customUserPath)
       }
     })
 
-    it('restores ORCA_CLI_BIN_DIR in ready/startup-command fish tabs before running the startup command', async () => {
+    it('restores WHALE_CLI_BIN_DIR in ready/startup-command fish tabs before running the startup command', async () => {
       const { baseEnv, resultPath } = setupFishCase(
         'ready-startup',
         `fish_add_path ${quoteFish(shadowBinDir)}`
       )
       const target = quoteFish(resultPath)
-      const startupCommand = `begin; printf 'ORCA=<%s>\\n' (command -v orca); printf 'USER_PATHS=<%s>\\n' (string join ':' -- $fish_user_paths); end > ${target}`
+      const startupCommand = `begin; printf 'WHALE=<%s>\\n' (command -v whale); printf 'USER_PATHS=<%s>\\n' (string join ':' -- $fish_user_paths); end > ${target}`
 
       const { values } = await runFishPty({
         fishPath,
@@ -275,17 +275,17 @@ describe('fish CLI PATH restore', () => {
           '-l',
           '-i',
           '-C',
-          getFishShellReadyInitCommand('\\x1b]777;orca-shell-ready\\x07', true, true)
+          getFishShellReadyInitCommand('\\x1b]777;whale-shell-ready\\x07', true, true)
         ],
         env: {
           ...baseEnv,
-          ORCA_CLI_BIN_DIR: orcaCliBinDir,
+          WHALE_CLI_BIN_DIR: whaleCliBinDir,
           [POSIX_SHELL_STARTUP_COMMAND_ENV]: startupCommand
         },
         resultPath
       })
 
-      expect(values.ORCA).toBe(orcaCliBin)
+      expect(values.WHALE).toBe(whaleCliBin)
       expect(values.USER_PATHS).toBe(shadowBinDir)
     })
 
@@ -294,16 +294,16 @@ describe('fish CLI PATH restore', () => {
         'non-interactive-c',
         `fish_add_path ${quoteFish(shadowBinDir)}`
       )
-      const result = spawnSync(fishPath, ['-c', 'command -v orca'], {
+      const result = spawnSync(fishPath, ['-c', 'command -v whale'], {
         env: {
           ...baseEnv,
           ...getFishXdgDataDirsLaunchEnv(wrapperRoot, undefined),
-          ORCA_CLI_BIN_DIR: orcaCliBinDir
+          WHALE_CLI_BIN_DIR: whaleCliBinDir
         },
         encoding: 'utf8'
       })
       expect(result.status).toBe(0)
-      expect(result.stdout.trim()).toBe(join(shadowBinDir, 'orca'))
+      expect(result.stdout.trim()).toBe(join(shadowBinDir, 'whale'))
     })
   })
 })

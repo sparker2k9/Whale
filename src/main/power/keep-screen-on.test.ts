@@ -12,7 +12,7 @@ const system = vi.hoisted(() => ({
   locks: new Set<EventEmitter>()
 }))
 
-vi.mock('@orca/process-host', () => ({
+vi.mock('@whale/process-host', () => ({
   runProcess: async () => ({ stdout: `systemd ${system.systemd} (${system.systemd}.1)\n` }),
   spawnProcess: () => {
     const stdin = new PassThrough()

@@ -37,7 +37,7 @@ const roots: string[] = []
 async function createInstalledPlugin(options: {
   worker: boolean
 }): Promise<InstalledTestPlugin & { userDataPath: string }> {
-  const userDataPath = await mkdtemp(join(tmpdir(), 'orca-plugin-service-integrity-'))
+  const userDataPath = await mkdtemp(join(tmpdir(), 'whale-plugin-service-integrity-'))
   roots.push(userDataPath)
   const plugin = await installTestPlugin(
     userDataPath,

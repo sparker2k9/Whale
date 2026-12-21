@@ -1,8 +1,8 @@
 /**
- * Node module hooks for running a plugin's own tests in plain Node: `orca` and `orca/testing`
- * resolve to the files Orca ships beside this one, and plugin sources (.ts, .tsx, .mts, .jsx) are
- * transpiled and resolved exactly as Orca's build-less loader does, so a test runs the code Orca
- * runs. Bundled to resources/plugins/declarative/orca-test-hooks.mjs (see orca-test-register.mjs).
+ * Node module hooks for running a plugin's own tests in plain Node: `whale` and `whale/testing`
+ * resolve to the files Whale ships beside this one, and plugin sources (.ts, .tsx, .mts, .jsx) are
+ * transpiled and resolved exactly as Whale's build-less loader does, so a test runs the code Whale
+ * runs. Bundled to resources/plugins/declarative/whale-test-hooks.mjs (see whale-test-register.mjs).
  */
 import { existsSync, readFileSync, realpathSync, statSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
@@ -17,9 +17,9 @@ import { transpilePluginSource } from '../panels/source-transpilation/plugin-sou
 import { pluginModuleCandidatePaths } from '../source-loading/plugin-module-candidate-paths'
 import { transformPluginSource } from '../source-loading/plugin-source-sucrase-transform'
 import {
-  isOrcaSpecifier,
-  pluginWorkerOrcaImportMessage
-} from '../workers/child-runtime/plugin-worker-orca-import'
+  isWhaleSpecifier,
+  pluginWorkerWhaleImportMessage
+} from '../workers/child-runtime/plugin-worker-whale-import'
 
 type ResolveResult = { url: string; shortCircuit?: boolean; format?: string }
 type NextResolve = (specifier: string, context: ResolveContext) => Promise<ResolveResult>
@@ -31,11 +31,11 @@ type LoadResult = {
 }
 type NextLoad = (url: string, context: unknown) => Promise<LoadResult>
 
-const ORCA_FILES: Record<string, string> = {
-  orca: './orca-runtime.mjs',
-  'orca/jsx-runtime': './orca-runtime.mjs',
-  'orca/jsx-dev-runtime': './orca-runtime.mjs',
-  'orca/testing': './orca-testing.mjs'
+const WHALE_FILES: Record<string, string> = {
+  whale: './whale-runtime.mjs',
+  'whale/jsx-runtime': './whale-runtime.mjs',
+  'whale/jsx-dev-runtime': './whale-runtime.mjs',
+  'whale/testing': './whale-testing.mjs'
 }
 const SOURCE_EXTENSION = /\.(?:tsx?|mts|jsx)$/i
 const TEST_FILE = /\.test\.[cm]?[jt]sx?$/i
@@ -43,7 +43,7 @@ const SCRIPT_FILE = /\.[cm]?[jt]sx?$/i
 
 /** The plugin folder under test; files outside it (and node_modules) load as Node loads them.
  *  Real path, because Node's module URLs are (macOS /var is /private/var). */
-const pluginRoot = realpathSync(process.env.ORCA_PLUGIN_TEST_ROOT ?? process.cwd())
+const pluginRoot = realpathSync(process.env.WHALE_PLUGIN_TEST_ROOT ?? process.cwd())
 
 function pluginRelativePath(url: string): string | null {
   if (!url.startsWith('file:')) {
@@ -62,7 +62,7 @@ const isFile = (path: string): boolean => existsSync(path) && statSync(path).isF
 function workerEntryUrl(): string | null {
   try {
     const manifest = parseJsonWithoutByteOrderMark(
-      readFileSync(`${pluginRoot}${sep}orca-plugin.json`, 'utf8')
+      readFileSync(`${pluginRoot}${sep}whale-plugin.json`, 'utf8')
     )
     const main =
       typeof manifest === 'object' && manifest !== null && 'main' in manifest ? manifest.main : null
@@ -74,8 +74,8 @@ function workerEntryUrl(): string | null {
   }
 }
 
-/** The worker's module graph: its files load and resolve as Orca's worker host does, not as
- *  frame modules (Node resolution, packages allowed, `.ts`/`.mts` only, no `orca` at run time). */
+/** The worker's module graph: its files load and resolve as Whale's worker host does, not as
+ *  frame modules (Node resolution, packages allowed, `.ts`/`.mts` only, no `whale` at run time). */
 const workerModules = new Set<string>()
 const workerEntry = workerEntryUrl()
 if (workerEntry) {
@@ -87,8 +87,8 @@ async function resolveWorkerImport(
   context: ResolveContext,
   nextResolve: NextResolve
 ): Promise<ResolveResult> {
-  if (isOrcaSpecifier(specifier)) {
-    throw new Error(pluginWorkerOrcaImportMessage(specifier))
+  if (isWhaleSpecifier(specifier)) {
+    throw new Error(pluginWorkerWhaleImportMessage(specifier))
   }
   let result: ResolveResult
   try {
@@ -117,19 +117,19 @@ export async function resolve(
   context: ResolveContext,
   nextResolve: NextResolve
 ): Promise<ResolveResult> {
-  const orcaFile = ORCA_FILES[specifier]
-  if (orcaFile) {
-    return { url: new URL(orcaFile, import.meta.url).href, shortCircuit: true }
+  const whaleFile = WHALE_FILES[specifier]
+  if (whaleFile) {
+    return { url: new URL(whaleFile, import.meta.url).href, shortCircuit: true }
   }
   if (context.parentURL && workerModules.has(context.parentURL)) {
     return resolveWorkerImport(specifier, context, nextResolve)
   }
   const parent = context.parentURL ? pluginRelativePath(context.parentURL) : null
-  // Only a plugin's own module imports by Orca's rules; the entry point's parent is a folder.
+  // Only a plugin's own module imports by Whale's rules; the entry point's parent is a folder.
   const from = parent !== null && SCRIPT_FILE.test(parent) ? parent : null
   const relativeImport = specifier.startsWith('.') || specifier.startsWith('/')
-  // Tests may import any package Node can; plugin sources get Orca's rules, so a test fails where
-  // Orca would refuse the import.
+  // Tests may import any package Node can; plugin sources get Whale's rules, so a test fails where
+  // Whale would refuse the import.
   if (from === null || specifier.startsWith('node:') || (TEST_FILE.test(from) && !relativeImport)) {
     return nextResolve(specifier, context)
   }
@@ -154,7 +154,7 @@ export async function resolve(
 export async function load(url: string, context: unknown, nextLoad: NextLoad): Promise<LoadResult> {
   const path = pluginRelativePath(url)
   if (path !== null && workerModules.has(url)) {
-    // Why ESM: Orca's worker host loads `.ts` as a module whatever package.json says.
+    // Why ESM: Whale's worker host loads `.ts` as a module whatever package.json says.
     return isPluginWorkerSourcePath(path)
       ? {
           format: 'module',
@@ -173,10 +173,10 @@ export async function load(url: string, context: unknown, nextLoad: NextLoad): P
   return { format: 'module', source: transpiled.code, shortCircuit: true }
 }
 
-// `orca plugin check` imports this bundle for its static editor check; Node's hooks ignore it.
+// `whale plugin check` imports this bundle for its static editor check; Node's hooks ignore it.
 export { checkPluginEditorEntry } from './plugin-editor-static-check'
 
-/** The same transform, for a Vite plugin (`orca plugin test` with the plugin's own vitest). */
+/** The same transform, for a Vite plugin (`whale plugin test` with the plugin's own vitest). */
 export function transformPluginSourceForTest(path: string, source: string): string {
   const transpiled = transpilePluginSource(path, source)
   if (!transpiled.ok) {

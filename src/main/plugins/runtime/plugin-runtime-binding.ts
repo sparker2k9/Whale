@@ -13,7 +13,7 @@ import { installPluginMcpServerSync } from '../contributions/plugin-mcp-server-s
 import { mcpHostListFolder } from '../../mcp-servers/mcp-host-list-folder'
 import { sharedMcpProcesses } from '../../mcp-servers/shared-process/shared-mcp-processes'
 import { installPluginResidentWorkerWarmer } from '../workers/worker-admission/plugin-resident-worker'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { pluginRuntimeRpc } from './plugin-runtime-rpc'
 import type { DispatcherOptions } from '../../runtime/rpc/dispatcher'
 import { DEFAULT_RPC_DISPATCH_CONFIG } from '../../runtime/rpc/methods/eager-rpc-method-registry'
@@ -106,10 +106,10 @@ export function pluginAgentStatuses(hookServer: {
     })
 }
 
-/** Binds the plugin host to main's runtime: its delegate, and the hooks Orca's own code runs. */
+/** Binds the plugin host to main's runtime: its delegate, and the hooks Whale's own code runs. */
 export function bindPluginRuntime(
   service: PluginService,
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   hookServer: { getStatusSnapshot(): readonly PluginAgentStatusRow[] },
   methodsOrConfig:
     | DispatcherOptions['methods']

@@ -32,7 +32,7 @@ beforeEach(() => {
   for (const key of PROXY_ENVIRONMENT_KEYS) {
     vi.stubEnv(key, '')
   }
-  configDir = mkdtempSync(join(tmpdir(), 'orca-claude-usage-proxy-'))
+  configDir = mkdtempSync(join(tmpdir(), 'whale-claude-usage-proxy-'))
   managed.file = join(configDir, 'managed-settings.json')
   writeSettings(join(configDir, 'settings.json'), {
     HTTPS_PROXY: 'http://127.0.0.1:7890',
@@ -73,7 +73,7 @@ async function routedProxies(
   return routed
 }
 
-const orcaProxy = { networkProxySettings: { httpProxyUrl: 'http://127.0.0.1:8080' } }
+const whaleProxy = { networkProxySettings: { httpProxyUrl: 'http://127.0.0.1:8080' } }
 
 it("routes the usage request through the proxy in the account's settings.json", async () => {
   expect(await routedProxies()).toEqual([
@@ -106,13 +106,13 @@ it('lets the managed settings proxy win, as it does for Claude', async () => {
   ])
 })
 
-it('follows the proxy Claude picks over the env Orca launches it with', async () => {
+it('follows the proxy Claude picks over the env Whale launches it with', async () => {
   setPlatform('linux')
-  // Orca sets both spellings and Claude reads https_proxy first, so an uppercase-only override loses.
+  // Whale sets both spellings and Claude reads https_proxy first, so an uppercase-only override loses.
   writeSettings(join(configDir, 'settings.json'), { HTTPS_PROXY: 'http://127.0.0.1:7890' })
-  expect(await routedProxies(orcaProxy)).toEqual([])
+  expect(await routedProxies(whaleProxy)).toEqual([])
   writeSettings(join(configDir, 'settings.json'), { https_proxy: 'http://127.0.0.1:7890' })
-  expect(await routedProxies(orcaProxy)).toEqual([
+  expect(await routedProxies(whaleProxy)).toEqual([
     { httpProxyUrl: 'http://127.0.0.1:7890', httpProxyBypassRules: '' }
   ])
   // Claude ignores ALL_PROXY.
@@ -120,10 +120,10 @@ it('follows the proxy Claude picks over the env Orca launches it with', async ()
   expect(await routedProxies()).toEqual([])
 })
 
-it("lets an uppercase settings proxy replace Orca's on Windows, where env names ignore case", async () => {
+it("lets an uppercase settings proxy replace Whale's on Windows, where env names ignore case", async () => {
   setPlatform('win32')
   writeSettings(join(configDir, 'settings.json'), { HTTPS_PROXY: 'http://127.0.0.1:7890' })
-  expect(await routedProxies(orcaProxy)).toEqual([
+  expect(await routedProxies(whaleProxy)).toEqual([
     { httpProxyUrl: 'http://127.0.0.1:7890', httpProxyBypassRules: '' }
   ])
 })

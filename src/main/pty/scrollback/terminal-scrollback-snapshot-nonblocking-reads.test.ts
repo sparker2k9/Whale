@@ -16,7 +16,7 @@ afterEach(() => {
 
 describe('readTerminalScrollbackSnapshot', () => {
   it('does not start the replay tail with what the cut left of an SGR', async () => {
-    const storage = { snapshotRoot: mkdtempSync(join(tmpdir(), 'orca-scrollback-')) }
+    const storage = { snapshotRoot: mkdtempSync(join(tmpdir(), 'whale-scrollback-')) }
     roots.push(storage.snapshotRoot)
     const leftover = '1;31;21m'
     const lineStart = 'é line\r\n'

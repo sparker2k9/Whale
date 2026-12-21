@@ -1,6 +1,6 @@
 import type { ChildProcess } from 'node:child_process'
 import { finished } from 'node:stream/promises'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { windowsJobObjectApi } from '../../../windows/windows-job-object'
 import { WindowsKillOnCloseJob } from '../../../windows/windows-kill-on-close-job'
 import { ANTIGRAVITY_USAGE_SUBCOMMAND_ARGS } from './antigravity-usage-command'

@@ -64,7 +64,7 @@ export type PluginFrameProtocolDependencies = {
   now?: () => number
   /** The host's current theme, baked into each document so the first paint matches. */
   currentTheme?: () => PluginFrameTheme | null
-  /** Bytes of resources/plugins/declarative/orca-runtime.mjs, the guest `orca` module. */
+  /** Bytes of resources/plugins/declarative/whale-runtime.mjs, the guest `whale` module. */
   readDeclarativeRuntime?: () => Promise<Uint8Array>
   /** Transpiles `.ts/.tsx/.mts/.jsx`; shared across sessions so its cache is too. */
   compileSourceModule?: PluginSourceModuleCompiler
@@ -116,8 +116,8 @@ type FrameAsset = {
 }
 
 /**
- * Serves `orca-plugin-frame://<key>/<path>` from the plugin root with the same containment and
- * content-integrity checks as panel entries. Anything else, including `__orca/`, is 404.
+ * Serves `whale-plugin-frame://<key>/<path>` from the plugin root with the same containment and
+ * content-integrity checks as panel entries. Anything else, including `__whale/`, is 404.
  */
 export function createPluginFrameRequestHandler(
   dependencies: PluginFrameProtocolDependencies,
@@ -173,7 +173,7 @@ export function createPluginFrameRequestHandler(
       return notFound()
     }
     if (target.reserved) {
-      const body = await readOrcaFile(dependencies, plugin, target.segments, request.url)
+      const body = await readWhaleFile(dependencies, plugin, target.segments, request.url)
       return body ? bufferedResponse(request, body.contentType, body.bytes) : notFound()
     }
     try {
@@ -280,8 +280,8 @@ export function createPluginFrameRequestHandler(
   }
 }
 
-/** `__orca/*`: only files Orca ships, never the plugin's own files under that name. */
-async function readOrcaFile(
+/** `__whale/*`: only files Whale ships, never the plugin's own files under that name. */
+async function readWhaleFile(
   dependencies: PluginFrameProtocolDependencies,
   plugin: ValidDiscoveredPlugin,
   segments: readonly string[],

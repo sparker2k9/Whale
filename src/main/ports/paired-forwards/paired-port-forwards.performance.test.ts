@@ -39,7 +39,10 @@ describe('paired forward restore without a connection owner lookup', () => {
       })
     )
     Object.defineProperty(process, 'platform', { value: 'win32' })
-    setWindowsSecurityForTests(null, "EACCES: permission denied, open 'orca_windows_security.node'")
+    setWindowsSecurityForTests(
+      null,
+      "EACCES: permission denied, open 'whale_windows_security.node'"
+    )
     const record = {
       hostKeyFingerprint: runtimeHostKeyFingerprint('server-key'),
       forwards: ports.map((port) => ({

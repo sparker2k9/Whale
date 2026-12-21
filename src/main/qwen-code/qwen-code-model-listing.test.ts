@@ -61,7 +61,7 @@ describe('QWEN_CODE_LAUNCH_SPEC model discovery', () => {
     runListing: NonNullable<AcpModelCatalogProbeDeps['runListing']>
   ) {
     return createAcpModelCatalogProbe(QWEN_CODE_LAUNCH_SPEC, {
-      dataDirectory: '/tmp/orca-qwen-test',
+      dataDirectory: '/tmp/whale-qwen-test',
       homePath: '/home/test',
       resolveEnvironment: async () => ({ PATH: '/usr/bin' }),
       resolveCommand: () => '/usr/bin/qwen',

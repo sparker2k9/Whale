@@ -1,4 +1,4 @@
-import { forkProcess } from '@orca/process-host/fork-process'
+import { forkProcess } from '@whale/process-host/fork-process'
 import type { ChildProcess } from 'node:child_process'
 import { installSiblingRequire } from '../../../../shared/runtime/install-sibling-require'
 import type { WindowsPaneProcessInventory, WindowsProcessCandidate } from './process-rows'

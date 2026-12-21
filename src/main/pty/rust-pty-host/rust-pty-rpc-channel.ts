@@ -151,7 +151,7 @@ export class RustPtyRpcChannel {
     signal?: AbortSignal
   ): Promise<unknown> {
     if (this.isClosed() || this.stdin.destroyed) {
-      return Promise.reject(new Error('orca-terminal-host bridge is closed'))
+      return Promise.reject(new Error('whale-terminal-host bridge is closed'))
     }
     if (signal?.aborted) {
       return Promise.reject(signal.reason instanceof Error ? signal.reason : new Error('aborted'))
@@ -170,7 +170,7 @@ export class RustPtyRpcChannel {
       const timer = setTimeout(() => {
         this.pendingReplies.delete(id)
         cleanup()
-        reject(new Error(`orca-terminal-host request ${String(command.op)} timed out`))
+        reject(new Error(`whale-terminal-host request ${String(command.op)} timed out`))
       }, timeoutMs)
       timer.unref?.()
       signal?.addEventListener('abort', onAbort, { once: true })
@@ -206,7 +206,7 @@ export class RustPtyRpcChannel {
     } else {
       pending.reject(
         new Error(
-          typeof errorMessage === 'string' ? errorMessage : 'orca-terminal-host command failed'
+          typeof errorMessage === 'string' ? errorMessage : 'whale-terminal-host command failed'
         )
       )
     }

@@ -2,7 +2,7 @@ import { REMOTE_VIEWER_CLIPBOARD_ENV } from '../../../shared/clipboard/remote-vi
 
 // Wrappers consume the feature env before user config so children cannot inherit the selection.
 
-export const SHELL_STARTUP_FEATURE_ENV = 'ORCA_SHELL_FEATURES'
+export const SHELL_STARTUP_FEATURE_ENV = 'WHALE_SHELL_FEATURES'
 
 export const SHELL_STARTUP_FEATURES = [
   'overlay',
@@ -18,13 +18,13 @@ export type ShellStartupFeature = (typeof SHELL_STARTUP_FEATURES)[number]
 
 const OVERLAY_ENV_KEYS = [
   REMOTE_VIEWER_CLIPBOARD_ENV,
-  'ORCA_DATA_ACCOUNT_DATA_HOME',
-  'ORCA_OPENCODE_CONFIG_DIR',
-  'ORCA_MIMOCODE_CONFIG_DIR',
-  'ORCA_OMP_STATUS_EXTENSION',
-  'ORCA_CODEX_HOME',
-  'ORCA_AGENT_TEAMS_SHIM_DIR',
-  'ORCA_REMOTE_CLI_BIN_DIR'
+  'WHALE_DATA_ACCOUNT_DATA_HOME',
+  'WHALE_OPENCODE_CONFIG_DIR',
+  'WHALE_MIMOCODE_CONFIG_DIR',
+  'WHALE_OMP_STATUS_EXTENSION',
+  'WHALE_CODEX_HOME',
+  'WHALE_AGENT_TEAMS_SHIM_DIR',
+  'WHALE_REMOTE_CLI_BIN_DIR'
 ] as const
 
 export type ShellStartupFeatureInput = {
@@ -48,11 +48,11 @@ export function selectShellStartupFeatures(input: ShellStartupFeatureInput): She
   const wrappedBefore = overlay || input.hasStartupCommand
   const ready = input.waitsForShellReady
   // System zshrc overwrites HISTFILE; bash needs no wrapper for history alone.
-  const history = shell === 'zsh' && (Boolean(input.env.ORCA_HISTFILE) || wrappedBefore)
-  // Codex isolation defaults ON unless explicitly opted out via ORCA_CODEX_ISOLATE=0; ensure
+  const history = shell === 'zsh' && (Boolean(input.env.WHALE_HISTFILE) || wrappedBefore)
+  // Codex isolation defaults ON unless explicitly opted out via WHALE_CODEX_ISOLATE=0; ensure
   // plain Bash/Zsh still install the codex --no-daemon wrapper even without other overlays.
   const codexIsolation =
-    (shell === 'bash' || shell === 'zsh') && input.env.ORCA_CODEX_ISOLATE !== '0'
+    (shell === 'bash' || shell === 'zsh') && input.env.WHALE_CODEX_ISOLATE !== '0'
 
   const features: ShellStartupFeature[] = []
   if (overlay) {

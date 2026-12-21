@@ -57,7 +57,7 @@ it('enforces WSL gateway, bridged-mode, guest-capture, and credential invariants
     no_proxy: 'b.corp',
     AGY_CLI_DISABLE_AUTO_UPDATE: 'true'
   })!
-  expect(carrier.script).toContain('ORCA_WSL_PROXY_')
+  expect(carrier.script).toContain('WHALE_WSL_PROXY_')
   expect(carrier.script).not.toMatch(/secret|7891|7892/)
   if (process.platform !== 'win32') {
     const out = execFileSync('/bin/sh', ['-c', WSL_HOST_GATEWAY_PROBE_SCRIPT], { encoding: 'utf8' })
@@ -68,7 +68,7 @@ it('enforces WSL gateway, bridged-mode, guest-capture, and credential invariants
         .every((l) => /^(route|proc_route|resolv)=/.test(l))
     ).toBe(true)
     const cmd =
-      'printf "%s|%s|%s|%s|%s" "$HTTPS_PROXY" "$https_proxy" "$NO_PROXY" "$no_proxy" "${ORCA_WSL_PROXY_0:-unset}"'
+      'printf "%s|%s|%s|%s|%s" "$HTTPS_PROXY" "$https_proxy" "$NO_PROXY" "$no_proxy" "${WHALE_WSL_PROXY_0:-unset}"'
     expect(
       execFileSync('/bin/sh', ['-c', carrier.script, '--', '/bin/sh', '-c', cmd], {
         env: carrier.env,

@@ -21,7 +21,7 @@ const mockState = vi.hoisted(() => {
   }
 })
 
-vi.mock('@orca/process-host', () => ({
+vi.mock('@whale/process-host', () => ({
   spawnProcess: vi.fn(() => {
     mockState.spawnProcessCalls += 1
     const fail = mockState.failNextShellProbe
@@ -34,7 +34,7 @@ vi.mock('@orca/process-host', () => ({
     queueMicrotask(() => {
       if (!fail) {
         child.stdout.end(
-          Buffer.from(`__ORCA_PATH_START__${process.env.PATH ?? ''}__ORCA_PATH_END__`)
+          Buffer.from(`__WHALE_PATH_START__${process.env.PATH ?? ''}__WHALE_PATH_END__`)
         )
       }
       child.emit('close', fail ? 1 : 0)
@@ -44,22 +44,22 @@ vi.mock('@orca/process-host', () => ({
   runProcess: vi.fn(async (spec: { program: string; args?: readonly string[] }) => {
     mockState.runProcessCalls.push({ program: spec.program, args: spec.args ?? [] })
     const joined = (spec.args ?? []).join(' ')
-    if (joined.includes('__ORCA_AGENT_PATH__')) {
+    if (joined.includes('__WHALE_AGENT_PATH__')) {
       return {
         code: 0,
         signal: null,
-        stdout: '__ORCA_AGENT_PATH__claude\t/usr/local/bin/claude\n',
+        stdout: '__WHALE_AGENT_PATH__claude\t/usr/local/bin/claude\n',
         stderr: '',
         timedOut: false
       }
     }
-    const nonceMatch = /__ORCA_WSL_CAPTURE_BEGIN_\s+([A-Za-z0-9_]+)__/.exec(joined)
+    const nonceMatch = /__WHALE_WSL_CAPTURE_BEGIN_\s+([A-Za-z0-9_]+)__/.exec(joined)
     if (nonceMatch) {
       const nonce = nonceMatch[1]
       return {
         code: 0,
         signal: null,
-        stdout: `__ORCA_WSL_CAPTURE_BEGIN_${nonce}__/usr/local/bin:/usr/bin\0/home/test\0/usr/bin/env__ORCA_WSL_CAPTURE_END_${nonce}__`,
+        stdout: `__WHALE_WSL_CAPTURE_BEGIN_${nonce}__/usr/local/bin:/usr/bin\0/home/test\0/usr/bin/env__WHALE_WSL_CAPTURE_END_${nonce}__`,
         stderr: '',
         timedOut: false
       }
@@ -169,7 +169,7 @@ describe('passive stale local agent inventory revalidation', () => {
     async () => {
       Object.defineProperty(process, 'platform', { value: 'linux' })
       process.env.SHELL = '/bin/bash'
-      const tempRoot = await mkdtemp(path.join(tmpdir(), 'orca-agent-reval-'))
+      const tempRoot = await mkdtemp(path.join(tmpdir(), 'whale-agent-reval-'))
       const tempBin = path.join(tempRoot, 'bin')
       const tempHome = path.join(tempRoot, 'home')
       const tempLocalBin = path.join(tempHome, '.local', 'bin')
@@ -297,7 +297,7 @@ describe('passive stale local agent inventory revalidation', () => {
     async () => {
       Object.defineProperty(process, 'platform', { value: 'linux' })
       process.env.SHELL = '/bin/bash'
-      const tempRoot = await mkdtemp(path.join(tmpdir(), 'orca-agent-reval-fail-'))
+      const tempRoot = await mkdtemp(path.join(tmpdir(), 'whale-agent-reval-fail-'))
       process.env.PATH = tempRoot
       process.env.HOME = tempRoot
 
@@ -322,7 +322,7 @@ describe('passive stale local agent inventory revalidation', () => {
 
   it('triggers 0 Windows registry PATH refreshes and 0 reg.exe spawns across 10 passive reopens while healing after WM_SETTINGCHANGE and explicit Refresh', async () => {
     Object.defineProperty(process, 'platform', { value: 'win32' })
-    const tempRoot = await mkdtemp(path.join(tmpdir(), 'orca-win-reval-'))
+    const tempRoot = await mkdtemp(path.join(tmpdir(), 'whale-win-reval-'))
     const tempWinBin = path.join(tempRoot, 'reg-bin')
     const tempNewWinBin = path.join(tempRoot, 'reg-bin-new')
     const tempHome = path.join(tempRoot, 'home')
@@ -430,8 +430,8 @@ describe('passive stale local agent inventory revalidation', () => {
     // Explicit Refresh still invalidates cached WSL env and re-probes inside the distro (login shell + lookup).
     await refreshAgentsOnHost(wslHost, undefined, true)
     expect(mockState.runProcessCalls).toHaveLength(2)
-    expect(mockState.runProcessCalls[0]?.args.join(' ')).toContain('__ORCA_WSL_CAPTURE_BEGIN_')
+    expect(mockState.runProcessCalls[0]?.args.join(' ')).toContain('__WHALE_WSL_CAPTURE_BEGIN_')
     expect(mockState.runProcessCalls[1]?.args.join(' ')).toContain('PATH=/usr/local/bin:/usr/bin')
-    expect(mockState.runProcessCalls[1]?.args.join(' ')).toContain('__ORCA_AGENT_PATH__')
+    expect(mockState.runProcessCalls[1]?.args.join(' ')).toContain('__WHALE_AGENT_PATH__')
   })
 })

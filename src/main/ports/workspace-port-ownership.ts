@@ -11,7 +11,7 @@ import {
   LOCAL_EXECUTION_HOST_ID
 } from '../../shared/execution-host/execution-host'
 import { createRepoRowExecutionHostLookup } from '../../shared/execution-host/worktree-execution-host-resolution'
-import { parseLinuxStartTicks } from '../orcad/instance-lock/parse-linux-start-ticks'
+import { parseLinuxStartTicks } from '../whaled/instance-lock/parse-linux-start-ticks'
 import { readAllWorktreeMetaForHost } from '../persistence/host-qualified-worktree-meta'
 import { isFolderRepo } from '../../shared/repository/repo-kind'
 import type {
@@ -155,7 +155,7 @@ export async function killWorkspacePort(
     return { ok: false, reason: 'Invalid process or port.' }
   }
   if (pid === process.pid) {
-    return { ok: false, reason: 'Orca cannot stop its own process.' }
+    return { ok: false, reason: 'Whale cannot stop its own process.' }
   }
 
   const deadline = monotonicNow() + STOP_OWNERSHIP_BUDGET_MS

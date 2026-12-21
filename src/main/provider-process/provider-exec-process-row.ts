@@ -1,4 +1,4 @@
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import {
   beforeDeadline,
   DEADLINE_PASSED,

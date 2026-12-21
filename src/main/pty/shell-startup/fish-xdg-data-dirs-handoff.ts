@@ -3,11 +3,11 @@ import { FISH_CWD_REPORT_BLOCK } from '../../../shared/shell/fish-cwd-report'
 import { getFishCodexShellLaunchPreflight } from '../../../shared/shell/launch/agents/codex-shell-function'
 import { getFishClaudeShellFunction } from '../../../shared/shell/launch/agents/claude-shell-function'
 import { MANAGED_DATA_ACCOUNT_FISH_RESTORE } from '../../../shared/shell/launch/agents/managed-data-account-shell'
-import { ORCA_CLI_FISH_PATH_RESTORE } from '../../../shared/shell/launch/orca-cli-shell-path'
+import { WHALE_CLI_FISH_PATH_RESTORE } from '../../../shared/shell/launch/whale-cli-shell-path'
 import type { ShellWrapperFile } from './shell-wrapper-file-writer'
 
-/** Exactly what Orca prepended, so the snippet can remove that and nothing else. */
-export const FISH_XDG_DATA_DIRS_PREFIX_ENV = 'ORCA_FISH_XDG_DATA_DIRS_PREFIX'
+/** Exactly what Whale prepended, so the snippet can remove that and nothing else. */
+export const FISH_XDG_DATA_DIRS_PREFIX_ENV = 'WHALE_FISH_XDG_DATA_DIRS_PREFIX'
 
 // XDG defaults also apply when fish 4.7+ sees an unset or empty XDG_DATA_DIRS.
 const XDG_DATA_DIRS_DEFAULT = '/usr/local/share:/usr/share'
@@ -17,7 +17,7 @@ export function getFishXdgDataDir(wrapperRoot: string): string {
 }
 
 export function getFishVendorConfSnippetPath(wrapperRoot: string): string {
-  return `${getFishXdgDataDir(wrapperRoot)}/fish/vendor_conf.d/orca-shell-integration.fish`
+  return `${getFishXdgDataDir(wrapperRoot)}/fish/vendor_conf.d/whale-shell-integration.fish`
 }
 
 // No-config flags prevent vendor_conf.d from restoring the handoff environment.
@@ -55,9 +55,9 @@ function indentBlock(text: string, prefix: string): string {
 // Scope temporary variables to the function; only the restored env and hooks should survive.
 // Wait for fish_prompt so user-defined functions and PATH changes take precedence.
 export function getFishVendorConfSnippet(): string {
-  return `# Orca-generated. Loaded only because Orca put this directory on
+  return `# Whale-generated. Loaded only because Whale put this directory on
 # XDG_DATA_DIRS for one fish launch; the first thing it does is take it off.
-function __orca_fish_xdg_handoff
+function __whale_fish_xdg_handoff
     set -q ${FISH_XDG_DATA_DIRS_PREFIX_ENV}; or return 0
     set -l prefix "$${FISH_XDG_DATA_DIRS_PREFIX_ENV}"
     set -e -g ${FISH_XDG_DATA_DIRS_PREFIX_ENV}
@@ -72,15 +72,15 @@ function __orca_fish_xdg_handoff
 
     status is-interactive; or return 0
 ${FISH_CWD_REPORT_BLOCK}
-    function __orca_define_codex --on-event fish_prompt
-        functions -e __orca_define_codex
-${indentBlock(ORCA_CLI_FISH_PATH_RESTORE, '        ')}
+    function __whale_define_codex --on-event fish_prompt
+        functions -e __whale_define_codex
+${indentBlock(WHALE_CLI_FISH_PATH_RESTORE, '        ')}
 ${MANAGED_DATA_ACCOUNT_FISH_RESTORE}
 ${getFishCodexShellLaunchPreflight()}${getFishClaudeShellFunction()}
     end
 end
-__orca_fish_xdg_handoff
-functions -e __orca_fish_xdg_handoff
+__whale_fish_xdg_handoff
+functions -e __whale_fish_xdg_handoff
 `
 }
 

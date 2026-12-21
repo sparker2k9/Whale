@@ -23,10 +23,10 @@ import type { DaemonProvider } from '../daemon/providers/lifecycle/daemon-provid
 import { DaemonRelayServer } from '../daemon/server/daemon-relay-server'
 import { DaemonClient } from '../daemon/transport/client/daemon-client'
 import {
-  admitOrcadProviderRelaySpawn,
-  bindOrcadStopTerminalAdmission,
-  holdOrcadTerminalAdmissionUntilExit
-} from '../orcad/host-lifecycle/managed-stop/orcad-stop-terminal-admission'
+  admitWhaledProviderRelaySpawn,
+  bindWhaledStopTerminalAdmission,
+  holdWhaledTerminalAdmissionUntilExit
+} from '../whaled/host-lifecycle/managed-stop/whaled-stop-terminal-admission'
 import {
   TerminalUpdateAdmission,
   TerminalUpdateAdmissionClosedError
@@ -192,7 +192,7 @@ describeUnix('installHostDaemonProviderRelayRoute', () => {
   })
 
   it('hands a live relayed agent back across disconnect and reattaches the same PID, while fencing new spawns on managed stop', async () => {
-    const userData = await mkdtemp(join(os.tmpdir(), 'orca-host-relay-'))
+    const userData = await mkdtemp(join(os.tmpdir(), 'whale-host-relay-'))
     tempDirs.push(userData)
     installTestAppEnv(userData)
 
@@ -227,14 +227,14 @@ describeUnix('installHostDaemonProviderRelayRoute', () => {
 
     registerReattachableProviderRelayAgent(TEST_AGENT, { provider: TEST_PROVIDER })
     const admission = new TerminalUpdateAdmission()
-    bindOrcadStopTerminalAdmission(admission)
+    bindWhaledStopTerminalAdmission(admission)
 
     installHostDaemonProviderRelayRoute({
       daemonReady: () => Promise.resolve(),
       appVersion: '1.4.290',
       settings: () => ({ nativeChatIdleStopMinutes: 30 }),
       bots: () => [],
-      admitSpawn: admitOrcadProviderRelaySpawn,
+      admitSpawn: admitWhaledProviderRelaySpawn,
       platform: 'linux',
       isWslHost: () => false
     })
@@ -278,7 +278,7 @@ describeUnix('installHostDaemonProviderRelayRoute', () => {
       appVersion: '1.4.290',
       settings: () => ({ nativeChatIdleStopMinutes: 30 }),
       bots: () => [],
-      admitSpawn: admitOrcadProviderRelaySpawn,
+      admitSpawn: admitWhaledProviderRelaySpawn,
       platform: 'linux',
       isWslHost: () => false
     })
@@ -327,7 +327,7 @@ describeUnix('installHostDaemonProviderRelayRoute', () => {
     await new Promise<void>((resolve) => reattached!.child.once('exit', () => resolve()))
 
     // Managed stop fences fresh relayed spawns.
-    holdOrcadTerminalAdmissionUntilExit()
+    holdWhaledTerminalAdmissionUntilExit()
     await expect(
       launchRelayedProviderProcess(
         { command: process.execPath, args: ['-e', ECHO_AGENT_SCRIPT], cwd: userData },
@@ -384,7 +384,7 @@ describeUnix('installHostDaemonProviderRelayRoute', () => {
   })
 
   it('preserves quit handback classification when the daemon stream drops after beginProviderRelayQuit', async () => {
-    const userData = await mkdtemp(join(os.tmpdir(), 'orca-host-quit-drop-'))
+    const userData = await mkdtemp(join(os.tmpdir(), 'whale-host-quit-drop-'))
     tempDirs.push(userData)
     installTestAppEnv(userData)
 

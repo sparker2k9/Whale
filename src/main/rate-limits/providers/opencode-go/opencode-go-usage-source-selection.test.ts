@@ -62,7 +62,7 @@ let requests: Headers[]
 let nextResponse: { status: number; body: string }
 
 beforeEach(() => {
-  root = realpathSync(mkdtempSync(join(tmpdir(), 'orca-opencode-go-console-')))
+  root = realpathSync(mkdtempSync(join(tmpdir(), 'whale-opencode-go-console-')))
   environment = { XDG_DATA_HOME: root }
   mkdirSync(join(root, 'opencode'))
   requests = []
@@ -187,7 +187,7 @@ describe('fetchOpenCodeGoUsage with an OpenCode 2 Console sign-in', () => {
     expect(requests).toHaveLength(0)
   })
 
-  it("keeps OPENCODE_API_KEY when only Orca's copy implies OpenCode 2 and the worker crashes", async () => {
+  it("keeps OPENCODE_API_KEY when only Whale's copy implies OpenCode 2 and the worker crashes", async () => {
     detectBackend.mockResolvedValueOnce({ backend: 'v2', managedCopy: true })
     writeConsoleLogin('org_managed_copy')
     environment.OPENCODE_API_KEY = 'fixture-env-key'

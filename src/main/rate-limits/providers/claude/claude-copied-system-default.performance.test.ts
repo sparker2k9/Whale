@@ -136,7 +136,7 @@ describe('System Default Claude usage copied-login check perf contract (STA-2543
     for (const key of PROXY_ENVIRONMENT_KEYS) {
       vi.stubEnv(key, '')
     }
-    root = mkdtempSync(join(tmpdir(), 'orca-claude-copied-perf-'))
+    root = mkdtempSync(join(tmpdir(), 'whale-claude-copied-perf-'))
     dataRoot = join(root, 'data')
     userHome = join(root, 'home')
     systemConfigDir = join(userHome, '.claude')

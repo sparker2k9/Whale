@@ -53,7 +53,7 @@ async function detects(
     process?: Record<string, string>
   } = {}
 ): Promise<boolean> {
-  const home = mkdtempSync(join(tmpdir(), 'orca-claude-billing-'))
+  const home = mkdtempSync(join(tmpdir(), 'whale-claude-billing-'))
   homes.push(home)
   const configDir = join(home, '.claude')
   mkdirSync(configDir)
@@ -141,7 +141,7 @@ it('uses the system login file when the launch has no CLAUDE_CONFIG_DIR', async 
 })
 
 it('reads the managed settings selected by the launch', async () => {
-  const home = mkdtempSync(join(tmpdir(), 'orca-usage-policy-'))
+  const home = mkdtempSync(join(tmpdir(), 'whale-usage-policy-'))
   homes.push(home)
   const file = join(home, 'policy.json')
   writeFileSync(file, JSON.stringify({ apiKeyHelper: 'fixture' }))

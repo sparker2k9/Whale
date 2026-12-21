@@ -3,7 +3,7 @@ import { normalizeClaudeRuntimeSelection } from '../../claude-accounts/selection
 import { normalizeCodexRuntimeSelection } from '../../codex-accounts/account-management/runtime-selection'
 import {
   getSystemCodexHomePath,
-  resolveOrcaManagedCodexHomePath
+  resolveWhaleManagedCodexHomePath
 } from '../../codex/configuration/homes/codex-home-paths'
 import { isAbsolute, normalize } from 'node:path'
 import type { UsageReadingAccount } from '../../../shared/agent-usage/rate-limits/rate-limit-types'
@@ -87,7 +87,7 @@ export function providerLiveUsageAccounts(
       if (settings?.codexManagedAccounts !== current.codexManagedAccounts) {
         homes.codex.clear()
         add('codex', getSystemCodexHomePath(), null)
-        const shared = liveUsageHomeKey(resolveOrcaManagedCodexHomePath())
+        const shared = liveUsageHomeKey(resolveWhaleManagedCodexHomePath())
         for (const account of current.codexManagedAccounts) {
           if (
             account.managedHomeRuntime !== 'wsl' &&

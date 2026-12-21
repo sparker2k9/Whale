@@ -1,36 +1,36 @@
 import { providerDiagnostic } from '../../shared/agent-session/failures/agent-session-failure'
 import type { ProviderRelayPlacementLogFields } from './provider-relay-placed-records'
 const KEPT_UNREACHABLE_START_DETAIL =
-  "Orca can't reach this chat's agent, which may still be running, so it won't start a second one. Send again once Orca reconnects to it."
-const KEPT_UNDER_NEWER_ORCA_START_DETAIL =
-  "This chat's agent may still be running under a newer version of Orca, so this version won't start a second one. Update Orca to reconnect to it."
+  "Whale can't reach this chat's agent, which may still be running, so it won't start a second one. Send again once Whale reconnects to it."
+const KEPT_UNDER_NEWER_WHALE_START_DETAIL =
+  "This chat's agent may still be running under a newer version of Whale, so this version won't start a second one. Update Whale to reconnect to it."
 const KEPT_UNROUTED_START_DETAIL =
   "This chat's agent may still be running from an earlier session. Send again once it stops."
 const KEPT_TREE_CLOSE_UNPROVEN_START_DETAIL =
-  "This chat's previous agent exited, but Orca couldn't confirm all of its subprocesses stopped, so it won't start a second one yet. Send again in a moment. If it keeps happening, restart the terminal daemon on the computer running this chat."
+  "This chat's previous agent exited, but Whale couldn't confirm all of its subprocesses stopped, so it won't start a second one yet. Send again in a moment. If it keeps happening, restart the terminal daemon on the computer running this chat."
 
 export type KeptProviderRelayUnreachableReason =
   | 'unreachable'
-  | 'newer-orca'
+  | 'newer-whale'
   | 'unrouted'
   | 'tree-close-unproven'
   | 'held-by-other'
   | 'attach-failed'
 
-/** Chats whose run a newer Orca holds out of this build's reach; cleared with their run verdict. */
-const underNewerOrca = new Set<string>()
+/** Chats whose run a newer Whale holds out of this build's reach; cleared with their run verdict. */
+const underNewerWhale = new Set<string>()
 
-export function noteKeptProviderRelayUnderNewerOrca(chatKey: string, held: boolean): void {
+export function noteKeptProviderRelayUnderNewerWhale(chatKey: string, held: boolean): void {
   if (held) {
-    underNewerOrca.add(chatKey)
+    underNewerWhale.add(chatKey)
   } else {
-    underNewerOrca.delete(chatKey)
+    underNewerWhale.delete(chatKey)
   }
 }
 
 /** A kept agent that may still run must never get a second writer beside it. */
 export class KeptProviderRelayUnreachableError extends Error {
-  /** Logged by structured-agent-session-logger in errorCause to tell refusal reasons apart. */
+  /** Logged by structured-agent-session-logger in errWhaleuse to tell refusal reasons apart. */
   readonly code: KeptProviderRelayUnreachableReason
   readonly providerDiagnostic: ReturnType<typeof providerDiagnostic>
 
@@ -45,14 +45,14 @@ export class KeptProviderRelayUnreachableError extends Error {
     this.code =
       reason === 'unrouted'
         ? 'unrouted'
-        : reason === 'newer-orca' || underNewerOrca.has(chatKey)
-          ? 'newer-orca'
+        : reason === 'newer-whale' || underNewerWhale.has(chatKey)
+          ? 'newer-whale'
           : reason
     this.providerDiagnostic = providerDiagnostic(
       this.code === 'unrouted'
         ? KEPT_UNROUTED_START_DETAIL
-        : this.code === 'newer-orca'
-          ? KEPT_UNDER_NEWER_ORCA_START_DETAIL
+        : this.code === 'newer-whale'
+          ? KEPT_UNDER_NEWER_WHALE_START_DETAIL
           : this.code === 'tree-close-unproven'
             ? KEPT_TREE_CLOSE_UNPROVEN_START_DETAIL
             : KEPT_UNREACHABLE_START_DETAIL,

@@ -42,7 +42,7 @@ let realHome = ''
 let usageRoot = ''
 
 beforeEach(async () => {
-  tempDir = await mkdtemp(join(tmpdir(), 'orca-agy-inactive-'))
+  tempDir = await mkdtemp(join(tmpdir(), 'whale-agy-inactive-'))
   realHome = join(tempDir, 'real-home')
   usageRoot = join(tempDir, 'usage-root')
   await mkdir(join(realHome, '.gemini', 'antigravity-cli'), { recursive: true, mode: 0o700 })

@@ -98,9 +98,9 @@ export async function readCodexBackendTokens(
 export function codexBackendAuthHeaders(tokens: CodexBackendTokens): Record<string, string> {
   const headers: Record<string, string> = {
     Authorization: `Bearer ${tokens.accessToken}`,
-    'User-Agent': 'Orca',
+    'User-Agent': 'Whale',
     'OpenAI-Beta': 'codex-1',
-    originator: 'orca'
+    originator: 'whale'
   }
   if (tokens.accountId) {
     headers['ChatGPT-Account-Id'] = tokens.accountId

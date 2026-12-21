@@ -10,9 +10,9 @@ import { hostUsageCacheFile, invokeHostUsageAnalytics } from '../../usage/host-u
 
 // One row per agent whose API-key reading can show today's spend from its local usage store.
 const API_SPEND_SOURCES = {
-  claude: { key: 'claudeUsage', cacheFile: 'orca-claude-usage.json' },
-  codex: { key: 'codexUsage', cacheFile: 'orca-codex-usage.json' },
-  'opencode-go': { key: 'openCodeUsage', cacheFile: 'orca-opencode-usage.json' }
+  claude: { key: 'claudeUsage', cacheFile: 'whale-claude-usage.json' },
+  codex: { key: 'codexUsage', cacheFile: 'whale-codex-usage.json' },
+  'opencode-go': { key: 'openCodeUsage', cacheFile: 'whale-opencode-usage.json' }
 } as const satisfies Partial<
   Record<ProviderRateLimits['provider'], { key: UsageProviderKey; cacheFile: string }>
 >

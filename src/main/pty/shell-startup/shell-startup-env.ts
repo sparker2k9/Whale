@@ -4,7 +4,7 @@ import { posix } from 'node:path'
 // Scan only the active shell family; mixing files lets unused config override the real startup value.
 export const ZSH_ENV_FILE = '.zshenv'
 export const ZSH_AFTER_ENV_FILES = ['.zprofile', '.zshrc', '.zlogin']
-// Orca login Bash sources the first available login file and does not force .bashrc.
+// Whale login Bash sources the first available login file and does not force .bashrc.
 export const BASH_LOGIN_FILES = ['.bash_profile', '.bash_login', '.profile']
 // fish reads sorted conf.d snippets before config.fish for login and non-login shells.
 export const FISH_SNIPPET_DIR = 'conf.d'
@@ -89,7 +89,7 @@ function shellStartupFiles(
   configHome: string | undefined
 ): ShellStartupFiles {
   if (!shell) {
-    // Match Orca's /bin/zsh fallback when SHELL is unset.
+    // Match Whale's /bin/zsh fallback when SHELL is unset.
     return { paths: zshStartupFilePaths(home), syntax: 'export' }
   }
 
@@ -109,7 +109,7 @@ function shellStartupFiles(
       syntax: 'fish-set'
     }
   }
-  // Unsupported explicit shells do not read Orca's Bash/zsh/fish startup files.
+  // Unsupported explicit shells do not read Whale's Bash/zsh/fish startup files.
   return { paths: [], syntax: 'export' }
 }
 
@@ -245,7 +245,7 @@ function expandHomeVariable(value: string, home: string): string {
 export const SHELL_STARTUP_ENV_CACHE_MAX_ENTRIES = 256
 const cache = new Map<string, string | undefined>()
 
-/** Discover exported overlay sources before GUI-launched Orca's PTY rc files overwrite the overlay.
+/** Discover exported overlay sources before GUI-launched Whale's PTY rc files overwrite the overlay.
  * Static hint only: active-shell startup order, last assignment wins; no conditionals, sourcing or expansion beyond HOME/tilde and ${NAME:-word}.
  * fish universal values require a config assignment; Windows defaults read nothing (Git Bash/PowerShell use separate probes).
  * Bounded memoization keys by name, home, shell and configHome. */

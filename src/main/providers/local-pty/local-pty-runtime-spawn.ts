@@ -1,5 +1,5 @@
-import { dropInheritedNiceBoost } from '@orca/process-host/native-process-spawn'
-import { assertWslDistroAllowed } from '@orca/process-host/wsl-distro-allowlist'
+import { dropInheritedNiceBoost } from '@whale/process-host/native-process-spawn'
+import { assertWslDistroAllowed } from '@whale/process-host/wsl-distro-allowlist'
 import { constants as fsConstants } from 'node:fs'
 import { access } from 'node:fs/promises'
 import { isAbsolute } from 'node:path'
@@ -161,7 +161,7 @@ export async function loadLocalPtyRuntimeSpawn(): Promise<LocalPtySpawn> {
     return (params) => spawnWithRustHost(rustHost, params)
   }
   if (isBunStandaloneRuntime()) {
-    throw new Error('orca-terminal-host binary is missing or failed to start under standalone Bun')
+    throw new Error('whale-terminal-host binary is missing or failed to start under standalone Bun')
   }
   const nodePty = await import('node-pty').catch((error: unknown) => {
     reportNodePtyLoadFailure(error)

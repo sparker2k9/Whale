@@ -1,6 +1,6 @@
 import { providerDiagnostic } from '../../shared/agent-session/failures/agent-session-failure'
 import { BoundedMap } from '../../shared/collections/bounded-map'
-import { ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV } from '../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
+import { WHALE_AGENT_SESSION_SPAWN_TOKEN_ENV } from '../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
 import type {
   ToolRelayFrontCaller,
   ToolRelayFrontGrant,
@@ -31,7 +31,7 @@ export function providerRelayFrontSpawnToken(
   ...envs: (Readonly<Record<string, string | undefined>> | undefined)[]
 ): string | undefined {
   for (const env of envs) {
-    const token = env?.[ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV]
+    const token = env?.[WHALE_AGENT_SESSION_SPAWN_TOKEN_ENV]
     if (token) {
       return token
     }
@@ -178,9 +178,9 @@ export function takeProviderRelayFrontPin(
 }
 
 const FRONT_MOVED_DETAIL =
-  "Orca's background service restarted while this chat was starting, so nothing ran. Send again."
+  "Whale's background service restarted while this chat was starting, so nothing ran. Send again."
 const FRONT_UNUSED_DETAIL =
-  "Orca couldn't start this chat under its background service, so nothing ran. Send again."
+  "Whale couldn't start this chat under its background service, so nothing ran. Send again."
 
 /** The daemon start changed between the launch's tools and its spawn; the next send starts afresh. */
 export class ProviderRelayFrontMovedError extends Error {

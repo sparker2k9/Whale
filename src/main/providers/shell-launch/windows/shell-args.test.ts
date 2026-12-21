@@ -50,7 +50,7 @@ describe('resolveWindowsShellLaunchArgs', () => {
   it.skipIf(process.platform === 'win32')(
     'starts a WSL pane in the drive mount the distro reports, not a fixed /mnt/',
     () => {
-      const dir = realpathSync(mkdtempSync(join(tmpdir(), 'orca-wsl-cwd-')))
+      const dir = realpathSync(mkdtempSync(join(tmpdir(), 'whale-wsl-cwd-')))
       try {
         // A distro with `[automount] root = /` mounts C: at /c, which this folder stands in for.
         mkdirSync(join(dir, 'c', 'src', 'app'), { recursive: true })
@@ -67,7 +67,7 @@ describe('resolveWindowsShellLaunchArgs', () => {
     ['prints nothing', 'exit 0'],
     ['prints a relative path', "echo 'c/'"]
   ])('still starts a WSL pane, in $HOME, when wslpath %s', (_case, wslpathScript) => {
-    const dir = realpathSync(mkdtempSync(join(tmpdir(), 'orca-wsl-cwd-')))
+    const dir = realpathSync(mkdtempSync(join(tmpdir(), 'whale-wsl-cwd-')))
     try {
       // `[automount] enabled = false` or an old WSL, with no /mnt/c either.
       mkdirSync(join(dir, 'home'))

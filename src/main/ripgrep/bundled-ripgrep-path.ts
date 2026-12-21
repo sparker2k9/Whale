@@ -34,7 +34,7 @@ function candidatePaths(platform: string): string[] {
   }
   // Packaged apps must never execute checkout-provided binaries.
   if (isPackagedApp()) {
-    // Plain Node orcad lacks resourcesPath; its build places rg under the install root.
+    // Plain Node whaled lacks resourcesPath; its build places rg under the install root.
     candidates.push(
       join(getAppEnvironment().getAppPath(), BUNDLED_RIPGREP_RESOURCE_DIR, platform, binaryName)
     )
@@ -76,7 +76,7 @@ function hashBinary(binaryPath: string | null): string | null {
   }
 }
 
-/** Absolute path to Orca's own ripgrep for `platform`, or null when this install lacks it. */
+/** Absolute path to Whale's own ripgrep for `platform`, or null when this install lacks it. */
 export function resolveBundledRipgrepPath(platform: BundledRipgrepPlatform): string | null {
   if (!resolvedPaths.has(platform)) {
     const found = candidatePaths(platform).find((path) => existsSync(path))
@@ -101,7 +101,7 @@ export function bundledRipgrepCommand(options: { wsl?: boolean } = {}): string {
   return candidatePaths(platform ?? `${os}-${process.arch}`)[0] ?? PATH_RIPGREP_COMMAND
 }
 
-/** Guest uname selects Linux rg architecture, which can differ from Windows Orca; wslpath honors custom automount roots.
+/** Guest uname selects Linux rg architecture, which can differ from Windows Whale; wslpath honors custom automount roots.
  * Inaccessible installs follow missing-tool handling. */
 export function bundledRipgrepWslSpawnOptions(command: string): { wslShellCommand?: string } {
   const ripgrepRoot = command.replace(/[\\/][^\\/]+[\\/][^\\/]+$/, '')
@@ -109,7 +109,7 @@ export function bundledRipgrepWslSpawnOptions(command: string): { wslShellComman
     return {}
   }
   return {
-    wslShellCommand: `"$(d=$(wslpath -u ${quotePosixShell(ripgrepRoot)} 2>/dev/null); case "$(uname -m)" in aarch64|arm64) a=linux-arm64;; *) a=linux-x64;; esac; if [ -n "$d" ]; then printf %s "$d/$a/rg"; else printf /dev/null/orca-ripgrep-unavailable; fi)"`
+    wslShellCommand: `"$(d=$(wslpath -u ${quotePosixShell(ripgrepRoot)} 2>/dev/null); case "$(uname -m)" in aarch64|arm64) a=linux-arm64;; *) a=linux-x64;; esac; if [ -n "$d" ]; then printf %s "$d/$a/rg"; else printf /dev/null/whale-ripgrep-unavailable; fi)"`
   }
 }
 
@@ -124,6 +124,6 @@ export function bundledRipgrepContentKey(platform: BundledRipgrepPlatform): stri
 // No git/readdir fallback: partial listings would hide damaged installs or security-software blocks.
 export function bundledRipgrepUnavailableError(): Error {
   return new Error(
-    "Orca's bundled search tool (ripgrep) could not start. Reinstall Orca, or allow it in your security software."
+    "Whale's bundled search tool (ripgrep) could not start. Reinstall Whale, or allow it in your security software."
   )
 }

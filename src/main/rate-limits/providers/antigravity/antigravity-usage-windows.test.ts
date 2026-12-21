@@ -14,7 +14,7 @@ import {
 import { runWindowsAntigravityProbe } from './antigravity-usage-windows'
 
 // Node runs ./usage from cwd, so the agy usage argv exits cleanly when launched normally.
-const probeDir = mkdtempSync(join(tmpdir(), 'orca-agy-probe-'))
+const probeDir = mkdtempSync(join(tmpdir(), 'whale-agy-probe-'))
 writeFileSync(join(probeDir, 'usage'), 'process.exit(0)')
 const exitingProbe = {
   program: process.execPath,

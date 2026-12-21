@@ -1,5 +1,5 @@
 import { stat } from 'node:fs/promises'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { resolveCommandOnLocalPath } from '../../../ipc/command-path/command-path-resolver'
 import {
   resolveHiddenProbeCwdAsync,

@@ -49,7 +49,7 @@ const WORKER_PLUGIN_MANIFEST = {
 }
 
 async function createUserDataPath(): Promise<string> {
-  const userDataPath = await mkdtemp(join(tmpdir(), 'orca-plugin-refresh-'))
+  const userDataPath = await mkdtemp(join(tmpdir(), 'whale-plugin-refresh-'))
   roots.push(userDataPath)
   return userDataPath
 }
@@ -181,7 +181,7 @@ async function createApprovedDevService(overrides: Partial<PluginServiceOptions>
   const devDir = join(userDataPath, 'dev-alpha')
   await mkdir(devDir)
   await writeFile(
-    join(devDir, 'orca-plugin.json'),
+    join(devDir, 'whale-plugin.json'),
     JSON.stringify(testPluginManifest({ id: 'alpha', ...WORKER_PLUGIN_MANIFEST }))
   )
   await writeFile(join(devDir, 'worker.js'), 'export default async function () {}')

@@ -1,8 +1,8 @@
 import { execFile, spawn, type ChildProcessWithoutNullStreams } from 'node:child_process'
 import type * as ChildProcessModule from 'node:child_process'
 import { once } from 'node:events'
-import { spawnProcess } from '@orca/process-host'
-import type * as ProcessHostModule from '@orca/process-host'
+import { spawnProcess } from '@whale/process-host'
+import type * as ProcessHostModule from '@whale/process-host'
 import { afterEach, expect, it, vi } from 'vitest'
 import { killRecipeProcess } from '../../../shared/remote-runtime/ephemeral-vm-recipes/ephemeral-vm-recipe-process'
 import { killWindowsPrecheckProcessTree } from '../../automations/dispatch/precheck-runner'
@@ -14,7 +14,7 @@ vi.mock('node:child_process', async (importOriginal) => {
   const actual = await importOriginal<typeof ChildProcessModule>()
   return { ...actual, spawn: vi.fn(actual.spawn), execFile: vi.fn(actual.execFile) }
 })
-vi.mock('@orca/process-host', async (importOriginal) => {
+vi.mock('@whale/process-host', async (importOriginal) => {
   const actual = await importOriginal<typeof ProcessHostModule>()
   return { ...actual, spawnProcess: vi.fn(actual.spawnProcess) }
 })

@@ -4,7 +4,7 @@ import type * as pty from 'node-pty'
 import {
   nodePtyNativeBuildEntryDir,
   usesNodePtySpawnHelper
-} from '../../orcad/native-runtime/node-pty-spawn-helper'
+} from '../../whaled/native-runtime/node-pty-spawn-helper'
 import { TERMINAL_SPAWN_ISSUE_REQUEST } from '../../../shared/terminal/pty/lifecycle/terminal-spawn-error-copy'
 import {
   hostReportsChildExitStatus,

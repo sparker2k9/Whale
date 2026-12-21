@@ -1,4 +1,4 @@
-// Keep Electron imports out: both desktop and orcad bundle these account services.
+// Keep Electron imports out: both desktop and whaled bundle these account services.
 import { setAntigravityAccountSwitchingEnabled } from '../../antigravity/native-account-host'
 import { getClaudeAgentViewService } from '../../claude/agent-view/agent-view-service'
 import type { Store } from '../../persistence/loading-store/store'

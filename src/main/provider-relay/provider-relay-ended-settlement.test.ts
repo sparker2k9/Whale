@@ -325,7 +325,7 @@ async function spawnTestRelay(
       args: [],
       cwd: dir,
       env: {},
-      ownerExecutable: '/usr/local/bin/orca-provider-exec'
+      ownerExecutable: '/usr/local/bin/whale-provider-exec'
     },
     chatKey,
     undefined,
@@ -360,7 +360,7 @@ describe('ended kept-relay settlement across unproven close and recovery', () =>
     const chatKey = `chat-56535-${Date.now()}`
     chatKeys.push(chatKey)
     const { dir, host, calls } = await createTestHost({
-      prefix: 'orca-relay-56535-',
+      prefix: 'whale-relay-56535-',
       closeResults: [
         { root: 'exited', tree: 'live' },
         { root: 'exited', tree: 'live' },
@@ -431,7 +431,7 @@ describe('ended kept-relay settlement across unproven close and recovery', () =>
     const chatKey = `chat-live-other-${Date.now()}`
     chatKeys.push(chatKey)
     const { dir, host, calls } = await createTestHost({
-      prefix: 'orca-relay-live-other-',
+      prefix: 'whale-relay-live-other-',
       clientId: 'this-app'
     })
     const relayId = await spawnTestRelay(host, dir, chatKey)
@@ -457,7 +457,7 @@ describe('ended kept-relay settlement across unproven close and recovery', () =>
     const chatKey = `chat-stale-attached-${Date.now()}`
     chatKeys.push(chatKey)
     const { dir, host, calls } = await createTestHost({
-      prefix: 'orca-relay-stale-attached-',
+      prefix: 'whale-relay-stale-attached-',
       clientId: 'new-app',
       closeResults: [
         { root: 'exited', tree: 'live' },
@@ -497,7 +497,7 @@ describe('ended kept-relay settlement across unproven close and recovery', () =>
     chatKeys.push(chatKey)
     const { dir, host, client, calls, listPayloads, setInstance, setOmitCloseFlag } =
       await createTestHost({
-        prefix: 'orca-relay-o1-settle-',
+        prefix: 'whale-relay-o1-settle-',
         closeResults: [
           { root: 'exited', tree: 'live' },
           { root: 'exited', tree: 'live' },
@@ -650,7 +650,7 @@ describe('ended kept-relay settlement across unproven close and recovery', () =>
     chatKeys.push(chatKey)
     let childStdout: PassThrough | null = null
     const { dir, host, calls } = await createTestHost({
-      prefix: 'orca-relay-opens-ended-tail-',
+      prefix: 'whale-relay-opens-ended-tail-',
       closeResults: [
         { root: 'exited', tree: 'live' },
         { root: 'exited', tree: 'exited' }
@@ -716,7 +716,7 @@ describe('ended kept-relay settlement across unproven close and recovery', () =>
     let childStdout: PassThrough | null = null
     const { dir, host, client, calls, setOmitCloseFlag, setAdvertiseClosesFinished } =
       await createTestHost({
-        prefix: 'orca-relay-acp-version-',
+        prefix: 'whale-relay-acp-version-',
         closeResults: [
           { root: 'exited', tree: 'live' },
           { root: 'exited', tree: 'live' },
@@ -830,7 +830,7 @@ describe('ended kept-relay settlement across unproven close and recovery', () =>
     const chatKey = `chat-verify-reason-${Date.now()}`
     chatKeys.push(chatKey)
     const { dir, host, client } = await createTestHost({
-      prefix: 'orca-relay-verify-reason-',
+      prefix: 'whale-relay-verify-reason-',
       closeResults: [{ root: 'exited', tree: 'live' }]
     })
     const channel = providerRelayChannel(client)

@@ -6,7 +6,7 @@ import { expect, it } from 'vitest'
 import { installFakeAppEnvironment } from '../../../../config/scripts/test-runtime/environment/vitest-host-ports-setup'
 import { indexAccountUsageObservations } from '../../../shared/agent-usage/rate-limits/account-usage-observations'
 import type { ProviderRateLimits } from '../../../shared/agent-usage/rate-limits/rate-limit-types'
-import { getDefaultSettings } from '../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../shared/whale-profiles/constants'
 import { installClaudeProfileRouter } from '../../claude-accounts/profiles/routing/claude-profile-installed-router'
 import { ClaudeProfileRouter } from '../../claude-accounts/profiles/routing/claude-profile-router'
 import { claudeStateFile } from '../../claude-accounts/sign-in/claude-account-folder'
@@ -62,7 +62,7 @@ async function withClaudeAccounts(
     settings: ReturnType<typeof getDefaultSettings>
   }) => Promise<void>
 ) {
-  const root = await mkdtemp(join(tmpdir(), 'orca-resolver-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-resolver-'))
   const settings = getDefaultSettings(root)
   settings.claudeManagedAccounts = ids.map((id) => ({
     id,
@@ -551,7 +551,7 @@ it.each(skipCases)(
 )
 
 it('skips a Codex login whose access token lapsed months ago, but still admits one that lapsed recently', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'orca-resolver-codex-'))
+  const root = mkdtempSync(join(tmpdir(), 'whale-resolver-codex-'))
   installFakeAppEnvironment({ getPath: () => root })
   const DAY = 24 * HOUR
   const jwt = (payload: Record<string, unknown>) =>

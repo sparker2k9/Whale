@@ -5,13 +5,13 @@ import { pathToFileURL } from 'node:url'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import type { resolve as resolveHook } from './plugin-test-hooks'
 
-const pluginRoot = realpathSync(mkdtempSync(join(tmpdir(), 'orca-plugin-test-')))
+const pluginRoot = realpathSync(mkdtempSync(join(tmpdir(), 'whale-plugin-test-')))
 let resolve: typeof resolveHook
 
 beforeAll(async () => {
   writeFileSync(join(pluginRoot, 'entry.ts'), '')
   writeFileSync(join(pluginRoot, 'helper.ts'), 'export const value = 1')
-  vi.stubEnv('ORCA_PLUGIN_TEST_ROOT', pluginRoot)
+  vi.stubEnv('WHALE_PLUGIN_TEST_ROOT', pluginRoot)
   resolve = (await import('./plugin-test-hooks')).resolve
   vi.unstubAllEnvs()
 })

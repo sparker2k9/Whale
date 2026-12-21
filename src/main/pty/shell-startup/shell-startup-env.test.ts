@@ -19,7 +19,7 @@ afterEach(() => {
 
 describe('readBashStartupEnvVar', () => {
   it('joins adjacent quoted and bare parts and reads self-default words, as the shell does', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-shell-startup-env-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-shell-startup-env-'))
     home = dir
     const values = [
       '"$HOME/.config"',
@@ -41,7 +41,7 @@ describe('readBashStartupEnvVar', () => {
   })
 
   it('ends the value at an unquoted semicolon or the next name, as the shell does', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-shell-startup-env-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-shell-startup-env-'))
     home = dir
     const lines = [
       'export CODEX_HOME="$HOME/.codex-work";',
@@ -61,7 +61,7 @@ describe('readShellStartupEnvVar', () => {
   it.skipIf(process.platform === 'win32')(
     'keeps an earlier startup file assignment over a self-default',
     () => {
-      const dir = mkdtempSync(join(tmpdir(), 'orca-shell-startup-env-'))
+      const dir = mkdtempSync(join(tmpdir(), 'whale-shell-startup-env-'))
       home = dir
       writeFileSync(join(dir, '.zshenv'), 'export CODEX_HOME=$HOME/custom\n')
       writeFileSync(join(dir, '.zshrc'), 'export CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"\n')
@@ -74,7 +74,7 @@ describe('readShellStartupEnvVar', () => {
     .each(['ZDOTDIR="$HOME/.config/zsh"', 'ZDOTDIR="$HOME/.config/zsh";'])(
     'follows a ZDOTDIR that .zshenv sets without export, as zsh does: %s',
     (zshEnvLine) => {
-      const dir = mkdtempSync(join(tmpdir(), 'orca-shell-startup-env-'))
+      const dir = mkdtempSync(join(tmpdir(), 'whale-shell-startup-env-'))
       home = dir
       mkdirSync(join(dir, '.config', 'zsh'), { recursive: true })
       writeFileSync(join(dir, '.zshenv'), `${zshEnvLine}\n`)
@@ -91,7 +91,7 @@ describe('readShellStartupEnvVar', () => {
   it.skipIf(process.platform === 'win32')(
     'ignores a .zshenv ZDOTDIR that only prefixes a command, as zsh does',
     () => {
-      const dir = mkdtempSync(join(tmpdir(), 'orca-shell-startup-env-'))
+      const dir = mkdtempSync(join(tmpdir(), 'whale-shell-startup-env-'))
       home = dir
       mkdirSync(join(dir, '.config', 'zsh'), { recursive: true })
       writeFileSync(join(dir, '.zshenv'), 'ZDOTDIR="$HOME/.config/zsh" cmd\n')

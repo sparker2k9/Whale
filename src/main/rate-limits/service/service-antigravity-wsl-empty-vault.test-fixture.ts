@@ -37,7 +37,7 @@ export async function setupWslUsage(
   liveTarget: typeof ubuntu | typeof host | typeof defaultWsl = ubuntu
 ) {
   const service = new RateLimitService()
-  const dir = mkdtempSync(join(tmpdir(), 'orca-agy-wsl-usage-'))
+  const dir = mkdtempSync(join(tmpdir(), 'whale-agy-wsl-usage-'))
   onTestFinished(() => {
     service.stop()
     vi.restoreAllMocks()

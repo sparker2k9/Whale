@@ -1,14 +1,14 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { removeAppImageRuntimeEnv } from './appimage-terminal-env'
 
-const APPDIR = '/tmp/.mount_OrcaAb12'
+const APPDIR = '/tmp/.mount_WhaleAb12'
 
 // Values exported by electron-builder's AppRun (app-builder-lib generateAppRunScript).
 function appRunEnv(host: { XDG_DATA_DIRS?: string; GSETTINGS_SCHEMA_DIR?: string }) {
   return {
-    APPIMAGE: '/home/u/Orca.AppImage',
+    APPIMAGE: '/home/u/Whale.AppImage',
     APPDIR,
-    ARGV0: 'Orca.AppImage',
+    ARGV0: 'Whale.AppImage',
     XDG_DATA_DIRS: `${APPDIR}/usr/share/${host.XDG_DATA_DIRS ? `:${host.XDG_DATA_DIRS}` : ''}:/usr/share/gnome:/usr/local/share/:/usr/share/`,
     GSETTINGS_SCHEMA_DIR: `${APPDIR}/usr/share/glib-2.0/schemas${host.GSETTINGS_SCHEMA_DIR ? `:${host.GSETTINGS_SCHEMA_DIR}` : ''}`
   }

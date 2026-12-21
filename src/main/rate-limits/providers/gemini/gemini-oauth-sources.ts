@@ -92,7 +92,7 @@ export async function readGeminiCredentials(): Promise<GeminiCredentialsSnapshot
   }
 }
 
-// Atomic replacement must preserve owner-only credentials despite orcad's login umask (#31125).
+// Atomic replacement must preserve owner-only credentials despite whaled's login umask (#31125).
 /** Publishes only while the file still holds `readFrom`, so a sign-in or sign-out Gemini CLI made
  *  meanwhile is kept; returns the snapshot now on disk, or null when the file changed. */
 export async function saveGeminiCredentials(

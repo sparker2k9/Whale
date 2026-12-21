@@ -82,7 +82,7 @@ const CUSTOM_MARKERS = new Set([
 ])
 const PWSH_ROOT = 'C:\\Program Files\\PowerShell'
 const PWSH_EXE = 'C:\\Program Files\\PowerShell\\7\\pwsh.exe'
-const TEST_USER_PROFILE = 'C:\\Users\\orca-test'
+const TEST_USER_PROFILE = 'C:\\Users\\whale-test'
 const WINDOWS_ENV_STUBS: Record<string, string> = {
   ProgramFiles: 'C:\\Program Files',
   PROGRAMFILES: 'C:\\Program Files',

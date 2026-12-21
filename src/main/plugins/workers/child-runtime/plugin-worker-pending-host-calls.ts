@@ -14,7 +14,7 @@ export type PluginWorkerPendingHostCalls = {
   failAll(error: PluginError): void
 }
 
-/** The worker's `orca.*` calls that are waiting for the parent to answer. */
+/** The worker's `whale.*` calls that are waiting for the parent to answer. */
 export function createPluginWorkerPendingHostCalls(
   send: (message: PluginEnvelope) => void
 ): PluginWorkerPendingHostCalls {

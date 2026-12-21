@@ -1,6 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { partialRuntimeStore } from '../../runtime/construction/test-context/runtime-store-partial-fixture'
-import { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import {
   resolvePluginViewForRpc,
   setPluginViewForRpc
@@ -32,7 +32,7 @@ afterEach(() => {
 })
 
 it('routes outside files to main only after publication and never starts workspace discovery', async () => {
-  class Runtime extends OrcaRuntimeService {
+  class Runtime extends WhaleRuntimeService {
     scans = 0
     protected override async computeResolvedWorktrees() {
       this.scans++

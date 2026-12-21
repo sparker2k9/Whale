@@ -182,39 +182,39 @@ describe('RustPtyFrameDecoder', () => {
 })
 
 describe.skipIf(process.platform === 'win32')('RustPtyHostClient live bridge', () => {
-  const prevRustPtyHostEnv = process.env.ORCA_USE_RUST_PTY_HOST
+  const prevRustPtyHostEnv = process.env.WHALE_USE_RUST_PTY_HOST
 
   afterAll(async () => {
     await shutdownSharedRustPtyHostClient()
     if (prevRustPtyHostEnv === undefined) {
-      delete process.env.ORCA_USE_RUST_PTY_HOST
+      delete process.env.WHALE_USE_RUST_PTY_HOST
     } else {
-      process.env.ORCA_USE_RUST_PTY_HOST = prevRustPtyHostEnv
+      process.env.WHALE_USE_RUST_PTY_HOST = prevRustPtyHostEnv
     }
   })
 
-  it('is enabled by default and honors ORCA_USE_RUST_PTY_HOST=0 opt-out', async () => {
-    delete process.env.ORCA_USE_RUST_PTY_HOST
+  it('is enabled by default and honors WHALE_USE_RUST_PTY_HOST=0 opt-out', async () => {
+    delete process.env.WHALE_USE_RUST_PTY_HOST
     expect(isRustPtyHostEnabled()).toBe(true)
 
-    process.env.ORCA_USE_RUST_PTY_HOST = '0'
+    process.env.WHALE_USE_RUST_PTY_HOST = '0'
     expect(isRustPtyHostEnabled()).toBe(false)
     expect(await resolveRustPtyHostBinary()).toBeNull()
 
-    process.env.ORCA_USE_RUST_PTY_HOST = '1'
+    process.env.WHALE_USE_RUST_PTY_HOST = '1'
     expect(isRustPtyHostEnabled()).toBe(true)
-    delete process.env.ORCA_USE_RUST_PTY_HOST
+    delete process.env.WHALE_USE_RUST_PTY_HOST
   })
 
   it('requires --version handshake in probeRustPtyHostBinary instead of trusting file access', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'rust-pty-probe-'))
     try {
       const validBin = join(dir, 'valid-host')
-      writeFileSync(validBin, '#!/bin/sh\necho "orca-terminal-host 0.1.0"\n')
+      writeFileSync(validBin, '#!/bin/sh\necho "whale-terminal-host 0.1.0"\n')
       chmodSync(validBin, 0o755)
 
       const bogusBin = join(dir, 'bogus-host')
-      writeFileSync(bogusBin, '#!/bin/sh\necho "not-orca-host 1.0.0"\n')
+      writeFileSync(bogusBin, '#!/bin/sh\necho "not-whale-host 1.0.0"\n')
       chmodSync(bogusBin, 0o755)
 
       const failingBin = join(dir, 'failing-host')
@@ -237,7 +237,7 @@ describe.skipIf(process.platform === 'win32')('RustPtyHostClient live bridge', (
   })
 
   it('spawns fast-exit and interactive PTYs with exact output, UTF-8, resize, and exit codes', async () => {
-    delete process.env.ORCA_USE_RUST_PTY_HOST
+    delete process.env.WHALE_USE_RUST_PTY_HOST
     const bin = await resolveRustPtyHostBinary()
     if (!bin) {
       // Native Rust binary is built and tested by rust-native.yml; JS-only CI shards skip the live bridge check.
@@ -252,14 +252,14 @@ describe.skipIf(process.platform === 'win32')('RustPtyHostClient live bridge', (
     if (!client) {
       return
     }
-    // Setting ORCA_USE_RUST_PTY_HOST=0 stops routing new terminals to the live shared client without tearing it down.
-    process.env.ORCA_USE_RUST_PTY_HOST = '0'
+    // Setting WHALE_USE_RUST_PTY_HOST=0 stops routing new terminals to the live shared client without tearing it down.
+    process.env.WHALE_USE_RUST_PTY_HOST = '0'
     expect(await getSharedRustPtyHostClient()).toBeNull()
     expect(getLastRustPtyHostLaunchStatus()).toMatchObject({
       outcome: 'fallback_node',
       reason: 'disabled_env'
     })
-    delete process.env.ORCA_USE_RUST_PTY_HOST
+    delete process.env.WHALE_USE_RUST_PTY_HOST
 
     // Fast-exit command verifies early-event buffering never drops immediate exit frames.
     const fast = await client.spawnPty('/bin/sh', ['-c', 'printf "FAST_UTF8_🐳"; exit 3'], {
@@ -347,7 +347,7 @@ describe.skipIf(process.platform === 'win32')('RustPtyHostClient live bridge', (
   })
 
   it('round-trips session meta and getReplayBuffer over a detached host', async () => {
-    delete process.env.ORCA_USE_RUST_PTY_HOST
+    delete process.env.WHALE_USE_RUST_PTY_HOST
     const bin = await resolveRustPtyHostBinary()
     if (!bin) {
       return
@@ -405,7 +405,7 @@ describe.skipIf(process.platform === 'win32')('RustPtyHostClient live bridge', (
   })
 
   it('recovers immediately after a single startup timeout without 60s lockout, but caches after two consecutive timeouts or any hard spawn error', async () => {
-    delete process.env.ORCA_USE_RUST_PTY_HOST
+    delete process.env.WHALE_USE_RUST_PTY_HOST
     const bin = await resolveRustPtyHostBinary()
     if (!bin) {
       return
@@ -424,7 +424,7 @@ describe.skipIf(process.platform === 'win32')('RustPtyHostClient live bridge', (
     try {
       // 1) Single transient startup timeout across all candidates: falls back once with
       //    startup_timeout/rpc_timeout, does NOT enter disabled_after_failure, and succeeds immediately after.
-      injectedPingError = new Error('orca-terminal-host request 1 timed out')
+      injectedPingError = new Error('whale-terminal-host request 1 timed out')
       expect(await getSharedRustPtyHostClient()).toBeNull()
       expect(getLastRustPtyHostLaunchStatus()).toMatchObject({
         outcome: 'fallback_node',
@@ -442,7 +442,7 @@ describe.skipIf(process.platform === 'win32')('RustPtyHostClient live bridge', (
       // Close the recovered client directly (WITHOUT shutdownSharedRustPtyHostClient) so we prove
       // the successful launch itself reset consecutiveTimeoutFailures before the next single timeout.
       await recovered!.shutdown()
-      injectedPingError = new Error('orca-terminal-host request 1 timed out')
+      injectedPingError = new Error('whale-terminal-host request 1 timed out')
       expect(await getSharedRustPtyHostClient()).toBeNull()
       expect(getLastRustPtyHostLaunchStatus()).toMatchObject({
         outcome: 'fallback_node',
@@ -462,7 +462,7 @@ describe.skipIf(process.platform === 'win32')('RustPtyHostClient live bridge', (
       await shutdownSharedRustPtyHostClient()
 
       // 3) Hard binary error (non-timeout) trips disabled_after_failure immediately on the first failure.
-      injectedPingError = new Error('orca-terminal-host exited (code=1)')
+      injectedPingError = new Error('whale-terminal-host exited (code=1)')
       expect(await getSharedRustPtyHostClient()).toBeNull()
       expect(getLastRustPtyHostLaunchStatus()).toMatchObject({
         outcome: 'fallback_node',

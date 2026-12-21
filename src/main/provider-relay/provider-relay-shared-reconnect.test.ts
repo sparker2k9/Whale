@@ -328,7 +328,7 @@ async function spawnSharedRelay(
       args: ['app-server'],
       cwd: dir,
       env: {},
-      ownerExecutable: '/usr/local/bin/orca-provider-exec'
+      ownerExecutable: '/usr/local/bin/whale-provider-exec'
     },
     poolKey,
     undefined,
@@ -358,7 +358,7 @@ describe('shared Codex relay reconnect and ownership invariants', () => {
     const poolKey = `codex-pool:key:${sessionId}`
     chatKeys.push(sessionId, poolKey)
     const { dir, host, client, failNextDetachOnce } = await createSharedRelayHarness(
-      'orca-relay-shared-detach-'
+      'whale-relay-shared-detach-'
     )
     const relayId = await spawnSharedRelay(host, dir, poolKey)
     const record = relayedRecord(sessionId, relayId, 'tok-shared-detach')
@@ -459,7 +459,7 @@ describe('shared Codex relay reconnect and ownership invariants', () => {
     const poolKey = `codex-pool:key:${sessionId}`
     chatKeys.push(sessionId, poolKey)
     const { dir, host, failNextAttachOnce, onBeforeNextAttach } = await createSharedRelayHarness(
-      'orca-relay-shared-exit-race-',
+      'whale-relay-shared-exit-race-',
       [
         // Case 1: relay closes cleanly and disappears right before relayAttach -> 'Relay not found'.
         { root: 'exited', tree: 'exited' },
@@ -554,7 +554,7 @@ describe('shared Codex relay reconnect and ownership invariants', () => {
     const sessionId = `chat-codex-dedicated-detach-${Date.now()}`
     chatKeys.push(sessionId)
     const { dir, host, client, failNextDetachOnce } = await createSharedRelayHarness(
-      'orca-relay-dedicated-detach-'
+      'whale-relay-dedicated-detach-'
     )
     const spawned = await host.spawn(
       {
@@ -562,7 +562,7 @@ describe('shared Codex relay reconnect and ownership invariants', () => {
         args: ['app-server'],
         cwd: dir,
         env: {},
-        ownerExecutable: '/usr/local/bin/orca-provider-exec'
+        ownerExecutable: '/usr/local/bin/whale-provider-exec'
       },
       sessionId,
       undefined,
@@ -619,7 +619,7 @@ describe('shared Codex relay reconnect and ownership invariants', () => {
   it('scopes relay lookup invalidation so unrelated exits neither drop healthy lookups nor churn older-daemon caches', async () => {
     const legacyInstance = `legacy-scoped-${Date.now()}`
     const { dir, host, client, relayListCalls } = await createSharedRelayHarness(
-      'orca-relay-scoped-invalidation-',
+      'whale-relay-scoped-invalidation-',
       undefined,
       {
         instance: legacyInstance,
@@ -641,7 +641,7 @@ describe('shared Codex relay reconnect and ownership invariants', () => {
           args: ['app-server'],
           cwd: dir,
           env: {},
-          ownerExecutable: '/usr/local/bin/orca-provider-exec'
+          ownerExecutable: '/usr/local/bin/whale-provider-exec'
         },
         chatKey,
         undefined,
@@ -675,7 +675,7 @@ describe('shared Codex relay reconnect and ownership invariants', () => {
     const fullInstance = 'full-listing-invalidation-57881'
     let fullRelayA = ''
     const fullHarness = await createSharedRelayHarness(
-      'orca-relay-full-listing-handback-',
+      'whale-relay-full-listing-handback-',
       undefined,
       {
         instance: fullInstance,
@@ -692,7 +692,7 @@ describe('shared Codex relay reconnect and ownership invariants', () => {
         args: ['app-server'],
         cwd: fullHarness.dir,
         env: {},
-        ownerExecutable: '/usr/local/bin/orca-provider-exec'
+        ownerExecutable: '/usr/local/bin/whale-provider-exec'
       },
       'chat-full-grant-57881',
       undefined,

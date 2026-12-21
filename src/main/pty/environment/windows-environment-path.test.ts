@@ -3,12 +3,12 @@ import { readPersistedWindowsPathSegmentsAsync } from './windows-environment-pat
 
 const { runProcess } = vi.hoisted(() => ({ runProcess: vi.fn() }))
 
-vi.mock('@orca/process-host', () => ({ runProcess }))
+vi.mock('@whale/process-host', () => ({ runProcess }))
 // Server slots and the relay ship without the registry addon, so PATH comes from reg.exe.
 vi.mock('./windows-path-registry-reader', () => ({ readWindowsPathRegistry: () => null }))
 vi.mock('../../windows/windows-native-registry', () => ({
   loadWindowsNativeRegistry: () => {
-    throw new Error("Cannot find module '@orca/windows-registry'")
+    throw new Error("Cannot find module '@whale/windows-registry'")
   }
 }))
 

@@ -113,7 +113,7 @@ export class PluginPanelBridge {
     const events = this.subscriptions.get(panelId) ?? new Set<PluginEventName>()
     events.add(event)
     this.subscriptions.set(panelId, events)
-    // Why: a panel that subscribes after the last change (or before Orca focused a workspace)
+    // Why: a panel that subscribes after the last change (or before Whale focused a workspace)
     // would otherwise show nothing until the next one.
     if (event === 'workspace.changed') {
       const owed = this.replays.get(panelId) ?? new Set<PluginEventName>()
@@ -193,7 +193,7 @@ export class PluginPanelBridge {
     return json.data
   }
 
-  /** `orca.panels.post`: dropped (and logged) past the plugin's size and rate budget. */
+  /** `whale.panels.post`: dropped (and logged) past the plugin's size and rate budget. */
   onWorkerPost(pluginKey: string, post: PluginWorkerPanelPost): void {
     const budget = this.postBudget(pluginKey)
     const size = measureStructuredCloneMessage(post.payload ?? null, PLUGIN_PANEL_POST_MAX_BYTES)
@@ -203,7 +203,7 @@ export class PluginPanelBridge {
         refusal === 'rate_limited'
           ? 'too many posts'
           : `payload ${panelRefusalReason(size.refusal) ?? `over ${PLUGIN_PANEL_POST_MAX_BYTES / 1024} KiB`}`
-      this.deps.log(pluginKey)(`orca.panels.post("${post.event}") dropped: ${reason}`)
+      this.deps.log(pluginKey)(`whale.panels.post("${post.event}") dropped: ${reason}`)
       return
     }
     const push: PluginPanelPush = {

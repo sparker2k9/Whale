@@ -1,4 +1,4 @@
-import type { runProcess } from '@orca/process-host'
+import type { runProcess } from '@whale/process-host'
 import { vi, type Mock } from 'vitest'
 import { AgyAccountSelection } from '../../antigravity/agy-account-selection'
 import * as accountHost from '../../antigravity/native-account-host'

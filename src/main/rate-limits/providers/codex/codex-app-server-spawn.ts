@@ -5,7 +5,7 @@ import {
   buildWslExecArgs,
   buildWslLoginShellCommand
 } from '../../../../shared/shell/wsl/wsl-login-shell-command'
-import { windowsSystem32Binary } from '@orca/process-host/windows-system-binary'
+import { windowsSystem32Binary } from '@whale/process-host/windows-system-binary'
 import { readCodexStateDbBackfillPendingStateOffMain } from '../../../codex/history/index/codex-state-db-off-main'
 import {
   hasCodexStateDbBackfillRecoveryGivenUp,
@@ -201,7 +201,7 @@ export async function readCodexUsageDuringStateDbBackfill(
   }
   return codexUnavailable(
     hasCodexStateDbBackfillRecoveryGivenUp(home)
-      ? `Codex could not rebuild its session index in ${home}; restart Orca to retry (a codex wrapper that sets CODEX_HOME can cause this)`
+      ? `Codex could not rebuild its session index in ${home}; restart Whale to retry (a codex wrapper that sets CODEX_HOME can cause this)`
       : 'Codex is rebuilding its session index; usage will refresh when recovery finishes',
     'error'
   )

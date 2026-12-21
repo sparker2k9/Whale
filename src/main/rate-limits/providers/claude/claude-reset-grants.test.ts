@@ -77,7 +77,7 @@ beforeEach(() => {
   cliVersionHook.value = '2.1.337'
   cliVersionHook.override = null
   clearClaudeResetGrantBackoffForTests()
-  tempDir = mkdtempSync(join(tmpdir(), 'orca-claude-reset-'))
+  tempDir = mkdtempSync(join(tmpdir(), 'whale-claude-reset-'))
 })
 
 afterEach(() => {

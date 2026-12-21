@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { afterEach, expect, it, vi } from 'vitest'
 import { installFakeAppEnvironment } from '../../../../config/scripts/test-runtime/environment/vitest-host-ports-setup'
 import type { CodexManagedAccount } from '../../../shared/agent-accounts/managed-account-types'
-import { getDefaultSettings } from '../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../shared/whale-profiles/constants'
 import { installClaudeProfileRouter } from '../../claude-accounts/profiles/routing/claude-profile-installed-router'
 import { ClaudeProfileRouter } from '../../claude-accounts/profiles/routing/claude-profile-router'
 import { claudeStateFile } from '../../claude-accounts/sign-in/claude-account-folder'
@@ -147,7 +147,7 @@ function makeCut(homePath: string, turnItemId: string, now: number): AutomaticAc
 }
 
 it('picks an unread Codex candidate in order without switch-time probes or retries', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'orca-switch-dead-login-'))
+  const root = mkdtempSync(join(tmpdir(), 'whale-switch-dead-login-'))
   try {
     let { settings, transcriptPath } = makeCodexFixture(root, ['first', 'unread', 'third'])
     const home = {
@@ -267,7 +267,7 @@ it('picks an unread Codex candidate in order without switch-time probes or retri
 })
 
 it('does not cache a Claude stale-token check reading so a later switch within 30 min still picks that idle account', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'orca-switch-claude-stale-'))
+  const root = mkdtempSync(join(tmpdir(), 'whale-switch-claude-stale-'))
   try {
     const ids = ['first', 'idle']
     let settings = {
@@ -393,7 +393,7 @@ it('does not cache a Claude stale-token check reading so a later switch within 3
 })
 
 it('hops onward on a signed-out continue (A->B->C), stops with :stop when C fails, and respects manual floor', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'orca-onward-switch-'))
+  const root = mkdtempSync(join(tmpdir(), 'whale-onward-switch-'))
   try {
     const fixture = makeCodexFixture(root, ['a', 'b', 'c'])
     let settings = fixture.settings
@@ -536,7 +536,7 @@ it('hops onward on a signed-out continue (A->B->C), stops with :stop when C fail
 })
 
 it('ban-safety proof: zero switch-driven HTTP, CLI shim, or credential writes; manual pick & late rollback', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'orca-auto-switch-ban-safety-'))
+  const root = mkdtempSync(join(tmpdir(), 'whale-auto-switch-ban-safety-'))
   const shimBin = join(root, 'bin')
   const shimLog = join(root, 'cli-invocations.log')
   mkdirSync(shimBin, { recursive: true })
@@ -656,7 +656,7 @@ it('ban-safety proof: zero switch-driven HTTP, CLI shim, or credential writes; m
 it.each(['personal', null])(
   'rearms an existing Codex stop on %s and continues the same thread on Team',
   async (source) => {
-    const root = mkdtempSync(join(tmpdir(), 'orca-codex-rearm-'))
+    const root = mkdtempSync(join(tmpdir(), 'whale-codex-rearm-'))
     try {
       const systemHome = source ? undefined : join(root, '.codex')
       const { settings, accounts, transcriptPath } = makeCodexFixture(
@@ -748,7 +748,7 @@ it.each(['personal', null])(
         const { journal } = await host.conversation(SESSION)
         const thread = record().providerHandleChain.at(-1)!.handle.nativeId
         const turnItemId = agentJournalItemKey({
-          provider: 'orca',
+          provider: 'whale',
           clientMessageId: 'usage-limited'
         })
         await appendUsageLimitedTurn(journal, {

@@ -544,7 +544,7 @@ it('recovers a focused Claude stale-token failure on backoff and pauses timers w
 })
 
 it('immediately retries unavailable Codex when its host auth.json appears before MIN_REFETCH_MS', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-codex-cred-watch-'))
+  const dir = mkdtempSync(join(tmpdir(), 'whale-codex-cred-watch-'))
   const service = new RateLimitService()
   const codex = vi.mocked(fetchCodexRateLimits)
   service.setCodexHomePathResolver(() => ({ kind: 'ready', codexHomePath: dir }))
@@ -601,7 +601,7 @@ it('preserves Kimi usage past 30m during delegated-refresh-required and recovers
       session: null,
       weekly: null,
       updatedAt: Date.now(),
-      error: 'Kimi session expired — run kimi on the computer running Orca, then retry usage.',
+      error: 'Kimi session expired — run kimi on the computer running Whale, then retry usage.',
       status: 'error',
       usageMetadata: { failureKind: 'delegated-refresh-required', source: 'oauth' }
     }))

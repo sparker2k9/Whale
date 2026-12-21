@@ -21,7 +21,7 @@ import { mapCopilotUserToRateLimits } from './copilot-usage-mapping'
 const tempDirs: string[] = []
 
 function makeTempDir(): string {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-copilot-usage-'))
+  const dir = mkdtempSync(join(tmpdir(), 'whale-copilot-usage-'))
   tempDirs.push(dir)
   return dir
 }

@@ -63,7 +63,7 @@ describe.skipIf(process.platform !== 'darwin' && process.platform !== 'linux')(
 
     it('stops a tool that left the CLI session, and nothing it cannot prove is the chat’s', async () => {
       dir = await mkdtemp(join(tmpdir(), 'provider-exec-tree-'))
-      const binary = join(dir, 'orca-provider-exec')
+      const binary = join(dir, 'whale-provider-exec')
       execFileSync(process.platform === 'darwin' ? 'clang' : 'cc', [
         '-std=c11',
         '-O2',
@@ -73,7 +73,7 @@ describe.skipIf(process.platform !== 'darwin' && process.platform !== 'linux')(
       ])
       // The tool shell takes its own session and exits, orphaning a tagged tool, an untagged one,
       // and a tagged one standing in for an app `open -a` started as a LaunchServices job.
-      const tool = `echo $$ > ${dir}/s; '${process.execPath}' -e 'setTimeout(() => {}, 30000)' & echo $! > ${dir}/a; env -u ORCA_PROVIDER_TREE sleep 30 & echo $! > ${dir}/b; XPC_SERVICE_NAME=application.com.test.fake.123 '${process.execPath}' -e 'setTimeout(() => {}, 30000)' & echo $! > ${dir}/c`
+      const tool = `echo $$ > ${dir}/s; '${process.execPath}' -e 'setTimeout(() => {}, 30000)' & echo $! > ${dir}/a; env -u WHALE_PROVIDER_TREE sleep 30 & echo $! > ${dir}/b; XPC_SERVICE_NAME=application.com.test.fake.123 '${process.execPath}' -e 'setTimeout(() => {}, 30000)' & echo $! > ${dir}/c`
       const cli = `require('child_process').spawn('/bin/sh', ['-c', ${JSON.stringify(tool)}], { detached: true, stdio: 'ignore' }).unref(); setTimeout(() => {}, 30000)`
       exec = spawn(
         binary,
@@ -89,11 +89,11 @@ describe.skipIf(process.platform !== 'darwin' && process.platform !== 'linux')(
           cli
         ],
         {
-          // Orca opened from the Dock runs as an app job; its own tools must still be reaped.
+          // Whale opened from the Dock runs as an app job; its own tools must still be reaped.
           env: {
             ...process.env,
             ELECTRON_RUN_AS_NODE: '1',
-            XPC_SERVICE_NAME: 'application.com.stablyai.orca.111.222'
+            XPC_SERVICE_NAME: 'application.com.sparker2k9.whale.111.222'
           },
           stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe', 'pipe', 'pipe', 'pipe']
         }
@@ -130,7 +130,7 @@ describe.skipIf(process.platform !== 'darwin' && process.platform !== 'linux')(
       'closes inherited descriptors above fd 7 in subreaper, watcher, and CLI leader on Linux',
       async () => {
         dir = await mkdtemp(join(tmpdir(), 'provider-exec-fds-'))
-        const binary = join(dir, 'orca-provider-exec')
+        const binary = join(dir, 'whale-provider-exec')
         execFileSync('cc', ['-std=c11', '-O2', SOURCE, '-o', binary])
         const leakedPath = join(dir, 'profile-lock.db')
         writeFileSync(leakedPath, 'lock')

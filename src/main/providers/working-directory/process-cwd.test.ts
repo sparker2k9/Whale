@@ -22,9 +22,9 @@ afterEach(() => {
 })
 
 it.runIf(process.platform === 'darwin')(
-  'reads a non-ASCII cwd through lsof when Orca has no UTF-8 locale, as when started from the Dock',
+  'reads a non-ASCII cwd through lsof when Whale has no UTF-8 locale, as when started from the Dock',
   async () => {
-    root = realpathSync(mkdtempSync(join(tmpdir(), 'orca-process-cwd-')))
+    root = realpathSync(mkdtempSync(join(tmpdir(), 'whale-process-cwd-')))
     const cwd = join(root, '작업 폴더')
     mkdirSync(cwd)
     for (const name of ['LANG', 'LC_ALL', 'LC_CTYPE']) {

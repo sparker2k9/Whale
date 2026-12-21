@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { getBashShellReadyRcfileContent } from './local-pty-shell-ready-bash-rcfile'
 
-const MARKER = '\x1b]777;orca-shell-ready\x07'
+const MARKER = '\x1b]777;whale-shell-ready\x07'
 const BASHES = ['bash', '/bin/bash'].filter(
   (bash) => process.platform !== 'win32' && spawnSync(bash, ['--version']).status === 0
 )
@@ -21,7 +21,7 @@ describe.skipIf(BASHES.length === 0).each(BASH_CASES)('bash wrapper ready marker
   let home: string
 
   beforeEach(() => {
-    home = mkdtempSync(join(tmpdir(), 'orca-bash-ready-'))
+    home = mkdtempSync(join(tmpdir(), 'whale-bash-ready-'))
   })
 
   afterEach(() => {
@@ -42,7 +42,7 @@ describe.skipIf(BASHES.length === 0).each(BASH_CASES)('bash wrapper ready marker
       PATH: process.env.PATH ?? '/usr/bin:/bin',
       HOME: home,
       TERM: 'xterm',
-      ORCA_SHELL_FEATURES: 'ready',
+      WHALE_SHELL_FEATURES: 'ready',
       ...extraEnv
     }
     const result = spawnSync(bash, ['--noprofile', '--rcfile', rcfile, '-i'], {
@@ -180,7 +180,7 @@ describe.skipIf(BASHES.length === 0).each(BASH_CASES)('bash wrapper ready marker
     const output = run(`${profile}\n`, 'exit 0\n', { WSL_DISTRO_NAME: 'Ubuntu' })
     expect(output).toContain('ALIASES-SOURCED')
     expect(output).toMatch(/CD-INTO:.*\/made/)
-    expect(output).not.toContain('__orca_exec_ready_guard')
+    expect(output).not.toContain('__whale_exec_ready_guard')
     expect(markerCount(output)).toBe(1)
   })
 
@@ -200,7 +200,7 @@ describe.skipIf(BASHES.length === 0).each(BASH_CASES)('bash wrapper ready marker
       (rc) => rc.replaceAll('/etc/profile', join(home, 'etc-profile'))
     )
     expect(output).toContain('PROFILE-FT-OFF')
-    expect(output).not.toContain('__orca_exec_ready_guard')
+    expect(output).not.toContain('__whale_exec_ready_guard')
     expect(markerCount(output)).toBe(1)
   })
 

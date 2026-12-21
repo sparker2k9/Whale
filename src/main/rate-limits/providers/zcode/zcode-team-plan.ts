@@ -32,7 +32,7 @@ const TEAM_SCOPE_CACHE_TTL_MS = 30 * 60 * 1000
 const TEAM_DISCOVERY_NEGATIVE_TTL_MS = 15 * 60 * 1000
 export const MAX_TEAM_PROBES_PER_REFRESH = 3
 const TEAM_PROJECT_TYPE = 2
-// Matches BigModel's Chinese "不存在 coding plan" error using ASCII escapes for the orcad bundle check.
+// Matches BigModel's Chinese "不存在 coding plan" error using ASCII escapes for the whaled bundle check.
 const MISSING_PERSONAL_PLAN_PATTERN = /\u4e0d\u5b58\u5728\s*coding\s*plan|no\s+coding\s+plan/i
 
 type TeamDiscoveryProgress = {

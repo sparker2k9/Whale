@@ -1,6 +1,6 @@
 import { powerMonitor } from 'electron'
 import { createRequire } from 'node:module'
-import type * as WindowsPower from '@orca/windows-power'
+import type * as WindowsPower from '@whale/windows-power'
 import { holdPowerSaveBlocker } from './power-save-blocker-hold'
 import { onSystemResume } from './system-power-lifecycle'
 
@@ -39,7 +39,7 @@ export function holdWindowsAwake(
   const includeDisplay =
     !options.omitDisplay && (options.keepScreenOn === true || modernStandby !== false)
   try {
-    // System survives a dark, locked or disconnected screen; execution keeps Orca running in standby.
+    // System survives a dark, locked or disconnected screen; execution keeps Whale running in standby.
     let types = native.POWER_REQUEST_SYSTEM | native.POWER_REQUEST_EXECUTION
     // Modern Standby starts at display-off and on battery ends the other requests 5 min past the sleep timeout; unknown hardware counts as Modern Standby.
     if (includeDisplay) {
@@ -89,13 +89,13 @@ function probeWindowsPower(
   }
 }
 
-/** Whether staying awake holds the screen on here anyway: Modern Standby, or hardware Orca can't read. */
+/** Whether staying awake holds the screen on here anyway: Modern Standby, or hardware Whale can't read. */
 export function windowsNeedsScreenOn(): boolean {
   return probeWindowsPower(console) ? !traditionalSleep : confirmedModernStandby
 }
 
 function loadWindowsPowerAddon(): WindowsPowerAddon {
-  return requireFromMain('@orca/windows-power')
+  return requireFromMain('@whale/windows-power')
 }
 
 /** Electron holds only one request type, so only confirmed Modern Standby falls back to display sleep; unknown or missing-addon hosts keep app suspension for disconnected RDP (#63214). */
@@ -180,7 +180,7 @@ function onAcPower(listener: () => void): () => void {
   }
 }
 
-const KEEP_AWAKE_REASON = 'Orca is keeping this computer awake'
+const KEEP_AWAKE_REASON = 'Whale is keeping this computer awake'
 const RETRY_MS = 30_000
 // Consecutive refusals double the retry delay up to this many base delays.
 const MAX_RETRY_BACKOFF_FACTOR = 16

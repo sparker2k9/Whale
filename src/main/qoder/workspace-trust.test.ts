@@ -8,7 +8,7 @@ import { markQoderWorkspaceTrusted } from './workspace-trust'
 const tempDirs: string[] = []
 
 function makeLayout(): { root: string; home: string; workspace: string } {
-  const root = realpathSync.native(mkdtempSync(join(tmpdir(), 'orca-qoder-trust-')))
+  const root = realpathSync.native(mkdtempSync(join(tmpdir(), 'whale-qoder-trust-')))
   tempDirs.push(root)
   const home = join(root, 'home')
   const workspace = join(root, 'workspace')
@@ -34,7 +34,7 @@ describe('markQoderWorkspaceTrusted', () => {
     const cliHome = join(root, 'cli-home')
 
     markQoderWorkspaceTrusted(workspace, { QODERCN_CLI_HOME: cliHome }, home, '.qoder-cn')
-    // Qoder resolves a relative or `~` value against its cwd, so Orca keeps the default root.
+    // Qoder resolves a relative or `~` value against its cwd, so Whale keeps the default root.
     markQoderWorkspaceTrusted(workspace, { QODER_CONFIG_DIR: '~/alt' }, home, '.qoder')
 
     expect(trustedDirectories(join(cliHome, '.qoder-cn'))).toEqual([workspace])

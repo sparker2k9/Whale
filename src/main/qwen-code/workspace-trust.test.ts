@@ -33,12 +33,12 @@ function readSettings(path: string): unknown {
 
 describe('markQwenWorkspaceTrusted', () => {
   it('writes the workspace into QWEN_CONFIG_DIR, then QWEN_CLI_HOME, ahead of QWEN_HOME', () => {
-    const home = makeTempDir('orca-qwen-trust-home-')
-    const workspace = makeTempDir('orca-qwen-trust-ws-')
+    const home = makeTempDir('whale-qwen-trust-home-')
+    const workspace = makeTempDir('whale-qwen-trust-ws-')
     const canonical = realpathSync.native(workspace)
-    const qwenHome = join(makeTempDir('orca-qwen-trust-account-'), 'account')
-    const configDir = join(makeTempDir('orca-qwen-trust-config-'), 'cfg')
-    const cliHome = join(makeTempDir('orca-qwen-trust-cli-'), 'cli')
+    const qwenHome = join(makeTempDir('whale-qwen-trust-account-'), 'account')
+    const configDir = join(makeTempDir('whale-qwen-trust-config-'), 'cfg')
+    const cliHome = join(makeTempDir('whale-qwen-trust-cli-'), 'cli')
 
     markQwenWorkspaceTrusted(
       workspace,
@@ -59,9 +59,9 @@ describe('markQwenWorkspaceTrusted', () => {
   })
 
   it('writes the workspace into QWEN_HOME when it is the only override', () => {
-    const home = makeTempDir('orca-qwen-trust-home-')
-    const workspace = makeTempDir('orca-qwen-trust-ws-')
-    const qwenHome = join(makeTempDir('orca-qwen-trust-account-'), 'account')
+    const home = makeTempDir('whale-qwen-trust-home-')
+    const workspace = makeTempDir('whale-qwen-trust-ws-')
+    const qwenHome = join(makeTempDir('whale-qwen-trust-account-'), 'account')
 
     markQwenWorkspaceTrusted(workspace, { QWEN_HOME: qwenHome }, home)
 
@@ -72,8 +72,8 @@ describe('markQwenWorkspaceTrusted', () => {
   })
 
   it('falls back to ~/.qwen when QWEN_HOME is relative', () => {
-    const home = makeTempDir('orca-qwen-trust-fallback-home-')
-    const workspace = makeTempDir('orca-qwen-trust-fallback-ws-')
+    const home = makeTempDir('whale-qwen-trust-fallback-home-')
+    const workspace = makeTempDir('whale-qwen-trust-fallback-ws-')
 
     markQwenWorkspaceTrusted(workspace, { QWEN_HOME: 'relative-qwen' }, home)
 
@@ -83,8 +83,8 @@ describe('markQwenWorkspaceTrusted', () => {
   })
 
   it('keeps a UTF-8 BOM and minified single-line layout when appending a trusted directory', () => {
-    const home = makeTempDir('orca-qwen-trust-bom-home-')
-    const workspace = makeTempDir('orca-qwen-trust-bom-ws-')
+    const home = makeTempDir('whale-qwen-trust-bom-home-')
+    const workspace = makeTempDir('whale-qwen-trust-bom-ws-')
     const configDir = join(home, '.qwen')
     const settingsPath = join(configDir, 'settings.json')
     mkdirSync(configDir, { recursive: true })

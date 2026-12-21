@@ -210,7 +210,7 @@ function runCodexAppServerRequest(
     child.on('close', onClose)
 
     try {
-      initId = sendRpc('initialize', { clientInfo: { name: 'orca', version: '1.0.0' } })
+      initId = sendRpc('initialize', { clientInfo: { name: 'whale', version: '1.0.0' } })
     } catch (error) {
       onStdinError(error instanceof Error ? error : new Error(String(error)))
     }

@@ -25,7 +25,7 @@ function requestedTypes(
         if (fail?.(types)) {
           throw new Error('refused')
         }
-        return { __brand: 'OrcaPowerRequest' }
+        return { __brand: 'WhalePowerRequest' }
       },
       releasePowerRequest: () => {}
     })
@@ -121,7 +121,7 @@ describe('holdWindowsAwake', () => {
         POWER_REQUEST_DISPLAY: DISPLAY,
         POWER_REQUEST_EXECUTION: EXECUTION,
         isModernStandbyCapable: () => true,
-        acquirePowerRequest: () => ({ __brand: 'OrcaPowerRequest' }),
+        acquirePowerRequest: () => ({ __brand: 'WhalePowerRequest' }),
         releasePowerRequest: () => {}
       })
     })

@@ -239,7 +239,7 @@ describe('Cross-provider launch proof and immutable root-turn attribution invari
   let db: Database
 
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), 'orca-launch-attr-'))
+    dir = mkdtempSync(join(tmpdir(), 'whale-launch-attr-'))
     db = new Database(join(dir, 'journal.db'))
     migrateJournalDomainSchema(db)
     ensureAgentSessionAttachmentClaimTables(db)

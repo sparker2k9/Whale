@@ -36,19 +36,19 @@ function buildPidRelayScript(
   exitCodeFilePath: string
 ): string {
   const decode =
-    'function Read-OrcaValue([string]$Value) { [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($Value)) }'
-  const encodedArgs = args.map((arg) => `(Read-OrcaValue '${encodeUtf8(arg)}')`).join(',')
+    'function Read-WhaleValue([string]$Value) { [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($Value)) }'
+  const encodedArgs = args.map((arg) => `(Read-WhaleValue '${encodeUtf8(arg)}')`).join(',')
   return [
     decode,
-    `$Command = Read-OrcaValue '${encodeUtf8(command)}'`,
+    `$Command = Read-WhaleValue '${encodeUtf8(command)}'`,
     `$Arguments = @(${encodedArgs})`,
-    `[IO.File]::WriteAllText((Read-OrcaValue '${encodeUtf8(pidFilePath)}'), [string]$PID)`,
+    `[IO.File]::WriteAllText((Read-WhaleValue '${encodeUtf8(pidFilePath)}'), [string]$PID)`,
     '& $Command @Arguments',
     // Only a waited native program sets $LASTEXITCODE. A missing command leaves it unset, and so does
     // an extensionless shim handed to ShellExecute, where $? is still true: neither is a success.
-    '$OrcaExitCode = if ($null -eq $LASTEXITCODE) { 1 } else { $LASTEXITCODE }',
-    `[IO.File]::WriteAllText((Read-OrcaValue '${encodeUtf8(exitCodeFilePath)}'), [string]$OrcaExitCode)`,
-    'exit $OrcaExitCode'
+    '$WhaleExitCode = if ($null -eq $LASTEXITCODE) { 1 } else { $LASTEXITCODE }',
+    `[IO.File]::WriteAllText((Read-WhaleValue '${encodeUtf8(exitCodeFilePath)}'), [string]$WhaleExitCode)`,
+    'exit $WhaleExitCode'
   ].join('; ')
 }
 
@@ -99,8 +99,8 @@ export function buildWindowsHostInteractiveLoginSpawn(
 ): WindowsHostInteractiveLoginSpawn {
   const { spawnCmd, spawnArgs } = getSpawnArgsForWindows(command, args)
   const relayId = randomUUID()
-  const pidFilePath = join(tmpdir(), `orca-interactive-login-${relayId}.pid`)
-  const exitCodeFilePath = join(tmpdir(), `orca-interactive-login-${relayId}.exit`)
+  const pidFilePath = join(tmpdir(), `whale-interactive-login-${relayId}.pid`)
+  const exitCodeFilePath = join(tmpdir(), `whale-interactive-login-${relayId}.exit`)
   const powershell = getSystem32ExePath('WindowsPowerShell\\v1.0\\powershell.exe')
   const script = buildPidRelayScript(spawnCmd, spawnArgs, pidFilePath, exitCodeFilePath)
   // EncodedCommand needs no execution-policy override, so omit noisy no-op Bypass. Keep base64: start reparses via cmd, whose guard rejects the raw script’s metacharacters.

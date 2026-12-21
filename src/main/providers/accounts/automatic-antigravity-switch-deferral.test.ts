@@ -48,7 +48,7 @@ let root: string
 
 beforeEach(async () => {
   vi.stubEnv('SSH_CONNECTION', '192.0.2.10 54000 192.0.2.20 22')
-  root = await mkdtemp(join(tmpdir(), 'orca-agy-deferral-'))
+  root = await mkdtemp(join(tmpdir(), 'whale-agy-deferral-'))
   setAppEnvironment({
     getPath: () => root,
     getAppPath: () => root,

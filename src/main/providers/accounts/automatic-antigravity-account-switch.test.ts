@@ -1,6 +1,6 @@
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { renameSync } from 'node:fs'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
@@ -67,7 +67,7 @@ const createAgyHarness = (options?: Parameters<typeof createHarness>[1]) =>
 beforeEach(async () => {
   // Match the fixture's file-backed login on hosts with a keyring.
   vi.stubEnv('SSH_CONNECTION', '192.0.2.10 54000 192.0.2.20 22')
-  root = await mkdtemp(join(tmpdir(), 'orca-agy-automatic-'))
+  root = await mkdtemp(join(tmpdir(), 'whale-agy-automatic-'))
   setAppEnvironment({
     getPath: () => root,
     getAppPath: () => root,
@@ -90,7 +90,7 @@ it.runIf(exchangeSupported)(
   async () => {
     const path = join(root, 'token')
     const foreign = join(root, 'external')
-    const kept = join(`${path}.orca-swap`, 'token')
+    const kept = join(`${path}.whale-swap`, 'token')
     const backend = createAntigravityFileCredentialBackend(path)
     await writeFile(path, SOURCE, { mode: 0o600 })
     await writeFile(foreign, THIRD, { mode: 0o600 })

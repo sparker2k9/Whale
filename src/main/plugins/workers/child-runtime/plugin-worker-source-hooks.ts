@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { isPluginWorkerSourcePath } from '../../../../shared/plugins/frames/plugin-frame-source-modules'
 import { pluginModuleCandidatePaths } from '../../source-loading/plugin-module-candidate-paths'
 import { transformPluginSource } from '../../source-loading/plugin-source-sucrase-transform'
-import { isOrcaSpecifier, pluginWorkerOrcaImportMessage } from './plugin-worker-orca-import'
+import { isWhaleSpecifier, pluginWorkerWhaleImportMessage } from './plugin-worker-whale-import'
 
 // Plain-Node entry code: runs in the plugin host process, so no Electron imports.
 
@@ -60,8 +60,8 @@ export function createPluginWorkerSourceHooks(pluginRoot: string): PluginWorkerS
     try {
       return nextResolve(specifier, context)
     } catch (error) {
-      if (isOrcaSpecifier(specifier)) {
-        throw new Error(pluginWorkerOrcaImportMessage(specifier), { cause: error })
+      if (isWhaleSpecifier(specifier)) {
+        throw new Error(pluginWorkerWhaleImportMessage(specifier), { cause: error })
       }
       if (!isRelativeSpecifier(specifier) || !NOT_FOUND_CODES.has(errorCode(error))) {
         throw error
@@ -150,10 +150,10 @@ export function registerPluginWorkerSourceHooks(pluginRoot: string): void {
     return
   }
   bunApi.plugin({
-    name: 'orca-plugin-worker-source-hooks',
+    name: 'whale-plugin-worker-source-hooks',
     setup(build) {
-      build.onResolve({ filter: /^orca(\/|$)/ }, (args) => {
-        throw new Error(pluginWorkerOrcaImportMessage(args.path))
+      build.onResolve({ filter: /^whale(\/|$)/ }, (args) => {
+        throw new Error(pluginWorkerWhaleImportMessage(args.path))
       })
       build.onLoad({ filter: /\.tsx$/ }, (args) => {
         const error: NodeJS.ErrnoException = new Error(

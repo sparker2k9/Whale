@@ -1,7 +1,7 @@
 import { spawnWorkerThread } from '../../../worker-threads/worker-thread-spawn'
 import { PLUGIN_WORKER_SHUTDOWN_GRACE_MS } from '../../../../shared/plugins/workers/plugin-host-protocol'
 
-export const PLUGIN_WORKER_PARENT_WATCHDOG_ENV = 'ORCA_PLUGIN_WORKER_PARENT_WATCHDOG'
+export const PLUGIN_WORKER_PARENT_WATCHDOG_ENV = 'WHALE_PLUGIN_WORKER_PARENT_WATCHDOG'
 export const PLUGIN_WORKER_PARENT_WATCHDOG_FD = 4
 
 // Cushion past the runtime's deactivate grace so a responsive worker exits cleanly before SIGKILL.
@@ -38,7 +38,7 @@ export function startWindowsPluginWorkerParentWatchdog(
   const shutdownFlag = new Int32Array(shutdownStarted)
   // Watch a separate pipe so a blocked plugin cannot prevent the final kill.
   const watchdog = spawnWorkerThread(WATCH_PARENT, {
-    name: 'orca-plugin-worker-parent-watchdog',
+    name: 'whale-plugin-worker-parent-watchdog',
     eval: true,
     execArgv: [],
     resourceLimits: {

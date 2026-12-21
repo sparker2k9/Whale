@@ -22,7 +22,7 @@ export const CURSOR_SIGNED_OUT_MESSAGE =
 export const CURSOR_EXPIRED_MESSAGE =
   'Cursor sign-in expired — sign in with Cursor IDE or run `cursor-agent login` again'
 
-const CURSOR_SESSION_PARTITION = 'orca-cursor-rate-limit-fetch'
+const CURSOR_SESSION_PARTITION = 'whale-cursor-rate-limit-fetch'
 const API_TIMEOUT_MS = 10_000
 const CLEANUP_TIMEOUT_MS = 2_000
 

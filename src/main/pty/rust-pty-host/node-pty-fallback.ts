@@ -1,6 +1,6 @@
 import { chmod, stat } from 'node:fs/promises'
 import type * as pty from 'node-pty'
-import { usesNodePtySpawnHelper } from '../../orcad/native-runtime/node-pty-spawn-helper'
+import { usesNodePtySpawnHelper } from '../../whaled/native-runtime/node-pty-spawn-helper'
 import { getNodePtySpawnHelperCandidates } from '../../providers/local-pty/local-pty-executable-spawn'
 import { spawnWithSystemConptyFallback } from '../../windows/bundled-conpty-fallback'
 import { RustPtyHostClient, type RustPtySpawnOptions } from './rust-pty-host-client'
@@ -120,7 +120,7 @@ export function shouldRetryClaimHelloError(error: unknown): boolean {
     return false
   }
   if (
-    error.message.startsWith('Timed out connecting to detached orca-terminal-host') ||
+    error.message.startsWith('Timed out connecting to detached whale-terminal-host') ||
     error.message.includes('unauthorized') ||
     error.message.includes('host_shutting_down')
   ) {

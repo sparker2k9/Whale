@@ -15,7 +15,7 @@ const roots: string[] = []
 const frameKey = pluginFrameKey('samples.demo')
 
 async function installedPlugin(files: Record<string, string>) {
-  const root = await mkdtemp(join(tmpdir(), 'orca-plugin-frame-path-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-plugin-frame-path-'))
   roots.push(root)
   for (const [path, text] of Object.entries(files)) {
     await mkdir(join(root, path, '..'), { recursive: true })
@@ -31,7 +31,7 @@ async function installedPlugin(files: Record<string, string>) {
     publisher: 'samples',
     name: 'Demo',
     version: '1.0.0',
-    engines: { orca: '>=1.0.0' },
+    engines: { whale: '>=1.0.0' },
     pluginApi: 1,
     capabilities: []
   })

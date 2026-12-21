@@ -67,7 +67,7 @@ beforeEach(() => {
   httpFetch.mockReset()
 })
 
-it('reads WSL usage over HTTP with Orca headers without starting app-server', async () => {
+it('reads WSL usage over HTTP with Whale headers without starting app-server', async () => {
   const realPlatform = process.platform
   Object.defineProperty(process, 'platform', { value: 'win32' })
   try {
@@ -92,8 +92,8 @@ it('reads WSL usage over HTTP with Orca headers without starting app-server', as
     ])
     for (const [, request] of httpFetch.mock.calls) {
       const headers = new Headers(request.headers)
-      expect(headers.get('user-agent')).toBe('Orca')
-      expect(headers.get('originator')).toBe('orca')
+      expect(headers.get('user-agent')).toBe('Whale')
+      expect(headers.get('originator')).toBe('whale')
     }
   } finally {
     Object.defineProperty(process, 'platform', { value: realPlatform })
@@ -235,8 +235,8 @@ describe('Codex reset credit redemption via app-server first', () => {
       expect(actual).toBe('reset')
       expect(httpFetch).toHaveBeenCalledTimes(1)
       const headers = new Headers(httpFetch.mock.calls[0]?.[1]?.headers)
-      expect(headers.get('user-agent')).toBe('Orca')
-      expect(headers.get('originator')).toBe('orca')
+      expect(headers.get('user-agent')).toBe('Whale')
+      expect(headers.get('originator')).toBe('whale')
     }
   )
 

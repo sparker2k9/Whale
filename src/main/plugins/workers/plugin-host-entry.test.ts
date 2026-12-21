@@ -32,25 +32,25 @@ const RECORD_EXIT = `process.on('exit', (code) => writeFileSync(process.env.EXIT
 // Busy past the parent's death, so its next send races the IPC EOF the worker has not read yet.
 const SEND_AFTER_PARENT_DEATH_PLUGIN = `
 import { existsSync, writeFileSync } from 'node:fs'
-let orca
+let whale
 export default function activate(api) {
-  orca = api
+  whale = api
   ${RECORD_EXIT}
   setTimeout(() => {
     const deadline = Date.now() + 5000
     while (!existsSync(process.env.PARENT_KILLED) && Date.now() < deadline) {}
-    orca.log('parent is gone')
+    whale.log('parent is gone')
   })
 }
 export async function deactivate() {
-  orca.log('stopping child')
+  whale.log('stopping child')
   process.stdout.write('stopping child\\n')
   process.stderr.write('stopping child\\n')
   // Gives a write to a closed pipe time to raise its EPIPE before deactivate returns.
   await new Promise((r) => setTimeout(r, 50))
   let outcome = 'answered'
   try {
-    await orca.storage.get('state')
+    await whale.storage.get('state')
   } catch (error) {
     outcome = error.code
   }
@@ -62,9 +62,9 @@ export async function deactivate() {
 const IN_FLIGHT_CALL_PLUGIN = `
 import { writeFileSync } from 'node:fs'
 let pending
-export default function activate(orca) {
+export default function activate(whale) {
   ${RECORD_EXIT}
-  pending = orca.storage.get('state').then(() => 'answered', (error) => error.code)
+  pending = whale.storage.get('state').then(() => 'answered', (error) => error.code)
 }
 export async function deactivate() {
   writeFileSync(process.env.CLEANUP_MARKER, await pending)
@@ -122,7 +122,7 @@ describe('plugin host entry after its parent dies', () => {
   })
 
   async function startReadyWorker(pluginSource: string) {
-    dir = await mkdtemp(join(tmpdir(), 'orca-plugin-host-entry-'))
+    dir = await mkdtemp(join(tmpdir(), 'whale-plugin-host-entry-'))
     await writeFile(join(dir, 'index.mjs'), pluginSource)
     await writeFile(join(dir, 'parent.mjs'), PARENT_SOURCE)
     const markers = {

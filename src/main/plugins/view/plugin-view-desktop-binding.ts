@@ -1,7 +1,7 @@
 import { app, nativeImage, type BrowserWindow } from 'electron'
 import { posix, win32 } from 'node:path'
 import { relativePathInsideRoot } from '../../../shared/file-access/cross-platform-path'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { appWindowByKey, isAppWindowRendererCrashed } from '../../window/app-window-registry'
 import { safelyRevealWindow } from '../../window/activation/focus-existing-window'
 import { MAIN_WINDOW_KEY } from '../../../shared/window-ownership/window-claims'
@@ -23,7 +23,7 @@ export function bindPluginDesktopViews(
   serveMode: boolean,
   service: PluginService,
   getMainWindow: () => BrowserWindow | null,
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
 ): void {
   setPluginFrameGuestLogSink((pluginKey) => service.captureLog(pluginKey))
   if (serveMode) {
@@ -35,7 +35,7 @@ export function bindPluginDesktopViews(
   function contents(key: string = MAIN_WINDOW_KEY, reveal = false) {
     const entry = appWindowByKey(key)
     if (!entry || entry.trust !== 'full' || isAppWindowRendererCrashed(entry)) {
-      throw new Error('Orca cannot reach the owning window.')
+      throw new Error('Whale cannot reach the owning window.')
     }
     if (reveal && key !== MAIN_WINDOW_KEY) {
       safelyRevealWindow(entry.window)
@@ -55,7 +55,7 @@ export function bindPluginDesktopViews(
           relativePath: body.relativePath
         })
         if (!target) {
-          throw new Error('Orca cannot resolve the workspace for this file.')
+          throw new Error('Whale cannot resolve the workspace for this file.')
         }
         const { worktree, executionHostId } = target
         const path = worktree.path.includes('\\') && !worktree.path.includes('/') ? win32 : posix
@@ -91,7 +91,7 @@ export function bindPluginDesktopViews(
           return contents()
         }
         if (target === undefined) {
-          throw new Error('Orca cannot resolve the workspace for this file.')
+          throw new Error('Whale cannot resolve the workspace for this file.')
         }
         const ws = runtime.resolveWorkspaceIdentity(target.worktree.id, target.executionHostId)
         const path =

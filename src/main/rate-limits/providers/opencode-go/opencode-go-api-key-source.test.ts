@@ -22,7 +22,7 @@ vi.mock('../../../managed-data-accounts/service', () => ({
 let root: string
 
 beforeEach(() => {
-  root = mkdtempSync(join(tmpdir(), 'orca-opencode-go-key-'))
+  root = mkdtempSync(join(tmpdir(), 'whale-opencode-go-key-'))
   vi.stubEnv('XDG_DATA_HOME', root)
   vi.stubEnv('OPENCODE_API_KEY', undefined)
   vi.stubEnv('OPENCODE_AUTH_CONTENT', undefined)

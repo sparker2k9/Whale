@@ -1,11 +1,11 @@
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 
 // Older logind ignores a sleep lock held by the same user, so only holding the display stops an idle suspend there.
 const OWN_LOCK_OBEYED_SINCE = 257
 
 let obeyed: Promise<boolean> | null = null
 
-/** Whether Orca's systemd-inhibit lock alone keeps this Linux computer awake; a failed check is asked again. */
+/** Whether Whale's systemd-inhibit lock alone keeps this Linux computer awake; a failed check is asked again. */
 export function isOwnSleepLockObeyed(): Promise<boolean> {
   obeyed ??= runProcess({
     program: 'systemd-inhibit',

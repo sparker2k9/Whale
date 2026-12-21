@@ -12,7 +12,7 @@ let root: string
 const fixtureBase = process.platform === 'darwin' ? realpathSync('/tmp') : tmpdir()
 
 beforeEach(() => {
-  root = mkdtempSync(join(fixtureBase, 'orca-search-crlf-'))
+  root = mkdtempSync(join(fixtureBase, 'whale-search-crlf-'))
   writeFileSync(join(root, 'unix.txt'), 'a = 1;\nb = 2;\n')
   writeFileSync(join(root, 'win.txt'), 'a = 1;\r\nb = 2;\r\n')
 })

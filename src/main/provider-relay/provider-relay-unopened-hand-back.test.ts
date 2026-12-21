@@ -79,7 +79,7 @@ function agentProcess() {
 }
 
 async function harness() {
-  const dir = await mkdtemp(join(tmpdir(), 'orca-unopened-hand-back-'))
+  const dir = await mkdtemp(join(tmpdir(), 'whale-unopened-hand-back-'))
   const daemonLog: { event: string; fields: Record<string, unknown> }[] = []
   let agent: ReturnType<typeof agentProcess> | null = null
   const host = new ProviderRelayHost({
@@ -241,7 +241,7 @@ async function reattachedKeptAgent(
       args: [],
       cwd: tmpdir(),
       env: {},
-      ownerExecutable: '/usr/local/bin/orca-provider-exec'
+      ownerExecutable: '/usr/local/bin/whale-provider-exec'
     },
     chatKey,
     undefined,

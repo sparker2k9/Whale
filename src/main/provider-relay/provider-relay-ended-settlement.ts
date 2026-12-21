@@ -159,7 +159,7 @@ export async function settleEndedKeptProviderRelay(
   if (verdict !== 'gone') {
     const reason =
       options.newerRefused === true && verdict === 'kept'
-        ? 'newer-orca'
+        ? 'newer-whale'
         : exited && treeCloseUnproven && verdict === 'kept'
           ? 'tree-close-unproven'
           : verifiedLive && !endedUnattachable && options.connected

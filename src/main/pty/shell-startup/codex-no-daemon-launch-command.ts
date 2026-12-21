@@ -1,5 +1,5 @@
 import { isAbsolute, win32 as pathWin32 } from 'node:path'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { tokenizeStartupCommand } from '../../../shared/agent-launch/startup/tui-agent-startup-shell'
 import { startupProgramTokenIndex } from '../../../shared/agent-launch/startup/powershell-call-operator'
 import { CODEX_EXECUTABLE } from '../../../shared/agent-launch/startup/codex-startup-image-command'
@@ -59,7 +59,7 @@ export function planCodexNoDaemonLaunch(launch: LocalCodexLaunch): Promise<strin
     delete env[key]
   }
   if (
-    env.ORCA_CODEX_ISOLATE === '0' ||
+    env.WHALE_CODEX_ISOLATE === '0' ||
     args.some((arg) => NO_DAEMON_SKIP_ARGS.has(arg) || arg.startsWith('--remote='))
   ) {
     return null

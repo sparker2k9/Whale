@@ -14,7 +14,7 @@ describe('readDetachedTerminalHostPids', () => {
   })
 
   it('collects valid v1 and v2 PIDs and fails closed if any record has an invalid PID', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-host-pids-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-host-pids-'))
     dirs.push(dir)
     await writeFile(join(dir, 'pty-host-v1.pid'), JSON.stringify({ pid: 101 }))
     await writeFile(join(dir, 'pty-host-v2.pid'), JSON.stringify({ pid: 202 }))

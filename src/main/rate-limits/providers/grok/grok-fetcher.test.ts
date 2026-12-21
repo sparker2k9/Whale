@@ -31,7 +31,7 @@ beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] })
   vi.setSystemTime(NOW)
   resetGrokCliUsageCachesForTests()
-  grokHome = mkdtempSync(join(tmpdir(), 'orca-grok-auth-'))
+  grokHome = mkdtempSync(join(tmpdir(), 'whale-grok-auth-'))
   process.env.GROK_HOME = grokHome
   fetchMock.mockReset()
 })

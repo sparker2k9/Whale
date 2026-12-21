@@ -70,7 +70,7 @@ export function buildCasePreservingWslProxyScript(
     if (!GUEST_PROXY_KEY_SET.has(key)) {
       carrierEnv[key] = value
     } else {
-      const carrier = `ORCA_WSL_PROXY_${carriers.length}`
+      const carrier = `WHALE_WSL_PROXY_${carriers.length}`
       carrierEnv[carrier] = value
       assigns.push(`export ${key}="$${carrier}"`)
       carriers.push(carrier)

@@ -7,7 +7,7 @@ import { PROTOCOL_VERSION } from '../daemon/protocol/daemon-protocol-version'
 import type { ProviderRelayInfo } from '../daemon/protocol/daemon-provider-relay-protocol'
 import type * as WindowsProcessTable from '../windows/windows-process-table'
 import { LOCAL_EXECUTION_HOST_ID } from '../../shared/execution-host/execution-host'
-import { ORCAD_WSL_HOST_ENV } from '../../shared/remote-runtime/serve-supervisor/orcad-server-launch-env'
+import { WHALED_WSL_HOST_ENV } from '../../shared/remote-runtime/serve-supervisor/whaled-server-launch-env'
 import { readProcessStartTimeMs } from '../runtime/agent-session/ownership/agent-session-process-identity-probe'
 import { isWslGuestProcess } from '../wsl/filesystem/wsl-guest-windows-drive-path'
 import { settleEndedProviderRelayTree } from './provider-relay-ended-tree-proof'
@@ -38,7 +38,7 @@ vi.mock('../windows/windows-process-table', async (importOriginal) => ({
 const INSTANCE = 'daemon-from-an-older-build'
 const AGENT_PID = 67_004
 const AGENT_BORN = 1_000
-const SELF: Row = { pid: process.pid, ppid: 1, name: 'orca.exe', creationTimeMs: 1 }
+const SELF: Row = { pid: process.pid, ppid: 1, name: 'whale.exe', creationTimeMs: 1 }
 const AGENT: Row = {
   pid: AGENT_PID,
   ppid: SELF.pid,
@@ -177,7 +177,7 @@ it('treats exited relays with treeCloseUnproven as gone in the run gate while ke
 
 it.skipIf(
   (realPlatform !== 'darwin' && realPlatform !== 'linux') ||
-    (realPlatform === 'linux' && (process.env[ORCAD_WSL_HOST_ENV] === '1' || isWslGuestProcess()))
+    (realPlatform === 'linux' && (process.env[WHALED_WSL_HOST_ENV] === '1' || isWslGuestProcess()))
 )(
   'settles only an allowed exit with an empty POSIX process group on the answering host',
   async () => {

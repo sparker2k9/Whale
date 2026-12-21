@@ -3,10 +3,10 @@ import {
   getHostDaemonLaunchSignal,
   isHostShuttingDown
 } from '../startup/quit/host-shutdown-state'
-import { spawnProcess } from '@orca/process-host'
+import { spawnProcess } from '@whale/process-host'
 import type { ChildProcess } from 'node:child_process'
 import { dirname } from 'node:path'
-import type { PipedProcessSpec, ProcessSpec } from '@orca/process-host/process-spec'
+import type { PipedProcessSpec, ProcessSpec } from '@whale/process-host/process-spec'
 import type { ProviderChild } from './provider-child'
 import { supervisedPosixLaunch, type ProviderSpawnSpec } from './provider-process-supervisor'
 import { DirectProviderChild } from './direct-provider-child'

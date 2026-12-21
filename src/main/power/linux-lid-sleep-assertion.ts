@@ -1,4 +1,4 @@
-import { spawnProcess } from '@orca/process-host'
+import { spawnProcess } from '@whale/process-host'
 import { isOwnSleepLockObeyed } from './linux-sleep-lock-support'
 
 export const LINUX_LID_SLEEP_ASSERTION_RETRY_MS = 30_000
@@ -98,10 +98,10 @@ export class LinuxLidSleepAssertion {
         'systemd-inhibit',
         [
           '--what=sleep:handle-lid-switch',
-          '--who=Orca',
+          '--who=Whale',
           '--why=Agents are working',
           '--mode=block',
-          // EOF releases the inhibitor even when Orca is killed without running cleanup.
+          // EOF releases the inhibitor even when Whale is killed without running cleanup.
           'cat'
         ],
         {

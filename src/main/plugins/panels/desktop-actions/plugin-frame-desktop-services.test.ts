@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { PLUGIN_OPEN_HTTP_LINK_CHANNEL } from '../../../../shared/plugins/view/plugin-view-protocol'
-import { getDefaultSettings } from '../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../shared/whale-profiles/constants'
 
 const { openExternal, send, hostWindow } = vi.hoisted(() => {
   const send = vi.fn()

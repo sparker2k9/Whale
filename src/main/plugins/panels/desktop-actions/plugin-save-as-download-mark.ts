@@ -1,5 +1,5 @@
 import { writeFile } from 'node:fs/promises'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 
 type DownloadMarkDeps = {
   platform: NodeJS.Platform
@@ -32,7 +32,7 @@ export async function markPluginSavedFileAsDownloaded(
       const seconds = Math.floor(deps.now() / 1000).toString(16)
       await deps.runProcess({
         program: '/usr/bin/xattr',
-        args: ['-w', 'com.apple.quarantine', `0083;${seconds};Orca;`, filePath],
+        args: ['-w', 'com.apple.quarantine', `0083;${seconds};Whale;`, filePath],
         timeoutMs: 5_000,
         maxOutputBytes: 64 * 1024
       })

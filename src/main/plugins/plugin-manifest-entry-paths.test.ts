@@ -18,7 +18,7 @@ const parsed = parsePluginManifest({
   id: 'entry-paths',
   name: 'Entry Paths',
   version: '1.0.0',
-  engines: { orca: '>=1.4.300' },
+  engines: { whale: '>=1.4.300' },
   pluginApi: 1,
   capabilities: [],
   contributes: {
@@ -33,7 +33,7 @@ const manifest = parsed.manifest
 
 let rootDir: string
 beforeEach(async () => {
-  rootDir = await mkdtemp(join(tmpdir(), 'orca-plugin-entry-paths-'))
+  rootDir = await mkdtemp(join(tmpdir(), 'whale-plugin-entry-paths-'))
 })
 afterEach(async () => {
   await rm(rootDir, { recursive: true, force: true })
@@ -42,7 +42,7 @@ afterEach(async () => {
 it('round-trips a components entry through the frame URL', () => {
   const body = buildPluginDeclarativeHostBody(panelEntry)
   const entry = body.match(/runtime\.boot\(await import\("([^"]+)"\)\)/)?.[1]
-  const origin = `orca-plugin-frame://${frameKey}`
+  const origin = `whale-plugin-frame://${frameKey}`
   expect(parsePluginFrameUrl(`${origin}${entry}`)?.segments).toEqual(['panels', 'main %.tsx'])
 })
 
@@ -52,8 +52,11 @@ it('finds host calls in modules relative to the manifest entry directory', async
     join(rootDir, 'panels', 'main %.tsx'),
     "import './helper.js'\nimport '../../ignored.js'"
   )
-  await writeFile(join(rootDir, 'panels', 'helper.js'), "orca.host.call('workspace.missingHelper')")
-  await writeFile(join(rootDir, 'ignored.js'), "orca.host.call('workspace.missingIgnored')")
+  await writeFile(
+    join(rootDir, 'panels', 'helper.js'),
+    "whale.host.call('workspace.missingHelper')"
+  )
+  await writeFile(join(rootDir, 'ignored.js'), "whale.host.call('workspace.missingIgnored')")
 
   const { errors } = await validatePluginHostCalls(rootDir, manifest)
   expect(errors.map((error) => error.split(':')[0])).toEqual(['panels/helper.js'])

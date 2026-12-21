@@ -36,7 +36,7 @@ function partitionsDir(userDataPath: string): string {
 }
 
 function pendingClearMarkerPath(userDataPath: string, frameKey: string): string {
-  return join(partitionsDir(userDataPath), `orca-plugin-${frameKey}.pending-clear`)
+  return join(partitionsDir(userDataPath), `whale-plugin-${frameKey}.pending-clear`)
 }
 
 /** True if the partition directory exists on disk; false only on ENOENT, rethrows other errors. */
@@ -45,7 +45,7 @@ export async function hasPersistedFramePartition(
   frameKey: string
 ): Promise<boolean> {
   try {
-    await access(join(partitionsDir(userDataPath), `orca-plugin-${frameKey}`))
+    await access(join(partitionsDir(userDataPath), `whale-plugin-${frameKey}`))
     return true
   } catch (error) {
     if (isEnoentError(error)) {

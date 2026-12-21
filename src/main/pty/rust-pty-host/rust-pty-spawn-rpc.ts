@@ -29,14 +29,14 @@ export async function spawnRustPtyOverRpc(params: {
   const { ptyId, file, args, options, rpc, earlyEvents, handles } = params
   options.signal?.throwIfAborted()
   if (params.isClosed()) {
-    throw new Error('orca-terminal-host bridge is closed')
+    throw new Error('whale-terminal-host bridge is closed')
   }
   const cols = Math.max(1, Math.trunc(options.cols ?? 80))
   const rows = Math.max(1, Math.trunc(options.rows ?? 24))
   const conptyDllPath = options.conptyDllPath ?? (await params.conptyDllPathPromise)
   options.signal?.throwIfAborted()
   if (params.isClosed()) {
-    throw new Error('orca-terminal-host bridge is closed')
+    throw new Error('whale-terminal-host bridge is closed')
   }
   const startedAt = Date.now()
   const spawnPayload = buildRustPtySpawnPayload({
@@ -89,8 +89,8 @@ export async function spawnRustPtyOverRpc(params: {
     throw attachPtySpawnRetirement(
       new Error(
         params.isClosed()
-          ? 'orca-terminal-host bridge closed during spawn'
-          : 'Invalid spawn response from orca-terminal-host'
+          ? 'whale-terminal-host bridge closed during spawn'
+          : 'Invalid spawn response from whale-terminal-host'
       ),
       retirement
     )

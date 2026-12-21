@@ -32,7 +32,7 @@ import { providerRelayInstanceClient } from './provider-relay-instance-signals'
 import { processesProvenGone } from './provider-relay-exit-probes'
 import { settleEndedProviderRelayTree } from './provider-relay-ended-tree-proof'
 import { currentPlacement } from './provider-relay-placed-records'
-import { noteKeptProviderRelayUnderNewerOrca } from './provider-relay-kept-rebind'
+import { noteKeptProviderRelayUnderNewerWhale } from './provider-relay-kept-rebind'
 import { isNewerDaemonRelayClient } from '../daemon/providers/routing/daemon-newer-protocol-relay-clients'
 import { providerRelayRequirementsMet } from '../daemon/protocol/daemon-provider-relay-protocol'
 
@@ -114,7 +114,7 @@ async function decide(
   const forget = (): void => {
     if (ask !== null && providerRelayRunAskCurrent(record.sessionId, ask)) {
       forgetListedProviderRelayChat(record.sessionId)
-      noteKeptProviderRelayUnderNewerOrca(record.sessionId, false)
+      noteKeptProviderRelayUnderNewerWhale(record.sessionId, false)
     }
   }
   const route = providerRelayRoute()
@@ -168,7 +168,7 @@ async function decide(
         providerRelayRequirementsMet(info, !isNewerDaemonRelayClient(client)) &&
         (typeof info.agent !== 'string' || providerRelayAgentReattachable(info.agent))
       if (ask !== null && providerRelayRunAskCurrent(record.sessionId, ask)) {
-        noteKeptProviderRelayUnderNewerOrca(record.sessionId, !usable)
+        noteKeptProviderRelayUnderNewerWhale(record.sessionId, !usable)
       }
       const locallyBound =
         providerRelayChannelBound(client, info.relayId) ||
@@ -270,10 +270,10 @@ async function decide(
     return concurrentlyGone
   }
   if (ask !== null && providerRelayRunAskCurrent(record.sessionId, ask)) {
-    // Its refusal says why: a newer Orca's daemon this app can't connect to needs an update.
-    noteKeptProviderRelayUnderNewerOrca(
+    // Its refusal says why: a newer Whale's daemon this app can't connect to needs an update.
+    noteKeptProviderRelayUnderNewerWhale(
       record.sessionId,
-      route.heldByNewerOrca?.(placement.daemon.instance) === true
+      route.heldByNewerWhale?.(placement.daemon.instance) === true
     )
   }
   return { verdict: 'unknown', unknownReq: req }

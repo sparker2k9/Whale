@@ -39,9 +39,9 @@ import {
 } from '../../../../shared/plugins/workers/plugin-worker-hooks'
 import {
   createPluginWorkerApiTables,
-  createPluginWorkerOrcaApi,
-  type PluginWorkerOrcaApi
-} from '../../../../shared/plugins/workers/plugin-worker-orca-api'
+  createPluginWorkerWhaleApi,
+  type PluginWorkerWhaleApi
+} from '../../../../shared/plugins/workers/plugin-worker-whale-api'
 import { withTimeout } from '../../../../shared/concurrency/promise-timeout-fallback'
 import { createPluginWorkerPendingHostCalls } from './plugin-worker-pending-host-calls'
 
@@ -57,7 +57,7 @@ export type PluginWorkerRuntime = {
   handleMessage(raw: unknown): Promise<void>
   /** Awaits deactivate within PLUGIN_WORKER_SHUTDOWN_GRACE_MS, then exits; later calls are no-ops. */
   shutdown(): Promise<void>
-  /** Rejects every `orca.*` call still waiting for the parent, e.g. once the parent is gone. */
+  /** Rejects every `whale.*` call still waiting for the parent, e.g. once the parent is gone. */
   failPendingHostCalls(error: PluginError): void
 }
 
@@ -111,10 +111,10 @@ export function createPluginWorkerRuntime(
     const module: unknown = await importModule(entryUrl)
     const activate = readExport(module, 'default')
     if (typeof activate !== 'function') {
-      // Why name it: `export function activate` is the usual slip, and Orca never calls it.
+      // Why name it: `export function activate` is the usual slip, and Whale never calls it.
       throw new Error(
         typeof readExport(module, 'activate') === 'function'
-          ? `plugin entry ${input.mainEntry} exports activate by name, but Orca calls the default export: write \`export default function activate(orca)\``
+          ? `plugin entry ${input.mainEntry} exports activate by name, but Whale calls the default export: write \`export default function activate(whale)\``
           : `plugin entry ${input.mainEntry} has no default-exported activate function`
       )
     }
@@ -122,7 +122,7 @@ export function createPluginWorkerRuntime(
     if (deactivateExport !== undefined && typeof deactivateExport !== 'function') {
       throw new Error(`plugin entry ${input.mainEntry} has a non-function deactivate export`)
     }
-    const orca: PluginWorkerOrcaApi = createPluginWorkerOrcaApi({
+    const whale: PluginWorkerWhaleApi = createPluginWorkerWhaleApi({
       tables,
       hostCall: (method, params, callOptions) => hostCall(method, params, callOptions?.signal),
       postToPanels: (post) => send(pluginEvent(WORKER_EVENTS.panelPost, post)),
@@ -130,7 +130,7 @@ export function createPluginWorkerRuntime(
       grantedCapabilities: input.grantedCapabilities,
       allowProposed: input.allowProposed === true
     })
-    await activate(orca)
+    await activate(whale)
     // Only after activation: a parent lost mid-activation must not run deactivate alongside it.
     deactivate = deactivateExport === undefined ? null : () => deactivateExport()
     send(pluginEvent(WORKER_EVENTS.ready, { commands: [...commandHandlers.keys()] }))

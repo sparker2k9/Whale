@@ -2,7 +2,7 @@ import { access } from 'node:fs/promises'
 import { dirname, isAbsolute, join } from 'node:path'
 import {
   installSiblingRequire,
-  ORCA_APP_RESOURCES_PATH_ENV
+  WHALE_APP_RESOURCES_PATH_ENV
 } from '../../../shared/runtime/install-sibling-require'
 
 const conptyDllCache = new Map<string, Promise<string | undefined>>()
@@ -18,7 +18,7 @@ export function resolveBundledConptyDllPath(binaryPath: string): Promise<string 
   }
   const pending = (async (): Promise<string | undefined> => {
     const binDir = dirname(binaryPath)
-    const envResourcesPath = process.env[ORCA_APP_RESOURCES_PATH_ENV]?.trim()
+    const envResourcesPath = process.env[WHALE_APP_RESOURCES_PATH_ENV]?.trim()
     const resourcesPath =
       'resourcesPath' in process && typeof process.resourcesPath === 'string'
         ? process.resourcesPath

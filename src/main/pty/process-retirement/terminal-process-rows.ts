@@ -1,7 +1,7 @@
 /** Limit ps to the pane's terminal so launch paste avoids whole-machine scans that take seconds on loaded hosts. */
 
-import { runProcess } from '@orca/process-host'
-import type { ProcessSpec } from '@orca/process-host/process-spec'
+import { runProcess } from '@whale/process-host'
+import type { ProcessSpec } from '@whale/process-host/process-spec'
 import { hasNativeReadSlot } from '../../../shared/process-observation/darwin/libproc-native-reads'
 import { monotonicNow } from '../../../shared/concurrency/deadline-settle-notifier'
 import {

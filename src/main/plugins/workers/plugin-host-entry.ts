@@ -15,7 +15,7 @@ import {
   encodeStructuredValue
 } from '../../../shared/runtime/structured-json-codec'
 
-const PARENT_GONE_ERROR = pluginError('unavailable', 'Orca is no longer running')
+const PARENT_GONE_ERROR = pluginError('unavailable', 'Whale is no longer running')
 const useStructuredJson = process.env[PLUGIN_HOST_STRUCTURED_IPC_ENV] === '1'
 delete process.env[PLUGIN_HOST_STRUCTURED_IPC_ENV]
 
@@ -24,7 +24,7 @@ function sendToParent(message: PluginEnvelope): void {
   // reports the disconnect) emits an uncaught 'error' that kills a deactivating worker.
   process.send?.(useStructuredJson ? encodeStructuredValue(message) : message, (error) => {
     if (error) {
-      // Fail host calls nobody will answer, so cleanup after an awaited `orca` call still runs.
+      // Fail host calls nobody will answer, so cleanup after an awaited `whale` call still runs.
       runtime.failPendingHostCalls(PARENT_GONE_ERROR)
     }
   })
