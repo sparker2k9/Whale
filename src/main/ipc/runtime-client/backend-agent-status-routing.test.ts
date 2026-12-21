@@ -79,7 +79,7 @@ import {
   clearClosedMainEffectDelegateState,
   resetClosedMainEffectDelegateForTests
 } from '../../startup/main-window/closed-main-effect-delegate'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import type { Store } from '../../persistence/loading-store/store'
 import type { StatsCollector } from '../../stats/collector'
 import { createBackendCoreIpcForwarder } from './backend-core-ipc-forwarding'
@@ -121,7 +121,7 @@ describe('backend agentStatus IPC & hook intake routing', () => {
   })
 
   it('routes live hooks, observeOnly, closedMainEffectDelegate, FIFO drop/interrupt, and main-only listVerdicts', async () => {
-    tempDir = mkdtempSync(join(tmpdir(), 'orca-backend-agent-status-'))
+    tempDir = mkdtempSync(join(tmpdir(), 'whale-backend-agent-status-'))
     ipcHandles.clear()
     ipcListeners.clear()
     windows.clear()
@@ -148,7 +148,7 @@ describe('backend agentStatus IPC & hook intake routing', () => {
       setAgentListPublication,
       ingestSyntheticTitleFrame,
       getTrackedPtyTitle: () => null
-    } as unknown as OrcaRuntimeService
+    } as unknown as WhaleRuntimeService
     const coreIpcHost = createBackendCoreIpcHost()
     const callRuntimeControl = async (method: string, params: unknown, signal?: AbortSignal) =>
       method === BACKEND_RUNTIME_CORE_IPC_INVOKE_METHOD

@@ -26,7 +26,7 @@ describe('wslMove:useProjectHereAgain', () => {
   // "Use on this computer again" is retired: a valid request from the main window still refuses.
   it('refuses every bring-back with the retired reason', async () => {
     registerWslMoveHandlers(
-      () => '/tmp/orca-test-user-data',
+      () => '/tmp/whale-test-user-data',
       () => true
     )
     const result = await handlers.get('wslMove:useProjectHereAgain')?.(

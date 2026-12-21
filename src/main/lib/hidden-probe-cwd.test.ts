@@ -49,17 +49,17 @@ describe('hidden-probe-cwd cache and recovery', () => {
   let previousUserDataPath: string | undefined
 
   beforeEach(() => {
-    previousUserDataPath = process.env.ORCA_USER_DATA_PATH
-    tempDir = actualFs.mkdtempSync(join(tmpdir(), 'orca-hidden-probe-cwd-test-'))
+    previousUserDataPath = process.env.WHALE_USER_DATA_PATH
+    tempDir = actualFs.mkdtempSync(join(tmpdir(), 'whale-hidden-probe-cwd-test-'))
     invalidateHiddenProbeCwd()
   })
 
   afterEach(() => {
     invalidateHiddenProbeCwd()
     if (previousUserDataPath === undefined) {
-      delete process.env.ORCA_USER_DATA_PATH
+      delete process.env.WHALE_USER_DATA_PATH
     } else {
-      process.env.ORCA_USER_DATA_PATH = previousUserDataPath
+      process.env.WHALE_USER_DATA_PATH = previousUserDataPath
     }
     actualFs.rmSync(tempDir, { recursive: true, force: true })
     vi.restoreAllMocks()

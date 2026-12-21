@@ -1,11 +1,11 @@
 import type { BrowserWindow } from 'electron'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { broadcastToFullWindowsOrFallback } from '../../host/full-window-broadcast-port'
 import { wakeFolderRepoGitUpgradeWatch } from '../worktrees/listing/folder-repo-git-upgrade-wake'
 import { scheduleCurrentWorktreeBaseDirectoryWatcherSync } from '../worktrees/creation/worktree-base-directory-watcher'
 
 type RepoRemoteClientNotifier = Pick<
-  OrcaRuntimeService,
+  WhaleRuntimeService,
   | 'notifyReposChangedForRemoteClients'
   | 'notifyAutomationsChanged'
   | 'notifyProjectBoundBotMcpScopesChanged'

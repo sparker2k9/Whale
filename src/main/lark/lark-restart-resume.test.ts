@@ -44,7 +44,7 @@ const CHAT_ID = 'oc_restart_dm_1'
 const OWNER_OPEN_ID = 'ou_owner_nora'
 const BOT_OPEN_ID = 'ou_bot_scout_99'
 const SESSION_ID = 'chat-restart-1'
-const SECRET_STORE_SLOT = Symbol.for('orca.host.secretStore')
+const SECRET_STORE_SLOT = Symbol.for('whale.host.secretStore')
 const NOW = 1_800_000_000_000
 const TARGET = { sessionId: SESSION_ID, epoch: 'e' }
 const FACTS = {
@@ -459,7 +459,7 @@ describe('Lark mid-turn restart recovery (fake WS/REST + real SQLite reply journ
   })
 
   it.each([
-    ['stopped', 'cancellation' as const, 'Stopped on Orca.', false],
+    ['stopped', 'cancellation' as const, 'Stopped on Whale.', false],
     [
       'failed',
       'failure' as const,

@@ -68,7 +68,7 @@ import {
 import { installPtyTerminalAttentionIpcHandler } from '../pty/ipc/terminal-attention'
 import { assertResourceViewVisible } from '../../window/visibility/resource-view-admission'
 import { getRuntimeDesktopSurface } from '../../runtime/construction/runtime-desktop-surface'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { createBackendRuntimeForwarder } from './backend-runtime-forwarding'
 import { createBackendTerminalForwarder } from './backend-terminal-forwarding'
 
@@ -143,7 +143,7 @@ function createHarness(options?: {
       active: ptyId === 'pty-1',
       readers: 1
     })
-  } as unknown as OrcaRuntimeService
+  } as unknown as WhaleRuntimeService
 
   host.attachRuntime(runtime)
 

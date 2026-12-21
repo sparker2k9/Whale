@@ -26,7 +26,7 @@ function writeUserFile(document: unknown): string {
 
 describe('keybindings while the floating workspace is inactive', () => {
   beforeEach(() => {
-    homePath = mkdtempSync(join(tmpdir(), 'orca-floating-keybindings-'))
+    homePath = mkdtempSync(join(tmpdir(), 'whale-floating-keybindings-'))
     active = false
   })
 

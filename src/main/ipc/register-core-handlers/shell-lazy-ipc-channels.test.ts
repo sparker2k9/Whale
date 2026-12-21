@@ -2,7 +2,7 @@ import { expect, it, vi } from 'vitest'
 import type { Store } from '../../persistence/loading-store/store'
 
 vi.mock('electron', () => ({
-  app: { getPath: () => '/tmp/orca-test', on: vi.fn(), isPackaged: false },
+  app: { getPath: () => '/tmp/whale-test', on: vi.fn(), isPackaged: false },
   shell: { openExternal: vi.fn(), showItemInFolder: vi.fn() },
   dialog: {},
   BrowserWindow: { fromWebContents: () => null },

@@ -4,7 +4,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { RUNTIME_CLIENT_RELAY_RUNTIME_CAPABILITY } from '../../../../shared/remote-runtime/relay/mobile-desktop-relay-contract'
 import { MOBILE_RELAY_HOSTS_LIST_METHOD } from '../../../../shared/remote-runtime/relay/mobile-relay-hosts-contract'
-import type { WslOrcadConnection } from '../../../wsl/orcad/wsl-orcad-connection-types'
+import type { WslWhaledConnection } from '../../../wsl/whaled/wsl-whaled-connection-types'
 import type {
   phoneWakeFor,
   WslHostPhoneGate
@@ -23,7 +23,7 @@ type MachineState = {
   machineAnswersNext: boolean
   // The machines paired here.
   paired: string[]
-  // The distro itself is stopped (not stopped idle by Orca): nothing runs, nothing may start it.
+  // The distro itself is stopped (not stopped idle by Whale): nothing runs, nothing may start it.
   distroStopped: boolean
 }
 const { state } = vi.hoisted(() => {
@@ -126,7 +126,7 @@ const { isWslHostIdleStopped, noteWslHostIdleStop, wakeWslHostAfterIdleStop } =
   await import('../../../wsl/host-lifecycle/wsl-host-idle-stop')
 
 const target = { pairedEnvironmentId: 'windows', hostEnvironmentId: HOST }
-const bridge: WslOrcadConnection = {
+const bridge: WslWhaledConnection = {
   distro: 'Ubuntu',
   environmentId: HOST,
   localPort: 4000,

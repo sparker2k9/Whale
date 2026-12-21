@@ -18,7 +18,7 @@ import type { MobileDesktopRelayHosts } from '../../../runtime/mobile-desktop-re
 import {
   prepareManagedRuntimeRequest,
   type ManagedRuntimeCallPreparation
-} from '../managed-orcad/runtime-environment-managed-tunnel'
+} from '../managed-whaled/runtime-environment-managed-tunnel'
 import type { WslHostPhoneReach } from '../../../wsl/host-lifecycle/wsl-host-phone-reach'
 import { isWslHostIdleStopped } from '../../../wsl/host-lifecycle/wsl-host-idle-stop'
 import {
@@ -42,9 +42,9 @@ import { onRuntimeEnvironmentStatusPublished } from '../status/runtime-environme
 import { watchRuntimeEnvironmentRegistry } from '../catalog/runtime-environment-preference'
 import { watchRuntimeEnvironmentChanges } from './watch-runtime-environment-changes'
 import { getRuntimeEnvironmentRegistryRoot } from '../catalog/runtime-environment-registry-root'
-import { recipeVmServerState } from '../managed-orcad/runtime-environment-recipe-vm-wake'
+import { recipeVmServerState } from '../managed-whaled/runtime-environment-recipe-vm-wake'
 import { RECIPE_VM_PHONE_OPEN_HOLD_MS } from '../../../../shared/remote-runtime/recipe-vm-wake'
-import { getActiveTeamCapabilities } from '../../../orca-profiles/cloud-auth/active-team-capabilities'
+import { getActiveTeamCapabilities } from '../../../whale-profiles/cloud-auth/active-team-capabilities'
 import type { RemoteServerPolicySettingsReader } from '../../../updater/releases/remote-server-release-policy'
 
 let rewriteStatusResultFn: ((result: Record<string, unknown>) => boolean) | null = null
@@ -125,10 +125,10 @@ export function createRuntimeEnvironmentMobileRelayHosts(
           id: environment.id,
           name: environment.name,
           source: environment.source,
-          orcadDeployment: environment.orcadDeployment,
+          whaledDeployment: environment.whaledDeployment,
           ...(isWslHostRuntimeEnvironment(environment)
             ? {
-                wslDistro: environment.orcadDeployment.distro,
+                wslDistro: environment.whaledDeployment.distro,
                 // Listed ready, as a phone's own call may wake it; clients follow it only awake.
                 ...(isWslHostIdleStopped(environment.id) ? { idleOnDesktop: true as const } : {})
               }

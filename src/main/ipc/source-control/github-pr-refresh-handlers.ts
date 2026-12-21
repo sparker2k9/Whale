@@ -3,7 +3,7 @@ import type {
   GitHubPRRefreshEnqueueResult,
   GitHubPRRefreshReason
 } from '../../../shared/github/pull-requests/refresh/pull-request-refresh-types'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import type { GitHubPRBranchLookupOptions } from '../../github/client/lookup/pull-request-lookup-data'
 import {
   clearVisiblePRRefreshWindow,
@@ -39,13 +39,13 @@ const visibilityCleanupRegistered = new Set<number>()
 export function registerGitHubPRRefreshHandlers(
   store: Store,
   stats: StatsCollector,
-  runtime: Pick<OrcaRuntimeService, 'notifyPullRequestChangedForRemoteClients'>,
+  runtime: Pick<WhaleRuntimeService, 'notifyPullRequestChangedForRemoteClients'>,
   ipc: IpcHandleRegistrar,
   rendererPort: PRRefreshRendererPort
 ): void {
   // The windows these handlers serve are the renderers the coordinator reports to.
   setPRRefreshRendererPort(rendererPort)
-  // Only the desktop drives the coordinator; serve and orcad have no publisher, so phones keep polling there.
+  // Only the desktop drives the coordinator; serve and whaled have no publisher, so phones keep polling there.
   addPRRefreshOutcomeObserver(
     pullRequestChangeObserver((change) => runtime.notifyPullRequestChangedForRemoteClients(change))
   )

@@ -33,7 +33,7 @@ vi.mock('node:fs/promises', async (importOriginal) => {
 it.each(['exit', 'lost reply'])(
   'invalidates the old Git baseline after worker %s',
   async (failure) => {
-    const commonDirPath = await mkdtemp(join(tmpdir(), 'orca-worktree-stat-'))
+    const commonDirPath = await mkdtemp(join(tmpdir(), 'whale-worktree-stat-'))
     const head = join(commonDirPath, 'worktrees', 'linked', 'HEAD')
     await mkdir(join(commonDirPath, 'worktrees', 'linked'), { recursive: true })
     await writeFile(head, 'ref: refs/heads/before\n')
@@ -99,7 +99,7 @@ it.each(['exit', 'lost reply'])(
 )
 
 it('returns healthy folder markers while a different mount stalls', async () => {
-  const fixture = await mkdtemp(join(tmpdir(), 'orca-folder-stat-'))
+  const fixture = await mkdtemp(join(tmpdir(), 'whale-folder-stat-'))
   const available = join(fixture, 'available')
   const stalled = join(fixture, 'stalled')
   const availableMarker = join(available, '.git')
@@ -137,7 +137,7 @@ it('returns healthy folder markers while a different mount stalls', async () => 
 })
 
 it('keeps a slow read that the worker confirms is still active', async () => {
-  const fixture = await mkdtemp(join(tmpdir(), 'orca-slow-stat-'))
+  const fixture = await mkdtemp(join(tmpdir(), 'whale-slow-stat-'))
   const directory = await stat(fixture)
   const entered = Promise.withResolvers<void>()
   const blocked = Promise.withResolvers<Stats>()
@@ -163,7 +163,7 @@ it('keeps a slow read that the worker confirms is still active', async () => {
 })
 
 it('bounds watcher setup and releases cancelled reads waiting behind a stalled checkout', async () => {
-  const fixture = await mkdtemp(join(tmpdir(), 'orca-stat-start-'))
+  const fixture = await mkdtemp(join(tmpdir(), 'whale-stat-start-'))
   const worktrees = join(fixture, 'worktrees')
   await mkdir(worktrees)
   const directory = await stat(worktrees)
@@ -219,7 +219,7 @@ it('bounds watcher setup and releases cancelled reads waiting behind a stalled c
 it.each(['scopes', 'markers'])(
   'restarts a saturated worker and reads a healthy path (%s)',
   async (kind) => {
-    const fixture = await mkdtemp(join(tmpdir(), 'orca-stat-capacity-'))
+    const fixture = await mkdtemp(join(tmpdir(), 'whale-stat-capacity-'))
     const directory = await stat(fixture)
     const held = Promise.withResolvers<Stats>()
     const started = Promise.withResolvers<void>()
@@ -274,7 +274,7 @@ it.each(['scopes', 'markers'])(
 it('enforces the setup deadline before a local native stat can complete', async () => {
   vi.resetModules()
   const { readWorktreeStats: localRead } = await import('./worktree-stat-client')
-  const fixture = await mkdtemp(join(tmpdir(), 'orca-local-stat-'))
+  const fixture = await mkdtemp(join(tmpdir(), 'whale-local-stat-'))
   const directory = await stat(fixture)
   const entered = Promise.withResolvers<void>()
   const held = Promise.withResolvers<Stats>()
@@ -299,7 +299,7 @@ it('enforces the setup deadline before a local native stat can complete', async 
 })
 
 it('falls back to main thread when the heavy host is paused and resumes on recovery', async () => {
-  const commonDirPath = await mkdtemp(join(tmpdir(), 'orca-paused-stat-'))
+  const commonDirPath = await mkdtemp(join(tmpdir(), 'whale-paused-stat-'))
   await mkdir(join(commonDirPath, 'worktrees', 'linked'), { recursive: true })
   let paused = true
   const dispatch = createWorktreeStatDispatcher()
@@ -346,7 +346,7 @@ it('falls back to main thread when the heavy host is paused and resumes on recov
 })
 
 it('enters main-thread fallback after repeated worker crashes until reset', async () => {
-  const fixture = await mkdtemp(join(tmpdir(), 'orca-degraded-stat-'))
+  const fixture = await mkdtemp(join(tmpdir(), 'whale-degraded-stat-'))
   const worker = inProcessWorker(createWorktreeStatDispatcher())
   worker.controls.crashesOn = () => true
   installWorktreeStatWorker(worker.factory)
@@ -374,8 +374,8 @@ it('enters main-thread fallback after repeated worker crashes until reset', asyn
 })
 
 it('drops a late in-flight fallback checkpoint that finishes after worker recovery', async () => {
-  const repoA = await mkdtemp(join(tmpdir(), 'orca-late-fallback-a-'))
-  const repoB = await mkdtemp(join(tmpdir(), 'orca-late-fallback-b-'))
+  const repoA = await mkdtemp(join(tmpdir(), 'whale-late-fallback-a-'))
+  const repoB = await mkdtemp(join(tmpdir(), 'whale-late-fallback-b-'))
   const worktreesA = join(repoA, 'worktrees')
   await mkdir(worktreesA)
   const statA = await stat(worktreesA)
@@ -444,7 +444,7 @@ it('drops a late in-flight fallback checkpoint that finishes after worker recove
 })
 
 it('falls back queued reads after the 3rd crash without spawning a 4th worker', async () => {
-  const fixture = await mkdtemp(join(tmpdir(), 'orca-queued-degrade-'))
+  const fixture = await mkdtemp(join(tmpdir(), 'whale-queued-degrade-'))
   const crashPath = join(fixture, 'crash3')
   const worker = inProcessWorker((_msg: WorktreeStatMessage) => new Promise(() => {}))
   worker.controls.crashesOn = () => true
@@ -478,7 +478,7 @@ it('falls back queued reads after the 3rd crash without spawning a 4th worker', 
 })
 
 it('evicts removed pending folder markers so healthy folders keep detecting Git upgrades', async () => {
-  const fixture = await mkdtemp(join(tmpdir(), 'orca-removed-markers-'))
+  const fixture = await mkdtemp(join(tmpdir(), 'whale-removed-markers-'))
   const healthy = join(fixture, 'healthy')
   await mkdir(join(healthy, '.git'), { recursive: true })
   const held = Promise.withResolvers<Stats>()
@@ -510,7 +510,7 @@ it('evicts removed pending folder markers so healthy folders keep detecting Git 
 })
 
 it('drops a late folder marker signature when local fallback state is cleared', async () => {
-  const fixture = await mkdtemp(join(tmpdir(), 'orca-folder-stat-'))
+  const fixture = await mkdtemp(join(tmpdir(), 'whale-folder-stat-'))
   const marker = join(fixture, '.git')
   await mkdir(marker)
   const stale = await stat(marker)

@@ -26,7 +26,7 @@ import { LarkStateStore } from './lark-state-store'
 
 const APP_SCOUT = 'cli_a1b2c3d4e5f60001'
 const APP_PIP = 'cli_a1b2c3d4e5f60002'
-const SECRET_STORE_SLOT = Symbol.for('orca.host.secretStore')
+const SECRET_STORE_SLOT = Symbol.for('whale.host.secretStore')
 
 function makeSeamAndOutbox() {
   const listeners = new Set<ConversationWatchListener>()
@@ -854,7 +854,7 @@ describe('Feishu/Lark connector end-to-end (fake WS + REST + QR registration)', 
           (op) =>
             op.kind === 'send' &&
             op.msgType === 'text' &&
-            op.content?.includes('Approve Bash: please approve or deny in Orca.')
+            op.content?.includes('Approve Bash: please approve or deny in Whale.')
         )
       ).toBe(true)
     )

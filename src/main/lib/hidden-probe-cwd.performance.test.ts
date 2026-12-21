@@ -52,8 +52,8 @@ describe('hidden-probe-cwd sync fs contract', () => {
   let previousUserDataPath: string | undefined
 
   beforeEach(() => {
-    previousUserDataPath = process.env.ORCA_USER_DATA_PATH
-    tempDir = actualFs.mkdtempSync(join(tmpdir(), 'orca-hidden-probe-cwd-perf-'))
+    previousUserDataPath = process.env.WHALE_USER_DATA_PATH
+    tempDir = actualFs.mkdtempSync(join(tmpdir(), 'whale-hidden-probe-cwd-perf-'))
     invalidateHiddenProbeCwd()
     resetFsSpies()
   })
@@ -61,9 +61,9 @@ describe('hidden-probe-cwd sync fs contract', () => {
   afterEach(() => {
     invalidateHiddenProbeCwd()
     if (previousUserDataPath === undefined) {
-      delete process.env.ORCA_USER_DATA_PATH
+      delete process.env.WHALE_USER_DATA_PATH
     } else {
-      process.env.ORCA_USER_DATA_PATH = previousUserDataPath
+      process.env.WHALE_USER_DATA_PATH = previousUserDataPath
     }
     actualFs.rmSync(tempDir, { recursive: true, force: true })
     vi.restoreAllMocks()
@@ -85,7 +85,7 @@ describe('hidden-probe-cwd sync fs contract', () => {
   })
 
   it('caches distinct roots and the tmpdir fallback independently with 0 warm sync fs calls', () => {
-    delete process.env.ORCA_USER_DATA_PATH
+    delete process.env.WHALE_USER_DATA_PATH
     const rootA = join(tempDir, 'root-a')
     const rootB = join(tempDir, 'root-b')
 

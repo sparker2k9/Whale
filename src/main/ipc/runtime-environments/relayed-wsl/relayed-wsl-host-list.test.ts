@@ -1,6 +1,6 @@
 import { beforeEach, expect, it, vi } from 'vitest'
 
-type Environment = { id: string; name: string; orcadDeployment?: unknown }
+type Environment = { id: string; name: string; whaledDeployment?: unknown }
 const mocks = vi.hoisted(() => ({
   environments: new Array<Environment>(),
   refused: new Set<string>(),
@@ -54,7 +54,7 @@ it('answers null for a paired machine that is offline, and omits one its user di
   mocks.environments = [
     { id: 'away', name: 'Away PC' },
     { id: 'disconnected', name: 'Old PC' },
-    { id: 'local-wsl', name: 'Ubuntu', orcadDeployment: { kind: 'wsl', distro: 'Ubuntu' } }
+    { id: 'local-wsl', name: 'Ubuntu', whaledDeployment: { kind: 'wsl', distro: 'Ubuntu' } }
   ]
   mocks.refused = new Set(['away', 'disconnected', 'local-wsl'])
   mocks.offline = new Set(['away', 'local-wsl'])

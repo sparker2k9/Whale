@@ -18,7 +18,7 @@ afterEach(() => {
 })
 
 async function addAccessLinkServer(): Promise<{ userDataPath: string; key: string; id: string }> {
-  const userDataPath = mkdtempSync(join(tmpdir(), 'orca-access-link-refused-'))
+  const userDataPath = mkdtempSync(join(tmpdir(), 'whale-access-link-refused-'))
   dirs.push(userDataPath)
   const environment = await addEnvironmentFromPairingCode(userDataPath, {
     name: 'Desk',

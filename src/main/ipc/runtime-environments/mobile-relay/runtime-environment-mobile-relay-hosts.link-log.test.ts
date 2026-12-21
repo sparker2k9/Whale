@@ -27,7 +27,7 @@ const mocks = vi.hoisted(() => ({
   )
 }))
 
-vi.mock('../managed-orcad/runtime-environment-managed-tunnel', () => ({
+vi.mock('../managed-whaled/runtime-environment-managed-tunnel', () => ({
   prepareManagedRuntimeRequest: mocks.prepare
 }))
 vi.mock('../../../wsl/host-lifecycle/wsl-host-idle-stop', async (actual) => ({
@@ -42,7 +42,7 @@ vi.mock('./relayable-runtime-environments', () => ({
   listRelayableEnvironments: async () => []
 }))
 vi.mock('../catalog/runtime-environment-registry-root', () => ({
-  getRuntimeEnvironmentRegistryRoot: () => '/tmp/orca-relay-hosts-test'
+  getRuntimeEnvironmentRegistryRoot: () => '/tmp/whale-relay-hosts-test'
 }))
 
 import { createRuntimeEnvironmentMobileRelayHosts } from './runtime-environment-mobile-relay-hosts'

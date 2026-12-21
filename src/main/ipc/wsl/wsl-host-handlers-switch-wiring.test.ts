@@ -54,7 +54,7 @@ describe('the WSL host connector wiring', () => {
     await registerWslHostHandlers({
       // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the wiring reads only these store members.
       store: { getSettings: () => settings, onSettingsChanged: () => {} } as never,
-      getUserDataPath: () => '/tmp/orca-test-user-data',
+      getUserDataPath: () => '/tmp/whale-test-user-data',
       invalidateTransport: () => {}
     })
     const isEnabled = connectorOptions.current?.isEnabled

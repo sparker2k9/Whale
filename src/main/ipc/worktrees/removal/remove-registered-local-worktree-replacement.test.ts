@@ -77,7 +77,7 @@ async function initRepo(path: string): Promise<void> {
 }
 
 beforeEach(async () => {
-  scratchDir = await realpath(await mkdtemp(join(tmpdir(), 'orca-ipc-removal-replacement-')))
+  scratchDir = await realpath(await mkdtemp(join(tmpdir(), 'whale-ipc-removal-replacement-')))
 })
 
 afterEach(async () => {

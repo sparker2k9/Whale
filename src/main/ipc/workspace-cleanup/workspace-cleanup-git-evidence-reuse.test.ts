@@ -62,7 +62,7 @@ function commit(cwd: string, file: string): string {
 }
 
 function createRepoWithWorktree(): { repo: Repo; worktree: Worktree; repoPath: string } {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'orca-cleanup-reuse-')))
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'whale-cleanup-reuse-')))
   tempDirs.push(root)
   const repoPath = join(root, 'repo')
   const worktreePath = join(root, 'wt')

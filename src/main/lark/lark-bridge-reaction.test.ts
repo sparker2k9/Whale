@@ -21,7 +21,7 @@ import { LarkStateStore } from './lark-state-store'
 const APP_SCOUT = 'cli_c1d2e3f4a5b60001'
 const APP_PIP = 'cli_c1d2e3f4a5b60002'
 const FIXED_NOW_MS = 1_700_000_100_000
-const SECRET_STORE_SLOT = Symbol.for('orca.host.secretStore')
+const SECRET_STORE_SLOT = Symbol.for('whale.host.secretStore')
 
 function makeTestSeam() {
   const listeners = new Set<ConversationWatchListener>()

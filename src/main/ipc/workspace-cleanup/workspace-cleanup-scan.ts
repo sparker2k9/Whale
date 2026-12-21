@@ -66,7 +66,7 @@ export async function scanWorkspaceCleanup(
     return { scannedAt, candidates: [], errors: [] }
   }
   const allRepos = store.getRepos()
-  // Hidden source rows (an SSH host now served by its own orcad) are that server's to scan.
+  // Hidden source rows (an SSH host now served by its own whaled) are that server's to scan.
   const visibleRepos = runtimeVisibleRepos(store)
   const repos =
     targetWorktreeIdsByRepo.size > 0
@@ -236,7 +236,7 @@ async function scanLocalRepoWorkspaces(
     WORKTREE_SCAN_CONCURRENCY,
     async (worktree) => {
       throwIfWorkspaceCleanupScanAborted(signal)
-      // Filesystem activity protects external worktrees missing Orca stamps from deletion suggestions.
+      // Filesystem activity protects external worktrees missing Whale stamps from deletion suggestions.
       const persistedActivityWorktree = resolvePersistedWorkspaceCleanupActivityWorktree(worktree)
       const persistedActivityIsRecent = !isWorkspaceInactiveForCleanup(
         persistedActivityWorktree,

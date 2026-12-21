@@ -13,7 +13,7 @@ import type {
 import { isCurrentSshProviderAuthority } from '../../../ssh/connection/authority/ssh-provider-authority'
 import {
   hasValidDirectSshAuthority,
-  listDetectedWorktreesForCapturedRepo
+  listDetectedWorktreesFWhalepturedRepo
 } from './detected-provider-listing'
 import {
   findExactRepoOwner,
@@ -89,7 +89,7 @@ export async function listHostQualifiedDetectedWorktrees(
     }
     return capturedAuthority !== null && isCurrentSshProviderAuthority(capturedAuthority)
   }
-  const result = await listDetectedWorktreesForCapturedRepo(store, repo, isCurrent, providerAbort)
+  const result = await listDetectedWorktreesFWhalepturedRepo(store, repo, isCurrent, providerAbort)
 
   dropWorkspacesTheListingInvalidates(store, result)
 

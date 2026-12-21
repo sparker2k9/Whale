@@ -9,7 +9,7 @@ import { FakeLarkServer } from './__tests__/fake-lark-server'
 import { LarkHostService } from './lark-host-service'
 
 const APP_HELPER = 'cli_a1b2c3d4e5f60009'
-const SECRET_STORE_SLOT = Symbol.for('orca.host.secretStore')
+const SECRET_STORE_SLOT = Symbol.for('whale.host.secretStore')
 
 describe('Lark system notes', () => {
   let dir = ''

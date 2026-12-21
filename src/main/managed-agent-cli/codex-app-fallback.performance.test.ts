@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync 
 import type * as FsPromises from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import type * as ProcessHost from '@orca/process-host'
+import type * as ProcessHost from '@whale/process-host'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 const fsCounts = vi.hoisted(() => ({
@@ -40,7 +40,7 @@ vi.mock('node:fs/promises', async (importOriginal) => {
   return { ...wrapped, default: wrapped }
 })
 
-vi.mock('@orca/process-host', async (importOriginal) => {
+vi.mock('@whale/process-host', async (importOriginal) => {
   const actual = await importOriginal<typeof ProcessHost>()
   return {
     ...actual,
@@ -62,7 +62,7 @@ import { appendAgentFallbackDirsToChildPath } from './managed-agent-cli-registry
 const tempDirs: string[] = []
 
 function makeTempDir(): string {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-codex-fallback-perf-'))
+  const dir = mkdtempSync(join(tmpdir(), 'whale-codex-fallback-perf-'))
   tempDirs.push(dir)
   return dir
 }
@@ -112,14 +112,14 @@ describe('Codex desktop-app terminal-spawn perf contract (STA-27748 / STA-27812 
 
     const macEnv: Record<string, string> = { HOME: home, PATH: join(home, 'empty-bin') }
     appendAgentFallbackDirsToChildPath(macEnv, 'darwin', { includeCodexAppFallback: true })
-    expect(macEnv.ORCA_MANAGED_AGENT_PATH).toBeUndefined()
+    expect(macEnv.WHALE_MANAGED_AGENT_PATH).toBeUndefined()
 
     const winEnv: Record<string, string> = {
       USERPROFILE: home,
       PATH: 'C:\\Windows\\System32'
     }
     appendAgentFallbackDirsToChildPath(winEnv, 'win32', { includeCodexAppFallback: true })
-    expect(winEnv.ORCA_MANAGED_AGENT_PATH).toBeUndefined()
+    expect(winEnv.WHALE_MANAGED_AGENT_PATH).toBeUndefined()
 
     await flushAsyncWork()
     expect(fsCounts).toEqual({ stat: 0, access: 0, readdir: 0, readlink: 0 })
@@ -155,7 +155,7 @@ describe('Codex desktop-app terminal-spawn perf contract (STA-27748 / STA-27812 
       resetFsCounts()
       const plainEnv: Record<string, string> = { HOME: home, PATH: emptyPath }
       expect(buildPtyHostEnv('pty-plain', plainEnv, baseOpts)).toBe(plainEnv)
-      expect(plainEnv.ORCA_MANAGED_AGENT_PATH).toBeUndefined()
+      expect(plainEnv.WHALE_MANAGED_AGENT_PATH).toBeUndefined()
 
       const claudeEnv: Record<string, string> = { HOME: home, PATH: emptyPath }
       buildPtyHostEnv('pty-claude', claudeEnv, {
@@ -163,7 +163,7 @@ describe('Codex desktop-app terminal-spawn perf contract (STA-27748 / STA-27812 
         launchAgent: 'claude',
         launchCommand: 'claude'
       })
-      expect(claudeEnv.ORCA_MANAGED_AGENT_PATH).toBeUndefined()
+      expect(claudeEnv.WHALE_MANAGED_AGENT_PATH).toBeUndefined()
 
       const wslCodexEnv: Record<string, string> = { HOME: home, PATH: emptyPath }
       buildPtyHostEnv('pty-wsl-codex', wslCodexEnv, {
@@ -172,7 +172,7 @@ describe('Codex desktop-app terminal-spawn perf contract (STA-27748 / STA-27812 
         launchAgent: 'codex',
         launchCommand: 'codex'
       })
-      expect(wslCodexEnv.ORCA_MANAGED_AGENT_PATH).toBeUndefined()
+      expect(wslCodexEnv.WHALE_MANAGED_AGENT_PATH).toBeUndefined()
 
       const coldCodexEnv: Record<string, string> = { HOME: home, PATH: pathBin }
       expect(
@@ -182,7 +182,7 @@ describe('Codex desktop-app terminal-spawn perf contract (STA-27748 / STA-27812 
           launchCommand: 'codex'
         })
       ).toBe(coldCodexEnv)
-      expect(coldCodexEnv.ORCA_MANAGED_AGENT_PATH).toBeUndefined()
+      expect(coldCodexEnv.WHALE_MANAGED_AGENT_PATH).toBeUndefined()
       await flushAsyncWork()
       expect(fsCounts).toEqual({ stat: 0, access: 0, readdir: 0, readlink: 0 })
       expect(processCounts.runProcess).toBe(0)
@@ -203,7 +203,7 @@ describe('Codex desktop-app terminal-spawn perf contract (STA-27748 / STA-27812 
         launchAgent: 'codex',
         launchCommand: 'codex'
       })
-      expect(warmedCodexEnv.ORCA_MANAGED_AGENT_PATH).toBe(dirname(bundledMac))
+      expect(warmedCodexEnv.WHALE_MANAGED_AGENT_PATH).toBe(dirname(bundledMac))
       const codexPathParts = warmedCodexEnv.PATH.split(':')
       expect(codexPathParts.indexOf(pathBin)).toBeLessThan(
         codexPathParts.indexOf(dirname(bundledMac))
@@ -211,7 +211,7 @@ describe('Codex desktop-app terminal-spawn perf contract (STA-27748 / STA-27812 
 
       const warmedPlainEnv: Record<string, string> = { HOME: home, PATH: emptyPath }
       buildPtyHostEnv('pty-warmed-plain', warmedPlainEnv, baseOpts)
-      expect(warmedPlainEnv.ORCA_MANAGED_AGENT_PATH).toBe(dirname(bundledMac))
+      expect(warmedPlainEnv.WHALE_MANAGED_AGENT_PATH).toBe(dirname(bundledMac))
 
       const warmedWslEnv: Record<string, string> = { HOME: home, PATH: emptyPath }
       buildPtyHostEnv('pty-warmed-wsl', warmedWslEnv, {
@@ -220,7 +220,7 @@ describe('Codex desktop-app terminal-spawn perf contract (STA-27748 / STA-27812 
         launchAgent: 'codex',
         launchCommand: 'codex'
       })
-      expect(warmedWslEnv.ORCA_MANAGED_AGENT_PATH).toBeUndefined()
+      expect(warmedWslEnv.WHALE_MANAGED_AGENT_PATH).toBeUndefined()
 
       // Past the 30s TTL: Codex launches still append the last-known fallback dir with zero I/O.
       vi.setSystemTime(90_000)
@@ -230,7 +230,7 @@ describe('Codex desktop-app terminal-spawn perf contract (STA-27748 / STA-27812 
         launchAgent: 'codex',
         launchCommand: 'codex'
       })
-      expect(staleCodexEnv.ORCA_MANAGED_AGENT_PATH).toBe(dirname(bundledMac))
+      expect(staleCodexEnv.WHALE_MANAGED_AGENT_PATH).toBe(dirname(bundledMac))
       await flushAsyncWork()
       expect(fsCounts).toEqual({ stat: 0, access: 0, readdir: 0, readlink: 0 })
       expect(processCounts.runProcess).toBe(0)
@@ -278,12 +278,12 @@ describe('Codex desktop-app terminal-spawn perf contract (STA-27748 / STA-27812 
             PATH: `${join(home, `worktree-${i}/.venv/bin`)}:${macPath}`
           }
           buildPtyHostEnv(`pty-mac-repeat-${i}`, env, baseOpts)
-          expect(env.ORCA_MANAGED_AGENT_PATH).toBeUndefined()
+          expect(env.WHALE_MANAGED_AGENT_PATH).toBeUndefined()
         }
         vi.setSystemTime(90_000)
         const macExpiredEnv: Record<string, string> = { HOME: home, PATH: macPath }
         buildPtyHostEnv('pty-mac-expired', macExpiredEnv, baseOpts)
-        expect(macExpiredEnv.ORCA_MANAGED_AGENT_PATH).toBeUndefined()
+        expect(macExpiredEnv.WHALE_MANAGED_AGENT_PATH).toBeUndefined()
         await flushAsyncWork()
         expect(fsCounts).toEqual({ stat: 0, access: 0, readdir: 0, readlink: 0 })
         expect(processCounts.runProcess).toBe(0)
@@ -315,13 +315,13 @@ describe('Codex desktop-app terminal-spawn perf contract (STA-27748 / STA-27812 
             PATH: `${join(home, `worktree-${i}\\.venv\\Scripts`)};${winPath}`
           }
           buildPtyHostEnv(`pty-win-repeat-${i}`, env, baseOpts)
-          expect(env.ORCA_MANAGED_AGENT_PATH).toBeUndefined()
+          expect(env.WHALE_MANAGED_AGENT_PATH).toBeUndefined()
         }
         vi.setSystemTime(140_000)
         codexAppLauncher.provideWindowsCodexAppRegistryReader(null)
         const winExpiredEnv: Record<string, string> = { USERPROFILE: home, PATH: winPath }
         buildPtyHostEnv('pty-win-expired', winExpiredEnv, baseOpts)
-        expect(winExpiredEnv.ORCA_MANAGED_AGENT_PATH).toBeUndefined()
+        expect(winExpiredEnv.WHALE_MANAGED_AGENT_PATH).toBeUndefined()
         await flushAsyncWork()
         expect(fsCounts).toEqual({ stat: 0, access: 0, readdir: 0, readlink: 0 })
         expect(registryReads).toBe(0)

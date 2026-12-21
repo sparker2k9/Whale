@@ -2,7 +2,7 @@ import { expect, it } from 'vitest'
 import { encodeDbusMessage } from './dbus-wire'
 import { dbusMessageLength, decodeDbusMessage } from './dbus-wire-reader'
 
-// A GetSecrets reply captured from gnome-keyring 51.1 for an item holding "orca-test-secret".
+// A GetSecrets reply captured from gnome-keyring 51.1 for an item holding "whale-test-secret".
 const GNOME_KEYRING_GET_SECRETS_REPLY =
   '6c020101870000000e0000003d00000006017300040000003a312e3500000000080167000c617b6f286f6179617973297d00000000000000050175000400000007017300040000003a312e30000000007f000000000000002b0000002f6f72672f667265656465736b746f702f736563726574732f636f6c6c656374696f6e2f6c6f67696e2f3100230000002f6f72672f667265656465736b746f702f736563726574732f73657373696f6e2f73320000000000100000006f7263612d746573742d7365637265740a000000746578742f706c61696e00'
 
@@ -18,7 +18,7 @@ it('decodes a real Secret Service reply and round-trips the same body', () => {
         [
           '/org/freedesktop/secrets/session/s2',
           Buffer.alloc(0),
-          Buffer.from('orca-test-secret'),
+          Buffer.from('whale-test-secret'),
           'text/plain'
         ]
       ]

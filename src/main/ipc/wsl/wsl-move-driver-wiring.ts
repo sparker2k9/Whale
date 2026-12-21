@@ -55,7 +55,7 @@ import {
 } from '../../persistence/moving-wsl-projects/quiescence/wsl-move-scope-guard'
 import { buildWslMoveShellHistoryBlobs } from '../../persistence/moving-wsl-projects/terminal-state/wsl-move-shell-history-blobs'
 import { inspectPtyProviderProcessForRenderer } from '../../providers/pty/process-inspection'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { mainWindow, mainWindowWebContents } from '../../window/app-window-registry'
 import { sendToMainWindow } from '../../window/app-window-routing'
 import { registerWslMoveHandlers } from './wsl-move-handlers'
@@ -79,7 +79,7 @@ import { isWslDistroRegistered } from '../../wsl/discovery/wsl-distro-registry-i
 import { ptyPaneKey } from '../pty/pane/key-state'
 import { tryGetProviderForPty } from '../pty/provider/registry'
 /** The move's IPC handlers; its driver reads every move dependency from this module. */
-export function registerWslMoveWiring(store: Store, runtime: OrcaRuntimeService): void {
+export function registerWslMoveWiring(store: Store, runtime: WhaleRuntimeService): void {
   setWslMoveReloadableWindow(() => {
     const contents = mainWindowWebContents()
     return contents && wslMoveReloadableWindow(contents)
@@ -119,7 +119,7 @@ async function readWslMovePaneShellCwds(
 
 export function createWslMoveDriverDeps(
   store: Store,
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   hostConnect: WslMoveHostConnectMode
 ): WslMoveDriverDeps {
   const userDataPath = app.getPath('userData')

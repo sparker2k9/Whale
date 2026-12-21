@@ -1,4 +1,4 @@
-// QA: a WSL host Orca stopped idle was relaunched without anyone asking. This desktop's own reads of
+// QA: a WSL host Whale stopped idle was relaunched without anyone asking. This desktop's own reads of
 // its paired servers (the project catalog cache, the sidebar's server rows) run on contact, ready or
 // a change, never because a person asked: they prepare the host as background, which never wakes
 // it (phoneWakeFor, pinned in runtime-environment-managed-tunnel.phone-wake.test.ts).
@@ -9,7 +9,7 @@ const mocks = vi.hoisted(() => ({
   prepared: new Array<{ method: string; preparation: { background?: boolean } | undefined }>()
 }))
 
-vi.mock('../managed-orcad/runtime-environment-managed-tunnel', () => ({
+vi.mock('../managed-whaled/runtime-environment-managed-tunnel', () => ({
   prepareManagedRuntimeRequest: async (
     _userDataPath: string,
     _id: string,
@@ -45,7 +45,7 @@ vi.mock('./relayable-runtime-environments', () => ({
   listRelayableEnvironments: async () => []
 }))
 vi.mock('../catalog/runtime-environment-registry-root', () => ({
-  getRuntimeEnvironmentRegistryRoot: () => '/tmp/orca-relay-hosts-test'
+  getRuntimeEnvironmentRegistryRoot: () => '/tmp/whale-relay-hosts-test'
 }))
 
 import { createRuntimeEnvironmentMobileRelayHosts } from './runtime-environment-mobile-relay-hosts'

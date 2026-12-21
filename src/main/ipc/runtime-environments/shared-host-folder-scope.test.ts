@@ -132,7 +132,7 @@ vi.mock('./requests/runtime-environment-support-routing', () => ({
   subscribeSupportRoutedRuntimeEnvironment: vi.fn()
 }))
 
-vi.mock('./managed-orcad/runtime-environment-managed-tunnel', () => ({
+vi.mock('./managed-whaled/runtime-environment-managed-tunnel', () => ({
   resolveManagedRuntimeEnvironment: vi.fn(async (_dir: string, selector: string) => ({
     id: selector,
     name: selector,

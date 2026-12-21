@@ -3,7 +3,7 @@ import { ipcMain } from 'electron'
 import type { IpcHandleRegistrar } from '../lazy-ipc-handle-group'
 import { WSL_DRIVE_PROJECT_HANDLER_CHANNELS } from './lazy-wsl-drive-project-handlers'
 import type { Store } from '../../persistence/loading-store/store'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { registerWslDriveUncConversionHandlers } from './wsl-drive-unc-conversion-handlers'
 import { gitExecFileAsync } from '../../git/command-runner/git-exec-file'
 import { readWorktreeLinks } from './wsl-drive-worktree-links'
@@ -32,7 +32,7 @@ export { WSL_DRIVE_PROJECT_HANDLER_CHANNELS }
 
 export function registerWslDriveProjectHandlers(
   store: Store,
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   ipc: IpcHandleRegistrar = ipcMain
 ): void {
   if (ipc === ipcMain) {

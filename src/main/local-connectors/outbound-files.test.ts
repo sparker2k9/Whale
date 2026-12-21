@@ -50,7 +50,7 @@ describe('local connector outbound files (RPC -> shared owner -> Feishu REST)', 
   let replySeq: number
 
   beforeEach(async () => {
-    dir = mkdtempSync(join(tmpdir(), 'orca-outbound-files-'))
+    dir = mkdtempSync(join(tmpdir(), 'whale-outbound-files-'))
     db = new Database(join(dir, 'journal.db'))
     migrateJournalDomainSchema(db)
     replySeq = 0

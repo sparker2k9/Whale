@@ -70,7 +70,7 @@ function commitFile(cwd: string, name: string): string {
 }
 
 function createRepo(withRemote: boolean): { root: string; repo: Repo } {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'orca-paired-worker-')))
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'whale-paired-worker-')))
   tempDirs.push(root)
   const repoPath = join(root, 'repo')
   git(root, ['init', '-b', 'main', repoPath])

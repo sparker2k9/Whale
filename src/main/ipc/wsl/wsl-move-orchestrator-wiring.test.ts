@@ -28,7 +28,7 @@ const SIDECAR_RECORDS = [{ distro: 'Ubuntu', state: 'failed' }]
 const MAIN_WINDOW = { id: 7 }
 
 vi.mock('electron', () => ({
-  app: { getPath: () => '/tmp/orca-test-user-data', getVersion: () => '0.0.0' },
+  app: { getPath: () => '/tmp/whale-test-user-data', getVersion: () => '0.0.0' },
   ipcMain: {
     handle: (channel: string, listener: (...args: unknown[]) => unknown) =>
       state.handlers.set(channel, listener),
@@ -203,7 +203,7 @@ describe('registerWslMoveOrchestrator', () => {
   })
 
   // The real orchestrator, driven by the policy ports the wiring built; only I/O ports are faked.
-  // autoMoveEnabled goes through the real helper here, so ORCA_WSL_MOVE_AUTO=0 must stop it.
+  // autoMoveEnabled goes through the real helper here, so WHALE_WSL_MOVE_AUTO=0 must stop it.
   it.each([
     [true, undefined, 1],
     [false, undefined, 0],
@@ -213,7 +213,7 @@ describe('registerWslMoveOrchestrator', () => {
     async (on, autoEnv, starts) => {
       vi.stubEnv(WSL_HOSTS_INTERNAL_GATE_ENV, '1')
       if (autoEnv !== undefined) {
-        vi.stubEnv('ORCA_WSL_MOVE_AUTO', autoEnv)
+        vi.stubEnv('WHALE_WSL_MOVE_AUTO', autoEnv)
       }
       state.autoStarts.real = realGate.wslMoveAutoStartsEnabled
       const policy = await import('../../wsl/host-lifecycle/wsl-move-auto-move-policy')

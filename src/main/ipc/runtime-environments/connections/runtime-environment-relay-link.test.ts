@@ -22,7 +22,7 @@ const events: AuthenticatedRuntimeChannelEvents = {
 }
 
 it('decides one link on every dial, so turning it on applies without a restart', () => {
-  vi.stubEnv('ORCA_TEST_REMOTE_RUNTIME_ONE_LINK', '')
+  vi.stubEnv('WHALE_TEST_REMOTE_RUNTIME_ONE_LINK', '')
   const connection: PairedRuntimeConnection = {
     endpoint: runtimeRelayEndpoint({
       v: 1,
@@ -45,7 +45,7 @@ it('decides one link on every dial, so turning it on applies without a restart',
   const off = open(events)
   expect(off).toMatchObject({ ok: false, error: { code: 'relay_one_link_off' } })
 
-  vi.stubEnv('ORCA_TEST_REMOTE_RUNTIME_ONE_LINK', '1')
+  vi.stubEnv('WHALE_TEST_REMOTE_RUNTIME_ONE_LINK', '1')
   const on = open(events)
   expect(on.ok).toBe(true)
   if (on.ok) {

@@ -1,6 +1,6 @@
 import { TERMINAL_FIT_RESTORE_DEADLINE_MS } from '../../shared/terminal/viewport/terminal-fit-restore-deadline'
 import type { RuntimeTerminalDriverState } from '../../shared/remote-runtime/session-graph/runtime-session-contracts'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 
 function boundTerminalFitRestore(pending: Promise<boolean>): Promise<boolean> {
   let timer: ReturnType<typeof setTimeout> | undefined
@@ -25,7 +25,7 @@ export type RuntimeTerminalFitHandlers = {
 /** Shared handlers for terminal fit overrides, active drivers, and desktop fit reclamation. */
 export function createRuntimeTerminalFitHandlers(
   runtime: Pick<
-    OrcaRuntimeService,
+    WhaleRuntimeService,
     'getAllTerminalFitOverrides' | 'getAllTerminalDrivers' | 'reclaimTerminalForDesktop'
   >
 ): RuntimeTerminalFitHandlers {

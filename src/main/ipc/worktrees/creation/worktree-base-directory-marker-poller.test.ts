@@ -35,7 +35,7 @@ vi.mock('node:fs/promises', async (importOriginal) => {
 })
 
 const ROOT = join('/', 'workspaces')
-const REPO_DIR = join(ROOT, 'orca')
+const REPO_DIR = join(ROOT, 'whale')
 // More worktrees than one backstop re-probe slice (64), so a marker can sit outside it.
 const FLEET = 100
 const POLL_INTERVAL_MS = 2_000
@@ -77,7 +77,7 @@ it('emits create for a marker removed while hidden and re-created after reveal',
     key: `base:local:${ROOT}`,
     kind: 'base',
     path: ROOT,
-    repos: new Map([['repo-1', { repoId: 'repo-1', repoName: 'orca', nestWorkspaces: true }]])
+    repos: new Map([['repo-1', { repoId: 'repo-1', repoName: 'whale', nestWorkspaces: true }]])
   }
   let visible = true
   let reveal: (() => void) | null = null

@@ -4,7 +4,7 @@ import { isFolderRepo } from '../../../../shared/repository/repo-kind'
 import { getLocalProjectWorktreeGitOptions } from '../../../workspaces/execution-host/project-runtime-git-options'
 import { runAsWslUserAct, wslDistrosForPath } from '../../../wsl/filesystem/wsl-unc-access-gate'
 import { refreshWslMappedDriveForUserAct } from '../../../wsl/filesystem/wsl-mapped-drive-share'
-import { listDetectedWorktreesForCapturedRepo } from './detected-provider-listing'
+import { listDetectedWorktreesFWhalepturedRepo } from './detected-provider-listing'
 import { findExactRepoOwner, isCapturedRepoCurrent } from './worktree-host-ownership'
 
 /** A clicked Retry is a user act (E9): the scan may start the repo's stopped distro. Callers re-list after. */
@@ -24,6 +24,6 @@ export async function scanWorktreesStartingWslDistro(store: Store, repoId: strin
     return
   }
   await runAsWslUserAct(distros, () =>
-    listDetectedWorktreesForCapturedRepo(store, repo, () => isCapturedRepoCurrent(store, repo))
+    listDetectedWorktreesFWhalepturedRepo(store, repo, () => isCapturedRepoCurrent(store, repo))
   )
 }

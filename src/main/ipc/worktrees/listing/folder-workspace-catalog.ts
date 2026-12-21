@@ -99,7 +99,7 @@ export function buildFolderDetectedWorktrees(store: Store, repo: Repo): Detected
       worktree,
       meta: readWorktreeMetaForHost(store, worktree.id, getRepoExecutionHostId(repo)),
       settings,
-      knownOrcaLayouts: [],
+      knownWhaleLayouts: [],
       isLegacyRepoForVisibility: true,
       worktreeVisibilitySourceMatcher
     })
@@ -127,7 +127,7 @@ export function buildDisconnectedDetectedWorktrees(
       worktree,
       meta,
       settings,
-      knownOrcaLayouts: [],
+      knownWhaleLayouts: [],
       isLegacyRepoForVisibility: true,
       worktreeVisibilitySourceMatcher
     })

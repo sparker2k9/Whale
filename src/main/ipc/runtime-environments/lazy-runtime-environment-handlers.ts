@@ -21,11 +21,11 @@ function createLazyManagedServerActions(
   const load = (): Promise<ManagedServerActions> => {
     if (!cached) {
       cached = Promise.all([
-        import('./managed-orcad/managed-orcad-actions'),
-        import('./managed-orcad/runtime-environment-managed-tunnel')
+        import('./managed-whaled/managed-whaled-actions'),
+        import('./managed-whaled/runtime-environment-managed-tunnel')
       ])
-        .then(([{ createManagedOrcadActions }, { clearManagedServerNotes }]) =>
-          createManagedOrcadActions({
+        .then(([{ createManagedWhaledActions }, { clearManagedServerNotes }]) =>
+          createManagedWhaledActions({
             getUserDataPath: options.getUserDataPath,
             getActiveEnvironmentId: () => options.store.getSettings().activeRuntimeEnvironmentId,
             invalidateTransport: options.invalidateTransport,
@@ -101,70 +101,70 @@ export function registerLazyRuntimeEnvironmentHandlers(
   )
 
   registerLazyIpcHandleGroup(
-    ['runtimeEnvironments:deployOrcad', 'runtimeEnvironments:getOrcadStatus'],
+    ['runtimeEnvironments:deployWhaled', 'runtimeEnvironments:getWhaledStatus'],
     async (ipc) => {
-      const { registerOrcadRuntimeLifecycleHandlers } =
-        await import('./managed-orcad/orcad-runtime-lifecycle-handlers')
-      registerOrcadRuntimeLifecycleHandlers({ getUserDataPath }, ipc)
+      const { registerWhaledRuntimeLifecycleHandlers } =
+        await import('./managed-whaled/whaled-runtime-lifecycle-handlers')
+      registerWhaledRuntimeLifecycleHandlers({ getUserDataPath }, ipc)
     }
   )
 
   registerLazyIpcHandleGroup(
     [
-      'runtimeEnvironments:convertSshHostToManagedOrcad',
-      'runtimeEnvironments:listPendingOrcadMigrations'
+      'runtimeEnvironments:convertSshHostToManagedWhaled',
+      'runtimeEnvironments:listPendingWhaledMigrations'
     ],
     async (ipc) => {
-      const { registerOrcadRuntimeConversionHandlers } =
-        await import('./managed-orcad/orcad-runtime-conversion-handlers')
-      registerOrcadRuntimeConversionHandlers(getUserDataPath, ipc)
+      const { registerWhaledRuntimeConversionHandlers } =
+        await import('./managed-whaled/whaled-runtime-conversion-handlers')
+      registerWhaledRuntimeConversionHandlers(getUserDataPath, ipc)
     }
   )
 
   registerLazyIpcHandleGroup(
     [
-      'runtimeEnvironments:previewOrcadDeltaMove',
-      'runtimeEnvironments:moveOrcadDelta',
-      'runtimeEnvironments:keepOrcadServerVersion'
+      'runtimeEnvironments:previewWhaledDeltaMove',
+      'runtimeEnvironments:moveWhaledDelta',
+      'runtimeEnvironments:keepWhaledServerVersion'
     ],
     async (ipc) => {
-      const { registerOrcadDeltaMoveHandlers } =
-        await import('./managed-orcad/orcad-delta-move-handlers')
-      registerOrcadDeltaMoveHandlers(getUserDataPath, ipc)
+      const { registerWhaledDeltaMoveHandlers } =
+        await import('./managed-whaled/whaled-delta-move-handlers')
+      registerWhaledDeltaMoveHandlers(getUserDataPath, ipc)
     }
   )
 
-  registerLazyIpcHandleGroup(['runtimeEnvironments:allowOrcadMoveLeavingBehind'], async (ipc) => {
-    const { registerOrcadLeaveBehindHandlers } =
-      await import('./managed-orcad/orcad-leave-behind-handlers')
-    registerOrcadLeaveBehindHandlers(ipc)
+  registerLazyIpcHandleGroup(['runtimeEnvironments:allowWhaledMoveLeavingBehind'], async (ipc) => {
+    const { registerWhaledLeaveBehindHandlers } =
+      await import('./managed-whaled/whaled-leave-behind-handlers')
+    registerWhaledLeaveBehindHandlers(ipc)
   })
 
   // CLI runtime RPC uses managedServer actions even before any desktop maintenance IPC fires.
   registerManagedServerActions(createLazyManagedServerActions(options))
   registerManagedHostAgentHookStatusReader(async () => {
     const { readManagedHostAgentHookStatuses } =
-      await import('./managed-orcad/managed-host-agent-hook-status')
+      await import('./managed-whaled/managed-host-agent-hook-status')
     return readManagedHostAgentHookStatuses(getUserDataPath)
   })
   registerLazyIpcHandleGroup(
     [
-      'runtimeEnvironments:updateOrcad',
-      'runtimeEnvironments:rollbackOrcad',
-      'runtimeEnvironments:recoverOrcad',
-      'runtimeEnvironments:restartOrcad',
-      'runtimeEnvironments:reclaimOrcadStaleLock',
-      'runtimeEnvironments:stopOrcad',
-      'runtimeEnvironments:cancelOrcadStop',
-      'runtimeEnvironments:forgetOrcad'
+      'runtimeEnvironments:updateWhaled',
+      'runtimeEnvironments:rollbackWhaled',
+      'runtimeEnvironments:recoverWhaled',
+      'runtimeEnvironments:restartWhaled',
+      'runtimeEnvironments:reclaimWhaledStaleLock',
+      'runtimeEnvironments:stopWhaled',
+      'runtimeEnvironments:cancelWhaledStop',
+      'runtimeEnvironments:forgetWhaled'
     ],
     async (ipc) => {
-      const [{ registerOrcadRuntimeMaintenanceHandlers }, { clearManagedServerNotes }] =
+      const [{ registerWhaledRuntimeMaintenanceHandlers }, { clearManagedServerNotes }] =
         await Promise.all([
-          import('./managed-orcad/orcad-runtime-maintenance-handlers'),
-          import('./managed-orcad/runtime-environment-managed-tunnel')
+          import('./managed-whaled/whaled-runtime-maintenance-handlers'),
+          import('./managed-whaled/runtime-environment-managed-tunnel')
         ])
-      registerOrcadRuntimeMaintenanceHandlers(
+      registerWhaledRuntimeMaintenanceHandlers(
         {
           getUserDataPath,
           getActiveEnvironmentId: () => store.getSettings().activeRuntimeEnvironmentId,

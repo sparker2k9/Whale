@@ -3,7 +3,7 @@ import { unlink } from 'node:fs/promises'
 import { writeEncryptedCredential } from '../../credentials/integration-credential-file'
 import {
   LEGACY_WORKSPACE_ID,
-  ensureOrcaDir,
+  ensurewhaledir,
   ensureWorkspaceTokenDir,
   getWorkspaceTokenPath
 } from './linear-credential-paths'
@@ -31,7 +31,7 @@ import type { SecretAtRestProtection } from '../../../shared/secure-storage/secr
 
 export async function saveWorkspaceToken(workspaceId: string, apiKey: string): Promise<void> {
   return inCredentialFileOrder(`${getWorkspaceTokenPath(workspaceId)}.mutation`, async () => {
-    await ensureOrcaDir()
+    await ensurewhaledir()
     if (workspaceId !== LEGACY_WORKSPACE_ID) {
       await ensureWorkspaceTokenDir()
     }
@@ -52,7 +52,7 @@ export async function loadToken(
   return workspaceTokenFileCache.read(workspaceId, options.force === true)
 }
 
-// How Orca calls Linear for a workspace: its API key, else the login Connect Linear saved.
+// How Whale calls Linear for a workspace: its API key, else the login Connect Linear saved.
 // A login also carries how to swap in a fresh token when Linear refuses the one it holds.
 export type LinearCredential =
   | { apiKey: string }

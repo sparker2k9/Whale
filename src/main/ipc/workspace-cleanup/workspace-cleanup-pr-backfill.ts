@@ -73,7 +73,7 @@ export function createWorkspaceCleanupPRBackfill(
   return cache
 }
 
-/** Refreshes stale or missing linked-PR cache entries before a cleanup scan, bounded and shared across desktop and orcad. */
+/** Refreshes stale or missing linked-PR cache entries before a cleanup scan, bounded and shared across desktop and whaled. */
 export async function backfillWorkspaceCleanupPRCache(args: {
   store: OptionalPRCacheStore
   runtime?: WorkspaceCleanupPRBackfillRuntime | null

@@ -58,7 +58,7 @@ function setJournalHost(j: ConnectorReplyJournal) {
 }
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'orca-post-owner-'))
+  dir = mkdtempSync(join(tmpdir(), 'whale-post-owner-'))
   db = new Database(join(dir, 'journal.db'))
   migrateJournalDomainSchema(db)
   journal = makeJournal(db)

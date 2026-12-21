@@ -22,8 +22,8 @@ import {
 import { setTeammateViewHost } from './teammate-view-channel'
 import { subscribeRuntimeEnvironmentFromPreload } from '../../../../preload/runtime/runtime-environment-subscriptions'
 import { addEnvironmentFromPairingCode } from '../../../../shared/remote-runtime/host-store/runtime-environment-store'
-import { OrcaRuntimeService } from '../../../runtime/orca-runtime'
-import { OrcaRuntimeRpcServer } from '../../../runtime/rpc/server/runtime-rpc'
+import { WhaleRuntimeService } from '../../../runtime/whale-runtime'
+import { WhaleRuntimeRpcServer } from '../../../runtime/rpc/server/runtime-rpc'
 import { STATUS_METHODS } from '../../../runtime/rpc/methods/host-management/status'
 import { PAIRING_METHODS } from '../../../runtime/rpc/methods/pairing/pairing'
 import { ticks } from '../../../runtime/rpc/testing/one-link-burst-streams.test-fixtures'
@@ -103,8 +103,8 @@ function hostWindow() {
 it('leaves normal paired-server connect, getStatus, call and subscribe byte-identical', async () => {
   const serverDataPath = mkdtempSync(join(tmpdir(), 'paired-parity-server-'))
   const clientDataPath = mkdtempSync(join(tmpdir(), 'paired-parity-client-'))
-  const pairedRuntime = new OrcaRuntimeService()
-  const server = new OrcaRuntimeRpcServer({
+  const pairedRuntime = new WhaleRuntimeService()
+  const server = new WhaleRuntimeRpcServer({
     runtime: pairedRuntime,
     userDataPath: serverDataPath,
     enableWebSocket: true,
@@ -256,7 +256,7 @@ it('reads git.diff on a regular folder workspace over a paired server connection
     name: 'Server Folder',
     connectionId: null
   })
-  const server = new OrcaRuntimeRpcServer({
+  const server = new WhaleRuntimeRpcServer({
     runtime: opened.runtime,
     userDataPath: serverDataPath,
     enableWebSocket: true,

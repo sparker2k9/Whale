@@ -94,7 +94,7 @@ const environmentId = toRelayedWslHostEnvironmentId({
   pairedEnvironmentId: 'windows',
   hostEnvironmentId: 'wsl:Ubuntu'
 })
-const dir = mkdtempSync(join(tmpdir(), 'orca-relayed-upload-'))
+const dir = mkdtempSync(join(tmpdir(), 'whale-relayed-upload-'))
 const source = join(dir, 'photo.png')
 writeFileSync(source, 'png bytes')
 afterAll(() => rmSync(dir, { recursive: true, force: true }))
@@ -112,7 +112,7 @@ function request(id = environmentId) {
       modifiedAtMs: stat.mtimeMs
     },
     worktree: 'id:wt',
-    relativePath: '.orca/drops/.photo.png.upload',
+    relativePath: '.whale/drops/.photo.png.upload',
     expectedEnvironmentPairingRevision: 3
   }
 }
@@ -142,7 +142,7 @@ describe('an upload to a WSL host relayed through a paired machine', () => {
         method: 'files.writeBase64Chunk',
         params: expect.objectContaining({
           contentBase64: Buffer.from('png bytes').toString('base64'),
-          relativePath: '.orca/drops/.photo.png.upload',
+          relativePath: '.whale/drops/.photo.png.upload',
           append: false
         }),
         envelope: { executionHost: 'runtime:wsl%3AUbuntu' },
@@ -201,7 +201,7 @@ describe('an upload to a WSL host relayed through a paired machine', () => {
     expect(relayed.map(({ method }) => method)).toEqual(['files.delete', 'files.delete'])
     for (const call of relayed) {
       expect(call).toMatchObject({
-        params: { relativePath: '.orca/drops/.photo.png.upload', recursive: false },
+        params: { relativePath: '.whale/drops/.photo.png.upload', recursive: false },
         envelope: { executionHost: 'runtime:wsl%3AUbuntu' },
         send: { idlePassive: true }
       })

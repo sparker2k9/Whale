@@ -79,7 +79,7 @@ function isDuplicateIdError(error: unknown): boolean {
   )
 }
 
-function errorCauseCode(error: unknown): string {
+function errWhaleuseCode(error: unknown): string {
   if (!error || typeof error !== 'object') {
     return ''
   }
@@ -111,7 +111,7 @@ export function classifyLinearWriteFailure(error: unknown): LinearWriteFailure {
   }
   const message = linearWriteMessage(error)
   const lower = message.toLowerCase()
-  const code = errorCauseCode(error)
+  const code = errWhaleuseCode(error)
   const netError = chromiumNetError(error)
   if (
     lower.includes('enotfound') ||

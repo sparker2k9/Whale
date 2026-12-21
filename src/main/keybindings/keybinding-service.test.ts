@@ -16,7 +16,7 @@ afterEach(() => {
 
 describe('KeybindingService dispatch overrides', () => {
   it('keeps a switched-off dashboard chord stored but stops it claiming the key', () => {
-    const homePath = mkdtempSync(join(tmpdir(), 'orca-keybindings-'))
+    const homePath = mkdtempSync(join(tmpdir(), 'whale-keybindings-'))
     homes.push(homePath)
     let dashboardEnabled = true
     const service = new KeybindingService({
@@ -43,7 +43,7 @@ describe('KeybindingService dispatch overrides', () => {
   })
 
   it('keeps a new profile’s saved board chord stored but lets the key fall through', () => {
-    const homePath = mkdtempSync(join(tmpdir(), 'orca-keybindings-'))
+    const homePath = mkdtempSync(join(tmpdir(), 'whale-keybindings-'))
     homes.push(homePath)
     let workspaceBoardAvailable: boolean | undefined = false
     const service = new KeybindingService({

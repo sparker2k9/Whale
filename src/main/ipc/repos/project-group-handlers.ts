@@ -8,7 +8,7 @@ import { getFolderWorkspaceHostId } from '../../../shared/folder-workspaces/fold
 import { getProjectGroupSubtreeIds } from '../../../shared/project/groups/project-groups'
 import { folderWorkspaceKey } from '../../../shared/workspace/identity/workspace-scope'
 import { ProjectGroupHooksCheck } from '../../../shared/rpc-contract/projects/repo-params'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import type { Store } from '../../persistence/loading-store/store'
 import type { Repo } from '../../../shared/repository/repo-types'
 import type { RepoHostTarget } from '../../../shared/repository/repo-host-identity'
@@ -63,7 +63,7 @@ export function registerProjectGroupHandlers(
   mainWindow: BrowserWindow | null,
   store: Store,
   runtime: Pick<
-    OrcaRuntimeService,
+    WhaleRuntimeService,
     | 'checkProjectGroupHooks'
     | 'assertNoLiveChildWorker'
     | 'assertAgentSessionStoreWritable'
@@ -73,7 +73,7 @@ export function registerProjectGroupHandlers(
     | 'invalidateWorktreeScanCacheForRepo'
   > & {
     readonly windowOwnership?: Pick<
-      OrcaRuntimeService['windowOwnership'],
+      WhaleRuntimeService['windowOwnership'],
       'migrateLocalWorktreeIds'
     >
   },

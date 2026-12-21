@@ -41,7 +41,7 @@ async function addLinkedWorktree(commonDir: string, name: string, branch: string
 }
 
 it('re-lists exactly once when a cached branch stops resolving, even if another pass evicted it first', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-head-refresh-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-head-refresh-'))
   tempDirs.push(root)
   const commonDir = join(root, 'repo', '.git')
   await mkdir(commonDir, { recursive: true })

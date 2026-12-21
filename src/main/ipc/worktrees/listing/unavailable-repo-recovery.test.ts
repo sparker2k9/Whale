@@ -20,7 +20,7 @@ import {
   setWorktreeBaseDirectoryWatcherSyncContext,
   syncWorktreeBaseDirectoryWatchers
 } from '../creation/worktree-base-directory-watcher'
-import { listDetectedWorktreesForCapturedRepo } from './detected-provider-listing'
+import { listDetectedWorktreesFWhalepturedRepo } from './detected-provider-listing'
 import { registerWorktreeChangeInvalidator } from './worktree-change-invalidators'
 import { invalidateDetectedWorktreeScanCache } from './detected-worktree-scan-cache'
 import { closeAllWatchers } from '../../filesystem/watchers/filesystem-watcher-shutdown'
@@ -50,7 +50,7 @@ const git = promisify(execFile)
 installRealWorkerThreadChildProcesses()
 
 it('re-lists the repo and resyncs Files when a missing drive appears', async () => {
-  const scratch = await realpath(await mkdtemp(join(tmpdir(), 'orca-volume-recovery-')))
+  const scratch = await realpath(await mkdtemp(join(tmpdir(), 'whale-volume-recovery-')))
   const drive = join(scratch, 'drive')
   const offline = join(scratch, 'offline')
   const mountDirectory = join(scratch, 'mount-directory')
@@ -81,7 +81,7 @@ it('re-lists the repo and resyncs Files when a missing drive appears', async () 
       metadata[target.id] = next
       return next
     },
-    getSettings: () => ({ workspaceDir: join(scratch, 'orca-workspaces') })
+    getSettings: () => ({ workspaceDir: join(scratch, 'whale-workspaces') })
   })
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: The fixture provides the store reads and metadata writes used by this listing.
   const store = fixtureStore as unknown as Store
@@ -94,7 +94,7 @@ it('re-lists the repo and resyncs Files when a missing drive appears', async () 
   }
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: The catalog watcher uses only the window lifetime and its WebContents sender in this fixture.
   const mainWindow = { isDestroyed: () => false, webContents: sender } as unknown as BrowserWindow
-  const list = () => listDetectedWorktreesForCapturedRepo(store, repo, () => true)
+  const list = () => listDetectedWorktreesFWhalepturedRepo(store, repo, () => true)
   const stopInvalidation = registerWorktreeChangeInvalidator(invalidateDetectedWorktreeScanCache)
   setWorktreeCatalogRouteResolver(null)
   try {

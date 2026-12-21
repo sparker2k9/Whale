@@ -23,7 +23,7 @@ import { LarkHostService } from './lark-host-service'
 import { larkConversationExternalId, larkReplyAccount } from './lark-message-text'
 import { LarkStateStore } from './lark-state-store'
 
-const SECRET_STORE_SLOT = Symbol.for('orca.host.secretStore')
+const SECRET_STORE_SLOT = Symbol.for('whale.host.secretStore')
 
 describe('Feishu/Lark group topic context (real router + bridge + stubbed REST)', () => {
   const tracker: TopicHarnessTracker = { dirs: [], servers: [], services: [] }
@@ -60,7 +60,7 @@ describe('Feishu/Lark group topic context (real router + bridge + stubbed REST)'
     const threadMessages: Record<string, Record<string, unknown>[]> = { omt_alpha: [] }
     const { server, service, fake, outbox, push } = await createHarness({ threadMessages })
 
-    // Pip (another Orca app on this Mac) replies in the topic via the outbox.
+    // Pip (another Whale app on this Mac) replies in the topic via the outbox.
     await push(APP_PIP, {
       id: 'om_pip_ask',
       threadId: 'omt_alpha',

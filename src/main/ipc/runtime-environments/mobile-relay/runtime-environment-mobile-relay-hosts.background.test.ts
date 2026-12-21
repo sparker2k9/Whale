@@ -1,5 +1,5 @@
 // E9: a relayed link opened by a request its client tagged a poll prepares the host as background,
-// which never wakes a WSL host Orca stopped idle; a person's request prepares it as a call.
+// which never wakes a WSL host Whale stopped idle; a person's request prepares it as a call.
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const mocks = vi.hoisted(() => ({
@@ -15,7 +15,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock('../requests/runtime-environment-transport-routing', () => ({
   callRuntimeEnvironment: mocks.call
 }))
-vi.mock('../managed-orcad/runtime-environment-managed-tunnel', () => ({
+vi.mock('../managed-whaled/runtime-environment-managed-tunnel', () => ({
   prepareManagedRuntimeRequest: mocks.prepare
 }))
 vi.mock('./relayable-runtime-environments', () => ({
@@ -26,7 +26,7 @@ vi.mock('./relayable-runtime-environments', () => ({
   listRelayableEnvironments: async () => []
 }))
 vi.mock('../catalog/runtime-environment-registry-root', () => ({
-  getRuntimeEnvironmentRegistryRoot: () => '/tmp/orca-relay-hosts-test'
+  getRuntimeEnvironmentRegistryRoot: () => '/tmp/whale-relay-hosts-test'
 }))
 
 import { createRuntimeEnvironmentMobileRelayHosts } from './runtime-environment-mobile-relay-hosts'

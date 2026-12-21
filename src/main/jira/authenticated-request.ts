@@ -12,7 +12,7 @@ import {
 } from '../../shared/network/fetch-response-body'
 
 // Electron's Chrome UA triggers Atlassian XSRF rejection on token-authenticated writes; no-check does not bypass it.
-const JIRA_API_USER_AGENT = 'Orca'
+const JIRA_API_USER_AGENT = 'Whale'
 
 export type JiraClientForSite = {
   site: JiraSite
@@ -42,7 +42,7 @@ export function authHeader(email: string, apiToken: string, _authType?: JiraAuth
   return `Basic ${Buffer.from(`${email}:${apiToken}`).toString('base64')}`
 }
 
-function describeErrorCause(error: unknown): string | undefined {
+function describeErrWhaleuse(error: unknown): string | undefined {
   if (!error || typeof error !== 'object' || !('cause' in error)) {
     return undefined
   }
@@ -55,7 +55,7 @@ function describeErrorCause(error: unknown): string | undefined {
 
 // Node fetch sends `Accept-Language: *`, which Jira Cloud can answer in any language for accounts without a saved locale.
 function withJiraAcceptLanguage(init: RequestInit, usesNodeFetch: boolean): RequestInit {
-  const language = process.env.ORCA_JIRA_ACCEPT_LANGUAGE?.trim() || (usesNodeFetch ? 'en' : '')
+  const language = process.env.WHALE_JIRA_ACCEPT_LANGUAGE?.trim() || (usesNodeFetch ? 'en' : '')
   const headers = new Headers(init.headers)
   if (!language || headers.has('Accept-Language')) {
     return init
@@ -111,9 +111,9 @@ export async function jiraFetch(
           'jira.transportErrorMessage',
           error instanceof Error ? error.message : String(error)
         )
-        const cause = describeErrorCause(error)
+        const cause = describeErrWhaleuse(error)
         if (cause) {
-          span.setAttribute('jira.transportErrorCause', cause)
+          span.setAttribute('jira.transportErrWhaleuse', cause)
         }
         throw error
       }

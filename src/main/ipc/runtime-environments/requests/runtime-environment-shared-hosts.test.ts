@@ -30,7 +30,7 @@ import { runtimeHostStatusBlockedReason } from '../../../../shared/remote-runtim
 import { SHARED_BOT_HOST_ERRORS } from '../../../../shared/bots/shared-bot-hosts'
 import type { MineShare } from '../../../bots/shared-with-me/shared-bot-pairing'
 import { callRuntimeEnvironment } from './runtime-environment-transport-routing'
-import { OrcaRuntimeService } from '../../../runtime/orca-runtime'
+import { WhaleRuntimeService } from '../../../runtime/whale-runtime'
 import type { Bot } from '../../../../shared/bot-types'
 import { withTeamSharingOn } from '../../../bots/team-share/team-sharing-switch.test-fixture'
 
@@ -85,7 +85,7 @@ it(
   async () => {
     let shareDeviceId = ''
     // The host shares its agent with this teammate's account.
-    const runtime = new OrcaRuntimeService()
+    const runtime = new WhaleRuntimeService()
     const bot = {
       id: 'bot-1',
       shares: [{ kind: 'account', accountId: 'acct-teammate', shareId: 'share-1', addedAt: 1 }]

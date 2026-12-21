@@ -11,14 +11,14 @@ import type {
 } from '../../../shared/wsl-move/wsl-drive-unc-conversion-types'
 import { relaunchAppIfPossible } from '../../startup/quit/app-relaunch'
 import { gitExecFileAsync } from '../../git/command-runner/git-exec-file'
-import { readProfileProjectTransferState } from '../../orca-profiles/project-transfer/profile-project-domain-state'
-import { getOrcaProfileListState } from '../../orca-profiles/profile-index-store'
-import { getProfileUserDataPath } from '../../orca-profiles/profile-storage-paths'
+import { readProfileProjectTransferState } from '../../whale-profiles/project-transfer/profile-project-domain-state'
+import { getWhaleProfileListState } from '../../whale-profiles/profile-index-store'
+import { getProfileUserDataPath } from '../../whale-profiles/profile-storage-paths'
 import type { IpcHandleRegistrar } from '../lazy-ipc-handle-group'
 import { WSL_DRIVE_UNC_CONVERSION_CHANNELS } from './lazy-wsl-drive-project-handlers'
 import type { Store } from '../../persistence/loading-store/store'
 import { pauseWslMoveScope } from '../../persistence/moving-wsl-projects/execution/wsl-move-driver-pause'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { quitProcess } from '../../startup/quit/process-quit-request'
 import { startWslDriveUncConversion } from '../../wsl/filesystem/wsl-drive-unc-conversion-run'
 import { wslHostsGateOpen, wslHostsOptedIn } from '../../wsl/host-lifecycle/wsl-host-gate'
@@ -38,7 +38,7 @@ export { WSL_DRIVE_UNC_CONVERSION_CHANNELS }
 
 export function registerWslDriveUncConversionHandlers(
   store: Store,
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   ipc: IpcHandleRegistrar = ipcMain
 ): void {
   if (ipc === ipcMain) {
@@ -55,7 +55,7 @@ export function registerWslDriveUncConversionHandlers(
       }
       const request = parseRequest(args)
       const userDataPath = app.getPath('userData')
-      const { activeProfileId } = getOrcaProfileListState()
+      const { activeProfileId } = getWhaleProfileListState()
       return startWslDriveUncConversion(
         {
           userDataPath,

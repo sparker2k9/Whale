@@ -1,4 +1,4 @@
-// Real Git: scanning, evaluating, and unregistering prunable worktrees whose directories were removed outside Orca.
+// Real Git: scanning, evaluating, and unregistering prunable worktrees whose directories were removed outside Whale.
 import { execFile } from 'node:child_process'
 import { chmod, mkdir, mkdtemp, readFile, realpath, rm, unlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -93,7 +93,7 @@ function createRemovalContext(repo: Repo): WorktreeIpcContext {
 }
 
 beforeEach(async () => {
-  scratchDir = await realpath(await mkdtemp(join(tmpdir(), 'orca-cleanup-prunable-')))
+  scratchDir = await realpath(await mkdtemp(join(tmpdir(), 'whale-cleanup-prunable-')))
 })
 afterEach(async () => {
   await Promise.all(

@@ -4,7 +4,7 @@ import type { WorktreeMeta } from '../../../../shared/worktree/meta-types'
 import type { DiffCommentBaseMutation } from '../../../../shared/file-review/diff-comment-mutation'
 import { displayNameUpdatePinsLabel } from '../../../../shared/worktree/metadata/display-name-provenance'
 import { parseExecutionHostId } from '../../../../shared/execution-host/execution-host'
-import { stripOrcaProvenanceMetaUpdates } from '../../../workspaces/removal/worktree-removal-safety'
+import { stripWhaleProvenanceMetaUpdates } from '../../../workspaces/removal/worktree-removal-safety'
 import { getRepoIdFromWorktreeId } from '../../../../shared/worktree/id'
 import {
   isWorkspaceKey,
@@ -73,7 +73,7 @@ export function registerWorktreeMetadataHandlers(
               firstAgentMessageRenameError: null
             }
           : validatedUpdates
-      const sanitizedUpdates = stripOrcaProvenanceMetaUpdates(updates)
+      const sanitizedUpdates = stripWhaleProvenanceMetaUpdates(updates)
       // Late terminal activity must not resurrect a removed folder instance (#22712).
       if (isRemovedFolderWorkspaceInstance(store, args.worktreeId, executionHostId)) {
         return null

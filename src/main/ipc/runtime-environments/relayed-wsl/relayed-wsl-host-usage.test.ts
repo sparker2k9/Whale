@@ -7,7 +7,7 @@ const { recorded, opened } = vi.hoisted(() => {
   const streams: { onResponse: (response: unknown) => void }[] = []
   return { recorded: usages, opened: streams }
 })
-vi.mock('../managed-orcad/runtime-environment-managed-tunnel', () => ({
+vi.mock('../managed-whaled/runtime-environment-managed-tunnel', () => ({
   resolveManagedRuntimeEnvironment: async () => ({ id: 'windows', name: 'Windows' })
 }))
 vi.mock('../../../../shared/remote-runtime/host-catalog/runtime-environments', async (actual) => ({

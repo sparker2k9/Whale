@@ -50,7 +50,7 @@ async function appendIndexEntry(entry: Record<string, string>): Promise<void> {
 }
 
 beforeEach(async () => {
-  home = join(await realpath(await mkdtemp(join(tmpdir(), 'orca-kimi-import-'))), '.kimi-code')
+  home = join(await realpath(await mkdtemp(join(tmpdir(), 'whale-kimi-import-'))), '.kimi-code')
   for (const { id, folder } of SESSIONS) {
     await writeSession(join(home, 'sessions', folder, id))
   }

@@ -67,7 +67,7 @@ function commit(cwd: string, file: string): string {
 
 /** One real repo; each worktree is only the `.git` pointer and index file the fingerprint stats. */
 function createFleet(): { repo: Repo; worktrees: Worktree[]; root: string } {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'orca-cleanup-budget-')))
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'whale-cleanup-budget-')))
   tempDirs.push(root)
   const repoPath = join(root, 'repo')
   execFileSync('git', ['init', '-b', 'main', repoPath])

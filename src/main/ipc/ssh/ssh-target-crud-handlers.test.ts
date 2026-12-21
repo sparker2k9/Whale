@@ -18,9 +18,9 @@ vi.mock('../../ssh/targets/ssh-target-registry', async (importOriginal) => ({
 vi.mock('../../ssh/host-server/ssh-host-server-status', () => ({
   clearSshHostServerStatus: vi.fn()
 }))
-vi.mock('../../managed-server/lifecycle/orcad-managed-tunnel', () => ({
-  closeOrcadManagedTunnel: vi.fn(async () => undefined),
-  closeOrcadManagedTunnelsForTarget: vi.fn(async () => undefined)
+vi.mock('../../managed-server/lifecycle/whaled-managed-tunnel', () => ({
+  closeWhaledManagedTunnel: vi.fn(async () => undefined),
+  closeWhaledManagedTunnelsForTarget: vi.fn(async () => undefined)
 }))
 vi.mock('./ssh-renderer-broadcast', () => ({ broadcastSshTargetRemoved: vi.fn() }))
 vi.mock('../../ssh/application/ssh-desktop-host', () => ({
@@ -33,8 +33,8 @@ vi.mock('../browser/desktop-browser-bridge-reconcile', () => ({
 vi.mock('../runtime-environments/catalog/runtime-environment-saved-ids', () => ({
   readSavedRuntimeEnvironmentIds: mocks.savedIds
 }))
-vi.mock('../../managed-server/lifecycle/orcad-managed-migration-status', () => ({
-  listPendingManagedOrcadMigrations: mocks.pendingMigrations
+vi.mock('../../managed-server/lifecycle/whaled-managed-migration-status', () => ({
+  listPendingManagedWhaledMigrations: mocks.pendingMigrations
 }))
 vi.mock('../../../shared/app-lifecycle/app-environment', () => ({
   getAppEnvironment: () => ({ getPath: () => '/user-data' })
@@ -44,7 +44,7 @@ import { getRegisteredSshTargetMutations } from '../../ssh/targets/ssh-target-re
 import { registerSshTargetCrudHandlers } from './ssh-target-crud-handlers'
 import { runTargetLifecycle } from './ssh-target-lifecycle-queue'
 
-const MANAGED_HOST_REFUSAL = /Orca runs on this host/
+const MANAGED_HOST_REFUSAL = /Whale runs on this host/
 
 function seedClaimedTarget(environmentId: string): void {
   mocks.targets.set('ssh-1', {
@@ -53,8 +53,8 @@ function seedClaimedTarget(environmentId: string): void {
     host: 'box',
     port: 22,
     username: '',
-    orcadFence: { environmentId },
-    orcadProvisioning: { requestId: environmentId, name: 'box' }
+    whaledFence: { environmentId },
+    whaledProvisioning: { requestId: environmentId, name: 'box' }
   })
 }
 

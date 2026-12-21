@@ -55,7 +55,7 @@ import {
   TerminalStreamOpcode
 } from '../../../../shared/terminal/stream/terminal-stream-protocol'
 import { typedByOf } from '../../../runtime/rpc/callers/rpc-caller-typed-by'
-import { botMessageTypist } from '../../../bots/bot-typed-in-orca'
+import { botMessageTypist } from '../../../bots/bot-typed-in-whale'
 import { dispatchStarterOf } from '../../../bots/team-share/dispatch-starter'
 import {
   itemsSeenOf,
@@ -429,7 +429,7 @@ it('changes nothing their devices read by viewing alone, and opens no Home for t
   const r = await rig({ firstOpen: true })
   startTerminalsOnTheHost(r)
   hostPagesOnTheCallersComputer(r)
-  // A windowless host's census, as orca serve answers it from main's own graph.
+  // A windowless host's census, as whale serve answers it from main's own graph.
   r.runtime['restoreHeadlessGraphAuthority']()
   const view = openView(r)
   const reads = async () => {

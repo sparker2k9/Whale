@@ -15,7 +15,7 @@ import { kimiHookService } from './hook-service'
 import { buildManagedKimiHooksBlock } from './kimi-hook-config-toml'
 import { localDiskSftp } from '../agent-hooks/installation/remote/local-disk-sftp.test-fixture'
 
-// #49505: a re-serialized config holds Orca's hooks as an inline array.
+// #49505: a re-serialized config holds Whale's hooks as an inline array.
 describe('Kimi hook config ownership', () => {
   let home: string
   let configPath: string
@@ -23,13 +23,13 @@ describe('Kimi hook config ownership', () => {
   let inline: string
 
   beforeEach(() => {
-    home = mkdtempSync(join(tmpdir(), 'orca-kimi-hooks-'))
+    home = mkdtempSync(join(tmpdir(), 'whale-kimi-hooks-'))
     mkdirSync(join(home, '.kimi-code'))
     configPath = join(home, '.kimi-code', 'config.toml')
     homedirMock.mockReturnValue(home)
     vi.stubEnv('KIMI_CODE_HOME', '')
     // Forward slashes keep Windows temp paths free of TOML escape sequences.
-    command = `sh '${home.replaceAll('\\', '/')}/.orca/agent-hooks/kimi-hook.sh'`
+    command = `sh '${home.replaceAll('\\', '/')}/.whale/agent-hooks/kimi-hook.sh'`
     inline = `default_model = "k"\nhooks = [{ event = "Stop", command = "${command}" }]\n`
   })
 
@@ -43,7 +43,7 @@ describe('Kimi hook config ownership', () => {
     expect(kimiHookService.install().state).toBe('error')
     expect((await kimiHookService.installRemote(localDiskSftp(), home)).state).toBe('error')
     expect(readFileSync(configPath, 'utf-8')).toBe(inline)
-    expect(existsSync(join(home, '.orca'))).toBe(false)
+    expect(existsSync(join(home, '.whale'))).toBe(false)
   })
 
   it('leaves hidden blocks untouched until their TOML boundary is known', async () => {
@@ -54,7 +54,7 @@ describe('Kimi hook config ownership', () => {
     expect(kimiHookService.install().state).toBe('error')
     expect((await kimiHookService.installRemote(localDiskSftp(), home)).state).toBe('error')
     expect(readFileSync(configPath, 'utf-8')).toBe(ambiguous)
-    expect(existsSync(join(home, '.orca'))).toBe(false)
+    expect(existsSync(join(home, '.whale'))).toBe(false)
   })
 
   it('keeps reporting a managed command when the table cannot be safely rewritten', async () => {

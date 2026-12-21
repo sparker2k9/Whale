@@ -6,7 +6,7 @@ import type { SshConnectionManager } from '../../ssh/connection/ssh-connection-m
 import { getSshTargetRegistryStore } from '../../ssh/targets/ssh-target-registry'
 import { registerSshBrowseHandler } from './ssh-browse'
 import { submitCredential } from './ssh-passphrase'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { connectInFlight } from './ssh-connect-attempt-registry'
 import { registerPlainSshTerminalHandlers } from './plain-ssh-terminal-handlers'
 import { connectionManager } from './ssh-ipc-context'
@@ -33,7 +33,7 @@ let currentGetMainWindow: () => BrowserWindow | null = () => null
 export async function registerSshHandlers(
   store: Store,
   getMainWindow: () => BrowserWindow | null,
-  runtime?: OrcaRuntimeService,
+  runtime?: WhaleRuntimeService,
   hostInitialization?: Promise<void>
 ): Promise<{ connectionManager: SshConnectionManager; sshStore: SshConnectionStore }> {
   // macOS window recreation re-registers handlers; remove old channels to avoid duplicate registration.
@@ -55,7 +55,7 @@ export async function registerSshHandlers(
     register: (channel, operation) =>
       ipcMain.handle(channel, (_event, args: unknown) => operation(args)),
     beforeReady: () => {
-      // COMPAT(legacy-relay-bridge): terminals an older Orca's relay still runs.
+      // COMPAT(legacy-relay-bridge): terminals an older Whale's relay still runs.
       installLegacyRelayBridgeApplication({
         store,
         connection: (targetId) => connectionManager?.getConnection(targetId) ?? null,
@@ -81,7 +81,7 @@ export async function registerSshHandlers(
       return listener(...args)
     })
   )
-  // COMPAT(legacy-relay-bridge): terminals an older Orca's relay still runs.
+  // COMPAT(legacy-relay-bridge): terminals an older Whale's relay still runs.
   registerLegacyRelayBridgeIpc({ runtime: () => runtime ?? null })
 
   const result = await started

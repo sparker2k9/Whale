@@ -12,7 +12,7 @@ import {
   runAttributedToSshOwner
 } from '../../ssh/connection/ssh-connection-attribution'
 import { getSshTargetRegistryStore } from '../../ssh/targets/ssh-target-registry'
-import { getManagedOrcadFenceEnvironmentId } from '../../../shared/remote-runtime/ssh/managed-orcad-ssh-owner'
+import { getManagedWhaledFenceEnvironmentId } from '../../../shared/remote-runtime/ssh/managed-whaled-ssh-owner'
 import { noteRuntimeEnvironmentConnectRequested } from '../runtime-environments/pairing/runtime-environment-pairing-refusal-registry'
 import {
   decideHostServer,
@@ -60,7 +60,7 @@ export async function connectTarget(
   options: { automatic?: boolean; quiet?: boolean } = {}
 ): Promise<SshConnectionState> {
   await awaitSshStartupReady()
-  const e2eProbePath = process.env.ORCA_E2E_FORBID_LOCAL_SSH_CONNECT_PROBE
+  const e2eProbePath = process.env.WHALE_E2E_FORBID_LOCAL_SSH_CONNECT_PROBE
   if (e2eProbePath) {
     appendFileSync(e2eProbePath, `${JSON.stringify(targetId)}\n`)
     throw new Error('e2e_forbidden_local_ssh_connect')
@@ -75,7 +75,7 @@ export async function connectTarget(
   }
   clearSshCredentialDeclined(targetId)
   // Only explicit user connects may lift the re-pair and crash-loop caps.
-  const managedEnvironmentId = getManagedOrcadFenceEnvironmentId(
+  const managedEnvironmentId = getManagedWhaledFenceEnvironmentId(
     getSshTargetRegistryStore()?.getTarget(targetId)
   )
   if (managedEnvironmentId) {

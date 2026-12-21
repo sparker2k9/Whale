@@ -41,14 +41,14 @@ const git = async (args: string[], cwd: string) =>
   (await execFileAsync('git', args, { cwd })).stdout
 
 async function setupFixture(
-  orcaYaml: string,
+  whaleYaml: string,
   branches: string[],
   hookSettings?: Repo['hookSettings']
 ) {
   const repoPath = join(scratchDir, 'repo')
   await git(['init', '-q', '-b', 'main', repoPath], scratchDir)
   await writeFile(join(repoPath, 'seed.txt'), 'seed\n')
-  await writeFile(join(repoPath, 'orca.yaml'), orcaYaml)
+  await writeFile(join(repoPath, 'whale.yaml'), whaleYaml)
   await git(['add', '-A'], repoPath)
   const commit =
     '-c user.email=a@b.invalid -c user.name=t -c maintenance.auto=false commit -qm seed'
@@ -108,7 +108,7 @@ const finishWt = async (wt: string, opts?: RmOpts) =>
   finishAcceptedWorktreeRemoval(await removeWt(wt, opts), `repo::${wt}`, 'local')
 
 beforeEach(async () => {
-  scratchDir = await realpath(await mkdtemp(join(tmpdir(), 'orca-archive-hook-removal-')))
+  scratchDir = await realpath(await mkdtemp(join(tmpdir(), 'whale-archive-hook-removal-')))
   await mkdir(join(scratchDir, 'records'), { recursive: true })
   await loadWorktreeRemovalRecords(join(scratchDir, 'records'))
 })

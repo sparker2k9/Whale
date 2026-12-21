@@ -46,7 +46,7 @@ import {
   watchRemovedRuntimeEnvironmentTransports
 } from './runtime-environment-removed-transports'
 
-const userDataPath = mkdtempSync(join(tmpdir(), 'orca-removed-headless-'))
+const userDataPath = mkdtempSync(join(tmpdir(), 'whale-removed-headless-'))
 getPathMock.mockReturnValue(userDataPath)
 let fixture: Awaited<ReturnType<typeof startRemovedServerFixture>>
 let stopWatch: (() => void) | undefined

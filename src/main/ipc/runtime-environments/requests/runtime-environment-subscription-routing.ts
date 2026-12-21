@@ -4,11 +4,11 @@ import { getPreferredPairedRuntimeConnection } from '../../../../shared/remote-r
 import { openRelayHostLink } from '../connections/runtime-environment-relay-host-link'
 import { desktopRuntimeClientCapabilities } from '../connections/runtime-environment-shared-control-policy'
 import { ELECTRON_REMOTE_RUNTIME_CLIENT_CAPABILITIES } from '../../../../shared/remote-runtime/protocol/electron-remote-runtime-client-capabilities'
-import { IDLE_HOLDING_BROWSER_STREAMS } from '../../../../shared/remote-runtime/protocol/orcad-runtime-capabilities'
+import { IDLE_HOLDING_BROWSER_STREAMS } from '../../../../shared/remote-runtime/protocol/whaled-runtime-capabilities'
 import {
   resolveManagedRuntimeEnvironment,
   type ManagedRuntimeCallPreparation
-} from '../managed-orcad/runtime-environment-managed-tunnel'
+} from '../managed-whaled/runtime-environment-managed-tunnel'
 import { recordRuntimeEnvironmentUsage } from '../../../../shared/remote-runtime/host-store/runtime-environment-usage-record'
 import type * as Rpc from '../../../../shared/remote-runtime/rpc/runtime-rpc-envelope'
 import { subscribeRemoteRuntimeTransport } from '../../../../shared/remote-runtime/requests/remote-runtime-subscription-transport'
@@ -164,7 +164,7 @@ export async function subscribeRuntimeEnvironment(
             timeoutMs: effectiveTimeoutMs,
             callbacks: callbacksWithMarkUsed,
             // A stream opens on its own (a reconnect, a feed) unless a person's act marked it wake:
-            // its machine must not wake the host for it once Orca stopped it idle (E9).
+            // its machine must not wake the host for it once Whale stopped it idle (E9).
             idlePassive: preparation?.background === true || preparation?.wake !== true,
             signal
           }

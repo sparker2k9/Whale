@@ -21,7 +21,7 @@ export type RemovedRuntimeEnvironmentReconcilerDeps = {
 export type RemovedRuntimeEnvironmentReconciler = { request: () => void; stop: () => void }
 
 /** Retires the transports of servers that leave the saved list, whoever removed them (Settings,
- *  `orca environment rm`, a script) (#20995). Gone means listed by the last read or still holding
+ *  `whale environment rm`, a script) (#20995). Gone means listed by the last read or still holding
  *  a transport, and not kept now. A server still held after its retirement, or a read that fails
  *  while something could need retiring, is retried on one timer (1 s doubling to 60 s) that
  *  resets once nothing is left. An unreadable list retires nothing.

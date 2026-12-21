@@ -1,4 +1,4 @@
-// @orca-isolated-worker -- uses inline environment store and closes process-wide store owner.
+// @whale-isolated-worker -- uses inline environment store and closes process-wide store owner.
 import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -88,8 +88,8 @@ afterAll(async () => {
 })
 
 it('keeps a single-use link unused when the save is refused, and retires it once a retry saves', async () => {
-  const clientDir = mkdtempSync(join(tmpdir(), 'orca-pairing-client-'))
-  const hostDir = mkdtempSync(join(tmpdir(), 'orca-pairing-host-'))
+  const clientDir = mkdtempSync(join(tmpdir(), 'whale-pairing-client-'))
+  const hostDir = mkdtempSync(join(tmpdir(), 'whale-pairing-host-'))
   tempDirs.push(clientDir, hostDir)
   await addEnvironmentFromPairingCode(clientDir, {
     name: 'build',
@@ -123,8 +123,8 @@ it('keeps a single-use link unused when the save is refused, and retires it once
 })
 
 it('does not overwrite a newer pairing saved while ticket exchange is in flight', async () => {
-  const clientDir = mkdtempSync(join(tmpdir(), 'orca-pairing-client-'))
-  const hostDir = mkdtempSync(join(tmpdir(), 'orca-pairing-host-'))
+  const clientDir = mkdtempSync(join(tmpdir(), 'whale-pairing-client-'))
+  const hostDir = mkdtempSync(join(tmpdir(), 'whale-pairing-host-'))
   tempDirs.push(clientDir, hostDir)
   const registry = new DeviceRegistry(hostDir)
   const linkA = registry.getOrCreatePendingDevice('Runtime', 'runtime')

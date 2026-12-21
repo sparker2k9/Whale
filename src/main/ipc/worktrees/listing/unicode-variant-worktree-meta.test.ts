@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { hostWorktreeTarget } from '../../../../shared/worktree/host-qualified-identity'
-import { getDefaultWorkspaceSession } from '../../../../shared/orca-profiles/constants'
+import { getDefaultWorkspaceSession } from '../../../../shared/whale-profiles/constants'
 import { worktreeWorkspaceKey } from '../../../../shared/workspace/identity/workspace-scope'
 import {
   closeTestStores,
@@ -13,7 +13,7 @@ import {
 } from '../../../persistence/persistence-test-harness'
 import type { Store } from '../../../persistence/loading-store/store'
 import { terminalTab } from '../../../persistence/__fixtures__/wsl-mover/wsl-mover-profile-rows'
-import { OrcaRuntimeService } from '../../../runtime/orca-runtime'
+import { WhaleRuntimeService } from '../../../runtime/whale-runtime'
 import { adoptUnicodeVariantWorktreeMeta } from '../../../workspaces/catalog/unicode-variant-worktree-meta'
 import { buildDetectedGitWorktrees } from './ssh-worktree-fallback'
 
@@ -47,7 +47,7 @@ describe('worktree metadata saved under another Unicode spelling of a listed pat
   beforeEach(() => {
     // Unicode spellings are one folder only on macOS.
     Object.defineProperty(process, 'platform', { configurable: true, value: 'darwin' })
-    testState.dir = mkdtempSync(join(tmpdir(), 'orca-unicode-meta-'))
+    testState.dir = mkdtempSync(join(tmpdir(), 'whale-unicode-meta-'))
   })
   afterEach(async () => {
     Object.defineProperty(process, 'platform', { configurable: true, value: realPlatform })
@@ -60,7 +60,11 @@ describe('worktree metadata saved under another Unicode spelling of a listed pat
     const store = createStore()
     const repo = makeRepo({ id: 'repo-1', path: '/v/repo', externalWorktreeVisibility: 'hide' })
     store.addRepo(repo)
-    store.setWorktreeMeta(local(nfdId), { displayName: 'Old task', orcaCreatedAt: 1, sortOrder: 7 })
+    store.setWorktreeMeta(local(nfdId), {
+      displayName: 'Old task',
+      whaleCreatedAt: 1,
+      sortOrder: 7
+    })
     return { store, repo }
   }
 
@@ -94,7 +98,7 @@ describe('worktree metadata saved under another Unicode spelling of a listed pat
   it('keeps saved branch-retention policy when removal names a Unicode alias before listing', async () => {
     const { store, repo } = setup()
     const saved = store.setWorktreeMeta(local(nfdId), { preserveBranchOnDelete: true })
-    class RemovalRuntime extends OrcaRuntimeService {
+    class RemovalRuntime extends WhaleRuntimeService {
       protected override async listRepoWorktreesForListing() {
         return { ok: true, worktrees: gitRows }
       }
@@ -115,7 +119,7 @@ describe('worktree metadata saved under another Unicode spelling of a listed pat
         isBare: false,
         isMainWorktree: false
       }))
-      class ChurnRuntime extends OrcaRuntimeService {
+      class ChurnRuntime extends WhaleRuntimeService {
         protected override async listRepoWorktreesForListing() {
           return { ok: true, worktrees: churnRows }
         }
@@ -135,7 +139,7 @@ describe('worktree metadata saved under another Unicode spelling of a listed pat
     const saved = store.setWorktreeMeta(local(nfdId), { preserveBranchOnDelete: true })
     // Full listing runs while the non-ASCII checkout is absent (only ASCII main worktree listed).
     expect(adoptUnicodeVariantWorktreeMeta(store, repo, [{ path: repo.path }])).toBe(false)
-    class RestoredRuntime extends OrcaRuntimeService {
+    class RestoredRuntime extends WhaleRuntimeService {
       protected override async listRepoWorktreesForListing() {
         return { ok: true, worktrees: gitRows }
       }
@@ -197,7 +201,7 @@ describe('worktree metadata saved under another Unicode spelling of a listed pat
     store.addRepo(repo)
     // The first host to write a locator owns its raw metadata, session and lineage buckets.
     store.setWorktreeMeta(hostWorktreeTarget({ id: nfdId, hostId: 'ssh:box' }), {})
-    store.setWorktreeMeta(local(nfdId), { displayName: 'Old task', orcaCreatedAt: 1 })
+    store.setWorktreeMeta(local(nfdId), { displayName: 'Old task', whaleCreatedAt: 1 })
 
     buildDetectedGitWorktrees(store, repo, gitRows)
 

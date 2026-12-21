@@ -102,7 +102,7 @@ describe('desktop re-add of a removed project (#40409)', () => {
   })
 
   it('a failed Set up existing folder leaves the chats on the tombstone; a later Add project moves them', async () => {
-    sandbox = await realpath(await mkdtemp(join(tmpdir(), 'orca-readd-')))
+    sandbox = await realpath(await mkdtemp(join(tmpdir(), 'whale-readd-')))
     const dir = join(sandbox, 'project')
     await mkdir(dir)
     const store = createSqliteTestStore(Store, { dataFile: join(sandbox, 'profile', 'data.json') })
@@ -130,7 +130,7 @@ describe('desktop re-add of a removed project (#40409)', () => {
     const [repo] = store.getRepos()
     expect(await shown).toEqual(['chat-1'])
     expect(repo.id).not.toBe(OLD)
-    // A folder project's root id is `<repoId>::<path>`, which Orca records as a git-worktree location.
+    // A folder project's root id is `<repoId>::<path>`, which Whale records as a git-worktree location.
     expect(chats.locations()).toEqual([
       { workspaceId: `${repo.id}::${dir}`, workspaceKind: 'git-worktree' }
     ])

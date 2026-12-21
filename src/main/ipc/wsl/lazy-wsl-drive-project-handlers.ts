@@ -1,6 +1,6 @@
 import { ipcMain } from 'electron'
 import type { Store } from '../../persistence/loading-store/store'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { registerLazyIpcHandleGroup } from '../lazy-ipc-handle-group'
 
 export const WSL_DRIVE_PROJECT_HANDLER_CHANNELS = [
@@ -20,7 +20,7 @@ export const WSL_DRIVE_UNC_CONVERSION_CHANNELS = [
 
 export function registerLazyWslDriveProjectHandlers(
   store: Store,
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
 ): void {
   const channels = [...WSL_DRIVE_PROJECT_HANDLER_CHANNELS, ...WSL_DRIVE_UNC_CONVERSION_CHANNELS]
   for (const channel of channels) {

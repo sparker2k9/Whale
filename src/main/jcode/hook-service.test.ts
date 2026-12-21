@@ -26,7 +26,7 @@ describe('jcode hook install', () => {
   const env = { ...process.env }
 
   beforeEach(() => {
-    home = mkdtempSync(join(tmpdir(), 'orca-jcode-hooks-'))
+    home = mkdtempSync(join(tmpdir(), 'whale-jcode-hooks-'))
     mkdirSync(join(home, '.jcode'))
     Object.assign(process.env, { HOME: home, USERPROFILE: home, JCODE_HOME: join(home, '.jcode') })
   })

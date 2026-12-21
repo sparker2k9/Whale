@@ -185,7 +185,7 @@ describe('worktree background FS libuv-bound contract', () => {
   it('retains > 512 sparse-checkout cache entries without eviction thrashing', async () => {
     const detectSpy = vi.spyOn(worktreeSparseState, 'detectSparseCheckout').mockResolvedValue(false)
     const entryCount = 600
-    const repoPath = '/tmp/orca-retention-repo'
+    const repoPath = '/tmp/whale-retention-repo'
 
     for (let i = 0; i < entryCount; i += 1) {
       await detectSparseCheckoutCached(repoPath, `${repoPath}-wt-${i}`)
@@ -200,7 +200,7 @@ describe('worktree background FS libuv-bound contract', () => {
   })
 
   it('short-circuits annotateSparseCheckoutStatus when repo config disables sparse checkout', async () => {
-    const root = makeTempDir('orca-sparse-fast-')
+    const root = makeTempDir('whale-sparse-fast-')
     const repoDir = path.join(root, 'repo')
     mkdirSync(path.join(repoDir, '.git', 'worktrees', 'wt-1', 'info'), { recursive: true })
     writeFileSync(

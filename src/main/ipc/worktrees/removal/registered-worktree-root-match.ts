@@ -44,7 +44,7 @@ export async function findRegisteredWorktreeRoot(
   return bestRoot
 }
 
-/** Repo paths and Task Folder roots come from Orca's records; a Git listing never names a Task Folder root. */
+/** Repo paths and Task Folder roots come from Whale's records; a Git listing never names a Task Folder root. */
 export function isRecordedLocalRoot(
   targetPath: string,
   localRepos: Iterable<Pick<Repo, 'path'>>,

@@ -4,7 +4,7 @@ import type { WorktreeMeta } from '../../../../shared/worktree/meta-types'
 import type { DetectedWorktree, GitWorktreeInfo } from '../../../../shared/worktree/types'
 import { composeWorktreeId } from '../../../../shared/worktree/id'
 import { getProjectHostSetupWorktreeMeta } from '../../../../shared/project/host-setup/project-host-setup-lookup'
-import { hasStrongOrcaMetadata } from '../../../../shared/worktree/visibility/ownership'
+import { hasStrongWhaleMetadata } from '../../../../shared/worktree/visibility/ownership'
 import type { Store } from '../../../persistence/loading-store/store'
 import { readWorktreeMetaForRepo } from '../../../persistence/host-qualified-worktree-meta'
 import { WORKTREE_METADATA_DOMAINS } from '../../../persistence/profile-save-domains'
@@ -18,7 +18,7 @@ import {
 import {
   computeWorktreeListingMetaFlags,
   META_FLAG_EXISTS,
-  META_FLAG_STRONG_ORCA,
+  META_FLAG_STRONG_WHALE,
   toDetectedListingRepoSnapshot
 } from '../../../workspaces/catalog/worker/worktree-catalog-worker-protocol'
 import { mergeWorktree } from '../metadata/worktree-metadata-merge'
@@ -174,8 +174,8 @@ export async function buildDetectedGitWorktreesAsync(
       reread &&
       result.rows.some(
         (row, i) =>
-          hasStrongOrcaMetadata(liveMetas[i]) !==
-          (((metaFlagsById[row.id] ?? 0) & META_FLAG_STRONG_ORCA) !== 0)
+          hasStrongWhaleMetadata(liveMetas[i]) !==
+          (((metaFlagsById[row.id] ?? 0) & META_FLAG_STRONG_WHALE) !== 0)
       )
     ) {
       return options.fallback()

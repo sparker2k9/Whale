@@ -1,7 +1,7 @@
 /** R38: which moved projects' folders a replaced distro still has, read through its running host. */
 import { Readable } from 'node:stream'
 import { execCommand } from '../../ssh/remote-exec/remote-exec-command'
-import { createWslOrcadHostTransport } from '../../wsl/orcad/wsl-orcad-host-transport'
+import { createWslWhaledHostTransport } from '../../wsl/whaled/wsl-whaled-host-transport'
 
 const CHECK_TIMEOUT_MS = 15_000
 
@@ -31,7 +31,7 @@ export async function readWslFoldersPresent(
   }
   const signal = AbortSignal.timeout(CHECK_TIMEOUT_MS)
   // As the host's pinned account (or the default user), so "there" means the user can use it.
-  const transport = createWslOrcadHostTransport({
+  const transport = createWslWhaledHostTransport({
     target: { kind: 'wsl', id: environmentId, distro, label: distro },
     commandLoops: false,
     signal

@@ -76,7 +76,7 @@ import { resolveWorktreeCreateBase } from '../../workspaces/creation/worktree-cr
 import type { ForgeProviderId } from '../../source-control/forge-provider'
 import { validateGitPushTarget } from '../../git/remotes/push-target-validation'
 import { gitExecFileAsync } from '../../git/command-runner/git-exec-file'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import type {
   RemoteFetchResult,
   RemoteTrackingBase
@@ -100,9 +100,9 @@ import {
 import { isTuiAgent } from '../../../shared/agent-launch/catalog/tui-agent-config'
 import { notifyWorktreesChanged } from './worktree-change-notifications'
 import {
-  extendOrcaWorktreeSettle,
-  runOrcaWorktreeMutation
-} from './listing/orca-worktree-mutation-echo'
+  extendWhaleWorktreeSettle,
+  runWhaleWorktreeMutation
+} from './listing/whale-worktree-mutation-echo'
 
 type CreateWorktreeArgsWithSystemProvenance = CreateWorktreeArgs & {
   automationProvenance?: AutomationWorkspaceProvenance
@@ -426,7 +426,7 @@ export function recordWorkspaceLineageForCreatedWorktree(
 
 /** Same refusal as the RPC create, before any checkout exists: a well-formed ref from another store. */
 async function assertCreatableCrossStoreParent(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   parent: NonNullable<CreateWorktreeArgs['crossStoreParent']>
 ): Promise<void> {
   // IPC args are unchecked.
@@ -437,7 +437,7 @@ async function assertCreatableCrossStoreParent(
 }
 
 async function spawnLocalStartupAndSetupTerminals(args: {
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
   worktree: Worktree
   startup: CreateWorktreeArgs['startup']
   setup: CreateWorktreeResult['setup']
@@ -842,7 +842,7 @@ async function adoptExistingForkRemoteForBranch(
     )
   }
   const restored = await restoreUpstreamAfterMaterialize(execGit, repoPath, target)
-  // Persist inherited Orca ownership for orphan cleanup; derive repo ID because IPC and runtime callers supply different context.
+  // Persist inherited Whale ownership for orphan cleanup; derive repo ID because IPC and runtime callers supply different context.
   const ownerRepoId = repoId ?? (worktree ? getRepoIdFromWorktreeId(worktree.id) : undefined)
   const owned =
     store !== undefined &&
@@ -988,7 +988,7 @@ export function createLocalWorktree(
   repo: Repo,
   store: Store,
   mainWindow: BroadcastableWindow | null,
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   timing: WorktreeCreateTimingRecorder = createWorktreeCreateTimingRecorder(),
   onWorkspaceCreated?: (worktreeId: string) => void
 ): Promise<CreateWorktreeResult> {
@@ -1024,7 +1024,7 @@ async function performLocalWorktreeCreate(
   mainWindow: BroadcastableWindow | null,
   rearm: PreparationRearmHolder,
   timing: WorktreeCreateTimingRecorder,
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   pathClaim: WorktreeCreatePathClaim,
   onWorkspaceCreated?: (worktreeId: string) => void
 ): Promise<CreateWorktreeResult> {
@@ -1753,7 +1753,7 @@ async function performLocalWorktreeCreate(
   try {
     // The mutation's trailing invalidation keeps older detected scans from publishing pre-create catalogs.
     addResult =
-      (await runOrcaWorktreeMutation(repo.id, () =>
+      (await runWhaleWorktreeMutation(repo.id, () =>
         timing.time('git_worktree_add', async () => {
           // Exact mode skips prepared checkouts so the final write is a non-forcing `worktree add -b`.
           if (
@@ -1921,10 +1921,10 @@ async function performLocalWorktreeCreate(
     lastActivityAt: now,
     // createdAt protects the new worktree from ambient PTY bumps for CREATE_GRACE_MS.
     createdAt: now,
-    orcaCreatedAt: now,
-    orcaCreationSource: 'desktop',
+    whaleCreatedAt: now,
+    whaleCreationSource: 'desktop',
     creatorProvenance: { kind: 'host' },
-    orcaCreationWorkspaceLayout: getWorktreeCreationLayout(repo, settings),
+    whaleCreationWorkspaceLayout: getWorktreeCreationLayout(repo, settings),
     ...(args.automationProvenance ? { automationProvenance: args.automationProvenance } : {}),
     ...(args.cliProvenance ? { cliProvenance: args.cliProvenance } : {}),
     baseRef: metadataBaseRef,
@@ -2172,7 +2172,7 @@ async function performLocalWorktreeCreate(
     )
   }
 
-  extendOrcaWorktreeSettle(repo.id)
+  extendWhaleWorktreeSettle(repo.id)
   notifyLineageRepos(
     (repoId) => {
       notifyWorktreesChanged(mainWindow, repoId)

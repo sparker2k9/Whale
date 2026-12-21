@@ -2,7 +2,7 @@ import { ipcMain } from 'electron'
 import { setGitHubWorkItemMutationPort } from '../../github/work-items/github-work-item-mutation-port'
 import { electronPRRefreshRenderer } from '../../host/electron-pr-refresh-renderer'
 import type { Store } from '../../persistence/loading-store/store'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import type { StatsCollector } from '../../stats/collector'
 import { registerLazyIpcHandleGroup } from '../lazy-ipc-handle-group'
 import { registerGitHubPRRefreshHandlers } from './github-pr-refresh-handlers'
@@ -41,7 +41,7 @@ function clearChannels(channels: readonly string[]): void {
 export function registerGitHubHandlers(
   store: Store,
   stats: StatsCollector,
-  runtime: Pick<OrcaRuntimeService, 'notifyPullRequestChangedForRemoteClients'>
+  runtime: Pick<WhaleRuntimeService, 'notifyPullRequestChangedForRemoteClients'>
 ): void {
   setGitHubWorkItemMutationPort(broadcastGitHubWorkItemMutation)
   registerGitHubPRRefreshHandlers(store, stats, runtime, ipcMain, electronPRRefreshRenderer)

@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { RUNTIME_PROTOCOL_VERSION } from '../../../shared/remote-runtime/protocol/protocol-version'
 import type { RuntimeHostStatusSnapshot } from '../../../shared/remote-runtime/host-status/runtime-host-status'
 import { receiptFeed } from './receipt-feed'
@@ -30,7 +30,7 @@ vi.mock('../../window/app-window-routing', () => ({
 vi.mock('../../runtime/hosts/platform-probe/host-descriptor', () => ({
   getPublishedHostDescriptor: () => null
 }))
-vi.mock('../../orca-profiles/profile-storage-paths', () => ({
+vi.mock('../../whale-profiles/profile-storage-paths', () => ({
   getProfileUserDataPath: () => '/profile'
 }))
 vi.mock('../../agent-cli-update/desktop-receipt-inbox', () => ({
@@ -101,7 +101,7 @@ it('uses only verified capable desktop sockets and the local profile fallback', 
     agentCliAutoUpdate: () => ({ get: async () => ({ token: () => undefined }) })
   }
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: This fixture implements only the local status, identity and runner methods used by registration.
-  const owner = runtime as unknown as OrcaRuntimeService
+  const owner = runtime as unknown as WhaleRuntimeService
   mocks.connect.mockRejectedValueOnce(new Error('disk'))
   vi.spyOn(console, 'warn').mockImplementation(() => {})
   registerDesktopReceipts(owner)

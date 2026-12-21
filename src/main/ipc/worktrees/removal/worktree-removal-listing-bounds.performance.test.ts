@@ -178,7 +178,7 @@ beforeEach(async () => {
   hookState.onRun = undefined
   clearSparseCheckoutStateCache()
 
-  scratchDir = await realpath(await mkdtemp(join(tmpdir(), 'orca-wt-remove-bounds-')))
+  scratchDir = await realpath(await mkdtemp(join(tmpdir(), 'whale-wt-remove-bounds-')))
   repoPath = join(scratchDir, 'repo')
   targetWorktree = join(scratchDir, 'target')
   siblingWorktree = join(scratchDir, 'sibling')

@@ -2,7 +2,7 @@ import type {
   MobileDesktopRelayHosts,
   MobileDesktopRelayHostWatch
 } from '../../../runtime/mobile-desktop-relay/mobile-desktop-relay-hosts'
-import type { ManagedRuntimeCallPreparation } from '../managed-orcad/runtime-environment-managed-tunnel'
+import type { ManagedRuntimeCallPreparation } from '../managed-whaled/runtime-environment-managed-tunnel'
 import { isRuntimeEnvironmentManuallyDisconnected } from '../connectivity/runtime-environment-manual-disconnect'
 import { getRuntimeEnvironmentTransportGeneration } from '../connections/runtime-environment-transport-generation'
 import { subscribeRuntimeEnvironment } from '../requests/runtime-environment-transport-routing'

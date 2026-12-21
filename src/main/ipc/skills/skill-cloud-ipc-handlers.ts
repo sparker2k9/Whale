@@ -9,7 +9,7 @@ import type {
 } from '../../../shared/skills/discovery/skills'
 import type { SkillCloudDownloadGrant } from '../../../shared/skills/sharing/skill-cloud-contract'
 import type { SkillBundleInstallProgress } from '../../../shared/skills/installation/skill-bundle-install-contract'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import {
   installSkillBundleCloudGrant,
   installSkillCloudGrant
@@ -46,7 +46,7 @@ export type SkillShareDiscover = (
   skillDirectories?: readonly string[]
 ) => Promise<SkillDiscoveryResult>
 
-function registerSharingHandlers(runtime: OrcaRuntimeService, discover: SkillShareDiscover): void {
+function registerSharingHandlers(runtime: WhaleRuntimeService, discover: SkillShareDiscover): void {
   const preparations = new SkillSharePreparationService(
     join(app.getPath('userData'), 'skill-share-preparations'),
     {
@@ -88,7 +88,7 @@ function registerSharingHandlers(runtime: OrcaRuntimeService, discover: SkillSha
   })
 }
 
-function registerCloudInstallHandlers(runtime: OrcaRuntimeService): void {
+function registerCloudInstallHandlers(runtime: WhaleRuntimeService): void {
   const remoteInstallCancellation = new SkillRemoteInstallCancellation()
   const installAuthorizedGrant = async (
     grant: SkillCloudDownloadGrant,
@@ -294,7 +294,7 @@ function registerCloudInstallHandlers(runtime: OrcaRuntimeService): void {
 }
 
 export function registerSkillCloudIpcHandlers(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   discover: SkillShareDiscover
 ): void {
   registerSharingHandlers(runtime, discover)

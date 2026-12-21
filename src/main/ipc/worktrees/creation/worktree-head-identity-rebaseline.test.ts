@@ -92,7 +92,7 @@ describe('resolveCachedBranchRefs packed-refs-only pass', () => {
       }
     ]
   ])('%s', async (_name, c) => {
-    const root = await mkdtemp(join(tmpdir(), 'orca-head-rebaseline-'))
+    const root = await mkdtemp(join(tmpdir(), 'whale-head-rebaseline-'))
     roots.push(root)
     const commonDirPath = join(root, '.git')
     await mkdir(join(commonDirPath, 'refs', 'heads'), { recursive: true })

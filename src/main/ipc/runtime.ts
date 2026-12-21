@@ -1,6 +1,6 @@
 import type { RendererStatusPublication } from '../../shared/agent-status/renderer-status-publication'
 import { BrowserWindow, ipcMain } from 'electron'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import type {
   RuntimeRendererSyncWindowGraph,
   RuntimeStatus,
@@ -29,7 +29,7 @@ import { warmGitBashAvailabilityWithin } from '../pty/shell-startup/git-bash'
 import { MACHINE_NAME_PUBLISH_WAIT_MS } from '../runtime/hosts/platform-probe/runtime-machine-name'
 import { WindowAgentSenderDeltaEncoder } from '../../shared/orchestration/mailbox/agent-sender-publication-delta'
 
-export function registerRuntimeHandlers(runtime: OrcaRuntimeService): void {
+export function registerRuntimeHandlers(runtime: WhaleRuntimeService): void {
   void ensureBundledMobileWebBundleCheckedAsync().catch(() => {})
   const terminalFitHandlers = createRuntimeTerminalFitHandlers(runtime)
   const senderDeltaEncoder = new WindowAgentSenderDeltaEncoder()

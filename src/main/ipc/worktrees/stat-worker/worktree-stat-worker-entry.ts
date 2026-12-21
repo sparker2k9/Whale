@@ -3,7 +3,7 @@ import { installWorkerSendLedger } from '../../../worker-threads/worker-send-led
 import { createWorktreeStatDispatcher } from './worktree-stat-dispatcher'
 import type { WorktreeStatMessage } from './worktree-stat-protocol'
 
-installWorkerSendLedger('orca-worktree-stat')
+installWorkerSendLedger('whale-worktree-stat')
 if (!parentPort) {
   throw new Error('Worktree stat worker requires a parent port')
 }

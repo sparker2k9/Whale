@@ -10,7 +10,7 @@ import { readSavedRuntimeEnvironmentIds } from './runtime-environment-saved-ids'
 describe('readSavedRuntimeEnvironmentIds', () => {
   let userDataPath: string
   beforeEach(() => {
-    userDataPath = mkdtempSync(join(tmpdir(), 'orca-saved-ids-'))
+    userDataPath = mkdtempSync(join(tmpdir(), 'whale-saved-ids-'))
   })
   afterEach(async () => {
     await removeTempDirs([userDataPath])

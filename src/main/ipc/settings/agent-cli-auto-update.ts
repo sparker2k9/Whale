@@ -1,8 +1,8 @@
-import { captureAgentCliPolicy } from '../../orca-profiles/cloud-auth/active-team-capabilities'
+import { captureAgentCliPolicy } from '../../whale-profiles/cloud-auth/active-team-capabilities'
 import { BrowserWindow, ipcMain } from 'electron'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 
-export function registerAgentCliAutoUpdate(runtime: OrcaRuntimeService): void {
+export function registerAgentCliAutoUpdate(runtime: WhaleRuntimeService): void {
   const service = runtime.agentCliAutoUpdate()
   let state = service.state
   service.changed = (next) => {

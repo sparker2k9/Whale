@@ -118,7 +118,7 @@ async function openInExternalEditor(
 /**
  * Open a linked file with the OS default app unless that would run it. Launchable binaries and
  * bundles are revealed; launchable text (scripts) opens only in a known editor and is
- * otherwise revealed, or with `textInEditor` left to the caller to show in Orca. Main decides; the
+ * otherwise revealed, or with `textInEditor` left to the caller to show in Whale. Main decides; the
  * renderer only learns the outcome.
  */
 async function openWithSystemDefault(
@@ -211,7 +211,7 @@ export function registerShellHandlers(
     'shell:openFileUri',
     async (_event, rawUri: string, ownerHostId: unknown): Promise<ShellOpenFileResult> => {
       const filePath = localFileUriPath(rawUri)
-      // Callers of this channel show `open-in-editor` results in an Orca editor tab.
+      // Callers of this channel show `open-in-editor` results in an Whale editor tab.
       return filePath === null
         ? 'failed'
         : openWithSystemDefault(store, filePath, ownerHostId, true)

@@ -17,7 +17,7 @@ import {
 import type { DetectedWorktreeRequestArgs } from '../ipc-context-schemas'
 import {
   hasValidDirectSshAuthority,
-  listDetectedWorktreesForCapturedRepo
+  listDetectedWorktreesFWhalepturedRepo
 } from './detected-provider-listing'
 import { listHostQualifiedDetectedWorktrees } from './host-qualified-worktree-listing'
 import { findExactRepoOwner, isCapturedRepoCurrent } from './worktree-host-ownership'
@@ -115,7 +115,7 @@ export function registerDetectedWorktreeHandlers(
       }
       const connectionId = getRepoDialableSshTargetId(repo)
       const authority = connectionId ? { ...getSshProviderAuthority(connectionId) } : undefined
-      const result = await listDetectedWorktreesForCapturedRepo(
+      const result = await listDetectedWorktreesFWhalepturedRepo(
         store,
         repo,
         () =>

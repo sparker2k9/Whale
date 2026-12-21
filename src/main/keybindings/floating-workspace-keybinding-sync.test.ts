@@ -66,7 +66,7 @@ function harness(initial: Partial<GlobalSettings>) {
 
 describe('floating workspace keybinding sync', () => {
   beforeEach(() => {
-    homePath = mkdtempSync(join(tmpdir(), 'orca-floating-sync-'))
+    homePath = mkdtempSync(join(tmpdir(), 'whale-floating-sync-'))
     const path = getUserKeybindingsPath(homePath)
     mkdirSync(dirname(path), { recursive: true })
     writeFileSync(

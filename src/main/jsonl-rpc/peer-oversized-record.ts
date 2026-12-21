@@ -20,10 +20,10 @@ export type JsonlRpcRequestOptions = {
 
 // Pi echoes opaque ids before the response payload; the category survives its waiter's timeout.
 const OVERSIZED_REPLY_HEAD =
-  /^\{"id":"(orca-optional-([0-9a-f]{12})-([1-9]\d*))","type":"response"(?=[,}])/
+  /^\{"id":"(whale-optional-([0-9a-f]{12})-([1-9]\d*))","type":"response"(?=[,}])/
 // A replayed response from a previous peer carries another 12-hex prefix and has no waiter here.
 const OVERSIZED_OTHER_PEER_REPLY_HEAD =
-  /^\{"id":"orca-(?:optional-)?([0-9a-f]{12})-[1-9]\d*","type":"response"(?=[,}])/
+  /^\{"id":"whale-(?:optional-)?([0-9a-f]{12})-[1-9]\d*","type":"response"(?=[,}])/
 
 /**
  * Only an issued optional reply of this peer can be dropped alone. Complete-queue loss may also

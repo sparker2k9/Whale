@@ -33,7 +33,7 @@ const LXSS = [
   '    Version    REG_DWORD    0x2',
   ''
 ].join('\r\n')
-vi.mock('@orca/process-host', () => ({
+vi.mock('@whale/process-host', () => ({
   runProcess: async (spec: { program: string }) => {
     spawned.push(spec.program)
     // A reg.exe that times out or fails exits non-zero.
@@ -64,7 +64,7 @@ beforeAll(async () => {
   vi.spyOn(Date, 'now').mockImplementation(() => now)
   const { registerWslMoveHandlers } = await import('./wsl-move-handlers')
   registerWslMoveHandlers(
-    () => '/tmp/orca-test-user-data',
+    () => '/tmp/whale-test-user-data',
     () => true
   )
   handler = handlers.get('wslMove:distroRegistrations')

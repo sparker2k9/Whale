@@ -25,7 +25,7 @@ import { LarkStateStore } from './lark-state-store'
 const FIXED_NOW = 1_700_000_000_000
 const APP_ALPHA = 'cli_0102030405060708'
 const APP_BETA = 'cli_1112131415161718'
-const SECRET_STORE_SLOT = Symbol.for('orca.host.secretStore')
+const SECRET_STORE_SLOT = Symbol.for('whale.host.secretStore')
 
 const CRED_ALPHA: LarkAppCredential = {
   appId: APP_ALPHA,
@@ -104,7 +104,7 @@ function pendingEntry(
 function approvalPrompt(
   promptId: string,
   tool: string,
-  raisedBy: 'conversation' | 'orca' = 'conversation',
+  raisedBy: 'conversation' | 'whale' = 'conversation',
   summary = `run ${tool}`
 ): ConnectorPrompt {
   return {
@@ -272,7 +272,7 @@ describe('Lark multi-app prompt replay', () => {
     ).toHaveLength(1)
   })
 
-  it('posts an Orca-raised group masked note once and skips it on later app connections', async () => {
+  it('posts an Whale-raised group masked note once and skips it on later app connections', async () => {
     const { service, server, stateStore, fake, sendOps, replyOps } = await createHarness()
     stateStore.upsertThread({
       appId: APP_ALPHA,
@@ -285,12 +285,12 @@ describe('Lark multi-app prompt replay', () => {
     const alphaGroup = larkConversationExternalId(APP_ALPHA, 'omt_grp_alpha_mask')
     const betaDm = larkConversationExternalId(APP_BETA, 'oc_dm_beta_after_mask')
     const maskedPrompt: ConnectorPrompt = {
-      promptId: 'prompt_orca_group_mask',
+      promptId: 'prompt_whale_group_mask',
       kind: 'approval',
       tool: 'Bash',
       summary: 'PRIVATE_SHELL_CMD',
       options: [{ id: 'allow', label: 'PRIVATE_OPTION' }],
-      raisedBy: 'orca'
+      raisedBy: 'whale'
     }
     const betaPrompt = approvalPrompt('prompt_beta_after_mask', 'Write')
 
@@ -303,10 +303,10 @@ describe('Lark multi-app prompt replay', () => {
       prompt: maskedPrompt
     })
     await vi.waitFor(() =>
-      expect(replyOps('om_grp_root_alpha_mask', 'Needs attention in Orca.')).toHaveLength(1)
+      expect(replyOps('om_grp_root_alpha_mask', 'Needs attention in Whale.')).toHaveLength(1)
     )
 
-    // A second app connects while the Orca-raised group prompt is still pending.
+    // A second app connects while the Whale-raised group prompt is still pending.
     fake.setPending([
       pendingEntry(alphaGroup, 'pane:alpha-group', maskedPrompt),
       pendingEntry(betaDm, 'pane:beta-after-mask', betaPrompt)
@@ -317,7 +317,7 @@ describe('Lark multi-app prompt replay', () => {
       expect(sendOps('oc_dm_beta_after_mask', 'Approve Write')).toHaveLength(1)
     )
 
-    expect(replyOps('om_grp_root_alpha_mask', 'Needs attention in Orca.')).toHaveLength(1)
+    expect(replyOps('om_grp_root_alpha_mask', 'Needs attention in Whale.')).toHaveLength(1)
     expect(JSON.stringify(server.ops)).not.toMatch(/PRIVATE_SHELL_CMD|PRIVATE_OPTION/)
 
     // Answering the prompt clears the masked-note reservation without attempting to patch a card.
@@ -338,7 +338,7 @@ describe('Lark multi-app prompt replay', () => {
       prompt: maskedPrompt
     })
     await vi.waitFor(() =>
-      expect(replyOps('om_grp_root_alpha_mask', 'Needs attention in Orca.')).toHaveLength(2)
+      expect(replyOps('om_grp_root_alpha_mask', 'Needs attention in Whale.')).toHaveLength(2)
     )
     expect(server.ops.filter((op) => op.kind === 'patch')).toHaveLength(0)
   })
@@ -356,7 +356,7 @@ describe('Lark multi-app prompt replay', () => {
     const alphaDm = larkConversationExternalId(APP_ALPHA, 'oc_dm_alpha_retry')
     const alphaGroup = larkConversationExternalId(APP_ALPHA, 'omt_grp_alpha_retry')
     const dmPrompt = approvalPrompt('prompt_dm_retry', 'Grep')
-    const groupPrompt = approvalPrompt('prompt_grp_retry', 'Bash', 'orca')
+    const groupPrompt = approvalPrompt('prompt_grp_retry', 'Bash', 'whale')
 
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
     const sendSpy = vi
@@ -393,20 +393,20 @@ describe('Lark multi-app prompt replay', () => {
       expect(warnSpy).toHaveBeenCalledTimes(3)
     })
     expect(sendOps('oc_dm_alpha_retry', 'Approve Grep')).toHaveLength(0)
-    expect(replyOps('om_grp_root_alpha_retry', 'Needs attention in Orca.')).toHaveLength(0)
+    expect(replyOps('om_grp_root_alpha_retry', 'Needs attention in Whale.')).toHaveLength(0)
 
     // Connecting App B replays the pending prompts; both now post once.
     await service.connectApp(CRED_BETA)
     await server.waitForClient(APP_BETA)
     await vi.waitFor(() => {
       expect(sendOps('oc_dm_alpha_retry', 'Approve Grep')).toHaveLength(1)
-      expect(replyOps('om_grp_root_alpha_retry', 'Needs attention in Orca.')).toHaveLength(1)
+      expect(replyOps('om_grp_root_alpha_retry', 'Needs attention in Whale.')).toHaveLength(1)
     })
   })
 
   it('replays an unseen pending prompt when a newly connected app comes online', async () => {
     const betaDm = larkConversationExternalId(APP_BETA, 'oc_dm_beta_unseen')
-    const betaPrompt = approvalPrompt('prompt_beta_unseen', 'Read', 'orca')
+    const betaPrompt = approvalPrompt('prompt_beta_unseen', 'Read', 'whale')
     const { service, server, sendOps } = await createHarness([
       pendingEntry(betaDm, 'pane:beta-unseen', betaPrompt)
     ])

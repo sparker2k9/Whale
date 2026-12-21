@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { hostWorktreeTarget } from '../../../../shared/worktree/host-qualified-identity'
-import { getDefaultWorkspaceSession } from '../../../../shared/orca-profiles/constants'
+import { getDefaultWorkspaceSession } from '../../../../shared/whale-profiles/constants'
 import {
   closeTestStores,
   createStore,
@@ -32,7 +32,7 @@ describe('worktree metadata saved under a backslash drive path', () => {
   beforeEach(() => {
     // Windows startup GC drops missing checkouts idle 30 days, so keep the small seeded times recent.
     vi.setSystemTime(1_000)
-    testState.dir = mkdtempSync(join(tmpdir(), 'orca-separator-meta-'))
+    testState.dir = mkdtempSync(join(tmpdir(), 'whale-separator-meta-'))
   })
   afterEach(async () => {
     vi.useRealTimers()

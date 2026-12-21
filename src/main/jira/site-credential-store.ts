@@ -32,24 +32,24 @@ export async function getCredentialError(siteId: string): Promise<string | undef
   return tokenFileCache.error(siteId)
 }
 
-function getOrcaDir(): string {
-  return join(homedir(), '.orca')
+function getwhaledir(): string {
+  return join(homedir(), '.whale')
 }
 
 function getSiteFilePath(): string {
-  return join(getOrcaDir(), 'jira-sites.json')
+  return join(getwhaledir(), 'jira-sites.json')
 }
 
 export function getTokenDir(): string {
-  return join(getOrcaDir(), 'jira-tokens')
+  return join(getwhaledir(), 'jira-tokens')
 }
 
 function getTokenPath(siteId: string): string {
   return join(getTokenDir(), `${Buffer.from(siteId).toString('base64url')}.enc`)
 }
 
-async function ensureOrcaDir(): Promise<void> {
-  const dir = getOrcaDir()
+async function ensurewhaledir(): Promise<void> {
+  const dir = getwhaledir()
   if (!(await credentialFileExists(dir))) {
     await mkdir(dir, { recursive: true })
   }
@@ -171,7 +171,7 @@ async function selectableSiteFile(file: JiraSiteFile): Promise<JiraSiteFile> {
 
 export async function writeSiteFile(file: JiraSiteFile): Promise<void> {
   return inCredentialFileOrder(getSiteFilePath(), async () => {
-    await ensureOrcaDir()
+    await ensurewhaledir()
     const next = await selectableSiteFile(file)
     await replaceCredentialMetadataFile(getSiteFilePath(), JSON.stringify(next, null, 2))
     siteFileCache.invalidate()
@@ -191,7 +191,7 @@ export async function getSiteTokenProtection(
 
 export async function saveToken(siteId: string, apiToken: string): Promise<void> {
   return inCredentialFileOrder(`${getTokenPath(siteId)}.mutation`, async () => {
-    await ensureOrcaDir()
+    await ensurewhaledir()
     await ensureTokenDir()
     await writeEncryptedCredential('Jira', getTokenPath(siteId), apiToken)
     // The next action reads the actual file, including any overlapping writer's replacement.

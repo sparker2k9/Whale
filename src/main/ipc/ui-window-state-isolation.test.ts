@@ -4,8 +4,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { BrowserWindow, Display } from 'electron'
-import { getDefaultSettings, getDefaultUIState } from '../../shared/orca-profiles/constants'
-import type { PersistedUIState } from '../../shared/orca-profiles/persisted-ui-state-types'
+import { getDefaultSettings, getDefaultUIState } from '../../shared/whale-profiles/constants'
+import type { PersistedUIState } from '../../shared/whale-profiles/persisted-ui-state-types'
 import { MAIN_WINDOW_KEY } from '../../shared/window-ownership/window-claims'
 import type { Store } from '../persistence/loading-store/store'
 import type {
@@ -238,7 +238,7 @@ describe('multi-window per-window UI state isolation and restore', () => {
     mocks.onListeners.clear()
     mocks.rebuildAppMenuCalls = 0
     resetAppWindowRegistryForTests()
-    profileDir = mkdtempSync(join(tmpdir(), 'orca-mw-ui-'))
+    profileDir = mkdtempSync(join(tmpdir(), 'whale-mw-ui-'))
   })
 
   afterEach(() => {

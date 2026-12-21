@@ -1,4 +1,4 @@
-// @orca-isolated-worker -- replaces node:fs statSync and closes process-wide environment store owner.
+// @whale-isolated-worker -- replaces node:fs statSync and closes process-wide environment store owner.
 // STA-25510 (regression from #62238): cold windowless phone project-sections activation against real
 // runtime-environment mobile-relay hosts must not run synchronous statSync inline when registering
 // the registry watch, must not perform N full listEnvironments() registry clones across A paired
@@ -239,7 +239,7 @@ describe('windowless cold activation registry I/O contract (STA-25510)', () => {
     hoisted.allCatalogRpcsDone = null
     hoisted.statusSnapshots = []
     clearEnvironmentListCache()
-    hoisted.userDataPath = mkdtempSync(join(tmpdir(), 'orca-relay-cold-open-'))
+    hoisted.userDataPath = mkdtempSync(join(tmpdir(), 'whale-relay-cold-open-'))
     tempDirs.push(hoisted.userDataPath)
     vi.useFakeTimers({
       toFake: ['Date', 'setTimeout', 'clearTimeout', 'setInterval', 'clearInterval']

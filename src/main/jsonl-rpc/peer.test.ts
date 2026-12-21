@@ -96,7 +96,7 @@ describe('JsonlRpcPeer generation-prefixed ids and ManagedProviderProcess connec
     void p1.catch(() => {})
     await vi.waitFor(() => expect(written1.join('').trim().length).toBeGreaterThan(0))
     const sent1Id = parseId(written1.join('').trim())
-    expect(sent1Id).toMatch(/^orca-[0-9a-f]{12}-1$/)
+    expect(sent1Id).toMatch(/^whale-[0-9a-f]{12}-1$/)
 
     const in2 = new PassThrough()
     const out2 = new PassThrough()
@@ -113,9 +113,9 @@ describe('JsonlRpcPeer generation-prefixed ids and ManagedProviderProcess connec
     const opt2 = peer2.request('get_models', {}, { oversizedReply: 'reject' })
     await vi.waitFor(() => expect(written2.join('').trim().split('\n')).toHaveLength(2))
     const [req2Id, optReq2Id] = written2.join('').trim().split('\n').map(parseId)
-    expect(req2Id).toMatch(/^orca-[0-9a-f]{12}-1$/)
+    expect(req2Id).toMatch(/^whale-[0-9a-f]{12}-1$/)
     expect(req2Id).not.toBe(sent1Id)
-    expect(optReq2Id).toMatch(/^orca-optional-[0-9a-f]{12}-1$/)
+    expect(optReq2Id).toMatch(/^whale-optional-[0-9a-f]{12}-1$/)
 
     // Replayed reply carrying peer1's prefix is dropped and never resolves peer2 or reaches onRecord.
     in2.write(
@@ -128,11 +128,11 @@ describe('JsonlRpcPeer generation-prefixed ids and ManagedProviderProcess connec
       })}\n`
     )
     // Replayed oversized optional and non-optional replies from peer1 are dropped without closing peer2.
-    const peer1Prefix = sent1Id.slice('orca-'.length, sent1Id.lastIndexOf('-'))
+    const peer1Prefix = sent1Id.slice('whale-'.length, sent1Id.lastIndexOf('-'))
     in2.write(
-      `{"id":"orca-optional-${peer1Prefix}-1","type":"response","data":"${'x'.repeat(600)}"}\n`
+      `{"id":"whale-optional-${peer1Prefix}-1","type":"response","data":"${'x'.repeat(600)}"}\n`
     )
-    in2.write(`{"id":"orca-${peer1Prefix}-2","type":"response","data":"${'x'.repeat(600)}"}\n`)
+    in2.write(`{"id":"whale-${peer1Prefix}-2","type":"response","data":"${'x'.repeat(600)}"}\n`)
     // Oversized optional reply carrying peer2's own prefix rejects only that request; stream stays open.
     in2.write(`{"id":"${optReq2Id}","type":"response","data":"${'x'.repeat(600)}"}\n`)
     await expect(opt2).rejects.toThrow(/exceeded 512 bytes/)

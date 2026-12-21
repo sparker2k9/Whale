@@ -2,8 +2,8 @@ import type { WebContents } from 'electron'
 import { mainWindowWebContents, senderIs, windowOfSender } from '../../window/app-window-registry'
 import { isFullTrustRendererSender } from './main-renderer-sender-trust'
 
-/** Orca's own app windows; webviews, guests and other windows never qualify. */
-export function isOrcaAppWindowRenderer(sender: WebContents): boolean {
+/** Whale's own app windows; webviews, guests and other windows never qualify. */
+export function isWhaleAppWindowRenderer(sender: WebContents): boolean {
   if (sender.isDestroyed() || sender.getType() !== 'window') {
     return false
   }
@@ -15,7 +15,7 @@ export function isOrcaAppWindowRenderer(sender: WebContents): boolean {
  * a companion or secondary window's request is handed to it. 'restart' means main restarts now.
  */
 export function routeAppRestartRequest(sender: WebContents): 'restart' | 'handed-to-main-window' {
-  if (!isOrcaAppWindowRenderer(sender)) {
+  if (!isWhaleAppWindowRenderer(sender)) {
     throw new Error('Unauthorized app restart request')
   }
   if (senderIs(sender, 'main')) {

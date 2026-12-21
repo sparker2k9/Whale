@@ -3,7 +3,7 @@ import { mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { PersistedState } from '../../../shared/orca-profiles/persisted-state-types'
+import type { PersistedState } from '../../../shared/whale-profiles/persisted-state-types'
 import type { PRInfo } from '../../../shared/github/pull-requests/pull-request-types'
 import type { PRSnapshotReply } from '../../../shared/github/pull-requests/refresh/pull-request-refresh-types'
 import type { Repo } from '../../../shared/repository/repo-types'
@@ -14,7 +14,7 @@ import { evaluateWorkspaceCleanup } from '../../../shared/workspace-cleanup/work
 import { getDefaultWorkspaceCleanupRules } from '../../../shared/workspace-cleanup/workspace-cleanup-policy'
 import type { HostPRBackfillWorktree } from '../../github/pull-requests/refresh/host-pr-cache-backfill'
 import { keepMainRecordedPREntries } from '../../github/pull-requests/refresh/main-recorded-pr-entries'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { partialRuntimeStore } from '../../runtime/construction/test-context/runtime-store-partial-fixture'
 import { collectWorkspaceCleanupWorkspaces } from '../../workspaces/cleanup/workspace-cleanup-run-evidence'
 import {
@@ -48,7 +48,7 @@ function createRepoWithFeatureWorktree(): {
   worktree: Worktree
   headOid: string
 } {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'orca-cleanup-linked-pr-')))
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'whale-cleanup-linked-pr-')))
   tempDirs.push(root)
   const repoPath = join(root, 'repo')
   const checkoutPath = join(root, 'wt-feature')
@@ -231,7 +231,7 @@ describe('workspace cleanup linked-PR backfill and merge safety', () => {
     const workspaces = await collectWorkspaceCleanupWorkspaces({
       store,
       // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: stub implements the runtime members read by collectWorkspaceCleanupWorkspaces.
-      runtime: runtimeStub as unknown as OrcaRuntimeService,
+      runtime: runtimeStub as unknown as WhaleRuntimeService,
       globalRules: rules,
       now,
       readPairedFolderChildren: async () => ({ complete: true, children: [] })
@@ -317,7 +317,7 @@ describe('workspace cleanup linked-PR backfill and merge safety', () => {
     const workspaces = await collectWorkspaceCleanupWorkspaces({
       store,
       // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: stub implements the runtime members read by collectWorkspaceCleanupWorkspaces.
-      runtime: runtimeStub as unknown as OrcaRuntimeService,
+      runtime: runtimeStub as unknown as WhaleRuntimeService,
       globalRules: rules,
       now,
       worktreeId: worktree.id,
@@ -441,7 +441,7 @@ describe('workspace cleanup linked-PR backfill and merge safety', () => {
     expect(keepMainRecordedPREntries(storeA, newerSave, storeA.getGitHubCache())).toBe(newerSave)
   })
 
-  it('scopes single-worktree backfill, delegates to orcad hostPRCache, and fails safe on errors/timeouts/aborts', async () => {
+  it('scopes single-worktree backfill, delegates to whaled hostPRCache, and fails safe on errors/timeouts/aborts', async () => {
     const hostBackfill = vi.fn(async () => undefined)
     const signal = new AbortController().signal
     await backfillWorkspaceCleanupPRCache({
@@ -576,7 +576,7 @@ describe('workspace cleanup linked-PR backfill and merge safety', () => {
       const workspaces = await collectWorkspaceCleanupWorkspaces({
         store,
         // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: stub implements the runtime members read by collectWorkspaceCleanupWorkspaces.
-        runtime: runtimeStub as unknown as OrcaRuntimeService,
+        runtime: runtimeStub as unknown as WhaleRuntimeService,
         globalRules: rules,
         now,
         readPairedFolderChildren: () => Promise.resolve({ complete: true, children: [] })
@@ -710,7 +710,7 @@ describe('workspace cleanup linked-PR backfill and merge safety', () => {
     const workspaces = await collectWorkspaceCleanupWorkspaces({
       store,
       // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: stub implements the runtime members read by collectWorkspaceCleanupWorkspaces.
-      runtime: runtimeStub as unknown as OrcaRuntimeService,
+      runtime: runtimeStub as unknown as WhaleRuntimeService,
       globalRules: rules,
       now,
       readPairedFolderChildren: () => Promise.resolve({ complete: true, children: [] })

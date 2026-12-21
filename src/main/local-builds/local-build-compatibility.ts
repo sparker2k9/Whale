@@ -1,8 +1,8 @@
-import { SCHEMA_VERSION } from '../../shared/orca-profiles/constants'
+import { SCHEMA_VERSION } from '../../shared/whale-profiles/constants'
 import {
   getLocalBuildCompatibilityError,
   type LocalBuildCompatibility
-} from '../../shared/remote-runtime/orcad-distribution/local-build-compatibility'
+} from '../../shared/remote-runtime/whaled-distribution/local-build-compatibility'
 import { DegradedDaemonPtyProvider } from '../daemon/providers/routing/degraded-daemon-pty-provider'
 import {
   ensureDaemonPtyProviderInitialized,
@@ -27,7 +27,7 @@ async function getLiveDaemonProtocols(): Promise<{
   if (!provider) {
     const localProvider = getLocalPtyProvider()
     if (!(localProvider instanceof LocalPtyProvider)) {
-      throw new Error('Could not verify terminal preservation. Restart Orca and try again.')
+      throw new Error('Could not verify terminal preservation. Restart Whale and try again.')
     }
     // Check fallback PTYs under the deferred admission fence so no queued daemon launch can race the empty snapshot.
     const emptySnapshot = await withDeferredDaemonEmptyProof(async () => {
@@ -58,7 +58,7 @@ async function getLiveDaemonProtocols(): Promise<{
   }
   if (provider instanceof DegradedDaemonPtyProvider) {
     throw new Error(
-      'Local build switching is blocked while the terminal service is in fallback mode. Restart Orca first.'
+      'Local build switching is blocked while the terminal service is in fallback mode. Restart Whale first.'
     )
   }
   const sessions = await Promise.all(

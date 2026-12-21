@@ -57,7 +57,7 @@ vi.mock('node:fs/promises', async (importOriginal) => {
 })
 
 const ROOT = join('/', 'workspaces')
-const REPO_DIR = join(ROOT, 'orca')
+const REPO_DIR = join(ROOT, 'whale')
 const FLEET = 320
 const POLL_INTERVAL_MS = 2_000
 
@@ -91,7 +91,7 @@ it('bounds .git marker stats to a rotating slice across steady-state backstop ti
     key: `base:local:${ROOT}`,
     kind: 'base',
     path: ROOT,
-    repos: new Map([['repo-1', { repoId: 'repo-1', repoName: 'orca', nestWorkspaces: true }]])
+    repos: new Map([['repo-1', { repoId: 'repo-1', repoName: 'whale', nestWorkspaces: true }]])
   }
 
   const events: { type: string; path: string }[] = []

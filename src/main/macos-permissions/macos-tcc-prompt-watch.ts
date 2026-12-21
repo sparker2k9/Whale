@@ -2,19 +2,19 @@ import { spawn, type ChildProcessByStdio } from 'node:child_process'
 import { createInterface, type Interface } from 'node:readline'
 import type { Readable, Writable } from 'node:stream'
 
-/** Stdin EOF tells the wrapper that Orca died. */
+/** Stdin EOF tells the wrapper that Whale died. */
 export type LogStreamChild = ChildProcessByStdio<Writable, Readable, Readable>
 
-// AUTHREQ_PROMPTING identifies actual dialogs, including access attributed to Orca’s terminal children (#9756).
+// AUTHREQ_PROMPTING identifies actual dialogs, including access attributed to Whale’s terminal children (#9756).
 
 // TCC can attribute terminal access to the detached helper independently of the main app.
-const ORCA_RESPONSIBLE_IDENTIFIERS = new Set([
-  'com.stablyai.orca',
-  'com.stablyai.orca.helper',
-  'com.stablyai.orca.dev',
-  'com.stablyai.orca.dev.helper',
-  'com.stablyai.orca.local',
-  'com.stablyai.orca.local.helper'
+const WHALE_RESPONSIBLE_IDENTIFIERS = new Set([
+  'com.sparker2k9.whale',
+  'com.sparker2k9.whale.helper',
+  'com.sparker2k9.whale.dev',
+  'com.sparker2k9.whale.dev.helper',
+  'com.sparker2k9.whale.local',
+  'com.sparker2k9.whale.local.helper'
 ])
 
 const WATCHED_SERVICES = new Set([
@@ -56,9 +56,9 @@ export function parseTccPromptEvent(line: string): TccPromptEvent | null {
   }
 }
 
-export function isOrcaAttributedPrompt(event: TccPromptEvent): boolean {
+export function isWhaleAttributedPrompt(event: TccPromptEvent): boolean {
   return (
-    ORCA_RESPONSIBLE_IDENTIFIERS.has(event.responsibleIdentifier) &&
+    WHALE_RESPONSIBLE_IDENTIFIERS.has(event.responsibleIdentifier) &&
     WATCHED_SERVICES.has(event.service)
   )
 }
@@ -152,7 +152,7 @@ export class MacosTccPromptWatch {
 
   private handleLine(line: string): void {
     const event = parseTccPromptEvent(line)
-    if (!event || !isOrcaAttributedPrompt(event)) {
+    if (!event || !isWhaleAttributedPrompt(event)) {
       return
     }
     this.options.onPrompt(event)

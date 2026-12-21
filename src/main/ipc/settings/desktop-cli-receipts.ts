@@ -12,8 +12,8 @@ import {
   type ReceiptTarget
 } from '../../agent-cli-update/desktop-receipt-inbox'
 import { onAgentCliUpdateFinished } from '../../agent-cli-update/agent-cli-update-events'
-import { getProfileUserDataPath } from '../../orca-profiles/profile-storage-paths'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import { getProfileUserDataPath } from '../../whale-profiles/profile-storage-paths'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { getPublishedHostDescriptor } from '../../runtime/hosts/platform-probe/host-descriptor'
 import { onRuntimeEnvironmentRemoved } from '../runtime-environments/catalog/runtime-environment-removal-hooks'
 import { sharedControlConnections } from '../runtime-environments/connections/runtime-environment-connection-caches'
@@ -22,7 +22,7 @@ import { isFullTrustUIRendererMainFrame } from '../ui'
 import { sendToAllFullWindows } from '../../window/app-window-routing'
 import { receiptFeed } from './receipt-feed'
 
-export function registerDesktopReceipts(runtime: OrcaRuntimeService) {
+export function registerDesktopReceipts(runtime: WhaleRuntimeService) {
   const root = getProfileUserDataPath()
   const active = () => root === getProfileUserDataPath()
   const changed = () => sendToAllFullWindows('agentCliAutoUpdate:receiptsChanged', null)

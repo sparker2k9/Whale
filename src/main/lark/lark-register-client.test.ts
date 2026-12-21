@@ -125,7 +125,7 @@ describe('lark-register-client', () => {
     expect(`${qrUrl.origin}${qrUrl.pathname}`).toBe('https://open.larksuite.com/page/launcher')
     expect(qrUrl.searchParams.get('user_code')).toBe('ABCD-EFGH')
     expect(qrUrl.searchParams.get('from')).toBe('sdk')
-    expect(qrUrl.searchParams.get('source')).toBe('node-sdk/orca')
+    expect(qrUrl.searchParams.get('source')).toBe('node-sdk/whale')
     expect(qrUrl.searchParams.get('tp')).toBe('sdk')
     expect(qrUrl.searchParams.get('name')).toBe('Scout')
     expect(qrUrl.searchParams.get('desc')).toBe('Ask Scout from Lark.')

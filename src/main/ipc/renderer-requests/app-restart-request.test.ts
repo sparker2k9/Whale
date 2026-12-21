@@ -7,7 +7,7 @@ vi.mock('electron', () => ({
 
 const { registerAppWindow, resetAppWindowRegistryForTests } =
   await import('../../window/app-window-registry')
-const { isOrcaAppWindowRenderer, routeAppRestartRequest } = await import('./app-restart-request')
+const { isWhaleAppWindowRenderer, routeAppRestartRequest } = await import('./app-restart-request')
 
 function fakeWindow(id: number, type: ReturnType<WebContents['getType']> = 'window') {
   let destroyed = false
@@ -17,7 +17,7 @@ function fakeWindow(id: number, type: ReturnType<WebContents['getType']> = 'wind
     send,
     isDestroyed: () => destroyed,
     getType: () => type,
-    getURL: () => 'file:///orca/index.html',
+    getURL: () => 'file:///whale/index.html',
     once: vi.fn()
   }
   const win = {
@@ -62,12 +62,12 @@ afterEach(() => {
   resetAppWindowRegistryForTests()
 })
 
-it('accepts only Orca app windows, never guest content', () => {
-  expect(isOrcaAppWindowRenderer(main.contents)).toBe(true)
-  expect(isOrcaAppWindowRenderer(space.contents)).toBe(true)
-  expect(isOrcaAppWindowRenderer(popout.contents)).toBe(true)
-  expect(isOrcaAppWindowRenderer(workspace.contents)).toBe(true)
-  expect(isOrcaAppWindowRenderer(guest.contents)).toBe(false)
+it('accepts only Whale app windows, never guest content', () => {
+  expect(isWhaleAppWindowRenderer(main.contents)).toBe(true)
+  expect(isWhaleAppWindowRenderer(space.contents)).toBe(true)
+  expect(isWhaleAppWindowRenderer(popout.contents)).toBe(true)
+  expect(isWhaleAppWindowRenderer(workspace.contents)).toBe(true)
+  expect(isWhaleAppWindowRenderer(guest.contents)).toBe(false)
   expect(() => routeAppRestartRequest(guest.contents)).toThrow('Unauthorized app restart request')
 })
 

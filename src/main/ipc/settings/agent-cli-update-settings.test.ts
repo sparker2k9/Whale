@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { closeTestStores, createStore, testState } from '../../persistence/persistence-test-harness'
 import { ProfileStateSqliteAuthority } from '../../persistence/profile-state/profile-state-sqlite-authority'
-import * as active from '../../orca-profiles/cloud-auth/active-team-capabilities'
+import * as active from '../../whale-profiles/cloud-auth/active-team-capabilities'
 import { handleSettingsSet } from './settings-set-handler'
 
 vi.mock('electron', () => ({ nativeTheme: {} }))

@@ -17,7 +17,7 @@ const APP_OLD = 'cli_a1b2c3d4e5f60011'
 const APP_NEW = 'cli_a1b2c3d4e5f60022'
 const SECRET_V1 = 'sec_northstar_v1'
 const SECRET_V2 = 'sec_northstar_v2'
-const SECRET_STORE_SLOT = Symbol.for('orca.host.secretStore')
+const SECRET_STORE_SLOT = Symbol.for('whale.host.secretStore')
 
 async function callMethod<T>(name: string, params: unknown, ctx: RpcContext): Promise<T> {
   const method = BOT_LARK_METHODS.find((m) => m.name === name)
@@ -73,7 +73,7 @@ describe('Lark connector status recovery through real FakeLarkServer and RPC wir
 
   beforeEach(async () => {
     observedStates.length = 0
-    tmpDir = mkdtempSync(join(tmpdir(), 'orca-lark-status-'))
+    tmpDir = mkdtempSync(join(tmpdir(), 'whale-lark-status-'))
     previousSecretStore = Object.getOwnPropertyDescriptor(globalThis, SECRET_STORE_SLOT)
     setSecretStore({
       isEncryptionAvailable: () => true,

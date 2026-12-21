@@ -65,7 +65,7 @@ function readWorkspaceMetadataCursor(store: {
   return store.getWorkspaceMetadataCursor?.()
 }
 
-export async function listDetectedWorktreesForCapturedRepo(
+export async function listDetectedWorktreesFWhalepturedRepo(
   store: Store,
   repo: Repo,
   isCurrent: () => boolean,

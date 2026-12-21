@@ -3,7 +3,7 @@ import type { BrowserWindow } from 'electron'
 import { ipcMain } from 'electron'
 import type { Store } from '../persistence/loading-store/store'
 import { registerLazyIpcHandleGroup } from './lazy-ipc-handle-group'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { REPO_CATALOG_IPC_INVOKE_CHANNELS } from '../../shared/backend/backend-worktree-ipc-channels'
 import { registerCatalogHandlers } from '../backend/backend-catalog-ipc-registration'
 
@@ -16,7 +16,7 @@ const REPO_FOLDER_PICKER_CHANNELS = [
 export function registerRepoHandlers(
   mainWindow: BrowserWindow,
   store: Store,
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
 ): void {
   // macOS window recreation re-registers these handlers.
   for (const channel of [...REPO_CATALOG_IPC_INVOKE_CHANNELS, ...REPO_FOLDER_PICKER_CHANNELS]) {

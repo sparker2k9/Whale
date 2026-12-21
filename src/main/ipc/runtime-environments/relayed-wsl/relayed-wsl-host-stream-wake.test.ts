@@ -4,7 +4,7 @@
 import { expect, it, vi } from 'vitest'
 
 const { opened } = vi.hoisted(() => ({ opened: new Array<{ idlePassive?: boolean }>() }))
-vi.mock('../managed-orcad/runtime-environment-managed-tunnel', () => ({
+vi.mock('../managed-whaled/runtime-environment-managed-tunnel', () => ({
   resolveManagedRuntimeEnvironment: async () => ({ id: 'windows', name: 'Windows' })
 }))
 vi.mock('../../../../shared/remote-runtime/host-catalog/runtime-environments', async (actual) => ({

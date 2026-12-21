@@ -19,7 +19,7 @@ import { onRemoteRuntimeConnectionReady } from '../connections/runtime-environme
 import { onRuntimeEnvironmentRemoved } from '../catalog/runtime-environment-removal-hooks'
 
 /** Dials this host's paired servers for cross-server orchestration, and the hosts of agents shared
- *  with this computer, which take mail as paired servers do; host-free, so desktop and orcad share it. */
+ *  with this computer, which take mail as paired servers do; host-free, so desktop and whaled share it. */
 export function createOrchestrationEnvironmentTransport(): OrchestrationEnvironmentTransport {
   // Read per call: the desktop settles userData casing only after app.setName.
   const registryRoot = (): string => getAppEnvironment().getPath('userData')

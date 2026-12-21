@@ -18,7 +18,7 @@ import { LarkStateStore } from './lark-state-store'
 
 const APP_SCOUT = 'cli_a1b2c3d4e5f60001'
 const FIXED_NOW = 1_700_000_000_000
-const SECRET_STORE_SLOT = Symbol.for('orca.host.secretStore')
+const SECRET_STORE_SLOT = Symbol.for('whale.host.secretStore')
 
 describe('Feishu/Lark send-as-bot permission detection and recovery', () => {
   const dirs: string[] = []

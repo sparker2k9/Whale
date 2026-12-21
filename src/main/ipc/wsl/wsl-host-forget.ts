@@ -1,7 +1,7 @@
-/** `orca environment forget` for a WSL host: drop it without contacting its distro (#49180). */
+/** `whale environment forget` for a WSL host: drop it without contacting its distro (#49180). */
 import { classifyRuntimeEnvironmentHost } from '../../../shared/remote-runtime/host-catalog/runtime-environment-host-kind'
 import { resolveEnvironment } from '../../../shared/remote-runtime/host-store/runtime-environment-store'
-import type { OrcadManagedForgetResult } from '../../../shared/remote-runtime/orcad-lifecycle/orcad-managed-runtime'
+import type { WhaledManagedForgetResult } from '../../../shared/remote-runtime/whaled-lifecycle/whaled-managed-runtime'
 import { assertWslHostReachable } from '../../wsl/host-lifecycle/wsl-host-gate'
 import { getWslHostService } from '../../wsl/host-lifecycle/wsl-host-service-instance'
 
@@ -10,7 +10,7 @@ export async function forgetWslHostEnvironment(
   userDataPath: string,
   selector: string,
   policy: { isActiveEnvironment: (environmentId: string) => boolean }
-): Promise<OrcadManagedForgetResult | null> {
+): Promise<WhaledManagedForgetResult | null> {
   const environment = await resolveEnvironment(userDataPath, selector)
   if (classifyRuntimeEnvironmentHost(environment).kind !== 'wsl') {
     return null
@@ -19,9 +19,9 @@ export async function forgetWslHostEnvironment(
     return {
       outcome: 'refused',
       verdict: 'live',
-      code: 'orcad_forget_active_environment',
+      code: 'whaled_forget_active_environment',
       reason:
-        'This server is the default host for new projects. Make another host the default in Remote Orca servers settings before forgetting it.'
+        'This server is the default host for new projects. Make another host the default in Remote Whale servers settings before forgetting it.'
     }
   }
   assertWslHostReachable(environment)

@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { hostWorktreeTarget } from '../../../../shared/worktree/host-qualified-identity'
 import { worktreeIdentityKey } from '../../../../shared/worktree/id'
 import { foldWorktreeSessionDestination } from '../../../persistence/tracking-repos/worktree-identity-session-merge'
-import { getDefaultWorkspaceSession } from '../../../../shared/orca-profiles/constants'
+import { getDefaultWorkspaceSession } from '../../../../shared/whale-profiles/constants'
 import {
   closeTestStores,
   createStore,
@@ -39,7 +39,7 @@ const tabs = (id: string, count: number) =>
 beforeEach(() => {
   // Windows startup GC drops missing checkouts idle 30 days, so keep the small seeded times recent.
   vi.setSystemTime(1_000)
-  testState.dir = mkdtempSync(join(tmpdir(), 'orca-separator-startup-'))
+  testState.dir = mkdtempSync(join(tmpdir(), 'whale-separator-startup-'))
 })
 afterEach(async () => {
   vi.useRealTimers()
@@ -147,7 +147,7 @@ it('lets an automation pinned to the old id resolve the re-keyed worktree', () =
   )
 })
 
-// A runtime or orcad store is not the authority over this profile, so startup never writes to it.
+// A runtime or whaled store is not the authority over this profile, so startup never writes to it.
 it('re-keys only for the authoritative desktop store on Windows', async () => {
   const store = await upgradedStore()
 
@@ -389,7 +389,7 @@ it('moves the tabs when another host partition only points at the old id as last
       activeWorktreeId: backslashId,
       activeWorkspaceKey: `worktree:${backslashId}`
     },
-    'runtime:wsl%3Aorca-qa-login'
+    'runtime:wsl%3Awhale-qa-login'
   )
   await written.flushPendingOrThrowAsync()
   await closeTestStores()
@@ -399,7 +399,7 @@ it('moves the tabs when another host partition only points at the old id as last
   expect(store.getWorkspaceSession().tabsByWorktree?.[forwardId]).toHaveLength(4)
   expect(store.getWorktreeMeta(forwardId)?.displayName).toBe('renamed-main')
   // The WSL host's last-active pointer follows the move.
-  const wsl = store.getWorkspaceSession('runtime:wsl%3Aorca-qa-login')
+  const wsl = store.getWorkspaceSession('runtime:wsl%3Awhale-qa-login')
   expect(wsl.activeWorktreeId).toBe(forwardId)
   expect(wsl.activeWorkspaceKey).toBe(`worktree:${forwardId}`)
 })
@@ -417,7 +417,7 @@ it('still refuses when another host partition holds saved tab rows for the old i
       ...getDefaultWorkspaceSession(),
       tabsByWorktree: { [backslashId]: tabs(backslashId, 1) }
     },
-    'runtime:wsl%3Aorca-qa-login'
+    'runtime:wsl%3Awhale-qa-login'
   )
   await written.flushPendingOrThrowAsync()
   await closeTestStores()

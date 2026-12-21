@@ -1,4 +1,4 @@
-// @orca-isolated-worker -- the running-list cache and the shared focus throttle have no test reset.
+// @whale-isolated-worker -- the running-list cache and the shared focus throttle have no test reset.
 import { afterEach, expect, it, vi } from 'vitest'
 
 const { app } = vi.hoisted(() => {
@@ -51,13 +51,13 @@ it('prunes read waits on the real focus hook: none for an unused distro, one for
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the wiring calls only start().
   startWslHostServiceThenLaunchConnect({ start: async () => {} } as unknown as WslHostService)
   // No project uses this distro any more: the prune drops it before any list.
-  broadcastWhenWslDistroRunning('orca-qa-unused', 'fs-read', { inUse: () => new Set() })
+  broadcastWhenWslDistroRunning('whale-qa-unused', 'fs-read', { inUse: () => new Set() })
   app.focus()
   await vi.waitFor(() => expect(hasWslDistroWorkDeferred(['renderer-reask:'])).toBe(false))
   expect(running.probes).toBe(0)
 
-  broadcastWhenWslDistroRunning('orca-qa-kept', 'fs-read', {
-    inUse: () => new Set(['orca-qa-kept'])
+  broadcastWhenWslDistroRunning('whale-qa-kept', 'fs-read', {
+    inUse: () => new Set(['whale-qa-kept'])
   })
   app.focus()
   await vi.waitFor(() => expect(running.probes).toBe(1))

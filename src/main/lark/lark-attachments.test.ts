@@ -12,7 +12,7 @@ import { FakeLarkServer } from './__tests__/fake-lark-server'
 import { LarkHostService } from './lark-host-service'
 
 const APP_SCOUT = 'cli_f4a9b2c1d8e70001'
-const SECRET_STORE_SLOT = Symbol.for('orca.host.secretStore')
+const SECRET_STORE_SLOT = Symbol.for('whale.host.secretStore')
 const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, ...Array(32).fill(5)])
 const PDF = Buffer.from('%PDF-1.7 invented lark report')
 

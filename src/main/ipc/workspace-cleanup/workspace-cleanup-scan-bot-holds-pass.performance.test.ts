@@ -28,7 +28,7 @@ describe('manual Review Workspaces per-pass probe bounds', () => {
     const REPO_COUNT = 20
     vi.useFakeTimers({ toFake: ['Date'] })
     vi.setSystemTime(NOW)
-    const root = realpathSync(mkdtempSync(join(tmpdir(), 'orca-per-repo-probes-')))
+    const root = realpathSync(mkdtempSync(join(tmpdir(), 'whale-per-repo-probes-')))
     const receiptOnlyDb = new OrchestrationDb(':memory:')
     const activeDb = new OrchestrationDb(':memory:')
     const itemsStore = BotItemsStore.open(':memory:')

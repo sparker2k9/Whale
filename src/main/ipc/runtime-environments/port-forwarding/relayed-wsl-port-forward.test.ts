@@ -55,7 +55,7 @@ vi.mock('../status/runtime-environment-status-owner', () => ({
   onRuntimeEnvironmentStatusPublished: (listener: (snapshot: unknown) => void) =>
     state.published.push(listener)
 }))
-vi.mock('../managed-orcad/runtime-environment-managed-tunnel', () => ({
+vi.mock('../managed-whaled/runtime-environment-managed-tunnel', () => ({
   resolveManagedRuntimeEnvironment: async (_path: string, id: string) => {
     throw new Error(`Unknown environment: ${id}`)
   }
@@ -173,7 +173,7 @@ describe('a relayed WSL host’s port forwards', () => {
     state.saved.clear()
     state.gate.held = null
     registerRuntimeEnvironmentPortForwardHandlers({
-      getUserDataPath: () => '/tmp/orca-test',
+      getUserDataPath: () => '/tmp/whale-test',
       store: {
         getPairedPortForwards: () => Object.fromEntries(state.saved),
         setPairedPortForwards: (id, record) =>
@@ -203,7 +203,7 @@ describe('a relayed WSL host’s port forwards', () => {
   it('never dial the machine at all when it can’t relay to its WSL host', async () => {
     state.snapshots.set('windows', { verification: 'verified', status: { capabilities: [] } })
 
-    await expect(ensure(await freePort())).rejects.toThrow(/needs an Orca update/)
+    await expect(ensure(await freePort())).rejects.toThrow(/needs an Whale update/)
     expect(state.relayed).toEqual([])
     expect(state.ownSocketDials).toEqual([])
     expect(listPairedPortForwards(HOST)).toEqual([])
@@ -242,7 +242,7 @@ describe('a relayed WSL host’s port forwards', () => {
   it('refuse a host without connection windows, which would queue unbounded bytes on the shared socket', async () => {
     state.answers.push('legacy')
 
-    await expect(ensure(await freePort())).rejects.toThrow(/needs an Orca update to forward/)
+    await expect(ensure(await freePort())).rejects.toThrow(/needs an Whale update to forward/)
     expect(listPairedPortForwards(HOST)).toEqual([])
   })
 

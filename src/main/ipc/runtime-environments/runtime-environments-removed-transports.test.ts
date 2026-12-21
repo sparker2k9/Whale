@@ -85,7 +85,7 @@ import {
 import { personWorkspaceKey } from '../../../shared/workspace/identity/person-workspace-key'
 import { teammateViewOwner } from '../../../shared/workspace/identity/teammate-view-owner-name'
 
-const userDataPath = mkdtempSync(join(tmpdir(), 'orca-removed-desktop-'))
+const userDataPath = mkdtempSync(join(tmpdir(), 'whale-removed-desktop-'))
 getPathMock.mockReturnValue(userDataPath)
 let fixture: Awaited<ReturnType<typeof startRemovedServerFixture>>
 const settings = { activeRuntimeEnvironmentId: null }
@@ -100,7 +100,7 @@ const store = {
 const nextTurn = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 0))
 // The shared setup resets the app environment before each test; this suite's paths live here.
 const useUserDataPath = (): void => installFakeAppEnvironment({ getPath: () => userDataPath })
-// The saved list as `orca environment rm` and re-pairing leave it, written from outside the app.
+// The saved list as `whale environment rm` and re-pairing leave it, written from outside the app.
 const saved = new Map<string, number | undefined>()
 const write = (): void =>
   fixture.save([...saved].map(([id, pairingRevision]) => ({ id, pairingRevision })))

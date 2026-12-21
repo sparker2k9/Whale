@@ -41,7 +41,7 @@ export async function startRemovedServerFixture(userDataPath: string) {
   const pairing = pairedRuntimeConnectionFromOffer(offer)
   return {
     keptId: kept.id,
-    /** Rewrites the registry the way `orca environment rm`/re-pairing does from another process. */
+    /** Rewrites the registry the way `whale environment rm`/re-pairing does from another process. */
     save: (servers: { id: string; pairingRevision?: number }[]): void => {
       const environments = servers.map(({ id, pairingRevision }) => ({
         ...template,

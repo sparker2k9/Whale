@@ -10,7 +10,7 @@ import {
 } from './__tests__/lark-topic-test-harness'
 import { larkConversationExternalId } from './lark-message-text'
 
-const SECRET_STORE_SLOT = Symbol.for('orca.host.secretStore')
+const SECRET_STORE_SLOT = Symbol.for('whale.host.secretStore')
 
 describe('Feishu/Lark group topic context edge cases (watermark, member pagination, deleted-chat recovery)', () => {
   const tracker: TopicHarnessTracker = { dirs: [], servers: [], services: [] }

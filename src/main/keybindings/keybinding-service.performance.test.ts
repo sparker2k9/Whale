@@ -33,7 +33,7 @@ afterEach(() => {
 
 describe('KeybindingService dispatch map', () => {
   it('reuses one dispatch map across key events and rebuilds it when its inputs change', () => {
-    const homePath = mkdtempSync(join(tmpdir(), 'orca-keybindings-'))
+    const homePath = mkdtempSync(join(tmpdir(), 'whale-keybindings-'))
     homes.push(homePath)
     let dashboardEnabled = false
     const service = new KeybindingService({

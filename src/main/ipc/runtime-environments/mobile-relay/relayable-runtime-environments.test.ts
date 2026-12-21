@@ -1,4 +1,4 @@
-// @orca-isolated-worker -- uses inline environment store and closes process-wide store owner.
+// @whale-isolated-worker -- uses inline environment store and closes process-wide store owner.
 import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -62,7 +62,7 @@ describe('findRelayableEnvironment exact-ID security boundary', () => {
     setSharedHosts(null)
     hoisted.wslGateOpen = false
     hoisted.wslReach = 'hidden'
-    userDataPath = mkdtempSync(join(tmpdir(), 'orca-find-relayable-'))
+    userDataPath = mkdtempSync(join(tmpdir(), 'whale-find-relayable-'))
     tempDirs.push(userDataPath)
   })
 

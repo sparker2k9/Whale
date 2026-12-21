@@ -18,7 +18,7 @@ import {
   type TeammateViewCaller
 } from '../../../bots/team-share/teammate-view-caller'
 import { teammateViewWindowMode } from '../../../bots/team-share/teammate-rules'
-import type { OrcaRuntimeService } from '../../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../../runtime/whale-runtime'
 import type { RpcResponse } from '../../../runtime/rpc/core'
 import type { RpcDispatcher } from '../../../runtime/rpc/dispatcher'
 import type { RpcDispatchStreamingOptions } from '../../../runtime/rpc/dispatch/dispatcher-stream-options'
@@ -32,7 +32,7 @@ import { onTeamSharingSwitched } from '../../../bots/team-share/team-sharing-swi
 
 export type TeammateViewHost = {
   runtime: Pick<
-    OrcaRuntimeService,
+    WhaleRuntimeService,
     | 'bots'
     | 'getRuntimeId'
     | 'onBotsWritten'
@@ -58,7 +58,7 @@ export function onTeammateViewRetentionChange(listener: TeammateViewRetentionLis
   }
 }
 
-/** Set once by the window's runtime handlers; `orca serve` has no window and none. */
+/** Set once by the window's runtime handlers; `whale serve` has no window and none. */
 export function setTeammateViewHost(next: TeammateViewHost | null): void {
   stopWatchingShares()
   for (const stream of openStreams) {

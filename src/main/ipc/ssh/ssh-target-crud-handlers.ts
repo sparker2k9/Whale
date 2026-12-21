@@ -12,13 +12,13 @@ import {
   resolveUserSshConfigHost
 } from '../../ssh/config/ssh-config-host-picker'
 import {
-  getManagedOrcadClaimEnvironmentIds,
-  getManagedOrcadFenceEnvironmentId
-} from '../../../shared/remote-runtime/ssh/managed-orcad-ssh-owner'
+  getManagedWhaledClaimEnvironmentIds,
+  getManagedWhaledFenceEnvironmentId
+} from '../../../shared/remote-runtime/ssh/managed-whaled-ssh-owner'
 import { getAppEnvironment } from '../../../shared/app-lifecycle/app-environment'
 import { readSavedRuntimeEnvironmentIds } from '../runtime-environments/catalog/runtime-environment-saved-ids'
-import { listPendingManagedOrcadMigrations } from '../../managed-server/lifecycle/orcad-managed-migration-status'
-import { loadedManagedOrcadTunnels } from '../../managed-server/lifecycle/orcad-managed-loaded-state'
+import { listPendingManagedWhaledMigrations } from '../../managed-server/lifecycle/whaled-managed-migration-status'
+import { loadedManagedWhaledTunnels } from '../../managed-server/lifecycle/whaled-managed-loaded-state'
 import { rotateSshProviderAuthority } from '../../ssh/connection/authority/ssh-provider-authority'
 import {
   getSshTargetRegistryStore,
@@ -26,7 +26,7 @@ import {
 } from '../../ssh/targets/ssh-target-registry'
 import {
   allowsDirectSshRelay,
-  isManagedOrcadSshTarget,
+  isManagedWhaledSshTarget,
   isRuntimeOwnedSshTarget
 } from '../../ssh/targets/ssh-target-runtime-ownership'
 import { connectionManager } from './ssh-ipc-context'
@@ -69,8 +69,8 @@ function publishRepoReadoptions(repoReadoptions: SshRepoReadoption[]): SshRepoRe
 function omitRendererSshTargetGeneration<
   T extends {
     generation?: unknown
-    orcadProvisioning?: unknown
-    orcadFence?: unknown
+    whaledProvisioning?: unknown
+    whaledFence?: unknown
     managedServerUnavailable?: unknown
     managedServerMoveOffered?: unknown
     managedServerLeaveBehind?: unknown
@@ -83,8 +83,8 @@ function omitRendererSshTargetGeneration<
 ): Omit<
   T,
   | 'generation'
-  | 'orcadProvisioning'
-  | 'orcadFence'
+  | 'whaledProvisioning'
+  | 'whaledFence'
   | 'managedServerUnavailable'
   | 'managedServerMoveOffered'
   | 'managedServerLeaveBehind'
@@ -94,8 +94,8 @@ function omitRendererSshTargetGeneration<
 > {
   const {
     generation: _generation,
-    orcadProvisioning: _orcadProvisioning,
-    orcadFence: _orcadFence,
+    whaledProvisioning: _whaledProvisioning,
+    whaledFence: _whaledFence,
     managedServerUnavailable: _managedServerUnavailable,
     managedServerMoveOffered: _managedServerMoveOffered,
     managedServerLeaveBehind: _managedServerLeaveBehind,
@@ -118,27 +118,27 @@ function assertNotRuntimeOwned(targetId: string, action: string): void {
  *  Caller holds the target lifecycle, so a running deploy has saved or released its claim. */
 async function assertNotManagedServerHost(targetId: string): Promise<void> {
   const target = getSshTargetRegistryStore()!.getTarget(targetId)
-  if (target && isManagedOrcadSshTarget(target) && !(await isAbandonedOrcadClaim(target))) {
+  if (target && isManagedWhaledSshTarget(target) && !(await isAbandonedWhaledClaim(target))) {
     throw managedServerHostRemovalError()
   }
 }
 
 function managedServerHostRemovalError(): Error {
   return new Error(
-    'Orca runs on this host. Use Stop… under Settings › Orca on your SSH hosts to stop it and remove it from the host first, or Forget… there if the host is gone.'
+    'Whale runs on this host. Use Stop… under Settings › Whale on your SSH hosts to stop it and remove it from the host first, or Forget… there if the host is gone.'
   )
 }
 
 /** A claim naming no saved server or pending move has no Stop or Forget left to free it. */
-async function isAbandonedOrcadClaim(target: SshTarget): Promise<boolean> {
+async function isAbandonedWhaledClaim(target: SshTarget): Promise<boolean> {
   const userDataPath = getAppEnvironment().getPath('userData')
   // An interrupted first setup has never written the registry.
   const savedIds = await readSavedRuntimeEnvironmentIds(userDataPath, { requireStoreFile: false })
-  if (!savedIds || getManagedOrcadClaimEnvironmentIds(target).some((id) => savedIds.has(id))) {
+  if (!savedIds || getManagedWhaledClaimEnvironmentIds(target).some((id) => savedIds.has(id))) {
     return false
   }
   try {
-    return !listPendingManagedOrcadMigrations(userDataPath).some(
+    return !listPendingManagedWhaledMigrations(userDataPath).some(
       (migration) => migration.sshTargetId === target.id
     )
   } catch {
@@ -166,14 +166,14 @@ function updateSshTarget(id: string, updates: SshTargetUpdateInput): SshTarget |
   if (isRemoteCliControlAllowed(updated)) {
     setDesktopBrowserBridgeHostStopped(id, false)
   }
-  const environmentId = getManagedOrcadFenceEnvironmentId(updated ?? undefined)
+  const environmentId = getManagedWhaledFenceEnvironmentId(updated ?? undefined)
   if (environmentId && updated) {
     // Edited managed hosts need fresh tunnels and transports; unserved hosts have no managed route to redial.
     const redial =
       !allowsDirectSshRelay(updated) &&
       (!before || fingerprintRuntimeSshTarget(before) !== fingerprintRuntimeSshTarget(updated))
     void runTargetLifecycle(id, async () => {
-      await loadedManagedOrcadTunnels()?.close(environmentId)
+      await loadedManagedWhaledTunnels()?.close(environmentId)
       if (redial) {
         await connectionManager?.disconnect(id)
       }
@@ -187,7 +187,7 @@ function assertRemovalNotRefusedNow(id: string): void {
   assertNotRuntimeOwned(id, 'removed')
   const target = getSshTargetRegistryStore()!.getTarget(id)
   // Queueing would wait out a whole deploy; a claim still being worked on is not abandoned.
-  if (target && isManagedOrcadSshTarget(target) && targetLifecycleInFlight.has(id)) {
+  if (target && isManagedWhaledSshTarget(target) && targetLifecycleInFlight.has(id)) {
     throw managedServerHostRemovalError()
   }
 }

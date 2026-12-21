@@ -15,7 +15,7 @@ import {
 import { closeRemoteRuntimeRequestConnection } from '../connections/runtime-environment-request-connections'
 import { setTeammateViewHost } from './teammate-view-channel'
 import { addEnvironmentFromPairingCode } from '../../../../shared/remote-runtime/host-store/runtime-environment-store'
-import { OrcaRuntimeRpcServer } from '../../../runtime/rpc/server/runtime-rpc'
+import { WhaleRuntimeRpcServer } from '../../../runtime/rpc/server/runtime-rpc'
 import {
   rig,
   settleTeammateRig,
@@ -70,7 +70,7 @@ async function ownersOtherComputer(r: Awaited<ReturnType<typeof rig>>) {
   const serverDataPath = mkdtempSync(join(tmpdir(), 'owner-paired-view-server-'))
   const clientDataPath = mkdtempSync(join(tmpdir(), 'owner-paired-view-client-'))
   const devices = r.runtime.botShareDevices
-  const server = new OrcaRuntimeRpcServer({
+  const server = new WhaleRuntimeRpcServer({
     runtime: r.runtime,
     userDataPath: serverDataPath,
     enableWebSocket: true,

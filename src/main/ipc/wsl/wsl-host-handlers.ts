@@ -22,7 +22,7 @@ import {
   createFakeWslHostConnector,
   readFakeWslHostsConfig
 } from '../../wsl/host-lifecycle/wsl-host-e2e-fake-connector'
-import { hasOrcadTemplate } from '../../orcad/artifact-slots/orcad-artifact-materializer'
+import { hasWhaledTemplate } from '../../whaled/artifact-slots/whaled-artifact-materializer'
 import { WslHostService } from '../../wsl/host-lifecycle/wsl-host-service'
 import { WslHostVisibleWorkByWindow } from './wsl-host-visible-work-windows'
 import type { WslHostAutomationWake } from '../../wsl/host-lifecycle/wsl-host-automation-wake'
@@ -44,7 +44,7 @@ import { readWslHostRecordsQuietly } from '../../wsl/host-lifecycle/wsl-host-con
 import { retireRemovedRuntimeEnvironment } from '../runtime-environments/catalog/runtime-environment-removal-cleanup'
 import { getRuntimeEnvironmentStatus } from '../runtime-environments/status/runtime-environment-status-probe'
 import { reconcileWslHostBridgePorts } from '../../../shared/remote-runtime/host-store/runtime-environment-wsl-host-store'
-import { changesWslHostAccounts } from '../../wsl/orcad/wsl-orcad-host-account-push'
+import { changesWslHostAccounts } from '../../wsl/whaled/wsl-whaled-host-account-push'
 import {
   addWslHostThenSeedPermission,
   pushHostAccounts,
@@ -83,7 +83,7 @@ async function createService(args: WslHostHandlerArgs): Promise<WslHostService |
   let automationWake: WslHostAutomationWake | null = null
   const runGate = {
     isEnabled: () => isWslHostsSettingOn(args.store.getSettings()),
-    hasServerFiles: fake ? () => fake.serverFiles !== 'missing' : hasOrcadTemplate
+    hasServerFiles: fake ? () => fake.serverFiles !== 'missing' : hasWhaledTemplate
   }
   const created = new WslHostService({
     userDataPath: args.getUserDataPath,
@@ -133,7 +133,7 @@ async function createService(args: WslHostHandlerArgs): Promise<WslHostService |
       statuses: () => created.getStatuses(),
       records: async () => await readWslHostRecordsQuietly(args.getUserDataPath()),
       connector,
-      // A phone may wake a host Orca itself stopped idle, never one the user stopped.
+      // A phone may wake a host Whale itself stopped idle, never one the user stopped.
       wakeIdleStopped: async (environmentId) => {
         if (!isWslHostIdleStopped(environmentId)) {
           return false
@@ -188,7 +188,7 @@ let gatedOffHoldersReleased = false
 
 /**
  * With the gate closed, a launch still releases orphans (no host record, or a pending Remove)
- * but keeps every host's holder: a tester reopening Orca without the gate must not end a live
+ * but keeps every host's holder: a tester reopening Whale without the gate must not end a live
  * host's sessions. With no holder recorded it touches nothing beyond one folder check.
  */
 function releaseHoldersWhileGatedOff(userDataPath: string): void {
@@ -252,7 +252,7 @@ export async function registerWslHostHandlers(args: WslHostHandlerArgs): Promise
   handle('wslHosts:remove', async (_event, request: { environmentId: string }) => {
     if (args.store.getSettings().activeRuntimeEnvironmentId === request.environmentId) {
       throw new Error(
-        'This server is the default host for new projects. Make another host the default in Remote Orca servers settings before removing it.'
+        'This server is the default host for new projects. Make another host the default in Remote Whale servers settings before removing it.'
       )
     }
     return wsl.remove(request.environmentId)

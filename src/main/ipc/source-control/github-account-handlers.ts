@@ -2,7 +2,7 @@ import type { IpcHandleRegistrar } from '../lazy-ipc-handle-group'
 import { appStarSourceSchema } from '../../../shared/github/repositories/gh-star-source'
 import { resolveGhAccountRequiredHost } from '../../github/accounts/account-binding-required-host'
 import { diagnoseGhAuth } from '../../github/accounts/auth-diagnose'
-import { checkOrcaStarred, starOrca } from '../../github/client/fetch/orca-star'
+import { checkWhaleStarred, starWhale } from '../../github/client/fetch/whale-star'
 import { getAuthenticatedViewer } from '../../github/client/fetch/authenticated-viewer'
 import {
   listGhAccountBindingInventory,
@@ -16,12 +16,12 @@ import { assertRegisteredGitHubRepo, getGitHubLocalGitOptionArgs } from './githu
 
 export function registerGitHubAccountHandlers(store: Store, ipc: IpcHandleRegistrar): void {
   ipc.handle('gh:viewer', () => getAuthenticatedViewer())
-  ipc.handle('gh:checkOrcaStarred', () => checkOrcaStarred())
-  ipc.handle('gh:starOrca', async (_event, source: unknown) => {
+  ipc.handle('gh:checkWhaleStarred', () => checkWhaleStarred())
+  ipc.handle('gh:starWhale', async (_event, source: unknown) => {
     const sourceParse = appStarSourceSchema.safeParse(source)
-    const starred = await starOrca()
+    const starred = await starWhale()
     if (starred && sourceParse.success) {
-      track('app_starred_orca', {
+      track('app_starred_whale', {
         source: sourceParse.data,
         ...getCohortAtEmit()
       })

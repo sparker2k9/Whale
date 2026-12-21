@@ -38,8 +38,8 @@ const {
 
 vi.mock('../../../shared/backend/desktop-core-owner-switch', async (importOriginal) => ({
   ...(await importOriginal<typeof Owner>()),
-  ORCA_DESKTOP_CORE_OWNER: 'backend',
-  ORCA_DESKTOP_CORE_OWNER_IS_BACKEND: true
+  WHALE_DESKTOP_CORE_OWNER: 'backend',
+  WHALE_DESKTOP_CORE_OWNER_IS_BACKEND: true
 }))
 
 vi.mock('../preflight/preflight-wsl-refusal-retry', () => ({
@@ -280,7 +280,7 @@ describe('backend core IPC forwarding and host', () => {
     const callRuntimeControl = vi.fn(
       async (method: string, params: unknown, signal?: AbortSignal) => {
         if (!backendAlive) {
-          throw new Error('Orca disconnected. Try again after it reconnects.')
+          throw new Error('Whale disconnected. Try again after it reconnects.')
         }
         expect(method).toBe(BACKEND_RUNTIME_CORE_IPC_INVOKE_METHOD)
         const parsed = BackendRuntimeCoreIpcInvokeParamsSchema.parse(params)
@@ -514,7 +514,7 @@ describe('backend core IPC forwarding and host', () => {
   })
 
   it('re-reports current PR visibility on reconnect and rejects reports from the previous backend', async () => {
-    const repoPath = mkdtempSync(join(tmpdir(), 'orca-pr-refresh-reconnect-'))
+    const repoPath = mkdtempSync(join(tmpdir(), 'whale-pr-refresh-reconnect-'))
     const repos = [
       { id: 'repo-1', path: repoPath, displayName: 'Test', badgeColor: '', addedAt: 0 }
     ]

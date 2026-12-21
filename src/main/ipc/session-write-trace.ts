@@ -5,7 +5,7 @@ import {
   parseExecutionHostId,
   toRuntimeExecutionHostId
 } from '../../shared/execution-host/execution-host'
-import { getDefaultWorkspaceSession } from '../../shared/orca-profiles/constants'
+import { getDefaultWorkspaceSession } from '../../shared/whale-profiles/constants'
 import { MAIN_WINDOW_KEY } from '../../shared/window-ownership/window-claims'
 import { parseTerminalSurfaceCloseTarget } from '../../shared/workspace-layout/terminal-surfaces/terminal-surface-close-target'
 import type { PureClientDesktopOverlayPatch } from '../../shared/workspace-session/pure-client-desktop-overlay'
@@ -17,21 +17,21 @@ import {
   type WindowWriteAttribution
 } from '../observability/window-write-attribution'
 import type { Store } from '../persistence/loading-store/store'
-import { visibleSessionHostIds } from '../persistence/migrating-orcad-catalog/retained-source/orcad-retained-source-session'
-import { isFrozenOrcadSourceSessionPartition } from '../persistence/migrating-orcad-catalog/source/catalog/orcad-source-visibility'
+import { visibleSessionHostIds } from '../persistence/migrating-whaled-catalog/retained-source/whaled-retained-source-session'
+import { isFrozenWhaledSourceSessionPartition } from '../persistence/migrating-whaled-catalog/source/catalog/whaled-source-visibility'
 import { isWslMoveWindowWriteHeld } from '../persistence/moving-wsl-projects/quiescence/wsl-move-window-write-hold'
 import { refusesWindowWrites } from '../persistence/window-session-write'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { applyRemoteDesktopOverlayPatch } from '../runtime/workspace-layout/remote-server-overlay-drafts'
 
 export function isSessionPartitionFenced(
   store: Store,
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   hostId?: string | null
 ): boolean {
   return (
     refusesWindowWrites(hostId) ||
-    isFrozenOrcadSourceSessionPartition(store, hostId) ||
+    isFrozenWhaledSourceSessionPartition(store, hostId) ||
     Boolean(runtime.remoteServerLayouts?.isRuntimePartitionFrozen(hostId)) ||
     isWslMoveWindowWriteHeld()
   )
@@ -90,7 +90,7 @@ export function recordSessionWriteTrace(params: {
 }
 
 // Window saves cannot shrink main-owned membership; closes must commit explicitly from the owning window.
-export function registerSessionCloseTerminalSurfaceHandler(runtime: OrcaRuntimeService): void {
+export function registerSessionCloseTerminalSurfaceHandler(runtime: WhaleRuntimeService): void {
   ipcMain.handle(
     'session:close-terminal-surface',
     (event, args: { worktreeId?: unknown; target?: unknown; reason?: unknown } | undefined) => {
@@ -144,7 +144,7 @@ export function registerSessionCloseTerminalSurfaceHandler(runtime: OrcaRuntimeS
 
 export function registerSessionReadAndFlushHandlers(
   store: Store,
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   noteHydrated: (windowKey: string, session: WorkspaceSessionState) => void
 ): void {
   // Optional hostId preserves local-partition behavior for older renderers.

@@ -43,7 +43,7 @@ function scheduleProbe(delayMs: number): void {
   clearProbeTimer()
   probeTimer = setTimeout(() => {
     probeTimer = null
-    probeForCandidates()
+    probeFWhalendidates()
   }, delayMs)
   probeTimer.unref?.()
 }
@@ -62,7 +62,7 @@ export function isParkedOnClosedWindow(context: {
   return !hasLiveFullWindowOrFallback(context.mainWindow)
 }
 
-function probeForCandidates(): void {
+function probeFWhalendidates(): void {
   clearProbeTimer()
   if (loadedModule || pendingLoad || !activeContext) {
     return
@@ -118,7 +118,7 @@ export function startLazyFolderRepoGitUpgradeWatch(
     return
   }
   setFolderRepoGitUpgradeWakeListener(() => {
-    probeForCandidates()
+    probeFWhalendidates()
   })
   if (!pendingLoad) {
     // Avoid store reads on attach; defer the initial candidate check to match the eager poller.

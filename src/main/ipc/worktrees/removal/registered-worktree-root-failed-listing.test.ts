@@ -37,7 +37,7 @@ function fixture(): RegisteredWorktreeRootStore {
 }
 
 beforeEach(() => {
-  tempDir = realpathSync(mkdtempSync(join(tmpdir(), 'orca-roots-listing-')))
+  tempDir = realpathSync(mkdtempSync(join(tmpdir(), 'whale-roots-listing-')))
   repo = {
     id: 'repo',
     path: join(tempDir, 'repo'),

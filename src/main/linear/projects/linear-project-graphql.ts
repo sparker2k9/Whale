@@ -1,5 +1,5 @@
 // Why: agent listings read every page, so they skip the heavy fields they never return.
-const ORCA_PROJECT_SUMMARY_FIELDS = `
+const WHALE_PROJECT_SUMMARY_FIELDS = `
   id
   slugId
   name
@@ -22,7 +22,7 @@ const ORCA_PROJECT_SUMMARY_FIELDS = `
   }
 `
 
-const ORCA_PROJECT_EXTRA_FIELDS = `
+const WHALE_PROJECT_EXTRA_FIELDS = `
   description
   content
   health
@@ -59,20 +59,20 @@ const ORCA_PROJECT_EXTRA_FIELDS = `
   }
 `
 
-export const ORCA_PROJECT_FIELDS = `
-  ${ORCA_PROJECT_SUMMARY_FIELDS}
-  ${ORCA_PROJECT_EXTRA_FIELDS}
+export const WHALE_PROJECT_FIELDS = `
+  ${WHALE_PROJECT_SUMMARY_FIELDS}
+  ${WHALE_PROJECT_EXTRA_FIELDS}
 `
 
-const ORCA_PROJECT_LIST_FIELDS = `
-  ${ORCA_PROJECT_SUMMARY_FIELDS}
+const WHALE_PROJECT_LIST_FIELDS = `
+  ${WHALE_PROJECT_SUMMARY_FIELDS}
   ... @include(if: $detail) {
-    ${ORCA_PROJECT_EXTRA_FIELDS}
+    ${WHALE_PROJECT_EXTRA_FIELDS}
   }
 `
 
-export const ORCA_PROJECT_DETAIL_FIELDS = `
-  ${ORCA_PROJECT_FIELDS}
+export const WHALE_PROJECT_DETAIL_FIELDS = `
+  ${WHALE_PROJECT_FIELDS}
   projectMilestones(first: 20) {
     nodes {
       id
@@ -104,7 +104,7 @@ export const ORCA_PROJECT_DETAIL_FIELDS = `
   }
 `
 
-export const ORCA_ISSUE_FIELDS = `
+export const WHALE_ISSUE_FIELDS = `
   id
   identifier
   title
@@ -140,7 +140,7 @@ export const ORCA_ISSUE_FIELDS = `
 `
 
 export const PROJECTS_QUERY = `
-  query OrcaLinearProjects(
+  query WhaleLinearProjects(
     $first: Int
     $after: String
     $filter: ProjectFilter
@@ -149,7 +149,7 @@ export const PROJECTS_QUERY = `
   ) {
     projects(first: $first, after: $after, filter: $filter, orderBy: $orderBy) {
       nodes {
-        ${ORCA_PROJECT_LIST_FIELDS}
+        ${WHALE_PROJECT_LIST_FIELDS}
       }
       pageInfo {
         hasNextPage
@@ -160,7 +160,7 @@ export const PROJECTS_QUERY = `
 `
 
 export const SEARCH_PROJECTS_QUERY = `
-  query OrcaLinearProjectSearch(
+  query WhaleLinearProjectSearch(
     $term: String!
     $first: Int
     $after: String
@@ -168,7 +168,7 @@ export const SEARCH_PROJECTS_QUERY = `
   ) {
     searchProjects(term: $term, first: $first, after: $after) {
       nodes {
-        ${ORCA_PROJECT_LIST_FIELDS}
+        ${WHALE_PROJECT_LIST_FIELDS}
       }
       pageInfo {
         hasNextPage
@@ -179,26 +179,26 @@ export const SEARCH_PROJECTS_QUERY = `
 `
 
 export const PROJECT_QUERY = `
-  query OrcaLinearProject($id: String!) {
+  query WhaleLinearProject($id: String!) {
     project(id: $id) {
-      ${ORCA_PROJECT_DETAIL_FIELDS}
+      ${WHALE_PROJECT_DETAIL_FIELDS}
     }
   }
 `
 
 export const CREATE_PROJECT_MUTATION = `
-  mutation OrcaLinearProjectCreate($input: ProjectCreateInput!) {
+  mutation WhaleLinearProjectCreate($input: ProjectCreateInput!) {
     projectCreate(input: $input) {
       success
       project {
-        ${ORCA_PROJECT_DETAIL_FIELDS}
+        ${WHALE_PROJECT_DETAIL_FIELDS}
       }
     }
   }
 `
 
 export const PROJECT_ISSUES_QUERY = `
-  query OrcaLinearProjectIssues(
+  query WhaleLinearProjectIssues(
     $id: String!,
     $first: Int,
     $after: String,
@@ -207,7 +207,7 @@ export const PROJECT_ISSUES_QUERY = `
     project(id: $id) {
       issues(first: $first, after: $after, orderBy: $orderBy) {
         nodes {
-          ${ORCA_ISSUE_FIELDS}
+          ${WHALE_ISSUE_FIELDS}
         }
         pageInfo {
           hasNextPage
@@ -219,7 +219,7 @@ export const PROJECT_ISSUES_QUERY = `
 `
 
 export const PROJECT_TEAMS_QUERY = `
-  query OrcaLinearProjectTeams($id: String!, $first: Int, $after: String) {
+  query WhaleLinearProjectTeams($id: String!, $first: Int, $after: String) {
     project(id: $id) {
       teams(first: $first, after: $after) {
         nodes {
