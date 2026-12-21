@@ -60,7 +60,7 @@ const {
   }
 })
 
-vi.mock('../../orca-profiles/cloud-auth/active-team-capabilities', () => ({
+vi.mock('../../whale-profiles/cloud-auth/active-team-capabilities', () => ({
   getActiveTeamCapabilities: () => ({
     teamPolicy: { orgIds: ['org'], updateDelayDays: 7 }
   })
@@ -201,7 +201,7 @@ describe('remote-server-release-policy perf contracts', () => {
         minReleaseAgeMs: 7 * DAY_MS,
         now: NOW,
         platform: 'linux',
-        requiredAsset: 'orca-server-sha256sums.txt',
+        requiredAsset: 'whale-server-sha256sums.txt',
         probeManifestStatus: probe,
         skipDaemonProtocolHold: true
       })

@@ -31,7 +31,7 @@ import {
 
 const tempDirs: string[] = []
 async function makeTempDir(): Promise<string> {
-  const dir = await mkdtemp(join(tmpdir(), 'orca-onehop-test-'))
+  const dir = await mkdtemp(join(tmpdir(), 'whale-onehop-test-'))
   tempDirs.push(dir)
   return dir
 }
@@ -50,7 +50,7 @@ function makeEligibilityInput(
   overrides: Partial<OneHopEligibilityInput> = {}
 ): OneHopEligibilityInput {
   return {
-    isOrcadSidecar: false,
+    isWhaledSidecar: false,
     currentVersion: '1.4.307',
     originVersion: '1.4.306',
     automaticUpdateMode: 'notify',
@@ -62,8 +62,8 @@ function makeEligibilityInput(
 function makeUpdateInfo(version: string): UpdateInfo {
   return {
     version,
-    files: [{ url: `Orca-${version}-x64.exe`, sha512: 'abc', size: 1000 }],
-    path: `Orca-${version}-x64.exe`,
+    files: [{ url: `Whale-${version}-x64.exe`, sha512: 'abc', size: 1000 }],
+    path: `Whale-${version}-x64.exe`,
     sha512: 'abc',
     releaseDate: '2026-12-12T00:00:00.000Z'
   }
@@ -89,7 +89,7 @@ class FakeAutoUpdater extends EventEmitter implements OneHopAutoUpdater<FakeToke
   }
   checkForUpdatesImpl: () => ReturnType<OneHopAutoUpdater<FakeToken>['checkForUpdates']> =
     async () => null
-  downloadUpdateImpl: (token?: FakeToken) => Promise<string[]> = async () => ['C:\\tmp\\orca.exe']
+  downloadUpdateImpl: (token?: FakeToken) => Promise<string[]> = async () => ['C:\\tmp\\whale.exe']
   quitAndInstallImpl: (isSilent?: boolean, isForceRunAfter?: boolean) => void = () => {}
 
   checkForUpdates(): ReturnType<OneHopAutoUpdater<FakeToken>['checkForUpdates']> {
@@ -148,7 +148,7 @@ function makeRunnerHarness(overrides: Partial<OneHopRunnerDeps<FakeToken>> = {})
 
   const deps: OneHopRunnerDeps<FakeToken> = {
     arch: 'x64',
-    isOrcadSidecar: false,
+    isWhaledSidecar: false,
     currentVersion: '1.4.307',
     originVersion: '1.4.306',
     automaticUpdateMode: 'notify',
@@ -160,7 +160,7 @@ function makeRunnerHarness(overrides: Partial<OneHopRunnerDeps<FakeToken>> = {})
     prepareProxy: async () => {},
     resolveFeed: async () => ({
       kind: 'ready',
-      url: 'https://github.com/stablyai/orca/releases/download/v1.4.308',
+      url: 'https://github.com/sparker2k9/Whale/releases/download/v1.4.308',
       tags: ['v1.4.308'],
       includePrerelease: false,
       delayedUpdate: null,
@@ -171,7 +171,7 @@ function makeRunnerHarness(overrides: Partial<OneHopRunnerDeps<FakeToken>> = {})
     prepareUpdaterProxy: async () => true,
     loadAutoUpdater: () => updater,
     createUpdaterLogger: () => null,
-    resolveInstallDirectory: () => 'C:\\Users\\Alice\\AppData\\Local\\Programs\\Orca',
+    resolveInstallDirectory: () => 'C:\\Users\\Alice\\AppData\\Local\\Programs\\Whale',
     createFinishingWindow: () => fakeWindow.handle,
     setStartupUpdateInstallInProgress,
     armExitWatchdog,
@@ -242,7 +242,7 @@ describe('evaluateOneHopEligibility', () => {
     })
 
     const cases: [Partial<OneHopEligibilityInput>, string][] = [
-      [{ isOrcadSidecar: true }, 'non-desktop'],
+      [{ isWhaledSidecar: true }, 'non-desktop'],
       [{ currentVersion: '1.4.307-hourly.202612121200' }, 'dev-channel-build'],
       [{ currentVersion: '1.4.307-perf.1' }, 'dev-channel-build'],
       [{ currentVersion: '1.4.306', originVersion: '1.4.305' }, 'below-bridge-floor'],
@@ -330,19 +330,19 @@ describe('runWindowsBridgeOneHop', () => {
       h.updater.downloadUpdateImpl = async () => {
         h.updater.emit('download-progress', { percent: 0, total: 0 })
         h.updater.emit('download-progress', { percent: 42.4, total: 100_000 })
-        return ['C:\\tmp\\orca.exe']
+        return ['C:\\tmp\\whale.exe']
       }
       const result = await runWindowsBridgeOneHop(h.deps)
       expect(result).toEqual({ action: 'installing', targetVersion: '1.4.308' })
       expect(h.updater.feedOptions).toMatchObject({ provider: 'generic', channel: expectedChannel })
-      expect(h.updater.installDirectory).toBe('C:\\Users\\Alice\\AppData\\Local\\Programs\\Orca')
+      expect(h.updater.installDirectory).toBe('C:\\Users\\Alice\\AppData\\Local\\Programs\\Whale')
       expect(h.updater.receivedDownloadToken).toBe(h.token)
       expect(h.updater.quitAndInstallCalls).toEqual([[false, true]])
       expect(h.fakeWindow.progress).toEqual([
         { detail: 'Downloading update, please wait...', percent: null },
         { detail: 'Downloading update, please wait...', percent: null },
         { detail: 'Downloading update, please wait...', percent: 42 },
-        { detail: 'Installing… Orca will reopen in a moment', percent: null }
+        { detail: 'Installing… Whale will reopen in a moment', percent: null }
       ])
       expect(h.setStartupUpdateInstallInProgress).toHaveBeenCalledWith(true)
       expect(h.armExitWatchdog).toHaveBeenCalledTimes(1)
@@ -406,7 +406,7 @@ describe('runWindowsBridgeOneHop', () => {
       })
     }
     expect(slowSteady.token.cancel).not.toHaveBeenCalled()
-    slowDownload.resolve(['C:\\tmp\\orca.exe'])
+    slowDownload.resolve(['C:\\tmp\\whale.exe'])
     expect(await slowPromise).toEqual({ action: 'installing', targetVersion: '1.4.308' })
     expect(slowSteady.updater.quitAndInstallCalls).toEqual([[false, true]])
 
@@ -483,7 +483,7 @@ describe('runWindowsBridgeOneHop', () => {
       })
     }
     expect(fallback.token.cancel).not.toHaveBeenCalled()
-    fallbackDownload.resolve(['C:\\tmp\\orca.exe'])
+    fallbackDownload.resolve(['C:\\tmp\\whale.exe'])
     expect(await fallbackPromise).toEqual({ action: 'installing', targetVersion: '1.4.308' })
 
     // 6. Replay real electron-updater bug: differential _flush() emits percent=100 / total=0, then
@@ -546,7 +546,7 @@ describe('runWindowsBridgeOneHop', () => {
     })
     await vi.advanceTimersByTimeAsync(90_000)
     expect(slowVerify.token.cancel).not.toHaveBeenCalled()
-    slowVerifyDownload.resolve(['C:\\tmp\\orca.exe'])
+    slowVerifyDownload.resolve(['C:\\tmp\\whale.exe'])
     expect(await slowVerifyPromise).toEqual({ action: 'installing', targetVersion: '1.4.308' })
 
     const hungVerify = makeRunnerHarness({
@@ -607,7 +607,10 @@ describe('runWindowsBridgeOneHop', () => {
 
 describe('NSIS installer hook contract', () => {
   it('deletes stale origin file unconditionally before writing on --updated installs', async () => {
-    const nshPath = resolve(import.meta.dirname, '../../../../config/nsis/orca-installer-hooks.nsh')
+    const nshPath = resolve(
+      import.meta.dirname,
+      '../../../../config/nsis/whale-installer-hooks.nsh'
+    )
     const nsh = await readFile(nshPath, 'utf8')
     expect(nsh).toContain('!macro customInit')
     expect(nsh).toContain('"DisplayVersion"')

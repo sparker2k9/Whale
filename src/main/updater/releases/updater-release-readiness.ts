@@ -14,7 +14,7 @@ import { raceWithAbort } from './updater-release-delay'
 
 const inFlightAssetHeads = new Map<string, Promise<ReleaseReadiness>>()
 
-const RELEASES_DOWNLOAD_BASE = 'https://github.com/stablyai/orca/releases/download'
+const RELEASES_DOWNLOAD_BASE = 'https://github.com/sparker2k9/Whale/releases/download'
 export const FETCH_TIMEOUT_MS = 5000
 
 export function getReleaseDownloadUrl(tag: string): string {
@@ -150,7 +150,7 @@ async function getReleaseAssetReadiness(
     forceManualRedirect ||
     (process.platform === 'win32' &&
       (isRelativeAsset ||
-        /^https:\/\/github\.com\/stablyai\/orca\/releases\/download\//i.test(assetName)))
+        /^https:\/\/github\.com\/sparker2k9\/whale\/releases\/download\//i.test(assetName)))
   const assetUrl = isRelativeAsset
     ? getReleaseAssetUrl(tag, assetName.split('/').findLast(Boolean) ?? assetName)
     : assetName
@@ -175,7 +175,7 @@ async function getReleaseAssetReadiness(
   return (await raceWithAbort(load, signal)) ?? 'unavailable'
 }
 
-export const ORCA_SERVER_SHA256SUMS_ASSET = 'orca-server-sha256sums.txt'
+export const WHALE_SERVER_SHA256SUMS_ASSET = 'whale-server-sha256sums.txt'
 
 export function isLinuxHeadlessServerTarget(target: {
   hostPlatform?: NodeJS.Platform
@@ -190,7 +190,7 @@ export async function probeRemoteServerTagReadiness(
   signal?: AbortSignal
 ): Promise<PlatformManifestStatus> {
   const assetNames = isLinuxHeadlessServerTarget(target)
-    ? [ORCA_SERVER_SHA256SUMS_ASSET]
+    ? [WHALE_SERVER_SHA256SUMS_ASSET]
     : target.hostPlatform
       ? getUpdateManifestNamesForPlatform(target.hostPlatform)
       : []

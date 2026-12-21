@@ -247,7 +247,7 @@ describe('resolveRemoteServerReleaseTarget', () => {
     expect(atMinDisabled).toEqual({ kind: 'disabled' })
   })
 
-  it('passes headless checksum requirement for supervised Linux orcad servers', async () => {
+  it('passes headless checksum requirement for supervised Linux whaled servers', async () => {
     let seenRequiredAsset: string | undefined
     const result = await resolveRemoteServerReleaseTarget(
       {
@@ -264,7 +264,7 @@ describe('resolveRemoteServerReleaseTarget', () => {
         }
       }
     )
-    expect(seenRequiredAsset).toBe('orca-server-sha256sums.txt')
+    expect(seenRequiredAsset).toBe('whale-server-sha256sums.txt')
     expect(result).toEqual({ kind: 'target', targetTag: 'v2.1.0', delayedUpdate: null })
   })
 
@@ -322,7 +322,7 @@ describe('resolveRemoteServerReleaseTarget', () => {
                 'redirect',
                 302,
                 'HEAD',
-                `https://github.com/stablyai/orca/releases/tag/${tag}`
+                `https://github.com/sparker2k9/Whale/releases/tag/${tag}`
               )
             })
           }
@@ -403,7 +403,7 @@ describe('resolveRemoteServerReleaseTarget', () => {
   it('returns unavailable when REST history fails under a floor or unsettled delay instead of not-available', async () => {
     const atomFeed = (tag: string, updatedIso: string) =>
       new Response(
-        `<feed><entry><link href="https://github.com/stablyai/orca/releases/tag/${tag}"/><updated>${updatedIso}</updated></entry></feed>`,
+        `<feed><entry><link href="https://github.com/sparker2k9/Whale/releases/tag/${tag}"/><updated>${updatedIso}</updated></entry></feed>`,
         { status: 200 }
       )
     const stubRest503 = (tag: string, updatedIso: string): void => {
@@ -510,7 +510,7 @@ describe('resolveRemoteServerReleaseTarget', () => {
               {
                 tag_name: 'v2.0.1',
                 published_at: new Date(NOW - 10 * DAY_MS).toISOString(),
-                assets: [{ name: 'orca-server-sha256sums.txt' }]
+                assets: [{ name: 'whale-server-sha256sums.txt' }]
               }
             ]),
             { status: 200, headers: { 'content-type': 'application/json' } }

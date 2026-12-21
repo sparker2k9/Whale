@@ -40,7 +40,7 @@ type UtilityParentPort = {
   ): unknown
   postMessage(message: UtilityWorkerHostEvent): void
 }
-// Electron sets process.parentPort; Bun AOT (`orca-runtime`) talks over child_process IPC.
+// Electron sets process.parentPort; Bun AOT (`whale-runtime`) talks over child_process IPC.
 const isIpcParent = !process.parentPort
 const parent: UtilityParentPort | undefined =
   process.parentPort ??
@@ -50,7 +50,7 @@ if (!parent) {
   throw new Error('The worker host must run as an Electron utility process or IPC child')
 }
 
-const LOADED = 'orca-hosted-worker-loaded'
+const LOADED = 'whale-hosted-worker-loaded'
 if (isIpcParent) {
   setUtilityWorkerHostLoadedToken(LOADED)
 }

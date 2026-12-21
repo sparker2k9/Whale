@@ -285,7 +285,7 @@ describe('UtilityWorkerHost batched acks', () => {
       1024
     )
 
-    const worker = host.spawn({ filename: '/tmp/reader.js', name: 'orca-journal-sql-reader' })
+    const worker = host.spawn({ filename: '/tmp/reader.js', name: 'whale-journal-sql-reader' })
     const child = electronMock.children[0]!
     const { port1 } = electronMock.portPairs[0]!
 
@@ -337,7 +337,7 @@ describe('UtilityWorkerHost batched acks', () => {
     ])
 
     // Also flush on host retire / will-quit if a second worker leaves pending acks.
-    const worker2 = host.spawn({ filename: '/tmp/reader.js', name: 'orca-journal-sql-reader' })
+    const worker2 = host.spawn({ filename: '/tmp/reader.js', name: 'whale-journal-sql-reader' })
     const { port1: port1b } = electronMock.portPairs[1]!
     const releases2: (() => void)[] = []
     worker2.on('message', (_message: unknown, release?: () => void) => {
@@ -374,12 +374,12 @@ describe('UtilityWorkerHost batched acks', () => {
 
     const catalog = host.spawn({
       filename: '/tmp/worktree-catalog-worker-entry.js',
-      name: 'orca-worktree-catalog',
+      name: 'whale-worktree-catalog',
       relayBudgetBytes: 32 * 2 ** 20
     })
     const scan = host.spawn({
       filename: '/tmp/workspace-space-scan-worker-entry.js',
-      name: 'orca-workspace-space-scan'
+      name: 'whale-workspace-space-scan'
     })
     const child = electronMock.children[0]!
     const { port1: catalogPort } = electronMock.portPairs[0]!
@@ -390,10 +390,10 @@ describe('UtilityWorkerHost batched acks', () => {
     const spawns = child.posted.filter((msg) => msg.type === 'spawn')
     expect(spawns).toHaveLength(2)
     expect(spawns[0]).toMatchObject({
-      name: 'orca-worktree-catalog',
+      name: 'whale-worktree-catalog',
       relayBudgetBytes: 32 * 2 ** 20
     })
-    expect(spawns[1]).toMatchObject({ name: 'orca-workspace-space-scan' })
+    expect(spawns[1]).toMatchObject({ name: 'whale-workspace-space-scan' })
     expect(spawns[1]?.relayBudgetBytes).toBeUndefined()
 
     const catalogReleases: (() => void)[] = []
@@ -434,7 +434,7 @@ describe('UtilityWorkerHost batched acks', () => {
 
   it('preserves Map and Set across chunked json-message replies from the Bun AOT utility host', async () => {
     const host = new UtilityWorkerHost(
-      'Orca Journal Host',
+      'Whale Journal Host',
       () => '/tmp/utility-worker-host-entry.js',
       () => {
         throw new Error('should not fall back in-process')
@@ -442,7 +442,7 @@ describe('UtilityWorkerHost batched acks', () => {
     )
     const worker = host.spawn({
       filename: '/tmp/journal-sql-reader-entry.js',
-      name: 'orca-journal-sql-reader'
+      name: 'whale-journal-sql-reader'
     })
     const child = electronMock.children[0]!
     const { port1 } = electronMock.portPairs[0]!

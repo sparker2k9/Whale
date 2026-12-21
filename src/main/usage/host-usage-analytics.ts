@@ -6,7 +6,7 @@ type HostUsageAnalytics = (call: UsageCall) => Promise<unknown>
 let hostUsageAnalytics: HostUsageAnalytics | null = null
 let hostUsageDataDir: (() => string) | null = null
 
-/** Each host process has one usage service: the desktop's backend process or orcad's own. */
+/** Each host process has one usage service: the desktop's backend process or whaled's own. */
 export function provideHostUsageAnalytics(
   analytics: HostUsageAnalytics,
   dataDir: () => string

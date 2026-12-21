@@ -37,7 +37,7 @@ import { decodedUsageCacheText, publishGzipUsageCache } from './usage-cache-gzip
 let directory: string
 
 beforeEach(() => {
-  directory = mkdtempSync(join(tmpdir(), 'orca-usage-cache-gzip-'))
+  directory = mkdtempSync(join(tmpdir(), 'whale-usage-cache-gzip-'))
   shortReadBytes = null
 })
 

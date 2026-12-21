@@ -17,7 +17,7 @@ type HistoryStore = Pick<
 
 const PERSIST_DEBOUNCE_MS = 250
 
-/** Remembers every worktree Orca has had, so removing one keeps its sessions in the Orca usage scope. */
+/** Remembers every worktree Whale has had, so removing one keeps its sessions in the Whale usage scope. */
 export class UsageWorktreeHistory implements UsageWorktreeSource {
   private readonly displayNames = new Map<string, string>()
   private writerLoad: Promise<UsageCacheSnapshotWriter> | null = null

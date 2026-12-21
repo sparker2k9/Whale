@@ -21,7 +21,7 @@ export const WINDOWS_SIGNING_BRIDGE_FLOOR = '1.4.307'
 export const WINDOWS_BRIDGE_ONEHOP_ENABLED = true
 
 /** Runtime override: '0'/'false' disables, '1'/'true' enables (for dark testing or emergency kill-switch). */
-export const WINDOWS_BRIDGE_ONEHOP_ENV = 'ORCA_WINDOWS_BRIDGE_ONEHOP'
+export const WINDOWS_BRIDGE_ONEHOP_ENV = 'WHALE_WINDOWS_BRIDGE_ONEHOP'
 
 /** Max startup attempts per bridge version before permanently failing open to normal startup. */
 export const WINDOWS_BRIDGE_ONEHOP_MAX_ATTEMPTS = 1
@@ -44,7 +44,7 @@ export const WINDOWS_BRIDGE_ONEHOP_CHECK_WINDOW_DELAY_MS = 1_500
 /** Maximum wait for Electron `before-quit` after invoking `quitAndInstall(false, true)` before failing open. */
 export const WINDOWS_BRIDGE_ONEHOP_INSTALL_HANDOFF_TIMEOUT_MS = 3_000
 
-/** Written by NSIS customInstall on `--updated` installs with the replaced DisplayVersion (config/nsis/orca-installer-hooks.nsh). */
+/** Written by NSIS customInstall on `--updated` installs with the replaced DisplayVersion (config/nsis/whale-installer-hooks.nsh). */
 export const WINDOWS_UPDATE_ORIGIN_FILENAME = 'windows-update-origin.txt'
 
 /** Persisted loop-guard record in canonical userData. */
@@ -154,7 +154,7 @@ export type OneHopRunnerDeps<
   TToken extends { cancel: () => void } = DefaultOneHopCancellationToken
 > = {
   arch: string
-  isOrcadSidecar: boolean
+  isWhaledSidecar: boolean
   currentVersion: string
   originVersion: string | null
   teamPolicy?: TeamUpdatePolicy

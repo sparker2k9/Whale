@@ -13,7 +13,7 @@ vi.mock('../../network/http-client', () => ({
 
 const ORIGINAL_PLATFORM = process.platform
 const ORIGINAL_ARCH = process.arch
-const RELEASES = 'https://github.com/stablyai/orca/releases'
+const RELEASES = 'https://github.com/sparker2k9/Whale/releases'
 const HOURLY = '1.4.281-hourly.202611281800'
 
 const LEGS = [
@@ -30,9 +30,9 @@ function manifestYaml(version: string, protocol: number | null): string {
   return [
     `version: ${version}`,
     'files:',
-    '  - url: orca-installer.bin',
+    '  - url: whale-installer.bin',
     '    sha512: test',
-    'path: orca-installer.bin',
+    'path: whale-installer.bin',
     ...(protocol === null ? [] : ['vendor:', `  daemonProtocolVersion: ${protocol}`])
   ].join('\n')
 }

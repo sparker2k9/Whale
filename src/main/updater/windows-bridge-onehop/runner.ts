@@ -40,7 +40,7 @@ export async function runWindowsBridgeOneHop<
     deps.installHandoffTimeoutMs ?? WINDOWS_BRIDGE_ONEHOP_INSTALL_HANDOFF_TIMEOUT_MS
 
   const eligibility = evaluateOneHopEligibility({
-    isOrcadSidecar: deps.isOrcadSidecar,
+    isWhaledSidecar: deps.isWhaledSidecar,
     currentVersion: deps.currentVersion,
     originVersion: deps.originVersion,
     teamPolicy: deps.teamPolicy,
@@ -278,7 +278,7 @@ export async function runWindowsBridgeOneHop<
 
     clearTimers()
     handedOffToInstaller = true
-    getFinishingWindow()?.setProgress('Installing… Orca will reopen in a moment', null)
+    getFinishingWindow()?.setProgress('Installing… Whale will reopen in a moment', null)
     const handoff = await invokeInstallAndAwaitQuit(
       updater,
       deps,

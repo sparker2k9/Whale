@@ -9,20 +9,20 @@ import type { Automation } from '../../shared/automations/automation-definition'
 import type { Bot } from '../../shared/bot-types'
 import { WEBHOOKS_NOT_CONNECTED } from './webhook-hooks'
 import type { AutomationWebhooks } from './webhook-host-service'
-import type { OrcaSignInServer } from '../../shared/bots/host-orca-sign-in'
+import type { WhaleSignInServer } from '../../shared/bots/host-whale-sign-in'
 
 export class AutomationWebhookSaves {
-  // Only a desktop signed in to Orca Cloud hosts the connector, so only it makes webhooks.
+  // Only a desktop signed in to Whale Cloud hosts the connector, so only it makes webhooks.
   private webhooks: AutomationWebhooks | null = null
 
   /** This host's name when it is a headless server, whose signed-out refusal names it; set with the runtime. */
-  signInServer: () => OrcaSignInServer = () => null
+  signInServer: () => WhaleSignInServer = () => null
 
   set(webhooks: AutomationWebhooks | null): void {
     this.webhooks = webhooks
   }
 
-  /** The bot, with whether its host's Orca Cloud takes webhooks and whether the host is signed out
+  /** The bot, with whether its host's Whale Cloud takes webhooks and whether the host is signed out
    *  of it, for the event rule check. */
   hearing(
     bot: Bot

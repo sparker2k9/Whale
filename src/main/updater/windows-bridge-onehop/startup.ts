@@ -4,10 +4,10 @@ import { resolveAutomaticUpdateMode } from '../../../shared/updater/automatic-up
 import { isReleaseChannel } from '../../../shared/updater/release-channel'
 import { normalizeUpdateDelayDays } from '../../../shared/updater/update-delay'
 import { awaitProxySessionApplication } from '../../network/proxy-settings'
-import { getActiveTeamCapabilities } from '../../orca-profiles/cloud-auth/active-team-capabilities'
+import { getActiveTeamCapabilities } from '../../whale-profiles/cloud-auth/active-team-capabilities'
 import { getCanonicalUserDataPath } from '../../persistence/loading-store/user-data-path'
 import { mainProcessState as state } from '../../startup/main-process-state'
-import { isOrcadSidecarLaunch } from '../../window/activation/foreground-activation-policy'
+import { isWhaledSidecarLaunch } from '../../window/activation/foreground-activation-policy'
 import { loadElectronAutoUpdater } from '../electron-updater-loader'
 import {
   handleElectronUpdaterProxyLogin,
@@ -50,7 +50,7 @@ export async function runWindowsBridgeOneHopStartup(
 
     const result = await runWindowsBridgeOneHop({
       arch: process.arch,
-      isOrcadSidecar: isOrcadSidecarLaunch(),
+      isWhaledSidecar: isWhaledSidecarLaunch(),
       currentVersion,
       originVersion,
       teamPolicy,

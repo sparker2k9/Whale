@@ -22,7 +22,8 @@ vi.mock('../../network/http-client', () => ({
 import { setElectronProxyCredentialsForSession } from '../../network/electron-proxy-credentials'
 import { requestReleaseHead } from './updater-release-readiness'
 
-const MANIFEST_URL = 'https://github.com/stablyai/orca/releases/download/v1.4.300/latest-linux.yml'
+const MANIFEST_URL =
+  'https://github.com/sparker2k9/Whale/releases/download/v1.4.300/latest-linux.yml'
 
 describe('updater release HEAD probe proxy login', () => {
   beforeEach(() => {

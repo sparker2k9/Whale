@@ -66,7 +66,7 @@ export type UtilityWorkerPortEvent =
   | { type: 'loaded' }
   /** `seq` on every chunk of a reply held against the relay budget; main acks it once consumed. */
   | { type: 'message'; bytes: Uint8Array; more: boolean; seq?: number }
-  /** UTF-8 JSON reply chunks used when the host runs in Bun AOT (`orca-runtime`) over IPC. */
+  /** UTF-8 JSON reply chunks used when the host runs in Bun AOT (`whale-runtime`) over IPC. */
   | { type: 'json-message'; json: string; more: boolean; seq?: number }
   | { type: 'error'; error: UtilityWorkerFailure }
   | { type: 'exit'; code: number }
@@ -74,7 +74,7 @@ export type UtilityWorkerPortEvent =
 export const UTILITY_WORKER_MESSAGE_CHUNK_BYTES = 32 * 2 ** 20
 
 /** The error code a capped host throws from spawn; queues show its message as written. */
-export const UTILITY_WORKER_HOST_PAUSED = 'ORCA_UTILITY_WORKER_HOST_PAUSED'
+export const UTILITY_WORKER_HOST_PAUSED = 'WHALE_UTILITY_WORKER_HOST_PAUSED'
 
 export class UtilityWorkerHostPausedError extends Error {
   readonly code = UTILITY_WORKER_HOST_PAUSED

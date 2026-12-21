@@ -24,7 +24,7 @@ vi.mock('node:fs/promises', async (original) => {
     run: (...args: Args) => Promise<Result>
   ) => {
     return async (...args: Args): Promise<Result> => {
-      if (fault.call === call && String(args[0]).includes('com.stablyai.orca.ShipIt')) {
+      if (fault.call === call && String(args[0]).includes('com.sparker2k9.whale.ShipIt')) {
         throw Object.assign(new Error(fault.code), { code: fault.code })
       }
       return run(...args)
@@ -69,7 +69,7 @@ vi.mock('./macos-update-running-instances', () => ({
 const requireHere = createRequire(import.meta.url)
 const electronId = createRequire(requireHere.resolve('electron-updater')).resolve('electron')
 const SHIPIT_RUNNING =
-  '/Applications/Orca.app/Contents/Frameworks/Squirrel.framework/Resources/ShipIt com.stablyai.orca.ShipIt /state'
+  '/Applications/Whale.app/Contents/Frameworks/Squirrel.framework/Resources/ShipIt com.sparker2k9.whale.ShipIt /state'
 
 /** Squirrel.Mac as MacUpdater sees it. Electron announces the quit inside quitAndInstall, before closing windows. */
 class FakeSquirrel extends EventEmitter {
@@ -112,19 +112,19 @@ let cache: string
 let coordination: string
 let squirrel: FakeSquirrel
 let library: MacUpdater
-let orca: UpdaterSetup
+let whale: UpdaterSetup
 let policy: TeamUpdatePolicy | undefined
 let listProcesses: () => string | null
 const { platform, execPath } = process
 
 beforeEach(async () => {
-  home = mkdtempSync(join(tmpdir(), 'orca-mac-restart-'))
-  cache = join(home, 'Library', 'Caches', 'com.stablyai.orca.ShipIt')
-  coordination = join(home, 'Library', 'Application Support', 'orca', 'bundle-coordination')
+  home = mkdtempSync(join(tmpdir(), 'whale-mac-restart-'))
+  cache = join(home, 'Library', 'Caches', 'com.sparker2k9.whale.ShipIt')
+  coordination = join(home, 'Library', 'Application Support', 'whale', 'bundle-coordination')
   vi.stubEnv('HOME', home)
   vi.stubEnv('USERPROFILE', home)
   Object.defineProperty(process, 'platform', { value: 'darwin' })
-  process.execPath = '/Applications/Orca.app/Contents/MacOS/Orca'
+  process.execPath = '/Applications/Whale.app/Contents/MacOS/Whale'
   vi.useFakeTimers({ now: 0, toFake: ['setTimeout', 'clearTimeout', 'Date'] })
   vi.clearAllMocks()
   policy = undefined
@@ -151,11 +151,11 @@ beforeEach(async () => {
   }
   library.downloadUpdate = () =>
     library.updateDownloaded(
-      { url: new URL('https://example.invalid/Orca.zip'), info: { size: 1, sha512: 'same' } },
-      { downloadedFile: 'Orca.zip', version: '1.1.0' }
+      { url: new URL('https://example.invalid/Whale.zip'), info: { size: 1, sha512: 'same' } },
+      { downloadedFile: 'Whale.zip', version: '1.1.0' }
     )
-  orca = new UpdaterSetup()
-  orca.setupAutoUpdater(null, {
+  whale = new UpdaterSetup()
+  whale.setupAutoUpdater(null, {
     getTeamUpdatePolicy: () => policy,
     getLastUpdateCheckAt: Date.now
   })
@@ -184,16 +184,16 @@ afterEach(() => {
 })
 
 async function download(): Promise<void> {
-  orca.checkForUpdatesFromMenu()
+  whale.checkForUpdatesFromMenu()
   await vi.advanceTimersByTimeAsync(0)
   const downloaded = once(library, 'update-downloaded')
-  orca.downloadUpdate()
+  whale.downloadUpdate()
   await downloaded
 }
 
 async function restart(): Promise<void> {
   const asked = new Promise((resolve) => squirrel.once('asked', resolve))
-  orca.quitAndInstall('manual')
+  whale.quitAndInstall('manual')
   await vi.advanceTimersByTimeAsync(QUIT_AND_INSTALL_DELAY_MS)
   await asked
 }
@@ -203,7 +203,7 @@ function leave(...names: ('ShipItState.plist' | 'update.abc')[]): void {
   for (const name of names) {
     if (name === 'update.abc') {
       mkdirSync(join(cache, name))
-      writeFileSync(join(cache, name, 'Orca'), '')
+      writeFileSync(join(cache, name, 'Whale'), '')
     } else {
       writeFileSync(join(cache, name), '{}')
     }
@@ -221,7 +221,7 @@ function expectCommits(times: number): void {
 function expectRecoverableReuse(): void {
   expect([squirrel.prepares, squirrel.installs]).toEqual([1, 1])
   squirrel.emit('error', new Error('Could not read update request'))
-  expect(orca.getUpdateStatus().state).toBe('error')
+  expect(whale.getUpdateStatus().state).toBe('error')
   expectCommits(0)
 }
 
@@ -238,9 +238,9 @@ it('does not commit a reuse the installer rejects at once, or carry its readines
   listProcesses = () => SHIPIT_RUNNING
   squirrel.rejectsAtOnce = true
   await restart()
-  expect(orca.getUpdateStatus().state).toBe('error')
+  expect(whale.getUpdateStatus().state).toBe('error')
   expectCommits(0)
-  expect(orca.quitAndInstall('manual')).toEqual({ accepted: false, reason: 'version-mismatch' })
+  expect(whale.quitAndInstall('manual')).toEqual({ accepted: false, reason: 'version-mismatch' })
 
   squirrel.rejectsAtOnce = false
   listProcesses = () => null

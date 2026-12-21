@@ -10,7 +10,7 @@ export type NudgeConfig = {
 
 export async function fetchNudge(): Promise<NudgeConfig | null> {
   try {
-    const res = await mainSessionFetch('https://orca.dev/whats-new/nudge.json', {
+    const res = await mainSessionFetch('https://whale.dev/whats-new/nudge.json', {
       signal: AbortSignal.timeout(5000)
     })
     if (!res.ok) {

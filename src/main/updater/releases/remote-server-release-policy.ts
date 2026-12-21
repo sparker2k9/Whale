@@ -10,7 +10,7 @@ import type { RemoteServerUpdateInstallMode } from '../../../shared/remote-runti
 import { REMOTE_SERVER_UPDATE_PINNED_CAPABILITY } from '../../../shared/remote-runtime/host-catalog/remote-server-update'
 import type { RuntimeRpcResponse } from '../../../shared/remote-runtime/rpc/runtime-rpc-envelope'
 import type { RuntimeStatus } from '../../../shared/remote-runtime/session-graph/runtime-session-contracts'
-import { getActiveTeamCapabilities } from '../../orca-profiles/cloud-auth/active-team-capabilities'
+import { getActiveTeamCapabilities } from '../../whale-profiles/cloud-auth/active-team-capabilities'
 import type { UpdateCheckVariant } from '../lifecycle/updater-types'
 import { getEmergencyUpdateFloor } from './updater-emergency-policy'
 import { compareVersions, isValidVersion } from './updater-fallback'
@@ -26,7 +26,7 @@ import {
 } from './updater-release-policy'
 import {
   isLinuxHeadlessServerTarget,
-  ORCA_SERVER_SHA256SUMS_ASSET,
+  WHALE_SERVER_SHA256SUMS_ASSET,
   probeRemoteServerTagReadiness,
   type PlatformManifestStatus
 } from './updater-release-readiness'
@@ -252,7 +252,9 @@ export async function resolveRemoteServerReleaseTarget(
       : {}),
     probeManifestStatus,
     ...(target.hostPlatform ? { platform: target.hostPlatform } : {}),
-    ...(isLinuxHeadlessServerTarget(target) ? { requiredAsset: ORCA_SERVER_SHA256SUMS_ASSET } : {}),
+    ...(isLinuxHeadlessServerTarget(target)
+      ? { requiredAsset: WHALE_SERVER_SHA256SUMS_ASSET }
+      : {}),
     skipDaemonProtocolHold: true,
     failOnHistoryError: true,
     signal: deps.signal

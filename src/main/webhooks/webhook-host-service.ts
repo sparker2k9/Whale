@@ -1,5 +1,5 @@
 // This host's webhooks: its hooks' lifecycle, its calls' runs, and the reads the card, row and
-// `orca webhooks` make. Everything runs here, on the bot's execution host, never on a viewer.
+// `whale webhooks` make. Everything runs here, on the bot's execution host, never on a viewer.
 import type { WebhookFilters } from '../../../cloud/packages/connector-contract/src/webhook-matcher'
 import {
   automationWebhookTrigger,
@@ -33,7 +33,7 @@ import {
 import { WebhookHooks } from './webhook-hooks'
 import { webhookNoticeText } from './webhook-notice-text'
 import { WebhookHostLedger } from './webhook-host-ledger'
-import { orcaCloudNeedsSignIn } from '../../shared/bots/host-orca-sign-in'
+import { whaleCloudNeedsSignIn } from '../../shared/bots/host-whale-sign-in'
 
 type TriggerDelivery = Extract<ConnectorDelivery, { kind: 'trigger' }>
 
@@ -138,12 +138,12 @@ export class WebhookHostService {
     this.sweep.stop()
   }
 
-  /** Signed out of Orca, so no event or webhook call reaches this host's bots. */
+  /** Signed out of Whale, so no event or webhook call reaches this host's bots. */
   signedOut(): boolean {
-    return orcaCloudNeedsSignIn(this.deps.cloud()?.status?.())
+    return whaleCloudNeedsSignIn(this.deps.cloud()?.status?.())
   }
 
-  /** Whether this host's Orca Cloud takes webhooks; until a hello says, assume it does and let the mint decide. */
+  /** Whether this host's Whale Cloud takes webhooks; until a hello says, assume it does and let the mint decide. */
   advertised(): boolean {
     return this.deps.cloud()?.cloudFeatures()?.has(CLOUD_WEBHOOKS_FEATURE) ?? true
   }
@@ -291,7 +291,7 @@ export class WebhookHostService {
     })
   }
 
-  /** The key, for Orca's UI alone. */
+  /** The key, for Whale's UI alone. */
   async reveal(hookId: string): Promise<WebhookKey> {
     this.automationOf(hookId)
     const hook = webhookReadValue(await this.routes.get(hookId))

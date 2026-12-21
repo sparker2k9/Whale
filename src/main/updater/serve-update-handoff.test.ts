@@ -26,7 +26,7 @@ describe('serve update handoff', () => {
     vi.resetModules()
     appMock.getVersion.mockReturnValue('1.0.51')
     appMock.quit.mockReset()
-    root = mkdtempSync(join(tmpdir(), 'orca-serve-handoff-'))
+    root = mkdtempSync(join(tmpdir(), 'whale-serve-handoff-'))
     getCanonicalUserDataPathMock.mockReturnValue(root)
     process.env[SERVE_UPDATE_HANDOFF_PATH_ENV] = getServeUpdateHandoffPath(root)
   })
@@ -87,11 +87,19 @@ describe('serve update handoff', () => {
   })
 
   it.runIf(process.platform === 'linux').each([
-    { relaunch: '/opt/apps/Orca.AppImage', appImage: '/opt/apps/Orca.AppImage', supervised: true },
-    { relaunch: '', appImage: '/opt/apps/Orca.AppImage', supervised: false },
+    {
+      relaunch: '/opt/apps/Whale.AppImage',
+      appImage: '/opt/apps/Whale.AppImage',
+      supervised: true
+    },
+    { relaunch: '', appImage: '/opt/apps/Whale.AppImage', supervised: false },
     // The updater would replace a file the supervisor does not watch.
-    { relaunch: '/opt/apps/Orca.AppImage', appImage: '/home/me/Orca.AppImage', supervised: false },
-    { relaunch: '/opt/apps/Orca.AppImage', appImage: undefined, supervised: false }
+    {
+      relaunch: '/opt/apps/Whale.AppImage',
+      appImage: '/home/me/Whale.AppImage',
+      supervised: false
+    },
+    { relaunch: '/opt/apps/Whale.AppImage', appImage: undefined, supervised: false }
   ])(
     'treats a Linux serve as supervised only when the updater replaces the watched AppImage (%o)',
     async ({ relaunch, appImage, supervised }) => {
@@ -123,14 +131,14 @@ describe('serve update handoff', () => {
   it.runIf(process.platform === 'darwin')(
     "accepts the service's other casing of the same profile directory (#34382)",
     async (context) => {
-      const profile = join(root, 'Orca')
+      const profile = join(root, 'Whale')
       mkdirSync(profile)
       // Case-sensitive volumes have no second spelling to accept.
-      if (!existsSync(join(root, 'orca'))) {
+      if (!existsSync(join(root, 'whale'))) {
         context.skip()
       }
       getCanonicalUserDataPathMock.mockReturnValue(profile)
-      process.env[SERVE_UPDATE_HANDOFF_PATH_ENV] = getServeUpdateHandoffPath(join(root, 'orca'))
+      process.env[SERVE_UPDATE_HANDOFF_PATH_ENV] = getServeUpdateHandoffPath(join(root, 'whale'))
       const { hasServeUpdateSupervisor, requestServeUpdateHandoff } =
         await import('./serve-update-handoff')
 
