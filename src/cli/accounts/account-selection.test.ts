@@ -59,19 +59,19 @@ describe('account selection CLI output', () => {
     previousExitCode = process.exitCode
     process.exitCode = undefined
     for (const name of [
-      'ORCA_AGENT_SESSION_TOOL_TOKEN',
-      'ORCA_TERMINAL_HANDLE',
-      'ORCA_ENVIRONMENT',
-      'ORCA_PAIRING_CODE',
-      'ORCA_REMOTE_PAIRING',
-      'ORCA_CLI_WSL_DISTRO',
+      'WHALE_AGENT_SESSION_TOOL_TOKEN',
+      'WHALE_TERMINAL_HANDLE',
+      'WHALE_ENVIRONMENT',
+      'WHALE_PAIRING_CODE',
+      'WHALE_REMOTE_PAIRING',
+      'WHALE_CLI_WSL_DISTRO',
       'HERMES_SESSION_ID',
       'HERMES_SESSION_CHAT_ID'
     ]) {
       vi.stubEnv(name, undefined)
     }
-    vi.stubEnv('HERMES_HOME', join(tmpdir(), 'profiles', 'orca-account-cli-fixture'))
-    vi.stubEnv('ORCA_USER_DATA_PATH', join(tmpdir(), 'orca-account-cli-fixture'))
+    vi.stubEnv('HERMES_HOME', join(tmpdir(), 'profiles', 'whale-account-cli-fixture'))
+    vi.stubEnv('WHALE_USER_DATA_PATH', join(tmpdir(), 'whale-account-cli-fixture'))
     vi.spyOn(console, 'log').mockImplementation(() => {})
     vi.spyOn(console, 'error').mockImplementation(() => {})
   })

@@ -1,9 +1,9 @@
-// `orca bot connectors`, `orca bot reply --react` and `--leave-thread` on the stand-in host: each service's row read
-// from the scenario (is gh signed in, does `orca linear` have a key), as bots-connectors.ts builds it.
+// `whale bot connectors`, `whale bot reply --react` and `--leave-thread` on the stand-in host: each service's row read
+// from the scenario (is gh signed in, does `whale linear` have a key), as bots-connectors.ts builds it.
 import { botConnectorServices, type BotConnectorsView } from '../../shared/bots/bot-connectors-view'
 import type { EvalHostState } from './bot-automation-eval-host'
 import { capabilities, workspaces } from './bot-automation-eval-connector'
-import type { StandInIo } from '../bot-orchestration-eval/bot-orchestration-eval-orca'
+import type { StandInIo } from '../bot-orchestration-eval/bot-orchestration-eval-whale'
 import { LEAVE_THREAD_REFUSALS } from '../../shared/connectors/connector-leave-thread-copy'
 import { RuntimeClientError } from '../runtime/connection/types'
 

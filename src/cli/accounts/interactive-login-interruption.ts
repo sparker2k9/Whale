@@ -1,6 +1,6 @@
 import { execFile, type ChildProcess } from 'node:child_process'
-import { windowsSystem32Binary } from '@orca/process-host/windows-system-binary'
-import { childProcessHasExited } from '@orca/process-host/process-tree-termination'
+import { windowsSystem32Binary } from '@whale/process-host/windows-system-binary'
+import { childProcessHasExited } from '@whale/process-host/process-tree-termination'
 import { resolveInvokedCliCommand } from '../orchestration/recovery/runtime-compatibility'
 
 export const LOGIN_PROCESS_POSIX_GRACE_MS = 5_000

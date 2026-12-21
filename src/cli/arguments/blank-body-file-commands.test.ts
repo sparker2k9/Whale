@@ -10,7 +10,7 @@ describe('a blank --<flag>-file is refused before any write', () => {
   let cwd: string
 
   beforeAll(async () => {
-    cwd = await mkdtemp(join(tmpdir(), 'orca-blank-body-'))
+    cwd = await mkdtemp(join(tmpdir(), 'whale-blank-body-'))
     await writeFile(join(cwd, 'blank.md'), ' \n')
   })
 
@@ -32,7 +32,7 @@ describe('a blank --<flag>-file is refused before any write', () => {
     ['linear comment add', 'body', { id: 'ENG-1' }],
     ['jira comment add', 'body', { key: 'ENG-1' }]
   ])('%s --%s-file', async (command, flag, extraFlags: Record<string, string>) => {
-    const client = new RuntimeClient('/tmp/orca-unused', 1_000, null, null)
+    const client = new RuntimeClient('/tmp/whale-unused', 1_000, null, null)
     const call = vi.spyOn(client, 'call').mockRejectedValue(new Error('no RPC expected'))
 
     await expect(

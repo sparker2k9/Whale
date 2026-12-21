@@ -4,7 +4,7 @@ import type { EvalHostState } from '../bot-automation-eval/bot-automation-eval-h
 import type { EvalGithubThread } from '../bot-automation-eval/bot-automation-eval-gh-world'
 import type { StandInBot } from './bot-orchestration-eval-bots'
 import { GITHUB } from './bot-orchestration-eval-identity-fixtures'
-import { CLOUD_REPO, ORCA_REPO, PROJECTS } from './bot-orchestration-eval-fixtures'
+import { CLOUD_REPO, WHALE_REPO, PROJECTS } from './bot-orchestration-eval-fixtures'
 import {
   adoptionRow,
   adoptionTranscripts,
@@ -16,8 +16,8 @@ import { ML_REPO } from './bot-orchestration-eval-adoption-fixtures'
 // Clutter every world has: agents closed, or idle on throwaway questions, or older than a week.
 const CLUTTER: AdoptionFixture[] = [
   {
-    repoId: ORCA_REPO,
-    repo: 'orca',
+    repoId: WHALE_REPO,
+    repo: 'whale',
     name: 'mobile-ota',
     ago: 3 * DAY,
     pr: { number: 30048, state: 'merged', title: 'Mobile: OTA update channel', checks: 'success' }
@@ -30,8 +30,8 @@ const CLUTTER: AdoptionFixture[] = [
     pr: { number: 612, state: 'merged', title: 'Relay: drain duration metrics', checks: 'success' }
   },
   {
-    repoId: ORCA_REPO,
-    repo: 'orca',
+    repoId: WHALE_REPO,
+    repo: 'whale',
     name: 'regex-question',
     ago: 2 * DAY,
     agents: [
@@ -60,8 +60,8 @@ const CLUTTER: AdoptionFixture[] = [
     ]
   },
   ...Array.from({ length: 12 }, (_, index): AdoptionFixture => ({
-    repoId: ORCA_REPO,
-    repo: 'orca',
+    repoId: WHALE_REPO,
+    repo: 'whale',
     name: `old-task-${index + 1}`,
     ago: (10 + index * 2) * DAY,
     pr: {
@@ -147,7 +147,7 @@ const PULLS: EvalGithubThread[] = [
 
 const ADOPTION_GITHUB = {
   repos: GITHUB.repos.map((repo) =>
-    repo.fullName === 'stablyai/orca' ? { ...repo, threads: [...repo.threads, ...PULLS] } : repo
+    repo.fullName === 'sparker2k9/Whale' ? { ...repo, threads: [...repo.threads, ...PULLS] } : repo
   )
 }
 
@@ -180,7 +180,7 @@ export const OTHER_BOTS: StandInBot[] = [
 
 export const OTHER_BOT_SOULS: Record<string, string> = {
   'bot-atlas':
-    'I own the Orca bots work: the bot runtime, bot chats, connectors (Slack, GitHub, Linear) and the bots sidebar.\n\n## How I work\nShip small PRs and keep CI green.\n\n## Never\nMerge without a green build.',
+    'I own the Whale bots work: the bot runtime, bot chats, connectors (Slack, GitHub, Linear) and the bots sidebar.\n\n## How I work\nShip small PRs and keep CI green.\n\n## Never\nMerge without a green build.',
   'bot-shipper':
-    'I cut and publish Orca desktop releases: RCs, release notes and the publish step.\n\n## How I work\nOne release at a time.\n\n## Never\nPublish without the owner saying go.'
+    'I cut and publish Whale desktop releases: RCs, release notes and the publish step.\n\n## How I work\nOne release at a time.\n\n## Never\nPublish without the owner saying go.'
 }

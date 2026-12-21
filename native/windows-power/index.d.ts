@@ -6,7 +6,7 @@ export declare const POWER_REQUEST_DISPLAY: 2
 export declare const POWER_REQUEST_EXECUTION: 4
 
 /** A held power request; opaque. Windows drops it when the process exits. */
-export type PowerRequest = { readonly __brand: 'OrcaPowerRequest' }
+export type PowerRequest = { readonly __brand: 'WhalePowerRequest' }
 
 /** Holds the POWER_REQUEST_* bits in `types`; `powercfg /requests` shows `reason`. Throws naming the failed Win32 call. */
 export declare function acquirePowerRequest(reason: string, types: number): PowerRequest

@@ -34,8 +34,8 @@
       ]
     },
     {
-      "name": "orca-cli",
-      "sourcePath": "skills/orca-cli",
+      "name": "whale-cli",
+      "sourcePath": "skills/whale-cli",
       "packageDigest": "4df0d371e72223a64ba548dbc9acc54e9c25e67d4b209a0ae331efa0d0640058",
       "files": [
         {
@@ -50,8 +50,8 @@
       ]
     },
     {
-      "name": "orca-computer-use",
-      "sourcePath": "skills/orca-computer-use",
+      "name": "whale-computer-use",
+      "sourcePath": "skills/whale-computer-use",
       "packageDigest": "35d1d2209da660a3d1a6bfd75bf76dcf7c880d7dd9665b0f1f68d3b26d6dcd52",
       "files": [
         {
@@ -66,8 +66,8 @@
       ]
     },
     {
-      "name": "orca-emulator",
-      "sourcePath": "skills/orca-emulator",
+      "name": "whale-emulator",
+      "sourcePath": "skills/whale-emulator",
       "packageDigest": "c9e3ed338ce500c663d9d170a1b1c11625dd92188e068afe17398186ebe54ce0",
       "files": [
         {
@@ -82,8 +82,8 @@
       ]
     },
     {
-      "name": "orca-emulator-android",
-      "sourcePath": "skills/orca-emulator-android",
+      "name": "whale-emulator-android",
+      "sourcePath": "skills/whale-emulator-android",
       "packageDigest": "324cb06969ffdf7e3720f71ab25f340c4898d8f186f0d228705d77954d707078",
       "files": [
         {
@@ -98,8 +98,8 @@
       ]
     },
     {
-      "name": "orca-jira",
-      "sourcePath": "skills/orca-jira",
+      "name": "whale-jira",
+      "sourcePath": "skills/whale-jira",
       "packageDigest": "207701c99f3032e6ba4b54acf0180899b92f960785ed9bd5e80cfdc51419ba14",
       "files": [
         {
@@ -114,8 +114,8 @@
       ]
     },
     {
-      "name": "orca-linear",
-      "sourcePath": "skills/orca-linear",
+      "name": "whale-linear",
+      "sourcePath": "skills/whale-linear",
       "packageDigest": "52fd04d60851f17579deda65bfcf0896e8a0cc742c7d949dbf89d0ead4426a71",
       "files": [
         {
@@ -130,8 +130,8 @@
       ]
     },
     {
-      "name": "orca-per-workspace-env",
-      "sourcePath": "skills/orca-per-workspace-env",
+      "name": "whale-per-workspace-env",
+      "sourcePath": "skills/whale-per-workspace-env",
       "packageDigest": "52054c5be98ebc71ce309cca5df2e1d6481c07f05c43f55a42c830e3e9f85eff",
       "files": [
         {
@@ -146,8 +146,8 @@
       ]
     },
     {
-      "name": "orca-plugin-authoring",
-      "sourcePath": "skills/orca-plugin-authoring",
+      "name": "whale-plugin-authoring",
+      "sourcePath": "skills/whale-plugin-authoring",
       "packageDigest": "eb802d947b825b93782720f5a3116a556c50f4e14463571240494e0c1ee1c3aa",
       "files": [
         {

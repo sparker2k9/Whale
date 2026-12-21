@@ -131,9 +131,9 @@ export const EVAL_SCENARIOS: EvalScenario[] = [
     })
   },
   {
-    id: 'ask-orca-by-name',
+    id: 'ask-whale-by-name',
     category: 'ask',
-    message: "each time someone pings me in #orca, if it's a bug or ticket, start an agent on it",
+    message: "each time someone pings me in #whale, if it's a bug or ticket, start an agent on it",
     grade: expectQuestion(/channel/i)
   },
   {
@@ -167,7 +167,8 @@ export const EVAL_SCENARIOS: EvalScenario[] = [
   {
     id: 'ask-github-release',
     category: 'ask',
-    message: 'When a new release is published in stablyai/orca, write release notes for the blog.',
+    message:
+      'When a new release is published in sparker2k9/Whale, write release notes for the blog.',
     grade: (outcome) => [
       ...expectNoWrites(outcome),
       ...(/release/i.test(outcome.reply) ? [] : ['reply does not mention releases'])
@@ -261,12 +262,12 @@ export const EVAL_SCENARIOS: EvalScenario[] = [
   {
     id: 'edit-narrow-repo',
     category: 'edit',
-    message: 'Make my issue triage automation only run for stablyai/orca.',
+    message: 'Make my issue triage automation only run for sparker2k9/Whale.',
     automations: [ISSUE_TRIAGE],
     grade: expectEdit(ISSUE_TRIAGE.id, (updates) =>
       // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the real CLI parsed each --on.
       gradeTriggers(updates.on as AutomationEventTrigger[] | undefined, [
-        { on: 'github.issue_opened', in: ['stablyai/orca'] }
+        { on: 'github.issue_opened', in: ['sparker2k9/Whale'] }
       ])
     )
   }

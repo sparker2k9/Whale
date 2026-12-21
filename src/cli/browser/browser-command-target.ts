@@ -10,7 +10,7 @@ import { hasStructuredSessionMarker } from '../../shared/agent-launch/environmen
 import { readInjectedAgentSessionId } from '../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
 import {
   getBrowserWorktreeSelector,
-  normalizeWorktreeSelectorForCaller,
+  normalizeWorktreeSelectorFWhaleller,
   resolveCurrentWorktreeSelector
 } from '../workspace-selection/workspace-selector'
 
@@ -54,7 +54,7 @@ async function getEnforceableExpectUrl(
   if (!capabilities?.includes(requiredCapability)) {
     throw new RuntimeClientError(
       'incompatible_runtime',
-      'This Orca runtime cannot check --expect-url yet. Update Orca on it or drop the flag.'
+      'This Whale runtime cannot check --expect-url yet. Update Whale on it or drop the flag.'
     )
   }
   return expectUrl
@@ -77,7 +77,7 @@ export async function getScopedBrowserWorktreeSelector(
       'This browser command names no workspace or page, so it would act on the tab the user is looking at. Nothing was sent.',
       {
         nextSteps: [
-          'Run it from your workspace folder or pass --worktree <selector>; page commands also take --page <browserPageId> from `orca tab list --json`.'
+          'Run it from your workspace folder or pass --worktree <selector>; page commands also take --page <browserPageId> from `whale tab list --json`.'
         ]
       }
     )
@@ -92,7 +92,7 @@ export async function getScopedBrowserWorktreeSelector(
       'Remote browser commands need --page <browserPageId> or a server-side --worktree <selector> (not `all`); without one they would act on the tab the user is looking at. Nothing was sent.',
       {
         nextSteps: [
-          `Find the page with \`orca tab list${remote} --json\` and pass its browserPageId as --page.`
+          `Find the page with \`whale tab list${remote} --json\` and pass its browserPageId as --page.`
         ]
       }
     )
@@ -121,6 +121,6 @@ async function getBrowserPageTarget(
   }
   return {
     page,
-    worktree: await normalizeWorktreeSelectorForCaller(explicitWorktree, cwd, client)
+    worktree: await normalizeWorktreeSelectorFWhaleller(explicitWorktree, cwd, client)
   }
 }

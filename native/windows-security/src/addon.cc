@@ -682,4 +682,4 @@ Napi::Object Init(Napi::Env env, Napi::Object exports) {
   return exports;
 }
 
-NODE_API_MODULE(orca_windows_security, Init)
+NODE_API_MODULE(whale_windows_security, Init)

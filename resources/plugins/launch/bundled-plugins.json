@@ -2,14 +2,14 @@
   "version": 1,
   "plugins": [
     {
-      "pluginKey": "stablyai.orca-github-vscode-theme",
-      "path": "stablyai.orca-github-vscode-theme",
-      "contentHash": "7e17af8557dd0163ee0bc74aca3a6eb227f00bdd4b2ca04a68d78d891a24afb3"
+      "pluginKey": "sparker2k9.whale-github-vscode-theme",
+      "path": "sparker2k9.whale-github-vscode-theme",
+      "contentHash": "88847d704c2bf7e413280e346b7aba0b17aea2696037a46aec9de0d5c3da15d1"
     },
     {
-      "pluginKey": "stablyai.orca-vscode-default-themes",
-      "path": "stablyai.orca-vscode-default-themes",
-      "contentHash": "ce11b29f4c21bedeaa3613e7ce9c4a6863f800e6945754ad1e36d04e24991139"
+      "pluginKey": "sparker2k9.whale-vscode-default-themes",
+      "path": "sparker2k9.whale-vscode-default-themes",
+      "contentHash": "cf95960a451537ed7c99e9e851b6d6465f15f047d32d858dfa567f48554f3cc0"
     }
   ]
 }

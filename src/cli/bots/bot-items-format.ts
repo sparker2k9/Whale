@@ -1,4 +1,4 @@
-// `orca bot item`: one short line per write, one row per item, and an item with its activity.
+// `whale bot item`: one short line per write, one row per item, and an item with its activity.
 import { botItemReference } from '../../shared/bots/bot-item-references'
 import { automationWaitLabel } from '../../shared/automations/automation-wait-label'
 import { itemWaitEndedText } from '../../shared/automations/item-wait-copy'
@@ -192,7 +192,7 @@ function eventLine(event: BotItemEvent): string | null {
       ? ''
       : event.actor.kind === 'owner'
         ? `${event.actor.person?.name.replace(/\s+/g, ' ').trim() || 'Owner'}: `
-        : 'Orca: '
+        : 'Whale: '
   const data = event.data
   const words = (() => {
     switch (event.kind) {

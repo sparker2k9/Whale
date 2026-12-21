@@ -1,4 +1,4 @@
-/** Registry root handles. Orca reads HKCU and HKLM; the rest are here to keep the enum faithful. */
+/** Registry root handles. Whale reads HKCU and HKLM; the rest are here to keep the enum faithful. */
 export declare const HK: {
   readonly CR: 0x80000000
   readonly CU: 0x80000001
@@ -16,7 +16,7 @@ export type RegistryValue = {
 }
 
 export declare const REQUIRED_CONTRACT_VERSION: 2
-export declare const STALE_ADDON_ERROR_CODE: 'ERR_ORCA_STALE_NATIVE_ADDON'
+export declare const STALE_ADDON_ERROR_CODE: 'ERR_WHALE_STALE_NATIVE_ADDON'
 
 /**
  * Every value under `path`, keyed by value name. Null only when the key does not exist; throws

@@ -226,7 +226,7 @@ mod ffi {
 
     /// Process queries through ntdll's NtQueryInformationProcess, resolved at run time as its
     /// documentation advises: a static import that failed to bind would stop the loader before
-    /// the hook could answer its agent, even outside Orca.
+    /// the hook could answer its agent, even outside Whale.
     pub struct Query(NtQueryInformationProcess);
 
     impl Query {
@@ -378,7 +378,7 @@ mod tests {
             (300, 200, "bash.exe", 3000, ""),
             (400, 300, "bash.exe", 4000, ""),
             (500, 400, "CMD.EXE", 5000, ""),
-            (600, 500, "orca-agent-hook.exe", 6000, ""),
+            (600, 500, "whale-agent-hook.exe", 6000, ""),
         ]);
         assert_eq!(walk(&rows), Some((200, 2000)));
         // A shell this hook doesn't know would exit with it and read as the agent's exit.

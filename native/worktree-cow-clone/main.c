@@ -1,5 +1,5 @@
 /*
- * orca-worktree-cow-clone: copy-on-write worktree & directory clone helper.
+ * whale-worktree-cow-clone: copy-on-write worktree & directory clone helper.
  *
  * Subcommands:
  *   probe <srcPath> <dstParentDir>
@@ -178,7 +178,7 @@ static int rm_tree_at(int parent_fd, const char *name) {
 
 static void rollback_stage_dir(const char *stage_path) {
   if (rm_tree_at(AT_FDCWD, stage_path) != 0) {
-    fprintf(stderr, "orca-worktree-cow-clone: failed to remove stage dir %s\n", stage_path);
+    fprintf(stderr, "whale-worktree-cow-clone: failed to remove stage dir %s\n", stage_path);
   }
 }
 
@@ -218,7 +218,7 @@ static int rename_exclusive(const char *old_path, const char *new_path) {
 }
 
 static int make_stage_path(const char *dst_path, char *out, size_t out_size) {
-  int n = snprintf(out, out_size, "%s.orca-cow-stage.%ld.%llx", dst_path, (long)getpid(),
+  int n = snprintf(out, out_size, "%s.whale-cow-stage.%ld.%llx", dst_path, (long)getpid(),
                    (unsigned long long)stage_nonce());
   return (n > 0 && (size_t)n < out_size) ? 0 : -1;
 }
@@ -474,7 +474,7 @@ static int linux_open_probe_file(const char *dir_path, int dirfd, const char *su
   unsigned long long nonce =
       ((unsigned long long)getpid() << 32) ^ (unsigned long long)(uintptr_t)&name ^
       (unsigned long long)time(NULL);
-  int n = snprintf(name, sizeof(name), ".orca-cow-probe.%s.%llx", suffix, nonce);
+  int n = snprintf(name, sizeof(name), ".whale-cow-probe.%s.%llx", suffix, nonce);
   if (n <= 0 || (size_t)n >= sizeof(name)) {
     return -1;
   }

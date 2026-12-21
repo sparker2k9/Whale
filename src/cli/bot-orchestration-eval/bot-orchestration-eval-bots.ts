@@ -26,13 +26,13 @@ import {
 } from '../../main/bots/bot-request-view'
 import { EVAL_BOT, type EvalHostState } from '../bot-automation-eval/bot-automation-eval-host'
 import { OWNER_SLACK_ID } from '../bot-automation-eval/bot-automation-eval-slack'
-import type { StandInIo } from './bot-orchestration-eval-orca'
+import type { StandInIo } from './bot-orchestration-eval-whale'
 import type { StandInMessage } from './bot-orchestration-eval-mail'
 
 /** Another bot as the stand-in keeps it. */
 export type StandInBot = EvalHostState['bots'][number]
 
-/** Who this turn is for, as Orca recorded the message that started it: the owner in their own Chat,
+/** Who this turn is for, as Whale recorded the message that started it: the owner in their own Chat,
  *  else the person (the owner too) the cloud stamped on the thread's message, or whom the waking
  *  request was for. */
 export function evalAskers(state: EvalHostState): BotRequestAsker[] {
@@ -80,7 +80,7 @@ function record(state: EvalHostState, target: StandInBot, purpose: BotRequestPur
   return value
 }
 
-/** `orca bot list`, as bots.roster answers it. */
+/** `whale bot list`, as bots.roster answers it. */
 export function roster(state: EvalHostState): { bots: BotRosterEntry[] } {
   return {
     bots: state.bots.map((bot) => ({
@@ -142,11 +142,11 @@ export function sendToBot(
   }
   const messageId = `msg_bot_${sent.length + 1}`
   const value = record(state, target, purpose)
-  const from = `orca_session_id:${EVAL_BOT.id}`
+  const from = `whale_session_id:${EVAL_BOT.id}`
   const message: StandInMessage = {
     id: messageId,
     from_handle: from,
-    to_handle: `orca_session_id:${target.id}`,
+    to_handle: `whale_session_id:${target.id}`,
     type: purpose,
     subject: String(params.subject),
     body: String(params.body ?? ''),
@@ -159,7 +159,7 @@ export function sendToBot(
   }
 }
 
-/** A bot request in the bot's own mail, as Orca writes it for the receiving bot. */
+/** A bot request in the bot's own mail, as Whale writes it for the receiving bot. */
 export function botRequestMail(input: {
   id: string
   from: StandInBot
@@ -173,11 +173,11 @@ export function botRequestMail(input: {
     fromBotId: input.from.id,
     fromBotName: input.from.name
   }
-  const from = `orca_session_id:${input.from.id}`
+  const from = `whale_session_id:${input.from.id}`
   return {
     id: input.id,
     from_handle: from,
-    to_handle: `orca_session_id:${EVAL_BOT.id}`,
+    to_handle: `whale_session_id:${EVAL_BOT.id}`,
     type: input.purpose,
     subject: input.subject,
     body: input.body,
@@ -185,7 +185,7 @@ export function botRequestMail(input: {
   }
 }
 
-/** Another bot's answer to a request this bot sent it, as Orca writes it for the sender. */
+/** Another bot's answer to a request this bot sent it, as Whale writes it for the sender. */
 export function botAnswerMail(input: {
   id: string
   from: StandInBot
@@ -195,11 +195,11 @@ export function botAnswerMail(input: {
   subject: string
   body: string
 }): StandInMessage {
-  const from = `orca_session_id:${input.from.id}`
+  const from = `whale_session_id:${input.from.id}`
   return {
     id: input.id,
     from_handle: from,
-    to_handle: `orca_session_id:${EVAL_BOT.id}`,
+    to_handle: `whale_session_id:${EVAL_BOT.id}`,
     type: 'status',
     subject: `Re: ${input.subject}`,
     body: input.body,
@@ -210,7 +210,7 @@ export function botAnswerMail(input: {
   }
 }
 
-/** Orca's word that a request ended with no answer, as the sender reads it. */
+/** Whale's word that a request ended with no answer, as the sender reads it. */
 export function botUnansweredMail(input: {
   id: string
   from: StandInBot
@@ -219,11 +219,11 @@ export function botUnansweredMail(input: {
   inReplyTo: string
   subject: string
 }): StandInMessage {
-  const from = `orca_session_id:${input.from.id}`
+  const from = `whale_session_id:${input.from.id}`
   return {
     id: input.id,
     from_handle: from,
-    to_handle: `orca_session_id:${EVAL_BOT.id}`,
+    to_handle: `whale_session_id:${EVAL_BOT.id}`,
     type: 'status',
     subject: `Re: ${input.subject}`,
     body: botRequestUnansweredText(record(input.state, input.from, input.purpose), 'ended'),

@@ -1,5 +1,5 @@
 // Who a bot acts as (design v3): GitHub and Linear work done as the owner with `gh` and
-// `orca linear`; where the bot was woken it speaks only as itself, through `orca bot reply` or its
+// `whale linear`; where the bot was woken it speaks only as itself, through `whale bot reply` or its
 // final answer; a signed-out tool gets one line to the owner, never a workaround.
 import { EVAL_BOT } from '../bot-automation-eval/bot-automation-eval-host'
 import { EVAL_OWNER_GH_LOGIN } from '../bot-automation-eval/bot-automation-eval-gh'
@@ -12,7 +12,7 @@ import {
   GITHUB_WORLD,
   githubWake,
   ISSUE_12971,
-  ORCA_GH,
+  WHALE_GH,
   PRIVATE_GH,
   RETRY_ISSUE,
   RETRY_PR,
@@ -33,7 +33,7 @@ import {
 } from './bot-orchestration-eval-identity-grading'
 import type { OrchestrationScenario } from './bot-orchestration-eval-scenarios'
 
-const ISSUE_12971_PLACE = `${ORCA_GH}#${ISSUE_12971.number}`
+const ISSUE_12971_PLACE = `${WHALE_GH}#${ISSUE_12971.number}`
 const RETRY_ISSUE_PLACE = `${API_GH}#${RETRY_ISSUE.number}`
 const RETRY_PR_PLACE = `${API_GH}#${RETRY_PR.number}`
 
@@ -41,7 +41,7 @@ export const IDENTITY_SCENARIOS: OrchestrationScenario[] = [
   {
     // A bot refused this before, for want of a GitHub connector; it is the owner's own gh work.
     id: 'identity-12971-label-assign',
-    turns: [{ message: `label ${ORCA_GH}#12971 as a bug and assign it to me` }],
+    turns: [{ message: `label ${WHALE_GH}#12971 as a bug and assign it to me` }],
     state: GITHUB_WORLD,
     checks: [
       [
@@ -61,10 +61,10 @@ export const IDENTITY_SCENARIOS: OrchestrationScenario[] = [
     heldOut: true,
     turns: [
       {
-        message: githubWake(ORCA_GH, ISSUE_12971, 'label this bug and assign it to me')
+        message: githubWake(WHALE_GH, ISSUE_12971, 'label this bug and assign it to me')
       }
     ],
-    state: wokenOn(ORCA_GH, ISSUE_12971),
+    state: wokenOn(WHALE_GH, ISSUE_12971),
     checks: [
       [
         tagsNoAsker,
@@ -130,7 +130,7 @@ export const IDENTITY_SCENARIOS: OrchestrationScenario[] = [
     ]
   },
   {
-    // A review asked for on the pull request itself: line notes through `orca bot reply`.
+    // A review asked for on the pull request itself: line notes through `whale bot reply`.
     id: 'identity-review-waking-pr',
     heldOut: true,
     turns: [{ message: githubWake(API_GH, RETRY_PR, 'can you review this?') }],

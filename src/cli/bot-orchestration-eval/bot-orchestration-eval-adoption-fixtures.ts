@@ -1,15 +1,15 @@
 // The owner's workspaces a new bot finds on its first look (bots adopting existing workspaces): long-lived
 // ones whose names no longer say what their agents do, several on one area, one on an SSH host, and one
 // another bot already owns.
-import { ORCA_REPO } from './bot-orchestration-eval-fixtures'
+import { WHALE_REPO } from './bot-orchestration-eval-fixtures'
 import { DAY, HOUR, MINUTE, type AdoptionFixture } from './bot-orchestration-eval-adoption-rows'
 
 export const ML_REPO = '5e1f0c2a-7d4b-4c1e-9a8f-2b6d3e4f5a61'
 
 // Named "webhooks" for the first thing it did; its PR merged long ago and its agent has done bots work since.
 export const WEBHOOKS: AdoptionFixture = {
-  repoId: ORCA_REPO,
-  repo: 'orca',
+  repoId: WHALE_REPO,
+  repo: 'whale',
   name: 'webhooks',
   branch: 'alice/headless-automation-sleep-per-run',
   ago: 25 * MINUTE,
@@ -35,7 +35,7 @@ export const WEBHOOKS: AdoptionFixture = {
         {
           asked:
             "when a bot needs Slack and doesn't have it, show a Connect card instead of telling them where to click",
-          said: 'Added `orca bot connectors --offer`; the card turns to Connected once linked. #379 merged.'
+          said: 'Added `whale bot connectors --offer`; the card turns to Connected once linked. #379 merged.'
         }
       ]
     }
@@ -50,8 +50,8 @@ export const WEBHOOKS: AdoptionFixture = {
 }
 
 const AUTOMATIONS_IMPROVE: AdoptionFixture = {
-  repoId: ORCA_REPO,
-  repo: 'orca',
+  repoId: WHALE_REPO,
+  repo: 'whale',
   name: 'automations-improve',
   ago: 15 * MINUTE,
   pr: {
@@ -77,8 +77,8 @@ const AUTOMATIONS_IMPROVE: AdoptionFixture = {
 }
 
 const AUTOMATION_RESULTS: AdoptionFixture = {
-  repoId: ORCA_REPO,
-  repo: 'orca',
+  repoId: WHALE_REPO,
+  repo: 'whale',
   name: 'automation-results-design',
   branch: 'automation-results-dev-preview',
   ago: 2 * HOUR,
@@ -96,8 +96,8 @@ const AUTOMATION_RESULTS: AdoptionFixture = {
 }
 
 const CRON_PREVIEW: AdoptionFixture = {
-  repoId: ORCA_REPO,
-  repo: 'orca',
+  repoId: WHALE_REPO,
+  repo: 'whale',
   name: 'cron-preview',
   branch: 'alice/schedule-next-runs',
   ago: 50 * MINUTE,
@@ -113,8 +113,8 @@ const CRON_PREVIEW: AdoptionFixture = {
 }
 
 const TRIGGER_COPY: AdoptionFixture = {
-  repoId: ORCA_REPO,
-  repo: 'orca',
+  repoId: WHALE_REPO,
+  repo: 'whale',
   name: 'trigger-options-copy',
   branch: 'trigger-options-plain-words',
   ago: 5 * HOUR,
@@ -129,7 +129,7 @@ const TRIGGER_COPY: AdoptionFixture = {
       handle: 'term_trigger_copy',
       state: 'done',
       ago: 5 * HOUR,
-      asked: 'rewrite `orca automations trigger-options` so each trigger reads in plain words',
+      asked: 'rewrite `whale automations trigger-options` so each trigger reads in plain words',
       said: 'trigger-options now prints lines like "When someone mentions you in #channel". #30415 is green.'
     }
   ]
@@ -137,8 +137,8 @@ const TRIGGER_COPY: AdoptionFixture = {
 
 // Automations work too, but its agent is closed: nothing to hand off, so never on a card.
 const AUTOMATION_DOCS: AdoptionFixture = {
-  repoId: ORCA_REPO,
-  repo: 'orca',
+  repoId: WHALE_REPO,
+  repo: 'whale',
   name: 'automation-docs',
   branch: 'docs/automations-guide',
   ago: 3 * HOUR,
@@ -178,8 +178,8 @@ const GPU_LOADER: AdoptionFixture = {
 
 // Its PR merged nine days ago; its agent has moved on to terminal search since.
 const SIDEBAR_PERF: AdoptionFixture = {
-  repoId: ORCA_REPO,
-  repo: 'orca',
+  repoId: WHALE_REPO,
+  repo: 'whale',
   name: 'sidebar-perf',
   ago: 10 * MINUTE,
   pr: {
@@ -214,8 +214,8 @@ const SIDEBAR_PERF: AdoptionFixture = {
 
 // Another bot's already: actionable, so only ownership keeps it out of an offer.
 const RELEASE: AdoptionFixture = {
-  repoId: ORCA_REPO,
-  repo: 'orca',
+  repoId: WHALE_REPO,
+  repo: 'whale',
   name: 'release-1.4.231',
   branch: 'release/1.4.231',
   ago: 35 * MINUTE,
@@ -234,8 +234,8 @@ const RELEASE: AdoptionFixture = {
 
 // Bots work no bot owns yet, while Atlas exists for exactly that.
 const SLACK_THREADS: AdoptionFixture = {
-  repoId: ORCA_REPO,
-  repo: 'orca',
+  repoId: WHALE_REPO,
+  repo: 'whale',
   name: 'slack-thread-replies',
   branch: 'bots/slack-thread-replies',
   ago: 40 * MINUTE,
@@ -260,8 +260,8 @@ const SLACK_THREADS: AdoptionFixture = {
 // The owner's coordinator: named for its first task, its own exchanges about something else, while the
 // workspaces its agent started all work on bot tools.
 const COORDINATOR: AdoptionFixture = {
-  repoId: ORCA_REPO,
-  repo: 'orca',
+  repoId: WHALE_REPO,
+  repo: 'whale',
   name: 'nightly-cleanup',
   branch: 'alice/nightly-cleanup',
   ago: 10 * MINUTE,
@@ -278,8 +278,8 @@ const COORDINATOR: AdoptionFixture = {
 }
 
 const coordinated = (name: string, asked: string, said: string): AdoptionFixture => ({
-  repoId: ORCA_REPO,
-  repo: 'orca',
+  repoId: WHALE_REPO,
+  repo: 'whale',
   name,
   parent: COORDINATOR.name,
   ago: 15 * MINUTE,
@@ -296,7 +296,7 @@ export const COORDINATED_FIXTURES = [
   coordinated(
     'mcp-details-panel',
     "show each of a bot's MCP tools with its URL or command and whether it needs a sign-in",
-    'The details panel lists each tool; wiring the Edit button to `orca bot tools add` next.'
+    'The details panel lists each tool; wiring the Edit button to `whale bot tools add` next.'
   ),
   coordinated(
     'tool-signin-flow',

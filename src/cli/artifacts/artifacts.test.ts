@@ -8,7 +8,7 @@ import { ARTIFACT_HANDLERS } from './artifacts'
 let dir: string
 
 beforeEach(async () => {
-  dir = await mkdtemp(join(tmpdir(), 'orca-artifacts-'))
+  dir = await mkdtemp(join(tmpdir(), 'whale-artifacts-'))
 })
 
 afterEach(async () => {
@@ -59,10 +59,10 @@ it('keeps the device wording on a desktop and names a headless server when publi
 
   await expect(refusal()).resolves.toEqual({
     message:
-      'Publishing artifacts is off for this device. Nothing running here — agents or the orca CLI — can mint public artifact links until you allow it.',
+      'Publishing artifacts is off for this device. Nothing running here — agents or the whale CLI — can mint public artifact links until you allow it.',
     data: {
       nextSteps: [
-        'Open Settings → Artifacts in the Orca desktop app on this device.',
+        'Open Settings → Artifacts in the Whale desktop app on this device.',
         'Turn on "Allow publishing public artifact links".',
         'Run the share command again.'
       ]
@@ -72,7 +72,7 @@ it('keeps the device wording on a desktop and names a headless server when publi
     message: 'Publishing is off for build-box.',
     data: {
       nextSteps: [
-        'In Orca Settings > Artifacts, select build-box and turn on "Allow publishing public artifact links".',
+        'In Whale Settings > Artifacts, select build-box and turn on "Allow publishing public artifact links".',
         'Run the command again.'
       ]
     }
@@ -90,6 +90,6 @@ it('does not call an unreadable host a desktop when rejecting --environment', as
       json: true
     })
   ).rejects.toThrow(
-    '`--environment` does not retarget artifact commands. Publishes as the Orca account signed in on this host.'
+    '`--environment` does not retarget artifact commands. Publishes as the Whale account signed in on this host.'
   )
 })

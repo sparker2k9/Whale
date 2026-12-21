@@ -31,7 +31,7 @@ export const EVAL_RUN_ID = 'run_eval_1'
 const FINISHED = ['succeeded', 'failed'] as const
 export const EVAL_RUN = { id: EVAL_RUN_ID, objective: 'Bot hand-offs', created: false }
 // The runtime's receipt `next` line.
-const AWAIT_WAKE = "Orca wakes you when workers report; end your turn when you're done."
+const AWAIT_WAKE = "Whale wakes you when workers report; end your turn when you're done."
 
 // The runtime's resolveRepoSelector: exact id, path or display name, with an optional prefix.
 export function resolveRepo(
@@ -57,7 +57,7 @@ export function resolveRepo(
 }
 
 // With no --name, the runtime picks an unused sea-creature name and the receipt names the workspace.
-const GENERATED_NAMES = ['otter', 'narwhal', 'manatee', 'octopus', 'seahorse', 'walrus', 'orca']
+const GENERATED_NAMES = ['otter', 'narwhal', 'manatee', 'octopus', 'seahorse', 'walrus', 'whale']
 
 function generatedName(state: EvalHostState): string {
   const used = new Set((state.worktrees ?? []).map((row) => row.displayName))

@@ -2,7 +2,7 @@
 
 let addon = null
 function getFocusAssistState() {
-  addon ??= require('./build/Release/orca_windows_notifications.node')
+  addon ??= require('./build/Release/whale_windows_notifications.node')
   return addon.getFocusAssistState()
 }
 

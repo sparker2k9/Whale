@@ -1,4 +1,4 @@
-// The owner's `orca linear` on the stand-in host: reads and writes the shared Linear world
+// The owner's `whale linear` on the stand-in host: reads and writes the shared Linear world
 // (bot-automation-eval-linear-world.json) as the owner, each write recorded under its runtime
 // method. With no Linear login or key on the host, every call answers as the runtime does.
 import { RuntimeClientError } from '../runtime/connection/types'
@@ -15,7 +15,7 @@ import {
 } from './bot-automation-eval-linear'
 import { createLinear, setLinear } from './bot-automation-eval-linear-writes'
 import { CONNECTOR_PRIORITIES } from '../../shared/connector-action-contract'
-import type { StandInIo } from '../bot-orchestration-eval/bot-orchestration-eval-orca'
+import type { StandInIo } from '../bot-orchestration-eval/bot-orchestration-eval-whale'
 import WORLD from './bot-automation-eval-linear-world.json'
 
 const OWNER = WORLD.members.find((member) => member.id === WORLD.ownerId)!
@@ -74,7 +74,7 @@ const LINEAR_WRITES = new Set([
   'linear.commentDelete'
 ])
 
-/** `orca linear`'s runtime methods; undefined for any other method. */
+/** `whale linear`'s runtime methods; undefined for any other method. */
 export function serveOwnerLinear(
   state: EvalHostState,
   method: string,

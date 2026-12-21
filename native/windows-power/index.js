@@ -3,7 +3,7 @@
 // Load lazily because non-Windows installs have no addon, including during test collection.
 let addon = null
 function getAddon() {
-  addon ??= require('./build/Release/orca_windows_power.node')
+  addon ??= require('./build/Release/whale_windows_power.node')
   return addon
 }
 

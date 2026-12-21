@@ -4,7 +4,7 @@ import { getBrowserWorktreeSelector } from '../workspace-selection/workspace-sel
 import { getBrowserCommandTarget } from './browser-command-target'
 
 function unusedClient(): RuntimeClient {
-  const client = new RuntimeClient('/tmp/orca-unused-user-data', 60_000, null, null)
+  const client = new RuntimeClient('/tmp/whale-unused-user-data', 60_000, null, null)
   vi.spyOn(client, 'call').mockRejectedValue(
     new Error('a refused selector must not reach the client')
   )

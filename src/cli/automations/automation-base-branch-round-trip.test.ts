@@ -18,7 +18,7 @@ it.each([
   const paths = AUTOMATION_COMMAND_SPECS.map((spec) => spec.path)
   const parsed = parseArgs(argv, paths, AUTOMATION_COMMAND_SPECS)
   const { flags } = normalizeCommandPositionals(AUTOMATION_COMMAND_SPECS, parsed)
-  const client = new RuntimeClient('/unused', undefined, null, null, 'orca')
+  const client = new RuntimeClient('/unused', undefined, null, null, 'whale')
   const sent: unknown[] = []
   vi.spyOn(client, 'call').mockImplementation(async (method, params) => {
     if (method === 'automation.update') {

@@ -31,7 +31,7 @@ minimumReleaseAgeExclude:
   - '@tsrs/linux-x64-musl@7.1.0'
   - '@tsrs/win32-arm64@7.1.0'
   - '@tsrs/win32-x64@7.1.0'
-  # Official Bun 1.5.0 release (AOT compiler + runtime parity with desktop orca-runtime).
+  # Official Bun 1.5.0 release (AOT compiler + runtime parity with desktop whale-runtime).
   - 'bun@1.5.0'
   - '@oven/bun-darwin-aarch64@1.5.0'
   - '@oven/bun-darwin-x64@1.5.0'
@@ -51,7 +51,7 @@ shamefullyHoist: true
 # allowlisted entries.
 pnpmfile: config/pnpmfile.cjs
 
-# Orca resolves the user’s Claude CLI via pathToClaudeCodeExecutable; exclude SDK’s ~95 MB/platform
+# Whale resolves the user’s Claude CLI via pathToClaudeCodeExecutable; exclude SDK’s ~95 MB/platform
 # bundled CLIs so that override stays mandatory.
 ignoredOptionalDependencies:
   - '@anthropic-ai/claude-agent-sdk-darwin-arm64'
@@ -87,10 +87,10 @@ allowBuilds:
   msw: false
   node-pty: true
   ssh2: false
-  '@orca/windows-notifications': false
-  '@orca/windows-power': false
-  '@orca/windows-registry': false
-  '@orca/windows-security': false
+  '@whale/windows-notifications': false
+  '@whale/windows-power': false
+  '@whale/windows-registry': false
+  '@whale/windows-security': false
 
 # Link @types/<peer> beside peer dependents (e.g. React/lucide) for global-virtual-store resolution.
 addMissingPeerTypes: true

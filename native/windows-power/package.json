@@ -1,8 +1,8 @@
 {
-  "name": "@orca/windows-power",
+  "name": "@whale/windows-power",
   "version": "1.0.0",
   "private": true,
-  "description": "In-process Windows power requests that keep the computer awake for Orca",
+  "description": "In-process Windows power requests that keep the computer awake for Whale",
   "license": "MIT",
   "files": [
     "index.js",

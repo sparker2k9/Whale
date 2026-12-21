@@ -46,7 +46,7 @@ async function stagePages(
   documents: string[],
   stage: (files: LocalFile[]) => Promise<string[]>
 ): Promise<string[]> {
-  const dir = await mkdtemp(join(tmpdir(), 'orca-reply-html-'))
+  const dir = await mkdtemp(join(tmpdir(), 'whale-reply-html-'))
   try {
     const files: LocalFile[] = []
     const taken = new Set<string>()

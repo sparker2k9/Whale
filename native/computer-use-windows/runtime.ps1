@@ -28,7 +28,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 
-public static class OrcaDesktopWin32 {
+public static class WhaleDesktopWin32 {
     // Default proxy discovery needs a typed caller before PowerShell's dynamic stack frames.
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
     public static void InitializeAutomation() {
@@ -746,7 +746,7 @@ public static class OrcaDesktopWin32 {
 }
 "@
 
-[OrcaDesktopWin32]::InitializeAutomation()
+[WhaleDesktopWin32]::InitializeAutomation()
 
 $MaxNodes = 1200
 $MaxDepth = 64
@@ -779,32 +779,32 @@ $MouseEvents = @{
     HorizontalWheel = 0x01000
 }
 
-function Write-OrcaJson($Payload) {
+function Write-WhaleJson($Payload) {
     $Payload | ConvertTo-Json -Depth 100 -Compress
 }
 
-function New-OrcaFrame([double]$X, [double]$Y, [double]$Width, [double]$Height) {
+function New-WhaleFrame([double]$X, [double]$Y, [double]$Width, [double]$Height) {
     if ($Width -le 0 -or $Height -le 0) { return $null }
     [pscustomobject]@{ x = $X; y = $Y; width = $Width; height = $Height }
 }
 
-function Read-OrcaOperation([string]$Path) {
+function Read-WhaleOperation([string]$Path) {
     Get-Content -Raw -Encoding UTF8 -Path $Path | ConvertFrom-Json
 }
 
-function ConvertTo-OrcaLParam([int]$X, [int]$Y) {
+function ConvertTo-WhaleLParam([int]$X, [int]$Y) {
     [IntPtr]((($Y -band 0xffff) -shl 16) -bor ($X -band 0xffff))
 }
 
-function ConvertTo-OrcaWheelParam([int]$Delta) {
+function ConvertTo-WhaleWheelParam([int]$Delta) {
     [IntPtr](($Delta -band 0xffff) -shl 16)
 }
 
-function Get-OrcaWindowProcesses {
+function Get-WhaleWindowProcesses {
     @(Get-Process | Where-Object { $_.MainWindowHandle -ne 0 } | Sort-Object ProcessName, Id)
 }
 
-function Find-OrcaProcess([string]$Query) {
+function Find-WhaleProcess([string]$Query) {
     $needle = ""
     if ($null -ne $Query) { $needle = $Query.Trim() }
     if ([string]::IsNullOrWhiteSpace($needle)) { throw 'appNotFound("")' }
@@ -814,11 +814,11 @@ function Find-OrcaProcess([string]$Query) {
     }
 
     $parsedProcessId = 0
-    $processes = Get-OrcaWindowProcesses
+    $processes = Get-WhaleWindowProcesses
     if ([int]::TryParse($needle, [ref]$parsedProcessId)) {
         $match = $processes | Where-Object { $_.Id -eq $parsedProcessId } | Select-Object -First 1
         if ($null -ne $match) {
-            Assert-OrcaProcessAllowed $match
+            Assert-WhaleProcessAllowed $match
             return $match
         }
     }
@@ -837,14 +837,14 @@ function Find-OrcaProcess([string]$Query) {
         $_.MainWindowTitle -ilike "*$needle*"
     } | Select-Object -First 1
     if ($null -ne $match) {
-        Assert-OrcaProcessAllowed $match
+        Assert-WhaleProcessAllowed $match
         return $match
     }
 
     throw "appNotFound(`"$Query`")"
 }
 
-function Assert-OrcaProcessAllowed($Process, [string]$WindowTitle = "") {
+function Assert-WhaleProcessAllowed($Process, [string]$WindowTitle = "") {
     $values = @($Process.ProcessName, $Process.MainWindowTitle, $WindowTitle) | ForEach-Object { ([string]$_).ToLowerInvariant() }
     foreach ($fragment in $BlockedAppFragments) {
         foreach ($value in $values) {
@@ -855,7 +855,7 @@ function Assert-OrcaProcessAllowed($Process, [string]$WindowTitle = "") {
     }
 }
 
-function Test-OrcaBrowserProcess($Process) {
+function Test-WhaleBrowserProcess($Process) {
     $name = ([string]$Process.ProcessName).ToLowerInvariant()
     $browserProcesses = @(
         "arc",
@@ -873,72 +873,72 @@ function Test-OrcaBrowserProcess($Process) {
 }
 
 # Why: MainWindowHandle is a z-order guess that moves to a tooltip or another window, so the id the agent holds is the window.
-function Resolve-OrcaTargetWindow($Process, $WindowId, $WindowIndex) {
+function Resolve-WhaleTargetWindow($Process, $WindowId, $WindowIndex) {
     if ($null -ne $WindowIndex -and [int]$WindowIndex -ne 0) {
         throw "windowNotFound(`"$WindowIndex`")"
     }
     if ($null -ne $WindowId) {
         $handle = [IntPtr][int64]$WindowId
-        if (-not [OrcaDesktopWin32]::IsTargetWindow($handle, [int]$Process.Id)) {
+        if (-not [WhaleDesktopWin32]::IsTargetWindow($handle, [int]$Process.Id)) {
             throw "windowNotFound(`"$WindowId`")"
         }
     } else {
-        $handle = [OrcaDesktopWin32]::FindMainTargetWindow([int]$Process.Id)
+        $handle = [WhaleDesktopWin32]::FindMainTargetWindow([int]$Process.Id)
         if ($handle -eq [IntPtr]::Zero) {
             throw "No top-level UI Automation window is available for $($Process.ProcessName)."
         }
     }
-    Assert-OrcaProcessAllowed $Process ([OrcaDesktopWin32]::GetWindowTitle($handle))
+    Assert-WhaleProcessAllowed $Process ([WhaleDesktopWin32]::GetWindowTitle($handle))
     $handle
 }
 
-function Get-OrcaRootElement($Process, [IntPtr]$WindowHandle) {
-    if ([OrcaDesktopWin32]::IsWindowHung($WindowHandle, $WindowResponseTimeoutMilliseconds)) {
-        throw "window_not_responding: $(Get-OrcaAppName $Process) is not responding; nothing was read from or sent to it"
+function Get-WhaleRootElement($Process, [IntPtr]$WindowHandle) {
+    if ([WhaleDesktopWin32]::IsWindowHung($WindowHandle, $WindowResponseTimeoutMilliseconds)) {
+        throw "window_not_responding: $(Get-WhaleAppName $Process) is not responding; nothing was read from or sent to it"
     }
     [Windows.Automation.AutomationElement]::FromHandle($WindowHandle)
 }
 
-function Assert-OrcaInputAllowed($Process) {
-    $targetLevel = [OrcaDesktopWin32]::GetProcessIntegrityLevel([int]$Process.Id)
-    $ownLevel = [OrcaDesktopWin32]::GetProcessIntegrityLevel($PID)
+function Assert-WhaleInputAllowed($Process) {
+    $targetLevel = [WhaleDesktopWin32]::GetProcessIntegrityLevel([int]$Process.Id)
+    $ownLevel = [WhaleDesktopWin32]::GetProcessIntegrityLevel($PID)
     # Why: UIPI silently drops input to a higher-integrity process; unknown levels proceed as before.
     if ($targetLevel -lt 0 -or $ownLevel -lt 0 -or $targetLevel -le $ownLevel) { return }
-    throw "target_elevated: $(Get-OrcaAppName $Process) runs as administrator, so Windows blocks input to it from Orca; no input was sent"
+    throw "target_elevated: $(Get-WhaleAppName $Process) runs as administrator, so Windows blocks input to it from Whale; no input was sent"
 }
 
-function Get-OrcaWindowFrame([IntPtr]$WindowHandle, $RootElement) {
-    $rect = New-Object OrcaDesktopWin32+RECT
-    if ([OrcaDesktopWin32]::GetWindowRect($WindowHandle, [ref]$rect)) {
-        return New-OrcaFrame $rect.Left $rect.Top ($rect.Right - $rect.Left) ($rect.Bottom - $rect.Top)
+function Get-WhaleWindowFrame([IntPtr]$WindowHandle, $RootElement) {
+    $rect = New-Object WhaleDesktopWin32+RECT
+    if ([WhaleDesktopWin32]::GetWindowRect($WindowHandle, [ref]$rect)) {
+        return New-WhaleFrame $rect.Left $rect.Top ($rect.Right - $rect.Left) ($rect.Bottom - $rect.Top)
     }
 
     try {
         $bounds = $RootElement.Current.BoundingRectangle
         if (-not $bounds.IsEmpty) {
-            return New-OrcaFrame $bounds.X $bounds.Y $bounds.Width $bounds.Height
+            return New-WhaleFrame $bounds.X $bounds.Y $bounds.Width $bounds.Height
         }
     } catch {}
     $null
 }
 
-function Get-OrcaAppName($Process) {
+function Get-WhaleAppName($Process) {
     if ($Process.ProcessName -eq "ApplicationFrameHost" -and -not [string]::IsNullOrWhiteSpace($Process.MainWindowTitle)) {
         return [string]$Process.MainWindowTitle
     }
     [string]$Process.ProcessName
 }
 
-function New-OrcaAppRecord($Process) {
+function New-WhaleAppRecord($Process) {
     [pscustomobject]@{
-        name = Get-OrcaAppName $Process
+        name = Get-WhaleAppName $Process
         bundleIdentifier = $Process.ProcessName
         bundleId = $Process.ProcessName
         pid = [int]$Process.Id
     }
 }
 
-function Invoke-OrcaWindowPatternActivation($RootElement) {
+function Invoke-WhaleWindowPatternActivation($RootElement) {
     # Why: reapplying the current visual state lets the window's provider activate it when Windows refuses our raise (agent-desktop #651).
     # Only for maximized windows: re-applying Normal restores a snapped window's pre-snap size.
     try {
@@ -949,47 +949,47 @@ function Invoke-OrcaWindowPatternActivation($RootElement) {
 }
 
 # Brings only the target window to the front; returns $null once it is the foreground window, otherwise why not.
-function Restore-OrcaWindow([IntPtr]$Handle, $RootElement) {
-    if ([OrcaDesktopWin32]::IsWindowCloaked($Handle)) {
+function Restore-WhaleWindow([IntPtr]$Handle, $RootElement) {
+    if ([WhaleDesktopWin32]::IsWindowCloaked($Handle)) {
         return "it is on another virtual desktop, and raising it would switch the user's desktop"
     }
     # Why: SW_RESTORE also un-maximizes, which moves the frame the agent targeted.
-    if ([OrcaDesktopWin32]::IsIconic($Handle)) {
-        [void][OrcaDesktopWin32]::ShowWindow($Handle, 9)
+    if ([WhaleDesktopWin32]::IsIconic($Handle)) {
+        [void][WhaleDesktopWin32]::ShowWindow($Handle, 9)
     }
-    if (Test-OrcaWindowFocused $Handle) { return $null }
+    if (Test-WhaleWindowFocused $Handle) { return $null }
     # Why: Windows often refuses a background process's raise; after one refusal try the UIA route, then one more raise.
-    [void][OrcaDesktopWin32]::SetForegroundWindow($Handle)
-    if (Wait-OrcaWindowFocused $Handle 250) { return $null }
-    Invoke-OrcaWindowPatternActivation $RootElement
-    if (Wait-OrcaWindowFocused $Handle 250) { return $null }
-    [void][OrcaDesktopWin32]::SetForegroundWindow($Handle)
-    if (Wait-OrcaWindowFocused $Handle 250) { return $null }
+    [void][WhaleDesktopWin32]::SetForegroundWindow($Handle)
+    if (Wait-WhaleWindowFocused $Handle 250) { return $null }
+    Invoke-WhaleWindowPatternActivation $RootElement
+    if (Wait-WhaleWindowFocused $Handle 250) { return $null }
+    [void][WhaleDesktopWin32]::SetForegroundWindow($Handle)
+    if (Wait-WhaleWindowFocused $Handle 250) { return $null }
     "Windows refused to bring it to the front"
 }
 
-function Test-OrcaTargetTookForeground([IntPtr]$Before, $Process) {
-    $after = [OrcaDesktopWin32]::GetForegroundWindow()
+function Test-WhaleTargetTookForeground([IntPtr]$Before, $Process) {
+    $after = [WhaleDesktopWin32]::GetForegroundWindow()
     if ($after -eq $Before) { return $false }
     $dialog = [IntPtr]::Zero
-    [OrcaDesktopWin32]::ControlProcessId($after, $Process.Id, $Process.TargetWindow, [ref]$dialog) -ne 0
+    [WhaleDesktopWin32]::ControlProcessId($after, $Process.Id, $Process.TargetWindow, [ref]$dialog) -ne 0
 }
 
-function Test-OrcaWindowFocused([IntPtr]$WindowHandle) {
-    [OrcaDesktopWin32]::GetForegroundWindow() -eq $WindowHandle
+function Test-WhaleWindowFocused([IntPtr]$WindowHandle) {
+    [WhaleDesktopWin32]::GetForegroundWindow() -eq $WindowHandle
 }
 
-function Wait-OrcaWindowFocused([IntPtr]$WindowHandle, [int]$TimeoutMilliseconds) {
+function Wait-WhaleWindowFocused([IntPtr]$WindowHandle, [int]$TimeoutMilliseconds) {
     $stopwatch = [Diagnostics.Stopwatch]::StartNew()
     while ($stopwatch.ElapsedMilliseconds -lt $TimeoutMilliseconds) {
-        if (Test-OrcaWindowFocused $WindowHandle) { return $true }
+        if (Test-WhaleWindowFocused $WindowHandle) { return $true }
         Start-Sleep -Milliseconds 50
     }
-    Test-OrcaWindowFocused $WindowHandle
+    Test-WhaleWindowFocused $WindowHandle
 }
 
-function Assert-OrcaKeyboardFocus([IntPtr]$WindowHandle, $Operation, $RestoreFailure = $null, $Process = $null) {
-    if (Test-OrcaWindowFocused $WindowHandle) { return }
+function Assert-WhaleKeyboardFocus([IntPtr]$WindowHandle, $Operation, $RestoreFailure = $null, $Process = $null) {
+    if (Test-WhaleWindowFocused $WindowHandle) { return }
     if ([bool]$Operation.restoreWindow) {
         $reason = if ($null -ne $RestoreFailure) { " ($RestoreFailure)" } else { "" }
         throw "window_not_focused: keyboard input requires the target window to be focused; restoreWindow was requested but the target window is still not focused$reason, so nothing was sent; ask the user to bring it forward or check desktop permissions"
@@ -1000,101 +1000,101 @@ function Assert-OrcaKeyboardFocus([IntPtr]$WindowHandle, $Operation, $RestoreFai
     } else {
         "To press a button in the background, click it with click --element-index; to enter text, use type-text --element-index <field>."
     }
-    throw (New-OrcaForegroundRefusal $Process "$verb sends keys, which go only to the window in front" $alternative "takes the user's keyboard")
+    throw (New-WhaleForegroundRefusal $Process "$verb sends keys, which go only to the window in front" $alternative "takes the user's keyboard")
 }
 
 # The foreground window when it is a dialog the target window owns and may take input; otherwise $null.
-function Get-OrcaForegroundDialog($Process) {
-    $front = [OrcaDesktopWin32]::GetForegroundWindow()
+function Get-WhaleForegroundDialog($Process) {
+    $front = [WhaleDesktopWin32]::GetForegroundWindow()
     $dialog = [IntPtr]::Zero
-    [void][OrcaDesktopWin32]::ControlProcessId($front, $Process.Id, $Process.TargetWindow, [ref]$dialog)
+    [void][WhaleDesktopWin32]::ControlProcessId($front, $Process.Id, $Process.TargetWindow, [ref]$dialog)
     if ($dialog -eq [IntPtr]::Zero -or $dialog -ne $front) { return $null }
-    Assert-OrcaWindowOwner $front $Process -PassThru
+    Assert-WhaleWindowOwner $front $Process -PassThru
 }
 
 # The window keys for the target go to. Why: a modal dialog disables its owner, so the owner is never the foreground
 # window while the dialog is open, and Return to confirm a file picker was refused even with the picker in front (#68322).
-function Resolve-OrcaKeyboardWindow($Process, [IntPtr]$WindowHandle, $RootElement, $Operation) {
-    $dialog = Get-OrcaForegroundDialog $Process
+function Resolve-WhaleKeyboardWindow($Process, [IntPtr]$WindowHandle, $RootElement, $Operation) {
+    $dialog = Get-WhaleForegroundDialog $Process
     if ($null -ne $dialog) { return $dialog }
     $failure = $null
     if ([bool]$Operation.restoreWindow) {
         $modal = [IntPtr]::Zero
-        if (-not [OrcaDesktopWin32]::IsWindowEnabled($WindowHandle)) {
-            $modal = [OrcaDesktopWin32]::FindOwnedDialog($WindowHandle, $Process.Id)
+        if (-not [WhaleDesktopWin32]::IsWindowEnabled($WindowHandle)) {
+            $modal = [WhaleDesktopWin32]::FindOwnedDialog($WindowHandle, $Process.Id)
         }
         if ($modal -eq [IntPtr]::Zero) {
-            $failure = Restore-OrcaWindow $WindowHandle $RootElement
+            $failure = Restore-WhaleWindow $WindowHandle $RootElement
         } else {
-            Assert-OrcaWindowOwner $modal $Process
-            $failure = Restore-OrcaWindow $modal (Get-OrcaRootElement $Process $modal)
+            Assert-WhaleWindowOwner $modal $Process
+            $failure = Restore-WhaleWindow $modal (Get-WhaleRootElement $Process $modal)
             if ($null -eq $failure) { return $modal }
         }
     }
-    Assert-OrcaKeyboardFocus $WindowHandle $Operation $failure $Process
+    Assert-WhaleKeyboardFocus $WindowHandle $Operation $failure $Process
     $WindowHandle
 }
 
 # Raises the target for real mouse input, then returns its frame read after the raise (restoring moves it).
-function Restore-OrcaPointerWindow($Process, [IntPtr]$WindowHandle, $RootElement) {
-    $failure = Restore-OrcaWindow $WindowHandle $RootElement
+function Restore-WhalePointerWindow($Process, [IntPtr]$WindowHandle, $RootElement) {
+    $failure = Restore-WhaleWindow $WindowHandle $RootElement
     if ($null -ne $failure) {
-        throw "window_not_focused: restoreWindow was requested but $(Get-OrcaAppName $Process) did not come to the front ($failure); no pointer input was sent"
+        throw "window_not_focused: restoreWindow was requested but $(Get-WhaleAppName $Process) did not come to the front ($failure); no pointer input was sent"
     }
-    Get-OrcaWindowFrame $WindowHandle $RootElement
+    Get-WhaleWindowFrame $WindowHandle $RootElement
 }
 
-function New-OrcaForegroundRefusal($Process, [string]$Need, [string]$Alternative = "", [string]$Takes = "moves the user's pointer") {
+function New-WhaleForegroundRefusal($Process, [string]$Need, [string]$Alternative = "", [string]$Takes = "moves the user's pointer") {
     $hint = if ([string]::IsNullOrEmpty($Alternative)) { "" } else { " $Alternative" }
-    "background_unavailable: $Need, which on Windows brings $(Get-OrcaAppName $Process) to the front and $Takes; nothing was sent.$hint Ask the user before retrying with --restore-window."
+    "background_unavailable: $Need, which on Windows brings $(Get-WhaleAppName $Process) to the front and $Takes; nothing was sent.$hint Ask the user before retrying with --restore-window."
 }
 
-function Get-OrcaCursorPosition {
-    $point = New-Object OrcaDesktopWin32+POINT
-    if ([OrcaDesktopWin32]::GetCursorPos([ref]$point)) { return $point }
+function Get-WhaleCursorPosition {
+    $point = New-Object WhaleDesktopWin32+POINT
+    if ([WhaleDesktopWin32]::GetCursorPos([ref]$point)) { return $point }
     $null
 }
 
-function Restore-OrcaCursorPosition($Point) {
+function Restore-WhaleCursorPosition($Point) {
     if ($null -eq $Point) { return }
     # Why: injected input is handled asynchronously and apps read the live cursor while handling it (context menus, hover);
     # Windows gives no signal when they are done.
     Start-Sleep -Milliseconds 200
-    [void][OrcaDesktopWin32]::SetCursorPos($Point.X, $Point.Y)
+    [void][WhaleDesktopWin32]::SetCursorPos($Point.X, $Point.Y)
 }
 
-function Get-OrcaElementFrame($Element, $WindowFrame) {
+function Get-WhaleElementFrame($Element, $WindowFrame) {
     try {
         $bounds = $Element.Current.BoundingRectangle
         if ($bounds.IsEmpty) { return $null }
         if ($null -eq $WindowFrame) {
-            return New-OrcaFrame $bounds.X $bounds.Y $bounds.Width $bounds.Height
+            return New-WhaleFrame $bounds.X $bounds.Y $bounds.Width $bounds.Height
         }
-        New-OrcaFrame ($bounds.X - $WindowFrame.x) ($bounds.Y - $WindowFrame.y) $bounds.Width $bounds.Height
+        New-WhaleFrame ($bounds.X - $WindowFrame.x) ($bounds.Y - $WindowFrame.y) $bounds.Width $bounds.Height
     } catch {
         $null
     }
 }
 
-function Get-OrcaProperty($Element, [string]$Name) {
+function Get-WhaleProperty($Element, [string]$Name) {
     try { [string]$Element.Current.$Name } catch { "" }
 }
 
-function Get-OrcaRuntimeId($Element) {
+function Get-WhaleRuntimeId($Element) {
     try { @($Element.GetRuntimeId()) } catch { @() }
 }
 
-function Test-OrcaSensitiveElement($Element) {
+function Test-WhaleSensitiveElement($Element) {
     try {
         if ($Element.Current.IsPassword) { return $true }
     } catch {}
     $controlType = try { [string]$Element.Current.ControlType.ProgrammaticName } catch { "" }
     $parts = @(
-        (Get-OrcaProperty $Element "LocalizedControlType"),
+        (Get-WhaleProperty $Element "LocalizedControlType"),
         $controlType,
-        (Get-OrcaProperty $Element "Name"),
-        (Get-OrcaProperty $Element "AutomationId"),
-        (Get-OrcaProperty $Element "ClassName")
+        (Get-WhaleProperty $Element "Name"),
+        (Get-WhaleProperty $Element "AutomationId"),
+        (Get-WhaleProperty $Element "ClassName")
     )
     $haystack = (($parts -join " ") -replace "\s+", " ").ToLowerInvariant()
     foreach ($term in @("password", "passcode", "secret", "one-time code", "verification code")) {
@@ -1103,9 +1103,9 @@ function Test-OrcaSensitiveElement($Element) {
     $haystack -match "(^|[^a-z0-9])pin([^a-z0-9]|$)"
 }
 
-function Get-OrcaValueText($Element) {
+function Get-WhaleValueText($Element) {
     try {
-        if (Test-OrcaSensitiveElement $Element) { return "[redacted]" }
+        if (Test-WhaleSensitiveElement $Element) { return "[redacted]" }
         $pattern = $Element.GetCurrentPattern([Windows.Automation.ValuePattern]::Pattern)
         $rawValue = $pattern.Current.Value
         $text = if ($null -eq $rawValue) { "" } else { [string]$rawValue }
@@ -1116,42 +1116,42 @@ function Get-OrcaValueText($Element) {
     }
 }
 
-function Test-OrcaNativeClass([string]$ClassName, [string]$BaseClass) {
+function Test-WhaleNativeClass([string]$ClassName, [string]$BaseClass) {
     # Why: WinForms controls are superclasses named WindowsForms10.<BASE>.app..., and answer the base class's messages.
     $ClassName -match "^(?:WindowsForms\d+\.)?(?:$BaseClass)(?:\.|$)"
 }
 
-function Test-OrcaEditClass([string]$ClassName) {
+function Test-WhaleEditClass([string]$ClassName) {
     # Why: user32 edits and RichEdit answer EM_ and WM_GETTEXT messages from other processes.
-    Test-OrcaNativeClass $ClassName "Edit|RichEdit\w*"
+    Test-WhaleNativeClass $ClassName "Edit|RichEdit\w*"
 }
 
-# Only for elements Get-OrcaValueText left empty, so never a sensitive one (it answers "[redacted]" for those).
-function Get-OrcaEditValueText([IntPtr]$Handle) {
+# Only for elements Get-WhaleValueText left empty, so never a sensitive one (it answers "[redacted]" for those).
+function Get-WhaleEditValueText([IntPtr]$Handle) {
     # Why: the client-side edit proxy gives a multiline edit (Notepad's document) no ValuePattern, so its text is read directly.
-    $text = [OrcaDesktopWin32]::GetEditText($Handle, $TextLimit + 1)
+    $text = [WhaleDesktopWin32]::GetEditText($Handle, $TextLimit + 1)
     if ($null -eq $text) { return "" }
     if ($text.Length -gt $TextLimit) { return $text.Substring(0, $TextLimit) + "..." }
     $text
 }
 
-function Get-OrcaNativeEdit($Element, $Process) {
-    $className = Get-OrcaProperty $Element "ClassName"
-    if (-not (Test-OrcaEditClass $className)) { return $null }
+function Get-WhaleNativeEdit($Element, $Process) {
+    $className = Get-WhaleProperty $Element "ClassName"
+    if (-not (Test-WhaleEditClass $className)) { return $null }
     $handle = try { [IntPtr][int64]$Element.Current.NativeWindowHandle } catch { [IntPtr]::Zero }
     if ($handle -eq [IntPtr]::Zero) { return $null }
     [pscustomobject]@{
         handle = $handle
         process = $Process
         rich = $className -match "RichEdit"
-        sensitive = Test-OrcaSensitiveElement $Element
+        sensitive = Test-WhaleSensitiveElement $Element
     }
 }
 
-function Assert-OrcaWindowOwner([IntPtr]$Handle, $Process, [switch]$PassThru) {
+function Assert-WhaleWindowOwner([IntPtr]$Handle, $Process, [switch]$PassThru) {
     # Why: a window handle can be recycled for another process between the tree read and the message.
     $dialog = [IntPtr]::Zero
-    $owner = [OrcaDesktopWin32]::ControlProcessId($Handle, $Process.Id, $Process.TargetWindow, [ref]$dialog)
+    $owner = [WhaleDesktopWin32]::ControlProcessId($Handle, $Process.Id, $Process.TargetWindow, [ref]$dialog)
     if ($owner -eq 0) {
         throw "stale element: the control's window no longer belongs to the target app; run get-app-state again and use a fresh element index"
     }
@@ -1160,15 +1160,15 @@ function Assert-OrcaWindowOwner([IntPtr]$Handle, $Process, [switch]$PassThru) {
         if ($null -eq $dialogProcess) {
             throw "stale element: the dialog's process exited; run get-app-state again and use a fresh element index"
         }
-        Assert-OrcaProcessAllowed $dialogProcess ([OrcaDesktopWin32]::GetWindowTitle($dialog))
-        Assert-OrcaInputAllowed $dialogProcess
+        Assert-WhaleProcessAllowed $dialogProcess ([WhaleDesktopWin32]::GetWindowTitle($dialog))
+        Assert-WhaleInputAllowed $dialogProcess
         if ($PassThru) { return $dialog }
     }
 }
 
 # The owned dialog an element sits in, once it passes the blocked-app and elevation checks; $null when the element
 # is in the target window itself or its window can't be told, which UI Automation actions never needed to know.
-function Get-OrcaElementDialog($Element, $Process) {
+function Get-WhaleElementDialog($Element, $Process) {
     # A UIA child without an HWND shares its nearest native ancestor's window.
     $current = $Element
     # Why: a walk limit only against a cycle; the tree renderer's depth limit skips unnamed panes, so it can't bound this.
@@ -1176,9 +1176,9 @@ function Get-OrcaElementDialog($Element, $Process) {
         $control = try { [IntPtr][int64]$current.Current.NativeWindowHandle } catch { return $null }
         if ($control -ne [IntPtr]::Zero) {
             $dialog = [IntPtr]::Zero
-            [void][OrcaDesktopWin32]::ControlProcessId($control, $Process.Id, $Process.TargetWindow, [ref]$dialog)
+            [void][WhaleDesktopWin32]::ControlProcessId($control, $Process.Id, $Process.TargetWindow, [ref]$dialog)
             if ($dialog -eq [IntPtr]::Zero) { return $null }
-            return Assert-OrcaWindowOwner $control $Process -PassThru
+            return Assert-WhaleWindowOwner $control $Process -PassThru
         }
         $current = try { [Windows.Automation.TreeWalker]::RawViewWalker.GetParent($current) } catch { $null }
     }
@@ -1186,36 +1186,36 @@ function Get-OrcaElementDialog($Element, $Process) {
 }
 
 # The element's own window when it is a native control of BaseClass in the target app.
-function Get-OrcaNativeControl($Element, $Process, [string]$BaseClass) {
-    if (-not (Test-OrcaNativeClass (Get-OrcaProperty $Element "ClassName") $BaseClass)) { return $null }
+function Get-WhaleNativeControl($Element, $Process, [string]$BaseClass) {
+    if (-not (Test-WhaleNativeClass (Get-WhaleProperty $Element "ClassName") $BaseClass)) { return $null }
     $handle = try { [IntPtr][int64]$Element.Current.NativeWindowHandle } catch { [IntPtr]::Zero }
     if ($handle -eq [IntPtr]::Zero) { return $null }
-    Assert-OrcaWindowOwner $handle $Process
+    Assert-WhaleWindowOwner $handle $Process
     $handle
 }
 
-function ConvertTo-OrcaEditNewlines([string]$Text, [bool]$Collapse) {
+function ConvertTo-WhaleEditNewlines([string]$Text, [bool]$Collapse) {
     $normalized = $Text -replace "`r`n|`r", "`n"
     if ($Collapse) { return $normalized }
     $normalized -replace "`n", "`r`n"
 }
 
-function Invoke-OrcaEditTextInsertion($Edit, [int]$Index, [string]$Text, [switch]$ReplaceAll) {
-    Assert-OrcaWindowOwner $Edit.handle $Edit.process
-    $style = [OrcaDesktopWin32]::GetWindowLong($Edit.handle, -16)
+function Invoke-WhaleEditTextInsertion($Edit, [int]$Index, [string]$Text, [switch]$ReplaceAll) {
+    Assert-WhaleWindowOwner $Edit.handle $Edit.process
+    $style = [WhaleDesktopWin32]::GetWindowLong($Edit.handle, -16)
     if (($style -band 0x0800) -ne 0) { throw "element $Index text is not settable: the field is read-only" }
-    $insert = ConvertTo-OrcaEditNewlines $Text $false
+    $insert = ConvertTo-WhaleEditNewlines $Text $false
     # RichEdit counts a line break as one character, even when readback returns CRLF.
-    $normalized = if ($Edit.rich) { ConvertTo-OrcaEditNewlines $Text $true } else { $insert }
-    $before = if ($Edit.sensitive) { $null } else { [OrcaDesktopWin32]::GetEditText($Edit.handle, $EditReadbackLimit) }
-    $selection = if (-not $ReplaceAll) { [OrcaDesktopWin32]::GetEditSelection($Edit.handle) }
+    $normalized = if ($Edit.rich) { ConvertTo-WhaleEditNewlines $Text $true } else { $insert }
+    $before = if ($Edit.sensitive) { $null } else { [WhaleDesktopWin32]::GetEditText($Edit.handle, $EditReadbackLimit) }
+    $selection = if (-not $ReplaceAll) { [WhaleDesktopWin32]::GetEditSelection($Edit.handle) }
     # Why: an edit cuts text past its EM_SETLIMITTEXT limit, which would leave a partial write; refuse it untouched instead.
-    $limit = [OrcaDesktopWin32]::SendControlMessage($Edit.handle, 0x00D5, [IntPtr]::Zero, [IntPtr]::Zero)
+    $limit = [WhaleDesktopWin32]::SendControlMessage($Edit.handle, 0x00D5, [IntPtr]::Zero, [IntPtr]::Zero)
     if ($null -ne $limit -and $limit -gt 0) {
         $length = $normalized.Length
         if (-not $ReplaceAll) {
             # Why: a readback cut at the read limit holds only a prefix, so the field reports its own length then.
-            $current = if ($null -ne $before -and $before.Length -lt $EditReadbackLimit) { (ConvertTo-OrcaEditNewlines $before $Edit.rich).Length } else { [OrcaDesktopWin32]::SendControlMessage($Edit.handle, 0x000E, [IntPtr]::Zero, [IntPtr]::Zero) }
+            $current = if ($null -ne $before -and $before.Length -lt $EditReadbackLimit) { (ConvertTo-WhaleEditNewlines $before $Edit.rich).Length } else { [WhaleDesktopWin32]::SendControlMessage($Edit.handle, 0x000E, [IntPtr]::Zero, [IntPtr]::Zero) }
             if ($null -ne $current) {
                 $length += $current
                 if ($null -ne $selection) { $length -= [Math]::Abs($selection[1] - $selection[0]) }
@@ -1223,23 +1223,23 @@ function Invoke-OrcaEditTextInsertion($Edit, [int]$Index, [string]$Text, [switch
         }
         if ($length -gt $limit) { throw "element $Index text is not settable: the result would be $length characters, past the field's $limit-character limit" }
     }
-    Assert-OrcaWindowOwner $Edit.handle $Edit.process
+    Assert-WhaleWindowOwner $Edit.handle $Edit.process
     if ($ReplaceAll) {
         # EM_REPLACESEL preserves multiline change notifications without focusing the edit.
-        if ($null -eq [OrcaDesktopWin32]::SendControlMessage($Edit.handle, 0x00B1, [IntPtr]::Zero, [IntPtr](-1))) {
+        if ($null -eq [WhaleDesktopWin32]::SendControlMessage($Edit.handle, 0x00B1, [IntPtr]::Zero, [IntPtr](-1))) {
             throw "window_not_responding: the text field did not answer in time; nothing was written"
         }
-        Assert-OrcaWindowOwner $Edit.handle $Edit.process
+        Assert-WhaleWindowOwner $Edit.handle $Edit.process
     }
-    if (-not [OrcaDesktopWin32]::ReplaceEditSelection($Edit.handle, $insert)) {
+    if (-not [WhaleDesktopWin32]::ReplaceEditSelection($Edit.handle, $insert)) {
         throw "window_not_responding: the text field did not answer the insertion in time; the text may still land, so run get-app-state before retrying"
     }
     $action = [pscustomobject]@{ path = "accessibility"; actionName = "EM_REPLACESEL"; fallbackReason = $null; verification = [pscustomobject]@{ state = "unverified"; reason = "readback_unsupported" } }
-    $after = if ($null -eq $before) { $null } else { [OrcaDesktopWin32]::GetEditText($Edit.handle, $EditReadbackLimit) }
+    $after = if ($null -eq $before) { $null } else { [WhaleDesktopWin32]::GetEditText($Edit.handle, $EditReadbackLimit) }
     # Why: a text past the read limit can't show the whole result, so it neither proves nor disproves the insertion.
     if ($null -eq $after -or $before.Length -ge $EditReadbackLimit -or $after.Length -ge $EditReadbackLimit) { return $action }
-    $current = if ($Edit.rich) { ConvertTo-OrcaEditNewlines $before $true } else { $before }
-    $actual = if ($Edit.rich) { ConvertTo-OrcaEditNewlines $after $true } else { $after }
+    $current = if ($Edit.rich) { ConvertTo-WhaleEditNewlines $before $true } else { $before }
+    $actual = if ($Edit.rich) { ConvertTo-WhaleEditNewlines $after $true } else { $after }
     $expected = $null
     if ($ReplaceAll) {
         $expected = $normalized
@@ -1258,7 +1258,7 @@ function Invoke-OrcaEditTextInsertion($Edit, [int]$Index, [string]$Text, [switch
     $action
 }
 
-function Set-OrcaTextCaret($Element, [string]$Leading) {
+function Set-WhaleTextCaret($Element, [string]$Leading) {
     # Why: a ValuePattern write resets WPF's caret to the start, so the next insertion would land there.
     try {
         # Why: UIA moves by caret positions, which keep a surrogate pair, a combining sequence and a CRLF together.
@@ -1275,7 +1275,7 @@ function Set-OrcaTextCaret($Element, [string]$Leading) {
     } catch {}
 }
 
-function Get-OrcaTextSelectionOffsets($Element) {
+function Get-WhaleTextSelectionOffsets($Element) {
     try {
         $text = $Element.GetCurrentPattern([Windows.Automation.TextPattern]::Pattern)
         $ranges = @($text.GetSelection())
@@ -1289,17 +1289,17 @@ function Get-OrcaTextSelectionOffsets($Element) {
     }
 }
 
-function Invoke-OrcaValueTextInsertion($Element, [int]$Index, [string]$Text) {
+function Invoke-WhaleValueTextInsertion($Element, [int]$Index, [string]$Text) {
     $pattern = try { $Element.GetCurrentPattern([Windows.Automation.ValuePattern]::Pattern) } catch { $null }
     if ($null -eq $pattern) { return $null }
     if ($pattern.Current.IsReadOnly) { throw "element $Index text is not settable: the field is read-only" }
     # Why: Chromium applies a value write as replaced inner text, which editors with their own model miss or revert.
-    if ((Get-OrcaProperty $Element "FrameworkId") -eq "Chrome") { return $null }
-    if (Test-OrcaSensitiveElement $Element) {
+    if ((Get-WhaleProperty $Element "FrameworkId") -eq "Chrome") { return $null }
+    if (Test-WhaleSensitiveElement $Element) {
         throw "element $Index text is not settable at its caret: it is a password field, whose text can't be read; use set-value to replace it"
     }
     $current = [string]$pattern.Current.Value
-    $selection = Get-OrcaTextSelectionOffsets $Element
+    $selection = Get-WhaleTextSelectionOffsets $Element
     # Why: without a readable selection the caret is unknown; appending matches macOS's default insertion point.
     if ($null -eq $selection -or $selection[1] -gt $current.Length) { $selection = @($current.Length, $current.Length) }
     $next = $current.Substring(0, $selection[0]) + $Text + $current.Substring($selection[1])
@@ -1311,7 +1311,7 @@ function Invoke-OrcaValueTextInsertion($Element, [int]$Index, [string]$Text) {
         if ($actual -ceq $next -or $stopwatch.ElapsedMilliseconds -ge 500) { break }
         Start-Sleep -Milliseconds 25
     }
-    if ($actual -ceq $next) { Set-OrcaTextCaret $Element ($current.Substring(0, $selection[0]) + $Text) }
+    if ($actual -ceq $next) { Set-WhaleTextCaret $Element ($current.Substring(0, $selection[0]) + $Text) }
     $verification = if ($actual -ceq $next) {
         [pscustomobject]@{ state = "verified"; property = "elementText" }
     } elseif ($null -eq $actual) {
@@ -1324,7 +1324,7 @@ function Invoke-OrcaValueTextInsertion($Element, [int]$Index, [string]$Text) {
     [pscustomobject]@{ path = "accessibility"; actionName = "setValue"; fallbackReason = $null; verification = $verification }
 }
 
-function Test-OrcaTextPatternReadOnly($Element) {
+function Test-WhaleTextPatternReadOnly($Element) {
     try {
         $range = $Element.GetCurrentPattern([Windows.Automation.TextPattern]::Pattern).DocumentRange
         $range.GetAttributeValue([Windows.Automation.TextPattern]::IsReadOnlyAttribute) -eq $true
@@ -1333,37 +1333,37 @@ function Test-OrcaTextPatternReadOnly($Element) {
     }
 }
 
-function Invoke-OrcaElementTextInsertion($Element, $Record, $Process, [IntPtr]$WindowHandle, $RootElement, $Operation, [string]$Text) {
+function Invoke-WhaleElementTextInsertion($Element, $Record, $Process, [IntPtr]$WindowHandle, $RootElement, $Operation, [string]$Text) {
     if ($null -eq $Element) {
         throw "stale element: element $($Record.index) is gone; run get-app-state again and use a fresh element index"
     }
     $index = [int]$Record.index
     # Why: edit messages bypass a disabled field's lock, which set-value's UI Automation write honours.
-    if (Test-OrcaElementDisabled $Element) { throw "element $index text is not settable: the field is disabled" }
-    $edit = Get-OrcaNativeEdit $Element $Process
-    if ($null -ne $edit) { return Invoke-OrcaEditTextInsertion $edit $index $Text }
+    if (Test-WhaleElementDisabled $Element) { throw "element $index text is not settable: the field is disabled" }
+    $edit = Get-WhaleNativeEdit $Element $Process
+    if ($null -ne $edit) { return Invoke-WhaleEditTextInsertion $edit $index $Text }
     # Why: list and tree items also take ValuePattern, where a write renames them rather than typing.
     $controlType = try { [string]$Element.Current.ControlType.ProgrammaticName } catch { "" }
     if ($controlType -notin @("ControlType.Edit", "ControlType.Document")) {
         throw "element $index text is not settable: it is not a text field"
     }
-    $action = Invoke-OrcaValueTextInsertion $Element $index $Text
+    $action = Invoke-WhaleValueTextInsertion $Element $index $Text
     if ($null -ne $action) { return $action }
     # Why: a read-only document with no ValuePattern (WPF RichTextBox) says so only through TextPattern; keys would do nothing.
-    if (Test-OrcaTextPatternReadOnly $Element) { throw "element $index text is not settable: the field is read-only" }
+    if (Test-WhaleTextPatternReadOnly $Element) { throw "element $index text is not settable: the field is read-only" }
     if (-not [bool]$Operation.restoreWindow) {
-        throw (New-OrcaForegroundRefusal $Process "element $index accepts text only as keys, which go only to the window in front" "" "takes the user's keyboard")
+        throw (New-WhaleForegroundRefusal $Process "element $index accepts text only as keys, which go only to the window in front" "" "takes the user's keyboard")
     }
-    $failure = Restore-OrcaWindow $WindowHandle $RootElement
-    Assert-OrcaKeyboardFocus $WindowHandle $Operation $failure $Process
+    $failure = Restore-WhaleWindow $WindowHandle $RootElement
+    Assert-WhaleKeyboardFocus $WindowHandle $Operation $failure $Process
     try { $Element.SetFocus() } catch {
         throw "window_not_focused: element $index did not take keyboard focus; no text was sent"
     }
-    Send-OrcaText $WindowHandle $Text
+    Send-WhaleText $WindowHandle $Text
     [pscustomobject]@{ path = "synthetic"; actionName = "typeText"; fallbackReason = "actionUnsupported"; verification = [pscustomobject]@{ state = "unverified"; reason = "synthetic_input" } }
 }
 
-function Get-OrcaRangeValueText($Element) {
+function Get-WhaleRangeValueText($Element) {
     try {
         $pattern = $Element.GetCurrentPattern([Windows.Automation.RangeValuePattern]::Pattern)
         ([double]$pattern.Current.Value).ToString([Globalization.CultureInfo]::InvariantCulture)
@@ -1372,7 +1372,7 @@ function Get-OrcaRangeValueText($Element) {
     }
 }
 
-function Test-OrcaRangeValueWritable($Element) {
+function Test-WhaleRangeValueWritable($Element) {
     try {
         -not $Element.GetCurrentPattern([Windows.Automation.RangeValuePattern]::Pattern).Current.IsReadOnly
     } catch {
@@ -1380,7 +1380,7 @@ function Test-OrcaRangeValueWritable($Element) {
     }
 }
 
-function Get-OrcaExpandCollapseActions($Element) {
+function Get-WhaleExpandCollapseActions($Element) {
     try {
         $state = $Element.GetCurrentPattern([Windows.Automation.ExpandCollapsePattern]::Pattern).Current.ExpandCollapseState
     } catch {
@@ -1395,7 +1395,7 @@ function Get-OrcaExpandCollapseActions($Element) {
 }
 
 # A check box or switch as on, off or mixed; empty when the element has no toggle state.
-function Get-OrcaToggleState($Element) {
+function Get-WhaleToggleState($Element) {
     try {
         $state = $Element.GetCurrentPattern([Windows.Automation.TogglePattern]::Pattern).Current.ToggleState
     } catch {
@@ -1411,11 +1411,11 @@ function Get-OrcaToggleState($Element) {
 
 # Why: Invoke and Toggle return without error whether or not the control changed, so its state reading back
 # changed is what verifies the press; the app can apply it a moment after the call returns.
-function Add-OrcaToggleVerification($Action, $Element, [string]$Before) {
+function Add-WhaleToggleVerification($Action, $Element, [string]$Before) {
     if ([string]::IsNullOrEmpty($Before)) { return }
     $deadline = [DateTime]::UtcNow.AddMilliseconds(300)
     while ($true) {
-        $after = Get-OrcaToggleState $Element
+        $after = Get-WhaleToggleState $Element
         if (-not [string]::IsNullOrEmpty($after) -and $after -ne $Before) {
             $Action | Add-Member -NotePropertyName verification -NotePropertyValue ([pscustomobject]@{ state = "verified"; property = "value" })
             return
@@ -1425,7 +1425,7 @@ function Add-OrcaToggleVerification($Action, $Element, [string]$Before) {
     }
 }
 
-function Get-OrcaActions($Element, $Patterns = $null) {
+function Get-WhaleActions($Element, $Patterns = $null) {
     if ($null -eq $Patterns) { $Patterns = @($Element.GetSupportedPatterns()) }
     $actions = New-Object System.Collections.Generic.List[string]
     foreach ($pattern in $Patterns) {
@@ -1435,25 +1435,25 @@ function Get-OrcaActions($Element, $Patterns = $null) {
         elseif ($name -like "SelectionItemPatternIdentifiers.Pattern") { $actions.Add("Select") }
         elseif ($name -like "ScrollPatternIdentifiers.Pattern") { $actions.Add("Scroll") }
         elseif ($name -like "ValuePatternIdentifiers.Pattern") { $actions.Add("SetValue") }
-        elseif ($name -like "RangeValuePatternIdentifiers.Pattern") { if (Test-OrcaRangeValueWritable $Element) { $actions.Add("SetValue") } }
-        elseif ($name -like "ExpandCollapsePatternIdentifiers.Pattern") { foreach ($action in @(Get-OrcaExpandCollapseActions $Element)) { $actions.Add($action) } }
+        elseif ($name -like "RangeValuePatternIdentifiers.Pattern") { if (Test-WhaleRangeValueWritable $Element) { $actions.Add("SetValue") } }
+        elseif ($name -like "ExpandCollapsePatternIdentifiers.Pattern") { foreach ($action in @(Get-WhaleExpandCollapseActions $Element)) { $actions.Add($action) } }
         elseif ($name -like "ScrollItemPatternIdentifiers.Pattern") { $actions.Add("ScrollToVisible") }
     }
     @($actions | Select-Object -Unique)
 }
 
-function Get-OrcaMeaningfulActions($Actions) {
+function Get-WhaleMeaningfulActions($Actions) {
     $noisy = @("Invoke", "ScrollToVisible", "ShowMenu")
     @($Actions | Where-Object { $noisy -notcontains $_ })
 }
 
-function Format-OrcaSnapshotText([string]$Text) {
+function Format-WhaleSnapshotText([string]$Text) {
     if ([string]::IsNullOrWhiteSpace($Text)) { return "" }
     (($Text -replace "\s+", " ").Trim())
 }
 
-function Format-OrcaValueSegment([string]$RoleKey, [string]$Title, [string]$Value) {
-    $clean = Format-OrcaSnapshotText $Value
+function Format-WhaleValueSegment([string]$RoleKey, [string]$Title, [string]$Value) {
+    $clean = Format-WhaleSnapshotText $Value
     if ([string]::IsNullOrWhiteSpace($clean) -or $clean -eq $Title) { return "" }
     if ($RoleKey -eq "heading" -and $clean -match "^\d+$") { return "" }
     if ($RoleKey -in @("text", "edit", "document", "scroll bar", "progress bar")) {
@@ -1462,8 +1462,8 @@ function Format-OrcaValueSegment([string]$RoleKey, [string]$Title, [string]$Valu
     ", Value: $clean"
 }
 
-function Test-OrcaSuppressChildren([string]$RoleKey, [string]$Title, [string]$Value, [string]$Summary) {
-    $hasCompactLabel = -not [string]::IsNullOrWhiteSpace($Title) -or -not [string]::IsNullOrWhiteSpace((Format-OrcaSnapshotText $Value)) -or -not [string]::IsNullOrWhiteSpace((Format-OrcaSnapshotText $Summary))
+function Test-WhaleSuppressChildren([string]$RoleKey, [string]$Title, [string]$Value, [string]$Summary) {
+    $hasCompactLabel = -not [string]::IsNullOrWhiteSpace($Title) -or -not [string]::IsNullOrWhiteSpace((Format-WhaleSnapshotText $Value)) -or -not [string]::IsNullOrWhiteSpace((Format-WhaleSnapshotText $Summary))
     $hasCompactLabel -and $RoleKey -in @(
         "button",
         "check box",
@@ -1477,15 +1477,15 @@ function Test-OrcaSuppressChildren([string]$RoleKey, [string]$Title, [string]$Va
     )
 }
 
-function Get-OrcaTextSnippets($Element, [int]$Limit = 6, [int]$MaxDepth = 3) {
+function Get-WhaleTextSnippets($Element, [int]$Limit = 6, [int]$MaxDepth = 3) {
     $values = New-Object System.Collections.Generic.List[string]
     $seen = New-Object System.Collections.Generic.HashSet[string]
 
-    function Visit-OrcaText($Node, [int]$Depth) {
+    function Visit-WhaleText($Node, [int]$Depth) {
         if ($values.Count -ge $Limit -or $Depth -gt $MaxDepth) { return }
         $role = try { [string]$Node.Current.LocalizedControlType } catch { "" }
         if ($role -match "text|link|label") {
-            foreach ($raw in @((Get-OrcaProperty $Node "Name"), (Get-OrcaValueText $Node))) {
+            foreach ($raw in @((Get-WhaleProperty $Node "Name"), (Get-WhaleValueText $Node))) {
                 $value = (($raw -replace "\s+", " ").Trim())
                 if (-not [string]::IsNullOrWhiteSpace($value) -and $seen.Add($value)) {
                     if ($value.Length -gt 80) { $value = $value.Substring(0, 80) + "..." }
@@ -1497,83 +1497,83 @@ function Get-OrcaTextSnippets($Element, [int]$Limit = 6, [int]$MaxDepth = 3) {
         try {
             $children = $Node.FindAll([Windows.Automation.TreeScope]::Children, [Windows.Automation.Condition]::TrueCondition)
             for ($i = 0; $i -lt $children.Count; $i++) {
-                Visit-OrcaText $children.Item($i) ($Depth + 1)
+                Visit-WhaleText $children.Item($i) ($Depth + 1)
                 if ($values.Count -ge $Limit) { return }
             }
         } catch {}
     }
 
-    Visit-OrcaText $Element 0
+    Visit-WhaleText $Element 0
     @($values.ToArray())
 }
 
-function Test-OrcaPlainTextSubtree($Element, [int]$MaxDepth = 4) {
-    $script:sawOrcaText = $false
+function Test-WhalePlainTextSubtree($Element, [int]$MaxDepth = 4) {
+    $script:sawWhaleText = $false
     $allowed = @("pane", "group", "custom", "unknown", "text", "link", "image")
 
-    function Visit-OrcaPlainText($Node, [int]$Depth) {
+    function Visit-WhalePlainText($Node, [int]$Depth) {
         if ($Depth -gt $MaxDepth) { return $false }
         $role = try { [string]$Node.Current.LocalizedControlType } catch { "" }
         $roleKey = $role.ToLowerInvariant()
         if ($allowed -notcontains $roleKey) { return $false }
-        if ($roleKey -match "text|link") { $script:sawOrcaText = $true }
-        if (@(Get-OrcaMeaningfulActions @(Get-OrcaActions $Node)).Count -gt 0) { return $false }
+        if ($roleKey -match "text|link") { $script:sawWhaleText = $true }
+        if (@(Get-WhaleMeaningfulActions @(Get-WhaleActions $Node)).Count -gt 0) { return $false }
         try {
             $children = $Node.FindAll([Windows.Automation.TreeScope]::Children, [Windows.Automation.Condition]::TrueCondition)
             for ($i = 0; $i -lt $children.Count; $i++) {
-                if (-not (Visit-OrcaPlainText $children.Item($i) ($Depth + 1))) { return $false }
+                if (-not (Visit-WhalePlainText $children.Item($i) ($Depth + 1))) { return $false }
             }
         } catch {}
         return $true
     }
 
-    (Visit-OrcaPlainText $Element 0) -and $script:sawOrcaText
+    (Visit-WhalePlainText $Element 0) -and $script:sawWhaleText
 }
 
 # The managed UIA proxy can report BS_SPLITBUTTON and BS_DEFSPLITBUTTON as a pane without Invoke.
-function Test-OrcaNativeSplitButton([string]$ClassName, [IntPtr]$Handle) {
+function Test-WhaleNativeSplitButton([string]$ClassName, [IntPtr]$Handle) {
     $ClassName -eq "Button" -and $Handle -ne [IntPtr]::Zero -and
-        ([OrcaDesktopWin32]::GetWindowLong($Handle, -16) -band 0xF) -in @(0xC, 0xD)
+        ([WhaleDesktopWin32]::GetWindowLong($Handle, -16) -band 0xF) -in @(0xC, 0xD)
 }
 
-function New-OrcaElementRecord($Element, [int]$Index, $WindowFrame) {
+function New-WhaleElementRecord($Element, [int]$Index, $WindowFrame) {
     $controlType = try { [string]$Element.Current.ControlType.ProgrammaticName } catch { "" }
     $nativeWindowHandle = try { [int64]$Element.Current.NativeWindowHandle } catch { 0 }
-    $className = Get-OrcaProperty $Element "ClassName"
+    $className = Get-WhaleProperty $Element "ClassName"
     $patterns = @($Element.GetSupportedPatterns())
-    if (Test-OrcaNativeSplitButton $className ([IntPtr]$nativeWindowHandle)) {
+    if (Test-WhaleNativeSplitButton $className ([IntPtr]$nativeWindowHandle)) {
         $controlType = "ControlType.SplitButton"
     }
-    $value = Get-OrcaValueText $Element
+    $value = Get-WhaleValueText $Element
     if ([string]::IsNullOrEmpty($value) -and $patterns -contains [Windows.Automation.RangeValuePattern]::Pattern) {
-        $value = Get-OrcaRangeValueText $Element
+        $value = Get-WhaleRangeValueText $Element
     }
-    if ([string]::IsNullOrEmpty($value) -and $nativeWindowHandle -ne 0 -and (Test-OrcaEditClass $className)) {
-        $value = Get-OrcaEditValueText ([IntPtr]$nativeWindowHandle)
+    if ([string]::IsNullOrEmpty($value) -and $nativeWindowHandle -ne 0 -and (Test-WhaleEditClass $className)) {
+        $value = Get-WhaleEditValueText ([IntPtr]$nativeWindowHandle)
     }
     [pscustomobject]@{
         index = $Index
-        runtimeId = @(Get-OrcaRuntimeId $Element)
-        automationId = Get-OrcaProperty $Element "AutomationId"
-        name = Get-OrcaProperty $Element "Name"
+        runtimeId = @(Get-WhaleRuntimeId $Element)
+        automationId = Get-WhaleProperty $Element "AutomationId"
+        name = Get-WhaleProperty $Element "Name"
         controlType = $controlType
-        localizedControlType = if ($controlType -eq "ControlType.SplitButton") { "button" } else { Get-OrcaProperty $Element "LocalizedControlType" }
+        localizedControlType = if ($controlType -eq "ControlType.SplitButton") { "button" } else { Get-WhaleProperty $Element "LocalizedControlType" }
         className = $className
         value = $value
-        toggleState = if ($patterns -contains [Windows.Automation.TogglePattern]::Pattern) { Get-OrcaToggleState $Element } else { "" }
-        isSelected = Test-OrcaElementSelected $Element
-        isDisabled = Test-OrcaElementDisabled $Element
+        toggleState = if ($patterns -contains [Windows.Automation.TogglePattern]::Pattern) { Get-WhaleToggleState $Element } else { "" }
+        isSelected = Test-WhaleElementSelected $Element
+        isDisabled = Test-WhaleElementDisabled $Element
         nativeWindowHandle = $nativeWindowHandle
-        frame = Get-OrcaElementFrame $Element $WindowFrame
-        actions = @(Get-OrcaActions $Element $patterns)
+        frame = Get-WhaleElementFrame $Element $WindowFrame
+        actions = @(Get-WhaleActions $Element $patterns)
     }
 }
 
-function Test-OrcaElementDisabled($Element) {
+function Test-WhaleElementDisabled($Element) {
     try { return -not [bool]$Element.Current.IsEnabled } catch { return $false }
 }
 
-function Test-OrcaElementSelected($Element) {
+function Test-WhaleElementSelected($Element) {
     try {
         $pattern = $Element.GetCurrentPattern([Windows.Automation.SelectionItemPattern]::Pattern)
         return [bool]$pattern.Current.IsSelected
@@ -1582,7 +1582,7 @@ function Test-OrcaElementSelected($Element) {
     }
 }
 
-function Render-OrcaTree($RootElement, $WindowFrame, [bool]$CompactBrowserTabs = $false) {
+function Render-WhaleTree($RootElement, $WindowFrame, [bool]$CompactBrowserTabs = $false) {
     $records = New-Object System.Collections.Generic.List[object]
     $lines = New-Object System.Collections.Generic.List[string]
     $seen = New-Object System.Collections.Generic.HashSet[string]
@@ -1595,7 +1595,7 @@ function Render-OrcaTree($RootElement, $WindowFrame, [bool]$CompactBrowserTabs =
     # Tab compaction shrinks records mid-walk, so $records.Count would reuse retained indexes.
     $nextIndex = [ref]0
 
-    function Visit-OrcaChildren($Children, [int]$Depth) {
+    function Visit-WhaleChildren($Children, [int]$Depth) {
         for ($i = 0; $i -lt $Children.Count; $i++) {
             if ($records.Count -ge $MaxNodes -or $Depth -gt $MaxDepth) {
                 $truncation.truncated = $true
@@ -1604,32 +1604,32 @@ function Render-OrcaTree($RootElement, $WindowFrame, [bool]$CompactBrowserTabs =
                 $lines.Add(("`t" * $Depth) + "... $($Children.Count - $i) more not shown (snapshot limit)")
                 return
             }
-            Visit-OrcaNode $Children.Item($i) $Depth
+            Visit-WhaleNode $Children.Item($i) $Depth
         }
     }
 
-    function Visit-OrcaNode($Node, [int]$Depth) {
+    function Visit-WhaleNode($Node, [int]$Depth) {
         $identity = try { (@($Node.GetRuntimeId()) -join ".") } catch { [Guid]::NewGuid().ToString() }
         if (-not $seen.Add($identity)) { return }
 
-        $record = New-OrcaElementRecord $Node $nextIndex.Value $WindowFrame
+        $record = New-WhaleElementRecord $Node $nextIndex.Value $WindowFrame
         $children = @()
         try {
             $children = @($Node.FindAll([Windows.Automation.TreeScope]::Children, [Windows.Automation.Condition]::TrueCondition))
         } catch {}
-        $meaningfulActions = @(Get-OrcaMeaningfulActions $record.actions)
+        $meaningfulActions = @(Get-WhaleMeaningfulActions $record.actions)
         $title = if ([string]::IsNullOrWhiteSpace($record.name)) { $record.automationId } else { $record.name }
         $role = if ([string]::IsNullOrWhiteSpace($record.localizedControlType)) { $record.controlType } else { $record.localizedControlType }
         $roleKey = $role.ToLowerInvariant()
         $genericSummary = $null
         if (($roleKey -in @("pane", "group", "custom", "unknown")) -and [string]::IsNullOrWhiteSpace($title) -and [string]::IsNullOrWhiteSpace($record.value)) {
-            $snippets = @(Get-OrcaTextSnippets $Node 8 4)
-            if ($snippets.Count -ge 2 -and (Test-OrcaPlainTextSubtree $Node)) {
+            $snippets = @(Get-WhaleTextSnippets $Node 8 4)
+            if ($snippets.Count -ge 2 -and (Test-WhalePlainTextSubtree $Node)) {
                 $genericSummary = ($snippets -join " ")
             }
         }
         if (($roleKey -in @("pane", "group", "custom", "unknown")) -and [string]::IsNullOrWhiteSpace($title) -and [string]::IsNullOrWhiteSpace($record.value) -and $meaningfulActions.Count -eq 0 -and $null -eq $genericSummary -and $children.Count -le 1) {
-            Visit-OrcaChildren $children $Depth
+            Visit-WhaleChildren $children $Depth
             return
         }
 
@@ -1637,18 +1637,18 @@ function Render-OrcaTree($RootElement, $WindowFrame, [bool]$CompactBrowserTabs =
         $nextIndex.Value++
 
         $traits = if ($record.isDisabled) { " (disabled)" } else { "" }
-        $line = "$($record.index) $role$traits $(Format-OrcaSnapshotText $title)".TrimEnd()
-        $line += Format-OrcaValueSegment $roleKey $title $record.value
+        $line = "$($record.index) $role$traits $(Format-WhaleSnapshotText $title)".TrimEnd()
+        $line += Format-WhaleValueSegment $roleKey $title $record.value
         # Why: a check box or switch publishes its state only through TogglePattern; without it the line read the same on and off (#67862).
         if (-not [string]::IsNullOrEmpty($record.toggleState) -and [string]::IsNullOrWhiteSpace($record.value)) {
             $line += ", Value: $($record.toggleState)"
         }
         if (-not [string]::IsNullOrWhiteSpace($genericSummary) -and $genericSummary -ne $title) {
-            $line += ", Text: " + (Format-OrcaSnapshotText $genericSummary)
+            $line += ", Text: " + (Format-WhaleSnapshotText $genericSummary)
         } elseif ($roleKey -in @("row", "data item", "list item")) {
-            $rowSummary = @((Get-OrcaTextSnippets $Node 6 3)) -join " "
+            $rowSummary = @((Get-WhaleTextSnippets $Node 6 3)) -join " "
             if (-not [string]::IsNullOrWhiteSpace($rowSummary) -and $rowSummary -ne $title) {
-                $line += ", Text: " + (Format-OrcaSnapshotText $rowSummary)
+                $line += ", Text: " + (Format-WhaleSnapshotText $rowSummary)
             }
         }
         if ($record.controlType -eq "ControlType.SplitButton" -and $record.actions -contains "Invoke") {
@@ -1659,22 +1659,22 @@ function Render-OrcaTree($RootElement, $WindowFrame, [bool]$CompactBrowserTabs =
         }
         $lines.Add(("`t" * $Depth) + $line)
 
-        if (-not [string]::IsNullOrWhiteSpace($genericSummary) -or (Test-OrcaSuppressChildren $roleKey $title $record.value $genericSummary)) { return }
+        if (-not [string]::IsNullOrWhiteSpace($genericSummary) -or (Test-WhaleSuppressChildren $roleKey $title $record.value $genericSummary)) { return }
         $childLineStart = $lines.Count
-        Visit-OrcaChildren $children ($Depth + 1)
+        Visit-WhaleChildren $children ($Depth + 1)
         if ($CompactBrowserTabs) {
-            Compress-OrcaRenderedBrowserTabs $records $lines $childLineStart ($Depth + 1)
+            Compress-WhaleRenderedBrowserTabs $records $lines $childLineStart ($Depth + 1)
         }
     }
 
-    Visit-OrcaNode $RootElement 0
+    Visit-WhaleNode $RootElement 0
     [pscustomobject]@{ elements = @($records.ToArray()); lines = @($lines.ToArray()); truncation = $truncation }
 }
 
-function Compress-OrcaRenderedBrowserTabs($Records, $Lines, [int]$StartLine, [int]$Depth) {
+function Compress-WhaleRenderedBrowserTabs($Records, $Lines, [int]$StartLine, [int]$Depth) {
     $tabLineIndexes = New-Object System.Collections.Generic.List[int]
     for ($lineIndex = $StartLine; $lineIndex -lt $Lines.Count; $lineIndex++) {
-        if (Test-OrcaDirectRenderedBrowserTabLine ([string]$Lines[$lineIndex]) $Depth) {
+        if (Test-whaledirectRenderedBrowserTabLine ([string]$Lines[$lineIndex]) $Depth) {
             $tabLineIndexes.Add($lineIndex)
         }
     }
@@ -1686,7 +1686,7 @@ function Compress-OrcaRenderedBrowserTabs($Records, $Lines, [int]$StartLine, [in
     }
     $activeLineIndexes = New-Object System.Collections.Generic.HashSet[int]
     foreach ($lineIndex in $tabLineIndexes) {
-        if (Test-OrcaActiveRenderedBrowserTabLine ([string]$Lines[$lineIndex]) $Depth $recordsByIndex) {
+        if (Test-WhaleActiveRenderedBrowserTabLine ([string]$Lines[$lineIndex]) $Depth $recordsByIndex) {
             [void]$activeLineIndexes.Add($lineIndex)
         }
     }
@@ -1698,7 +1698,7 @@ function Compress-OrcaRenderedBrowserTabs($Records, $Lines, [int]$StartLine, [in
     for ($i = $tabLineIndexes.Count - 1; $i -ge 0; $i--) {
         $lineIndex = $tabLineIndexes[$i]
         if ($activeLineIndexes.Contains($lineIndex)) { continue }
-        $recordIndex = Get-OrcaRenderedElementIndex ([string]$Lines[$lineIndex]) $Depth
+        $recordIndex = Get-WhaleRenderedElementIndex ([string]$Lines[$lineIndex]) $Depth
         if ($null -ne $recordIndex) {
             [void]$omittedRecordIndexes.Add([int]$recordIndex)
         }
@@ -1714,7 +1714,7 @@ function Compress-OrcaRenderedBrowserTabs($Records, $Lines, [int]$StartLine, [in
     $Lines.Insert($insertionIndex, (("`t" * $Depth) + "... $omittedCount inactive browser tabs omitted"))
 }
 
-function Test-OrcaDirectRenderedBrowserTabLine([string]$Line, [int]$Depth) {
+function Test-whaledirectRenderedBrowserTabLine([string]$Line, [int]$Depth) {
     $indent = "`t" * $Depth
     if (-not $Line.StartsWith($indent)) { return $false }
     $text = $Line.Substring($indent.Length)
@@ -1722,21 +1722,21 @@ function Test-OrcaDirectRenderedBrowserTabLine([string]$Line, [int]$Depth) {
     $text -match "^\d+ (page tab|tab item|tab)($|[ \(,])"
 }
 
-function Test-OrcaActiveRenderedBrowserTabLine([string]$Line, [int]$Depth, $RecordsByIndex) {
+function Test-WhaleActiveRenderedBrowserTabLine([string]$Line, [int]$Depth, $RecordsByIndex) {
     if ($Line.Contains("(selected")) { return $true }
-    $recordIndex = Get-OrcaRenderedElementIndex $Line $Depth
+    $recordIndex = Get-WhaleRenderedElementIndex $Line $Depth
     if ($null -eq $recordIndex -or -not $RecordsByIndex.ContainsKey([int]$recordIndex)) { return $false }
     $record = $RecordsByIndex[[int]$recordIndex]
-    [bool]$record.isSelected -or (Format-OrcaSnapshotText $record.value) -eq "1"
+    [bool]$record.isSelected -or (Format-WhaleSnapshotText $record.value) -eq "1"
 }
 
-function Get-OrcaRenderedElementIndex([string]$Line, [int]$Depth) {
+function Get-WhaleRenderedElementIndex([string]$Line, [int]$Depth) {
     $text = $Line.Substring(("`t" * $Depth).Length)
     if ($text -match "^(\d+)") { return [int]$Matches[1] }
     $null
 }
 
-function ConvertTo-OrcaImageBytes([System.Drawing.Image]$Image, [string]$Format) {
+function ConvertTo-WhaleImageBytes([System.Drawing.Image]$Image, [string]$Format) {
     $stream = $null
     $parameters = $null
     try {
@@ -1759,7 +1759,7 @@ function ConvertTo-OrcaImageBytes([System.Drawing.Image]$Image, [string]$Format)
 }
 
 # The size and format the caller asked for; a value the RPC layer would refuse is ignored.
-function Get-OrcaScreenshotRequest($Operation) {
+function Get-WhaleScreenshotRequest($Operation) {
     $request = [pscustomobject]@{ format = "png"; maxScale = $null; maxEdge = $null }
     if ($Operation.screenshotFormat -eq "jpeg") { $request.format = "jpeg" }
     foreach ($pair in @(@("screenshotScale", "maxScale"), @("screenshotMaxEdge", "maxEdge"))) {
@@ -1771,7 +1771,7 @@ function Get-OrcaScreenshotRequest($Operation) {
     $request
 }
 
-function New-OrcaScreenshotPayload([byte[]]$Bytes, [string]$Format, [int]$Width, [int]$Height, [double]$Scale) {
+function New-WhaleScreenshotPayload([byte[]]$Bytes, [string]$Format, [int]$Width, [int]$Height, [double]$Scale) {
     [pscustomobject]@{
         base64 = [Convert]::ToBase64String($Bytes)
         format = $Format
@@ -1781,7 +1781,7 @@ function New-OrcaScreenshotPayload([byte[]]$Bytes, [string]$Format, [int]$Width,
     }
 }
 
-function Resize-OrcaBitmap([System.Drawing.Bitmap]$Source, [int]$Width, [int]$Height) {
+function Resize-WhaleBitmap([System.Drawing.Bitmap]$Source, [int]$Width, [int]$Height) {
     $resized = $null
     $graphics = $null
     try {
@@ -1798,7 +1798,7 @@ function Resize-OrcaBitmap([System.Drawing.Bitmap]$Source, [int]$Width, [int]$He
     }
 }
 
-function Get-OrcaBoundedScreenshotPayload([System.Drawing.Bitmap]$Bitmap, $Request) {
+function Get-WhaleBoundedScreenshotPayload([System.Drawing.Bitmap]$Bitmap, $Request) {
     $originalWidth = [int][Math]::Max(1, $Bitmap.Width)
     $originalHeight = [int][Math]::Max(1, $Bitmap.Height)
     $longEdge = [double][Math]::Max($originalWidth, $originalHeight)
@@ -1829,12 +1829,12 @@ function Get-OrcaBoundedScreenshotPayload([System.Drawing.Bitmap]$Bitmap, $Reque
         try {
             $image = $Bitmap
             if ($width -ne $originalWidth -or $height -ne $originalHeight) {
-                $resized = Resize-OrcaBitmap $Bitmap $width $height
+                $resized = Resize-WhaleBitmap $Bitmap $width $height
                 $image = $resized
             }
-            $candidateBytes = ConvertTo-OrcaImageBytes $image $Request.format
+            $candidateBytes = ConvertTo-WhaleImageBytes $image $Request.format
             if ($candidateBytes.Length -le $MaxScreenshotPngBytes) {
-                return New-OrcaScreenshotPayload $candidateBytes $Request.format $width $height ($width / [double]$originalWidth)
+                return New-WhaleScreenshotPayload $candidateBytes $Request.format $width $height ($width / [double]$originalWidth)
             }
         } finally {
             if ($null -ne $resized) { $resized.Dispose() }
@@ -1849,19 +1849,19 @@ function Get-OrcaBoundedScreenshotPayload([System.Drawing.Bitmap]$Bitmap, $Reque
     }
 }
 
-function Get-OrcaScreenshot($ScreenshotRequest, $WindowFrame, [IntPtr]$WindowHandle) {
+function Get-WhaleScreenshot($ScreenshotRequest, $WindowFrame, [IntPtr]$WindowHandle) {
     if ($null -eq $ScreenshotRequest -or $null -eq $WindowFrame) { return $null }
     $bitmap = $null
     try {
         $width = [int][Math]::Max(1, [Math]::Round($WindowFrame.width))
         $height = [int][Math]::Max(1, [Math]::Round($WindowFrame.height))
-        $bitmap = [OrcaDesktopWin32]::CaptureWindow($WindowHandle, $width, $height, $WindowResponseTimeoutMilliseconds)
+        $bitmap = [WhaleDesktopWin32]::CaptureWindow($WindowHandle, $width, $height, $WindowResponseTimeoutMilliseconds)
         if ($null -eq $bitmap) {
             # Screen copy shows whatever is on top, so it is only the fallback for windows that render blank.
-            $bitmap = [OrcaDesktopWin32]::CaptureScreenRegion([int][Math]::Round($WindowFrame.x), [int][Math]::Round($WindowFrame.y), $width, $height)
+            $bitmap = [WhaleDesktopWin32]::CaptureScreenRegion([int][Math]::Round($WindowFrame.x), [int][Math]::Round($WindowFrame.y), $width, $height)
         }
         if ($null -eq $bitmap) { return $null }
-        Get-OrcaBoundedScreenshotPayload $bitmap $ScreenshotRequest
+        Get-WhaleBoundedScreenshotPayload $bitmap $ScreenshotRequest
     } catch {
         $null
     } finally {
@@ -1869,28 +1869,28 @@ function Get-OrcaScreenshot($ScreenshotRequest, $WindowFrame, [IntPtr]$WindowHan
     }
 }
 
-function New-OrcaSnapshot([string]$Query, $ScreenshotRequest, $WindowId = $null, $WindowIndex = $null, [bool]$RestoreWindow = $false, $TreeRoot = $null) {
-    $process = Find-OrcaProcess $Query
-    $handle = Resolve-OrcaTargetWindow $process $WindowId $WindowIndex
+function New-WhaleSnapshot([string]$Query, $ScreenshotRequest, $WindowId = $null, $WindowIndex = $null, [bool]$RestoreWindow = $false, $TreeRoot = $null) {
+    $process = Find-WhaleProcess $Query
+    $handle = Resolve-WhaleTargetWindow $process $WindowId $WindowIndex
     # Root first: its hang probe must run before ShowWindow, which blocks on a hung window.
-    $root = Get-OrcaRootElement $process $handle
+    $root = Get-WhaleRootElement $process $handle
     # Why: observation works behind other windows, so a refused raise still returns the snapshot.
-    if ($RestoreWindow) { [void](Restore-OrcaWindow $handle $root) }
-    $windowFrame = Get-OrcaWindowFrame $handle $root
+    if ($RestoreWindow) { [void](Restore-WhaleWindow $handle $root) }
+    $windowFrame = Get-WhaleWindowFrame $handle $root
     $walkRoot = $root
     if ($null -ne $TreeRoot) {
-        $walkRoot = Find-OrcaElement $root $TreeRoot
+        $walkRoot = Find-WhaleElement $root $TreeRoot
         if ($null -eq $walkRoot) {
             throw "stale element: element $($TreeRoot.index) is gone; run get-app-state again and use a fresh element index"
         }
     }
-    $tree = Render-OrcaTree $walkRoot $windowFrame (Test-OrcaBrowserProcess $process)
-    $screenshot = Get-OrcaScreenshot $ScreenshotRequest $windowFrame $handle
+    $tree = Render-WhaleTree $walkRoot $windowFrame (Test-WhaleBrowserProcess $process)
+    $screenshot = Get-WhaleScreenshot $ScreenshotRequest $windowFrame $handle
 
     [pscustomobject]@{
         snapshotId = [guid]::NewGuid().ToString()
-        app = New-OrcaAppRecord $process
-        windowTitle = [OrcaDesktopWin32]::GetWindowTitle($handle)
+        app = New-WhaleAppRecord $process
+        windowTitle = [WhaleDesktopWin32]::GetWindowTitle($handle)
         windowId = [int64]$handle
         windowBounds = $windowFrame
         screenshotBase64 = if ($null -ne $screenshot) { $screenshot.base64 } else { $null }
@@ -1909,17 +1909,17 @@ function New-OrcaSnapshot([string]$Query, $ScreenshotRequest, $WindowId = $null,
     }
 }
 
-function Get-OrcaAppList {
-    @(Get-OrcaWindowProcesses | ForEach-Object {
-        New-OrcaAppRecord $_
+function Get-WhaleAppList {
+    @(Get-WhaleWindowProcesses | ForEach-Object {
+        New-WhaleAppRecord $_
     })
 }
 
-function Get-OrcaWindowList([string]$Query) {
-    $process = Find-OrcaProcess $Query
-    $handle = Resolve-OrcaTargetWindow $process $null $null
-    $root = Get-OrcaRootElement $process $handle
-    $windowFrame = Get-OrcaWindowFrame $handle $root
+function Get-WhaleWindowList([string]$Query) {
+    $process = Find-WhaleProcess $Query
+    $handle = Resolve-WhaleTargetWindow $process $null $null
+    $root = Get-WhaleRootElement $process $handle
+    $windowFrame = Get-WhaleWindowFrame $handle $root
     $x = $null
     $y = $null
     $width = 0
@@ -1930,14 +1930,14 @@ function Get-OrcaWindowList([string]$Query) {
         $width = [int][Math]::Max(0, [Math]::Round($windowFrame.width))
         $height = [int][Math]::Max(0, [Math]::Round($windowFrame.height))
     }
-    $app = New-OrcaAppRecord $process
+    $app = New-WhaleAppRecord $process
     [pscustomobject]@{
         app = $app
         windows = @([pscustomobject]@{
             index = 0
             app = $app
             id = [int64]$handle
-            title = [OrcaDesktopWin32]::GetWindowTitle($handle)
+            title = [WhaleDesktopWin32]::GetWindowTitle($handle)
             x = $x
             y = $y
             width = $width
@@ -1950,7 +1950,7 @@ function Get-OrcaWindowList([string]$Query) {
     }
 }
 
-function Resolve-OrcaLaunchExecutable([string]$Query) {
+function Resolve-WhaleLaunchExecutable([string]$Query) {
     $needle = $Query.Trim()
     if ([System.IO.Path]::IsPathRooted($needle)) {
         if (Test-Path -LiteralPath $needle -PathType Leaf) { return $needle }
@@ -1969,14 +1969,14 @@ function Resolve-OrcaLaunchExecutable([string]$Query) {
     throw "appNotFound(`"$Query`")"
 }
 
-function Wait-OrcaLaunchedWindow([int]$ProcessId, [string]$ProcessName, [DateTime]$StartedAt, [int]$TimeoutMilliseconds) {
+function Wait-WhaleLaunchedWindow([int]$ProcessId, [string]$ProcessName, [DateTime]$StartedAt, [int]$TimeoutMilliseconds) {
     $deadline = [DateTime]::UtcNow.AddMilliseconds($TimeoutMilliseconds)
     while ([DateTime]::UtcNow -lt $deadline) {
         $process = Get-Process -Id $ProcessId -ErrorAction SilentlyContinue
         if ($null -ne $process -and $process.MainWindowHandle -ne 0) { return $process }
         if ($null -eq $process) {
             # Why: stubs such as Windows 11's notepad.exe start the real app under the same name and exit.
-            $handoff = Get-OrcaWindowProcesses | Where-Object {
+            $handoff = Get-WhaleWindowProcesses | Where-Object {
                 $_.ProcessName -ieq $ProcessName -and $_.StartTime -ge $StartedAt
             } | Select-Object -First 1
             if ($null -ne $handoff) { return $handoff }
@@ -1986,72 +1986,72 @@ function Wait-OrcaLaunchedWindow([int]$ProcessId, [string]$ProcessName, [DateTim
     Get-Process -Id $ProcessId -ErrorAction SilentlyContinue
 }
 
-function New-OrcaLaunchResult($Process, [bool]$Launched) {
+function New-WhaleLaunchResult($Process, [bool]$Launched) {
     $owner = [uint32]0
-    [void][OrcaDesktopWin32]::GetWindowThreadProcessId([OrcaDesktopWin32]::GetForegroundWindow(), [ref]$owner)
+    [void][WhaleDesktopWin32]::GetWindowThreadProcessId([WhaleDesktopWin32]::GetForegroundWindow(), [ref]$owner)
     # Why: measured, not taken from the request; an app may raise itself however it was started.
     $delivery = if ($owner -eq $Process.Id) { "foreground" } else { "background" }
-    [pscustomobject]@{ ok = $true; app = New-OrcaAppRecord $Process; launched = $Launched; delivery = $delivery }
+    [pscustomobject]@{ ok = $true; app = New-WhaleAppRecord $Process; launched = $Launched; delivery = $delivery }
 }
 
-function Find-OrcaRunningLaunchTarget([string]$ProcessName, [string]$ExecutablePath = "") {
+function Find-WhaleRunningLaunchTarget([string]$ProcessName, [string]$ExecutablePath = "") {
     # Why: starting a running app again usually opens a second window over the user's work; tray-only apps count too.
     $session = [System.Diagnostics.Process]::GetCurrentProcess().SessionId
     $running = @(Get-Process -Name ([WildcardPattern]::Escape($ProcessName)) -ErrorAction SilentlyContinue | Where-Object {
         # A resolved executable must be that file, not another copy with the same name.
         $_.SessionId -eq $session -and ([string]::IsNullOrEmpty($ExecutablePath) -or [string]$_.Path -ieq $ExecutablePath)
     }) | Sort-Object { $_.MainWindowHandle -eq 0 } | Select-Object -First 1
-    if ($null -ne $running) { Assert-OrcaProcessAllowed $running }
+    if ($null -ne $running) { Assert-WhaleProcessAllowed $running }
     $running
 }
 
-function Invoke-OrcaLaunchApp($Operation) {
+function Invoke-WhaleLaunchApp($Operation) {
     $query = ([string]$Operation.app).Trim()
     if ([string]::IsNullOrWhiteSpace($query)) { throw 'appNotFound("")' }
     # A bare name means any running copy; a path means that file, checked once it resolves.
     if (-not [System.IO.Path]::IsPathRooted($query)) {
         $queryName = if ($query.EndsWith(".exe", [System.StringComparison]::OrdinalIgnoreCase)) { $query.Substring(0, $query.Length - 4) } else { $query }
-        $running = Find-OrcaRunningLaunchTarget $queryName
-        if ($null -ne $running) { return New-OrcaLaunchResult $running $false }
+        $running = Find-WhaleRunningLaunchTarget $queryName
+        if ($null -ne $running) { return New-WhaleLaunchResult $running $false }
     }
 
-    $executable = [System.IO.Path]::GetFullPath((Resolve-OrcaLaunchExecutable $query))
+    $executable = [System.IO.Path]::GetFullPath((Resolve-WhaleLaunchExecutable $query))
     # Why: an App Paths alias can name a differently named executable.
-    $running = Find-OrcaRunningLaunchTarget ([System.IO.Path]::GetFileNameWithoutExtension($executable)) $executable
-    if ($null -ne $running) { return New-OrcaLaunchResult $running $false }
+    $running = Find-WhaleRunningLaunchTarget ([System.IO.Path]::GetFileNameWithoutExtension($executable)) $executable
+    if ($null -ne $running) { return New-WhaleLaunchResult $running $false }
     $name = [System.IO.Path]::GetFileNameWithoutExtension($executable).ToLowerInvariant().Replace(" ", "")
     foreach ($fragment in $BlockedAppFragments) {
         if ($name.Contains($fragment.Replace(" ", ""))) { throw "appBlocked(`"$name`")" }
     }
     $activate = [bool]$Operation.activate
-    # Why: Orca runs this script with ELECTRON_RUN_AS_NODE=1, which would start an Electron app as bare Node.
+    # Why: Whale runs this script with ELECTRON_RUN_AS_NODE=1, which would start an Electron app as bare Node.
     Remove-Item Env:ELECTRON_RUN_AS_NODE -ErrorAction SilentlyContinue
     $startedAt = (Get-Date).AddSeconds(-1)
     try {
         $processId = if ($activate) {
             (Start-Process -FilePath $executable -PassThru).Id
         } else {
-            [OrcaDesktopWin32]::LaunchWithoutForeground($executable, [System.IO.Path]::GetDirectoryName($executable))
+            [WhaleDesktopWin32]::LaunchWithoutForeground($executable, [System.IO.Path]::GetDirectoryName($executable))
         }
     } catch {
         throw "app_launch_failed: could not launch '$query': $($_.Exception.Message)"
     }
-    $process = Wait-OrcaLaunchedWindow $processId ([System.IO.Path]::GetFileNameWithoutExtension($executable)) $startedAt 10000
+    $process = Wait-WhaleLaunchedWindow $processId ([System.IO.Path]::GetFileNameWithoutExtension($executable)) $startedAt 10000
     if ($null -eq $process) {
         throw "app_launch_failed: the process started for '$query' exited; if it handed off to another process, find that one with list-apps"
     }
-    $result = New-OrcaLaunchResult $process $true
+    $result = New-WhaleLaunchResult $process $true
     # Why: an app that still took the foreground keeps the keyboard; burying it would hide where typing goes.
     if (-not $activate -and $result.delivery -eq "background" -and $process.MainWindowHandle -ne 0) {
-        [void][OrcaDesktopWin32]::SendWindowToBack([IntPtr]$process.MainWindowHandle)
+        [void][WhaleDesktopWin32]::SendWindowToBack([IntPtr]$process.MainWindowHandle)
     }
     $result
 }
 
-function Get-OrcaHandshake {
+function Get-WhaleHandshake {
     [pscustomobject]@{
         platform = "win32"
-        provider = "orca-computer-use-windows"
+        provider = "whale-computer-use-windows"
         providerVersion = "1.0.0"
         protocolVersion = 1
         supports = [pscustomobject]@{
@@ -2077,7 +2077,7 @@ function Get-OrcaHandshake {
     }
 }
 
-function Test-OrcaSameRuntimeId($Left, $Right) {
+function Test-WhaleSameRuntimeId($Left, $Right) {
     if ($null -eq $Left -or $null -eq $Right -or $Left.Count -ne $Right.Count) { return $false }
     for ($i = 0; $i -lt $Left.Count; $i++) {
         if ([int]$Left[$i] -ne [int]$Right[$i]) { return $false }
@@ -2085,7 +2085,7 @@ function Test-OrcaSameRuntimeId($Left, $Right) {
     $true
 }
 
-function Find-OrcaElement($RootElement, $Record) {
+function Find-WhaleElement($RootElement, $Record) {
     if ($null -eq $Record) { return $null }
     if ($Record.index -eq 0) { return $RootElement }
 
@@ -2093,7 +2093,7 @@ function Find-OrcaElement($RootElement, $Record) {
         $descendants = $RootElement.FindAll([Windows.Automation.TreeScope]::Descendants, [Windows.Automation.Condition]::TrueCondition)
         for ($i = 0; $i -lt $descendants.Count; $i++) {
             $candidate = $descendants.Item($i)
-            if (Test-OrcaSameRuntimeId @($candidate.GetRuntimeId()) @($Record.runtimeId)) {
+            if (Test-WhaleSameRuntimeId @($candidate.GetRuntimeId()) @($Record.runtimeId)) {
                 return $candidate
             }
         }
@@ -2103,25 +2103,25 @@ function Find-OrcaElement($RootElement, $Record) {
 
 # Why: UI Automation's Invoke and Toggle focus a WinForms button first, which activates its background window;
 # BM_CLICK runs the button's own click (and check box or radio state) with no focus change.
-function Invoke-OrcaNativeButtonClick($Element, $Process) {
+function Invoke-WhaleNativeButtonClick($Element, $Process) {
     if ($null -eq $Process) { return $false }
     # Why: measured on WinForms, whose buttons click on BM_CLICK directly; a user32 button simulates the mouse and
     # sets focus, which can fail in an inactive dialog, so those keep the UI Automation pattern.
-    if ((Get-OrcaProperty $Element "ClassName") -notmatch "^WindowsForms\d+\.BUTTON\.") { return $false }
-    $button = Get-OrcaNativeControl $Element $Process "Button"
+    if ((Get-WhaleProperty $Element "ClassName") -notmatch "^WindowsForms\d+\.BUTTON\.") { return $false }
+    $button = Get-WhaleNativeControl $Element $Process "Button"
     if ($null -eq $button) { return $false }
     # Why: a group box shares the Button class but presses nothing; real buttons offer one of these patterns.
     $patterns = @(try { $Element.GetSupportedPatterns() } catch { @() })
     $pressable = @([Windows.Automation.InvokePattern]::Pattern, [Windows.Automation.TogglePattern]::Pattern, [Windows.Automation.SelectionItemPattern]::Pattern)
     if (@($patterns | Where-Object { $pressable -contains $_ }).Count -eq 0) { return $false }
     # A click that opens a modal dialog doesn't return until the dialog closes, so an unanswered BM_CLICK still counts as sent.
-    [void][OrcaDesktopWin32]::SendControlMessage($button, 0x00F5, [IntPtr]::Zero, [IntPtr]::Zero)
+    [void][WhaleDesktopWin32]::SendControlMessage($button, 0x00F5, [IntPtr]::Zero, [IntPtr]::Zero)
     $true
 }
 
 # False only when the element offers none of these patterns; a pattern that fails is an error, never a cue for a real click.
-function Invoke-OrcaPrimaryAction($Element, $Index, $Process, $Dialog) {
-    if ($null -eq $Dialog -and (Invoke-OrcaNativeButtonClick $Element $Process)) { return $true }
+function Invoke-WhalePrimaryAction($Element, $Index, $Process, $Dialog) {
+    if ($null -eq $Dialog -and (Invoke-WhaleNativeButtonClick $Element $Process)) { return $true }
     foreach ($pattern in @(
         [Windows.Automation.InvokePattern]::Pattern,
         [Windows.Automation.SelectionItemPattern]::Pattern,
@@ -2147,7 +2147,7 @@ function Invoke-OrcaPrimaryAction($Element, $Index, $Process, $Dialog) {
     $false
 }
 
-function Invoke-OrcaNamedAction($Element, [string]$Action) {
+function Invoke-WhaleNamedAction($Element, [string]$Action) {
     $wanted = ""
     # Why: accept the rendered name ("ScrollToVisible") and macOS's spaced form ("scroll to visible").
     if ($null -ne $Action) { $wanted = ($Action -replace "\s+", "").ToLowerInvariant() }
@@ -2191,29 +2191,29 @@ function Invoke-OrcaNamedAction($Element, [string]$Action) {
     }
 }
 
-function Test-OrcaRangeValueMatches([string]$Actual, [double]$Expected) {
+function Test-WhaleRangeValueMatches([string]$Actual, [double]$Expected) {
     # Why: allow float32 rounding (0.1 reads back 0.100000001), but cap it so a snapped neighbour never verifies at any size.
     $actualNumber = 0.0
     [double]::TryParse($Actual, [Globalization.NumberStyles]::Float, [Globalization.CultureInfo]::InvariantCulture, [ref]$actualNumber) -and
         [Math]::Abs($actualNumber - $Expected) -le [Math]::Min(1e-6 * [Math]::Max(1.0, [Math]::Abs($Expected)), 1e-3)
 }
 
-function Set-OrcaNativeComboValue($Element, $Process, [string]$Value) {
-    $combo = Get-OrcaNativeControl $Element $Process "ComboBox"
+function Set-WhaleNativeComboValue($Element, $Process, [string]$Value) {
+    $combo = Get-WhaleNativeControl $Element $Process "ComboBox"
     if ($null -eq $combo) { return $null }
     # Why: an owner-drawn combo without CBS_HASSTRINGS keeps item data, not names, so its items can't be found by name.
-    $style = [OrcaDesktopWin32]::GetWindowLong($combo, -16)
+    $style = [WhaleDesktopWin32]::GetWindowLong($combo, -16)
     if (($style -band 0x0030) -ne 0 -and ($style -band 0x0200) -eq 0) { return $null }
-    $count = [OrcaDesktopWin32]::SendControlMessage($combo, 0x0146, [IntPtr]::Zero, [IntPtr]::Zero)
+    $count = [WhaleDesktopWin32]::SendControlMessage($combo, 0x0146, [IntPtr]::Zero, [IntPtr]::Zero)
     if ($null -eq $count -or $count -le 0) { return $null }
     # Why: CB_FINDSTRINGEXACT ignores case and wraps, so walk its hits once and keep those whose text matches exactly.
     $exact = @()
-    $first = [OrcaDesktopWin32]::FindControlString($combo, 0x0158, -1, $Value)
+    $first = [WhaleDesktopWin32]::FindControlString($combo, 0x0158, -1, $Value)
     $hit = $first
     for ($step = 0; $null -ne $hit -and $hit -ge 0 -and $step -lt $count; $step++) {
-        $text = [OrcaDesktopWin32]::GetControlItemText($combo, 0x0149, 0x0148, [int]$hit)
+        $text = [WhaleDesktopWin32]::GetControlItemText($combo, 0x0149, 0x0148, [int]$hit)
         if ($text -ceq $Value) { $exact += [int]$hit }
-        $hit = [OrcaDesktopWin32]::FindControlString($combo, 0x0158, [int]$hit, $Value)
+        $hit = [WhaleDesktopWin32]::FindControlString($combo, 0x0158, [int]$hit, $Value)
         # Why: a search or read the combo didn't answer could hide a second option with the same name.
         if ($null -eq $text -or $null -eq $hit) {
             throw "window_not_responding: the combo box did not answer its option search in time; nothing was selected"
@@ -2223,20 +2223,20 @@ function Set-OrcaNativeComboValue($Element, $Process, [string]$Value) {
     if ($exact.Count -eq 0) { return $null }
     if ($exact.Count -gt 1) { throw "element value is not settable by name: more than one option is named '$Value'" }
     # CB_SETCURSEL changes the selection without opening the list; CBN_SELCHANGE runs the app's own change handler.
-    Assert-OrcaWindowOwner $combo $Process
-    if ($null -eq [OrcaDesktopWin32]::SendControlMessage($combo, 0x014E, [IntPtr]$exact[0], [IntPtr]::Zero)) {
+    Assert-WhaleWindowOwner $combo $Process
+    if ($null -eq [WhaleDesktopWin32]::SendControlMessage($combo, 0x014E, [IntPtr]$exact[0], [IntPtr]::Zero)) {
         throw "window_not_responding: the combo box did not answer in time; the selection may still change, so run get-app-state before retrying"
     }
-    $parent = [OrcaDesktopWin32]::GetParent($combo)
+    $parent = [WhaleDesktopWin32]::GetParent($combo)
     if ($parent -ne [IntPtr]::Zero) {
-        Assert-OrcaWindowOwner $parent $Process
-        $command = [IntPtr]((1 -shl 16) -bor ([OrcaDesktopWin32]::GetDlgCtrlID($combo) -band 0xFFFF))
-        [void][OrcaDesktopWin32]::SendControlMessage($parent, 0x0111, $command, $combo)
+        Assert-WhaleWindowOwner $parent $Process
+        $command = [IntPtr]((1 -shl 16) -bor ([WhaleDesktopWin32]::GetDlgCtrlID($combo) -band 0xFFFF))
+        [void][WhaleDesktopWin32]::SendControlMessage($parent, 0x0111, $command, $combo)
     }
     # Why: the change handler ran inside the send above, so the selection now is the one the app kept.
-    $selected = [OrcaDesktopWin32]::SendControlMessage($combo, 0x0147, [IntPtr]::Zero, [IntPtr]::Zero)
+    $selected = [WhaleDesktopWin32]::SendControlMessage($combo, 0x0147, [IntPtr]::Zero, [IntPtr]::Zero)
     # Why: a handler that clears the selection leaves CB_ERR (-1), which contradicts the write rather than hiding it.
-    $actual = if ($null -eq $selected) { $null } elseif ($selected -lt 0) { "" } else { [OrcaDesktopWin32]::GetControlItemText($combo, 0x0149, 0x0148, [int]$selected) }
+    $actual = if ($null -eq $selected) { $null } elseif ($selected -lt 0) { "" } else { [WhaleDesktopWin32]::GetControlItemText($combo, 0x0149, 0x0148, [int]$selected) }
     $verification = if ($actual -ceq $Value) {
         [pscustomobject]@{ state = "verified"; property = "value" }
     } elseif ($null -eq $actual) {
@@ -2247,10 +2247,10 @@ function Set-OrcaNativeComboValue($Element, $Process, [string]$Value) {
     [pscustomobject]@{ verification = $verification }
 }
 
-function Set-OrcaNativeEditValue($Element, $Process, [int]$Index, [string]$Value) {
-    $edit = Get-OrcaNativeEdit $Element $Process
+function Set-WhaleNativeEditValue($Element, $Process, [int]$Index, [string]$Value) {
+    $edit = Get-WhaleNativeEdit $Element $Process
     if ($null -eq $edit) { return $null }
-    $action = Invoke-OrcaEditTextInsertion $edit $Index $Value -ReplaceAll
+    $action = Invoke-WhaleEditTextInsertion $edit $Index $Value -ReplaceAll
     $verification = if ($action.verification.state -eq "verified") {
         [pscustomobject]@{ state = "verified"; property = "value" }
     } elseif ($action.verification.reason -eq "text_mismatch") {
@@ -2261,16 +2261,16 @@ function Set-OrcaNativeEditValue($Element, $Process, [int]$Index, [string]$Value
     [pscustomobject]@{ verification = $verification }
 }
 
-function Set-OrcaElementValue($Element, $Process, [int]$Index, [string]$Value) {
+function Set-WhaleElementValue($Element, $Process, [int]$Index, [string]$Value) {
     if ($null -ne $Process) {
         # Why: these write native controls without focusing them; a disabled one is locked against the user, so it is refused.
-        $native = (Test-OrcaEditClass (Get-OrcaProperty $Element "ClassName")) -or (Test-OrcaNativeClass (Get-OrcaProperty $Element "ClassName") "ComboBox")
-        if ($native -and (Test-OrcaElementDisabled $Element)) {
+        $native = (Test-WhaleEditClass (Get-WhaleProperty $Element "ClassName")) -or (Test-WhaleNativeClass (Get-WhaleProperty $Element "ClassName") "ComboBox")
+        if ($native -and (Test-WhaleElementDisabled $Element)) {
             throw "element_not_enabled: element $Index is disabled, so no input was sent; do what enables it first, then run get-app-state and retry once its line no longer lists disabled"
         }
-        $combo = Set-OrcaNativeComboValue $Element $Process $Value
+        $combo = Set-WhaleNativeComboValue $Element $Process $Value
         if ($null -ne $combo) { return $combo }
-        $edit = Set-OrcaNativeEditValue $Element $Process $Index $Value
+        $edit = Set-WhaleNativeEditValue $Element $Process $Index $Value
         if ($null -ne $edit) { return $edit }
     }
     $pattern = $null
@@ -2285,11 +2285,11 @@ function Set-OrcaElementValue($Element, $Process, [int]$Index, [string]$Value) {
     if ($null -ne $Process -and $native -and $null -eq $pattern -and $Element.Current.ControlType -eq [Windows.Automation.ControlType]::ComboBox) {
         $condition = New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::ControlTypeProperty, [Windows.Automation.ControlType]::Edit)
         $child = $Element.FindFirst([Windows.Automation.TreeScope]::Children, $condition)
-        if ($null -ne $child -and -not (Test-OrcaElementDisabled $child)) {
-            return Set-OrcaNativeEditValue $child $Process $Index $Value
+        if ($null -ne $child -and -not (Test-WhaleElementDisabled $child)) {
+            return Set-WhaleNativeEditValue $child $Process $Index $Value
         }
     }
-    if (-not (Test-OrcaRangeValueWritable $Element)) { return $null }
+    if (-not (Test-WhaleRangeValueWritable $Element)) { return $null }
     $range = $Element.GetCurrentPattern([Windows.Automation.RangeValuePattern]::Pattern)
     $culture = [Globalization.CultureInfo]::InvariantCulture
     $number = 0.0
@@ -2305,8 +2305,8 @@ function Set-OrcaElementValue($Element, $Process, [int]$Index, [string]$Value) {
     # Why: Chromium applies the write asynchronously, so poll briefly like macOS's settled readback.
     $stopwatch = [Diagnostics.Stopwatch]::StartNew()
     while ($true) {
-        $actual = Get-OrcaRangeValueText $Element
-        $matched = Test-OrcaRangeValueMatches $actual $number
+        $actual = Get-WhaleRangeValueText $Element
+        $matched = Test-WhaleRangeValueMatches $actual $number
         if ($matched -or $stopwatch.ElapsedMilliseconds -ge 500) { break }
         Start-Sleep -Milliseconds 25
     }
@@ -2321,8 +2321,8 @@ function Set-OrcaElementValue($Element, $Process, [int]$Index, [string]$Value) {
     [pscustomobject]@{ verification = $verification }
 }
 
-function Get-OrcaScrollPattern($Element, $RootElement, [bool]$Vertical) {
-    $rootId = Get-OrcaRuntimeId $RootElement
+function Get-WhaleScrollPattern($Element, $RootElement, [bool]$Vertical) {
+    $rootId = Get-WhaleRuntimeId $RootElement
     $current = $Element
     # Why: an item's ScrollPattern lives on its list or viewport, the same container a wheel at its center would scroll.
     while ($null -ne $current) {
@@ -2331,17 +2331,17 @@ function Get-OrcaScrollPattern($Element, $RootElement, [bool]$Vertical) {
             $scrollable = if ($Vertical) { $pattern.Current.VerticallyScrollable } else { $pattern.Current.HorizontallyScrollable }
             if ($scrollable) { return $pattern }
         } catch {}
-        if (Test-OrcaSameRuntimeId (Get-OrcaRuntimeId $current) $rootId) { break }
+        if (Test-WhaleSameRuntimeId (Get-WhaleRuntimeId $current) $rootId) { break }
         $current = try { [Windows.Automation.TreeWalker]::RawViewWalker.GetParent($current) } catch { $null }
     }
     $null
 }
 
-function Test-OrcaElementWithin($Element, $RootElement) {
-    $rootId = Get-OrcaRuntimeId $RootElement
+function Test-WhaleElementWithin($Element, $RootElement) {
+    $rootId = Get-WhaleRuntimeId $RootElement
     $current = $Element
     for ($depth = 0; $null -ne $current -and $depth -le $MaxDepth; $depth++) {
-        if (Test-OrcaSameRuntimeId (Get-OrcaRuntimeId $current) $rootId) { return $true }
+        if (Test-WhaleSameRuntimeId (Get-WhaleRuntimeId $current) $rootId) { return $true }
         $current = try { [Windows.Automation.TreeWalker]::RawViewWalker.GetParent($current) } catch { $null }
     }
     $false
@@ -2349,10 +2349,10 @@ function Test-OrcaElementWithin($Element, $RootElement) {
 
 # The element a wheel at this screen point would scroll: what is drawn there, else (when another window covers it)
 # the innermost on-screen scroll container under it.
-function Find-OrcaScrollContainerAt($RootElement, [double]$ScreenX, [double]$ScreenY, [bool]$Vertical) {
+function Find-WhaleScrollContainerAt($RootElement, [double]$ScreenX, [double]$ScreenY, [bool]$Vertical) {
     try {
         $hit = [Windows.Automation.AutomationElement]::FromPoint((New-Object System.Windows.Point $ScreenX, $ScreenY))
-        if (Test-OrcaElementWithin $hit $RootElement) { return $hit }
+        if (Test-WhaleElementWithin $hit $RootElement) { return $hit }
     } catch {}
     $candidates = @($RootElement)
     try {
@@ -2377,7 +2377,7 @@ function Find-OrcaScrollContainerAt($RootElement, [double]$ScreenX, [double]$Scr
     $best
 }
 
-function Get-OrcaScrollPercent($Pattern, [bool]$Vertical) {
+function Get-WhaleScrollPercent($Pattern, [bool]$Vertical) {
     try {
         if ($Vertical) { return [double]$Pattern.Current.VerticalScrollPercent }
         [double]$Pattern.Current.HorizontalScrollPercent
@@ -2386,7 +2386,7 @@ function Get-OrcaScrollPercent($Pattern, [bool]$Vertical) {
     }
 }
 
-function Get-OrcaScrollViewSize($Pattern, [bool]$Vertical) {
+function Get-WhaleScrollViewSize($Pattern, [bool]$Vertical) {
     try {
         if ($Vertical) { return [double]$Pattern.Current.VerticalViewSize }
         [double]$Pattern.Current.HorizontalViewSize
@@ -2395,19 +2395,19 @@ function Get-OrcaScrollViewSize($Pattern, [bool]$Vertical) {
     }
 }
 
-function Wait-OrcaScrollPercentChange($Pattern, [bool]$Vertical, $Before) {
+function Wait-WhaleScrollPercentChange($Pattern, [bool]$Vertical, $Before) {
     # Why: WPF and Chromium move the viewport after the call returns, so poll briefly for the new position.
     $stopwatch = [Diagnostics.Stopwatch]::StartNew()
     while ($true) {
-        $after = Get-OrcaScrollPercent $Pattern $Vertical
+        $after = Get-WhaleScrollPercent $Pattern $Vertical
         if ($after -ne $Before -or $stopwatch.ElapsedMilliseconds -ge 500) { return $after }
         Start-Sleep -Milliseconds 25
     }
 }
 
 # Moves a fraction of a page by scroll percentage, where one page is the visible share of the content.
-function Invoke-OrcaScrollPercent($Pattern, [bool]$Vertical, [bool]$Forward, [double]$Pages, [double]$Before) {
-    $viewSize = Get-OrcaScrollViewSize $Pattern $Vertical
+function Invoke-WhaleScrollPercent($Pattern, [bool]$Vertical, [bool]$Forward, [double]$Pages, [double]$Before) {
+    $viewSize = Get-WhaleScrollViewSize $Pattern $Vertical
     if ($null -eq $viewSize -or $viewSize -le 0 -or $viewSize -ge 100) { return $false }
     # Why: scroll percent spans the hidden part only, so one view is viewSize / (100 - viewSize) of that range.
     $step = $Pages * 100 * $viewSize / (100 - $viewSize)
@@ -2420,32 +2420,32 @@ function Invoke-OrcaScrollPercent($Pattern, [bool]$Vertical, [bool]$Forward, [do
         return $false
     }
     # Why: the target differs from the start, so an unmoved position means the provider ignored the write.
-    $after = Wait-OrcaScrollPercentChange $Pattern $Vertical $Before
+    $after = Wait-WhaleScrollPercentChange $Pattern $Vertical $Before
     $null -ne $after -and $after -ne $Before
 }
 
 # Why: ScrollPattern on a list box focuses it first, which activates its background window; LB_SETTOPINDEX pages the
 # list itself. A page is the rows the list shows.
-function Invoke-OrcaNativeListScroll($Element, $RootElement, $Process, [string]$Direction, [double]$Pages) {
+function Invoke-WhaleNativeListScroll($Element, $RootElement, $Process, [string]$Direction, [double]$Pages) {
     if ($null -eq $Process -or $Direction -notin @("up", "down")) { return $false }
-    $rootId = Get-OrcaRuntimeId $RootElement
+    $rootId = Get-WhaleRuntimeId $RootElement
     $current = $Element
     $list = $null
     # Why: an item scrolls with its list box, the window a wheel at its center would scroll.
     while ($null -ne $current -and $null -eq $list) {
-        $list = Get-OrcaNativeControl $current $Process "ListBox"
-        if (Test-OrcaSameRuntimeId (Get-OrcaRuntimeId $current) $rootId) { break }
+        $list = Get-WhaleNativeControl $current $Process "ListBox"
+        if (Test-WhaleSameRuntimeId (Get-WhaleRuntimeId $current) $rootId) { break }
         $current = try { [Windows.Automation.TreeWalker]::RawViewWalker.GetParent($current) } catch { $null }
     }
     if ($null -eq $list) { return $false }
     # Why: rows of an LBS_OWNERDRAWVARIABLE list differ in height, so a page can't be counted in rows, and an
     # LBS_MULTICOLUMN list pages sideways.
-    if (([OrcaDesktopWin32]::GetWindowLong($list, -16) -band 0x0220) -ne 0) { return $false }
-    $top = [OrcaDesktopWin32]::SendControlMessage($list, 0x018E, [IntPtr]::Zero, [IntPtr]::Zero)
-    $count = [OrcaDesktopWin32]::SendControlMessage($list, 0x018B, [IntPtr]::Zero, [IntPtr]::Zero)
-    $itemHeight = [OrcaDesktopWin32]::SendControlMessage($list, 0x01A1, [IntPtr]::Zero, [IntPtr]::Zero)
+    if (([WhaleDesktopWin32]::GetWindowLong($list, -16) -band 0x0220) -ne 0) { return $false }
+    $top = [WhaleDesktopWin32]::SendControlMessage($list, 0x018E, [IntPtr]::Zero, [IntPtr]::Zero)
+    $count = [WhaleDesktopWin32]::SendControlMessage($list, 0x018B, [IntPtr]::Zero, [IntPtr]::Zero)
+    $itemHeight = [WhaleDesktopWin32]::SendControlMessage($list, 0x01A1, [IntPtr]::Zero, [IntPtr]::Zero)
     if ($null -eq $top -or $null -eq $count -or $null -eq $itemHeight -or $itemHeight -le 0 -or $count -le 0) { return $false }
-    $rows = [Math]::Max(1, [Math]::Floor([OrcaDesktopWin32]::GetClientHeight($list) / $itemHeight))
+    $rows = [Math]::Max(1, [Math]::Floor([WhaleDesktopWin32]::GetClientHeight($list) / $itemHeight))
     $step = [int][Math]::Max(1, [Math]::Round($rows * $Pages))
     $target = if ($Direction -eq "down") { $top + $step } else { $top - $step }
     # Why: a list that shows every row leaves the scroll to an enclosing ScrollPattern.
@@ -2453,23 +2453,23 @@ function Invoke-OrcaNativeListScroll($Element, $RootElement, $Process, [string]$
     $target = [Math]::Max(0, [Math]::Min($count - $rows, $target))
     # Why: at that end already there is nothing left to move, as ScrollPattern reports at the end of its content.
     if ($target -eq $top) { return $true }
-    if ($null -eq [OrcaDesktopWin32]::SendControlMessage($list, 0x0197, [IntPtr][int]$target, [IntPtr]::Zero)) {
+    if ($null -eq [WhaleDesktopWin32]::SendControlMessage($list, 0x0197, [IntPtr][int]$target, [IntPtr]::Zero)) {
         throw "window_not_responding: the list did not answer in time; it may still scroll, so run get-app-state before retrying"
     }
     $true
 }
 
-function Invoke-OrcaScrollPattern($Element, $RootElement, $Process, [string]$Direction, [double]$Pages) {
+function Invoke-WhaleScrollPattern($Element, $RootElement, $Process, [string]$Direction, [double]$Pages) {
     if ($null -eq $Element) { return $false }
-    if (Invoke-OrcaNativeListScroll $Element $RootElement $Process $Direction $Pages) { return $true }
+    if (Invoke-WhaleNativeListScroll $Element $RootElement $Process $Direction $Pages) { return $true }
     $vertical = $Direction -in @("up", "down")
     $forward = $Direction -in @("down", "right")
-    $pattern = Get-OrcaScrollPattern $Element $RootElement $vertical
+    $pattern = Get-WhaleScrollPattern $Element $RootElement $vertical
     if ($null -eq $pattern) { return $false }
     # Why: without a readable position nothing can tell the end of the content from a refused scroll.
-    $before = Get-OrcaScrollPercent $pattern $vertical
+    $before = Get-WhaleScrollPercent $pattern $vertical
     if ($null -eq $before -or $before -lt 0) { return $false }
-    if ($Pages -ne [Math]::Floor($Pages)) { return Invoke-OrcaScrollPercent $pattern $vertical $forward $Pages $before }
+    if ($Pages -ne [Math]::Floor($Pages)) { return Invoke-WhaleScrollPercent $pattern $vertical $forward $Pages $before }
     $amount = if ($forward) { [Windows.Automation.ScrollAmount]::LargeIncrement } else { [Windows.Automation.ScrollAmount]::LargeDecrement }
     $none = [Windows.Automation.ScrollAmount]::NoAmount
     for ($page = 0; $page -lt $Pages; $page++) {
@@ -2479,7 +2479,7 @@ function Invoke-OrcaScrollPattern($Element, $RootElement, $Process, [string]$Dir
             # Why: a refusal before any page moved means ScrollPattern can't do it; after that it is the end of the content.
             return $page -gt 0
         }
-        $after = Wait-OrcaScrollPercentChange $pattern $vertical $before
+        $after = Wait-WhaleScrollPercentChange $pattern $vertical $before
         if ($null -eq $after -or $after -eq $before) {
             # Why: a first page that doesn't move away from the end means the provider ignored it; later ones reached the end.
             $atEnd = if ($forward) { $before -ge 99.99 } else { $before -le 0.01 }
@@ -2491,7 +2491,7 @@ function Invoke-OrcaScrollPattern($Element, $RootElement, $Process, [string]$Dir
     $true
 }
 
-function Get-OrcaRequiredNumber($Value, [string]$Name) {
+function Get-WhaleRequiredNumber($Value, [string]$Name) {
     if ($null -eq $Value) { throw "$Name is required" }
     $number = [double]$Value
     if ([double]::IsNaN($number) -or [double]::IsInfinity($number)) {
@@ -2500,42 +2500,42 @@ function Get-OrcaRequiredNumber($Value, [string]$Name) {
     $number
 }
 
-function Get-OrcaPositiveInteger($Value, [string]$Name) {
+function Get-WhalePositiveInteger($Value, [string]$Name) {
     if ($null -eq $Value) { $Value = 1 }
     $number = [int]$Value
     if ($number -le 0) { throw "$Name must be a positive integer" }
     $number
 }
 
-function Get-OrcaPositiveNumber($Value, [string]$Name) {
+function Get-WhalePositiveNumber($Value, [string]$Name) {
     if ($null -eq $Value) { $Value = 1 }
-    $number = Get-OrcaRequiredNumber $Value $Name
+    $number = Get-WhaleRequiredNumber $Value $Name
     if ($number -le 0) { throw "$Name must be a positive number" }
     $number
 }
 
-function Get-OrcaRequiredString($Value, [string]$Name) {
+function Get-WhaleRequiredString($Value, [string]$Name) {
     if ($null -eq $Value) { throw "$Name is required" }
     $text = [string]$Value
     if ($text.Length -eq 0) { throw "$Name is required" }
     $text
 }
 
-function Assert-OrcaElementFound($Element, $Record) {
+function Assert-WhaleElementFound($Element, $Record) {
     if ($null -ne $Record -and $null -eq $Element) { throw "stale element frame; run get-app-state again and use a fresh element index" }
 }
 
 # Screen point for real mouse input: the element's center when the request names one, else window-local x/y.
-function Get-OrcaPointerPoint($Element, $Record, $X, $Y, [string]$XName, [string]$YName, $WindowFrame, [string]$Boundary = "target window") {
+function Get-WhalePointerPoint($Element, $Record, $X, $Y, [string]$XName, [string]$YName, $WindowFrame, [string]$Boundary = "target window") {
     if ($null -eq $WindowFrame) { throw "stale element: cannot read the $Boundary bounds; run get-app-state again" }
     if ($null -ne $Record) {
-        $point = Get-OrcaElementScreenPoint $Element
+        $point = Get-WhaleElementScreenPoint $Element
         if ($null -eq $point) { throw "stale element frame; run get-app-state again and use a fresh element index" }
         $screenX = [int]$point.x
         $screenY = [int]$point.y
     } else {
-        $localX = Get-OrcaRequiredNumber $X $XName
-        $localY = Get-OrcaRequiredNumber $Y $YName
+        $localX = Get-WhaleRequiredNumber $X $XName
+        $localY = Get-WhaleRequiredNumber $Y $YName
         $screenX = [int][Math]::Round($WindowFrame.x + $localX)
         $screenY = [int][Math]::Round($WindowFrame.y + $localY)
     }
@@ -2553,7 +2553,7 @@ function Get-OrcaPointerPoint($Element, $Record, $X, $Y, [string]$XName, [string
     }
 }
 
-function Get-OrcaElementScreenPoint($Element) {
+function Get-WhaleElementScreenPoint($Element) {
     if ($null -eq $Element) { return $null }
     try {
         $rect = $Element.Current.BoundingRectangle
@@ -2567,8 +2567,8 @@ function Get-OrcaElementScreenPoint($Element) {
     $null
 }
 
-function Send-OrcaMouseClick([int]$ScreenX, [int]$ScreenY, [string]$Button, [int]$Count, [string]$Modifiers) {
-    [void][OrcaDesktopWin32]::SetCursorPos($ScreenX, $ScreenY)
+function Send-WhaleMouseClick([int]$ScreenX, [int]$ScreenY, [string]$Button, [int]$Count, [string]$Modifiers) {
+    [void][WhaleDesktopWin32]::SetCursorPos($ScreenX, $ScreenY)
     $buttonName = if ([string]::IsNullOrWhiteSpace($Button)) { "left" } else { $Button.ToLowerInvariant() }
     switch ($buttonName) {
         "left" { $down = $MouseEvents.LeftDown; $up = $MouseEvents.LeftUp }
@@ -2577,18 +2577,18 @@ function Send-OrcaMouseClick([int]$ScreenX, [int]$ScreenY, [string]$Button, [int
         default { throw "unsupported mouse button: $Button" }
     }
 
-    $modifierKeys = @(Get-OrcaClickModifierVirtualKeys $Modifiers)
-    $clickCount = Get-OrcaPositiveInteger $Count "click_count"
+    $modifierKeys = @(Get-WhaleClickModifierVirtualKeys $Modifiers)
+    $clickCount = Get-WhalePositiveInteger $Count "click_count"
     if ($modifierKeys.Count -eq 0) {
         for ($i = 0; $i -lt $clickCount; $i++) {
-            [OrcaDesktopWin32]::mouse_event($down, 0, 0, 0, [UIntPtr]::Zero)
+            [WhaleDesktopWin32]::mouse_event($down, 0, 0, 0, [UIntPtr]::Zero)
             Start-Sleep -Milliseconds 35
-            [OrcaDesktopWin32]::mouse_event($up, 0, 0, 0, [UIntPtr]::Zero)
+            [WhaleDesktopWin32]::mouse_event($up, 0, 0, 0, [UIntPtr]::Zero)
         }
         return
     }
     for ($i = 0; $i -lt $clickCount; $i++) {
-        [OrcaDesktopWin32]::SendModifiedClick(
+        [WhaleDesktopWin32]::SendModifiedClick(
             [byte[]]$modifierKeys,
             [uint32]$down,
             [uint32]$up
@@ -2597,30 +2597,30 @@ function Send-OrcaMouseClick([int]$ScreenX, [int]$ScreenY, [string]$Button, [int
     }
 }
 
-function Send-OrcaDrag($From, $To) {
+function Send-whaledrag($From, $To) {
     $startX = [int]$From.x
     $startY = [int]$From.y
     $endX = [int]$To.x
     $endY = [int]$To.y
-    [void][OrcaDesktopWin32]::SetCursorPos($startX, $startY)
-    [OrcaDesktopWin32]::mouse_event($MouseEvents.LeftDown, 0, 0, 0, [UIntPtr]::Zero)
+    [void][WhaleDesktopWin32]::SetCursorPos($startX, $startY)
+    [WhaleDesktopWin32]::mouse_event($MouseEvents.LeftDown, 0, 0, 0, [UIntPtr]::Zero)
     for ($step = 1; $step -le 12; $step++) {
         $x = [int][Math]::Round($startX + (($endX - $startX) * $step / 12))
         $y = [int][Math]::Round($startY + (($endY - $startY) * $step / 12))
-        [void][OrcaDesktopWin32]::SetCursorPos($x, $y)
+        [void][WhaleDesktopWin32]::SetCursorPos($x, $y)
         Start-Sleep -Milliseconds 20
     }
-    [OrcaDesktopWin32]::mouse_event($MouseEvents.LeftUp, 0, 0, 0, [UIntPtr]::Zero)
+    [WhaleDesktopWin32]::mouse_event($MouseEvents.LeftUp, 0, 0, 0, [UIntPtr]::Zero)
 }
 
-function Send-OrcaText([IntPtr]$WindowHandle, [string]$Text) {
-    Assert-OrcaStillFocused $WindowHandle
-    if (-not [OrcaDesktopWin32]::SendUnicodeText($Text)) {
+function Send-WhaleText([IntPtr]$WindowHandle, [string]$Text) {
+    Assert-WhaleStillFocused $WindowHandle
+    if (-not [WhaleDesktopWin32]::SendUnicodeText($Text)) {
         throw "SendInput did not deliver the text; inspect the field before retrying"
     }
 }
 
-function Get-OrcaVirtualKey([string]$Key) {
+function Get-WhaleVirtualKey([string]$Key) {
     $normalized = $Key.ToLowerInvariant()
     $map = @{
         "return" = 0x0D; "enter" = 0x0D; "tab" = 0x09; "escape" = 0x1B; "esc" = 0x1B
@@ -2632,79 +2632,79 @@ function Get-OrcaVirtualKey([string]$Key) {
     throw "Unsupported key: $Key"
 }
 
-function Assert-OrcaStillFocused([IntPtr]$WindowHandle) {
+function Assert-WhaleStillFocused([IntPtr]$WindowHandle) {
     # Why: keys go to whatever is in front, so a user switching windows since the focus check must not receive them.
-    if (-not (Test-OrcaWindowFocused $WindowHandle)) {
+    if (-not (Test-WhaleWindowFocused $WindowHandle)) {
         throw "window_not_focused: the target window lost focus before the keys were sent; nothing was sent"
     }
 }
 
-function Send-OrcaKey([IntPtr]$WindowHandle, [string]$Key) {
-    Assert-OrcaStillFocused $WindowHandle
-    [System.Windows.Forms.SendKeys]::SendWait((ConvertTo-OrcaSendKeysKey $Key))
+function Send-WhaleKey([IntPtr]$WindowHandle, [string]$Key) {
+    Assert-WhaleStillFocused $WindowHandle
+    [System.Windows.Forms.SendKeys]::SendWait((ConvertTo-WhaleSendKeysKey $Key))
 }
 
-$script:OrcaAsciiWhitespace = " `t`r`n".ToCharArray()
+$script:WhaleAsciiWhitespace = " `t`r`n".ToCharArray()
 
 # Why: Ordinal maps prevent PowerShell's culture-sensitive switch/-in from ignoring format controls like U+200B.
-$script:OrcaModifierVirtualKeys = [System.Collections.Hashtable]::new([System.StringComparer]::Ordinal)
-foreach ($name in @("ctrl", "control", "cmdorctrl", "commandorcontrol")) { $script:OrcaModifierVirtualKeys[$name] = 0x11 }
-$script:OrcaModifierVirtualKeys["shift"] = 0x10
-foreach ($name in @("alt", "option")) { $script:OrcaModifierVirtualKeys[$name] = 0x12 }
-foreach ($name in @("meta", "super", "win", "cmd", "command")) { $script:OrcaModifierVirtualKeys[$name] = 0x5B }
+$script:WhaleModifierVirtualKeys = [System.Collections.Hashtable]::new([System.StringComparer]::Ordinal)
+foreach ($name in @("ctrl", "control", "cmdorctrl", "commandorcontrol")) { $script:WhaleModifierVirtualKeys[$name] = 0x11 }
+$script:WhaleModifierVirtualKeys["shift"] = 0x10
+foreach ($name in @("alt", "option")) { $script:WhaleModifierVirtualKeys[$name] = 0x12 }
+foreach ($name in @("meta", "super", "win", "cmd", "command")) { $script:WhaleModifierVirtualKeys[$name] = 0x5B }
 
-$script:OrcaSendKeysModifierPrefixes = [System.Collections.Hashtable]::new([System.StringComparer]::Ordinal)
-foreach ($name in @("ctrl", "control", "cmdorctrl", "commandorcontrol")) { $script:OrcaSendKeysModifierPrefixes[$name] = "^" }
-$script:OrcaSendKeysModifierPrefixes["shift"] = "+"
-foreach ($name in @("alt", "option")) { $script:OrcaSendKeysModifierPrefixes[$name] = "%" }
+$script:WhaleSendKeysModifierPrefixes = [System.Collections.Hashtable]::new([System.StringComparer]::Ordinal)
+foreach ($name in @("ctrl", "control", "cmdorctrl", "commandorcontrol")) { $script:WhaleSendKeysModifierPrefixes[$name] = "^" }
+$script:WhaleSendKeysModifierPrefixes["shift"] = "+"
+foreach ($name in @("alt", "option")) { $script:WhaleSendKeysModifierPrefixes[$name] = "%" }
 
-$script:OrcaUnsupportedSendKeysModifiers = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
-foreach ($name in @("meta", "super", "win", "cmd", "command")) { [void]$script:OrcaUnsupportedSendKeysModifiers.Add($name) }
+$script:WhaleUnsupportedSendKeysModifiers = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
+foreach ($name in @("meta", "super", "win", "cmd", "command")) { [void]$script:WhaleUnsupportedSendKeysModifiers.Add($name) }
 
-$script:OrcaSendKeysNamedKeys = [System.Collections.Hashtable]::new([System.StringComparer]::Ordinal)
-$script:OrcaSendKeysNamedKeys["return"] = "{ENTER}"
-$script:OrcaSendKeysNamedKeys["enter"] = "{ENTER}"
-$script:OrcaSendKeysNamedKeys["tab"] = "{TAB}"
-$script:OrcaSendKeysNamedKeys["escape"] = "{ESC}"
-$script:OrcaSendKeysNamedKeys["esc"] = "{ESC}"
-$script:OrcaSendKeysNamedKeys["backspace"] = "{BACKSPACE}"
-$script:OrcaSendKeysNamedKeys["delete"] = "{DELETE}"
-$script:OrcaSendKeysNamedKeys["space"] = " "
-$script:OrcaSendKeysNamedKeys["left"] = "{LEFT}"
-$script:OrcaSendKeysNamedKeys["up"] = "{UP}"
-$script:OrcaSendKeysNamedKeys["right"] = "{RIGHT}"
-$script:OrcaSendKeysNamedKeys["down"] = "{DOWN}"
-$script:OrcaSendKeysNamedKeys["home"] = "{HOME}"
-$script:OrcaSendKeysNamedKeys["end"] = "{END}"
-$script:OrcaSendKeysNamedKeys["pageup"] = "{PGUP}"
-$script:OrcaSendKeysNamedKeys["page_up"] = "{PGUP}"
-$script:OrcaSendKeysNamedKeys["pagedown"] = "{PGDN}"
-$script:OrcaSendKeysNamedKeys["page_down"] = "{PGDN}"
-$script:OrcaSendKeysNamedKeys["insert"] = "{INSERT}"
+$script:WhaleSendKeysNamedKeys = [System.Collections.Hashtable]::new([System.StringComparer]::Ordinal)
+$script:WhaleSendKeysNamedKeys["return"] = "{ENTER}"
+$script:WhaleSendKeysNamedKeys["enter"] = "{ENTER}"
+$script:WhaleSendKeysNamedKeys["tab"] = "{TAB}"
+$script:WhaleSendKeysNamedKeys["escape"] = "{ESC}"
+$script:WhaleSendKeysNamedKeys["esc"] = "{ESC}"
+$script:WhaleSendKeysNamedKeys["backspace"] = "{BACKSPACE}"
+$script:WhaleSendKeysNamedKeys["delete"] = "{DELETE}"
+$script:WhaleSendKeysNamedKeys["space"] = " "
+$script:WhaleSendKeysNamedKeys["left"] = "{LEFT}"
+$script:WhaleSendKeysNamedKeys["up"] = "{UP}"
+$script:WhaleSendKeysNamedKeys["right"] = "{RIGHT}"
+$script:WhaleSendKeysNamedKeys["down"] = "{DOWN}"
+$script:WhaleSendKeysNamedKeys["home"] = "{HOME}"
+$script:WhaleSendKeysNamedKeys["end"] = "{END}"
+$script:WhaleSendKeysNamedKeys["pageup"] = "{PGUP}"
+$script:WhaleSendKeysNamedKeys["page_up"] = "{PGUP}"
+$script:WhaleSendKeysNamedKeys["pagedown"] = "{PGDN}"
+$script:WhaleSendKeysNamedKeys["page_down"] = "{PGDN}"
+$script:WhaleSendKeysNamedKeys["insert"] = "{INSERT}"
 
-function Get-OrcaModifierVirtualKey([string]$Modifier) {
+function Get-WhaleModifierVirtualKey([string]$Modifier) {
     $normalized = $Modifier.ToLowerInvariant()
-    if ($script:OrcaModifierVirtualKeys.ContainsKey($normalized)) {
-        return $script:OrcaModifierVirtualKeys[$normalized]
+    if ($script:WhaleModifierVirtualKeys.ContainsKey($normalized)) {
+        return $script:WhaleModifierVirtualKeys[$normalized]
     }
     throw "Unsupported modifier: $Modifier"
 }
 
-function Get-OrcaClickModifierVirtualKeys([string]$Modifiers) {
-    if ([string]::IsNullOrEmpty($Modifiers.Trim($script:OrcaAsciiWhitespace))) { return @() }
-    $parts = @($Modifiers.Split("+") | ForEach-Object { $_.Trim($script:OrcaAsciiWhitespace) })
+function Get-WhaleClickModifierVirtualKeys([string]$Modifiers) {
+    if ([string]::IsNullOrEmpty($Modifiers.Trim($script:WhaleAsciiWhitespace))) { return @() }
+    $parts = @($Modifiers.Split("+") | ForEach-Object { $_.Trim($script:WhaleAsciiWhitespace) })
     $emptyParts = @($parts | Where-Object { [string]::IsNullOrEmpty($_) })
     if ($parts.Count -eq 0 -or $emptyParts.Count -gt 0) {
         throw "Click modifiers require modifier keys only"
     }
-    @($parts | ForEach-Object { Get-OrcaModifierVirtualKey $_ })
+    @($parts | ForEach-Object { Get-WhaleModifierVirtualKey $_ })
 }
 
-function Split-OrcaKeySpec([string]$KeySpec) {
-    $trimmed = $KeySpec.Trim($script:OrcaAsciiWhitespace)
+function Split-WhaleKeySpec([string]$KeySpec) {
+    $trimmed = $KeySpec.Trim($script:WhaleAsciiWhitespace)
     if ([string]::IsNullOrEmpty($trimmed)) { throw "Unsupported key: $KeySpec" }
     if ([string]::Equals($trimmed, "+", [System.StringComparison]::Ordinal)) { return ,@("+") }
-    $rawParts = @($trimmed.Split("+") | ForEach-Object { $_.Trim($script:OrcaAsciiWhitespace) })
+    $rawParts = @($trimmed.Split("+") | ForEach-Object { $_.Trim($script:WhaleAsciiWhitespace) })
     if ($rawParts.Count -ge 3 -and [string]::IsNullOrEmpty($rawParts[$rawParts.Count - 1]) -and [string]::IsNullOrEmpty($rawParts[$rawParts.Count - 2])) {
         $parts = @($rawParts[0..($rawParts.Count - 3)]) + @("+")
     } else {
@@ -2716,23 +2716,23 @@ function Split-OrcaKeySpec([string]$KeySpec) {
     return ,$parts
 }
 
-function Get-OrcaSendKeysModifierPrefix([string]$Token) {
+function Get-WhaleSendKeysModifierPrefix([string]$Token) {
     $normalized = $Token.ToLowerInvariant()
-    if ($script:OrcaSendKeysModifierPrefixes.ContainsKey($normalized)) {
-        return $script:OrcaSendKeysModifierPrefixes[$normalized]
+    if ($script:WhaleSendKeysModifierPrefixes.ContainsKey($normalized)) {
+        return $script:WhaleSendKeysModifierPrefixes[$normalized]
     }
-    if ($script:OrcaUnsupportedSendKeysModifiers.Contains($normalized)) {
+    if ($script:WhaleUnsupportedSendKeysModifiers.Contains($normalized)) {
         throw "Unsupported modifier: $Token"
     }
     return $null
 }
 
-function ConvertTo-OrcaSendKeysHotkey([string]$KeySpec) {
-    $parts = Split-OrcaKeySpec $KeySpec
+function ConvertTo-WhaleSendKeysHotkey([string]$KeySpec) {
+    $parts = Split-WhaleKeySpec $KeySpec
     $key = $null
     $prefixes = [System.Collections.Generic.List[string]]::new()
     foreach ($part in $parts) {
-        $modifierPrefix = Get-OrcaSendKeysModifierPrefix $part
+        $modifierPrefix = Get-WhaleSendKeysModifierPrefix $part
         if ($null -ne $modifierPrefix) {
             if (-not $prefixes.Contains($modifierPrefix)) {
                 [void]$prefixes.Add($modifierPrefix)
@@ -2745,16 +2745,16 @@ function ConvertTo-OrcaSendKeysHotkey([string]$KeySpec) {
     if ($null -eq $key) { throw "Unsupported key: $KeySpec" }
     # SendKeys adds Shift for an uppercase letter, turning Ctrl+A into Ctrl+Shift+A.
     if ($prefixes.Count -gt 0 -and $key.Length -eq 1) { $key = $key.ToLowerInvariant() }
-    ($prefixes -join "") + (ConvertTo-OrcaSendKeysKey $key)
+    ($prefixes -join "") + (ConvertTo-WhaleSendKeysKey $key)
 }
 
-function Send-OrcaHotkey([IntPtr]$WindowHandle, [string]$KeySpec) {
-    $keys = ConvertTo-OrcaSendKeysHotkey $KeySpec
-    Assert-OrcaStillFocused $WindowHandle
+function Send-WhaleHotkey([IntPtr]$WindowHandle, [string]$KeySpec) {
+    $keys = ConvertTo-WhaleSendKeysHotkey $KeySpec
+    Assert-WhaleStillFocused $WindowHandle
     [System.Windows.Forms.SendKeys]::SendWait($keys)
 }
 
-function ConvertTo-OrcaSendKeysText([string]$Text) {
+function ConvertTo-WhaleSendKeysText([string]$Text) {
     $builder = New-Object System.Text.StringBuilder
     foreach ($character in $Text.ToCharArray()) {
         $value = [string]$character
@@ -2769,25 +2769,25 @@ function ConvertTo-OrcaSendKeysText([string]$Text) {
     $builder.ToString()
 }
 
-function ConvertTo-OrcaSendKeysKey([string]$Key) {
-    $trimmed = $Key.Trim($script:OrcaAsciiWhitespace)
+function ConvertTo-WhaleSendKeysKey([string]$Key) {
+    $trimmed = $Key.Trim($script:WhaleAsciiWhitespace)
     if ([string]::IsNullOrEmpty($trimmed)) { throw "Unsupported key: $Key" }
     $normalized = $trimmed.ToLowerInvariant()
-    if ($script:OrcaSendKeysNamedKeys.ContainsKey($normalized)) {
-        return $script:OrcaSendKeysNamedKeys[$normalized]
+    if ($script:WhaleSendKeysNamedKeys.ContainsKey($normalized)) {
+        return $script:WhaleSendKeysNamedKeys[$normalized]
     }
-    if ($trimmed.Length -eq 1) { return (ConvertTo-OrcaSendKeysText $trimmed) }
+    if ($trimmed.Length -eq 1) { return (ConvertTo-WhaleSendKeysText $trimmed) }
     throw "Unsupported key: $Key"
 }
 
-function Send-OrcaPasteText([IntPtr]$WindowHandle, [string]$Text) {
+function Send-WhalePasteText([IntPtr]$WindowHandle, [string]$Text) {
     $previous = $null
     $hadPrevious = $false
     try { $previous = [System.Windows.Forms.Clipboard]::GetDataObject() } catch {}
     $hadPrevious = $null -ne $previous
     try {
         Set-Clipboard -Value $Text
-        Send-OrcaHotkey $WindowHandle "Ctrl+v"
+        Send-WhaleHotkey $WindowHandle "Ctrl+v"
     } finally {
         if ($hadPrevious) {
             try { [System.Windows.Forms.Clipboard]::SetDataObject($previous, $true) } catch {}
@@ -2797,55 +2797,55 @@ function Send-OrcaPasteText([IntPtr]$WindowHandle, [string]$Text) {
     }
 }
 
-function Invoke-OrcaOperation($Operation) {
-    $screenshotRequest = if ([bool]$Operation.noScreenshot) { $null } else { Get-OrcaScreenshotRequest $Operation }
+function Invoke-WhaleOperation($Operation) {
+    $screenshotRequest = if ([bool]$Operation.noScreenshot) { $null } else { Get-WhaleScreenshotRequest $Operation }
     if ($Operation.tool -eq "handshake") {
-        return [pscustomobject]@{ ok = $true; capabilities = Get-OrcaHandshake }
+        return [pscustomobject]@{ ok = $true; capabilities = Get-WhaleHandshake }
     }
     if ($Operation.tool -eq "list_apps") {
-        return [pscustomobject]@{ ok = $true; apps = @(Get-OrcaAppList) }
+        return [pscustomobject]@{ ok = $true; apps = @(Get-WhaleAppList) }
     }
     if ($Operation.tool -eq "list_windows") {
-        $list = Get-OrcaWindowList $Operation.app
+        $list = Get-WhaleWindowList $Operation.app
         return [pscustomobject]@{ ok = $true; app = $list.app; windows = @($list.windows) }
     }
     if ($Operation.tool -eq "launch_app") {
-        return Invoke-OrcaLaunchApp $Operation
+        return Invoke-WhaleLaunchApp $Operation
     }
     if ($Operation.tool -eq "get_app_state") {
-        return [pscustomobject]@{ ok = $true; snapshot = New-OrcaSnapshot $Operation.app $screenshotRequest $Operation.windowId $Operation.windowIndex ([bool]$Operation.restoreWindow) $Operation.root }
+        return [pscustomobject]@{ ok = $true; snapshot = New-WhaleSnapshot $Operation.app $screenshotRequest $Operation.windowId $Operation.windowIndex ([bool]$Operation.restoreWindow) $Operation.root }
     }
 
-    $process = Find-OrcaProcess $Operation.app
-    Assert-OrcaInputAllowed $process
-    $handle = Resolve-OrcaTargetWindow $process $Operation.windowId $Operation.windowIndex
+    $process = Find-WhaleProcess $Operation.app
+    Assert-WhaleInputAllowed $process
+    $handle = Resolve-WhaleTargetWindow $process $Operation.windowId $Operation.windowIndex
     $process | Add-Member -NotePropertyName TargetWindow -NotePropertyValue $handle
-    $root = Get-OrcaRootElement $process $handle
+    $root = Get-WhaleRootElement $process $handle
     $restoreWindow = [bool]$Operation.restoreWindow
-    $windowFrame = if ($null -ne $Operation.windowBounds) { $Operation.windowBounds } else { Get-OrcaWindowFrame $handle $root }
-    $element = Find-OrcaElement $root $Operation.element
-    $dialog = if ($null -ne $element) { Get-OrcaElementDialog $element $process }
-    $fromElement = Find-OrcaElement $root $Operation.fromElement
-    $toElement = Find-OrcaElement $root $Operation.toElement
+    $windowFrame = if ($null -ne $Operation.windowBounds) { $Operation.windowBounds } else { Get-WhaleWindowFrame $handle $root }
+    $element = Find-WhaleElement $root $Operation.element
+    $dialog = if ($null -ne $element) { Get-WhaleElementDialog $element $process }
+    $fromElement = Find-WhaleElement $root $Operation.fromElement
+    $toElement = Find-WhaleElement $root $Operation.toElement
     $typesIntoElement = $Operation.tool -eq "type_text" -and $null -ne $Operation.element
     $keyWindow = $handle
     if ($Operation.tool -in @("type_text", "press_key", "hotkey", "paste_text") -and -not $typesIntoElement) {
-        $keyWindow = Resolve-OrcaKeyboardWindow $process $handle $root $Operation
+        $keyWindow = Resolve-WhaleKeyboardWindow $process $handle $root $Operation
     }
-    $foregroundBefore = [OrcaDesktopWin32]::GetForegroundWindow()
+    $foregroundBefore = [WhaleDesktopWin32]::GetForegroundWindow()
     # Why: a stale or frameless target must fail before any refusal or raise; a minimized window has no frames until restored.
-    $validatePointsBeforeRaise = -not [OrcaDesktopWin32]::IsIconic($handle)
+    $validatePointsBeforeRaise = -not [WhaleDesktopWin32]::IsIconic($handle)
     $action = $null
     $toggleBefore = ""
 
     switch ($Operation.tool) {
         "click" {
-            Assert-OrcaElementFound $element $Operation.element
-            $clickCount = Get-OrcaPositiveInteger $Operation.click_count "click_count"
+            Assert-WhaleElementFound $element $Operation.element
+            $clickCount = Get-WhalePositiveInteger $Operation.click_count "click_count"
             $button = if ([string]::IsNullOrWhiteSpace([string]$Operation.mouse_button)) { "left" } else { ([string]$Operation.mouse_button).ToLowerInvariant() }
             if ($button -notin @("left", "right", "middle")) { throw "unsupported mouse button: $($Operation.mouse_button)" }
-            [void](Get-OrcaClickModifierVirtualKeys $Operation.modifiers)
-            if ($null -ne $element -and (Test-OrcaElementDisabled $element)) {
+            [void](Get-WhaleClickModifierVirtualKeys $Operation.modifiers)
+            if ($null -ne $element -and (Test-WhaleElementDisabled $element)) {
                 throw "element_not_enabled: element $($Operation.element.index) is disabled, so no input was sent; do what enables it first, then run get-app-state and retry once its line no longer lists disabled"
             }
             $pointerNeed = if (-not [string]::IsNullOrWhiteSpace([string]$Operation.modifiers)) { "a click with modifiers needs the real mouse and keyboard" }
@@ -2856,8 +2856,8 @@ function Invoke-OrcaOperation($Operation) {
                 else { $null }
             $alternative = if ($null -eq $Operation.element) { "Click an element by --element-index instead when it lists Invoke, Select or Toggle." } else { "" }
             if ($null -eq $pointerNeed) {
-                $toggleBefore = Get-OrcaToggleState $element
-                if (Invoke-OrcaPrimaryAction $element $Operation.element.index $process $dialog) {
+                $toggleBefore = Get-WhaleToggleState $element
+                if (Invoke-WhalePrimaryAction $element $Operation.element.index $process $dialog) {
                     $action = [pscustomobject]@{ path = "accessibility"; actionName = "primaryAction"; fallbackReason = $null }
                     break
                 }
@@ -2869,30 +2869,30 @@ function Invoke-OrcaOperation($Operation) {
             $boundary = "target window"
             if ($null -ne $dialog) {
                 $clickHandle = $dialog
-                $clickRoot = Get-OrcaRootElement $process $dialog
-                $windowFrame = Get-OrcaWindowFrame $dialog $clickRoot
-                $validatePointsBeforeRaise = -not [OrcaDesktopWin32]::IsIconic($dialog)
+                $clickRoot = Get-WhaleRootElement $process $dialog
+                $windowFrame = Get-WhaleWindowFrame $dialog $clickRoot
+                $validatePointsBeforeRaise = -not [WhaleDesktopWin32]::IsIconic($dialog)
                 $boundary = "target window (owned dialog)"
             }
-            if ($validatePointsBeforeRaise) { [void](Get-OrcaPointerPoint $element $Operation.element $Operation.x $Operation.y "x" "y" $windowFrame $boundary) }
+            if ($validatePointsBeforeRaise) { [void](Get-WhalePointerPoint $element $Operation.element $Operation.x $Operation.y "x" "y" $windowFrame $boundary) }
             if (-not $restoreWindow) {
-                throw (New-OrcaForegroundRefusal $process $pointerNeed $alternative)
+                throw (New-WhaleForegroundRefusal $process $pointerNeed $alternative)
             }
-            $windowFrame = Restore-OrcaPointerWindow $process $clickHandle $clickRoot
-            $point = Get-OrcaPointerPoint $element $Operation.element $Operation.x $Operation.y "x" "y" $windowFrame $boundary
+            $windowFrame = Restore-WhalePointerWindow $process $clickHandle $clickRoot
+            $point = Get-WhalePointerPoint $element $Operation.element $Operation.x $Operation.y "x" "y" $windowFrame $boundary
             if ($null -ne $dialog) {
-                if ($dialog -ne (Get-OrcaElementDialog $element $process)) {
+                if ($dialog -ne (Get-WhaleElementDialog $element $process)) {
                     throw "stale element: the owned dialog changed; run get-app-state again and use a fresh element index"
                 }
-                if (-not (Test-OrcaWindowFocused $dialog)) {
+                if (-not (Test-WhaleWindowFocused $dialog)) {
                     throw "window_not_focused: the owned dialog lost focus; no pointer input was sent"
                 }
             }
-            $cursor = Get-OrcaCursorPosition
+            $cursor = Get-WhaleCursorPosition
             try {
-                Send-OrcaMouseClick $point.x $point.y $button $clickCount $Operation.modifiers
+                Send-WhaleMouseClick $point.x $point.y $button $clickCount $Operation.modifiers
             } finally {
-                Restore-OrcaCursorPosition $cursor
+                Restore-WhaleCursorPosition $cursor
             }
             $action = [pscustomobject]@{ path = "synthetic"; actionName = $null; fallbackReason = "actionUnsupported" }
         }
@@ -2900,15 +2900,15 @@ function Invoke-OrcaOperation($Operation) {
             if ($null -eq $element) { throw "unknown element_index" }
             # Why: only these two change a toggle, so other actions skip the readback wait.
             if ((([string]$Operation.action) -replace "\s+", "").ToLowerInvariant() -in @("toggle", "invoke")) {
-                $toggleBefore = Get-OrcaToggleState $element
+                $toggleBefore = Get-WhaleToggleState $element
             }
-            if (-not (Invoke-OrcaNamedAction $element $Operation.action)) {
+            if (-not (Invoke-WhaleNamedAction $element $Operation.action)) {
                 throw "$($Operation.action) is not a valid secondary action"
             }
             $action = [pscustomobject]@{ path = "accessibility"; actionName = $Operation.action; fallbackReason = $null }
         }
         "scroll" {
-            $pages = Get-OrcaPositiveNumber $Operation.pages "pages"
+            $pages = Get-WhalePositiveNumber $Operation.pages "pages"
             $delta = 120 * [int][Math]::Ceiling($pages)
             $mouseEvent = $MouseEvents.Wheel
             if ($Operation.direction -eq "down") {
@@ -2921,78 +2921,78 @@ function Invoke-OrcaOperation($Operation) {
             } elseif ($Operation.direction -ne "up") {
                 throw "unsupported scroll direction: $($Operation.direction)"
             }
-            Assert-OrcaElementFound $element $Operation.element
+            Assert-WhaleElementFound $element $Operation.element
             $scrollTarget = $element
             if ($null -eq $Operation.element) {
-                $at = Get-OrcaPointerPoint $null $null $Operation.x $Operation.y "x" "y" $windowFrame
-                $scrollTarget = Find-OrcaScrollContainerAt $root $at.x $at.y ($Operation.direction -in @("up", "down"))
+                $at = Get-WhalePointerPoint $null $null $Operation.x $Operation.y "x" "y" $windowFrame
+                $scrollTarget = Find-WhaleScrollContainerAt $root $at.x $at.y ($Operation.direction -in @("up", "down"))
             }
-            if (Invoke-OrcaScrollPattern $scrollTarget $root $process $Operation.direction $pages) {
+            if (Invoke-WhaleScrollPattern $scrollTarget $root $process $Operation.direction $pages) {
                 $action = [pscustomobject]@{ path = "accessibility"; actionName = "scroll"; fallbackReason = $null }
                 break
             }
-            if ($validatePointsBeforeRaise) { [void](Get-OrcaPointerPoint $element $Operation.element $Operation.x $Operation.y "x" "y" $windowFrame) }
+            if ($validatePointsBeforeRaise) { [void](Get-WhalePointerPoint $element $Operation.element $Operation.x $Operation.y "x" "y" $windowFrame) }
             if (-not $restoreWindow) {
                 $where = if ($null -ne $Operation.element) { "element $($Operation.element.index)" } else { "that point" }
-                throw (New-OrcaForegroundRefusal $process "nothing under $where scrolls $($Operation.direction) through UI Automation, so this scroll needs the real mouse wheel")
+                throw (New-WhaleForegroundRefusal $process "nothing under $where scrolls $($Operation.direction) through UI Automation, so this scroll needs the real mouse wheel")
             }
             # Why: the wheel scrolls whatever is under the pointer, so the window must be on top.
-            $windowFrame = Restore-OrcaPointerWindow $process $handle $root
-            $point = Get-OrcaPointerPoint $element $Operation.element $Operation.x $Operation.y "x" "y" $windowFrame
-            $cursor = Get-OrcaCursorPosition
+            $windowFrame = Restore-WhalePointerWindow $process $handle $root
+            $point = Get-WhalePointerPoint $element $Operation.element $Operation.x $Operation.y "x" "y" $windowFrame
+            $cursor = Get-WhaleCursorPosition
             try {
-                [void][OrcaDesktopWin32]::SetCursorPos([int]$point.x, [int]$point.y)
-                [OrcaDesktopWin32]::mouse_event($mouseEvent, 0, 0, $delta, [UIntPtr]::Zero)
+                [void][WhaleDesktopWin32]::SetCursorPos([int]$point.x, [int]$point.y)
+                [WhaleDesktopWin32]::mouse_event($mouseEvent, 0, 0, $delta, [UIntPtr]::Zero)
             } finally {
-                Restore-OrcaCursorPosition $cursor
+                Restore-WhaleCursorPosition $cursor
             }
             $fallbackReason = if ($null -ne $Operation.element) { "actionUnsupported" } else { $null }
             $action = [pscustomobject]@{ path = "synthetic"; actionName = "scroll"; fallbackReason = $fallbackReason }
         }
         "drag" {
-            Assert-OrcaElementFound $fromElement $Operation.fromElement
-            Assert-OrcaElementFound $toElement $Operation.toElement
+            Assert-WhaleElementFound $fromElement $Operation.fromElement
+            Assert-WhaleElementFound $toElement $Operation.toElement
             if ($validatePointsBeforeRaise) {
-                [void](Get-OrcaPointerPoint $fromElement $Operation.fromElement $Operation.from_x $Operation.from_y "from_x" "from_y" $windowFrame)
-                [void](Get-OrcaPointerPoint $toElement $Operation.toElement $Operation.to_x $Operation.to_y "to_x" "to_y" $windowFrame)
+                [void](Get-WhalePointerPoint $fromElement $Operation.fromElement $Operation.from_x $Operation.from_y "from_x" "from_y" $windowFrame)
+                [void](Get-WhalePointerPoint $toElement $Operation.toElement $Operation.to_x $Operation.to_y "to_x" "to_y" $windowFrame)
             }
             if (-not $restoreWindow) {
-                throw (New-OrcaForegroundRefusal $process "a drag needs the real mouse, because UI Automation has no drag")
+                throw (New-WhaleForegroundRefusal $process "a drag needs the real mouse, because UI Automation has no drag")
             }
-            $windowFrame = Restore-OrcaPointerWindow $process $handle $root
-            $from = Get-OrcaPointerPoint $fromElement $Operation.fromElement $Operation.from_x $Operation.from_y "from_x" "from_y" $windowFrame
-            $to = Get-OrcaPointerPoint $toElement $Operation.toElement $Operation.to_x $Operation.to_y "to_x" "to_y" $windowFrame
-            $cursor = Get-OrcaCursorPosition
+            $windowFrame = Restore-WhalePointerWindow $process $handle $root
+            $from = Get-WhalePointerPoint $fromElement $Operation.fromElement $Operation.from_x $Operation.from_y "from_x" "from_y" $windowFrame
+            $to = Get-WhalePointerPoint $toElement $Operation.toElement $Operation.to_x $Operation.to_y "to_x" "to_y" $windowFrame
+            $cursor = Get-WhaleCursorPosition
             try {
-                Send-OrcaDrag $from $to
+                Send-whaledrag $from $to
             } finally {
-                Restore-OrcaCursorPosition $cursor
+                Restore-WhaleCursorPosition $cursor
             }
             $action = [pscustomobject]@{ path = "synthetic"; actionName = "drag"; fallbackReason = $null }
         }
         "type_text" {
-            $text = Get-OrcaRequiredString $Operation.text "text"
+            $text = Get-WhaleRequiredString $Operation.text "text"
             if ($typesIntoElement) {
-                $action = Invoke-OrcaElementTextInsertion $element $Operation.element $process $handle $root $Operation $text
+                $action = Invoke-WhaleElementTextInsertion $element $Operation.element $process $handle $root $Operation $text
             } else {
-                Send-OrcaText $keyWindow $text
+                Send-WhaleText $keyWindow $text
                 $action = [pscustomobject]@{ path = "synthetic"; actionName = "typeText"; fallbackReason = $null; verification = [pscustomobject]@{ state = "unverified"; reason = "synthetic_input" } }
             }
         }
         "press_key" {
-            Send-OrcaKey $keyWindow (Get-OrcaRequiredString $Operation.key "key")
+            Send-WhaleKey $keyWindow (Get-WhaleRequiredString $Operation.key "key")
             $action = [pscustomobject]@{ path = "synthetic"; actionName = "pressKey"; fallbackReason = $null; verification = [pscustomobject]@{ state = "unverified"; reason = "synthetic_input" } }
         }
         "hotkey" {
-            Send-OrcaHotkey $keyWindow (Get-OrcaRequiredString $Operation.key "key")
+            Send-WhaleHotkey $keyWindow (Get-WhaleRequiredString $Operation.key "key")
             $action = [pscustomobject]@{ path = "synthetic"; actionName = "hotkey"; fallbackReason = $null; verification = [pscustomobject]@{ state = "unverified"; reason = "synthetic_input" } }
         }
         "paste_text" {
-            Send-OrcaPasteText $keyWindow (Get-OrcaRequiredString $Operation.text "text")
+            Send-WhalePasteText $keyWindow (Get-WhaleRequiredString $Operation.text "text")
             $action = [pscustomobject]@{ path = "clipboard"; actionName = "paste"; fallbackReason = $null; verification = [pscustomobject]@{ state = "unverified"; reason = "clipboard_paste" } }
         }
         "set_value" {
-            $written = if ($null -ne $element) { Set-OrcaElementValue $element $process ([int]$Operation.element.index) ([string]$Operation.value) } else { $null }
+            $written = if ($null -ne $element) { Set-WhaleElementValue $element $process ([int]$Operation.element.index) ([string]$Operation.value) } else { $null }
             if ($null -eq $written) {
                 throw "element value is not settable"
             }
@@ -3006,38 +3006,38 @@ function Invoke-OrcaOperation($Operation) {
         }
     }
     # Why: an app can activate itself and hand the foreground back during the observe, so sample before it too.
-    $patternTookForeground = $action.path -eq "accessibility" -and (Test-OrcaTargetTookForeground $foregroundBefore $process)
+    $patternTookForeground = $action.path -eq "accessibility" -and (Test-WhaleTargetTookForeground $foregroundBefore $process)
     # After the foreground sample, which must not wait on the readback.
-    if ($action.path -eq "accessibility") { Add-OrcaToggleVerification $action $element $toggleBefore }
+    if ($action.path -eq "accessibility") { Add-WhaleToggleVerification $action $element $toggleBefore }
 
     try {
         try {
             # Why: the observe reads the process and window the input went to, even if the action retitled it.
-            $snapshot = New-OrcaSnapshot "pid:$($process.Id)" $screenshotRequest ([int64]$handle) $null
+            $snapshot = New-WhaleSnapshot "pid:$($process.Id)" $screenshotRequest ([int64]$handle) $null
         } catch {
             if ($_.Exception.Message -like "window_not_responding:*") { throw }
             # Why: only a target window the action closed may hand the observe to the app's main window.
-            if ([OrcaDesktopWin32]::IsTargetWindow($handle, [int]$process.Id)) { throw }
+            if ([WhaleDesktopWin32]::IsTargetWindow($handle, [int]$process.Id)) { throw }
             if ($null -eq $action.verification) {
                 $action | Add-Member -NotePropertyName verification -NotePropertyValue ([pscustomobject]@{ state = "unverified"; reason = "window_changed" })
             }
-            $snapshot = New-OrcaSnapshot "pid:$($process.Id)" $screenshotRequest $null $null
+            $snapshot = New-WhaleSnapshot "pid:$($process.Id)" $screenshotRequest $null $null
         }
     } catch {
         # Why: the input was already sent, so the pre-action "nothing was sent" wording would invite a duplicate retry.
         if ($_.Exception.Message -like "window_not_responding:*") {
-            throw "window_not_responding: $(Get-OrcaAppName $process) stopped responding after the action was sent; the action may already have been delivered"
+            throw "window_not_responding: $(Get-WhaleAppName $process) stopped responding after the action was sent; the action may already have been delivered"
         }
         throw
     }
     # Why: real mouse and key input needs the target in front. WPF and others activate their own window for UIA patterns,
     # sometimes after the call returns, so those are measured again once the observe above has given them time.
-    $delivery = if ($action.path -eq "accessibility" -and -not $patternTookForeground -and -not (Test-OrcaTargetTookForeground $foregroundBefore $process)) { "background" } else { "foreground" }
+    $delivery = if ($action.path -eq "accessibility" -and -not $patternTookForeground -and -not (Test-WhaleTargetTookForeground $foregroundBefore $process)) { "background" } else { "foreground" }
     $action | Add-Member -NotePropertyName delivery -NotePropertyValue $delivery
     [pscustomobject]@{ ok = $true; action = $action; snapshot = $snapshot }
 }
 
-function Invoke-OrcaServeLoop {
+function Invoke-WhaleServeLoop {
     # Announce readiness after Add-Type and before reading: absence proves no request ran and permits safe replay.
     # A missing response cannot prove that; replay could duplicate input.
     [Console]::Out.WriteLine('{"ready":true}')
@@ -3051,7 +3051,7 @@ function Invoke-OrcaServeLoop {
         try {
             $operation = $line | ConvertFrom-Json
             $requestId = $operation.requestId
-            $response = Invoke-OrcaOperation $operation
+            $response = Invoke-WhaleOperation $operation
         } catch {
             $response = [pscustomobject]@{ ok = $false; error = [string]$_.Exception.Message }
             # ConvertFrom-Json can fail before reading id; recover it from raw input so the error reaches its request
@@ -3070,14 +3070,14 @@ function Invoke-OrcaServeLoop {
 }
 
 if ($Serve) {
-    Invoke-OrcaServeLoop
+    Invoke-WhaleServeLoop
 } elseif ([string]::IsNullOrWhiteSpace($OperationPath)) {
-    Write-OrcaJson ([pscustomobject]@{ ok = $false; error = "runtime.ps1 requires an operation path or -Serve" })
+    Write-WhaleJson ([pscustomobject]@{ ok = $false; error = "runtime.ps1 requires an operation path or -Serve" })
 } else {
     try {
-        $operation = Read-OrcaOperation $OperationPath
-        Write-OrcaJson (Invoke-OrcaOperation $operation)
+        $operation = Read-WhaleOperation $OperationPath
+        Write-WhaleJson (Invoke-WhaleOperation $operation)
     } catch {
-        Write-OrcaJson ([pscustomobject]@{ ok = $false; error = [string]$_.Exception.Message })
+        Write-WhaleJson ([pscustomobject]@{ ok = $false; error = [string]$_.Exception.Message })
     }
 }

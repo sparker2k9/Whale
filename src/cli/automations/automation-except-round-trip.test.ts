@@ -20,7 +20,7 @@ const parseFlags = (argv: string[]) => {
 
 describe('automations --on except= RPC round-trip', () => {
   it('passes exceptFrom through the strict RPC schemas on create and edit', async () => {
-    const client = new RuntimeClient('/unused', undefined, null, null, 'orca')
+    const client = new RuntimeClient('/unused', undefined, null, null, 'whale')
     const created: unknown[] = []
     const updated: unknown[] = []
     vi.spyOn(client, 'call').mockImplementation(async (method, params) => {

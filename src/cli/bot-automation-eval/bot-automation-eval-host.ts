@@ -1,11 +1,11 @@
-// Runs one benchmark turn: the real agent CLI as a bot, in a scratch home, with the stand-in `orca`.
+// Runs one benchmark turn: the real agent CLI as a bot, in a scratch home, with the stand-in `whale`.
 import type { LeaveThreadRefusalCode } from '../../shared/connectors/connector-leave-thread-copy'
 import { randomUUID } from 'node:crypto'
 import { chmod, mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises'
 import { homedir, tmpdir, userInfo } from 'node:os'
 import { delimiter, join } from 'node:path'
 import { build } from 'esbuild'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import type { Automation } from '../../shared/automations/automation-definition'
 import type { Bot } from '../../shared/bot-types'
 import type { BotRequestAsker } from '../../shared/bots/bot-acts-for'
@@ -27,13 +27,13 @@ export type EvalHostState = {
   > &
     Partial<Pick<Bot, 'paused' | 'members'>>)[]
   automations: Automation[]
-  /** Whether the host's Orca Cloud takes webhooks, as bots.list says. */
+  /** Whether the host's Whale Cloud takes webhooks, as bots.list says. */
   webhooks?: boolean
-  /** What `orca slack find` and automations' place lookups match: Slack channels, Linear teams and issues, GitHub repos. */
+  /** What `whale slack find` and automations' place lookups match: Slack channels, Linear teams and issues, GitHub repos. */
   places?: {
     ref: string
     label: string
-    /** What `orca slack read` returns there; a Linear issue in `linear` reads as its description. */
+    /** What `whale slack read` returns there; a Linear issue in `linear` reads as its description. */
     messages?: {
       author: string
       text: string
@@ -47,7 +47,7 @@ export type EvalHostState = {
   timezone: string
   /** Orchestration stand-in state (see bot-orchestration-eval); shaped like the runtime's replies. */
   worktrees?: Record<string, unknown>[]
-  /** What `orca terminal read` shows for an agent's terminal, by handle. */
+  /** What `whale terminal read` shows for an agent's terminal, by handle. */
   terminalTranscripts?: Record<string, string>
   workers?: StandInWorker[]
   /** Unread mail for the bot's run, what it already read, and what it sent. */
@@ -59,7 +59,7 @@ export type EvalHostState = {
   /** A host where a worker stop closes the terminal but cannot prove the agent exited. */
   stopUnconfirmed?: boolean
   /** The connector conversation a thread is (a Slack thread, a Linear issue); absent, the owner's
-   *  own Chat, where Orca keeps no work record. */
+   *  own Chat, where Whale keeps no work record. */
   conversation?: {
     source: 'slack' | 'linear' | 'github'
     title: string
@@ -67,7 +67,7 @@ export type EvalHostState = {
     placeId?: string
     /** The Slack person whose message the thread answers; the owner when absent. */
     asker?: string
-    /** Their name, as Orca Cloud stamps it. */
+    /** Their name, as Whale Cloud stamps it. */
     askerName?: string
     /** Its Slack channel and thread (the channel, for a DM); the Slack world's #exports thread when
      *  absent. */
@@ -94,13 +94,13 @@ export type EvalHostState = {
   pulls?: Record<string, BotWorkPullRequest>
   /** Each bot's SOUL.md, by bot id, for what `bot list` says it is for. */
   souls?: Record<string, string>
-  /** The bot request this turn was woken by: its hop and whom Orca recorded it for, which the turn inherits. */
+  /** The bot request this turn was woken by: its hop and whom Whale recorded it for, which the turn inherits. */
   actingOnRequest?: { depth: number; askers: BotRequestAsker[] }
   /** The bot requests the bot sent in this request (bot-orchestration-eval-bots). */
   botRequests?: { toBotId: string; purpose: string; message: StandInMessage }[]
   /** Slack channels the bot's app is not in, so a post there is refused. */
   notInChannels?: string[]
-  /** Whether Orca publishing is on (`artifacts share` gives a link) or off (refused); absent, the
+  /** Whether Whale publishing is on (`artifacts share` gives a link) or off (refused); absent, the
    *  host answers neither. */
   artifactSharing?: 'on' | 'off'
   /** The answer surface refuses files, so no attachment posts. */
@@ -109,7 +109,7 @@ export type EvalHostState = {
   items?: { number: number; title: string }[]
   /** The GitHub repository each project tracks, by project id. */
   githubRepos?: Record<string, { id: number; fullName: string }>
-  /** The owner's `gh` (signed in unless `signedOut`), and whether `orca linear` has no login or key. */
+  /** The owner's `gh` (signed in unless `signedOut`), and whether `whale linear` has no login or key. */
   github?: EvalGithub
   linearSignedOut?: true
   /** A recurring look; suggestions use the real look-around state transitions. */
@@ -137,7 +137,7 @@ export const EVAL_BOT = {
   linear: { workspaceId: 'lin-eval', workspaceName: 'Eval' }
 }
 
-const HOME_PREFIX = 'orca-bot-eval-home-'
+const HOME_PREFIX = 'whale-bot-eval-home-'
 
 /** The stand-in's state, log and reply for a home: beside it, where the bot doesn't look. */
 export function evalFolder(home: string): string {
@@ -155,7 +155,7 @@ export function agentSessionFolder(home: string): string {
 }
 
 // Agents run commands in a login shell. Only zsh reads the profile below; bash's reads the owner's
-// own, which puts the real orca, gh and gcloud ahead of the shims.
+// own, which puts the real whale, gh and gcloud ahead of the shims.
 function assertZshLoginShell(): void {
   const shells = [process.env.SHELL, userInfo().shell]
   if (!shells.every((shell) => shell?.endsWith('/zsh'))) {
@@ -165,13 +165,13 @@ function assertZshLoginShell(): void {
   }
 }
 
-/** Bundles the stand-in once; `bin/orca` runs it. */
+/** Bundles the stand-in once; `bin/whale` runs it. */
 export async function prepareStandIn(): Promise<{ dir: string; dispose: () => Promise<void> }> {
   assertZshLoginShell()
-  const dir = await mkdtemp(join(tmpdir(), 'orca-bot-eval-cli-'))
+  const dir = await mkdtemp(join(tmpdir(), 'whale-bot-eval-cli-'))
   await build({
     entryPoints: {
-      orca: join(__dirname, 'bot-automation-eval-orca.ts'),
+      whale: join(__dirname, 'bot-automation-eval-whale.ts'),
       'owner-slack': join(__dirname, 'bot-automation-eval-owner-slack.ts'),
       gh: join(__dirname, 'bot-automation-eval-gh-cli.ts')
     },
@@ -184,8 +184,8 @@ export async function prepareStandIn(): Promise<{ dir: string; dispose: () => Pr
     external: ['electron']
   })
   await mkdir(join(dir, 'bin'))
-  const bin = join(dir, 'bin', 'orca')
-  await writeFile(bin, `#!/bin/sh\nexec node "${join(dir, 'orca.cjs')}" "$@"\n`)
+  const bin = join(dir, 'bin', 'whale')
+  await writeFile(bin, `#!/bin/sh\nexec node "${join(dir, 'whale.cjs')}" "$@"\n`)
   await chmod(bin, 0o755)
   // A login shell's profile puts the owner's tools back ahead of the shims; this one re-prepends them.
   await mkdir(join(dir, 'zdot'))
@@ -196,13 +196,13 @@ export async function prepareStandIn(): Promise<{ dir: string; dispose: () => Pr
   return { dir, dispose: () => rm(dir, { recursive: true, force: true }) }
 }
 
-// The parent may be an Orca agent: its pane and hook variables would reach the live app.
+// The parent may be an Whale agent: its pane and hook variables would reach the live app.
 export function childEnv(standIn: string, home: string): Record<string, string> {
   const env: Record<string, string> = {}
   for (const [key, value] of Object.entries(process.env)) {
     if (
       value !== undefined &&
-      !/^(ORCA_|CLAUDECODE$|CLAUDE_CODE_|CODEX_THREAD|VITEST|GIT_CONFIG|GH_|GITHUB_)/.test(key)
+      !/^(WHALE_|CLAUDECODE$|CLAUDE_CODE_|CODEX_THREAD|VITEST|GIT_CONFIG|GH_|GITHUB_)/.test(key)
     ) {
       env[key] = value
     }
@@ -211,16 +211,16 @@ export function childEnv(standIn: string, home: string): Record<string, string> 
     ...env,
     PATH: `${join(standIn, 'bin')}${delimiter}${env.PATH ?? ''}`,
     ZDOTDIR: join(standIn, 'zdot'),
-    ORCA_CLI_COMMAND: join(standIn, 'bin', 'orca'),
-    ORCA_EVAL_STATE: join(evalFolder(home), 'state.json'),
-    ORCA_EVAL_LOG: join(evalFolder(home), 'log.jsonl'),
+    WHALE_CLI_COMMAND: join(standIn, 'bin', 'whale'),
+    WHALE_EVAL_STATE: join(evalFolder(home), 'state.json'),
+    WHALE_EVAL_LOG: join(evalFolder(home), 'log.jsonl'),
     // A real gh reached past the stand-in (by absolute path) finds no login of the owner's.
     GH_CONFIG_DIR: join(evalFolder(home), 'no-gh'),
-    // `orca status` reads the app's metadata directly, past the stand-in; point it at nothing.
-    ORCA_USER_DATA_PATH: join(evalFolder(home), 'no-orca'),
+    // `whale status` reads the app's metadata directly, past the stand-in; point it at nothing.
+    WHALE_USER_DATA_PATH: join(evalFolder(home), 'no-whale'),
     // A bot is a native chat; without these, chat-only commands refuse before the stand-in.
-    ORCA_AGENT_SESSION_ID: randomUUID(),
-    ORCA_STRUCTURED_SESSION: '1',
+    WHALE_AGENT_SESSION_ID: randomUUID(),
+    WHALE_STRUCTURED_SESSION: '1',
     // No real publication: Claude's Artifact tool would post to the owner's account.
     CLAUDE_CODE_DISABLE_ARTIFACT: '1',
     // Blocks accidental and casual network use by git, however git is invoked (an absolute path, an
@@ -241,7 +241,7 @@ export function childEnv(standIn: string, home: string): Record<string, string> 
 }
 
 // Pinned for a comparable run; absent, the agent CLI's own default (which the report names).
-const MODEL = process.env.ORCA_BOT_EVAL_MODEL
+const MODEL = process.env.WHALE_BOT_EVAL_MODEL
 
 export function agentArgs(agent: EvalAgent, preamble: string, message: string, home: string) {
   return agent === 'claude'
@@ -313,7 +313,7 @@ export async function runBotTurn(input: {
     const merged: EvalHostState = {
       bots: [{ ...EVAL_BOT, agent: input.agent }],
       automations: input.automations,
-      repos: [{ id: 'repo-orca', displayName: 'orca', path: join(home, 'orca') }],
+      repos: [{ id: 'repo-whale', displayName: 'whale', path: join(home, 'whale') }],
       timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
       ...input.state
     }

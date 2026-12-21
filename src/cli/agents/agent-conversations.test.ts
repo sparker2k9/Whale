@@ -8,14 +8,14 @@ afterEach(() => {
 
 it('does not split an emoji at the 200-code-unit last-reply cut', async () => {
   const a199 = 'a'.repeat(199)
-  const client = new RuntimeClient('/tmp/orca-unused', 1_000, null, null)
+  const client = new RuntimeClient('/tmp/whale-unused', 1_000, null, null)
   vi.spyOn(client, 'call').mockResolvedValue({
     id: 'req_agents',
     ok: true,
     result: {
       agents: [
         {
-          orcaSessionId: 's1',
+          whaleSessionId: 's1',
           kind: 'terminal',
           agent: 'codex',
           state: 'done',

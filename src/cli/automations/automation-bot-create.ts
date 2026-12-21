@@ -114,7 +114,7 @@ function withAgentSetup(
 
 type RunsInChoice = Pick<AutomationBotTarget, 'runsIn' | 'chat'>
 
-/** new, chat (the Home Chat), or chat:<id> for one of the bot's chats as `orca bot chats` prints it. */
+/** new, chat (the Home Chat), or chat:<id> for one of the bot's chats as `whale bot chats` prints it. */
 function parseRunsIn(raw: string | undefined, fallback: AutomationBotRunsIn): RunsInChoice {
   if (raw === undefined || raw === 'new' || raw === 'chat') {
     return { runsIn: raw ?? fallback }
@@ -152,7 +152,7 @@ function parseResultsTo(raw: string | undefined): AutomationBotResultsTo | undef
 }
 
 // A run started only by Slack, GitHub or Linear events answers in that event's thread unless told
-// otherwise, where the host's Orca Cloud can bind the thread.
+// otherwise, where the host's Whale Cloud can bind the thread.
 function defaultResultsTo(
   runsIn: AutomationBotRunsIn,
   on: readonly AutomationEventTrigger[] | undefined,

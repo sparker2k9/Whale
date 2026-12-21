@@ -37,7 +37,7 @@ export async function automationItemFlag(
   if (!status.result.capabilities?.includes(BOTS_ITEM_WAITING_CAPABILITY)) {
     throw new RuntimeClientError(
       'incompatible_runtime',
-      'This Orca host cannot link automations to items. Update Orca on that host.'
+      'This Whale host cannot link automations to items. Update Whale on that host.'
     )
   }
   const shown = await client.call<{ item: BotItem }>('bots.items.show', {
@@ -72,7 +72,7 @@ export async function linkAutomationToItem(
     const why = error instanceof Error ? error.message : String(error)
     throw new RuntimeClientError(
       'invalid_argument',
-      `Created automation ${automationId}, but linking it to item ${item} failed: ${why} Link it with \`orca bot item link ${item} ${ref}\`.`
+      `Created automation ${automationId}, but linking it to item ${item} failed: ${why} Link it with \`whale bot item link ${item} ${ref}\`.`
     )
   }
 }

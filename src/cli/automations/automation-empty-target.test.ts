@@ -12,7 +12,7 @@ const parseFlags = (argv: string[]) => {
 
 describe('automations target flags: an explicit empty selector must fail', () => {
   // An unset variable (`--workspace "$W"`) arrives as an empty string, not a valueless flag.
-  const client = new RuntimeClient('/unused', undefined, null, null, 'orca')
+  const client = new RuntimeClient('/unused', undefined, null, null, 'whale')
 
   it('rejects an empty --workspace instead of falling back to the caller workspace', async () => {
     const flags = parseFlags(['automations', 'create', '--workspace', ''])

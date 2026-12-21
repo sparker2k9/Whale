@@ -9,7 +9,7 @@ afterEach(() => {
 
 describe('automations edit schedule flags', () => {
   it('rejects --trigger none with --schedule before any runtime call, and none alone clears the schedule', async () => {
-    const client = new RuntimeClient('/unused', undefined, null, null, 'orca')
+    const client = new RuntimeClient('/unused', undefined, null, null, 'whale')
     const call = vi.spyOn(client, 'call').mockRejectedValue(new Error('Unexpected runtime call'))
     const flags = new Map([
       ['id', 'automation'],
@@ -44,7 +44,7 @@ describe('automations edit schedule flags', () => {
 
 describe('automations edit --trigger', () => {
   it('sends a lowercase RRULE in uppercase so an older host parses it', async () => {
-    const client = new RuntimeClient('/unused', undefined, null, null, 'orca')
+    const client = new RuntimeClient('/unused', undefined, null, null, 'whale')
     const call = vi.spyOn(client, 'call').mockResolvedValue({
       id: 'request',
       ok: true,
@@ -70,7 +70,7 @@ describe('automations edit --trigger', () => {
 
 describe('automations --prompt', () => {
   it('rejects a whitespace-only --prompt on create and passes valid text through unchanged', async () => {
-    const client = new RuntimeClient('/unused', undefined, null, 'test-host', 'orca')
+    const client = new RuntimeClient('/unused', undefined, null, 'test-host', 'whale')
     const call = vi.spyOn(client, 'call').mockRejectedValue(new Error('Unexpected runtime call'))
     const flags = new Map([
       ['name', 'Daily review'],
@@ -99,7 +99,7 @@ describe('automations --prompt', () => {
   })
 
   it.each(['', ' \t\n'])('rejects a blank --prompt %j on edit', async (prompt) => {
-    const client = new RuntimeClient('/unused', undefined, null, null, 'orca')
+    const client = new RuntimeClient('/unused', undefined, null, null, 'whale')
     vi.spyOn(client, 'call').mockRejectedValue(new Error('Unexpected runtime call'))
     const flags = new Map([
       ['id', 'automation'],
@@ -117,7 +117,7 @@ describe('automations create --base-branch', () => {
     { value: '   ', expected: undefined },
     { value: ' main ', expected: 'main' }
   ])('sends $expected for --base-branch "$value"', async ({ value, expected }) => {
-    const client = new RuntimeClient('/unused', undefined, null, 'test-host', 'orca')
+    const client = new RuntimeClient('/unused', undefined, null, 'test-host', 'whale')
     const call = vi
       .spyOn(client, 'call')
       .mockResolvedValue({ id: 'request', ok: true, result: {}, _meta: { runtimeId: 'host' } })
@@ -143,7 +143,7 @@ describe('automations runs', () => {
     ['cursor', 'Missing value for --cursor'],
     ['limit', 'Missing value for --limit.']
   ])('rejects an empty --%s before reading any runs', async (option, message) => {
-    const client = new RuntimeClient('/unused', undefined, null, null, 'orca')
+    const client = new RuntimeClient('/unused', undefined, null, null, 'whale')
     const call = vi.spyOn(client, 'call').mockRejectedValue(new Error('Unexpected runtime call'))
 
     await expect(

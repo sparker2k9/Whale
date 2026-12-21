@@ -1,16 +1,16 @@
 #!/bin/bash
-# deb/rpm must register orca-ide for headless hosts where the in-app installer cannot run.
+# deb/rpm must register whale-ide for headless hosts where the in-app installer cannot run.
 # The shim resolves the app relative to itself, so a symlink works; discover the install directory
 # because electron-builder sanitizes productName.
 set -e
 
-link="/usr/bin/orca-ide"
+link="/usr/bin/whale-ide"
 
 is_owned_link() {
   [ -L "$link" ] || return 1
   local link_target candidate candidate_target
   link_target="$(readlink -f -- "$link" 2>/dev/null || true)"
-  for candidate in /opt/Orca/resources/bin/orca-ide /opt/orca-ide/resources/bin/orca-ide /opt/orca/resources/bin/orca-ide; do
+  for candidate in /opt/Whale/resources/bin/whale-ide /opt/whale-ide/resources/bin/whale-ide /opt/whale/resources/bin/whale-ide; do
     candidate_target="$(readlink -f -- "$candidate" 2>/dev/null || true)"
     if [ -n "$candidate_target" ] && [ "$link_target" = "$candidate_target" ]; then
       return 0
@@ -19,7 +19,7 @@ is_owned_link() {
   return 1
 }
 
-for dir in /opt/Orca /opt/orca-ide /opt/orca; do
+for dir in /opt/Whale /opt/whale-ide /opt/whale; do
   # Never harden through a symlinked install root: chmod would dereference it and
   # strip permissions on whatever the link points at, outside the package tree.
   if [ -d "$dir" ] && [ ! -L "$dir" ]; then
@@ -42,18 +42,18 @@ for dir in /opt/Orca /opt/orca-ide /opt/orca; do
       chmod 4755 "$sandbox" || true
     fi
 
-    shim="$dir/resources/bin/orca-ide"
+    shim="$dir/resources/bin/whale-ide"
     if [ -d "$dir/resources" ] && [ ! -L "$dir/resources" ] &&
       [ -d "$dir/resources/bin" ] && [ ! -L "$dir/resources/bin" ] &&
       [ -f "$shim" ] && [ ! -L "$shim" ] && [ -x "$shim" ]; then
-      # Only manage our own symlink; never clobber an unrelated /usr/bin/orca-ide.
+      # Only manage our own symlink; never clobber an unrelated /usr/bin/whale-ide.
       if { [ ! -e "$link" ] && [ ! -L "$link" ]; } || is_owned_link; then
         ln -sfn -- "$shim" "$link"
       fi
       break
     fi
   elif [ -L "$dir" ]; then
-    echo "orca-ide: $dir is a symlink; skipping sandbox and CLI setup" >&2
+    echo "whale-ide: $dir is a symlink; skipping sandbox and CLI setup" >&2
   fi
 done
 

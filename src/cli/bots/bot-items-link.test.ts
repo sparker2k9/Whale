@@ -8,7 +8,7 @@ import { BOT_ITEM_HANDLERS } from './bot-items'
 
 describe('bot item link CLI file preservation', () => {
   it('marks an existing bare file matching a terminal handle shape as file: while leaving non-existent handles raw', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-item-link-cli-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-item-link-cli-'))
     const logSpy = vi.spyOn(console, 'log').mockImplementation(() => undefined)
     const sent: { method: string; params: unknown }[] = []
     try {

@@ -3,7 +3,7 @@ import type { GoogleSetupRun } from '../../shared/google/google-setup-run'
 import type { HandlerContext } from '../dispatch/dispatch'
 import { BOT_GOOGLE_SETUP_HANDLERS, formatGoogleSetupRun } from './bot-google-setup'
 
-describe('orca bot google-setup set --account', () => {
+describe('whale bot google-setup set --account', () => {
   it('refuses an empty --account instead of dropping it and saving the other fields', () => {
     const call = vi.fn()
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the handler reads only flags before it fails.
@@ -24,7 +24,7 @@ describe('orca bot google-setup set --account', () => {
   })
 })
 
-describe('orca bot google-setup show', () => {
+describe('whale bot google-setup show', () => {
   it('says where the path card is while no path is picked', () => {
     const run: GoogleSetupRun = {
       id: 'run-1',

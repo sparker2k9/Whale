@@ -1,4 +1,4 @@
-// `orca bot tools`: a bot's own tools (MCP servers) beside the ones it gets from its owner's agent.
+// `whale bot tools`: a bot's own tools (MCP servers) beside the ones it gets from its owner's agent.
 import { createInterface } from 'node:readline'
 import { BOTS_TOOLS_OWNED_SIGN_IN_RUNTIME_CAPABILITY } from '../../shared/bot-runtime-capabilities'
 import type { BotOwnTool, BotToolProblem, BotTools } from '../../shared/bot-tools'
@@ -47,7 +47,7 @@ async function target(context: Pick<HandlerContext, 'flags' | 'client'>) {
 
 const problemText = (problem: BotToolProblem): string =>
   problem.kind === 'sign-in'
-    ? 'needs sign-in: `orca bot tools connect <name>`'
+    ? 'needs sign-in: `whale bot tools connect <name>`'
     : problem.kind === 'unconfirmed'
       ? 'native connection not confirmed'
       : `won't start${problem.detail ? `: ${problem.detail}` : ''}`
@@ -60,7 +60,7 @@ export function formatBotTools(
     const problem = problems[tool.name]
     return `${tool.name}  ${tool.detail}${problem ? `  (${problemText(problem)})` : ''}`
   })
-  // Bots name their agent as the product does; show the inherited line whenever Orca reads it.
+  // Bots name their agent as the product does; show the inherited line whenever Whale reads it.
   const showInherited = tools.inherited.length > 0 || INHERITED_CONFIG_AGENTS.has(tools.agent)
   const agent = tools.agent === 'claude' ? 'Claude Code' : formatAgentTypeLabel(tools.agent)
   return [
@@ -145,7 +145,7 @@ function relayPastedAddresses(
 }
 
 /**
- * Signs a paired server's bot in to an app Orca signs in to: the server runs it, this terminal shows
+ * Signs a paired server's bot in to an app Whale signs in to: the server runs it, this terminal shows
  * the page, and the address the browser lands on is pasted back here.
  */
 export async function runRemoteBotToolSignIn(
@@ -160,7 +160,7 @@ export async function runRemoteBotToolSignIn(
   await assertHostCapability(
     ctx,
     BOTS_TOOLS_OWNED_SIGN_IN_RUNTIME_CAPABILITY,
-    `Update Orca on ${host} to sign in to apps.`
+    `Update Whale on ${host} to sign in to apps.`
   )
   const started = await ctx.client.call<BotToolSignInAttemptView>('bots.tools.signIn.start', {
     ...target,
@@ -190,8 +190,8 @@ export async function runRemoteBotToolSignIn(
       return relayPastedAddresses(ctx, view, input)
     },
     interrupted: {
-      finished: `Interrupted, but ${name} had already signed in. See it with \`orca bot tools\`.`,
-      unconfirmed: `Interrupted, and ${host} didn't confirm the sign-in stopped. Run \`orca bot tools\` to check.`
+      finished: `Interrupted, but ${name} had already signed in. See it with \`whale bot tools\`.`,
+      unconfirmed: `Interrupted, and ${host} didn't confirm the sign-in stopped. Run \`whale bot tools\` to check.`
     }
   })
   if (done.phase !== 'signedIn') {
@@ -203,7 +203,7 @@ export async function runRemoteBotToolSignIn(
   printResult({ ...started, result: { signedIn: name } }, ctx.json, () => `Signed in to ${name}.`)
 }
 
-/** Whether Orca signs the bot in to the tool itself, as the host lists it. */
+/** Whether Whale signs the bot in to the tool itself, as the host lists it. */
 async function signsInItself(
   ctx: HandlerContext,
   target: { botId?: string },
@@ -237,7 +237,7 @@ export const BOT_TOOLS_HANDLERS: Record<string, CommandHandler> = {
     })
     printResult(result, json, ({ tool }) =>
       tool.remote
-        ? `Added ${tool.name}. If it needs a sign-in: \`orca bot tools connect ${tool.name}\`.`
+        ? `Added ${tool.name}. If it needs a sign-in: \`whale bot tools connect ${tool.name}\`.`
         : `Added ${tool.name}.`
     )
   },
@@ -259,7 +259,7 @@ export const BOT_TOOLS_HANDLERS: Record<string, CommandHandler> = {
         if (finish) {
           throw new RuntimeClientError(
             'invalid_argument',
-            `Run \`orca bot tools connect ${name}\` and paste the address when it asks.`
+            `Run \`whale bot tools connect ${name}\` and paste the address when it asks.`
           )
         }
         await runRemoteBotToolSignIn(ctx, bot, name)
@@ -285,7 +285,7 @@ export const BOT_TOOLS_HANDLERS: Record<string, CommandHandler> = {
     )
     printResult(result, json, ({ authorizationUrl }) =>
       authorizationUrl
-        ? `Ask your owner to open this page and sign in to ${name}:\n${authorizationUrl}\nIf their browser then shows a page that can't load, finish with \`orca bot tools connect ${name} --finish <that address>\`.`
+        ? `Ask your owner to open this page and sign in to ${name}:\n${authorizationUrl}\nIf their browser then shows a page that can't load, finish with \`whale bot tools connect ${name} --finish <that address>\`.`
         : `The sign-in page for ${name} opened in the browser.`
     )
   }

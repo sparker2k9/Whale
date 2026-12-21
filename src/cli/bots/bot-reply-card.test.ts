@@ -37,23 +37,23 @@ const VALID_CARD = {
 
 const tempDirs: string[] = []
 async function makeTempDir(): Promise<string> {
-  const dir = await mkdtemp(join(tmpdir(), 'orca-card-test-'))
+  const dir = await mkdtemp(join(tmpdir(), 'whale-card-test-'))
   tempDirs.push(dir)
   return dir
 }
 
 afterEach(async () => {
   vi.restoreAllMocks()
-  delete process.env.ORCA_AGENT_SESSION_ID
-  delete process.env.ORCA_PANE_KEY
-  delete process.env.ORCA_CLI_CWD
+  delete process.env.WHALE_AGENT_SESSION_ID
+  delete process.env.WHALE_PANE_KEY
+  delete process.env.WHALE_CLI_CWD
   while (tempDirs.length > 0) {
     const dir = tempDirs.pop()!
     await rm(dir, { recursive: true, force: true })
   }
 })
 
-describe('orca bot reply --card-file', () => {
+describe('whale bot reply --card-file', () => {
   it('returns undefined when --card-file is absent', async () => {
     expect(await readReplyCard(flags({ text: 'hello' }), process.cwd())).toBeUndefined()
   })
@@ -103,7 +103,7 @@ describe('orca bot reply --card-file', () => {
     })
     expect(chunksPulled).toBeLessThanOrEqual(6)
 
-    process.env.ORCA_CLI_CWD = '/remote/repo'
+    process.env.WHALE_CLI_CWD = '/remote/repo'
     await expect(
       readReplyCard(flags({ 'card-file': 'card.json' }), process.cwd())
     ).rejects.toMatchObject({
@@ -212,7 +212,7 @@ describe('orca bot reply --card-file', () => {
   })
 
   it('posts a validated card via connector.act and prints human and JSON shapes', async () => {
-    process.env.ORCA_AGENT_SESSION_ID = 'session-card-1'
+    process.env.WHALE_AGENT_SESSION_ID = 'session-card-1'
     const dir = await makeTempDir()
     await writeFile(join(dir, 'card.json'), JSON.stringify(VALID_CARD), 'utf8')
 

@@ -50,7 +50,7 @@ export function formatAccountsBlock(label: string, block: AccountsBlock): string
     block.activeAccountIdsByRuntime?.host,
     ...Object.values(block.activeAccountIdsByRuntime?.wsl ?? {})
   ])
-  // Why the id: `orca account select --account` needs it when one email signs into several orgs.
+  // Why the id: `whale account select --account` needs it when one email signs into several orgs.
   const lines = block.accounts.map((account) => {
     const organization = getClaudeOrganizationLabel(account)
     const mismatchedOrg = account.mismatchedLogin
@@ -62,9 +62,9 @@ export function formatAccountsBlock(label: string, block: AccountsBlock): string
         : account.mismatchedLogin.email
       : null
     const signInHint = mismatched
-      ? ` (signed in as ${mismatched} instead; sign in again in Orca Settings > AI Provider Accounts)`
+      ? ` (signed in as ${mismatched} instead; sign in again in Whale Settings > AI Provider Accounts)`
       : account.needsSignIn
-        ? ' (sign in again in Orca Settings > AI Provider Accounts)'
+        ? ' (sign in again in Whale Settings > AI Provider Accounts)'
         : ''
     return `  ${account.id}  ${getManagedAccountInlineLabel(account)}${
       organization ? `  ${organization}` : ''

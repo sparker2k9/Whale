@@ -9,7 +9,7 @@ import type { RuntimeWorktreeRecord } from '../../shared/worktree/catalog/runtim
 import type { SshTargetSummary } from '../../shared/remote-runtime/ssh/ssh-types'
 import type { Repo } from '../../shared/repository/repo-types'
 import { getRepoRoutingConnectionId } from '../../shared/execution-host/execution-host'
-import { getManagedOrcadSshTargetId } from '../../shared/execution-host/managed-orcad-execution-host'
+import { getManagedWhaledSshTargetId } from '../../shared/execution-host/managed-whaled-execution-host'
 import { listEnvironments } from '../../shared/remote-runtime/host-store/runtime-environment-store'
 import { RuntimeClient } from '../runtime/client'
 import { fetchSshTargetSummaries } from '../hosts/host-selector-alternatives'
@@ -88,7 +88,7 @@ export async function resolveAutomationDestination(
   return (await resolveAutomationWriteTarget(client, target)).destination
 }
 
-/** A local CLI creates a managed SSH host's automation on its Orca server (#24863), by the ids both share. */
+/** A local CLI creates a managed SSH host's automation on its Whale server (#24863), by the ids both share. */
 export async function routeAutomationCreate<
   TCreate extends { repo?: string; workspace?: string; runContext?: unknown }
 >(
@@ -102,7 +102,7 @@ export async function routeAutomationCreate<
   const server =
     repo && connectionId && client.isRemote === false
       ? (await listEnvironments(client.userDataPath)).find(
-          (environment) => getManagedOrcadSshTargetId(environment) === connectionId
+          (environment) => getManagedWhaledSshTargetId(environment) === connectionId
         )
       : undefined
   if (!repo || !server) {
