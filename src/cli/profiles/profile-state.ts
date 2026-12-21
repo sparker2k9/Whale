@@ -17,7 +17,7 @@ import {
   type ProfileStateExportsResult,
   type ProfileStateRollbackResult,
   type ProfileStateRecoverySelector
-} from '../../shared/orca-profiles/profile-state-recovery-command'
+} from '../../shared/whale-profiles/profile-state-recovery-command'
 import {
   canLaunchProfileStateRecovery,
   launchProfileStateRecovery
@@ -88,7 +88,7 @@ async function requireStoppedRuntime(client: RuntimeClient): Promise<void> {
   if (status.reachable || status.legacyPidRunning) {
     throw new RuntimeClientError(
       'runtime_error',
-      'Stop Orca before profile-state rollback so no process can write the SQLite database.'
+      'Stop Whale before profile-state rollback so no process can write the SQLite database.'
     )
   }
 }

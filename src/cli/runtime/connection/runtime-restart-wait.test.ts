@@ -16,7 +16,7 @@ import { runtimeRestartingError } from './runtime-restarting-error'
 describe('runtime restart marker', () => {
   let dir: string
   beforeEach(async () => {
-    dir = await mkdtemp(join(tmpdir(), 'orca-restart-marker-'))
+    dir = await mkdtemp(join(tmpdir(), 'whale-restart-marker-'))
   })
   afterEach(async () => {
     await rm(dir, { recursive: true, force: true })
@@ -61,7 +61,7 @@ describe('runtime restart marker', () => {
     })
 
     // Fresh: it waits, but only until the restart turns overdue (15 s), not a full 30 s.
-    expect(runtimeRestartingError(marker, now).message).toMatch(/^Orca is restarting/)
+    expect(runtimeRestartingError(marker, now).message).toMatch(/^Whale is restarting/)
     while (await wait.shouldRetry()) {
       // keep polling
     }
@@ -75,7 +75,7 @@ describe('runtime restart marker', () => {
     const later = new RuntimeRestartWait(dir, { now: () => now, sleep: async () => expect.fail() })
     expect(await later.shouldRetry()).toBe(false)
 
-    // Expired: no restart at all, so the CLI reports Orca not running.
+    // Expired: no restart at all, so the CLI reports Whale not running.
     expect(await readActiveRuntimeRestart(dir, writtenAt + 90_000)).toBeNull()
   })
 })

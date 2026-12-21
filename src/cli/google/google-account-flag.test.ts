@@ -14,7 +14,7 @@ function emptyAccountContext(call: ReturnType<typeof vi.fn>): HandlerContext {
   } as unknown as HandlerContext
 }
 
-describe('orca google --account', () => {
+describe('whale google --account', () => {
   it('sends the named account and omits an absent one', () => {
     expect(
       googleCallParams(new Map<string, string | boolean>([['account', 'a@x.com']]))

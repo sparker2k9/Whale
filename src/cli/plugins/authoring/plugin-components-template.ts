@@ -8,7 +8,7 @@ import {
 } from './plugin-template-files'
 import { PLUGIN_TYPES_DIR } from './plugin-type-files'
 
-const PANEL_TSX = `import { atom, Badge, Button, Heading, Row, Stack, Text, read, set, update } from 'orca'
+const PANEL_TSX = `import { atom, Badge, Button, Heading, Row, Stack, Text, read, set, update } from 'whale'
 
 const count = atom(0)
 
@@ -27,15 +27,15 @@ export default function Panel() {
         </Button>
       </Row>
       <Text muted size="xs">
-        Edit src/panel.tsx and save: Orca reloads the panel. No build step.
+        Edit src/panel.tsx and save: Whale reloads the panel. No build step.
       </Text>
     </Stack>
   )
 }
 `
 
-const PANEL_TEST_TSX = `// \`orca plugin test .\` runs this in Node with the same runtime and checks Orca uses.
-import { assert, mount, test } from 'orca/testing'
+const PANEL_TEST_TSX = `// \`whale plugin test .\` runs this in Node with the same runtime and checks Whale uses.
+import { assert, mount, test } from 'whale/testing'
 import * as panel from './panel'
 
 test('counts presses and resets', async () => {
@@ -53,13 +53,13 @@ test('counts presses and resets', async () => {
 })
 `
 
-/** Build-less TSX panel: Orca transpiles src/panel.tsx when the panel loads. */
+/** Build-less TSX panel: Whale transpiles src/panel.tsx when the panel loads. */
 export function components(input: PluginTemplateInput): PluginTemplate {
   return {
     description:
-      'Right-sidebar panel written in TSX with Orca components, no build step (needs --approve to load)',
+      'Right-sidebar panel written in TSX with Whale components, no build step (needs --approve to load)',
     files: {
-      'orca-plugin.json': manifest(input, 'A sidebar panel built from Orca components.', {
+      'whale-plugin.json': manifest(input, 'A sidebar panel built from Whale components.', {
         execution: 'sandboxed-ui',
         pluginApi: 1,
         contributes: {
@@ -79,7 +79,7 @@ export function components(input: PluginTemplateInput): PluginTemplate {
       'tsconfig.json': json({ extends: `./${PLUGIN_TYPES_DIR}/tsconfig.json`, include: ['src'] }),
       'README.md': readme(
         input,
-        `A right-sidebar panel written in TSX. Orca transpiles \`src/panel.tsx\` when the panel loads, so there is no build step and no build folder: edit, save, and the panel reloads. \`orca plugin types .\` (also run by \`orca plugin dev watch\`) writes the editor typings to \`${PLUGIN_TYPES_DIR}/\`, which \`tsconfig.json\` extends; run \`npx tsc -p .\` to type-check. \`orca plugin test .\` runs \`src/panel.test.tsx\` in Node with \`orca/testing\`, and \`orca plugin check .\` renders the panel once and reports errors with file:line. Import only \`orca\` and relative files.`
+        `A right-sidebar panel written in TSX. Whale transpiles \`src/panel.tsx\` when the panel loads, so there is no build step and no build folder: edit, save, and the panel reloads. \`whale plugin types .\` (also run by \`whale plugin dev watch\`) writes the editor typings to \`${PLUGIN_TYPES_DIR}/\`, which \`tsconfig.json\` extends; run \`npx tsc -p .\` to type-check. \`whale plugin test .\` runs \`src/panel.test.tsx\` in Node with \`whale/testing\`, and \`whale plugin check .\` renders the panel once and reports errors with file:line. Import only \`whale\` and relative files.`
       ),
       ...COMMON_FILES
     }

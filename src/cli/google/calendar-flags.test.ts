@@ -17,7 +17,7 @@ function runCalendar(action: 'list' | 'get' | 'create' | 'update', args: string[
     SPECS
   )
   const { flags } = normalizeCommandPositionals(SPECS, parsed)
-  const client = new RuntimeClient('/mock/orca', undefined, null, null)
+  const client = new RuntimeClient('/mock/whale', undefined, null, null)
   const call = vi.spyOn(client, 'call').mockResolvedValue({
     id: 'req-1',
     ok: true,

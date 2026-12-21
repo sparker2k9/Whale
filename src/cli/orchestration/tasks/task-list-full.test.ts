@@ -7,7 +7,7 @@ afterEach(() => {
 })
 
 it('keeps task details in full text output and briefs only the spec', async () => {
-  const client = new RuntimeClient('/tmp/orca-unused', 1_000, null, null)
+  const client = new RuntimeClient('/tmp/whale-unused', 1_000, null, null)
   vi.spyOn(client, 'call').mockResolvedValue({
     id: 'req_tasks',
     ok: true,
@@ -44,7 +44,7 @@ it('keeps task details in full text output and briefs only the spec', async () =
 
 it('does not split an emoji at the 60-code-unit task label cut, brief or full', async () => {
   const a59 = 'a'.repeat(59)
-  const client = new RuntimeClient('/tmp/orca-unused', 1_000, null, null)
+  const client = new RuntimeClient('/tmp/whale-unused', 1_000, null, null)
   vi.spyOn(client, 'call').mockResolvedValue({
     id: 'req_tasks',
     ok: true,

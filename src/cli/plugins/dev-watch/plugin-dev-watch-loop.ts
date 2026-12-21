@@ -18,7 +18,7 @@ import {
   type PluginDevWatchShotHost
 } from './plugin-dev-watch-shot'
 
-/** What the loop asks of the Orca host; the handler binds it to RPC for one folder. */
+/** What the loop asks of the Whale host; the handler binds it to RPC for one folder. */
 export type PluginDevWatchHost = {
   refreshTypes(): Promise<string[]>
   /** `approvalFingerprint` overrides `--approve` once the person approved at the prompt. */
@@ -88,7 +88,7 @@ function findEntry(
   return strays.length === 1 ? strays[0] : undefined
 }
 
-/** A check that renders still fails while Orca itself does not run the plugin. */
+/** A check that renders still fails while Whale itself does not run the plugin. */
 function checkEvent(
   pluginKey: string,
   result: PluginDevWatchCheckResult,
@@ -135,7 +135,7 @@ async function startShooter(
 }
 
 /** Loads the folder, then streams its logs and reload status until interrupted. Returns the exit
- *  code. A failed first load throws (approval_required exits 3 like `orca plugin dev load`) unless
+ *  code. A failed first load throws (approval_required exits 3 like `whale plugin dev load`) unless
  *  the person approves it at the `confirm` prompt. */
 export async function runPluginDevWatch(deps: PluginDevWatchDeps): Promise<number> {
   const { host, emit } = deps

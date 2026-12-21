@@ -18,9 +18,9 @@ describe('orchestration brief CLI dispatch', () => {
   })
 
   it('dispatches raw argv through specs, manifest, lazy handler group, and RPC call', async () => {
-    const preamble = 'You are working inside Orca, a multi-agent IDE.\n\n=== TASK ===\nDo work.'
+    const preamble = 'You are working inside Whale, a multi-agent IDE.\n\n=== TASK ===\nDo work.'
     const logSpy = vi.spyOn(console, 'log').mockImplementation(() => undefined)
-    const client = new RuntimeClient('/tmp/orca-unused', 1_000, null, null)
+    const client = new RuntimeClient('/tmp/whale-unused', 1_000, null, null)
     const callSpy = vi.spyOn(client, 'call').mockResolvedValue({
       id: 'req_1',
       ok: true,

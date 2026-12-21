@@ -58,7 +58,7 @@ function rejectLifecycleGroupRecipient(type: string | undefined, to: string): vo
 export const ORCHESTRATION_SEND_HANDLER: Record<string, CommandHandler> = {
   'orchestration send': async (ctx) => {
     const { flags, client, cwd, json } = ctx
-    // An empty --type/--to/--chat/--item/--run/--thread-id/--on/--on-client must fail, not fall back to the host default: status, the caller's own Run, the Home Chat, this Orca.
+    // An empty --type/--to/--chat/--item/--run/--thread-id/--on/--on-client must fail, not fall back to the host default: status, the caller's own Run, the Home Chat, this Whale.
     const type = getPresentStringFlag(flags, 'type')
     const toFlag = getPresentStringFlag(flags, 'to')
     const chat = getPresentStringFlag(flags, 'chat')
@@ -89,7 +89,7 @@ export const ORCHESTRATION_SEND_HANDLER: Record<string, CommandHandler> = {
     const payload = getOptionalStructuredMessagePayload(flags)
     await refuseAgentServerRoute('send', ctx)
     await requirePeerMailCarrier(ctx)
-    // With --on the recipient lives on that server, so this Orca's tabs cannot name it.
+    // With --on the recipient lives on that server, so this Whale's tabs cannot name it.
     const to = toFlag
       ? await resolveRecipientReference(client, toFlag, {
           remote: Boolean(on)
@@ -101,7 +101,7 @@ export const ORCHESTRATION_SEND_HANDLER: Record<string, CommandHandler> = {
     if (
       (type === 'worker_done' || type === 'heartbeat') &&
       !getOptionalStringFlag(flags, 'from') &&
-      !process.env.ORCA_TERMINAL_HANDLE &&
+      !process.env.WHALE_TERMINAL_HANDLE &&
       !readInjectedAgentSessionId()
     ) {
       // Focus cannot establish lifecycle ownership; never guess a worker for an identity-less subprocess.

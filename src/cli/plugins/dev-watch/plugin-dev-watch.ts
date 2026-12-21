@@ -24,13 +24,13 @@ import {
   type LogsResult
 } from '../plugin-runtime'
 
-/** The host did not answer: Orca quit, or the network to a remote server dropped. */
+/** The host did not answer: Whale quit, or the network to a remote server dropped. */
 export class PluginHostUnreachableError extends Error {}
 
 // Why: `dev reload` rejects watch-only flags; the old `--approve` is replaced by the new one.
 const WATCH_ONLY_FLAGS = new Set(['check', 'shot', 'shot-panel', 'approve'])
 
-/** `orca … plugin dev watch <dir>` → `… plugin dev reload <dir>`, so approving keeps this session. */
+/** `whale … plugin dev watch <dir>` → `… plugin dev reload <dir>`, so approving keeps this session. */
 export function devReloadArgs(rawArgs: readonly string[]): string[] {
   const watch = rawArgs.findIndex((arg, index) => arg === 'watch' && rawArgs[index - 1] === 'dev')
   const kept: string[] = []
@@ -117,7 +117,7 @@ function bindShotHost(
 export function bindPluginDevWatchHost(ctx: HandlerContext, path: string): PluginDevWatchHost {
   const approve = ctx.flags.get('approve')
   const check = ctx.flags.get('check') === true
-  // Why local only: the check renders the folder's code on this machine, not on the Orca host.
+  // Why local only: the check renders the folder's code on this machine, not on the Whale host.
   if (check && ctx.client.isRemote) {
     throw new RuntimeClientError(
       'invalid_argument',

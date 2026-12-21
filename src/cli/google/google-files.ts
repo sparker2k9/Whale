@@ -1,4 +1,4 @@
-// `orca drive|docs|sheets`: Drive, Docs and Sheets as the Google account the host has connected;
+// `whale drive|docs|sheets`: Drive, Docs and Sheets as the Google account the host has connected;
 // this reads the command's files and text here and prints the host's answer.
 import { basename } from 'node:path'
 import type {

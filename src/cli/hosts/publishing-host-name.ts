@@ -31,11 +31,11 @@ export async function readPublishingServerName(
 export async function publishingHostSignInError(ctx: HandlerContext): Promise<RuntimeClientError> {
   const server = await readPublishingServerName(ctx)
   if (server == null) {
-    return new RuntimeClientError('authentication_required', 'Sign in to Orca and try again.')
+    return new RuntimeClientError('authentication_required', 'Sign in to Whale and try again.')
   }
-  return new RuntimeClientError('authentication_required', `${server} isn't signed in to Orca.`, {
+  return new RuntimeClientError('authentication_required', `${server} isn't signed in to Whale.`, {
     nextSteps: [
-      `In Orca Settings > Orca Account, select ${server} and sign in, or run \`orca auth login\` on ${server}.`
+      `In Whale Settings > Whale Account, select ${server} and sign in, or run \`whale auth login\` on ${server}.`
     ]
   })
 }

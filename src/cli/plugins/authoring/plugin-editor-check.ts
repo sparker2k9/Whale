@@ -28,7 +28,7 @@ export async function checkPluginEditors(
   appRoot?: string
 ): Promise<PluginEditorCheck[]> {
   const parsed = parsePluginManifest(
-    JSON.parse(await readFile(join(dir, 'orca-plugin.json'), 'utf8'))
+    JSON.parse(await readFile(join(dir, 'whale-plugin.json'), 'utf8'))
   )
   const editors = parsed.ok ? parsed.manifest.contributes.customEditors : []
   if (editors.length === 0) {
@@ -40,7 +40,7 @@ export async function checkPluginEditors(
   )
   const check = loaded.checkPluginEditorEntry
   if (!check) {
-    throw new Error('this Orca build has no custom editor check')
+    throw new Error('this Whale build has no custom editor check')
   }
   const checks: PluginEditorCheck[] = []
   for (const editor of editors) {

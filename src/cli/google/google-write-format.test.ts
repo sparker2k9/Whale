@@ -4,7 +4,7 @@ import { formatGmailDraft } from './google-write-format'
 // Follow-up commands are quoted for the caller's shell; pin POSIX and the default CLI name.
 beforeEach(() => {
   vi.spyOn(process, 'platform', 'get').mockReturnValue('linux')
-  vi.stubEnv('ORCA_CLI_COMMAND', 'orca')
+  vi.stubEnv('WHALE_CLI_COMMAND', 'whale')
 })
 afterEach(() => {
   vi.restoreAllMocks()
@@ -31,8 +31,8 @@ describe('Gmail draft output', () => {
       '--environment build-server'
     )
     expect(text.split('\n').at(-1)).toBe(
-      'Send: orca gmail send gmail:draft:d1 --account ada+work@acme.dev --environment build-server   ' +
-        'Revise: orca gmail draft --draft gmail:draft:d1 --account ada+work@acme.dev --environment build-server …'
+      'Send: whale gmail send gmail:draft:d1 --account ada+work@acme.dev --environment build-server   ' +
+        'Revise: whale gmail draft --draft gmail:draft:d1 --account ada+work@acme.dev --environment build-server …'
     )
   })
 })

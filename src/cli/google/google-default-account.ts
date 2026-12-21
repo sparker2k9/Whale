@@ -1,4 +1,4 @@
-// `orca google default`: the account Google commands and automation rules use when they name none.
+// `whale google default`: the account Google commands and automation rules use when they name none.
 import type { GoogleStatusView } from '../../shared/google/google-connect-types'
 import type { CommandHandler } from '../dispatch/dispatch'
 import { getPresentStringFlag } from '../arguments/flags'
@@ -9,7 +9,7 @@ import { caller, prepare } from './google'
 
 export const GOOGLE_DEFAULT_HANDLERS: Record<string, CommandHandler> = {
   'google default': async (ctx) => {
-    prepare(ctx, 'orca google default')
+    prepare(ctx, 'whale google default')
     const account = getPresentStringFlag(ctx.flags, 'account')
     if (account) {
       const result = await ctx.client.call<{ defaultAccount: string }>('google.default.set', {
@@ -30,7 +30,7 @@ export const GOOGLE_DEFAULT_HANDLERS: Record<string, CommandHandler> = {
     if (defaultAccount === undefined) {
       throw new RuntimeClientError(
         'incompatible_runtime',
-        'Update Orca on this computer to pick a default Google account.'
+        'Update Whale on this computer to pick a default Google account.'
       )
     }
     const accounts = status.result.accounts.map((entry) => entry.email)

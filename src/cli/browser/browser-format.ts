@@ -103,8 +103,8 @@ export type SavedBrowserScreenshot = Omit<BrowserScreenshotResult, 'data'> & {
 }
 
 const BROWSER_SCREENSHOT_TEMP_DIR = {
-  envVar: 'ORCA_BROWSER_SCREENSHOT_TMPDIR',
-  dirName: 'orca-browser-screenshots'
+  envVar: 'WHALE_BROWSER_SCREENSHOT_TMPDIR',
+  dirName: 'whale-browser-screenshots'
 }
 
 // Base64 is unreadable to an agent and the host's disk may be another machine, so save it here.
@@ -266,7 +266,7 @@ export function formatBrowserActionEffects(result: unknown): string {
   }
   if (effects.blockedPrint) {
     lines.push(
-      `${effects.blockedPrint.origin} tried to open the system print dialog, which Orca blocked so it wouldn't take over the user's screen. To save the page as a PDF, run \`pdf\`.`
+      `${effects.blockedPrint.origin} tried to open the system print dialog, which Whale blocked so it wouldn't take over the user's screen. To save the page as a PDF, run \`pdf\`.`
     )
   }
   if (effects.loading) {

@@ -1,5 +1,5 @@
-// General Orca CLI dispatcher, lazy-loaded by `src/cli/index.ts` so lightweight subcommands like
-// `orca mcp stdio-bridge` never import command specs, host selectors, or environment stores.
+// General Whale CLI dispatcher, lazy-loaded by `src/cli/index.ts` so lightweight subcommands like
+// `whale mcp stdio-bridge` never import command specs, host selectors, or environment stores.
 import {
   findCommandSpec,
   isCommandGroup,
@@ -9,7 +9,7 @@ import {
   validateCommandAndFlags
 } from './arguments/args'
 import { specPaths } from './discovery/command-spec'
-import { readOrcaCliVersion } from './cli-version'
+import { readWhaleCliVersion } from './cli-version'
 import { dispatch } from './dispatch/dispatch'
 import {
   resolveEnvironmentSelectorForStore,
@@ -54,9 +54,9 @@ export async function runCliMain(
 ): Promise<void> {
   // Why: version audits use the bundled launcher; Electron intercepts direct binary version flags.
   if (argv.length === 1 && (argv[0] === '--version' || argv[0] === '-v')) {
-    const version = readOrcaCliVersion()
+    const version = readWhaleCliVersion()
     if (!version) {
-      process.stderr.write('Could not determine the Orca version for this build.\n')
+      process.stderr.write('Could not determine the Whale version for this build.\n')
       process.exitCode = 1
       return
     }
@@ -76,7 +76,7 @@ export async function runCliMain(
     await runClaudeTeams(argv.slice(1), cwd)
     return
   }
-  // Why: tools that use orca as BROWSER run it with the URL as the only argument (#21956).
+  // Why: tools that use whale as BROWSER run it with the URL as the only argument (#21956).
   const commandArgv =
     argv.length === 1 && /^https?:\/\//i.test(argv[0]) ? ['open-url', '--url', argv[0]] : argv
   const parsed = normalizeCommandPositionals(
@@ -115,7 +115,7 @@ export async function runCliMain(
     validateCommandAndFlags(COMMAND_SPECS, parsed)
     if (isInertAntigravityMcpConnect(parsed.commandPath, parsed.flags, process.env)) {
       const { serveNoTools } = await import('../main/mcp-servers/agent-files/mcp-connect-bridge.js')
-      await serveNoTools(readOrcaCliVersion() ?? '0.0.0')
+      await serveNoTools(readWhaleCliVersion() ?? '0.0.0')
       process.exitCode = 0
       return
     }
@@ -129,31 +129,31 @@ export async function runCliMain(
       )
     )
     // Every client below uses the default profile; a foreign pane handle must not reach it.
-    if (process.env.ORCA_TERMINAL_HANDLE) {
+    if (process.env.WHALE_TERMINAL_HANDLE) {
       const fence = await import('./runtime/connection/runtime-source-fence.js')
       fence.dropForeignTerminalHandle(process.env)
     }
     refuseConflictingSessionCallerFlags(commandSpec, parsed.flags)
     await refuseLocalManagementSelector(parsed.commandPath, parsed.flags)
     const RuntimeClientClass = await loadRuntimeClientClass()
-    // `--on` runs on the caller's own Orca, which reaches that server; an inherited selection never reroutes it.
-    const onCallersOrca = runsOnCallersOrca(parsed.commandPath, parsed.flags)
+    // `--on` runs on the caller's own Whale, which reaches that server; an inherited selection never reroutes it.
+    const onCallersWhale = runsOnCallersWhale(parsed.commandPath, parsed.flags)
     if (
-      onCallersOrca &&
+      onCallersWhale &&
       (parsed.flags.has('pairing-code') ||
         (parsed.flags.has('environment') &&
           !isLocalEnvironmentSelector(parsed.flags.get('environment'))))
     ) {
       throw new RuntimeClientError(
         'invalid_argument',
-        '--on already names the server; drop --environment. Your own Orca reaches it.'
+        '--on already names the server; drop --environment. Your own Whale reaches it.'
       )
     }
     const ignoreRemoteSelection =
-      onCallersOrca || ignoresRemoteSelection(parsed.commandPath, parsed.flags)
+      onCallersWhale || ignoresRemoteSelection(parsed.commandPath, parsed.flags)
     const pairingCode = ignoreRemoteSelection ? null : parsed.flags.get('pairing-code')
     const environmentSelector = ignoreRemoteSelection ? null : parsed.flags.get('environment')
-    // An explicit local route suppresses ambient ORCA_ENVIRONMENT and pairing codes.
+    // An explicit local route suppresses ambient WHALE_ENVIRONMENT and pairing codes.
     const explicitLocal = isLocalEnvironmentSelector(environmentSelector)
     if (explicitLocal && typeof pairingCode === 'string') {
       throw new RuntimeClientError(
@@ -185,15 +185,15 @@ export async function runCliMain(
           environmentSelector:
             typeof environmentSelector === 'string'
               ? { value: environmentSelector, label: '--environment' }
-              : process.env.ORCA_ENVIRONMENT
-                ? { value: process.env.ORCA_ENVIRONMENT, label: 'ORCA_ENVIRONMENT' }
+              : process.env.WHALE_ENVIRONMENT
+                ? { value: process.env.WHALE_ENVIRONMENT, label: 'WHALE_ENVIRONMENT' }
                 : null
         })
     // Stored host identities use ids, so canonicalize names before any downstream comparison.
     if (hostEnvironmentId !== null) {
       parsed.flags.set('host', `runtime:${hostEnvironmentId}`)
     }
-    // null suppresses RuntimeClient's ORCA_PAIRING_CODE / ORCA_ENVIRONMENT default parameters.
+    // null suppresses RuntimeClient's WHALE_PAIRING_CODE / WHALE_ENVIRONMENT default parameters.
     const suppressed = ignoreRemoteSelection || explicitLocal ? null : undefined
     // An explicit runtime host overrides an ambient pairing code.
     const remotePairingCode =
@@ -236,7 +236,7 @@ export async function runCliMain(
         (parsed.flags.has('environment') ||
           parsed.flags.has('pairing-code') ||
           (typeof hostFlag === 'string' && hostFlag.startsWith('runtime:')) ||
-          Boolean(process.env.ORCA_ENVIRONMENT?.trim() || process.env.ORCA_PAIRING_CODE?.trim())),
+          Boolean(process.env.WHALE_ENVIRONMENT?.trim() || process.env.WHALE_PAIRING_CODE?.trim())),
       remoteServer: describeRemoteServerSelection(parsed.flags),
       conciseOrchestration: parsed.commandPath[0] === 'orchestration' && !parsed.flags.has('full')
     })
@@ -253,22 +253,22 @@ export function runCliExecutable(argv: string[], cwd: string): Promise<void> {
   }).finally(closeAdmittedEnvironmentStore)
 }
 
-const ON_CALLERS_ORCA_COMMANDS: ReadonlySet<string> = new Set(['send', 'reply', 'worker-start'])
+const ON_CALLERS_WHALE_COMMANDS: ReadonlySet<string> = new Set(['send', 'reply', 'worker-start'])
 
-function runsOnCallersOrca(
+function runsOnCallersWhale(
   commandPath: readonly string[],
   flags: ReadonlyMap<string, string | boolean>
 ): boolean {
   return (
     commandPath[0] === 'orchestration' &&
-    ON_CALLERS_ORCA_COMMANDS.has(commandPath[1] ?? '') &&
+    ON_CALLERS_WHALE_COMMANDS.has(commandPath[1] ?? '') &&
     flags.has('on')
   )
 }
 
 async function runClaudeTeams(argv: string[], cwd: string): Promise<void> {
   try {
-    // Forward Claude Code arguments verbatim so new flags work without Orca changes.
+    // Forward Claude Code arguments verbatim so new flags work without Whale changes.
     const client = new (await loadRuntimeClientClass())(undefined, undefined, null, null)
     await dispatch(['claude-teams'], {
       flags: new Map(),
@@ -294,8 +294,8 @@ async function runAgentTeamsTmuxShim(argv: string[]): Promise<void> {
     }>(
       'agentTeams.tmuxCompat',
       {
-        teamId: process.env.ORCA_AGENT_TEAMS_TEAM_ID,
-        token: process.env.ORCA_AGENT_TEAMS_TOKEN,
+        teamId: process.env.WHALE_AGENT_TEAMS_TEAM_ID,
+        token: process.env.WHALE_AGENT_TEAMS_TOKEN,
         envPane: process.env.TMUX_PANE,
         cwd: process.cwd(),
         argv

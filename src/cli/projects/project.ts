@@ -87,7 +87,7 @@ async function getOptionalSetupHostId(
   if (!status.result.capabilities?.includes(PROJECT_HOST_SETUP_HOST_TARGET_RUNTIME_CAPABILITY)) {
     throw new RuntimeClientError(
       'incompatible_runtime',
-      'This Orca server cannot pick a project setup by host yet. Update Orca on the server and try again.'
+      'This Whale server cannot pick a project setup by host yet. Update Whale on the server and try again.'
     )
   }
   // Unresolved, like the setup paths: a removed SSH target's stale setup must stay deletable.
@@ -142,7 +142,7 @@ export const PROJECT_HANDLERS: Record<string, CommandHandler> = {
     if (kind === 'folder' && isRepoKeyedProjectId(args.projectId)) {
       throw new RuntimeClientError(
         'invalid_argument',
-        'Use the Orca app to link folders across hosts. The CLI cannot verify the source folder.'
+        'Use the Whale app to link folders across hosts. The CLI cannot verify the source folder.'
       )
     }
     const result = await callProjectHostSetup<{ result: ProjectHostSetupResult }>(

@@ -33,7 +33,7 @@ describe('orchestration send empty flags', () => {
 
   it.each(EMPTY_FLAGS)('rejects an empty %s instead of sending it', async (flag, args) => {
     const parsed = parseSend(args)
-    const client = new RuntimeClient('/tmp/orca-unused', 1_000, null, null)
+    const client = new RuntimeClient('/tmp/whale-unused', 1_000, null, null)
     const call = vi.spyOn(client, 'call')
 
     await expect(

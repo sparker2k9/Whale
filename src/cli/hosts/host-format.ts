@@ -19,7 +19,7 @@ export function formatHostList(result: {
   const kindLabel: Record<HostListEntry['kind'], string> = {
     local: 'local',
     ssh: 'ssh target',
-    environment: 'orca server',
+    environment: 'whale server',
     wsl: 'wsl host'
   }
   const rows = result.hosts.map(

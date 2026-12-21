@@ -1,10 +1,10 @@
-// Security boundary: `orca pair mobile` asks the desktop UI to open Settings > Mobile and show
+// Security boundary: `whale pair mobile` asks the desktop UI to open Settings > Mobile and show
 // the QR on screen; its output and RPC response must never include pairing codes, tokens, or QR data.
 import { describe, expect, it, vi } from 'vitest'
 import { PAIR_HANDLERS } from './pair'
 import type { RuntimeClient } from '../runtime/client'
 
-describe('orca pair mobile CLI path', () => {
+describe('whale pair mobile CLI path', () => {
   it('opens Settings > Mobile on desktop and never returns or prints any pairing code or QR payload', async () => {
     const writes: string[] = []
     const logSpy = vi.spyOn(console, 'log').mockImplementation((...args) => {
@@ -49,6 +49,6 @@ describe('orca pair mobile CLI path', () => {
     ])
     const combined = writes.join('\n')
     expect(combined).toContain('prod-box')
-    expect(combined).not.toMatch(/orca:\/\/|pairingUrl|deviceToken|inviteToken|data:image\/png/i)
+    expect(combined).not.toMatch(/whale:\/\/|pairingUrl|deviceToken|inviteToken|data:image\/png/i)
   })
 })

@@ -29,7 +29,7 @@ export const BROWSER_TAB_HANDLERS: Record<string, CommandHandler> = {
     let result: RuntimeRpcSuccess<{ browserPageId: string }>
     try {
       const worktree = await getScopedBrowserWorktreeSelector(flags, cwd, client)
-      const fromTabId = process.env.ORCA_TAB_ID
+      const fromTabId = process.env.WHALE_TAB_ID
       result = await client.call<{ browserPageId: string }>(
         'browser.openUrl',
         { url, worktree, ...(fromTabId ? { fromTabId } : {}) },
@@ -94,7 +94,7 @@ export const BROWSER_TAB_HANDLERS: Record<string, CommandHandler> = {
     const worktree = await getScopedBrowserWorktreeSelector(flags, cwd, client)
     // Why the caller's tab: the split should sit beside the terminal that ran the command, not
     // wherever the user last clicked. Spread conditionally so a plain create keeps its old payload.
-    const callerTabId = process.env.ORCA_TAB_ID
+    const callerTabId = process.env.WHALE_TAB_ID
     const result = await client.call<{ browserPageId: string }>(
       'browser.tabCreate',
       {
@@ -119,7 +119,7 @@ export const BROWSER_TAB_HANDLERS: Record<string, CommandHandler> = {
     })
     const closed = result.result.closed !== false
     printResult(result, json, () =>
-      closed ? 'Tab closed' : 'No tab closed: Orca found no browser tab to close.'
+      closed ? 'Tab closed' : 'No tab closed: Whale found no browser tab to close.'
     )
     // A headless host reports closed: false when it found no page, so `tab close && next` stops.
     if (!closed) {

@@ -1,29 +1,29 @@
 import { realpathSync } from 'node:fs'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import {
   PROFILE_STATE_RECOVERY_FLAG,
   PROFILE_STATE_RECOVERY_RESULT_PREFIX,
   profileStateRecoveryResponseSchema,
   type ProfileStateRecoveryRequest,
   type ProfileStateRollbackResult
-} from '../../../shared/orca-profiles/profile-state-recovery-command'
+} from '../../../shared/whale-profiles/profile-state-recovery-command'
 import {
   getExecutableAppArgs,
   resolveAppChildCwd,
-  resolveForegroundOrcaExecutable,
+  resolveForegroundWhaleExecutable,
   appLaunchEnv
-} from '../orca-app-executable'
+} from '../whale-app-executable'
 import { RuntimeClientError } from '../connection/types'
-import { canStartOrcaServer } from '../app-launch/serve-app-launcher'
+import { canStartWhaleServer } from '../app-launch/serve-app-launcher'
 
 export function canLaunchProfileStateRecovery(): boolean {
-  return canStartOrcaServer(process.env)
+  return canStartWhaleServer(process.env)
 }
 
 export async function launchProfileStateRecovery(
   request: ProfileStateRecoveryRequest
 ): Promise<ProfileStateRollbackResult> {
-  const executable = resolveForegroundOrcaExecutable()
+  const executable = resolveForegroundWhaleExecutable()
   const userDataPath = realpathSync(request.userDataPath)
   const response = await runProcess({
     program: executable,
@@ -36,8 +36,8 @@ export async function launchProfileStateRecovery(
     cwd: resolveAppChildCwd(userDataPath),
     env: {
       ...appLaunchEnv(),
-      ORCA_BACKGROUND_LAUNCH: '1',
-      ORCA_USER_DATA_PATH: userDataPath
+      WHALE_BACKGROUND_LAUNCH: '1',
+      WHALE_USER_DATA_PATH: userDataPath
     },
     // Recovery may copy large backups; the lock owner must finish or be explicitly terminated.
     timeoutMs: null
@@ -52,7 +52,7 @@ export async function launchProfileStateRecovery(
     } catch {
       throw new RuntimeClientError(
         'runtime_error',
-        'Orca recovery returned an invalid response. Inspect retained recovery artifacts before retrying.'
+        'Whale recovery returned an invalid response. Inspect retained recovery artifacts before retrying.'
       )
     }
     const result = profileStateRecoveryResponseSchema.safeParse(parsed)
@@ -67,7 +67,7 @@ export async function launchProfileStateRecovery(
   }
   throw new RuntimeClientError(
     'runtime_error',
-    'Orca recovery did not complete successfully. Inspect retained recovery artifacts before retrying.',
+    'Whale recovery did not complete successfully. Inspect retained recovery artifacts before retrying.',
     {
       exitCode: response.code,
       signal: response.signal,

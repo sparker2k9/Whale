@@ -1,5 +1,5 @@
 // Updates can close this connection mid-call; report the outcome from status after the runtime returns.
-import type { OrcadManagedRuntimeStatus } from '../../shared/remote-runtime/orcad-lifecycle/orcad-managed-runtime'
+import type { WhaledManagedRuntimeStatus } from '../../shared/remote-runtime/whaled-lifecycle/whaled-managed-runtime'
 import type { HandlerContext } from '../dispatch/dispatch'
 import { resolveInvokedCliCommand } from '../orchestration/recovery/runtime-compatibility'
 import { printResult } from '../output/command-result-output'
@@ -16,9 +16,9 @@ export async function reportAfterClosedConnection(
 ): Promise<void> {
   for (let attempt = 0; attempt < STATUS_ATTEMPTS; attempt++) {
     await sleep(STATUS_RETRY_MS)
-    let response: RuntimeRpcSuccess<OrcadManagedRuntimeStatus>
+    let response: RuntimeRpcSuccess<WhaledManagedRuntimeStatus>
     try {
-      response = await client.call<OrcadManagedRuntimeStatus>('managedServer.status', selector)
+      response = await client.call<WhaledManagedRuntimeStatus>('managedServer.status', selector)
     } catch {
       continue
     }

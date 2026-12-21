@@ -19,7 +19,7 @@ describe('orchestration ask --to CLI handling', () => {
         COMMAND_SPECS,
         parseArgs(argv, paths, COMMAND_SPECS)
       )
-      const client = new RuntimeClient('/tmp/orca-unused', 1_000, null, null)
+      const client = new RuntimeClient('/tmp/whale-unused', 1_000, null, null)
       const call = vi.spyOn(client, 'call')
 
       await expect(

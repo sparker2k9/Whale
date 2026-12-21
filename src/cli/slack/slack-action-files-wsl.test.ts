@@ -26,8 +26,8 @@ const realPlatform = Object.getOwnPropertyDescriptor(process, 'platform')!
 describe('connector files from a WSL shell whose cwd is under /mnt/c', () => {
   beforeEach(() => {
     Object.defineProperty(process, 'platform', { value: 'win32' })
-    vi.stubEnv('ORCA_CLI_CWD', 'C:\\proj')
-    vi.stubEnv('ORCA_CLI_WSL_DISTRO', 'Ubuntu')
+    vi.stubEnv('WHALE_CLI_CWD', 'C:\\proj')
+    vi.stubEnv('WHALE_CLI_WSL_DISTRO', 'Ubuntu')
     touched.paths.length = 0
   })
 

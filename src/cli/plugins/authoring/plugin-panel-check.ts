@@ -2,7 +2,7 @@ import { existsSync, realpathSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { join, sep } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { z } from 'zod'
 import { pathInsidePluginRoot } from '../../../shared/plugins/artifacts/plugin-root-containment'
 import type { PluginDeclarativeNode } from '../../../shared/plugins/declarative/plugin-declarative-catalog'
@@ -30,9 +30,9 @@ export type PluginPanelCheck = {
   elements: number
   /** What a person notices first, one line each (headings, callouts, empty states, table sizes). */
   summary: string[]
-  /** The drawn tree as plain data (handlers as `[handler]`); `orca plugin check --json` only. */
+  /** The drawn tree as plain data (handlers as `[handler]`); `whale plugin check --json` only. */
   tree?: unknown
-  /** With `drawnTree`: the validated tree exactly as Orca draws it, handlers as `{ $callback }`. */
+  /** With `drawnTree`: the validated tree exactly as Whale draws it, handlers as `{ $callback }`. */
   drawnTree?: PluginDeclarativeNode | null
   issues: PluginPanelCheckIssue[]
   warnings: string[]
@@ -73,7 +73,7 @@ export function pluginStackLocation(dir: string, stack: string | undefined): str
   return undefined
 }
 
-// `src/panel.tsx:4:7: Unexpected token`, as Orca's loaders word transpile and import errors.
+// `src/panel.tsx:4:7: Unexpected token`, as Whale's loaders word transpile and import errors.
 const LOCATED_MESSAGE = /^([^\n:]+\.[a-z]+:\d+:\d+): ([\s\S]*)$/i
 
 /** One issue per distinct problem, located from its message or else its first plugin frame. */
@@ -120,7 +120,7 @@ export type CheckPluginPanelsOptions = {
   panel?: string
   /** Only this scenario of its `.check` file; an unknown name is reported as an issue. */
   scenario?: string
-  /** Also return each render's validated tree as Orca draws it (`drawnTree`), for replay. */
+  /** Also return each render's validated tree as Whale draws it (`drawnTree`), for replay. */
   drawnTree?: boolean
 }
 
@@ -137,7 +137,7 @@ async function checkTargets(
   panelId?: string
 ): Promise<{ panels: CheckTarget[]; main: { path: string; url: string } | null }> {
   const parsed = parsePluginManifest(
-    parseJsonWithoutByteOrderMark(await readFile(join(dir, 'orca-plugin.json'), 'utf8'))
+    parseJsonWithoutByteOrderMark(await readFile(join(dir, 'whale-plugin.json'), 'utf8'))
   )
   if (!parsed.ok) {
     return { panels: [], main: null }
@@ -186,8 +186,8 @@ async function runCheckChild(dir: string, input: CheckChildInput, appRoot?: stri
     env: {
       ...process.env,
       ...node.env,
-      ORCA_PLUGIN_TEST_ROOT: dir,
-      ORCA_PLUGIN_CHECK_PANELS: JSON.stringify(input)
+      WHALE_PLUGIN_TEST_ROOT: dir,
+      WHALE_PLUGIN_CHECK_PANELS: JSON.stringify(input)
     },
     timeoutMs: 60_000
   })
@@ -195,7 +195,7 @@ async function runCheckChild(dir: string, input: CheckChildInput, appRoot?: stri
 
 /**
  * The scenario names `<entry>.check.ts` defines for a panel, in order; empty without the file.
- * Loads the fixture (it may import `orca/testing`), but mounts nothing.
+ * Loads the fixture (it may import `whale/testing`), but mounts nothing.
  */
 export async function readPluginCheckScenarioNames(
   dir: string,
@@ -215,9 +215,9 @@ export async function readPluginCheckScenarioNames(
     }
   ]
   const result = await runCheckChild(dir, { panels, main: null, listOnly: true }, appRoot)
-  const marker = result.stdout.lastIndexOf('__ORCA_CHECK__')
+  const marker = result.stdout.lastIndexOf('__WHALE_CHECK__')
   const listed = scenarioListSchema.safeParse(
-    marker === -1 ? null : JSON.parse(result.stdout.slice(marker + '__ORCA_CHECK__'.length))
+    marker === -1 ? null : JSON.parse(result.stdout.slice(marker + '__WHALE_CHECK__'.length))
   )
   if (!listed.success || !listed.data[0]) {
     throw new Error(
@@ -258,7 +258,7 @@ export async function checkPluginPanels(
     },
     options.appRoot
   )
-  const marker = result.stdout.lastIndexOf('__ORCA_CHECK__')
+  const marker = result.stdout.lastIndexOf('__WHALE_CHECK__')
   if (marker === -1) {
     // The process died before reporting (a syntax error in a module, say): report what it said.
     const message = (result.stderr || result.stdout).trim().split('\n').slice(0, 20).join('\n')
@@ -272,7 +272,7 @@ export async function checkPluginPanels(
     }))
   }
   const reported = checkReportSchema.parse(
-    JSON.parse(result.stdout.slice(marker + '__ORCA_CHECK__'.length))
+    JSON.parse(result.stdout.slice(marker + '__WHALE_CHECK__'.length))
   )
   // Stacks name real paths (macOS /var is /private/var).
   const realDir = realpathSync(dir)
@@ -301,7 +301,7 @@ export function formatPluginPanelCheck(check: PluginPanelCheck): string[] {
     `${head}failed`,
     ...check.issues.map(
       (issue) =>
-        `  ${issue.location ?? check.entry}: ${issue.kind === 'refused' ? 'Orca would refuse this render: ' : ''}${issue.message}`
+        `  ${issue.location ?? check.entry}: ${issue.kind === 'refused' ? 'Whale would refuse this render: ' : ''}${issue.message}`
     ),
     ...check.warnings.map((warning) => `  warning: ${warning}`)
   ]

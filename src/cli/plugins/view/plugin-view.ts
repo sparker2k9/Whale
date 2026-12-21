@@ -74,17 +74,17 @@ const SHOT_RPC_TIMEOUT_MS = 30_000
 // Above the host's 4s per act.
 const SHOT_RPC_ACT_TIMEOUT_MS = 5_000
 
-/** `.orca/` ignores itself in Git, so shots next to a plugin never get committed. */
+/** `.whale/` ignores itself in Git, so shots next to a plugin never get committed. */
 export function defaultPluginShotPath(dir: string, pluginKey: string, panelId: string): string {
   return join(dir, `${pluginKey}-${panelId}.png`)
 }
 
 /** The PNG lands on the machine that runs the CLI, also with --environment. */
 export function resolveLocalShotPath(ctx: HandlerContext, value: string): string {
-  if (process.env.ORCA_CLI_CWD) {
+  if (process.env.WHALE_CLI_CWD) {
     throw new RuntimeClientError(
       'invalid_environment',
-      'orca plugin shot writes the PNG on the machine that runs it, but this shell forwards orca to the Orca host. Run it on the machine that should keep the image.'
+      'whale plugin shot writes the PNG on the machine that runs it, but this shell forwards whale to the Whale host. Run it on the machine that should keep the image.'
     )
   }
   return isAbsolute(value) ? value : resolve(ctx.cwd, value)
@@ -135,7 +135,7 @@ async function shoot(
   if (params.acts && !reply.actions) {
     throw new RuntimeClientError(
       'runtime_unsupported',
-      'This Orca does not run shot --act (it captured without acting); update Orca, then run it again.'
+      'This Whale does not run shot --act (it captured without acting); update Whale, then run it again.'
     )
   }
   const path = outFor(reply.panelId)
@@ -184,7 +184,7 @@ export function formatPluginShot(shot: PluginShotSaved, requestedTheme?: string)
     ...(shot.notes ?? []).map((note) => `  note: ${note}.`),
     ...(requestedTheme && !shot.themeApplied
       ? [
-          `  note: ${requestedTheme} was not applied (${shot.themeReason ?? 'Orca could not paint it'}); it shows ${shot.theme}.`
+          `  note: ${requestedTheme} was not applied (${shot.themeReason ?? 'Whale could not paint it'}); it shows ${shot.theme}.`
         ]
       : []),
     ...(shot.settled
@@ -260,7 +260,7 @@ export const PLUGIN_VIEW_HANDLERS: Record<string, CommandHandler> = {
       ctx,
       result,
       result.kind === 'panel'
-        ? `Showing ${result.title} (${result.pluginKey}/${result.panelId}) in Orca's right sidebar.`
+        ? `Showing ${result.title} (${result.pluginKey}/${result.panelId}) in Whale's right sidebar.`
         : `Opened ${result.filePath} in ${result.title} (${result.pluginKey}/${result.editorId}).`
     )
   },

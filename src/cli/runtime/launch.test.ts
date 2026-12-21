@@ -13,27 +13,27 @@ vi.mock('node:child_process', async (importOriginal) => ({
   spawn: spawnMock
 }))
 
-import { launchOrcaApp } from './launch'
+import { launchWhaleApp } from './launch'
 
-describe('launchOrcaApp', () => {
+describe('launchWhaleApp', () => {
   afterEach(() => {
     vi.unstubAllEnvs()
     spawnMock.mockClear()
   })
 
   it('keeps the WSL bridge caller context out of the app and its terminals', () => {
-    vi.stubEnv('ORCA_OPEN_COMMAND', '')
-    vi.stubEnv('ORCA_APP_EXECUTABLE', '/opt/orca/orca')
-    vi.stubEnv('ORCA_USER_DATA_PATH', '/tmp/orca-launch-test-profile')
-    vi.stubEnv('ORCA_CLI_CWD', '/home/me/repo')
-    vi.stubEnv('ORCA_CLI_WSL_DISTRO', 'Ubuntu')
+    vi.stubEnv('WHALE_OPEN_COMMAND', '')
+    vi.stubEnv('WHALE_APP_EXECUTABLE', '/opt/whale/whale')
+    vi.stubEnv('WHALE_USER_DATA_PATH', '/tmp/whale-launch-test-profile')
+    vi.stubEnv('WHALE_CLI_CWD', '/home/me/repo')
+    vi.stubEnv('WHALE_CLI_WSL_DISTRO', 'Ubuntu')
 
-    launchOrcaApp()
+    launchWhaleApp()
 
     expect(spawnMock).toHaveBeenCalledTimes(1)
     const { env } = spawnMock.mock.calls[0][2]
-    expect(env).not.toHaveProperty('ORCA_CLI_CWD')
-    expect(env).not.toHaveProperty('ORCA_CLI_WSL_DISTRO')
-    expect(env?.ORCA_USER_DATA_PATH).toBe(resolve('/tmp/orca-launch-test-profile'))
+    expect(env).not.toHaveProperty('WHALE_CLI_CWD')
+    expect(env).not.toHaveProperty('WHALE_CLI_WSL_DISTRO')
+    expect(env?.WHALE_USER_DATA_PATH).toBe(resolve('/tmp/whale-launch-test-profile'))
   })
 })

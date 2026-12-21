@@ -10,7 +10,7 @@ describe('orchestration send --for CLI handling', () => {
   it.each(['', '   '])(
     'rejects explicit empty --for (%j) before sending anything',
     async (value) => {
-      const client = new RuntimeClient('/tmp/orca-unused', 1_000, null, null)
+      const client = new RuntimeClient('/tmp/whale-unused', 1_000, null, null)
       const call = vi.spyOn(client, 'call')
 
       await expect(
@@ -34,7 +34,7 @@ describe('orchestration send --for CLI handling', () => {
   )
 
   it('omits forQuestion when --for is absent', async () => {
-    const client = new RuntimeClient('/tmp/orca-unused', 1_000, null, null)
+    const client = new RuntimeClient('/tmp/whale-unused', 1_000, null, null)
     const call = vi.spyOn(client, 'call').mockResolvedValue({
       id: 'req_send',
       ok: true,

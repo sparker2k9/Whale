@@ -1,8 +1,8 @@
-// Lightweight entrypoint for `orca mcp stdio-bridge`: avoids importing RuntimeClient or the HTTP/MCP
+// Lightweight entrypoint for `whale mcp stdio-bridge`: avoids importing RuntimeClient or the HTTP/MCP
 // SDK so wrapped Antigravity stdio MCP servers pay minimal startup cost.
 import { runMcpCommandBridge, type McpCommandLaunchInput } from './mcp-command-launch'
 
-export const MCP_STDIO_TARGET_ENV = 'ORCA_MCP_STDIO_TARGET'
+export const MCP_STDIO_TARGET_ENV = 'WHALE_MCP_STDIO_TARGET'
 const MAX_TARGET_CHUNKS = 128
 
 function readEnvTarget(): McpCommandLaunchInput | null {
@@ -51,13 +51,13 @@ function readEnvTarget(): McpCommandLaunchInput | null {
   }
 }
 
-/** Runs `orca mcp stdio-bridge` from `ORCA_MCP_STDIO_TARGET` env or `[--] <command> [args...]`. */
+/** Runs `whale mcp stdio-bridge` from `WHALE_MCP_STDIO_TARGET` env or `[--] <command> [args...]`. */
 export async function runMcpStdioBridge(argv: readonly string[], cwd: string): Promise<void> {
   let target = readEnvTarget()
   if (!target) {
     const [command, ...args] = argv[0] === '--' ? argv.slice(1) : argv
     if (!command) {
-      process.stderr.write('orca mcp stdio-bridge: missing command\n')
+      process.stderr.write('whale mcp stdio-bridge: missing command\n')
       process.exitCode = 1
       return
     }

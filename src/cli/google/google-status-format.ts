@@ -1,4 +1,4 @@
-// `orca google status` and `orca google connect`'s lines: the client, each account and its
+// `whale google status` and `whale google connect`'s lines: the client, each account and its
 // services, and which bots may use them.
 import type { GoogleClientView } from '../../shared/google/google-client-config'
 import type {

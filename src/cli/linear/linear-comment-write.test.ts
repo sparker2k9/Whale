@@ -8,7 +8,7 @@ import { LINEAR_COMMENT_WRITE_HANDLERS } from './linear-comment-write'
 function run(argv: string[]) {
   const paths = COMMAND_SPECS.flatMap((spec) => specPaths(spec))
   const parsed = normalizeCommandPositionals(COMMAND_SPECS, parseArgs(argv, paths, COMMAND_SPECS))
-  const client = new RuntimeClient('/mock/orca', undefined, null, null)
+  const client = new RuntimeClient('/mock/whale', undefined, null, null)
   const call = vi.spyOn(client, 'call').mockResolvedValue({
     id: 'req-1',
     ok: true,

@@ -11,7 +11,7 @@ describe('orchestration worker-list', () => {
     ['cursor', 'Missing value for --cursor'],
     ['limit', 'Missing value for --limit.']
   ])('rejects an empty --%s before resolving the bound Run', async (option, message) => {
-    const client = new RuntimeClient('/unused', undefined, null, null, 'orca')
+    const client = new RuntimeClient('/unused', undefined, null, null, 'whale')
     const call = vi.spyOn(client, 'call').mockRejectedValue(new Error('Unexpected runtime call'))
 
     await expect(

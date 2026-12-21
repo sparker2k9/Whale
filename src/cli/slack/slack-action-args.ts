@@ -1,4 +1,4 @@
-// Each `orca slack` verb's arguments, from the CLI's flags.
+// Each `whale slack` verb's arguments, from the CLI's flags.
 import { randomUUID } from 'node:crypto'
 import type { ConnectorActionArgs } from '../../shared/connector-action-contract'
 import type { HandlerContext } from '../dispatch/dispatch'
@@ -96,7 +96,7 @@ export function scheduledFor(at: string | undefined, nowMs: number): { postAt?: 
   return { postAt }
 }
 
-/** The verbs `orca slack` sends in one call, as connector.act names them; attach takes several. */
+/** The verbs `whale slack` sends in one call, as connector.act names them; attach takes several. */
 export type SlackVerb =
   | 'find'
   | 'check'
@@ -150,7 +150,7 @@ export async function actionArgs(
       if (cancel !== undefined && !cancel.trim()) {
         throw new RuntimeClientError(
           'invalid_argument',
-          '--cancel takes the id `orca slack scheduled <place>` lists.'
+          '--cancel takes the id `whale slack scheduled <place>` lists.'
         )
       }
       return cancel ? { cancel: cancel.trim() } : {}

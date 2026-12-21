@@ -9,9 +9,9 @@ afterEach(() => {
 
 describe('resolveSshHostTargetId', () => {
   it('reports an unreachable host instead of an unknown SSH target', async () => {
-    const client = new RuntimeClient('/mock/orca', undefined, null, null)
+    const client = new RuntimeClient('/mock/whale', undefined, null, null)
     vi.spyOn(client, 'call').mockRejectedValue(
-      new RuntimeClientError('runtime_unavailable', 'Could not reach the Orca runtime.')
+      new RuntimeClientError('runtime_unavailable', 'Could not reach the Whale runtime.')
     )
 
     await expect(resolveSshHostTargetId(client, 'box', async () => [])).rejects.toMatchObject({

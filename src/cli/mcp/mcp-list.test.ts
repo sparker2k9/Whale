@@ -3,7 +3,7 @@ import { dispatch } from '../dispatch/dispatch'
 import { RuntimeClient } from '../runtime/client'
 
 it('includes only host inventory metadata in JSON', async () => {
-  const client = new RuntimeClient('/mock/orca')
+  const client = new RuntimeClient('/mock/whale')
   const call = vi.spyOn(client, 'call').mockResolvedValue({
     ok: true,
     id: 'mock-response',

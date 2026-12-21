@@ -2,7 +2,7 @@ import { COMPUTER_WAIT_DEFAULT_TIMEOUT_MS } from '../../shared/computer/computer
 
 // File focus differs from terminal create's shared --focus help.
 const FILE_OPEN_FOCUS_HELP =
-  "--focus                Bring the user to the file (switches Orca's window to its worktree)"
+  "--focus                Bring the user to the file (switches Whale's window to its worktree)"
 
 const BOT_ITEM_TITLE_HELP = "--title <text>         The item's title"
 
@@ -10,10 +10,10 @@ const BOT_ITEM_FORCE_HELP =
   '--force                Close the item even if an open or draft PR, live worker or active wait is linked'
 
 const AGENT_ID_FLAG_HELP =
-  "--id <id>              The agent's orca_session_id: ID; also accepted positionally"
+  "--id <id>              The agent's whale_session_id: ID; also accepted positionally"
 
 const SKILLS_FORCE_FLAG_HELP =
-  '--force                Replace skipped copies where possible, moving each to ~/.agents/.orca-skill-backups first.'
+  '--force                Replace skipped copies where possible, moving each to ~/.agents/.whale-skill-backups first.'
 
 const COMMAND_SCOPED_FLAG_HELP: Record<string, Record<string, string>> = {
   'bot item add': {
@@ -48,7 +48,7 @@ const COMMAND_SCOPED_FLAG_HELP: Record<string, Record<string, string>> = {
       '--retry-request <id>   Replay the send with this request ID; never sends twice'
   },
   'agent wait': {
-    'request-id': '--request-id <id>      The request ID `orca agent send` printed',
+    'request-id': '--request-id <id>      The request ID `whale agent send` printed',
     timeout: '--timeout <seconds>    How long to wait (default 60, at most 600)'
   },
   'emulator gesture': {
@@ -61,7 +61,7 @@ const COMMAND_SCOPED_FLAG_HELP: Record<string, Record<string, string>> = {
   },
   'reference add': {
     url: '--url <url-or-jira-key> Full review/issue URL or Jira key; use positionals or repeated --url',
-    'reference-site': '--reference-site <id> Jira site for bare keys; see orca jira connection'
+    'reference-site': '--reference-site <id> Jira site for bare keys; see whale jira connection'
   },
   'reference remove': {
     url: '--url <url>            Full review or issue URL; pass all URLs positionally or all as repeated --url',
@@ -94,7 +94,7 @@ const COMMAND_SCOPED_FLAG_HELP: Record<string, Record<string, string>> = {
     branch: '--branch <name>        Git branch name to use instead of the prefixed default',
     reference:
       '--reference <url-or-jira-key> Attach an issue/review URL or Jira key; repeat for several',
-    'reference-site': '--reference-site <id> Jira site for bare keys; see orca jira connection',
+    'reference-site': '--reference-site <id> Jira site for bare keys; see whale jira connection',
     pr: '--pr <number>          Linked GitHub pull request number',
     'gitlab-issue': '--gitlab-issue <number|url> Linked GitLab issue in the source project',
     'gitlab-mr': '--gitlab-mr <number|url> Linked GitLab merge request in the source project',
@@ -102,7 +102,7 @@ const COMMAND_SCOPED_FLAG_HELP: Record<string, Record<string, string>> = {
       '--project <id-or-name> Create on a ready host setup of this project instead of naming --repo',
     host: '--host <host>          Host for --project or --project-host-setup when it is set up on more than one host',
     'project-host-setup':
-      '--project-host-setup <id> Create on this project host setup (see orca project setups)',
+      '--project-host-setup <id> Create on this project host setup (see whale project setups)',
     'run-hooks':
       '--run-hooks            Legacy alias for --setup run that also reveals the worktree'
   },
@@ -113,9 +113,9 @@ const COMMAND_SCOPED_FLAG_HELP: Record<string, Record<string, string>> = {
   },
   'plugin create': {
     template: '--template <name>      Template to scaffold from (see Usage)',
-    publisher: '--publisher <name>     Repository owner; only for Orca older than 1.4.246',
+    publisher: '--publisher <name>     Repository owner; only for Whale older than 1.4.246',
     id: '--id <id>              Plugin id (default: the folder name)',
-    name: '--name <display name>  Plugin name shown in Orca'
+    name: '--name <display name>  Plugin name shown in Whale'
   },
   'host name': {
     name: '--name <name>          Name reported to clients by the selected runtime'
@@ -178,12 +178,12 @@ const COMMAND_SCOPED_FLAG_HELP: Record<string, Record<string, string>> = {
     format: '--format               Also render the returned rows as local text'
   },
   'orchestration send': {
-    to: '--to <address>         Recipient: run:<id>, dispatch:<id>, bot:<name>, @group, term_..., or orca_session_id:... (workers default to coordinator)',
+    to: '--to <address>         Recipient: run:<id>, dispatch:<id>, bot:<name>, @group, term_..., or whale_session_id:... (workers default to coordinator)',
     chat: '--chat <id|new>        With --to bot:<name>, land in that chat, or new to start one, which needs --type handoff or --type question (default: Home Chat)',
     item: '--item <n>             With --to bot:<name>, target the chat owning item <n>; with a finished dispatch, start a follow-up for it',
     for: '--for <message_id>     With --to dispatch:<id>, link the worker to a question you are directing it to answer',
     file: '--file <path>          With --to bot:<name> --item <n>, send this file too (repeatable; not with --type status)',
-    on: '--on <server>          Mail a terminal, chat agent or bot:<name> on a paired Orca server (do not use --environment)',
+    on: '--on <server>          Mail a terminal, chat agent or bot:<name> on a paired Whale server (do not use --environment)',
     'on-client': '--on-client <computer> Mail a bot on a paired computer',
     run: '--run <run_id>         Run ID when not inferred from caller or recipient',
     subject: '--subject <text>       Message subject (required)',
@@ -214,10 +214,10 @@ const COMMAND_SCOPED_FLAG_HELP: Record<string, Record<string, string>> = {
   },
   'worktree rm': {
     force:
-      '--force                Remove anyway: discards uncommitted and untracked files and unpushed submodule work, deletes a folder Git no longer tracks, and continues even if Orca cannot prove that stopped terminals and agent sessions exited; does not force branch deletion',
+      '--force                Remove anyway: discards uncommitted and untracked files and unpushed submodule work, deletes a folder Git no longer tracks, and continues even if Whale cannot prove that stopped terminals and agent sessions exited; does not force branch deletion',
     'delete-branch':
-      '--delete-branch        Also delete the local branch, only when Orca proves it is merged',
-    'run-hooks': "--run-hooks            Run the repo's orca.yaml archive hook before removing",
+      '--delete-branch        Also delete the local branch, only when Whale proves it is merged',
+    'run-hooks': "--run-hooks            Run the repo's whale.yaml archive hook before removing",
     'allow-failed-archive-hook':
       '--allow-failed-archive-hook Remove anyway after the archive hook failed (requires --run-hooks)'
   },

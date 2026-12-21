@@ -117,7 +117,7 @@ function waitForJsonLines(
   })
 }
 
-describe('shared Antigravity orca mcp connect boundary', () => {
+describe('shared Antigravity whale mcp connect boundary', () => {
   afterEach(() => {
     vi.unstubAllEnvs()
     process.exitCode = undefined
@@ -132,7 +132,7 @@ describe('shared Antigravity orca mcp connect boundary', () => {
   ])(
     'serves an inert no-tools MCP responder before caller adoption ($label)',
     async ({ extraEnv }) => {
-      vi.stubEnv('ORCA_SHARED_TOOL_PROCESS_PROVIDER', 'antigravity')
+      vi.stubEnv('WHALE_SHARED_TOOL_PROCESS_PROVIDER', 'antigravity')
       for (const [key, value] of Object.entries(extraEnv)) {
         vi.stubEnv(key, value)
       }
@@ -140,7 +140,7 @@ describe('shared Antigravity orca mcp connect boundary', () => {
       const configure = vi.fn()
       try {
         const run = runCliMain(
-          ['mcp', 'connect', 'srv-orca-hub', '--agent', 'antigravity'],
+          ['mcp', 'connect', 'srv-whale-hub', '--agent', 'antigravity'],
           process.cwd(),
           configure
         )
@@ -178,7 +178,7 @@ describe('shared Antigravity orca mcp connect boundary', () => {
           result: {
             protocolVersion: '2025-11-25',
             capabilities: { tools: {} },
-            serverInfo: { name: 'orca' }
+            serverInfo: { name: 'whale' }
           }
         })
         expect(replies[1]).toEqual({ jsonrpc: '2.0', id: 2, result: { tools: [] } })
@@ -197,7 +197,7 @@ describe('shared Antigravity orca mcp connect boundary', () => {
   )
 
   it('still fails closed on non-connect commands, other agents, and missing server id under shared Antigravity', async () => {
-    vi.stubEnv('ORCA_SHARED_TOOL_PROCESS_PROVIDER', 'antigravity')
+    vi.stubEnv('WHALE_SHARED_TOOL_PROCESS_PROVIDER', 'antigravity')
     vi.stubEnv('ANTIGRAVITY_CONVERSATION_ID', '')
 
     for (const argv of [
@@ -226,18 +226,18 @@ describe('shared Antigravity orca mcp connect boundary', () => {
     expect(isInertAntigravityMcpConnect(['mcp', 'connect'], flags, {})).toBe(false)
     expect(
       isInertAntigravityMcpConnect(['mcp', 'connect'], flags, {
-        ORCA_ACP_DIRECT_MCP_AGENT: 'antigravity'
+        WHALE_ACP_DIRECT_MCP_AGENT: 'antigravity'
       })
     ).toBe(false)
     expect(
       isInertAntigravityMcpConnect(['mcp', 'connect'], flags, {
-        ORCA_SHARED_TOOL_PROCESS_PROVIDER: 'antigravity'
+        WHALE_SHARED_TOOL_PROCESS_PROVIDER: 'antigravity'
       })
     ).toBe(true)
     expect(
       isInertAntigravityMcpConnect(['mcp', 'connect'], flags, {
-        ORCA_STRUCTURED_SESSION: '1',
-        ORCA_ACP_DIRECT_MCP_AGENT: 'antigravity'
+        WHALE_STRUCTURED_SESSION: '1',
+        WHALE_ACP_DIRECT_MCP_AGENT: 'antigravity'
       })
     ).toBe(true)
     expect(
@@ -249,8 +249,8 @@ describe('shared Antigravity orca mcp connect boundary', () => {
           ['workspace', 'repo::/work']
         ]),
         {
-          ORCA_STRUCTURED_SESSION: '1',
-          ORCA_ACP_DIRECT_MCP_AGENT: 'antigravity'
+          WHALE_STRUCTURED_SESSION: '1',
+          WHALE_ACP_DIRECT_MCP_AGENT: 'antigravity'
         }
       )
     ).toBe(false)

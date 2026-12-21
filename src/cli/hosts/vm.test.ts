@@ -20,9 +20,9 @@ afterEach(() => {
 })
 
 it('does not split an emoji at the transcript head/tail or remediation tail cuts', async () => {
-  repoPath = mkdtempSync(join(tmpdir(), 'orca-vm-doctor-'))
+  repoPath = mkdtempSync(join(tmpdir(), 'whale-vm-doctor-'))
   writeFileSync(
-    join(repoPath, 'orca.yaml'),
+    join(repoPath, 'whale.yaml'),
     'environmentRecipes:\n  - id: vm1\n    name: VM\n    create: create-vm\n    destroy: none\n'
   )
   const a7999 = 'a'.repeat(7_999)
@@ -45,7 +45,7 @@ it('does not split an emoji at the transcript head/tail or remediation tail cuts
       ['repo-path', repoPath],
       ['provision', true]
     ]),
-    client: new RuntimeClient('/tmp/orca-unused', 1_000, null, null),
+    client: new RuntimeClient('/tmp/whale-unused', 1_000, null, null),
     cwd: repoPath,
     json: true
   })

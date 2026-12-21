@@ -11,7 +11,7 @@ function run(command: 'draft' | 'label', args: string[]) {
     GOOGLE_WRITE_COMMAND_SPECS
   )
   const { flags } = normalizeCommandPositionals(GOOGLE_WRITE_COMMAND_SPECS, parsed)
-  const client = new RuntimeClient('/mock/orca', undefined, null, null)
+  const client = new RuntimeClient('/mock/whale', undefined, null, null)
   const call = vi.spyOn(client, 'call').mockResolvedValue({
     id: 'req-1',
     ok: true,

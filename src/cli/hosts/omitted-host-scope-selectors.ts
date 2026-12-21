@@ -8,7 +8,7 @@ import { quoteCliCommandArgument } from '../arguments/shell-command-quote'
 import { findEnvironmentByName } from './host-selector-alternatives'
 import { toRelayedWslHostEnvironmentId } from '../../shared/remote-runtime/relay/relayed-wsl-host-id'
 
-// A desktop's WSL hosts are `wsl:<distro>` (wsl-orcad-environment-id.ts).
+// A desktop's WSL hosts are `wsl:<distro>` (wsl-whaled-environment-id.ts).
 const WSL_HOST_ENVIRONMENT_ID_PREFIX = 'wsl:'
 
 export type OmittedHostScopeSelector = {

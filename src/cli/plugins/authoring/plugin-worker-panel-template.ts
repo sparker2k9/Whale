@@ -11,7 +11,7 @@ import { PLUGIN_TYPES_DIR } from './plugin-type-files'
 const PROTOCOL_TS = `// The panel <-> worker contract, declared once: src/panel.tsx and src/worker.ts both read it.
 export {}
 
-declare module 'orca' {
+declare module 'whale' {
   interface PluginRequests {
     /** The total the worker keeps in storage. */
     'counter.get': { output: { total: number } }
@@ -25,9 +25,9 @@ declare module 'orca' {
 }
 `
 
-const PANEL_CHECK_TS = `// \`orca plugin check\` renders the panel once per scenario, each with the worker on a fresh
+const PANEL_CHECK_TS = `// \`whale plugin check\` renders the panel once per scenario, each with the worker on a fresh
 // host. Seed what the worker reads so check shows more than the first state.
-import { defineCheck } from 'orca/testing'
+import { defineCheck } from 'whale/testing'
 
 export default defineCheck({
   fresh: {},
@@ -35,32 +35,32 @@ export default defineCheck({
 })
 `
 
-const WORKER_TS = `// The plugin's own worker. Orca starts it on the panel's first plugin.request and transpiles
+const WORKER_TS = `// The plugin's own worker. Whale starts it on the panel's first plugin.request and transpiles
 // this file when it loads: no build step. A save restarts it and drops its in-memory state, so
-// the total lives in orca.storage (the storage:own capability).
-import type { OrcaWorkerApi } from 'orca/worker'
+// the total lives in whale.storage (the storage:own capability).
+import type { WhaleWorkerApi } from 'whale/worker'
 
 const TOTAL = 'total'
 
-async function storedTotal(orca: OrcaWorkerApi): Promise<number> {
-  const value = await orca.storage.get(TOTAL)
+async function storedTotal(whale: WhaleWorkerApi): Promise<number> {
+  const value = await whale.storage.get(TOTAL)
   return typeof value === 'number' ? value : 0
 }
 
-export default function activate(orca: OrcaWorkerApi): void {
-  orca.panels.handle('counter.get', async () => ({ total: await storedTotal(orca) }))
+export default function activate(whale: WhaleWorkerApi): void {
+  whale.panels.handle('counter.get', async () => ({ total: await storedTotal(whale) }))
 
-  orca.panels.handle('counter.add', async ({ by }) => {
-    const total = (await storedTotal(orca)) + by
-    await orca.storage.set(TOTAL, total)
+  whale.panels.handle('counter.add', async ({ by }) => {
+    const total = (await storedTotal(whale)) + by
+    await whale.storage.set(TOTAL, total)
     // Every open panel hears it, so a second panel stays in step.
-    orca.panels.post('counter.changed', { total })
+    whale.panels.post('counter.changed', { total })
     return { total }
   })
 }
 `
 
-const PANEL_TSX = `// No build step: Orca strips the types and compiles the JSX when the panel loads.
+const PANEL_TSX = `// No build step: Whale strips the types and compiles the JSX when the panel loads.
 import {
   atom,
   Badge,
@@ -74,7 +74,7 @@ import {
   Text,
   update,
   type PanelContext
-} from 'orca'
+} from 'whale'
 
 /** What the worker last reported; null until it answers. */
 const total = atom<number | null>(null)
@@ -109,15 +109,15 @@ export default function Panel() {
         </Button>
       </Row>
       <Text muted size="xs">
-        src/worker.ts keeps the total in storage. Edit either file and save: Orca reloads it.
+        src/worker.ts keeps the total in storage. Edit either file and save: Whale reloads it.
       </Text>
     </Stack>
   )
 }
 `
 
-const PANEL_TEST_TSX = `// \`orca plugin test .\` runs this in Node with the same runtime and checks Orca uses.
-import { assert, mockHost, mount, test } from 'orca/testing'
+const PANEL_TEST_TSX = `// \`whale plugin test .\` runs this in Node with the same runtime and checks Whale uses.
+import { assert, mockHost, mount, test } from 'whale/testing'
 import * as panel from './panel'
 
 test('shows the worker total and adds the step', async () => {
@@ -148,8 +148,8 @@ test('shows the worker total and adds the step', async () => {
 })
 `
 
-const WORKER_TEST_TS = `// Runs src/worker.ts's activate(orca) with the orca object Orca passes, over a mock host.
-import { assert, mockHost, mountWorker, test } from 'orca/testing'
+const WORKER_TEST_TS = `// Runs src/worker.ts's activate(whale) with the whale object Whale passes, over a mock host.
+import { assert, mockHost, mountWorker, test } from 'whale/testing'
 import * as main from './worker'
 
 test('adds to the stored total and tells open panels', async () => {
@@ -170,7 +170,7 @@ export function workerPanel(input: PluginTemplateInput): PluginTemplate {
     description:
       'Components panel backed by its own TypeScript worker: requests, posts and storage, no build step (needs --approve to load)',
     files: {
-      'orca-plugin.json': manifest(input, 'A sidebar panel and the worker that answers it.', {
+      'whale-plugin.json': manifest(input, 'A sidebar panel and the worker that answers it.', {
         execution: 'trusted-worker',
         pluginApi: 1,
         main: 'src/worker.ts',
@@ -196,7 +196,7 @@ export function workerPanel(input: PluginTemplateInput): PluginTemplate {
       'tsconfig.json': json({ extends: `./${PLUGIN_TYPES_DIR}/tsconfig.json`, include: ['src'] }),
       'README.md': readme(
         input,
-        `A right-sidebar panel (\`src/panel.tsx\`) and the plugin's own worker (\`src/worker.ts\`). The panel asks with \`plugin.request\`, the worker answers with \`orca.panels.handle\`, keeps the total in \`orca.storage\` and tells every open panel with \`orca.panels.post\`; \`src/protocol.ts\` types both sides. Orca transpiles both files when they load, so there is no build step: save and the panel or worker reloads (a worker reload drops its in-memory state, so keep what must last in storage). \`orca plugin test .\` runs \`src/panel.test.tsx\` and \`src/worker.test.ts\` in Node with \`orca/testing\`, and \`orca plugin check .\` renders the panel with the worker in each \`src/panel.check.ts\` scenario; \`npx tsc -p .\` type-checks against the typings \`orca plugin types .\` writes to \`${PLUGIN_TYPES_DIR}/\`. With the folder loaded, \`orca plugin dev request . counter.add --data '{"by":1}'\` calls the worker as the panel does.`
+        `A right-sidebar panel (\`src/panel.tsx\`) and the plugin's own worker (\`src/worker.ts\`). The panel asks with \`plugin.request\`, the worker answers with \`whale.panels.handle\`, keeps the total in \`whale.storage\` and tells every open panel with \`whale.panels.post\`; \`src/protocol.ts\` types both sides. Whale transpiles both files when they load, so there is no build step: save and the panel or worker reloads (a worker reload drops its in-memory state, so keep what must last in storage). \`whale plugin test .\` runs \`src/panel.test.tsx\` and \`src/worker.test.ts\` in Node with \`whale/testing\`, and \`whale plugin check .\` renders the panel with the worker in each \`src/panel.check.ts\` scenario; \`npx tsc -p .\` type-checks against the typings \`whale plugin types .\` writes to \`${PLUGIN_TYPES_DIR}/\`. With the folder loaded, \`whale plugin dev request . counter.add --data '{"by":1}'\` calls the worker as the panel does.`
       ),
       ...COMMON_FILES
     }

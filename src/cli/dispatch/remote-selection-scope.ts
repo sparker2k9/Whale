@@ -13,7 +13,7 @@ export function ignoresRemoteSelection(
     // Removes ids that `host list` printed from this runtime; an ambient selection must not retarget it.
     commandPath.join(' ') === 'host rm' ||
     commandPath[0] === 'serve' ||
-    // Only `--new-window` acts on the local desktop window manager; plain `orca open --environment` reports remote status.
+    // Only `--new-window` acts on the local desktop window manager; plain `whale open --environment` reports remote status.
     (commandPath[0] === 'open' && flags?.get('new-window') === true) ||
     // `agent hooks` configures this machine; `status` targets a remote host only when explicitly asked.
     (commandPath[0] === 'agent' &&
@@ -22,7 +22,7 @@ export function ignoresRemoteSelection(
         commandPath[2] === 'status' &&
         (flags?.has('environment') === true || flags?.has('pairing-code') === true)
       )) ||
-    // The bridge reaches the Orca its entry pins; an agent's inherited selection must not reroute it.
+    // The bridge reaches the Whale its entry pins; an agent's inherited selection must not reroute it.
     (commandPath[0] === 'mcp' && commandPath[1] !== 'list') ||
     commandPath[0] === 'vm' ||
     commandPath[0] === 'window' ||

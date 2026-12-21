@@ -1,4 +1,4 @@
-// How `orca drive|docs|sheets` print their answers: Orca's own lines plain, every file name and
+// How `whale drive|docs|sheets` print their answers: Whale's own lines plain, every file name and
 // every text someone else wrote fenced as content, and the whole answer capped.
 import type {
   DocsComment,
@@ -41,8 +41,8 @@ function fileLine(file: DriveFileSummary): string {
   ].join(' · ')
 }
 
-/** Orca's line for a file: only what Orca made (its id, kind, link), never its name. */
-const orcaFileLine = (file: DriveFileSummary) =>
+/** Whale's line for a file: only what Whale made (its id, kind, link), never its name. */
+const whaleFileLine = (file: DriveFileSummary) =>
   [file.id, kind(file.mimeType), ...(file.link ? [file.link] : [])].join(' · ')
 
 /** Names as Google has them, fenced: a file name or title is anyone's text. */
@@ -55,7 +55,7 @@ export function formatDriveList(
   serverFlag?: string
 ): string {
   const incomplete = view.incompleteSearch
-    ? ['[Orca: Google did not search every drive; some files may be missing.]']
+    ? ['[Whale: Google did not search every drive; some files may be missing.]']
     : []
   if (view.files.length === 0) {
     return [
@@ -79,7 +79,7 @@ export function formatDriveList(
 }
 
 const partLine = (part: { from: number; to: number; of: number } | undefined) =>
-  part ? [`[Orca: characters ${part.from}–${part.to} of ${part.of}]`] : []
+  part ? [`[Whale: characters ${part.from}–${part.to} of ${part.of}]`] : []
 
 export function formatDriveRead(view: DriveReadView, serverFlag?: string): string {
   const about = [
@@ -92,7 +92,7 @@ export function formatDriveRead(view: DriveReadView, serverFlag?: string): strin
   return [
     capToolOutput(
       [
-        `${orcaFileLine(view.file)} (${view.source})`,
+        `${whaleFileLine(view.file)} (${view.source})`,
         untrustedContent('the file', [...about, '', view.text || '(no text)'].join('\n'))
       ].join('\n'),
       'Read on with --offset.'
@@ -108,7 +108,7 @@ export function formatDriveRead(view: DriveReadView, serverFlag?: string): strin
 
 export function formatDriveWrite(view: DriveWriteView): string {
   return [
-    `${view.done}${view.folder ? ` into folder ${view.folder.id}` : ''}: ${orcaFileLine(view.file)}`,
+    `${view.done}${view.folder ? ` into folder ${view.folder.id}` : ''}: ${whaleFileLine(view.file)}`,
     names([`Name: ${view.file.name}`, ...(view.folder ? [`Folder: ${view.folder.name}`] : [])])
   ].join('\n')
 }
@@ -133,12 +133,12 @@ export function formatDocsRead(view: DocsReadView, serverFlag?: string): string 
     view.part && view.part.from > 0
       ? []
       : view.openComments === 0 && !view.moreComments
-        ? ['[Orca: no open comments]']
+        ? ['[Whale: no open comments]']
         : [
-            `[Orca: ${view.openComments}${atLeast} open comment${view.openComments === 1 && !atLeast ? '' : 's'}]`,
+            `[Whale: ${view.openComments}${atLeast} open comment${view.openComments === 1 && !atLeast ? '' : 's'}]`,
             ...view.comments.map(commentBlock),
             ...(hidden > 0
-              ? [`[Orca: ${hidden}${atLeast} more not shown; they are in the doc]`]
+              ? [`[Whale: ${hidden}${atLeast} more not shown; they are in the doc]`]
               : [])
           ]
   return [
@@ -150,8 +150,8 @@ export function formatDocsRead(view: DocsReadView, serverFlag?: string): string 
           [`Title: ${view.title}`, '', view.text || '(empty)'].join('\n')
         ),
         view.suggestions
-          ? `[Orca: ${view.suggestions} pending suggestion${view.suggestions === 1 ? '' : 's'}, shown as [+added+] and [-removed-]]`
-          : '[Orca: no pending suggestions]',
+          ? `[Whale: ${view.suggestions} pending suggestion${view.suggestions === 1 ? '' : 's'}, shown as [+added+] and [-removed-]]`
+          : '[Whale: no pending suggestions]',
         ...commentLines
       ].join('\n'),
       'Read on with --offset.'

@@ -1,6 +1,6 @@
 import { spawn, type ChildProcess, type SpawnOptions } from 'node:child_process'
-import { spawnProcess } from '@orca/process-host'
-import type { ProcessSpec } from '@orca/process-host/process-spec'
+import { spawnProcess } from '@whale/process-host'
+import type { ProcessSpec } from '@whale/process-host/process-spec'
 import {
   SERVE_UPDATE_HANDOFF_PATH_ENV,
   getServeUpdateHandoffPath
@@ -26,22 +26,22 @@ import {
   getExecutableAppArgs,
   resolveAppChildCwd,
   resolveAppRoot,
-  resolveForegroundOrcaExecutable,
+  resolveForegroundWhaleExecutable,
   appLaunchEnv
-} from './orca-app-executable'
+} from './whale-app-executable'
 import {
   SERVE_RUNTIME_ELECTRON,
   SERVE_RUNTIME_ENV,
   type ServeRuntimeSelection
-} from '../../shared/remote-runtime/serve-supervisor/orcad-local-serve-selection'
+} from '../../shared/remote-runtime/serve-supervisor/whaled-local-serve-selection'
 import {
-  loadSupervisedOrcadUpdate,
-  serveSelectedOrcadRuntime
-} from './serve/startup/serve-orcad-launch'
+  loadSupervisedWhaledUpdate,
+  serveSelectedWhaledRuntime
+} from './serve/startup/serve-whaled-launch'
 import {
   serveOptionArgs,
-  type ServeOrcaAppArgs
-} from '../../shared/remote-runtime/serve-supervisor/orcad-serve-argv'
+  type ServeWhaleAppArgs
+} from '../../shared/remote-runtime/serve-supervisor/whaled-serve-argv'
 import { waitForRecipeJson } from './serve/startup/serve-recipe-json'
 import {
   preflightElectronServe,
@@ -69,16 +69,16 @@ import {
 
 const STARTUP_ABORT_MS = 30_000
 
-export function launchOrcaApp(): void {
-  const overrideCommand = process.env.ORCA_OPEN_COMMAND
+export function launchWhaleApp(): void {
+  const overrideCommand = process.env.WHALE_OPEN_COMMAND
   if (typeof overrideCommand === 'string' && overrideCommand.trim().length > 0) {
     spawnDetached(overrideCommand, [], { shell: true })
     return
   }
 
-  // Launch on the same profile whose metadata openOrca awaits.
+  // Launch on the same profile whose metadata openWhale awaits.
   const userDataPath = resolveLaunchUserDataPath()
-  const overrideExecutable = process.env.ORCA_APP_EXECUTABLE
+  const overrideExecutable = process.env.WHALE_APP_EXECUTABLE
   if (typeof overrideExecutable === 'string' && overrideExecutable.trim().length > 0) {
     const pinned = pinLaunchUserDataPath(
       [...getExecutableAppArgs(overrideExecutable), BACKGROUND_OPEN_ARG],
@@ -115,7 +115,7 @@ export function launchOrcaApp(): void {
 
   throw new RuntimeClientError(
     'runtime_open_failed',
-    'Could not determine how to launch Orca. Start Orca manually and try again.'
+    'Could not determine how to launch Whale. Start Whale manually and try again.'
   )
 }
 
@@ -140,29 +140,29 @@ function spawnDetached(command: string, args: string[], options: SpawnOptions): 
     stdio: 'ignore',
     ...options
   })
-  // Handle asynchronous spawn errors; openOrca reports startup failure via its timeout.
+  // Handle asynchronous spawn errors; openWhale reports startup failure via its timeout.
   child.once('error', () => {})
   child.unref()
 }
 
-export function serveOrcaApp(args: ServeOrcaAppArgs = {}): Promise<number> {
+export function serveWhaleApp(args: ServeWhaleAppArgs = {}): Promise<number> {
   // Install the PID 1 reaper before spawning so orphaned descendants are collected.
   reexecThisServeUnderInitReaper()
   noteServeSupervisorStart()
-  const executable = resolveForegroundOrcaExecutable()
-  // Runtime selection, orcad, and Electron must use the same profile.
+  const executable = resolveForegroundWhaleExecutable()
+  // Runtime selection, whaled, and Electron must use the same profile.
   const userDataPath = resolveLaunchUserDataPath()
   if (args.supervise) {
     // Successful relocation replaces this process and never resolves.
     return relocateThisServeSupervisor(resolveAppRoot(), userDataPath).then(async () => {
       let attempt = 0
       const appRoot = resolveAppRoot()
-      const nextAttemptArgs = (): ServeOrcaAppArgs => ({
+      const nextAttemptArgs = (): ServeWhaleAppArgs => ({
         ...args,
         force: args.force === true && attempt++ === 0
       })
       const appImageUpdate = supervisedAppImageUpdate(executable, userDataPath, args.force === true)
-      const orcadUpdate = await loadSupervisedOrcadUpdate({
+      const whaledUpdate = await loadSupervisedWhaledUpdate({
         executable,
         appRoot,
         userDataPath,
@@ -183,7 +183,7 @@ export function serveOrcaApp(args: ServeOrcaAppArgs = {}): Promise<number> {
         force: args.force === true,
         park: openServeBundlePark({ executable }),
         appImageUpdate,
-        orcadUpdate,
+        whaledUpdate,
         // --force overrides the brake once; later attempts use its updated state.
         runOnce: (appImageRelaunchTarget) =>
           serveOnce(executable, { ...nextAttemptArgs(), appImageRelaunchTarget }, userDataPath)
@@ -195,15 +195,15 @@ export function serveOrcaApp(args: ServeOrcaAppArgs = {}): Promise<number> {
 
 function serveOnce(
   executable: string,
-  args: ServeOrcaAppArgs,
+  args: ServeWhaleAppArgs,
   userDataPath: string,
   ownedBy?: { onChild: (child: ChildProcess) => void },
-  selectedSlot?: Extract<ServeRuntimeSelection, { kind: 'orcad' }>
+  selectedSlot?: Extract<ServeRuntimeSelection, { kind: 'whaled' }>
 ): Promise<number> {
   if (!selectedSlot && process.env[SERVE_RUNTIME_ENV] === SERVE_RUNTIME_ELECTRON) {
     return serveWithElectron(executable, args, userDataPath)
   }
-  return serveSelectedOrcadRuntime({
+  return serveSelectedWhaledRuntime({
     executable,
     appRoot: resolveAppRoot(),
     args,
@@ -216,7 +216,7 @@ function serveOnce(
 
 function serveWithElectron(
   executable: string,
-  args: ServeOrcaAppArgs,
+  args: ServeWhaleAppArgs,
   userDataPath: string
 ): Promise<number> {
   const preflight = preflightElectronServe(args, userDataPath)
@@ -230,7 +230,7 @@ function serveWithElectron(
 
 function spawnElectronServe(
   executable: string,
-  args: ServeOrcaAppArgs,
+  args: ServeWhaleAppArgs,
   userDataPath: string
 ): Promise<number> {
   const pinned = pinServeUserDataPath(

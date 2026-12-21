@@ -21,7 +21,7 @@ function isRpcParams(value: unknown): value is RpcParams {
 function createClientMock(
   responder: (method: string, params?: RpcParams) => unknown
 ): RuntimeClient {
-  const client = new RuntimeClient('/mock/orca', undefined, null, null)
+  const client = new RuntimeClient('/mock/whale', undefined, null, null)
   vi.spyOn(client, 'call').mockImplementation(async (method, params) => ({
     id: 'req-1',
     ok: true,
@@ -365,7 +365,7 @@ describe('LINEAR_VIEW_HANDLERS', () => {
         })
       ).rejects.toMatchObject({
         code: 'invalid_argument',
-        message: expect.stringContaining('orca linear view projects')
+        message: expect.stringContaining('whale linear view projects')
       })
     }
   })

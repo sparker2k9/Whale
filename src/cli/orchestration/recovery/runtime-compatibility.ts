@@ -1,34 +1,34 @@
 import { basename } from 'node:path'
 import { RuntimeClientError } from '../../runtime/connection/types'
 
-// A packaged launcher and a shared tool process publish ORCA_CLI_COMMAND as their executable's path.
+// A packaged launcher and a shared tool process publish WHALE_CLI_COMMAND as their executable's path.
 function compatibilityCommand(
   raw: string | undefined
-): 'orca' | 'orca-ide' | 'orca-dev' | undefined {
+): 'whale' | 'whale-ide' | 'whale-dev' | undefined {
   const name = basename((raw ?? '').trim().replaceAll('\\', '/'))
     .replace(/\.(exe|cmd)$/i, '')
     .toLowerCase()
-  return name === 'orca' || name === 'orca-ide' || name === 'orca-dev' ? name : undefined
+  return name === 'whale' || name === 'whale-ide' || name === 'whale-dev' ? name : undefined
 }
 
-export function resolveCompatibilityCliCommand(): 'orca' | 'orca-ide' | 'orca-dev' {
+export function resolveCompatibilityCliCommand(): 'whale' | 'whale-ide' | 'whale-dev' {
   return (
-    compatibilityCommand(process.env.ORCA_CLI_COMMAND) ??
-    (process.platform === 'linux' ? 'orca-ide' : 'orca')
+    compatibilityCommand(process.env.WHALE_CLI_COMMAND) ??
+    (process.platform === 'linux' ? 'whale-ide' : 'whale')
   )
 }
 
-export function resolvePackagedWindowsCompatibilityCommand(): 'orca' | 'orca-ide' | undefined {
-  if (process.env.ORCA_WINDOWS_PACKAGED_CLI_LAUNCHER !== '1') {
+export function resolvePackagedWindowsCompatibilityCommand(): 'whale' | 'whale-ide' | undefined {
+  if (process.env.WHALE_WINDOWS_PACKAGED_CLI_LAUNCHER !== '1') {
     return undefined
   }
-  const command = compatibilityCommand(process.env.ORCA_CLI_COMMAND)
-  if (command === 'orca' || command === 'orca-ide') {
+  const command = compatibilityCommand(process.env.WHALE_CLI_COMMAND)
+  if (command === 'whale' || command === 'whale-ide') {
     return command
   }
   throw new RuntimeClientError(
     'invalid_argument',
-    'The packaged Orca launcher did not provide a valid resume command. No question was created.'
+    'The packaged Whale launcher did not provide a valid resume command. No question was created.'
   )
 }
 
@@ -46,44 +46,44 @@ export async function flushOrchestrationStdout(): Promise<void> {
 
 export function isDevCliInvocation(): boolean {
   return (
-    process.env.ORCA_DEV_CLI_INVOCATION === '1' ||
-    (process.env.ORCA_USER_DATA_PATH?.includes('orca-dev') ?? false)
+    process.env.WHALE_DEV_CLI_INVOCATION === '1' ||
+    (process.env.WHALE_USER_DATA_PATH?.includes('whale-dev') ?? false)
   )
 }
 
-// Linux desktop installs the app CLI as `orca-ide` (GNOME's screen reader owns `orca`), while
-// Orca terminals advertise their shim via ORCA_CLI_COMMAND, dev launchers are `orca-dev`, and
-// SSH/headless Node CLIs stay `orca`.
+// Linux desktop installs the app CLI as `whale-ide` (GNOME's screen reader owns `whale`), while
+// Whale terminals advertise their shim via WHALE_CLI_COMMAND, dev launchers are `whale-dev`, and
+// SSH/headless Node CLIs stay `whale`.
 export function resolveInvokedCliCommand(): string {
   if (process.platform !== 'linux') {
-    return 'orca'
+    return 'whale'
   }
-  const configured = process.env.ORCA_CLI_COMMAND?.trim()
+  const configured = process.env.WHALE_CLI_COMMAND?.trim()
   if (configured) {
     return basename(configured)
   }
   if (isDevCliInvocation()) {
-    return 'orca-dev'
+    return 'whale-dev'
   }
-  return process.env.ELECTRON_RUN_AS_NODE === '1' ? 'orca-ide' : 'orca'
+  return process.env.ELECTRON_RUN_AS_NODE === '1' ? 'whale-ide' : 'whale'
 }
 
-// Command lines only: leaves `name:orca`, paths, `orca://`, `orca-ide` and quoted `orca` names intact.
-const CLI_COMMAND_WORD = /(^|[\s`(])orca(?=\s|$)/gm
-// Skip whole quoted flag values (e.g. `--environment 'run orca dev'`) so no alternative rewrites inside them.
+// Command lines only: leaves `name:whale`, paths, `whale://`, `whale-ide` and quoted `whale` names intact.
+const CLI_COMMAND_WORD = /(^|[\s`(])whale(?=\s|$)/gm
+// Skip whole quoted flag values (e.g. `--environment 'run whale dev'`) so no alternative rewrites inside them.
 const NEXT_STEP_CLI_COMMAND_SEGMENT =
-  /((?:^|[\s(`])--?[a-zA-Z0-9][-\w]*[=\s](?:'(?:[^']|'\\'')*'|"(?:[^"\\]|\\.)*"))|(^|[`$']\s*|\b(?:Run|run)\s+)orca(?=\s|$)/gm
+  /((?:^|[\s(`])--?[a-zA-Z0-9][-\w]*[=\s](?:'(?:[^']|'\\'')*'|"(?:[^"\\]|\\.)*"))|(^|[`$']\s*|\b(?:Run|run)\s+)whale(?=\s|$)/gm
 
 export function withInvokedCliCommand(text: string): string {
   const command = resolveInvokedCliCommand()
-  return command === 'orca'
+  return command === 'whale'
     ? text
     : text.replace(CLI_COMMAND_WORD, (_match, prefix: string) => `${prefix}${command}`)
 }
 
 export function withInvokedCliCommandInNextStep(text: string): string {
   const command = resolveInvokedCliCommand()
-  return command === 'orca'
+  return command === 'whale'
     ? text
     : text.replace(
         NEXT_STEP_CLI_COMMAND_SEGMENT,

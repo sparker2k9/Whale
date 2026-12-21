@@ -7,7 +7,7 @@ it.each([
   ['source', 'Missing value for --source'],
   ['limit', 'Missing value for --limit.']
 ])('rejects an empty --%s before reading worker output', async (option, message) => {
-  const client = new RuntimeClient('/mock/orca')
+  const client = new RuntimeClient('/mock/whale')
   const call = vi.spyOn(client, 'call').mockResolvedValue({
     ok: true,
     id: 'mock-response',

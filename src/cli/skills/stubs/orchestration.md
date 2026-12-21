@@ -1,36 +1,36 @@
-# Orca Orchestration
+# Whale Orchestration
 
-This discovery stub loads the version-matched guide from the Orca executable used for this session.
+This discovery stub loads the version-matched guide from the Whale executable used for this session.
 
-Never substitute a non-Orca subagent tool when the user asked for Orca orchestration.
+Never substitute a non-Whale subagent tool when the user asked for Whale orchestration.
 
 <!-- shared: resolver -->
 
-## Load the version-matched guide before running Orca commands
+## Load the version-matched guide before running Whale commands
 
 ```text
-ORCA skills get orchestration
+WHALE skills get orchestration
 ```
 
 That prints the compact, version-matched guide for the exact binary that will handle your
 next commands. It covers the normal local coordinator loop and dispatched-worker
 obligations. For a conditional action gate such as remote placement, uncertain release
 recovery, or expanded DAG work, load only the reference that gate names with
-`ORCA skills get orchestration --reference references/<file>.md`
+`WHALE skills get orchestration --reference references/<file>.md`
 (`--references` lists the names). If that binary rejects `--reference`, run
-`ORCA skills get orchestration --full` and read the named bundled reference before acting.
+`WHALE skills get orchestration --full` and read the named bundled reference before acting.
 
 <!-- shared-omit: no-guessing -->
 
 Use the selected executable's `--help` for commands or flags the guide does not cover. A
-`runtime_unavailable` error is usually transient while Orca is busy or restarting: wait a few
+`runtime_unavailable` error is usually transient while Whale is busy or restarting: wait a few
 seconds and retry the command. Before retrying a command that changes something, check whether
-it already took effect, and reuse any request ID the error names. `ORCA open` can bring Orca's
+it already took effect, and reuse any request ID the error names. `WHALE open` can bring Whale's
 window to the front over the user's work, so never run it to retry a failed command. Run it only
-when the user asks, or when Orca is really not running: `ORCA status --json` reports
-`result.app.running: false` and no `result.app.restarting`, or every command, `ORCA status` included, still cannot connect
+when the user asks, or when Whale is really not running: `WHALE status --json` reports
+`result.app.running: false` and no `result.app.restarting`, or every command, `WHALE status` included, still cannot connect
 after about 30 seconds of retries. If a command fails with `runtime_access_denied`, your
 sandbox blocked the connection: re-run it with escalated permissions, and do not run
-`ORCA open` or restart Orca. If `skills get` is unknown,
-explain that updating Orca restores the guide; use `--help` for read-only discovery and do not
+`WHALE open` or restart Whale. If `skills get` is unknown,
+explain that updating Whale restores the guide; use `--help` for read-only discovery and do not
 guess unsupported commands.

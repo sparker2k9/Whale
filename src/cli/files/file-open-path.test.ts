@@ -25,7 +25,7 @@ function createContext(isRemote: boolean, cwd: string, rootPath: string): Handle
 }
 
 it('resolves ./ against the physical cwd when the worktree root is a symlinked spelling', async () => {
-  base = realpathSync(mkdtempSync(join(tmpdir(), 'orca-file-open-')))
+  base = realpathSync(mkdtempSync(join(tmpdir(), 'whale-file-open-')))
   mkdirSync(join(base, 'real', 'repo', 'src'), { recursive: true })
   symlinkSync(join(base, 'real'), join(base, 'alias'), 'junction')
   const ctx = createContext(false, join(base, 'real', 'repo', 'src'), join(base, 'alias', 'repo'))
@@ -45,7 +45,7 @@ it.each([
 ])(
   'resolves $typedPath from <root>/src (remote: $isRemote)',
   async ({ isRemote, typedPath, expected }) => {
-    const root = join(tmpdir(), 'orca-file-open-root')
+    const root = join(tmpdir(), 'whale-file-open-root')
     const ctx = createContext(isRemote, join(root, 'src'), root)
 
     const result = await resolveFilePath(ctx, 'id:wt-1', typedPath).catch(
@@ -59,7 +59,7 @@ it.each([
 it('maps a Linux path into a UNC worktree when the WSL caller stands on a drive path', async () => {
   const platform = Object.getOwnPropertyDescriptor(process, 'platform')!
   Object.defineProperty(process, 'platform', { value: 'win32' })
-  vi.stubEnv('ORCA_CLI_WSL_DISTRO', 'Ubuntu')
+  vi.stubEnv('WHALE_CLI_WSL_DISTRO', 'Ubuntu')
   try {
     // The bridge collapses /mnt/c/Users/u to a drive cwd but still names the caller's distro.
     const ctx = createContext(false, 'C:\\Users\\u', '\\\\wsl.localhost\\Ubuntu\\home\\u\\proj')

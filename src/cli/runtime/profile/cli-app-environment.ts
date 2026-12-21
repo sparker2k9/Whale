@@ -6,10 +6,10 @@ import {
   type AppPathName
 } from '../../../shared/app-lifecycle/app-environment'
 import { createNodeServiceEnvironment } from '../../../main/backend/node-service-environment'
-import { readOrcaCliVersion } from '../../cli-version'
+import { readWhaleCliVersion } from '../../cli-version'
 import { getDefaultUserDataPath } from './metadata'
 
-/** Main hook code resolves Orca's userData (Claude profile homes) through this port. */
+/** Main hook code resolves Whale's userData (Claude profile homes) through this port. */
 export function ensureCliAppEnvironment(scriptPath = process.argv[1] ?? ''): void {
   if (hasAppEnvironment()) {
     return
@@ -32,7 +32,7 @@ export function ensureCliAppEnvironment(scriptPath = process.argv[1] ?? ''): voi
     createNodeServiceEnvironment({
       getPath: (name) => paths[name],
       getAppPath: () => appPath,
-      getVersion: () => readOrcaCliVersion() ?? '0.0.0',
+      getVersion: () => readWhaleCliVersion() ?? '0.0.0',
       isPackaged: () => unpacked !== -1
     }).environment
   )

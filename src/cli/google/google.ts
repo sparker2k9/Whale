@@ -1,4 +1,4 @@
-// `orca google …`: the Google client and accounts kept by the Orca on this computer, and which bots
+// `whale google …`: the Google client and accounts kept by the Whale on this computer, and which bots
 // may use them. The host runs the sign-in; this command shows its link and relays a pasted address.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { createInterface } from 'node:readline'
@@ -48,7 +48,7 @@ async function assertGoogleBotAccounts(ctx: HandlerContext): Promise<void> {
   if (!status.result.capabilities?.includes(GOOGLE_BOT_ACCOUNTS_RUNTIME_CAPABILITY)) {
     throw new RuntimeClientError(
       'incompatible_runtime',
-      `Update Orca on ${status.result.machineName?.trim() || 'this computer'} to choose accounts.`
+      `Update Whale on ${status.result.machineName?.trim() || 'this computer'} to choose accounts.`
     )
   }
 }
@@ -129,7 +129,7 @@ export async function runGoogleConnect(
   interrupts: AuthInterruptSource = processInterrupts,
   input: NodeJS.ReadableStream = process.stdin
 ): Promise<void> {
-  prepare(ctx, 'orca google connect')
+  prepare(ctx, 'whale google connect')
   const account = getPresentNonBlankStringFlag(ctx.flags, 'account')
   const services = readServices(getPresentNonBlankStringFlag(ctx.flags, 'services'))
   const started = await ctx.client.call<GoogleSignInStatus>('google.signIn.start', {
@@ -187,7 +187,7 @@ export async function runGoogleConnect(
 
 export const GOOGLE_HANDLERS: Record<string, CommandHandler> = {
   'google status': async (ctx) => {
-    prepare(ctx, 'orca google status')
+    prepare(ctx, 'whale google status')
     const status = await ctx.client.call<GoogleStatusView>('google.status', {
       ...caller(),
       ...(ctx.flags.get('check') === true ? { check: true } : {})
@@ -195,7 +195,7 @@ export const GOOGLE_HANDLERS: Record<string, CommandHandler> = {
     printResult(status, ctx.json, formatGoogleStatus)
   },
   'google client import': async (ctx) => {
-    prepare(ctx, 'orca google client import')
+    prepare(ctx, 'whale google client import')
     const path = resolveCallerFilePath(getRequiredStringFlag(ctx.flags, 'file'), ctx.cwd)
     let bytes: Buffer
     try {
@@ -215,7 +215,7 @@ export const GOOGLE_HANDLERS: Record<string, CommandHandler> = {
     )
   },
   'google client export': async (ctx) => {
-    prepare(ctx, 'orca google client export')
+    prepare(ctx, 'whale google client export')
     const path = resolveCallerFilePath(getRequiredStringFlag(ctx.flags, 'out'), ctx.cwd)
     const result = await ctx.client.call<{ file: string }>('google.client.export', caller())
     writeFileSync(path, result.result.file, { mode: 0o600 })
@@ -228,7 +228,7 @@ export const GOOGLE_HANDLERS: Record<string, CommandHandler> = {
   },
   'google connect': (ctx) => runGoogleConnect(ctx),
   'google disconnect': async (ctx) => {
-    prepare(ctx, 'orca google disconnect')
+    prepare(ctx, 'whale google disconnect')
     const account = getPresentStringFlag(ctx.flags, 'account')
     const revoke = ctx.flags.get('revoke') === true
     const result = await ctx.client.call<{
@@ -246,13 +246,13 @@ export const GOOGLE_HANDLERS: Record<string, CommandHandler> = {
           ? `Removed ${removed} from this computer. It is still allowed at Google; add --revoke to cancel it there too.`
           : revoked
             ? `Removed ${removed} from this computer and revoked it at Google.`
-            : `Removed ${removed} from this computer, but Google didn't confirm the revoke. Remove Orca at https://myaccount.google.com/permissions.`,
+            : `Removed ${removed} from this computer, but Google didn't confirm the revoke. Remove Whale at https://myaccount.google.com/permissions.`,
         ...(defaultAccount ? [`Default account: ${defaultAccount}.`] : [])
       ].join(' ')
     )
   },
   'google bot': async (ctx) => {
-    prepare(ctx, 'orca google bot')
+    prepare(ctx, 'whale google bot')
     // An empty --accounts is refused, never read as absent (which --on would make every account).
     const accounts = readAccounts(getOptionalStringFlagAllowingEmpty(ctx.flags, 'accounts'))
     const picked = [
@@ -281,7 +281,7 @@ export const GOOGLE_HANDLERS: Record<string, CommandHandler> = {
     if (accounts && result.result.bot.google && !result.result.bot.accounts) {
       throw new RuntimeClientError(
         'incompatible_runtime',
-        `This Orca didn't keep the account list: ${result.result.bot.name} now has every Google account. Run \`${resolveInvokedCliCommand()} google bot --bot ${bot.id} --off\`, update Orca, then try again.`
+        `This Whale didn't keep the account list: ${result.result.bot.name} now has every Google account. Run \`${resolveInvokedCliCommand()} google bot --bot ${bot.id} --off\`, update Whale, then try again.`
       )
     }
     printResult(result, ctx.json, ({ bot: saved, warning }) =>

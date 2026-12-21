@@ -9,14 +9,14 @@ import {
 } from './serve-service'
 
 describe.skipIf(process.platform !== 'linux')('serve systemd unit paths', () => {
-  const homeDir = '/home/orca-test'
-  const fallbackDir = '/home/orca-test/.config/systemd/user'
+  const homeDir = '/home/whale-test'
+  const fallbackDir = '/home/whale-test/.config/systemd/user'
   const deps: ServeServiceDeps = {
     platform: 'linux',
     env: {
-      ORCA_USER_DATA_PATH: '/tmp/orca-test-profile',
-      XDG_CONFIG_HOME: '/tmp/orca-shell-config',
-      XDG_RUNTIME_DIR: '/tmp/orca-runtime'
+      WHALE_USER_DATA_PATH: '/tmp/whale-test-profile',
+      XDG_CONFIG_HOME: '/tmp/whale-shell-config',
+      XDG_RUNTIME_DIR: '/tmp/whale-runtime'
     },
     homeDir,
     uid: 1000,
@@ -27,10 +27,10 @@ describe.skipIf(process.platform !== 'linux')('serve systemd unit paths', () => 
 
   it('prefers persistent manager paths and rejects runtime-only paths', async () => {
     const directories = [
-      ['/srv/orca config/systemd/user', '/srv/orca config/systemd/user'],
-      ['/home/orca-test/.config/systemd/user', fallbackDir],
+      ['/srv/whale config/systemd/user', '/srv/whale config/systemd/user'],
+      ['/home/whale-test/.config/systemd/user', fallbackDir],
       ['/run/user/1000/systemd/user', fallbackDir],
-      ['/tmp/orca-runtime/systemd/user', fallbackDir],
+      ['/tmp/whale-runtime/systemd/user', fallbackDir],
       ['/srv/config/systemd/user', '/srv/config/systemd/user', '/opt/extra/systemd/user.control']
     ]
     for (const [directory, expected, ...earlierPaths] of directories) {
@@ -59,7 +59,7 @@ describe.skipIf(process.platform !== 'linux')('serve systemd unit paths', () => 
   })
 
   it('uses the manager directory for install, status and uninstall alike', async () => {
-    const root = mkdtempSync(join('/var/tmp', 'orca-unit-dir-'))
+    const root = mkdtempSync(join('/var/tmp', 'whale-unit-dir-'))
     try {
       const managerDir = join(root, 'manager config', 'systemd', 'user')
       mkdirSync(managerDir, { recursive: true })

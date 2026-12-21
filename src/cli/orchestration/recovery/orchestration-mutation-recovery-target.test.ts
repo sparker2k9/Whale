@@ -3,7 +3,7 @@ import { orchestrationMutationRecoveryError } from './orchestration-mutation-rec
 import { RuntimeClientError } from '../../runtime/connection/types'
 import { parseArgs } from '../../arguments/args'
 
-const SEND = ['orca', 'orchestration', 'send', '--type', 'worker_done', '--subject', 'done']
+const SEND = ['whale', 'orchestration', 'send', '--type', 'worker_done', '--subject', 'done']
 
 function recover(originalCommand: string[]) {
   const error = orchestrationMutationRecoveryError(
@@ -19,7 +19,7 @@ function recover(originalCommand: string[]) {
   return error
 }
 
-describe('recovery guidance inspects the Orca the command chose', () => {
+describe('recovery guidance inspects the Whale the command chose', () => {
   it.each([
     ['a named environment', ['--environment', 'devbox'], ['--environment', 'devbox']],
     ['an explicit local route', ['--environment', 'local'], ['--environment', 'local']],
@@ -33,7 +33,7 @@ describe('recovery guidance inspects the Orca the command chose', () => {
     expect(data).toMatchObject({
       recovery: {
         queryCommand: [
-          'orca',
+          'whale',
           'orchestration',
           'request-show',
           '--request',
@@ -49,12 +49,12 @@ describe('recovery guidance inspects the Orca the command chose', () => {
   it('names no target when the command chose none', () => {
     expect(recover(SEND).data).toMatchObject({
       recovery: {
-        queryCommand: ['orca', 'orchestration', 'request-show', '--request', 'request_1', '--json']
+        queryCommand: ['whale', 'orchestration', 'request-show', '--request', 'request_1', '--json']
       }
     })
   })
 
-  it('withholds a default-target query when a pairing code chose the Orca, and never repeats the code', () => {
+  it('withholds a default-target query when a pairing code chose the Whale, and never repeats the code', () => {
     const error = recover([...SEND, '--pairing-code=private-code'])
 
     expect(error.data).toMatchObject({

@@ -48,7 +48,7 @@ function requireManager(platform: NodeJS.Platform): void {
   if (!resolveServeServiceManager(platform)) {
     throw new RuntimeClientError(
       'unsupported_platform',
-      '`orca serve service` is not available on Windows yet. Run `orca serve` under a service wrapper of your own.'
+      '`whale serve service` is not available on Windows yet. Run `whale serve` under a service wrapper of your own.'
     )
   }
 }
@@ -181,7 +181,7 @@ export async function readServeServiceStatus(
   deps: ServeServiceDeps = defaultDeps()
 ): Promise<ServeServiceStatus> {
   requireManager(deps.platform)
-  const spec = await serviceSpec(deps, { command: 'orca' })
+  const spec = await serviceSpec(deps, { command: 'whale' })
   const base = {
     installed: existsSync(spec.unitPath),
     manager: spec.manager,
@@ -240,7 +240,7 @@ export async function uninstallServeService(
   deps: ServeServiceDeps = defaultDeps()
 ): Promise<Record<string, unknown>> {
   requireManager(deps.platform)
-  const spec = await serviceSpec(deps, { command: 'orca' })
+  const spec = await serviceSpec(deps, { command: 'whale' })
   const existed = await removeServeServiceUnit(spec, deps.run, deps.uid)
   return { removed: existed, manager: spec.manager, name: spec.name, unitPath: spec.unitPath }
 }

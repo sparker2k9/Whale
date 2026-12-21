@@ -1,16 +1,16 @@
-import type { OrcadManagedRuntimeStatus } from '../../shared/remote-runtime/orcad-lifecycle/orcad-managed-runtime'
-import { countOrcadTerminals } from '../../shared/remote-runtime/orcad-lifecycle/orcad-terminal-census'
+import type { WhaledManagedRuntimeStatus } from '../../shared/remote-runtime/whaled-lifecycle/whaled-managed-runtime'
+import { countWhaledTerminals } from '../../shared/remote-runtime/whaled-lifecycle/whaled-terminal-census'
 import { resolveInvokedCliCommand } from '../orchestration/recovery/runtime-compatibility'
 
 function count(value: number | null): string {
   return value === null ? 'unverifiable' : String(value)
 }
 
-export function formatManagedServerStatus(status: OrcadManagedRuntimeStatus): string {
+export function formatManagedServerStatus(status: WhaledManagedRuntimeStatus): string {
   const lines = [
-    `Active version: ${status.activeVersion ?? 'none'}${status.activeAppVersion ? ` (Orca ${status.activeAppVersion})` : ''}`,
+    `Active version: ${status.activeVersion ?? 'none'}${status.activeAppVersion ? ` (Whale ${status.activeAppVersion})` : ''}`,
     `Previous version: ${status.previousVersion ?? 'none'}${status.rollbackAvailable ? ' (rollback available)' : ''}`,
-    `Live terminals: ${count(countOrcadTerminals(status.terminals))}`
+    `Live terminals: ${count(countWhaledTerminals(status.terminals))}`
   ]
   if (status.recovery) {
     lines.push(

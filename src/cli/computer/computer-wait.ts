@@ -173,7 +173,7 @@ async function assertDisabledStateSupported(
     // Why: without the trait every element reads as enabled, so the wait would pass at once.
     throw new RuntimeClientError(
       'unsupported_capability',
-      `The ${result.provider} computer-use provider on this host does not report disabled elements, so --enabled cannot be checked. Update Orca on that host, or wait with --text instead.`
+      `The ${result.provider} computer-use provider on this host does not report disabled elements, so --enabled cannot be checked. Update Whale on that host, or wait with --text instead.`
     )
   }
 }
@@ -230,7 +230,7 @@ function waitTimeoutError(
     `Timed out after ${timeoutMs} ms waiting for ${goal}; last check: ${lastSeen}.`,
     {
       nextSteps: [
-        `Run \`orca computer get-app-state --app <app> --json${serverFlag ? ` ${serverFlag}` : ''}\` to see what the app shows now.`,
+        `Run \`whale computer get-app-state --app <app> --json${serverFlag ? ` ${serverFlag}` : ''}\` to see what the app shows now.`,
         'If the app is still working, wait again with a longer --timeout; otherwise match text the tree actually shows.',
         ...(condition.kind === 'enabled'
           ? ['Every matching element must be enabled, so use text only the intended control shows.']

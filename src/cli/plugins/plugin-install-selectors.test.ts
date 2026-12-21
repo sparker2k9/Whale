@@ -12,7 +12,7 @@ import { PLUGIN_INSTALL_HANDLERS } from './plugin-install'
 let cwd: string
 
 beforeEach(async () => {
-  cwd = await mkdtemp(join(tmpdir(), 'orca-plugin-install-'))
+  cwd = await mkdtemp(join(tmpdir(), 'whale-plugin-install-'))
 })
 
 afterEach(async () => {
@@ -77,7 +77,7 @@ describe('plugin install selectors', () => {
 describe('plugin catalog add selectors', () => {
   it.each(['--ref', '--ref=', '--ref= '])('rejects %j before adding a catalog', async (flag) => {
     await expect(
-      catalogAdd(['plugin', 'catalog', 'add', 'acme/orca-catalog', flag])
+      catalogAdd(['plugin', 'catalog', 'add', 'acme/whale-catalog', flag])
     ).rejects.toMatchObject({ code: 'invalid_argument', message: 'Missing value for --ref' })
   })
 
@@ -86,7 +86,7 @@ describe('plugin catalog add selectors', () => {
     [[], undefined]
   ])('keeps %j', async (flags, ref) => {
     expect(
-      await catalogAdd(['plugin', 'catalog', 'add', 'acme/orca-catalog', ...flags])
-    ).toMatchObject({ input: 'acme/orca-catalog', ref })
+      await catalogAdd(['plugin', 'catalog', 'add', 'acme/whale-catalog', ...flags])
+    ).toMatchObject({ input: 'acme/whale-catalog', ref })
   })
 })

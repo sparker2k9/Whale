@@ -6,11 +6,11 @@ import {
 } from '../../shared/file-access/wsl-paths'
 
 /** The distro a WSL shell ran this Windows CLI from; the bridge keeps it even when /mnt/c makes cwd a drive path. */
-export function getWslCallerDistro(cwd = process.env.ORCA_CLI_CWD ?? ''): string | null {
+export function getWslCallerDistro(cwd = process.env.WHALE_CLI_CWD ?? ''): string | null {
   if (process.platform !== 'win32') {
     return null
   }
-  return process.env.ORCA_CLI_WSL_DISTRO?.trim() || parseWslUncPath(cwd)?.distro || null
+  return process.env.WHALE_CLI_WSL_DISTRO?.trim() || parseWslUncPath(cwd)?.distro || null
 }
 
 /** A path this CLI wrote, as a WSL caller opens it through its own mount instead of C:\ or \\wsl.localhost\. */
