@@ -171,7 +171,7 @@ export function unwrapSupportedCssFallbacks(css: string, filename = 'input.css')
 
 export function createRendererCssSupportedFallbacksPlugin(): Plugin {
   return {
-    name: 'orca-renderer-css-supported-fallbacks',
+    name: 'whale-renderer-css-supported-fallbacks',
     apply: 'build',
     transform(code, id) {
       if (!PLAIN_CSS_ID_RE.test(id) || !SUPPORTS_MARKER_RE.test(code)) {

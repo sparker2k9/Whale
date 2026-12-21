@@ -2,7 +2,7 @@ import type { Options } from '@vitejs/plugin-react'
 import { reactCompilerExcludedFiles } from './react-compiler-uncompiled-files.mjs'
 
 export function isReactCompilerEnabled(): boolean {
-  return process.env.ORCA_REACT_COMPILER !== '0'
+  return process.env.WHALE_REACT_COMPILER !== '0'
 }
 
 export const REACT_COMPILER_OPTIONS = { target: '19' } as const
@@ -15,7 +15,7 @@ export function reactCompilerExcludePattern(): RegExp {
   return new RegExp(`/(?:${reactCompilerExcludedFiles().map(escapeRegExp).join('|')})$`)
 }
 
-// ORCA_REACT_COMPILER=0 builds without the compiler for bisecting.
+// WHALE_REACT_COMPILER=0 builds without the compiler for bisecting.
 export function reactPluginOptions(): Options {
   if (!isReactCompilerEnabled()) {
     return {}

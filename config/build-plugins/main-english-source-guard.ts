@@ -110,7 +110,7 @@ export function createMainEnglishSourceGuardPlugin(): Plugin {
   let active = false
   let assetModuleId: string | undefined
   return {
-    name: 'orca-main-english-source-guard',
+    name: 'whale-main-english-source-guard',
     buildStart() {
       active = false
       assetModuleId = undefined

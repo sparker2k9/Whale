@@ -1,6 +1,6 @@
 import { z } from 'zod'
-import { isRelayCellConnectionHardCap, RELAY_CELL_CONNECTION_HARD_CAP, RELAY_MAX_CELL_CONNECTION_UNOBSERVED_BOUND, relayCellAdmissionBounds, type RelayCellConnectionHardCap } from '@orca-cloud/relay-contract/admission-budgets'
-import { RELAY_DEFAULT_REGION, RelayRegionSchema, type RelayRegion } from '@orca-cloud/relay-contract/relay-regions'
+import { isRelayCellConnectionHardCap, RELAY_CELL_CONNECTION_HARD_CAP, RELAY_MAX_CELL_CONNECTION_UNOBSERVED_BOUND, relayCellAdmissionBounds, type RelayCellConnectionHardCap } from '@whale-cloud/relay-contract/admission-budgets'
+import { RELAY_DEFAULT_REGION, RelayRegionSchema, type RelayRegion } from '@whale-cloud/relay-contract/relay-regions'
 import {
   RELAY_MAX_READINESS_GRACE_MS,
   RELAY_READINESS_JWKS_GRACE_MS,
@@ -38,67 +38,67 @@ const readinessGraceSchema = (defaultMs: number) =>
 
 const EnvSchema = z.object({
   PORT: z.coerce.number().int().positive().default(8080),
-  ORCA_RELAY_PUBLIC_URL: z.string().url(),
-  ORCA_RELAY_CELL_URL: z.string().url(),
-  ORCA_RELAY_AUTH_ISSUER: z.string().url(),
-  ORCA_RELAY_AUTH_AUDIENCE: z.literal('orca-relay').default('orca-relay'),
-  ORCA_RELAY_JWKS_URL: z.string().url(),
-  ORCA_RELAY_ASSIGNMENT_SIGNING_KEY: z.string().min(32),
-  ORCA_RELAY_ROLE: z.enum(['combined', 'director', 'cell']).default('combined'),
-  ORCA_RELAY_CELL_ID: z.string().min(1).max(128).default('combined'),
-  ORCA_RELAY_REGION: RelayRegionSchema.default(RELAY_DEFAULT_REGION),
-  ORCA_RELAY_CELL_CAPACITY: z.coerce
+  WHALE_RELAY_PUBLIC_URL: z.string().url(),
+  WHALE_RELAY_CELL_URL: z.string().url(),
+  WHALE_RELAY_AUTH_ISSUER: z.string().url(),
+  WHALE_RELAY_AUTH_AUDIENCE: z.literal('whale-relay').default('whale-relay'),
+  WHALE_RELAY_JWKS_URL: z.string().url(),
+  WHALE_RELAY_ASSIGNMENT_SIGNING_KEY: z.string().min(32),
+  WHALE_RELAY_ROLE: z.enum(['combined', 'director', 'cell']).default('combined'),
+  WHALE_RELAY_CELL_ID: z.string().min(1).max(128).default('combined'),
+  WHALE_RELAY_REGION: RelayRegionSchema.default(RELAY_DEFAULT_REGION),
+  WHALE_RELAY_CELL_CAPACITY: z.coerce
     .number()
     .int()
     .positive()
     .max(RELAY_MAX_CELL_CAPACITY_REQUESTS)
     .default(900),
-  ORCA_RELAY_CELL_CONNECTION_HARD_CAP: z.coerce
+  WHALE_RELAY_CELL_CONNECTION_HARD_CAP: z.coerce
     .number()
     .int()
     .pipe(RelayCellConnectionHardCapSchema)
     .optional(),
-  ORCA_RELAY_CELL_CONNECTION_UNOBSERVED_BOUND: z.coerce
+  WHALE_RELAY_CELL_CONNECTION_UNOBSERVED_BOUND: z.coerce
     .number()
     .int()
     .nonnegative()
     .max(RELAY_MAX_CELL_CONNECTION_UNOBSERVED_BOUND)
     .optional(),
-  ORCA_RELAY_CELLS_JSON: z.string().default('[]'),
-  ORCA_RELAY_ADMIN_AUDIENCE: z.string().url(),
-  ORCA_RELAY_DEPLOY_SERVICE_ACCOUNT: z.string().email(),
-  ORCA_RELAY_CAPACITY_SERVICE_ACCOUNT: OptionalServiceAccountSchema,
-  ORCA_RELAY_ASIA_PROOF_SERVICE_ACCOUNT: OptionalServiceAccountSchema,
-  ORCA_RELAY_MONITOR_SERVICE_ACCOUNT: OptionalServiceAccountSchema,
-  ORCA_RELAY_FENCE_SERVICE_ACCOUNT: OptionalServiceAccountSchema,
-  ORCA_RELAY_FENCE_BROKER_SERVICE_ACCOUNT: OptionalServiceAccountSchema,
-  ORCA_RELAY_REHOME_DIRECTOR_SERVICE_ACCOUNT: OptionalServiceAccountSchema,
-  ORCA_RELAY_REHOME_AUDIENCE: z.preprocess(
+  WHALE_RELAY_CELLS_JSON: z.string().default('[]'),
+  WHALE_RELAY_ADMIN_AUDIENCE: z.string().url(),
+  WHALE_RELAY_DEPLOY_SERVICE_ACCOUNT: z.string().email(),
+  WHALE_RELAY_CAPACITY_SERVICE_ACCOUNT: OptionalServiceAccountSchema,
+  WHALE_RELAY_ASIA_PROOF_SERVICE_ACCOUNT: OptionalServiceAccountSchema,
+  WHALE_RELAY_MONITOR_SERVICE_ACCOUNT: OptionalServiceAccountSchema,
+  WHALE_RELAY_FENCE_SERVICE_ACCOUNT: OptionalServiceAccountSchema,
+  WHALE_RELAY_FENCE_BROKER_SERVICE_ACCOUNT: OptionalServiceAccountSchema,
+  WHALE_RELAY_REHOME_DIRECTOR_SERVICE_ACCOUNT: OptionalServiceAccountSchema,
+  WHALE_RELAY_REHOME_AUDIENCE: z.preprocess(
     (value) => (value === '' ? undefined : value),
     z.string().url().optional()
   ),
-  ORCA_RELAY_RUNTIME_SERVICE_ACCOUNT: z.string().email().optional(),
-  ORCA_RELAY_DIRECTOR_URL: z.string().url().optional(),
-  ORCA_RELAY_HEARTBEAT_AUDIENCE: z.string().url().optional(),
-  ORCA_RELAY_IMAGE_DIGEST: z
+  WHALE_RELAY_RUNTIME_SERVICE_ACCOUNT: z.string().email().optional(),
+  WHALE_RELAY_DIRECTOR_URL: z.string().url().optional(),
+  WHALE_RELAY_HEARTBEAT_AUDIENCE: z.string().url().optional(),
+  WHALE_RELAY_IMAGE_DIGEST: z
     .string()
     .regex(/^sha256:[a-f0-9]{64}$/)
     .optional(),
-  ORCA_RELAY_ADMIN_JWKS_URL: z.string().url().default('https://www.googleapis.com/oauth2/v3/certs'),
-  ORCA_RELAY_DATABASE_POOL_MAX: z.coerce.number().int().positive().max(100).optional(),
-  ORCA_RELAY_READINESS_JWKS_GRACE_MS: readinessGraceSchema(RELAY_READINESS_JWKS_GRACE_MS),
-  ORCA_RELAY_READINESS_SQL_GRACE_MS: readinessGraceSchema(RELAY_READINESS_SQL_GRACE_MS),
-  ORCA_RELAY_PUBLIC_ASSIGNMENTS_ENABLED: EnvironmentBooleanSchema,
-  ORCA_RELAY_REGIONAL_PLACEMENT_ENABLED: EnvironmentBooleanSchema,
-  ORCA_RELAY_REGION_CORRECTION_COHORT_PERCENT: z.coerce.number().int().min(0).max(100).default(0),
+  WHALE_RELAY_ADMIN_JWKS_URL: z.string().url().default('https://www.googleapis.com/oauth2/v3/certs'),
+  WHALE_RELAY_DATABASE_POOL_MAX: z.coerce.number().int().positive().max(100).optional(),
+  WHALE_RELAY_READINESS_JWKS_GRACE_MS: readinessGraceSchema(RELAY_READINESS_JWKS_GRACE_MS),
+  WHALE_RELAY_READINESS_SQL_GRACE_MS: readinessGraceSchema(RELAY_READINESS_SQL_GRACE_MS),
+  WHALE_RELAY_PUBLIC_ASSIGNMENTS_ENABLED: EnvironmentBooleanSchema,
+  WHALE_RELAY_REGIONAL_PLACEMENT_ENABLED: EnvironmentBooleanSchema,
+  WHALE_RELAY_REGION_CORRECTION_COHORT_PERCENT: z.coerce.number().int().min(0).max(100).default(0),
   // Step 5 on directors: `off` (default) is today's path; `dry-run` asks the picked cell to
   // check a booking without making it, and logs the answer; `on` places on switched-on cells.
-  ORCA_RELAY_RESERVE_PLACEMENT: z.enum(['off', 'dry-run', 'on']).default('off'),
+  WHALE_RELAY_RESERVE_PLACEMENT: z.enum(['off', 'dry-run', 'on']).default('off'),
   // Step 1 C: this share of hosts (by hash) on a reserve cell outside their region is booked
   // in it on reconnect; 0 (default) is off.
-  ORCA_RELAY_RESERVE_REHOME_PERCENT: z.coerce.number().int().min(0).max(100).default(0),
+  WHALE_RELAY_RESERVE_REHOME_PERCENT: z.coerce.number().int().min(0).max(100).default(0),
   // Step 3 shadow directory: unset or empty polls no cell; `all` or a comma list of cell ids.
-  ORCA_RELAY_SHADOW_SEAT_FEED_CELLS: z
+  WHALE_RELAY_SHADOW_SEAT_FEED_CELLS: z
     .string()
     .default('')
     .transform((value) =>
@@ -109,70 +109,70 @@ const EnvSchema = z.object({
             .map((cellId) => cellId.trim())
             .filter((cellId) => cellId.length > 0)
     ),
-  ORCA_RELAY_PUBLIC_ASSIGNMENT_CONCURRENCY: z.coerce.number().int().positive().max(100).default(2),
-  ORCA_RELAY_PUBLIC_STICKY_CONCURRENCY: z.coerce.number().int().positive().max(100).default(1),
-  ORCA_RELAY_PUBLIC_STICKY_QUEUE_MAX: z.coerce.number().int().positive().max(4_096).default(64),
-  ORCA_RELAY_PUBLIC_STICKY_WAIT_MS: z.coerce.number().int().positive().max(30_000).default(2_000),
-  ORCA_RELAY_PUBLIC_STICKY_RETRY_AFTER_SECONDS: z.coerce
+  WHALE_RELAY_PUBLIC_ASSIGNMENT_CONCURRENCY: z.coerce.number().int().positive().max(100).default(2),
+  WHALE_RELAY_PUBLIC_STICKY_CONCURRENCY: z.coerce.number().int().positive().max(100).default(1),
+  WHALE_RELAY_PUBLIC_STICKY_QUEUE_MAX: z.coerce.number().int().positive().max(4_096).default(64),
+  WHALE_RELAY_PUBLIC_STICKY_WAIT_MS: z.coerce.number().int().positive().max(30_000).default(2_000),
+  WHALE_RELAY_PUBLIC_STICKY_RETRY_AFTER_SECONDS: z.coerce
     .number()
     .int()
     .positive()
     .max(60)
     .default(2),
   // Borrowed from placement concurrency, which always keeps at least one permit.
-  ORCA_RELAY_DRAIN_RETURN_CONCURRENCY: z.coerce.number().int().positive().max(4).default(1),
-  ORCA_RELAY_DRAIN_RETURN_QUEUE_MAX: z.coerce.number().int().positive().max(64).default(4),
-  ORCA_RELAY_DRAIN_RETURN_WAIT_MS: z.coerce.number().int().positive().max(10_000).default(3_000),
+  WHALE_RELAY_DRAIN_RETURN_CONCURRENCY: z.coerce.number().int().positive().max(4).default(1),
+  WHALE_RELAY_DRAIN_RETURN_QUEUE_MAX: z.coerce.number().int().positive().max(64).default(4),
+  WHALE_RELAY_DRAIN_RETURN_WAIT_MS: z.coerce.number().int().positive().max(10_000).default(3_000),
   // The desktop parser caps a Retry-After at 5 minutes; a larger value is truncated there.
-  ORCA_RELAY_DRAIN_RETURN_MAX_RETRY_AFTER_SECONDS: z.coerce
+  WHALE_RELAY_DRAIN_RETURN_MAX_RETRY_AFTER_SECONDS: z.coerce
     .number()
     .int()
     .min(2)
     .max(300)
     .default(300),
-  ORCA_RELAY_PUBLIC_ASSIGNMENT_QUEUE_MAX: z.coerce
+  WHALE_RELAY_PUBLIC_ASSIGNMENT_QUEUE_MAX: z.coerce
     .number()
     .int()
     .positive()
     .max(4_096)
     .default(128),
-  ORCA_RELAY_PUBLIC_ASSIGNMENT_WAIT_MS: z.coerce
+  WHALE_RELAY_PUBLIC_ASSIGNMENT_WAIT_MS: z.coerce
     .number()
     .int()
     .positive()
     .max(30_000)
     .default(4_000),
-  ORCA_RELAY_PUBLIC_ASSIGNMENT_RETRY_AFTER_SECONDS: z.coerce
+  WHALE_RELAY_PUBLIC_ASSIGNMENT_RETRY_AFTER_SECONDS: z.coerce
     .number()
     .int()
     .positive()
     .max(300)
     .default(5),
   // Relay edge (director only). Unset URL: no edge cell, no override, today's behaviour.
-  ORCA_RELAY_EDGE_CELL_URL: z.preprocess(
+  WHALE_RELAY_EDGE_CELL_URL: z.preprocess(
     (value) => (value === '' ? undefined : value),
     z.string().url().optional()
   ),
-  ORCA_RELAY_EDGE_ROLLOUT_PERCENT: z.coerce.number().int().min(0).max(100).default(0),
-  ORCA_RELAY_EDGE_ALLOW_HOSTS: z.string().default(''),
-  ORCA_RELAY_EDGE_DENY_HOSTS: z.string().default(''),
+  WHALE_RELAY_EDGE_ROLLOUT_PERCENT: z.coerce.number().int().min(0).max(100).default(0),
+  WHALE_RELAY_EDGE_ALLOW_HOSTS: z.string().default(''),
+  WHALE_RELAY_EDGE_DENY_HOSTS: z.string().default(''),
   // Comma-separated account ids (relay token `sub`); every host of these accounts joins.
-  ORCA_RELAY_EDGE_ALLOW_USERS: z.string().default(''),
-  ORCA_RELAY_EDGE_REGIONS: z.string().default(RELAY_DEFAULT_REGION),
+  WHALE_RELAY_EDGE_ALLOW_USERS: z.string().default(''),
+  WHALE_RELAY_EDGE_REGIONS: z.string().default(RELAY_DEFAULT_REGION),
   // Set: the edge keeps host data in its objects, so moves push and export it (signed with this
   // key, never the assignment lease key). Never unset while rows are on the edge.
-  ORCA_RELAY_EDGE_ADMIN_SIGNING_KEY: z.preprocess(
+  WHALE_RELAY_EDGE_ADMIN_SIGNING_KEY: z.preprocess(
     (value) => (value === '' ? undefined : value),
     z.string().min(32).optional()
   ),
   // Unset: EDGE_EXPORT_SKIP_AFTER_MS. How long the edge's export must keep failing before leaving
   // hosts are placed without it (0: on the first failure).
-  ORCA_RELAY_EDGE_EXPORT_SKIP_AFTER_MS: z.preprocess(
+  WHALE_RELAY_EDGE_EXPORT_SKIP_AFTER_MS: z.preprocess(
     (value) => (value === '' ? undefined : value),
     z.coerce.number().int().min(0).optional()
   ),
   DATABASE_URL: z.string().optional(),
-  ORCA_RELAY_DATA_DIR: z.string().default('./data/relay')
+  WHALE_RELAY_DATA_DIR: z.string().default('./data/relay')
 })
 
 const RelayCellConfigSchema = z
@@ -222,7 +222,7 @@ export type RelayConfig = {
   publicUrl: string
   cellUrl: string
   authIssuer: string
-  authAudience: 'orca-relay'
+  authAudience: 'whale-relay'
   jwksUrl: string
   assignmentSigningKey: Uint8Array
   role: 'combined' | 'director' | 'cell'
@@ -286,52 +286,52 @@ function canonicalOrigin(value: string, name: string): string {
 export function loadRelayConfig(env: NodeJS.ProcessEnv = process.env): RelayConfig {
   const parsed = EnvSchema.parse(env)
   const adminServiceAccounts = [
-    parsed.ORCA_RELAY_DEPLOY_SERVICE_ACCOUNT,
-    parsed.ORCA_RELAY_CAPACITY_SERVICE_ACCOUNT,
-    parsed.ORCA_RELAY_ASIA_PROOF_SERVICE_ACCOUNT,
-    parsed.ORCA_RELAY_MONITOR_SERVICE_ACCOUNT,
-    parsed.ORCA_RELAY_FENCE_SERVICE_ACCOUNT,
-    parsed.ORCA_RELAY_FENCE_BROKER_SERVICE_ACCOUNT,
-    parsed.ORCA_RELAY_REHOME_DIRECTOR_SERVICE_ACCOUNT
+    parsed.WHALE_RELAY_DEPLOY_SERVICE_ACCOUNT,
+    parsed.WHALE_RELAY_CAPACITY_SERVICE_ACCOUNT,
+    parsed.WHALE_RELAY_ASIA_PROOF_SERVICE_ACCOUNT,
+    parsed.WHALE_RELAY_MONITOR_SERVICE_ACCOUNT,
+    parsed.WHALE_RELAY_FENCE_SERVICE_ACCOUNT,
+    parsed.WHALE_RELAY_FENCE_BROKER_SERVICE_ACCOUNT,
+    parsed.WHALE_RELAY_REHOME_DIRECTOR_SERVICE_ACCOUNT
   ].filter((value): value is string => value !== undefined)
   if (new Set(adminServiceAccounts).size !== adminServiceAccounts.length) {
     throw new Error('relay admin service accounts must be distinct')
   }
   if (
-    (parsed.ORCA_RELAY_REHOME_DIRECTOR_SERVICE_ACCOUNT === undefined) !==
-    (parsed.ORCA_RELAY_REHOME_AUDIENCE === undefined)
+    (parsed.WHALE_RELAY_REHOME_DIRECTOR_SERVICE_ACCOUNT === undefined) !==
+    (parsed.WHALE_RELAY_REHOME_AUDIENCE === undefined)
   ) {
     throw new Error('relay rehome identity and audience must be configured together')
   }
   if (
-    parsed.ORCA_RELAY_REHOME_DIRECTOR_SERVICE_ACCOUNT &&
-    parsed.ORCA_RELAY_REHOME_DIRECTOR_SERVICE_ACCOUNT ===
-      (parsed.ORCA_RELAY_RUNTIME_SERVICE_ACCOUNT ?? parsed.ORCA_RELAY_DEPLOY_SERVICE_ACCOUNT)
+    parsed.WHALE_RELAY_REHOME_DIRECTOR_SERVICE_ACCOUNT &&
+    parsed.WHALE_RELAY_REHOME_DIRECTOR_SERVICE_ACCOUNT ===
+      (parsed.WHALE_RELAY_RUNTIME_SERVICE_ACCOUNT ?? parsed.WHALE_RELAY_DEPLOY_SERVICE_ACCOUNT)
   ) {
     throw new Error('relay rehome director identity must differ from the cell runtime identity')
   }
   if (
-    parsed.ORCA_RELAY_REHOME_AUDIENCE &&
-    new URL(parsed.ORCA_RELAY_REHOME_AUDIENCE).pathname !== '/v1/admin/host-drain'
+    parsed.WHALE_RELAY_REHOME_AUDIENCE &&
+    new URL(parsed.WHALE_RELAY_REHOME_AUDIENCE).pathname !== '/v1/admin/host-drain'
   ) {
     throw new Error('relay rehome audience must target the host drain route')
   }
-  const directorUrl = parsed.ORCA_RELAY_DIRECTOR_URL
-    ? canonicalOrigin(parsed.ORCA_RELAY_DIRECTOR_URL, 'ORCA_RELAY_DIRECTOR_URL')
+  const directorUrl = parsed.WHALE_RELAY_DIRECTOR_URL
+    ? canonicalOrigin(parsed.WHALE_RELAY_DIRECTOR_URL, 'WHALE_RELAY_DIRECTOR_URL')
     : undefined
-  const publicUrl = canonicalOrigin(parsed.ORCA_RELAY_PUBLIC_URL, 'ORCA_RELAY_PUBLIC_URL')
+  const publicUrl = canonicalOrigin(parsed.WHALE_RELAY_PUBLIC_URL, 'WHALE_RELAY_PUBLIC_URL')
   const configuredCells = z
     .array(RelayCellConfigSchema)
     .max(128)
-    .parse(JSON.parse(parsed.ORCA_RELAY_CELLS_JSON) as unknown)
+    .parse(JSON.parse(parsed.WHALE_RELAY_CELLS_JSON) as unknown)
     .map((cell) => ({ ...cell, url: canonicalOrigin(cell.url, `cell ${cell.id}`) }))
   const ownCell = {
-    id: parsed.ORCA_RELAY_CELL_ID,
-    region: parsed.ORCA_RELAY_REGION,
-    url: canonicalOrigin(parsed.ORCA_RELAY_CELL_URL, 'ORCA_RELAY_CELL_URL'),
-    capacityRequests: parsed.ORCA_RELAY_CELL_CAPACITY,
-    connectionHardCap: parsed.ORCA_RELAY_CELL_CONNECTION_HARD_CAP,
-    connectionUnobservedBound: parsed.ORCA_RELAY_CELL_CONNECTION_UNOBSERVED_BOUND,
+    id: parsed.WHALE_RELAY_CELL_ID,
+    region: parsed.WHALE_RELAY_REGION,
+    url: canonicalOrigin(parsed.WHALE_RELAY_CELL_URL, 'WHALE_RELAY_CELL_URL'),
+    capacityRequests: parsed.WHALE_RELAY_CELL_CAPACITY,
+    connectionHardCap: parsed.WHALE_RELAY_CELL_CONNECTION_HARD_CAP,
+    connectionUnobservedBound: parsed.WHALE_RELAY_CELL_CONNECTION_UNOBSERVED_BOUND,
     initiallyEnabled: true
   }
   if (
@@ -347,25 +347,25 @@ export function loadRelayConfig(env: NodeJS.ProcessEnv = process.env): RelayConf
   ) {
     throw new Error('connection unobserved bound must leave ordinary admission capacity')
   }
-  const cells = parsed.ORCA_RELAY_ROLE === 'director' ? configuredCells : [ownCell]
+  const cells = parsed.WHALE_RELAY_ROLE === 'director' ? configuredCells : [ownCell]
   if (cells.length === 0) throw new Error('director requires at least one configured cell')
   if (new Set(cells.map(({ id }) => id)).size !== cells.length) {
     throw new Error('relay cell ids must be unique')
   }
   const databasePoolMax =
-    parsed.ORCA_RELAY_DATABASE_POOL_MAX ??
-    (parsed.ORCA_RELAY_ROLE === 'director'
+    parsed.WHALE_RELAY_DATABASE_POOL_MAX ??
+    (parsed.WHALE_RELAY_ROLE === 'director'
       ? RELAY_DIRECTOR_DATABASE_POOL_MAX
       : RELAY_DATABASE_POOL_MAX)
   if (
-    parsed.ORCA_RELAY_ROLE !== 'cell' &&
-    parsed.ORCA_RELAY_PUBLIC_ASSIGNMENT_CONCURRENCY >= databasePoolMax
+    parsed.WHALE_RELAY_ROLE !== 'cell' &&
+    parsed.WHALE_RELAY_PUBLIC_ASSIGNMENT_CONCURRENCY >= databasePoolMax
   ) {
     throw new Error('public relay admission must leave database pool headroom')
   }
   if (
-    parsed.ORCA_RELAY_ROLE !== 'cell' &&
-    parsed.ORCA_RELAY_PUBLIC_ASSIGNMENT_CONCURRENCY + parsed.ORCA_RELAY_PUBLIC_STICKY_CONCURRENCY >
+    parsed.WHALE_RELAY_ROLE !== 'cell' &&
+    parsed.WHALE_RELAY_PUBLIC_ASSIGNMENT_CONCURRENCY + parsed.WHALE_RELAY_PUBLIC_STICKY_CONCURRENCY >
       databasePoolMax
   ) {
     throw new Error('sticky and placement admission together must fit the database pool')
@@ -378,60 +378,60 @@ export function loadRelayConfig(env: NodeJS.ProcessEnv = process.env): RelayConf
     port: parsed.PORT,
     publicUrl,
     cellUrl: ownCell.url,
-    authIssuer: canonicalOrigin(parsed.ORCA_RELAY_AUTH_ISSUER, 'ORCA_RELAY_AUTH_ISSUER'),
-    authAudience: parsed.ORCA_RELAY_AUTH_AUDIENCE,
-    jwksUrl: parsed.ORCA_RELAY_JWKS_URL,
-    assignmentSigningKey: new TextEncoder().encode(parsed.ORCA_RELAY_ASSIGNMENT_SIGNING_KEY),
-    role: parsed.ORCA_RELAY_ROLE,
+    authIssuer: canonicalOrigin(parsed.WHALE_RELAY_AUTH_ISSUER, 'WHALE_RELAY_AUTH_ISSUER'),
+    authAudience: parsed.WHALE_RELAY_AUTH_AUDIENCE,
+    jwksUrl: parsed.WHALE_RELAY_JWKS_URL,
+    assignmentSigningKey: new TextEncoder().encode(parsed.WHALE_RELAY_ASSIGNMENT_SIGNING_KEY),
+    role: parsed.WHALE_RELAY_ROLE,
     cellId: ownCell.id,
     region: ownCell.region,
     cells,
-    adminAudience: parsed.ORCA_RELAY_ADMIN_AUDIENCE,
-    deployServiceAccount: parsed.ORCA_RELAY_DEPLOY_SERVICE_ACCOUNT,
-    capacityServiceAccount: parsed.ORCA_RELAY_CAPACITY_SERVICE_ACCOUNT,
-    asiaProofServiceAccount: parsed.ORCA_RELAY_ASIA_PROOF_SERVICE_ACCOUNT,
-    monitorServiceAccount: parsed.ORCA_RELAY_MONITOR_SERVICE_ACCOUNT,
-    fenceServiceAccount: parsed.ORCA_RELAY_FENCE_SERVICE_ACCOUNT,
-    fenceBrokerServiceAccount: parsed.ORCA_RELAY_FENCE_BROKER_SERVICE_ACCOUNT,
-    rehomeDirectorServiceAccount: parsed.ORCA_RELAY_REHOME_DIRECTOR_SERVICE_ACCOUNT,
-    rehomeAudience: parsed.ORCA_RELAY_REHOME_AUDIENCE,
-    shadowSeatFeedCells: parsed.ORCA_RELAY_SHADOW_SEAT_FEED_CELLS,
-    reservePlacement: parsed.ORCA_RELAY_RESERVE_PLACEMENT,
-    reserveRehomePercent: parsed.ORCA_RELAY_RESERVE_REHOME_PERCENT,
+    adminAudience: parsed.WHALE_RELAY_ADMIN_AUDIENCE,
+    deployServiceAccount: parsed.WHALE_RELAY_DEPLOY_SERVICE_ACCOUNT,
+    capacityServiceAccount: parsed.WHALE_RELAY_CAPACITY_SERVICE_ACCOUNT,
+    asiaProofServiceAccount: parsed.WHALE_RELAY_ASIA_PROOF_SERVICE_ACCOUNT,
+    monitorServiceAccount: parsed.WHALE_RELAY_MONITOR_SERVICE_ACCOUNT,
+    fenceServiceAccount: parsed.WHALE_RELAY_FENCE_SERVICE_ACCOUNT,
+    fenceBrokerServiceAccount: parsed.WHALE_RELAY_FENCE_BROKER_SERVICE_ACCOUNT,
+    rehomeDirectorServiceAccount: parsed.WHALE_RELAY_REHOME_DIRECTOR_SERVICE_ACCOUNT,
+    rehomeAudience: parsed.WHALE_RELAY_REHOME_AUDIENCE,
+    shadowSeatFeedCells: parsed.WHALE_RELAY_SHADOW_SEAT_FEED_CELLS,
+    reservePlacement: parsed.WHALE_RELAY_RESERVE_PLACEMENT,
+    reserveRehomePercent: parsed.WHALE_RELAY_RESERVE_REHOME_PERCENT,
     runtimeServiceAccount:
-      parsed.ORCA_RELAY_RUNTIME_SERVICE_ACCOUNT ?? parsed.ORCA_RELAY_DEPLOY_SERVICE_ACCOUNT,
+      parsed.WHALE_RELAY_RUNTIME_SERVICE_ACCOUNT ?? parsed.WHALE_RELAY_DEPLOY_SERVICE_ACCOUNT,
     directorUrl,
     heartbeatAudience:
-      parsed.ORCA_RELAY_HEARTBEAT_AUDIENCE ??
-      (directorUrl || parsed.ORCA_RELAY_ROLE === 'director'
+      parsed.WHALE_RELAY_HEARTBEAT_AUDIENCE ??
+      (directorUrl || parsed.WHALE_RELAY_ROLE === 'director'
         ? new URL('/v1/admin/cell-heartbeat', directorUrl ?? publicUrl).toString()
         : undefined),
-    imageDigest: parsed.ORCA_RELAY_IMAGE_DIGEST,
+    imageDigest: parsed.WHALE_RELAY_IMAGE_DIGEST,
     connectionHardCap: ownCell.connectionHardCap,
     connectionUnobservedBound: ownCell.connectionUnobservedBound,
-    adminJwksUrl: parsed.ORCA_RELAY_ADMIN_JWKS_URL,
+    adminJwksUrl: parsed.WHALE_RELAY_ADMIN_JWKS_URL,
     databasePoolMax,
-    readinessJwksGraceMs: parsed.ORCA_RELAY_READINESS_JWKS_GRACE_MS,
-    readinessSqlGraceMs: parsed.ORCA_RELAY_READINESS_SQL_GRACE_MS,
-    publicAssignmentsEnabled: parsed.ORCA_RELAY_PUBLIC_ASSIGNMENTS_ENABLED,
-    regionalPlacementEnabled: parsed.ORCA_RELAY_REGIONAL_PLACEMENT_ENABLED,
-    regionCorrectionCohortPercent: parsed.ORCA_RELAY_REGION_CORRECTION_COHORT_PERCENT,
-    publicAssignmentConcurrency: parsed.ORCA_RELAY_PUBLIC_ASSIGNMENT_CONCURRENCY,
-    publicAssignmentQueueMax: parsed.ORCA_RELAY_PUBLIC_ASSIGNMENT_QUEUE_MAX,
-    publicAssignmentWaitMs: parsed.ORCA_RELAY_PUBLIC_ASSIGNMENT_WAIT_MS,
+    readinessJwksGraceMs: parsed.WHALE_RELAY_READINESS_JWKS_GRACE_MS,
+    readinessSqlGraceMs: parsed.WHALE_RELAY_READINESS_SQL_GRACE_MS,
+    publicAssignmentsEnabled: parsed.WHALE_RELAY_PUBLIC_ASSIGNMENTS_ENABLED,
+    regionalPlacementEnabled: parsed.WHALE_RELAY_REGIONAL_PLACEMENT_ENABLED,
+    regionCorrectionCohortPercent: parsed.WHALE_RELAY_REGION_CORRECTION_COHORT_PERCENT,
+    publicAssignmentConcurrency: parsed.WHALE_RELAY_PUBLIC_ASSIGNMENT_CONCURRENCY,
+    publicAssignmentQueueMax: parsed.WHALE_RELAY_PUBLIC_ASSIGNMENT_QUEUE_MAX,
+    publicAssignmentWaitMs: parsed.WHALE_RELAY_PUBLIC_ASSIGNMENT_WAIT_MS,
     publicResolveConcurrency: RELAY_PUBLIC_RESOLVE_CONCURRENCY,
     publicResolveWaitMs: RELAY_PUBLIC_RESOLVE_WAIT_MS,
-    publicAssignmentRetryAfterSeconds: parsed.ORCA_RELAY_PUBLIC_ASSIGNMENT_RETRY_AFTER_SECONDS,
-    publicStickyConcurrency: parsed.ORCA_RELAY_PUBLIC_STICKY_CONCURRENCY,
-    publicStickyQueueMax: parsed.ORCA_RELAY_PUBLIC_STICKY_QUEUE_MAX,
-    publicStickyWaitMs: parsed.ORCA_RELAY_PUBLIC_STICKY_WAIT_MS,
-    publicStickyRetryAfterSeconds: parsed.ORCA_RELAY_PUBLIC_STICKY_RETRY_AFTER_SECONDS,
-    drainReturnConcurrency: parsed.ORCA_RELAY_DRAIN_RETURN_CONCURRENCY,
-    drainReturnQueueMax: parsed.ORCA_RELAY_DRAIN_RETURN_QUEUE_MAX,
-    drainReturnWaitMs: parsed.ORCA_RELAY_DRAIN_RETURN_WAIT_MS,
-    drainReturnMaxRetryAfterSeconds: parsed.ORCA_RELAY_DRAIN_RETURN_MAX_RETRY_AFTER_SECONDS,
+    publicAssignmentRetryAfterSeconds: parsed.WHALE_RELAY_PUBLIC_ASSIGNMENT_RETRY_AFTER_SECONDS,
+    publicStickyConcurrency: parsed.WHALE_RELAY_PUBLIC_STICKY_CONCURRENCY,
+    publicStickyQueueMax: parsed.WHALE_RELAY_PUBLIC_STICKY_QUEUE_MAX,
+    publicStickyWaitMs: parsed.WHALE_RELAY_PUBLIC_STICKY_WAIT_MS,
+    publicStickyRetryAfterSeconds: parsed.WHALE_RELAY_PUBLIC_STICKY_RETRY_AFTER_SECONDS,
+    drainReturnConcurrency: parsed.WHALE_RELAY_DRAIN_RETURN_CONCURRENCY,
+    drainReturnQueueMax: parsed.WHALE_RELAY_DRAIN_RETURN_QUEUE_MAX,
+    drainReturnWaitMs: parsed.WHALE_RELAY_DRAIN_RETURN_WAIT_MS,
+    drainReturnMaxRetryAfterSeconds: parsed.WHALE_RELAY_DRAIN_RETURN_MAX_RETRY_AFTER_SECONDS,
     databaseUrl: parsed.DATABASE_URL,
-    dataDir: parsed.ORCA_RELAY_DATA_DIR,
+    dataDir: parsed.WHALE_RELAY_DATA_DIR,
     ...(edge ? { edge } : {})
   }
 }
@@ -458,7 +458,7 @@ function userIdList(value: string): Set<string> {
     .filter((id) => id.length > 0)
   for (const id of ids) {
     if (id.length > 128 || !/^[A-Za-z0-9_.:|-]+$/.test(id)) {
-      throw new Error('ORCA_RELAY_EDGE_ALLOW_USERS has an invalid account id')
+      throw new Error('WHALE_RELAY_EDGE_ALLOW_USERS has an invalid account id')
     }
   }
   return new Set(ids)
@@ -468,36 +468,36 @@ function parseEdgeConfig(
   parsed: z.infer<typeof EnvSchema>,
   publicUrl: string
 ): EdgeRelayConfig | undefined {
-  if (parsed.ORCA_RELAY_ROLE !== 'director' || !parsed.ORCA_RELAY_EDGE_CELL_URL) {
+  if (parsed.WHALE_RELAY_ROLE !== 'director' || !parsed.WHALE_RELAY_EDGE_CELL_URL) {
     return undefined
   }
-  const cellUrl = canonicalOrigin(parsed.ORCA_RELAY_EDGE_CELL_URL, 'ORCA_RELAY_EDGE_CELL_URL')
+  const cellUrl = canonicalOrigin(parsed.WHALE_RELAY_EDGE_CELL_URL, 'WHALE_RELAY_EDGE_CELL_URL')
   if (cellUrl === publicUrl) {
-    throw new Error('ORCA_RELAY_EDGE_CELL_URL must differ from the director')
+    throw new Error('WHALE_RELAY_EDGE_CELL_URL must differ from the director')
   }
-  const regions = parsed.ORCA_RELAY_EDGE_REGIONS.split(',')
+  const regions = parsed.WHALE_RELAY_EDGE_REGIONS.split(',')
     .map((region) => region.trim())
     .filter((region) => region.length > 0)
     .map((region) => RelayRegionSchema.parse(region))
-  const adminKey = parsed.ORCA_RELAY_EDGE_ADMIN_SIGNING_KEY
+  const adminKey = parsed.WHALE_RELAY_EDGE_ADMIN_SIGNING_KEY
   // The deployed edge keeps host data in its objects: without the key the director could not
   // push it, and hosts would land on an edge that holds none of their devices.
   if (adminKey === undefined) {
-    throw new Error('ORCA_RELAY_EDGE_CELL_URL needs ORCA_RELAY_EDGE_ADMIN_SIGNING_KEY')
+    throw new Error('WHALE_RELAY_EDGE_CELL_URL needs WHALE_RELAY_EDGE_ADMIN_SIGNING_KEY')
   }
-  if (adminKey === parsed.ORCA_RELAY_ASSIGNMENT_SIGNING_KEY) {
-    throw new Error('ORCA_RELAY_EDGE_ADMIN_SIGNING_KEY must differ from the assignment signing key')
+  if (adminKey === parsed.WHALE_RELAY_ASSIGNMENT_SIGNING_KEY) {
+    throw new Error('WHALE_RELAY_EDGE_ADMIN_SIGNING_KEY must differ from the assignment signing key')
   }
   return {
     cellUrl,
     adminSigningKey: new TextEncoder().encode(adminKey),
-    rolloutPercent: parsed.ORCA_RELAY_EDGE_ROLLOUT_PERCENT,
-    allowHosts: hostIdList(parsed.ORCA_RELAY_EDGE_ALLOW_HOSTS, 'ORCA_RELAY_EDGE_ALLOW_HOSTS'),
-    allowUsers: userIdList(parsed.ORCA_RELAY_EDGE_ALLOW_USERS),
-    denyHosts: hostIdList(parsed.ORCA_RELAY_EDGE_DENY_HOSTS, 'ORCA_RELAY_EDGE_DENY_HOSTS'),
+    rolloutPercent: parsed.WHALE_RELAY_EDGE_ROLLOUT_PERCENT,
+    allowHosts: hostIdList(parsed.WHALE_RELAY_EDGE_ALLOW_HOSTS, 'WHALE_RELAY_EDGE_ALLOW_HOSTS'),
+    allowUsers: userIdList(parsed.WHALE_RELAY_EDGE_ALLOW_USERS),
+    denyHosts: hostIdList(parsed.WHALE_RELAY_EDGE_DENY_HOSTS, 'WHALE_RELAY_EDGE_DENY_HOSTS'),
     regions: new Set(regions),
-    ...(parsed.ORCA_RELAY_EDGE_EXPORT_SKIP_AFTER_MS === undefined
+    ...(parsed.WHALE_RELAY_EDGE_EXPORT_SKIP_AFTER_MS === undefined
       ? {}
-      : { exportSkipAfterMs: parsed.ORCA_RELAY_EDGE_EXPORT_SKIP_AFTER_MS })
+      : { exportSkipAfterMs: parsed.WHALE_RELAY_EDGE_EXPORT_SKIP_AFTER_MS })
   }
 }

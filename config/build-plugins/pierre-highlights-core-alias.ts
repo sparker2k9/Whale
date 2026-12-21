@@ -8,7 +8,7 @@ const CORE_ENTRY = resolve(
 /** Renderer only: one top-level await anywhere turns off chunk merging for the whole bundle. */
 export function createPierreHighlightsCoreAliasPlugin(): Plugin {
   return {
-    name: 'orca-pierre-highlights-core-alias',
+    name: 'whale-pierre-highlights-core-alias',
     enforce: 'pre',
     resolveId(source, importer) {
       if (

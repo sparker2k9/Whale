@@ -259,7 +259,7 @@ async function assertWithinIosMinimum(bundleDir, manifest, entryStaticAssets) {
 }
 
 async function buildIntoScratch() {
-  const scratch = await mkdtemp(join(tmpdir(), 'orca-mobile-web-app-verify-'))
+  const scratch = await mkdtemp(join(tmpdir(), 'whale-mobile-web-app-verify-'))
   try {
     return await buildMobileWebAppBundle({ outDir: join(scratch, 'mobile-web') })
   } finally {

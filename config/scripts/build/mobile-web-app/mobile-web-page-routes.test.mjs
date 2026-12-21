@@ -20,7 +20,7 @@ afterEach(async () => {
 })
 
 async function writeTree(routes) {
-  const outDir = await mkdtemp(join(tmpdir(), 'orca-mobile-web-manifest-'))
+  const outDir = await mkdtemp(join(tmpdir(), 'whale-mobile-web-manifest-'))
   outDirs.push(outDir)
   const bytes = Buffer.from('<!doctype html>\n', 'utf8')
   return writeMobileWebBundleTree({

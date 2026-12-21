@@ -1,4 +1,4 @@
-import { EpochMsSchema } from '@orca-cloud/push-contract'
+import { EpochMsSchema } from '@whale-cloud/push-contract'
 import { z } from 'zod'
 import type { BotAskers } from './bot-askers.js'
 import { CONNECTOR_LIMITS } from './connector-limits.js'

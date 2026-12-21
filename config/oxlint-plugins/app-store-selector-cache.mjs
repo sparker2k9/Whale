@@ -29,14 +29,14 @@ export const ARRAY_STORE_FIELDS = new Set([
   'hiddenWslMovedProjectKeys',
   'manualRepoOrder',
   'openFiles',
-  'orcaProfiles',
+  'whaleProfiles',
   'projectGroups',
   'repos',
   'runtimeEnvironments',
   'setupScriptPromptDismissedRepoIds',
   'sshCredentialQueue',
   'statusBarItems',
-  'trustedOrcaHooks',
+  'trustedWhaleHooks',
   'unexpectedSignoutDismissedVersions',
   'workspaceDocHistory',
   'workspaceStatuses',
@@ -76,7 +76,7 @@ export function destructuredPropertyKey(variable) {
   return staticObjectKey(prop)
 }
 
-export function storeKeyVarsForCall(node, keyHookSpec, selector, state, variableFor) {
+export function storeKeyVarsFWhalell(node, keyHookSpec, selector, state, variableFor) {
   const mapVars = new Set()
   const arrayVars = new Set()
   if (!keyHookSpec || !selector) {

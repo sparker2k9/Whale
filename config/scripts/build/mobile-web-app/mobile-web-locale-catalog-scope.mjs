@@ -64,7 +64,7 @@ export function scopeLocaleCatalog(catalog, keep, prefix = '') {
 /** Loads each non-English catalog in `catalogDir` scoped by `keep`; English is the page's inline fallback. */
 export function localeCatalogScopePlugin(catalogDir, keep) {
   return {
-    name: 'orca-locale-catalog-scope',
+    name: 'whale-locale-catalog-scope',
     setup(build) {
       // esbuild may hand back the resolved path of a symlinked checkout.
       const dirs = new Set([catalogDir, realpathSync(catalogDir)])

@@ -3,7 +3,7 @@ import { readdirSync, statSync, utimesSync } from 'node:fs'
 import path from 'node:path'
 
 /** Written once a bundle is fully built and signed; the launcher only reuses bundles that have it. */
-export const DEV_BUNDLE_MARKER_FILENAME = 'orca-dev-electron-app.json'
+export const DEV_BUNDLE_MARKER_FILENAME = 'whale-dev-electron-app.json'
 
 export function getDevBundleProcessTable(execFile = execFileSync) {
   // Use portable ps -ww, not macOS pgrep (no -a); truncated/missing commands could delete live bundles. Search raw paths; see isDevBundleInUse.

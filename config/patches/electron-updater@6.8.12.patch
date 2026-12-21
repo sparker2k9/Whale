@@ -16,7 +16,7 @@ index 452e93f819eaeb5e6532a831255adc70d854df4b..1039ce8037b072a5bd0c6511020a8757
              destination = path.join(path.dirname(appImageFile), path.basename(installerPath));
          }
 -        (0, child_process_1.execFileSync)("mv", ["-f", installerPath, destination]);
-+        // Orca: replace destination atomically via same-dir rename(2) instead of unlink+mv so inotify
++        // Whale: replace destination atomically via same-dir rename(2) instead of unlink+mv so inotify
 +        // watchers (AppImageLauncher / appimaged) do not see IN_DELETE and remove the .desktop entry (#22540).
 +        const stagedPath = path.join(path.dirname(destination), `.${path.basename(destination)}.update-${process.pid}`);
 +        try {
@@ -45,7 +45,7 @@ index 452e93f819eaeb5e6532a831255adc70d854df4b..1039ce8037b072a5bd0c6511020a8757
              ...process.env,
              APPIMAGE_SILENT_INSTALL: "true",
          };
-+        // Orca: drop the outgoing AppImage mount env and NODE_CHANNEL_FD before relaunching (#68414).
++        // Whale: drop the outgoing AppImage mount env and NODE_CHANNEL_FD before relaunching (#68414).
 +        const appDir = typeof process.env.APPDIR === "string" ? process.env.APPDIR.trim().replace(/\/+$/, "") : "";
 +        if (appDir.startsWith("/")) {
 +            const xdgSuffix = ":/usr/share/gnome:/usr/local/share/:/usr/share/";
@@ -76,22 +76,22 @@ index 452e93f819eaeb5e6532a831255adc70d854df4b..1039ce8037b072a5bd0c6511020a8757
 +        }
 +        let fdClosingExec = null;
 +        if (typeof process.resourcesPath === "string" && process.resourcesPath.length > 0) {
-+            const candidate = path.join(process.resourcesPath, "bin", "orca-provider-exec");
++            const candidate = path.join(process.resourcesPath, "bin", "whale-provider-exec");
 +            try {
 +                (0, fs_1.accessSync)(candidate, fs_1.constants.X_OK);
 +                fdClosingExec = candidate;
 +            }
 +            catch {
-+                // Fall back to shell-side /proc/self/fd closing when orca-provider-exec is unavailable.
++                // Fall back to shell-side /proc/self/fd closing when whale-provider-exec is unavailable.
 +            }
 +        }
          if (options.isForceRunAfter) {
-+            // Orca: keep the launch data root (stablyai/orca#53161); Chromium reads only the --user-data-dir=PATH form.
++            // Whale: keep the launch data root (sparker2k9/Whale#53161); Chromium reads only the --user-data-dir=PATH form.
 +            const userDataDir = require("electron").app.commandLine.getSwitchValue("user-data-dir");
 +            const relaunchArgs = userDataDir ? [`--user-data-dir=${userDataDir}`] : [];
-+            // Orca: wait for Linux to reparent the launcher when the old Electron process exits,
++            // Whale: wait for Linux to reparent the launcher when the old Electron process exits,
 +            // so the replacement cannot lose the single-instance lock during quit cleanup.
-+            // The ~30 s cap (300 x 0.1 s) must stay above Orca's UPDATE_INSTALL_EXIT_TIMEOUT_MS exit watchdog.
++            // The ~30 s cap (300 x 0.1 s) must stay above Whale's UPDATE_INSTALL_EXIT_TIMEOUT_MS exit watchdog.
 +            const waitForOldProcess = [
 +                "if [ -d /proc/self/fd ]; then",
 +                "  multi=0",
@@ -121,7 +121,7 @@ index 452e93f819eaeb5e6532a831255adc70d854df4b..1039ce8037b072a5bd0c6511020a8757
 +                "shift",
 +                'exec "$@"',
 +            ].join("\n");
-+            const shArgs = ["-c", waitForOldProcess, "orca-appimage-update", String(process.pid), destination, ...relaunchArgs];
++            const shArgs = ["-c", waitForOldProcess, "whale-appimage-update", String(process.pid), destination, ...relaunchArgs];
              // eslint-disable-next-line @typescript-eslint/no-floating-promises
 -            this.spawnLog(destination, [], env);
 +            if (fdClosingExec) {
@@ -167,7 +167,7 @@ index 78b89a7ac91d2158583f642f6c608cbef8d5e711..77726b0b380f3cf9d2795ee0cf7499e9
                  this.dispatchUpdateDownloaded(event);
 +                const { sha512 } = zipFileInfo.info;
                  if (this.autoInstallOnAppQuit) {
-+                    // Orca: preparing this archive removes whatever macOS prepared before it.
++                    // Whale: preparing this archive removes whatever macOS prepared before it.
 +                    this.handedOver = { url: `${getServerUrl(this.server)}${fileUrl}`, sha512 };
 +                    this.prepared = null;
                      this.nativeUpdater.once("error", reject);
@@ -175,7 +175,7 @@ index 78b89a7ac91d2158583f642f6c608cbef8d5e711..77726b0b380f3cf9d2795ee0cf7499e9
                      this.nativeUpdater.checkForUpdates();
                  }
                  else {
-+                    // Orca: Restart may only reuse what macOS prepared if it is this exact archive.
++                    // Whale: Restart may only reuse what macOS prepared if it is this exact archive.
 +                    this.handedOver = null;
 +                    this.squirrelDownloadedUpdate = !!sha512 && sha512 === this.prepared?.sha512;
                      resolve([]);
@@ -186,7 +186,7 @@ index 78b89a7ac91d2158583f642f6c608cbef8d5e711..77726b0b380f3cf9d2795ee0cf7499e9
          else {
              // Quit and install as soon as Squirrel get the update
 -            this.nativeUpdater.on("update-downloaded", () => this.handleUpdateDownloaded());
-+            // Orca: a failed preparation ends this Restart; a later update must not install through it.
++            // Whale: a failed preparation ends this Restart; a later update must not install through it.
 +            const install = () => this.handleUpdateDownloaded();
 +            this.nativeUpdater.once("update-downloaded", install);
 +            this.nativeUpdater.once("error", () => this.nativeUpdater.removeListener("update-downloaded", install));

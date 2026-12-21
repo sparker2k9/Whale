@@ -72,11 +72,11 @@ export function setup() {
   const relay = new HostRelay(ctx as never, env as never)
   const claims = { userId: USER, profileId: 'profile-1', organizationId: '', relayHostId: key.relayHostId, exp: Date.now() + 300_000 }
 
-  // `caps`: the x-orca-host-capabilities header (e.g. 'client-keepalive-v1').
+  // `caps`: the x-whale-host-capabilities header (e.g. 'client-keepalive-v1').
   const open = async (caps = ''): Promise<ObjectSocket> => {
     await relay.fetch(
       new Request('https://edge.internal/', {
-        headers: { 'x-edge-kind': 'control', 'x-edge-origin': EDGE_URL, 'x-edge-claims': JSON.stringify(claims), 'x-orca-host-capabilities': caps }
+        headers: { 'x-edge-kind': 'control', 'x-edge-origin': EDGE_URL, 'x-edge-claims': JSON.stringify(claims), 'x-whale-host-capabilities': caps }
       })
     )
     return sockets.at(-1)!

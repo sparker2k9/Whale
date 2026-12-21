@@ -1,5 +1,5 @@
 
-# Existing production source files importing child_process at runtime outside @orca/process-host.
+# Existing production source files importing child_process at runtime outside @whale/process-host.
 # Migration debt: this list may only shrink; new callers use the package public API.
 src/cli/runtime/commands/cli-lifecycle-handlers.ts
 src/cli/accounts/interactive-login-interruption.ts

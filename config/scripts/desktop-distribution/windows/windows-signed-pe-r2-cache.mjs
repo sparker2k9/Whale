@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 // Durable Cloudflare R2 cache for verified SignPath-signed Windows inner PEs.
-// Keyed by `<sha256-of-unsigned-PE><ext>` under a private prefix/bucket (never the public orca-downloads bucket).
+// Keyed by `<sha256-of-unsigned-PE><ext>` under a private prefix/bucket (never the public whale-downloads bucket).
 // Every cache error degrades cleanly to a cache miss so releases fall back to normal SignPath signing.
 
 import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
@@ -17,9 +17,9 @@ import {
 export { computeAttemptDeadlineMs, createSigV4Headers }
 
 export const DEFAULT_CLOUDFLARE_ACCOUNT_ID = '57e6ddd3bb755dbf8e8dc7ff557e9014'
-export const DEFAULT_R2_PE_CACHE_BUCKET = 'orca-signpath-pe-cache'
+export const DEFAULT_R2_PE_CACHE_BUCKET = 'whale-signpath-pe-cache'
 export const DEFAULT_R2_PE_CACHE_PREFIX = 'signpath-signed-pe-v1'
-export const FORBIDDEN_PUBLIC_BUCKETS = new Set(['orca-downloads'])
+export const FORBIDDEN_PUBLIC_BUCKETS = new Set(['whale-downloads'])
 
 const VALID_CACHE_KEY = /^[0-9a-f]{64}\.(exe|dll|node)$/
 const VALID_BUCKET_NAME = /^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$/
@@ -41,7 +41,7 @@ export function resolveR2CacheConfig(env = process.env, { mode = 'read' } = {}) 
 
   const bucket = (
     env.R2_PE_CACHE_BUCKET?.trim() ||
-    env.ORCA_SIGNPATH_PE_CACHE_R2_BUCKET?.trim() ||
+    env.WHALE_SIGNPATH_PE_CACHE_R2_BUCKET?.trim() ||
     DEFAULT_R2_PE_CACHE_BUCKET
   ).replace(/^\/+|\/+$/g, '')
   const prefix = (env.R2_PE_CACHE_PREFIX?.trim() || DEFAULT_R2_PE_CACHE_PREFIX).replace(

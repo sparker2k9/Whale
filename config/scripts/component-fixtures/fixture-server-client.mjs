@@ -62,7 +62,7 @@ function startServerProcess(cancelPath) {
     detached: true,
     windowsHide: true,
     stdio: ['ignore', log, log],
-    env: { ...process.env, ORCA_FIXTURES_CANCEL_FILE: cancelPath }
+    env: { ...process.env, WHALE_FIXTURES_CANCEL_FILE: cancelPath }
   })
   child.unref()
   closeSync(log)

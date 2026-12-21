@@ -9,28 +9,28 @@ import { join, resolve } from 'node:path'
 import { parse as parseYaml } from 'yaml'
 import { parseArchesArg } from './windows-inner-signing-batch.mjs'
 
-const UNINSTALLER_REL_PATH = 'uninstaller/orca-uninstaller.exe'
+const UNINSTALLER_REL_PATH = 'uninstaller/whale-uninstaller.exe'
 
 const DEFAULT_ARCH_LAYOUTS = [
   {
     arch: 'x64',
     unpackedDir: 'dist/win-unpacked',
     updateManifest: 'dist/latest.yml',
-    installerName: 'orca-windows-setup.exe'
+    installerName: 'whale-windows-setup.exe'
   },
   {
     arch: 'arm64',
     unpackedDir: 'dist/win-arm64-unpacked',
     updateManifest: 'dist/latest-arm64.yml',
-    installerName: 'orca-windows-setup-arm64.exe'
+    installerName: 'whale-windows-setup-arm64.exe'
   }
 ]
 
 const REQUIRED_UNPACKED_FILES = [
-  'Orca.exe',
-  'resources/bin/orca.exe',
-  'resources/bin/orca-agent-hook.exe',
-  'resources/bin/orca-terminal-host.exe',
+  'Whale.exe',
+  'resources/bin/whale.exe',
+  'resources/bin/whale-agent-hook.exe',
+  'resources/bin/whale-terminal-host.exe',
   'resources/elevate.exe'
 ]
 
@@ -137,7 +137,7 @@ export function runWindowsSigningPreflight({
   combinedStageDir = join(workspaceDir, 'combined-inner-stage'),
   manifestPath = join(workspaceDir, 'inner-signing-manifest.json'),
   cacheDir,
-  shipsOrcadTemplate = false,
+  shipsWhaledTemplate = false,
   archLayouts = DEFAULT_ARCH_LAYOUTS,
   checkRepoScripts = true
 }) {
@@ -149,19 +149,19 @@ export function runWindowsSigningPreflight({
         errors.push(`Missing required repack/verification script: ${relScript}`)
       }
     }
-    if (shipsOrcadTemplate) {
+    if (shipsWhaledTemplate) {
       const hasNew = existsSync(
         fromPosix(
           workspaceDir,
-          'config/scripts/orcad-distribution/template/packaged-orcad-template.cjs'
+          'config/scripts/whaled-distribution/template/packaged-whaled-template.cjs'
         )
       )
       const hasLegacy = existsSync(
-        fromPosix(workspaceDir, 'config/scripts/packaged-orcad-template.cjs')
+        fromPosix(workspaceDir, 'config/scripts/packaged-whaled-template.cjs')
       )
       if (!hasNew && !hasLegacy) {
         errors.push(
-          'Missing packaged-orcad-template.cjs reseal script while ships_orcad_template=true'
+          'Missing packaged-whaled-template.cjs reseal script while ships_whaled_template=true'
         )
       }
     }
@@ -191,11 +191,11 @@ export function runWindowsSigningPreflight({
       }
     }
 
-    if (shipsOrcadTemplate) {
-      const templateDir = fromPosix(absUnpackedDir, 'resources/orcad-template')
+    if (shipsWhaledTemplate) {
+      const templateDir = fromPosix(absUnpackedDir, 'resources/whaled-template')
       if (!existsSync(templateDir)) {
         errors.push(
-          `[${arch}] Missing unpacked orcad-template directory: ${unpackedDir}/resources/orcad-template`
+          `[${arch}] Missing unpacked whaled-template directory: ${unpackedDir}/resources/whaled-template`
         )
       }
     }
@@ -207,8 +207,8 @@ export function runWindowsSigningPreflight({
     }
 
     const listedRelPaths = readSigningList(listPath)
-    if (!listedRelPaths.includes('Orca.exe')) {
-      errors.push(`[${arch}] inner-signing-list-${arch}.txt does not include Orca.exe`)
+    if (!listedRelPaths.includes('Whale.exe')) {
+      errors.push(`[${arch}] inner-signing-list-${arch}.txt does not include Whale.exe`)
     }
     if (!listedRelPaths.some((p) => p.endsWith('conpty_console_list.node'))) {
       errors.push(
@@ -300,13 +300,13 @@ if (isCliInvocation) {
   }
   const workspaceDir = resolve(getArg('--workspace') ?? process.cwd())
   const cacheDir = getArg('--cache-dir') ? resolve(getArg('--cache-dir')) : undefined
-  const shipsOrcadTemplate = getArg('--ships-orcad-template') === 'true'
+  const shipsWhaledTemplate = getArg('--ships-whaled-template') === 'true'
   const archLayouts = resolveArchLayouts(getArg('--arches'))
 
   const result = runWindowsSigningPreflight({
     workspaceDir,
     cacheDir,
-    shipsOrcadTemplate,
+    shipsWhaledTemplate,
     archLayouts
   })
 

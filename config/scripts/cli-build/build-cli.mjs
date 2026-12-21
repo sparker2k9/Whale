@@ -2,7 +2,7 @@ import { availableParallelism } from 'node:os'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { describeProcessFailure } from '../tool-invocation/process-failure-message.mjs'
 import { isDirectInvocation } from '../tool-invocation/script-entry-detection.mjs'
 import { supportsTsrs } from '../typecheck/project-execution/tsrs-typecheck-compiler.mjs'
@@ -21,11 +21,11 @@ export async function buildCli({
   outDir = 'out',
   check = runTypecheckProjects,
   execute = runProcess,
-  compiler = process.env.ORCA_CLI_BUILD_COMPILER ?? (supportsTsrs() ? 'tsrs' : 'bun'),
+  compiler = process.env.WHALE_CLI_BUILD_COMPILER ?? (supportsTsrs() ? 'tsrs' : 'bun'),
   resolveBunExecutable = resolveTypecheckBunExecutable
 } = {}) {
   if (compiler !== 'bun' && compiler !== 'tsrs') {
-    throw new Error(`Invalid ORCA_CLI_BUILD_COMPILER: ${compiler}`)
+    throw new Error(`Invalid WHALE_CLI_BUILD_COMPILER: ${compiler}`)
   }
   const emitArguments = [
     '-p',
@@ -54,7 +54,7 @@ export async function buildCli({
   const selection = selectTypecheckCompiler('bun', {
     root,
     resolveBunExecutable,
-    fallbackHint: supportsTsrs() ? 'set ORCA_CLI_BUILD_COMPILER=tsrs' : null
+    fallbackHint: supportsTsrs() ? 'set WHALE_CLI_BUILD_COMPILER=tsrs' : null
   })
   const failures = await check({
     ...selection,

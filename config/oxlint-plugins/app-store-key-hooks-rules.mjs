@@ -213,7 +213,7 @@ function staticPropertyKey(member) {
   return staticStringValue(member.property)
 }
 
-function isMutatedOrCalledMember(member) {
+function isMutatedWhalelledMember(member) {
   let current = member
   while (
     current.parent &&
@@ -293,7 +293,7 @@ function collectSimpleTopLevelKeys(selector, sourceCode) {
     if (!parent || parent.type !== 'MemberExpression' || parent.object !== current) {
       return null
     }
-    if (isMutatedOrCalledMember(parent)) {
+    if (isMutatedWhalelledMember(parent)) {
       return null
     }
     const key = staticPropertyKey(parent)

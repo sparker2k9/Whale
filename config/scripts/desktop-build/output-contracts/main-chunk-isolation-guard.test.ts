@@ -204,7 +204,7 @@ describe('main chunk isolation guard', () => {
     const preReadyWithStore = chunk('main-lazy-pre-ready', 'chunks/main-lazy-pre-ready.js', {
       modules: [
         '/repo/src/main/startup/diagnostics/event-loop-stall-probe.ts',
-        '/repo/src/main/runtime/orca-runtime.ts',
+        '/repo/src/main/runtime/whale-runtime.ts',
         '/repo/src/main/persistence/loading-store/store.ts'
       ]
     })

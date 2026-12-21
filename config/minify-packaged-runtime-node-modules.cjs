@@ -3,17 +3,17 @@ const { join, relative, sep } = require('node:path')
 const esbuild = require('esbuild')
 const { JS_MODULE_FILE_RE } = require('./packaged-runtime-module-references.cjs')
 const {
-  ORCAD_TEMPLATE_MANIFEST_FILENAME
-} = require('../src/shared/remote-runtime/orcad-distribution/orcad-artifacts.ts')
+  WHALED_TEMPLATE_MANIFEST_FILENAME
+} = require('../src/shared/remote-runtime/whaled-distribution/whaled-artifacts.ts')
 
-function readProtectedOrcadNodeModulePaths(resourcesDir) {
-  const manifestPath = join(resourcesDir, 'orcad-template', ORCAD_TEMPLATE_MANIFEST_FILENAME)
+function readProtectedWhaledNodeModulePaths(resourcesDir) {
+  const manifestPath = join(resourcesDir, 'whaled-template', WHALED_TEMPLATE_MANIFEST_FILENAME)
   if (!existsSync(manifestPath)) {
     return new Set()
   }
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
   const protectedPaths = new Set()
-  // Keep any node_modules file that orcad-template can deduplicate against or already references by SHA-256.
+  // Keep any node_modules file that whaled-template can deduplicate against or already references by SHA-256.
   for (const filename of Object.keys(manifest.commonSha256 ?? {})) {
     if (filename.startsWith('node_modules/')) {
       protectedPaths.add(filename)
@@ -44,14 +44,14 @@ function walkJsFiles(directory, acc = []) {
 
 /**
  * Minifies unpacked JS modules in `Resources/node_modules` with esbuild (whitespace + syntax only,
- * preserving identifiers for stack traces and reflection), skipping files referenced by orcad-template.
+ * preserving identifiers for stack traces and reflection), skipping files referenced by whaled-template.
  */
 function minifyPackagedRuntimeNodeModules(resourcesDir) {
   const nodeModulesDir = join(resourcesDir, 'node_modules')
   if (!existsSync(nodeModulesDir)) {
     return { minifiedFiles: 0, savedBytes: 0 }
   }
-  const protectedPaths = readProtectedOrcadNodeModulePaths(resourcesDir)
+  const protectedPaths = readProtectedWhaledNodeModulePaths(resourcesDir)
   let minifiedFiles = 0
   let savedBytes = 0
 

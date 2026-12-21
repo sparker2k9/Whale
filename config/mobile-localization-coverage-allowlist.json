@@ -2,7 +2,7 @@
   {
     "filePath": "mobile/app/mobile-onboarding.tsx",
     "kind": "jsx-text",
-    "text": "Orca",
+    "text": "Whale",
     "dynamic": false,
     "count": 1
   },
@@ -191,7 +191,7 @@
   {
     "filePath": "mobile/src/new-workspace/creation/forms/NewWorkspaceSetupScriptField.tsx",
     "kind": "jsx-text",
-    "text": "orca.yaml",
+    "text": "whale.yaml",
     "dynamic": false,
     "count": 1
   },
@@ -240,7 +240,7 @@
   {
     "filePath": "mobile/src/home/MobileHomeTopBar.tsx",
     "kind": "jsx-text",
-    "text": "Orca",
+    "text": "Whale",
     "dynamic": false,
     "count": 1
   },
@@ -261,7 +261,7 @@
   {
     "filePath": "mobile/src/onboarding/NotificationOnboardingPreview.tsx",
     "kind": "jsx-text",
-    "text": "Orca",
+    "text": "Whale",
     "dynamic": false,
     "count": 1
   },
@@ -338,28 +338,28 @@
   {
     "filePath": "mobile/src/settings/about-screen.tsx",
     "kind": "jsx-attribute:title",
-    "text": "@orca_build",
+    "text": "@whale_build",
     "dynamic": false,
     "count": 1
   },
   {
     "filePath": "mobile/src/settings/about-screen.tsx",
     "kind": "jsx-attribute:title",
-    "text": "orca.dev",
+    "text": "whale.dev",
     "dynamic": false,
     "count": 1
   },
   {
     "filePath": "mobile/src/settings/about-screen.tsx",
     "kind": "jsx-text",
-    "text": "Orca",
+    "text": "Whale",
     "dynamic": false,
     "count": 1
   },
   {
     "filePath": "mobile/src/settings/about-screen.tsx",
     "kind": "jsx-attribute:title",
-    "text": "stablyai/orca",
+    "text": "sparker2k9/Whale",
     "dynamic": false,
     "count": 1
   },

@@ -38,13 +38,13 @@ const PLAIN_NODE_ENTRY_NAMES: readonly string[] = [
   'daemon-entry',
   'daemon-relay-entry',
   'parcel-watcher-process-entry',
-  // Utility process on desktop, forked child in orcad.
+  // Utility process on desktop, forked child in whaled.
   'stt-worker',
   'utility-worker-host-entry',
   'session-scanner-service-entry',
   'computer-sidecar',
   'wsl-transcript-fs-process-entry',
-  'orcad/orcad-local-serve-selection-entry',
+  'whaled/whaled-local-serve-selection-entry',
   // ELECTRON_RUN_AS_NODE plugin worker host; it now bundles sucrase for TypeScript workers.
   'plugin-host-entry',
   ...CLI_MAIN_ENTRY_NAMES
@@ -139,7 +139,7 @@ function assertEntryIsolation(
 
 // Relocated Windows daemon copies only these packages; other bare requires cause silent fallback to an unrelocated daemon that updates kill.
 const DAEMON_HOST_MIRRORED_PACKAGES = [
-  '@orca/process-host',
+  '@whale/process-host',
   'node-pty',
   '@vscode/windows-process-tree'
 ]
@@ -177,7 +177,7 @@ export function createPlainNodeEntryGuardPlugin(
   const outputs: { outputDir: string; entries: string[]; hostChunks: Set<string> }[] = []
 
   return {
-    name: 'orca-plain-node-entry-guard',
+    name: 'whale-plain-node-entry-guard',
     buildStart(options: NormalizedInputOptions) {
       assertEntryNamesAreRollupInputs(options.input)
     },

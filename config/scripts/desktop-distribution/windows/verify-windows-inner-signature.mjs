@@ -7,7 +7,7 @@ export const DEFAULT_EXPECTED_SIGNER =
 
 const POWERSHELL_SIGNATURE_SCRIPT = String.raw`
 $ErrorActionPreference = 'Stop'
-$signature = Get-AuthenticodeSignature -FilePath $env:ORCA_WINDOWS_INNER_EXECUTABLE
+$signature = Get-AuthenticodeSignature -FilePath $env:WHALE_WINDOWS_INNER_EXECUTABLE
 $certificate = $signature.SignerCertificate
 [pscustomobject]@{
   status = $signature.Status.ToString()
@@ -40,7 +40,7 @@ export function normalizeThumbprint(thumbprint) {
   return thumbprint.replace(/[^0-9a-f]/giu, '').toUpperCase()
 }
 
-export function parseExpectedSigners(value = process.env.ORCA_WINDOWS_EXPECTED_SIGNERS) {
+export function parseExpectedSigners(value = process.env.WHALE_WINDOWS_EXPECTED_SIGNERS) {
   const source = typeof value === 'string' && value.trim() !== '' ? value : DEFAULT_EXPECTED_SIGNER
 
   return source
@@ -49,7 +49,7 @@ export function parseExpectedSigners(value = process.env.ORCA_WINDOWS_EXPECTED_S
     .filter(Boolean)
 }
 
-export function parseExpectedThumbprints(value = process.env.ORCA_WINDOWS_EXPECTED_THUMBPRINTS) {
+export function parseExpectedThumbprints(value = process.env.WHALE_WINDOWS_EXPECTED_THUMBPRINTS) {
   if (typeof value !== 'string' || value.trim() === '') {
     return []
   }
@@ -118,7 +118,7 @@ export function formatSignatureSummary(signature) {
 export function validateExecutablePath(executablePath) {
   if (typeof executablePath !== 'string' || executablePath.trim() === '') {
     throw new Error(
-      'Usage: node config/scripts/desktop-distribution/windows/verify-windows-inner-signature.mjs <Orca.exe>'
+      'Usage: node config/scripts/desktop-distribution/windows/verify-windows-inner-signature.mjs <Whale.exe>'
     )
   }
 
@@ -148,7 +148,7 @@ export function getPowerShellSignatureJson(executablePath, spawnSyncImpl = spawn
       encoding: 'utf8',
       env: {
         ...process.env,
-        ORCA_WINDOWS_INNER_EXECUTABLE: executablePath
+        WHALE_WINDOWS_INNER_EXECUTABLE: executablePath
       }
     }
   )

@@ -78,7 +78,7 @@ export type ConnectorItemAskContent = z.infer<typeof ConnectorItemAskContentSche
 
 export const CONNECTOR_ITEM_ASK_TERMINAL_REASONS = [
   'answered',
-  'continue_in_orca',
+  'continue_in_whale',
   'done',
   'canceled',
   'moved_on'

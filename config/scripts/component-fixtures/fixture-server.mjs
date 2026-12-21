@@ -21,7 +21,7 @@ const fixtureRegistryPath = path
   .join(repoRoot, 'src/renderer/src/component-fixtures/component-fixture-registry.ts')
   .replaceAll('\\', '/')
 const codeStamp = fixtureServerCodeStamp()
-const IDLE_SHUTDOWN_MS = Number(process.env.ORCA_FIXTURES_IDLE_MS) || 20 * 60 * 1000
+const IDLE_SHUTDOWN_MS = Number(process.env.WHALE_FIXTURES_IDLE_MS) || 20 * 60 * 1000
 const STOP_GRACE_MS = 10_000
 // Covers a predecessor's teardown, which its own watchdog bounds by STOP_GRACE_MS.
 const GUARD_WAIT_MS = 20_000
@@ -48,7 +48,7 @@ function findFreePort() {
 // Prefers an explicit binary, then the Playwright-managed headless shell, then an
 // installed Chrome/Edge. Every option runs headless, so no window or focus change.
 async function launchHeadlessBrowser() {
-  const override = process.env.ORCA_FIXTURES_BROWSER
+  const override = process.env.WHALE_FIXTURES_BROWSER
   const attempts = [
     ...(override ? [{ label: override, options: { executablePath: override } }] : []),
     { label: 'playwright chromium-headless-shell', options: {} },
@@ -81,7 +81,7 @@ async function launchHeadlessBrowser() {
     }
   }
   throw new Error(
-    `No headless Chromium found. Set ORCA_FIXTURES_BROWSER or run \`pnpm exec playwright install chromium-headless-shell\`.\n${failures.join('\n')}`
+    `No headless Chromium found. Set WHALE_FIXTURES_BROWSER or run \`pnpm exec playwright install chromium-headless-shell\`.\n${failures.join('\n')}`
   )
 }
 
@@ -161,7 +161,7 @@ function invalidateFixtureRegistry(server) {
 
 function createFixtureApiPlugin(session) {
   return {
-    name: 'orca-component-fixture-api',
+    name: 'whale-component-fixture-api',
     configureServer(server) {
       // Any watched source change makes the warm page reload before its next shot.
       server.watcher.on('all', (event, file) => {
@@ -204,8 +204,8 @@ async function exitAfterBrowser(browserPromise, code) {
       await delay(100)
     }
   }
-  if (process.env.ORCA_FIXTURES_CANCEL_FILE) {
-    rmSync(process.env.ORCA_FIXTURES_CANCEL_FILE, { force: true })
+  if (process.env.WHALE_FIXTURES_CANCEL_FILE) {
+    rmSync(process.env.WHALE_FIXTURES_CANCEL_FILE, { force: true })
   }
   process.exit(code)
 }
@@ -217,7 +217,7 @@ async function main() {
   serverGuard = tryHoldLock(serverGuardPath, GUARD_WAIT_MS)
   if (!serverGuard) {
     console.error('[fixtures] another fixture server owns this checkout')
-    rmSync(process.env.ORCA_FIXTURES_CANCEL_FILE ?? '', { force: true })
+    rmSync(process.env.WHALE_FIXTURES_CANCEL_FILE ?? '', { force: true })
     process.exit(SERVER_BUSY_EXIT_CODE)
   }
   const port = await findFreePort()
@@ -267,7 +267,7 @@ async function main() {
   // Why a file: on Windows a client cannot signal this process into its teardown, so a client
   // that gives up on it asks through this file instead (POSIX clients also send SIGTERM).
   // The path is unique to this start, so a request already there is consumed, not stale.
-  const cancelPath = process.env.ORCA_FIXTURES_CANCEL_FILE
+  const cancelPath = process.env.WHALE_FIXTURES_CANCEL_FILE
   setInterval(() => {
     if (cancelPath && existsSync(cancelPath)) {
       rmSync(cancelPath, { force: true })

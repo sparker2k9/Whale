@@ -1,16 +1,16 @@
 import type { Plugin } from 'vite'
 
 const DISABLED_ERROR_MESSAGE =
-  '@pierre/diffs Shiki backend is disabled in Orca; use preferredHighlighter: "highlights".'
+  '@pierre/diffs Shiki backend is disabled in Whale; use preferredHighlighter: "highlights".'
 
-const SHIKI_BACKEND_STUB_ID = '\0orca-pierre-diffs-shiki-backend-stub'
-const SHIKI_LANGS_STUB_ID = '\0orca-pierre-diffs-shiki-langs-stub'
-const SHIKI_CORE_STUB_ID = '\0orca-pierre-diffs-shiki-core-stub'
-const SHIKI_TEXTMATE_STUB_ID = '\0orca-pierre-diffs-shiki-textmate-stub'
-const SHIKI_ONIGURUMA_STUB_ID = '\0orca-pierre-diffs-shiki-oniguruma-stub'
-const SHIKI_JAVASCRIPT_STUB_ID = '\0orca-pierre-diffs-shiki-javascript-stub'
-const SHIKI_EMPTY_STUB_ID = '\0orca-pierre-diffs-shiki-empty-stub'
-const PIERRE_THEMING_THEMES_STUB_ID = '\0orca-pierre-diffs-theming-themes-stub'
+const SHIKI_BACKEND_STUB_ID = '\0whale-pierre-diffs-shiki-backend-stub'
+const SHIKI_LANGS_STUB_ID = '\0whale-pierre-diffs-shiki-langs-stub'
+const SHIKI_CORE_STUB_ID = '\0whale-pierre-diffs-shiki-core-stub'
+const SHIKI_TEXTMATE_STUB_ID = '\0whale-pierre-diffs-shiki-textmate-stub'
+const SHIKI_ONIGURUMA_STUB_ID = '\0whale-pierre-diffs-shiki-oniguruma-stub'
+const SHIKI_JAVASCRIPT_STUB_ID = '\0whale-pierre-diffs-shiki-javascript-stub'
+const SHIKI_EMPTY_STUB_ID = '\0whale-pierre-diffs-shiki-empty-stub'
+const PIERRE_THEMING_THEMES_STUB_ID = '\0whale-pierre-diffs-theming-themes-stub'
 
 const WORKER_SHIKI_CHUNK_RE = /^\.\/shiki-[^/]+\.js$/
 
@@ -57,10 +57,10 @@ function stripQueryAndHash(id: string): string {
   return id.split('?', 1)[0].split('#', 1)[0]
 }
 
-// Workaround until @pierre/diffs makes Shiki optional (https://github.com/pierrecomputer/pierre/issues/1253): Orca pins preferredHighlighter: 'highlights', so stub its unused Shiki backend out of renderer/worker bundles.
+// Workaround until @pierre/diffs makes Shiki optional (https://github.com/pierrecomputer/pierre/issues/1253): Whale pins preferredHighlighter: 'highlights', so stub its unused Shiki backend out of renderer/worker bundles.
 export function createPierreDiffsShikiStubPlugin(): Plugin {
   return {
-    name: 'orca-pierre-diffs-shiki-stub',
+    name: 'whale-pierre-diffs-shiki-stub',
     enforce: 'pre',
     resolveId(source, importer) {
       const normalizedImporter = importer?.replaceAll('\\', '/')

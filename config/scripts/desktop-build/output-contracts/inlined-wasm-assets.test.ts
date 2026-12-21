@@ -352,13 +352,13 @@ export { init, createHighlighter } from '@pierre/highlights/core'
           './backends/shiki.js',
           'C:\\repo\\node_modules\\@pierre\\diffs\\dist\\highlighter\\shared_highlighter.js'
         ])
-      ).toBe('\0orca-pierre-diffs-shiki-backend-stub')
+      ).toBe('\0whale-pierre-diffs-shiki-backend-stub')
       expect(
         Reflect.apply(resolveId, {}, [
           './shiki-BiRzyv0z.js',
           '/repo/node_modules/@pierre/diffs/dist/worker/workerHandlers-D3BjRv3K.js'
         ])
-      ).toBe('\0orca-pierre-diffs-shiki-backend-stub')
+      ).toBe('\0whale-pierre-diffs-shiki-backend-stub')
     }
 
     const virtualEntry = '\0virtual-pierre-diffs-no-shiki'

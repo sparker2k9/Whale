@@ -11,7 +11,7 @@ import {
   nestedFreshValues,
   returnedExpressions
 } from './app-store-freshness-analysis.mjs'
-import { isCachedModuleBinding, storeKeyVarsForCall } from './app-store-selector-cache.mjs'
+import { isCachedModuleBinding, storeKeyVarsFWhalell } from './app-store-selector-cache.mjs'
 import { createNoFullStateSpreadInSetRule } from './app-store-full-spread-rule.mjs'
 import { inspectWholeHotMapSelector } from './app-store-hot-map-rule.mjs'
 import {
@@ -253,7 +253,7 @@ function isAppStoreCall(node, state) {
   )
 }
 
-function keyHookSpecForCall(node, state) {
+function keyHookSpecFWhalell(node, state) {
   if (
     node.callee.type !== 'Identifier' ||
     !state.hookNames.has(node.callee.name) ||
@@ -371,13 +371,13 @@ function deferredSelectorRule(sourceCode, filename, inspect) {
       recordImports(node, state)
     },
     CallExpression(node) {
-      if (isAppStoreCall(node, state) || keyHookSpecForCall(node, state)) {
+      if (isAppStoreCall(node, state) || keyHookSpecFWhalell(node, state)) {
         state.deferredCalls.push(node)
       }
     },
     'Program:exit'() {
       for (const node of state.deferredCalls) {
-        const keyHookSpec = keyHookSpecForCall(node, state)
+        const keyHookSpec = keyHookSpecFWhalell(node, state)
         let entry
         if (keyHookSpec) {
           const selectorArg = node.arguments[keyHookSpec.selectorIndex]
@@ -470,7 +470,7 @@ function noFreshSelectorResultRule(sourceCode, filename) {
       const cacheMap = new Map()
       const helpers = {
         ...ANALYSIS_HELPERS,
-        ...storeKeyVarsForCall(node, keyHookSpec, selector, state, variableFor)
+        ...storeKeyVarsFWhalell(node, keyHookSpec, selector, state, variableFor)
       }
       const freshResult = returnedExpressions(selector)
         .filter(
@@ -509,7 +509,7 @@ function noNestedFreshUnderShallowRule(sourceCode, filename) {
       const cacheMap = new Map()
       const helpers = {
         ...ANALYSIS_HELPERS,
-        ...storeKeyVarsForCall(node, keyHookSpec, selector, state, variableFor)
+        ...storeKeyVarsFWhalell(node, keyHookSpec, selector, state, variableFor)
       }
       const nestedFresh = returnedExpressions(selector)
         .filter(

@@ -10,7 +10,7 @@ const { assertProcessHostOutputBuilt } = require('../../../packaged-runtime-node
 const roots = []
 
 function builtPackage() {
-  const packageDir = mkdtempSync(join(tmpdir(), 'orca-process-host-output-'))
+  const packageDir = mkdtempSync(join(tmpdir(), 'whale-process-host-output-'))
   roots.push(packageDir)
   mkdirSync(join(packageDir, 'src', '__fixtures__'), { recursive: true })
   mkdirSync(join(packageDir, 'dist'))

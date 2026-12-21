@@ -4,7 +4,7 @@ import { removeDevRolldownRuntimeEnv } from '../scripts/development/launch/dev-r
 /** electron-vite starts Electron after the renderer server, so this runs once Rolldown has sized its pools. */
 export function createDevRolldownRuntimeEnvPlugin(): Plugin {
   return {
-    name: 'orca-dev-rolldown-runtime-env',
+    name: 'whale-dev-rolldown-runtime-env',
     apply: 'serve',
     config() {
       removeDevRolldownRuntimeEnv(process.env)

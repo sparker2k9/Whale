@@ -3,7 +3,7 @@ const { join } = require('node:path')
 
 const DARK_BUILD_SWITCHES = [
   // src/shared/sidebar-list/feed/sidebar-inputs-switch.ts
-  { variable: 'ORCA_SIDEBAR_INPUTS', off: 'window' }
+  { variable: 'WHALE_SIDEBAR_INPUTS', off: 'window' }
 ]
 
 function markerFileName(darkSwitch) {

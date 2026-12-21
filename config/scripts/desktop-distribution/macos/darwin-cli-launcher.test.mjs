@@ -9,17 +9,17 @@ const DENY_WRITES_PROFILE =
   '(version 1)(allow default)(deny file-write*)(allow file-write* (literal "/dev/null"))'
 
 function runLauncherWithoutWrites(minimumSystemVersion) {
-  const home = realpathSync(mkdtempSync(join(tmpdir(), 'orca-darwin-cli-')))
+  const home = realpathSync(mkdtempSync(join(tmpdir(), 'whale-darwin-cli-')))
   onTestFinished(() => rmSync(home, { recursive: true, force: true }))
-  const contents = join(home, 'Orca.app', 'Contents')
-  const launcher = join(contents, 'Resources', 'bin', 'orca')
-  const electron = join(contents, 'MacOS', 'Orca')
-  const agentsContents = join(contents, 'Helpers', 'Orca Agents.app', 'Contents')
-  const agents = join(agentsContents, 'MacOS', 'Orca Agents')
+  const contents = join(home, 'Whale.app', 'Contents')
+  const launcher = join(contents, 'Resources', 'bin', 'whale')
+  const electron = join(contents, 'MacOS', 'Whale')
+  const agentsContents = join(contents, 'Helpers', 'Whale Agents.app', 'Contents')
+  const agents = join(agentsContents, 'MacOS', 'Whale Agents')
   for (const file of [launcher, electron, agents]) {
     mkdirSync(dirname(file), { recursive: true })
   }
-  copyFileSync('resources/darwin/bin/orca', launcher)
+  copyFileSync('resources/darwin/bin/whale', launcher)
   writeFileSync(electron, '#!/bin/sh\necho electron\n', { mode: 0o755 })
   writeFileSync(agents, '#!/bin/sh\necho agents\n', { mode: 0o755 })
   writeFileSync(
@@ -28,7 +28,7 @@ function runLauncherWithoutWrites(minimumSystemVersion) {
   )
   // /bin/bash is the 3.2 build that backs here-strings with temp files; newer bash uses pipes.
   return spawnSync('sandbox-exec', ['-p', DENY_WRITES_PROFILE, '/bin/bash', launcher, 'status'], {
-    env: { HOME: home, PATH: process.env.PATH, ORCA_DISABLE_BUN_AOT_RUNTIME: '1' },
+    env: { HOME: home, PATH: process.env.PATH, WHALE_DISABLE_BUN_AOT_RUNTIME: '1' },
     encoding: 'utf8'
   })
 }

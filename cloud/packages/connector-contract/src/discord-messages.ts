@@ -1,4 +1,4 @@
-import { EpochMsSchema, OpaqueIdSchema } from '@orca-cloud/push-contract'
+import { EpochMsSchema, OpaqueIdSchema } from '@whale-cloud/push-contract'
 import { z } from 'zod'
 
 // Global workspace id for linked Discord accounts, DMs, and global default routing.
@@ -67,7 +67,7 @@ export const ConnectorDiscordGuildsResponseSchema = z.object({
   guilds: tolerantArray(ConnectorDiscordGuildListEntrySchema)
 })
 
-// POST `${discord}/guilds/:guildId/join`: attach this Orca account to an already-installed server.
+// POST `${discord}/guilds/:guildId/join`: attach this Whale account to an already-installed server.
 export const ConnectorDiscordJoinGuildRequestSchema = z.object({ v: z.literal(1) })
 export const ConnectorDiscordJoinGuildResponseSchema = z.object({
   guild: ConnectorDiscordGuildSchema

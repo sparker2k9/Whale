@@ -111,7 +111,7 @@ const INLINED_WASM_TARGETS: readonly InlinedWasmTarget[] = [
     id: 'shiki-onig',
     moduleSuffix: '/@shikijs/engine-oniguruma/dist/wasm-inlined.mjs',
     assetName: 'shiki-onig.wasm',
-    devUrlPath: '/@orca-shiki-onig.wasm',
+    devUrlPath: '/@whale-shiki-onig.wasm',
     resolvePath: () => require.resolve('@shikijs/engine-oniguruma/wasm-inlined'),
     extract: extractShikiOnigWasmBytes,
     buildLoader: buildShikiLoaderModule
@@ -121,7 +121,7 @@ const INLINED_WASM_TARGETS: readonly InlinedWasmTarget[] = [
     moduleSuffix: '/@pierre/highlights/dist/highlights.wasm.mjs',
     // Match Vite's ?url asset name for @pierre/highlights/highlights.wasm so renderer and worker builds share one emitted binary.
     assetName: 'highlights.wasm',
-    devUrlPath: '/@orca-pierre-highlights.wasm',
+    devUrlPath: '/@whale-pierre-highlights.wasm',
     resolvePath: () => resolvePierreHighlightsDistFile('highlights.wasm.mjs'),
     extract: (source) => extractBase64WasmExportBytes(source, 'pierre-highlights-wasm-asset'),
     buildLoader: (wasmUrlExpression) =>
@@ -131,7 +131,7 @@ const INLINED_WASM_TARGETS: readonly InlinedWasmTarget[] = [
     id: 'pierre-highlights-emitter',
     moduleSuffix: '/@pierre/highlights/dist/emitter.wasm.mjs',
     assetName: 'pierre-highlights-emitter.wasm',
-    devUrlPath: '/@orca-pierre-highlights-emitter.wasm',
+    devUrlPath: '/@whale-pierre-highlights-emitter.wasm',
     resolvePath: () => resolvePierreHighlightsDistFile('emitter.wasm.mjs'),
     extract: (source) => extractBase64WasmExportBytes(source, 'pierre-highlights-emitter-asset'),
     buildLoader: (wasmUrlExpression) =>
@@ -163,7 +163,7 @@ export function createInlinedWasmAssetsPlugin(
   }
 
   return {
-    name: 'orca-inlined-wasm-assets',
+    name: 'whale-inlined-wasm-assets',
     enforce: 'pre',
     configResolved(config) {
       command = config.command

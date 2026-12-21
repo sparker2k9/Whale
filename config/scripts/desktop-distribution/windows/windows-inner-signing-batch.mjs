@@ -13,7 +13,7 @@ import {
 } from 'node:fs'
 import { dirname, extname, join, resolve } from 'node:path'
 
-const UNINSTALLER_REL_PATH = 'uninstaller/orca-uninstaller.exe'
+const UNINSTALLER_REL_PATH = 'uninstaller/whale-uninstaller.exe'
 const PE32_MAGIC = 0x10b
 const PE32PLUS_MAGIC = 0x20b
 const SUPPORTED_ARCHES = new Set(['x64', 'arm64'])
@@ -167,8 +167,8 @@ export function collectInnerSigningCacheKeys({ inputDir, arches = ['x64', 'arm64
       throw new Error(`Missing staged inner binaries directory for ${arch} at ${stageDir}`)
     }
     const listedRelPaths = readSigningList(listPath).map(toPosixPath)
-    if (!listedRelPaths.includes('Orca.exe')) {
-      throw new Error(`Missing Orca.exe in ${arch} inner signing list`)
+    if (!listedRelPaths.includes('Whale.exe')) {
+      throw new Error(`Missing Whale.exe in ${arch} inner signing list`)
     }
     for (const relPath of [...listedRelPaths, UNINSTALLER_REL_PATH]) {
       assertSafeRelativePosixPath(relPath)
@@ -225,8 +225,8 @@ export function combineInnerSigningBatch({
     }
 
     const listedRelPaths = readSigningList(listPath).map(toPosixPath)
-    if (!listedRelPaths.includes('Orca.exe')) {
-      throw new Error(`Missing Orca.exe in ${arch} inner signing list`)
+    if (!listedRelPaths.includes('Whale.exe')) {
+      throw new Error(`Missing Whale.exe in ${arch} inner signing list`)
     }
     const allRelPaths = [...listedRelPaths, UNINSTALLER_REL_PATH]
     const archEntries = {}
@@ -311,7 +311,7 @@ export function combineInnerSigningBatch({
       cachedFiles -= 1
       cachedBytes -= size
     }
-    // **/*.exe min-matches="1": promote the smallest cached .exe (never 250 MB Orca.exe if a smaller helper exists).
+    // **/*.exe min-matches="1": promote the smallest cached .exe (never 250 MB Whale.exe if a smaller helper exists).
     if (stagedExeFiles === 0 && smallestCachedExe !== null) {
       const { arch, relPath, sourcePath, cacheFile, size } = smallestCachedExe
       const stagedPath = `${arch}/${relPath}`

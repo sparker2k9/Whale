@@ -25,7 +25,7 @@ const result = spawnSync(
     env: {
       ...process.env,
       // Select the native ARM64 installer name and update channel.
-      ORCA_WINDOWS_ARM64_BUILD: '1'
+      WHALE_WINDOWS_ARM64_BUILD: '1'
     }
   }
 )

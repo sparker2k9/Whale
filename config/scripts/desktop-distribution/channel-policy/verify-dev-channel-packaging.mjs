@@ -2,7 +2,7 @@
 // Why this exists: the dev-channel workflows run from main, but they build (and
 // therefore read `config/electron-builder.config.cjs` from) whatever ref was
 // asked for. A branch cut before Windows dev builds landed has a config that
-// ignores ORCA_WIN_*, which would resolve `publish.repo` to the *main* repo and
+// ignores WHALE_WIN_*, which would resolve `publish.repo` to the *main* repo and
 // leave the release identity signed-looking. Publishing would then fail deep
 // inside electron-builder with a 404 from a token scoped to the dev repo — or,
 // worse, succeed against a repo it was never meant to touch.
@@ -16,13 +16,13 @@ import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const CHANNEL_REPOS = {
-  hourly: 'orca-hourly',
-  adhoc: 'orca-adhoc'
+  hourly: 'whale-hourly',
+  adhoc: 'whale-adhoc'
 }
 
 const CHANNEL_VERSION_ENV = {
-  hourly: 'ORCA_HOURLY_BUILD_VERSION',
-  adhoc: 'ORCA_ADHOC_BUILD_VERSION'
+  hourly: 'WHALE_HOURLY_BUILD_VERSION',
+  adhoc: 'WHALE_ADHOC_BUILD_VERSION'
 }
 
 export function collectDevChannelPackagingProblems({ channel, platform, config, env }) {
@@ -79,7 +79,7 @@ export function collectDevChannelPackagingProblems({ channel, platform, config, 
       problems.push('forceCodeSigning must not be enabled on Linux dev builds.')
     }
     const expectedAppImageName =
-      env.ORCA_LINUX_ARM64_RELEASE === '1' ? 'orca-linux-arm64.${ext}' : 'orca-linux.${ext}'
+      env.WHALE_LINUX_ARM64_RELEASE === '1' ? 'whale-linux-arm64.${ext}' : 'whale-linux.${ext}'
     if (config.appImage?.artifactName !== expectedAppImageName) {
       problems.push(
         `appImage.artifactName is "${config.appImage?.artifactName}" but expected "${expectedAppImageName}".`
@@ -124,7 +124,7 @@ function main() {
     process.exit(1)
   }
   console.log(
-    `Dev-channel packaging verified: ${channel} on ${platform} → stablyai/${CHANNEL_REPOS[channel]} @ ${config.extraMetadata?.version}`
+    `Dev-channel packaging verified: ${channel} on ${platform} → sparker2k9/${CHANNEL_REPOS[channel]} @ ${config.extraMetadata?.version}`
   )
 }
 

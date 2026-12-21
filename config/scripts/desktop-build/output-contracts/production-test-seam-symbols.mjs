@@ -1,17 +1,17 @@
 // Test-only layout-owner and E2E seam symbols that must never appear in shipped production JS
-// (out/main, out/preload, out/renderer, and the orcad server bundle).
+// (out/main, out/preload, out/renderer, and the whaled server bundle).
 // Whenever you add a new test-only seam, oracle, observer, or E2E hook, add its identifier and
 // a distinctive string literal or global property name here so CI proves it stays folded out.
 //
-// Intentionally excluded: ORCA_E2E_USER_DATA_DIR (by design, mirrors configureDevUserDataPath so
+// Intentionally excluded: WHALE_E2E_USER_DATA_DIR (by design, mirrors configureDevUserDataPath so
 // packaged builds launched against an isolated profile resolve that profile's userData path).
 
 export const PRODUCTION_TEST_SEAM_SYMBOLS = [
   // Main & shared layout cache oracle gate, env vars, error type, and check names
   // (layout-cache-oracle-gate.ts, layout-cache-oracle-diff.ts, sliced-command-load-oracle.ts,
   //  partition-reload-oracle.ts, terminal-surface-oracle.ts)
-  'ORCA_LAYOUT_CACHE_ORACLE',
-  'ORCA_LAYOUT_CACHE_ORACLE_LOG',
+  'WHALE_LAYOUT_CACHE_ORACLE',
+  'WHALE_LAYOUT_CACHE_ORACLE_LOG',
   'LayoutCacheOracleError',
   'isLayoutCacheOracleError',
   'isMainLayoutCacheOracleEnabled',
@@ -33,7 +33,7 @@ export const PRODUCTION_TEST_SEAM_SYMBOLS = [
   // Renderer cache oracle gate, globals, openFiles/unshown checks, and frame-apply observer
   // (renderer-open-files-oracle-harness.ts, renderer-layout-cache-oracle-harness.ts,
   //  workspace-layout-frame-apply-observer.ts)
-  '__orcaLayoutCacheOracleErrors',
+  '__whaleLayoutCacheOracleErrors',
   'isRendererLayoutCacheOracleEnabled',
   'failRendererLayoutCacheOracle',
   'verifyOpenFilesLazyScan',
@@ -83,7 +83,7 @@ export const PRODUCTION_TEST_SEAM_SYMBOLS = [
   '__isFrameDrawnServerWorkspaceE2E',
 
   // Darwin socket owner E2E helper override (darwin-socket-owner-helper.ts)
-  'ORCA_E2E_SOCKET_OWNER_HELPER',
+  'WHALE_E2E_SOCKET_OWNER_HELPER',
 
   // E2E harness helper (tests/layout-owner-e2e/helpers/window-tab-main-start-harness.ts)
   'delayWindowTabTerminalCreate',

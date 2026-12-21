@@ -28,7 +28,7 @@ export function isMobileReactCompilerSource(file) {
 export const reactCompilerShim = {
   name: 'react-compiler',
   appliesTo: (options) =>
-    process.env.ORCA_REACT_COMPILER === '0' ||
+    process.env.WHALE_REACT_COMPILER === '0' ||
     options.plugins?.some((plugin) => plugin.name === REACT_COMPILER_PLUGIN_NAME) === true
 }
 
@@ -36,7 +36,7 @@ export const reactCompilerShim = {
 export const mobileReactCompilerPlugin = {
   name: REACT_COMPILER_PLUGIN_NAME,
   setup(build) {
-    if (process.env.ORCA_REACT_COMPILER === '0') {
+    if (process.env.WHALE_REACT_COMPILER === '0') {
       return
     }
     build.onLoad({ filter: /\.tsx?$/ }, async (args) => {

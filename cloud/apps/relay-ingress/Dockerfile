@@ -9,10 +9,10 @@ RUN npm install --prefix /opt/pnpm --ignore-scripts --no-audit --no-fund "$(node
   && npm audit signatures --prefix /opt/pnpm
 COPY packages/relay-contract/package.json packages/relay-contract/package.json
 COPY apps/relay-ingress/package.json apps/relay-ingress/package.json
-RUN pnpm install --frozen-lockfile --filter @orca-cloud/relay-ingress...
+RUN pnpm install --frozen-lockfile --filter @whale-cloud/relay-ingress...
 COPY packages/relay-contract packages/relay-contract
 COPY apps/relay-ingress apps/relay-ingress
-RUN pnpm --filter @orca-cloud/relay-contract build && pnpm --filter @orca-cloud/relay-ingress build
+RUN pnpm --filter @whale-cloud/relay-contract build && pnpm --filter @whale-cloud/relay-ingress build
 
 FROM node:24.22.2-alpine@sha256:8a32c8cf649a49915a66e81e7a609223c708d0adabf288ee3f4077d765542f85 AS runtime
 ENV NODE_ENV=production
@@ -23,8 +23,8 @@ COPY --from=build /app/packages/relay-contract/package.json packages/relay-contr
 COPY --from=build /app/packages/relay-contract/dist packages/relay-contract/dist
 COPY --from=build /app/apps/relay-ingress/package.json apps/relay-ingress/package.json
 COPY --from=build /app/apps/relay-ingress/dist apps/relay-ingress/dist
-RUN mkdir -p apps/relay-ingress/node_modules/@orca-cloud \
-  && ln -s ../../../../packages/relay-contract apps/relay-ingress/node_modules/@orca-cloud/relay-contract \
+RUN mkdir -p apps/relay-ingress/node_modules/@whale-cloud \
+  && ln -s ../../../../packages/relay-contract apps/relay-ingress/node_modules/@whale-cloud/relay-contract \
   && rm -f /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /usr/local/bin/yarn /usr/local/bin/yarnpkg
 USER node
 # 443 needs CAP_NET_BIND_SERVICE as non-root; the default listens on 8443 behind the load balancer.

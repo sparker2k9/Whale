@@ -38,11 +38,11 @@
 1 src/main/native-chat/agent-session-wire/recovery/structured-agent-session-usage-limit-continue.ts
 1 src/main/native-chat/agent-session-wire/termination/structured-agent-session-idle-sweep.ts
 1 src/main/notifications/desktop-presence-reporter.ts
-1 src/main/orca-profiles/orca-server-sign-in.ts
-1 src/main/orcad/browser-providers/orcad-browser-install-park.ts
-1 src/main/orcad/diagnostics/orcad-event-loop-watchdog.ts
-1 src/main/orcad/host-lifecycle/managed-stop/orcad-stop-request-listener.ts
-1 src/main/orcad/instance-lock/orcad-lock-clone-machine.ts
+1 src/main/whale-profiles/whale-server-sign-in.ts
+1 src/main/whaled/browser-providers/whaled-browser-install-park.ts
+1 src/main/whaled/diagnostics/whaled-event-loop-watchdog.ts
+1 src/main/whaled/host-lifecycle/managed-stop/whaled-stop-request-listener.ts
+1 src/main/whaled/instance-lock/whaled-lock-clone-machine.ts
 1 src/main/plugins/catalog/plugin-auto-updater.ts
 1 src/main/plugins/catalog/plugin-kill-list-service.ts
 1 src/main/plugins/development/plugin-service-housekeeping.ts
@@ -69,7 +69,7 @@
 1 src/main/startup/main-window/synthetic-title-runtime.ts
 1 src/main/telemetry/wsl-usage-reporter.ts
 1 src/main/webhooks/webhook-recovery-sweep.ts
-1 src/main/wsl/orcad/wsl-orcad-connect-stop-fence.ts
+1 src/main/wsl/whaled/wsl-whaled-connect-stop-fence.ts
 1 src/renderer/src/app-shell/storage/use-app-session-persistence.ts
 1 src/renderer/src/components/bots/google/google-account-readiness.ts
 1 src/renderer/src/components/browser-pane/host-guest/viewport/browser-client-page-position-driver.ts

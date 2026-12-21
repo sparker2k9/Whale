@@ -17,7 +17,7 @@ afterEach(async () => {
 })
 
 it('keeps a sibling worktree bundle that finished building but has not spawned yet', async () => {
-  worktree = await mkdtemp(join(tmpdir(), 'orca-dev-bundle-'))
+  worktree = await mkdtemp(join(tmpdir(), 'whale-dev-bundle-'))
   const launching = join(worktree, 'out', 'electron-dev', 'launching')
   const idle = join(worktree, 'out', 'electron-dev', 'idle')
   for (const dir of [launching, idle]) {

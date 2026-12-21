@@ -18,7 +18,7 @@ import {
 import { collectBatchResults, createBatchCollector, runOxlint } from './oxlint-batches.mjs'
 import { attributeFiles, describeAttribution } from './push-attribution.mjs'
 
-const scratch = mkdtempSync(join(tmpdir(), 'orca-main-push-bounds-'))
+const scratch = mkdtempSync(join(tmpdir(), 'whale-main-push-bounds-'))
 afterAll(() => rmSync(scratch, { recursive: true, force: true }))
 
 function captureStdout(run) {

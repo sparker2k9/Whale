@@ -5,7 +5,7 @@ const LOCALE_SOURCE_PATH_RE = /(?:^|[\\/])src[\\/]i18n[\\/]locales[\\/][^\\/]+\.
 /** Minifies emitted ?url locale JSON catalogs without altering source formatting. */
 export function createMinifyLocaleJsonPlugin(): Plugin {
   return {
-    name: 'orca-minify-locale-json',
+    name: 'whale-minify-locale-json',
     enforce: 'post',
     generateBundle(_options, bundle) {
       for (const [fileName, output] of Object.entries(bundle)) {

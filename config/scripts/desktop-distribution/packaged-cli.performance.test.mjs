@@ -16,14 +16,14 @@ describe.skipIf(process.platform === 'win32').each(['darwin', 'linux'])(
   '%s packaged CLI',
   (platform) => {
     function fixture() {
-      const home = realpathSync(mkdtempSync(join(tmpdir(), 'orca-cli-')))
+      const home = realpathSync(mkdtempSync(join(tmpdir(), 'whale-cli-')))
       onTestFinished(() => rmSync(home, { recursive: true, force: true }))
       const mac = platform === 'darwin'
-      const app = join(home, 'Orca.app', 'Contents')
+      const app = join(home, 'Whale.app', 'Contents')
       const resources = join(app, mac ? 'Resources' : 'resources')
-      const name = mac ? 'orca' : 'orca-ide'
+      const name = mac ? 'whale' : 'whale-ide'
       const launcher = join(resources, 'bin', name)
-      const electron = join(app, mac ? 'MacOS/Orca' : 'orca-ide')
+      const electron = join(app, mac ? 'MacOS/Whale' : 'whale-ide')
       const metadata = join(resources, 'app.asar.unpacked/out/package.json')
       for (const file of [launcher, electron, metadata]) {
         mkdirSync(dirname(file), { recursive: true })
@@ -38,8 +38,8 @@ describe.skipIf(process.platform === 'win32').each(['darwin', 'linux'])(
           env: {
             HOME: home,
             PATH: process.env.PATH,
-            ORCA_USER_DATA_PATH: custom,
-            ORCA_BACKGROUND_LAUNCH: '1'
+            WHALE_USER_DATA_PATH: custom,
+            WHALE_BACKGROUND_LAUNCH: '1'
           },
           encoding: 'utf8'
         })
@@ -60,16 +60,18 @@ describe.skipIf(process.platform === 'win32').each(['darwin', 'linux'])(
       const runtime = join(profile, 'runtime/bun-aot/1.2.3')
       mkdirSync(runtime, { recursive: true })
       writeFileSync(join(runtime, '.cli-enabled'), '1\n')
-      writeFileSync(join(runtime, 'orca-runtime'), `#!/bin/sh\necho "${output}"\n`, { mode: 0o755 })
+      writeFileSync(join(runtime, 'whale-runtime'), `#!/bin/sh\necho "${output}"\n`, {
+        mode: 0o755
+      })
     }
 
-    it('reads the version once and falls back to the capital-Orca runtime', () => {
+    it('reads the version once and falls back to the capital-Whale runtime', () => {
       const { custom, config, run } = fixture()
       mkdirSync(join(custom, 'runtime/bun-aot'), { recursive: true })
-      install(join(config, 'Orca'), '$@')
+      install(join(config, 'Whale'), '$@')
       const { stdout, stderr, status } = run()
       expect(status).toBe(0)
-      expect(stdout.trim()).toBe('--orca-internal-child cli status')
+      expect(stdout.trim()).toBe('--whale-internal-child cli status')
       expect(stderr.match(/read_packaged_version /g)).toHaveLength(1)
     })
 
@@ -84,17 +86,17 @@ describe.skipIf(process.platform === 'win32').each(['darwin', 'linux'])(
     // #70680: the runtime lives in the profile and cannot locate the app's resources itself.
     it('names the app root for the runtime', () => {
       const { resources, custom, run } = fixture()
-      install(custom, '$ORCA_CLI_APP_ROOT')
+      install(custom, '$WHALE_CLI_APP_ROOT')
       expect(run().stdout.trim()).toBe(join(resources, 'app.asar.unpacked'))
     })
 
     it('keeps platform precedence when the default profiles are distinct', ({ skip }) => {
       const { config, run } = fixture()
-      install(join(config, 'orca'), 'lower')
-      if (existsSync(join(config, 'Orca'))) {
+      install(join(config, 'whale'), 'lower')
+      if (existsSync(join(config, 'Whale'))) {
         skip()
       }
-      install(join(config, 'Orca'), 'upper')
+      install(join(config, 'Whale'), 'upper')
       expect(run().stdout.trim()).toBe(platform === 'darwin' ? 'upper' : 'lower')
     })
   }

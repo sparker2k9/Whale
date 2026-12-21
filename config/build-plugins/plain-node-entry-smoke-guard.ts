@@ -4,9 +4,9 @@ import { fileURLToPath } from 'node:url'
 import { CLI_INVOCATIONS } from './cli-entry-env-invocations.mts'
 import { runNodeSmokeProcess, type SmokeTimings } from './plain-node-smoke-process'
 import {
-  INHERITED_ORCA_IDENTITY_ENV_KEYS,
-  INHERITED_ORCA_TEAM_ENV_KEYS
-} from '../../src/main/ipc/pty/host-env/inherited-orca-identity-env'
+  INHERITED_WHALE_IDENTITY_ENV_KEYS,
+  INHERITED_WHALE_TEAM_ENV_KEYS
+} from '../../src/main/ipc/pty/host-env/inherited-whale-identity-env'
 import {
   GLIBC_TUNABLES_ENV,
   HOST_MALLOC_TUNABLES,
@@ -60,8 +60,8 @@ export async function smokeLoadDaemonEntry(
 
 export function createCliPreservedEnvSentinels(): Record<string, string> {
   const sentinels: Record<string, string> = {}
-  for (const key of [...INHERITED_ORCA_IDENTITY_ENV_KEYS, ...INHERITED_ORCA_TEAM_ENV_KEYS]) {
-    sentinels[key] = `orca-cli-smoke-sentinel:${key}`
+  for (const key of [...INHERITED_WHALE_IDENTITY_ENV_KEYS, ...INHERITED_WHALE_TEAM_ENV_KEYS]) {
+    sentinels[key] = `whale-cli-smoke-sentinel:${key}`
   }
   // Exact launch value so claimHostMallocTunables would delete both keys if it ever ran on import.
   sentinels[GLIBC_TUNABLES_ENV] = HOST_MALLOC_TUNABLES
@@ -162,18 +162,18 @@ export async function smokeLoadCliEntriesPreserveEnv(
   }
   const user = { [GLIBC_TUNABLES_ENV]: 'glibc.malloc.trim_threshold=32768' }
   const terminal = {
-    ORCA_PANE_KEY: sentinels.ORCA_PANE_KEY,
-    ORCA_TERMINAL_HANDLE: sentinels.ORCA_TERMINAL_HANDLE
+    WHALE_PANE_KEY: sentinels.WHALE_PANE_KEY,
+    WHALE_TERMINAL_HANDLE: sentinels.WHALE_TERMINAL_HANDLE
   }
   const fixtures = {
     inherited: sentinels,
     absent: {},
-    user: { ...user, ORCA_AGENT_TEAMS_SHIM_BIN: sentinels.ORCA_AGENT_TEAMS_SHIM_BIN },
+    user: { ...user, WHALE_AGENT_TEAMS_SHIM_BIN: sentinels.WHALE_AGENT_TEAMS_SHIM_BIN },
     terminal,
     pane: {
       ...terminal,
-      ORCA_AGENT_SESSION_ID: sentinels.ORCA_AGENT_SESSION_ID,
-      ORCA_AGENT_TEAMS_SHIM_BIN: sentinels.ORCA_AGENT_TEAMS_SHIM_BIN
+      WHALE_AGENT_SESSION_ID: sentinels.WHALE_AGENT_SESSION_ID,
+      WHALE_AGENT_TEAMS_SHIM_BIN: sentinels.WHALE_AGENT_TEAMS_SHIM_BIN
     },
     mismatch: { ...user, [HOST_MALLOC_TUNABLES_ENV]: HOST_MALLOC_TUNABLES }
   }

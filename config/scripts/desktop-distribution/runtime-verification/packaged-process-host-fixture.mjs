@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { join } from 'node:path'
-import { runProcessSync } from '@orca/process-host'
+import { runProcessSync } from '@whale/process-host'
 
 const require = createRequire(import.meta.url)
 const requireFromBuilder = createRequire(require.resolve('electron-builder/package.json'))
@@ -12,7 +12,7 @@ const {
 
 export async function stagePackagedProcessHost(resourcesDir) {
   const resource = createPackagedRuntimeNodeModuleResources().find(
-    (entry) => entry.to === join('node_modules', '@orca', 'process-host')
+    (entry) => entry.to === join('node_modules', '@whale', 'process-host')
   )
   if (!resource) {
     throw new Error('Packaged process-host resource is missing')
@@ -34,11 +34,11 @@ export async function writePackagedProcessHostConsumer(resourcesDir) {
     [
       "const assert = require('node:assert/strict')",
       "const { once } = require('node:events')",
-      "const { runProcessSync, runProcess, spawnProcess } = require('@orca/process-host')",
-      "const { setSpawnObserver } = require('@orca/process-host/spawn-observer')",
-      "const { setProcessTreeKillGate } = require('@orca/process-host/process-tree-kill-gate')",
-      "const { signalProcessTree } = require('@orca/process-host/process-tree-termination')",
-      "import('@orca/process-host').then(async ({ runProcessSync: esmRunProcessSync }) => {",
+      "const { runProcessSync, runProcess, spawnProcess } = require('@whale/process-host')",
+      "const { setSpawnObserver } = require('@whale/process-host/spawn-observer')",
+      "const { setProcessTreeKillGate } = require('@whale/process-host/process-tree-kill-gate')",
+      "const { signalProcessTree } = require('@whale/process-host/process-tree-termination')",
+      "import('@whale/process-host').then(async ({ runProcessSync: esmRunProcessSync }) => {",
       'assert.equal(runProcessSync, esmRunProcessSync)',
       'const result = runProcessSync({',
       '  program: process.execPath,',
@@ -99,6 +99,6 @@ export function runPackagedProcessHostConsumer(nodeExecutable, resourcesDir, ent
     args: [entry],
     cwd: resourcesDir,
     timeoutMs: 15_000,
-    env: { ...process.env, NODE_PATH: '', NODE_OPTIONS: '', ORCA_BACKGROUND_LAUNCH: '1' }
+    env: { ...process.env, NODE_PATH: '', NODE_OPTIONS: '', WHALE_BACKGROUND_LAUNCH: '1' }
   })
 }

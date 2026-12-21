@@ -13,7 +13,7 @@ export const GIT_TEST_TIMEOUT_MS = 120_000
 export const LENIENT = JSON.stringify({ rules: { 'no-debugger': 'off' } })
 
 export function createGitFixture() {
-  const scratch = mkdtempSync(join(tmpdir(), 'orca-main-push-lint-'))
+  const scratch = mkdtempSync(join(tmpdir(), 'whale-main-push-lint-'))
   let counter = 0
 
   function git(cwd, ...args) {
@@ -42,7 +42,7 @@ export function createGitFixture() {
         writeFileSync(join(cwd, file), content)
       }
     }
-    // --force: a test may track a file its own .gitignore matches, as Orca does.
+    // --force: a test may track a file its own .gitignore matches, as Whale does.
     git(cwd, 'add', '-A', '--force')
     git(cwd, 'commit', '-q', '--allow-empty', '-m', message)
     return git(cwd, 'rev-parse', 'HEAD')

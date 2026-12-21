@@ -111,7 +111,7 @@ export const DESKTOP_DEFERRED_STARTUP_ROOT_SUFFIXES = [
   '/src/main/native-chat/chat-files/chat-file-cleanup.ts',
   '/src/main/claude/theme-sync/claude-code-theme-sync-schedule.ts',
   '/src/main/opencode/status-hooks/opencode-status-plugin-startup-refresh.ts',
-  '/src/main/orcad/artifact-slots/orcad-artifact-cache-retention.ts',
+  '/src/main/whaled/artifact-slots/whaled-artifact-cache-retention.ts',
   '/src/main/codex/history/index/codex-state-db-backfill-recovery.ts',
   '/src/main/codex/configuration/homes/codex-home-paths.ts',
   '/src/main/mcp-servers/agent-files/mcp-agent-file-sync.ts',
@@ -238,7 +238,7 @@ const BACKEND_READY_BOOT_ROOT_SET = new Set<string>(BACKEND_READY_BOOT_ROOT_SUFF
 export const FORBIDDEN_BACKEND_READY_DESKTOP_CORE_MODULE_SUFFIXES = [
   ...DESKTOP_BOOT_ROOT_SUFFIXES.filter((suffix) => !BACKEND_READY_BOOT_ROOT_SET.has(suffix)),
   '/src/main/core-desktop/desktop-core-composition.ts',
-  '/src/main/runtime/orca-runtime.ts',
+  '/src/main/runtime/whale-runtime.ts',
   '/src/main/persistence/loading-store/store.ts'
 ] as const
 

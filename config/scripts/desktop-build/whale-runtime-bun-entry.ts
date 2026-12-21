@@ -1,8 +1,8 @@
 import process from 'node:process'
 import {
-  isOrcaInternalChildName,
-  ORCA_INTERNAL_CHILD_FLAG
-} from '../../../src/shared/runtime/orcad-internal-child'
+  isWhaleInternalChildName,
+  WHALE_INTERNAL_CHILD_FLAG
+} from '../../../src/shared/runtime/whaled-internal-child'
 import { enableZodJitlessForBunAot } from '../../../src/shared/schema/lazy-zod-schema'
 
 enableZodJitlessForBunAot()
@@ -10,8 +10,8 @@ enableZodJitlessForBunAot()
 async function runCli(args: readonly string[]): Promise<void> {
   process.argv = [process.argv[0] ?? process.execPath, process.execPath, ...args]
   const cliCwd =
-    typeof process.env.ORCA_CLI_CWD === 'string' && process.env.ORCA_CLI_CWD.length > 0
-      ? process.env.ORCA_CLI_CWD
+    typeof process.env.WHALE_CLI_CWD === 'string' && process.env.WHALE_CLI_CWD.length > 0
+      ? process.env.WHALE_CLI_CWD
       : process.cwd()
   if (args[0] === 'mcp' && args[1] === 'stdio-bridge') {
     const { main } = await import('../../../src/cli/index')
@@ -24,11 +24,11 @@ async function runCli(args: readonly string[]): Promise<void> {
 }
 
 async function bootDesktopBunAotRuntime(): Promise<void> {
-  if (process.argv[2] === ORCA_INTERNAL_CHILD_FLAG) {
+  if (process.argv[2] === WHALE_INTERNAL_CHILD_FLAG) {
     const childName = process.argv[3] ?? ''
     const remainingArgs = process.argv.slice(4)
-    if (!isOrcaInternalChildName(childName)) {
-      process.stderr.write(`Unknown internal Orca child target: ${childName}\n`)
+    if (!isWhaleInternalChildName(childName)) {
+      process.stderr.write(`Unknown internal Whale child target: ${childName}\n`)
       process.exit(1)
     }
     if (childName === 'cli') {
@@ -39,17 +39,17 @@ async function bootDesktopBunAotRuntime(): Promise<void> {
     if (process.env.BUN_OPTIONS === '--smol') {
       delete process.env.BUN_OPTIONS
     }
-    const { dispatchOrcadInternalMainChild } =
-      await import('../orcad-distribution/server-bundle/orcad-internal-child-dispatch')
-    await dispatchOrcadInternalMainChild(childName, remainingArgs)
+    const { dispatchWhaledInternalMainChild } =
+      await import('../whaled-distribution/server-bundle/whaled-internal-child-dispatch')
+    await dispatchWhaledInternalMainChild(childName, remainingArgs)
     return
   }
 
-  // Default mode: act directly as the `orca` CLI binary.
+  // Default mode: act directly as the `whale` CLI binary.
   await runCli(process.argv.slice(2))
 }
 
 void bootDesktopBunAotRuntime().catch((error: unknown) => {
-  console.error('[orca-runtime] Fatal startup error:', error)
+  console.error('[whale-runtime] Fatal startup error:', error)
   process.exit(1)
 })

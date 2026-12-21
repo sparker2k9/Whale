@@ -71,7 +71,7 @@
 4 src/main/runtime/orchestration/db/runs/run-coordinator-mail-routing.ts
 4 src/main/runtime/orchestration/db/schema/ensure-runtime-schema-indexes.ts # one-shot post-migration column check and runtime index/trigger install moved out of orchestration-db.ts at database open
 15 src/main/runtime/orchestration/db/schema/orchestration-schema-version-skew.ts
-15 src/main/runtime/orchestration/db/schema/structured-worker-orca-session-backfill.ts
+15 src/main/runtime/orchestration/db/schema/structured-worker-whale-session-backfill.ts
 5 src/main/runtime/orchestration/db/worker-dispatch/worker-dispatch-settlement.ts
 1 src/main/runtime/orchestration/db/worker-status-notice.ts
 4 src/main/runtime/orchestration/workers/lifecycle/context-only-dispatch-release.ts

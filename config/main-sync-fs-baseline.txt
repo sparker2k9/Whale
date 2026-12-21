@@ -87,8 +87,8 @@
 1 src/main/cli/installation/cli-command-inspection.ts
 3 src/main/cli/installation/cli-install-location.ts
 1 src/main/cli/launchers/cli-dev-launcher.ts
-2 src/main/cli/launchers/linux-bare-orca-dispatcher.ts
-6 src/main/cli/launchers/linux-terminal-orca-cli-shim.ts
+2 src/main/cli/launchers/linux-bare-whale-dispatcher.ts
+6 src/main/cli/launchers/linux-terminal-whale-cli-shim.ts
 2 src/main/cli/wsl/wsl-managed-cli.ts
 3 src/main/codex-accounts/account-management/codex-account-registration.ts
 2 src/main/codex-accounts/credentials/codex-account-identity.ts
@@ -119,7 +119,7 @@
 3 src/main/codex/configuration/settings/config-settings-promotion-write-target.ts # +1 realpathSync of the nearest existing folder, only when config.toml is absent or unresolvable (per promotion pass with edits to write back or values held back), so a host ~/.codex linked into a WSL distro is detected before any write (#45247)
 2 src/main/codex/configuration/settings/config-settings-promotion.ts
 1 src/main/codex/configuration/shared-server/codex-daemon-socket-path-guard.ts
-7 src/main/codex/configuration/toml/config-toml-atomic-write.ts # compare-before-publish re-read of config.toml so a save made after Orca read it is never overwritten (moved here from the worker-only trust transaction)
+7 src/main/codex/configuration/toml/config-toml-atomic-write.ts # compare-before-publish re-read of config.toml so a save made after Whale read it is never overwritten (moved here from the worker-only trust transaction)
 4 src/main/codex/history/backfill/codex-session-backfill-marker.ts
 14 src/main/codex/history/bridges/codex-session-bridge.ts
 1 src/main/codex/history/rollouts/codex-session-file-listing.ts
@@ -236,8 +236,8 @@
 3 src/main/managed-data-accounts/credential-capture.ts
 18 src/main/managed-data-accounts/profile-removal.ts
 10 src/main/managed-data-accounts/service.ts
-1 src/main/managed-server/activation/orcad-held-fence-tokens.ts
-1 src/main/managed-server/install/orcad-deployment-target.ts
+1 src/main/managed-server/activation/whaled-held-fence-tokens.ts
+1 src/main/managed-server/install/whaled-deployment-target.ts
 2 src/main/managed-server/install/remote-versioned-install.ts
 13 src/main/mimo/hook-service.ts
 1 src/main/muse/hook-config-json.ts
@@ -257,60 +257,60 @@
 2 src/main/opencode/status-hooks/opencode-overlay-manifest.ts
 1 src/main/opencode/status-hooks/opencode-plugin-config-writer.ts
 1 src/main/opencode/text-tasks/wsl/opencode-wsl-text-task.ts
-3 src/main/orca-profiles/catalog/other-profile-workspace-catalog.ts
-3 src/main/orca-profiles/cloud-auth/profile-artifact-cloud-cleanup.ts
-1 src/main/orca-profiles/cloud-auth/profile-cloud-index.ts
-4 src/main/orca-profiles/cloud-session/profile-cloud-session-store.ts # superseded-session unlink on a rare memory-only sign-in or rotation stays ordered with the sync saves, sign-out and quit flush (#44285)
-11 src/main/orca-profiles/profile-index-store.ts
-4 src/main/orca-profiles/project-transfer/profile-project-move-intent.ts
-3 src/main/orca-profiles/project-transfer/profile-project-move-record.ts
-4 src/main/orca-profiles/project-transfer/profile-project-state-file.ts
-2 src/main/orca-profiles/storage/new-profile-state.ts
-5 src/main/orca-profiles/storage/profile-legacy-state-import.ts
-4 src/main/orcad/account-launch/orcad-host-account-launch-env-store.ts
-2 src/main/orcad/account-launch/orcad-wsl-host-claude-profile-refresh.ts
-1 src/main/orcad/artifact-slots/orcad-artifact-identity.ts
-2 src/main/orcad/artifact-slots/orcad-artifact-materializer.ts
-2 src/main/orcad/artifact-slots/orcad-daemon-slot-pins.ts
-2 src/main/orcad/browser-providers/orcad-agent-browser-binary.ts
-4 src/main/orcad/credentials/orcad-plaintext-credential-migration.ts
-11 src/main/orcad/credentials/orcad-secret-key-record.ts
-2 src/main/orcad/host-lifecycle/idle-exit/orcad-idle-stop-record.ts
-1 src/main/orcad/host-lifecycle/managed-stop/orcad-completed-stop-receipt.ts
-1 src/main/orcad/host-lifecycle/managed-stop/orcad-managed-stop-cancellation.ts
-3 src/main/orcad/host-lifecycle/managed-stop/orcad-managed-stop-decision.ts
-2 src/main/orcad/host-lifecycle/managed-stop/orcad-managed-stop-request.ts
-1 src/main/orcad/host-lifecycle/managed-stop/orcad-stop-request-listener.ts
-1 src/main/orcad/host-runtime/orcad-app-paths.ts
-1 src/main/orcad/host-runtime/orcad-host-adapters.ts
-2 src/main/orcad/instance-lock/orcad-data-root-locality.ts
-3 src/main/orcad/instance-lock/orcad-data-root-privacy.ts
-1 src/main/orcad/instance-lock/orcad-instance-lock-hold.ts
-16 src/main/orcad/instance-lock/orcad-instance-lock-reclaim.ts
-4 src/main/orcad/instance-lock/orcad-instance-lock.ts
-1 src/main/orcad/instance-lock/orcad-lock-clone-machine.ts
-8 src/main/orcad/instance-lock/orcad-lock-ended-pid-namespace.ts # one-shot orcad start (and the stale-lock reclaim tool): stats the data root and / for their device, reads /proc (self status, then each pid's comm, cmdline, status, owner and ns link) only for a same-boot lock from another PID namespace on a WSL host orcad
-6 src/main/orcad/instance-lock/orcad-process-start-time.ts
-3 src/main/orcad/instance-lock/orcad-stale-lock-reclaim.ts
-1 src/main/orcad/instance-lock/orcad-wsl-holder-release.ts
-2 src/main/orcad/launcher.ts
-8 src/main/orcad/native-runtime/node-pty-prebuilt-slot.ts
-2 src/main/orcad/native-runtime/node-pty-precondition.ts
-1 src/main/orcad/profile-state/orcad-host-identity-reset.ts
-12 src/main/orcad/runtime-launch/orcad-bundled-runtime.ts
-8 src/main/orcad/runtime-launch/windows-breakaway-launcher.ts
-2 src/main/orcad/serve-startup/orcad-cli-launcher.ts
-1 src/main/orcad/serve-startup/orcad-command-arguments.ts
+3 src/main/whale-profiles/catalog/other-profile-workspace-catalog.ts
+3 src/main/whale-profiles/cloud-auth/profile-artifact-cloud-cleanup.ts
+1 src/main/whale-profiles/cloud-auth/profile-cloud-index.ts
+4 src/main/whale-profiles/cloud-session/profile-cloud-session-store.ts # superseded-session unlink on a rare memory-only sign-in or rotation stays ordered with the sync saves, sign-out and quit flush (#44285)
+11 src/main/whale-profiles/profile-index-store.ts
+4 src/main/whale-profiles/project-transfer/profile-project-move-intent.ts
+3 src/main/whale-profiles/project-transfer/profile-project-move-record.ts
+4 src/main/whale-profiles/project-transfer/profile-project-state-file.ts
+2 src/main/whale-profiles/storage/new-profile-state.ts
+5 src/main/whale-profiles/storage/profile-legacy-state-import.ts
+4 src/main/whaled/account-launch/whaled-host-account-launch-env-store.ts
+2 src/main/whaled/account-launch/whaled-wsl-host-claude-profile-refresh.ts
+1 src/main/whaled/artifact-slots/whaled-artifact-identity.ts
+2 src/main/whaled/artifact-slots/whaled-artifact-materializer.ts
+2 src/main/whaled/artifact-slots/whaled-daemon-slot-pins.ts
+2 src/main/whaled/browser-providers/whaled-agent-browser-binary.ts
+4 src/main/whaled/credentials/whaled-plaintext-credential-migration.ts
+11 src/main/whaled/credentials/whaled-secret-key-record.ts
+2 src/main/whaled/host-lifecycle/idle-exit/whaled-idle-stop-record.ts
+1 src/main/whaled/host-lifecycle/managed-stop/whaled-completed-stop-receipt.ts
+1 src/main/whaled/host-lifecycle/managed-stop/whaled-managed-stop-cancellation.ts
+3 src/main/whaled/host-lifecycle/managed-stop/whaled-managed-stop-decision.ts
+2 src/main/whaled/host-lifecycle/managed-stop/whaled-managed-stop-request.ts
+1 src/main/whaled/host-lifecycle/managed-stop/whaled-stop-request-listener.ts
+1 src/main/whaled/host-runtime/whaled-app-paths.ts
+1 src/main/whaled/host-runtime/whaled-host-adapters.ts
+2 src/main/whaled/instance-lock/whaled-data-root-locality.ts
+3 src/main/whaled/instance-lock/whaled-data-root-privacy.ts
+1 src/main/whaled/instance-lock/whaled-instance-lock-hold.ts
+16 src/main/whaled/instance-lock/whaled-instance-lock-reclaim.ts
+4 src/main/whaled/instance-lock/whaled-instance-lock.ts
+1 src/main/whaled/instance-lock/whaled-lock-clone-machine.ts
+8 src/main/whaled/instance-lock/whaled-lock-ended-pid-namespace.ts # one-shot whaled start (and the stale-lock reclaim tool): stats the data root and / for their device, reads /proc (self status, then each pid's comm, cmdline, status, owner and ns link) only for a same-boot lock from another PID namespace on a WSL host whaled
+6 src/main/whaled/instance-lock/whaled-process-start-time.ts
+3 src/main/whaled/instance-lock/whaled-stale-lock-reclaim.ts
+1 src/main/whaled/instance-lock/whaled-wsl-holder-release.ts
+2 src/main/whaled/launcher.ts
+8 src/main/whaled/native-runtime/node-pty-prebuilt-slot.ts
+2 src/main/whaled/native-runtime/node-pty-precondition.ts
+1 src/main/whaled/profile-state/whaled-host-identity-reset.ts
+12 src/main/whaled/runtime-launch/whaled-bundled-runtime.ts
+8 src/main/whaled/runtime-launch/windows-breakaway-launcher.ts
+2 src/main/whaled/serve-startup/whaled-cli-launcher.ts
+1 src/main/whaled/serve-startup/whaled-command-arguments.ts
 5 src/main/persistence/atomic-snapshot-writer.ts
 5 src/main/persistence/loading-store/user-data-path.ts
-4 src/main/persistence/migrating-orcad-catalog/blob-transfer/orcad-migration-blob-installers.ts
-3 src/main/persistence/migrating-orcad-catalog/blob-transfer/orcad-migration-blob-staging.ts
-17 src/main/persistence/migrating-orcad-catalog/blob-transfer/orcad-migration-staged-file.ts
-9 src/main/persistence/migrating-orcad-catalog/cutover-journals/migration-journal-directory.ts
-1 src/main/persistence/migrating-orcad-catalog/terminal-history/orcad-scrollback-snapshot-transfer.ts
-11 src/main/persistence/migrating-orcad-catalog/terminal-history/orcad-shell-history-installer.ts
-1 src/main/persistence/migrating-orcad-catalog/terminal-history/orcad-terminal-history-installer.ts
-1 src/main/persistence/migrating-orcad-catalog/terminal-history/orcad-terminal-restore-hint-store.ts
+4 src/main/persistence/migrating-whaled-catalog/blob-transfer/whaled-migration-blob-installers.ts
+3 src/main/persistence/migrating-whaled-catalog/blob-transfer/whaled-migration-blob-staging.ts
+17 src/main/persistence/migrating-whaled-catalog/blob-transfer/whaled-migration-staged-file.ts
+9 src/main/persistence/migrating-whaled-catalog/cutover-journals/migration-journal-directory.ts
+1 src/main/persistence/migrating-whaled-catalog/terminal-history/whaled-scrollback-snapshot-transfer.ts
+11 src/main/persistence/migrating-whaled-catalog/terminal-history/whaled-shell-history-installer.ts
+1 src/main/persistence/migrating-whaled-catalog/terminal-history/whaled-terminal-history-installer.ts
+1 src/main/persistence/migrating-whaled-catalog/terminal-history/whaled-terminal-restore-hint-store.ts
 1 src/main/persistence/moving-wsl-projects/desktop-state/wsl-move-orchestration-history-rewrite.ts
 2 src/main/persistence/moving-wsl-projects/orchestration/wsl-move-orchestrator-store.ts # one read per load (retried on a wake only while unreadable) and one rename setting an unparseable file aside (#49980)
 6 src/main/persistence/moving-wsl-projects/terminal-state/wsl-move-slept-scrollback.ts
@@ -513,7 +513,7 @@
 3 src/shared/file-write/windows-retry-file-operations.ts # removeFileWithWindowsRetry: the rmSync moved here from rolling-file-backup.ts, which dropped one
 1 src/shared/file-write/windows-transient-lock-removal.ts
 2 src/shared/open-directory.ts # opendirSync/readdirSync moved from history-reader.ts and agent-hook-endpoint-temp-cleanup.ts (each dropped by 1); Windows lists with readdir (#50997)
-1 src/shared/plugins/declarative/testing/orca-testing.ts
+1 src/shared/plugins/declarative/testing/whale-testing.ts
 1 src/shared/remote-runtime/e2ee/node/remote-runtime-e2ee-v2-host-latch.ts
 4 src/shared/remote-runtime/ephemeral-vm-recipes/ephemeral-vm-recipe-doctor.ts
 1 src/shared/remote-runtime/ephemeral-vm-recipes/ephemeral-vm-recipe-runner.ts
@@ -521,7 +521,7 @@
 1 src/shared/remote-runtime/ephemeral-vm-store/ephemeral-vm-runtime-store.ts
 1 src/shared/remote-runtime/host-store/runtime-e2ee-keypair-file.ts
 1 src/shared/remote-runtime/host-store/runtime-environment-store-records.ts
-2 src/shared/remote-runtime/orcad-distribution/orcad-build-identity.ts
+2 src/shared/remote-runtime/whaled-distribution/whaled-build-identity.ts
 3 src/shared/remote-runtime/serve-supervisor/serve-abort-park.ts
 7 src/shared/remote-runtime/serve-supervisor/serve-bundle-park.ts
 1 src/shared/remote-runtime/serve-supervisor/serve-user-data-path.ts

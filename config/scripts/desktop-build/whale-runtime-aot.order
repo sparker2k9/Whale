@@ -1,13 +1,13 @@
 aot-order v1
-E src/shared/runtime/orcad-internal-child.ts
+E src/shared/runtime/whaled-internal-child.ts
 M 0 node:path
 F 0 0 b0 998321114 1:1 
-M 1 src/shared/runtime/orcad-internal-child.ts
+M 1 src/shared/runtime/whaled-internal-child.ts
 F 1 0 b0 4824326 1:1 
 M 2 src/shared/schema/lazy-zod-schema.ts
 F 2 0 b0 404808367 1:1 
 F 2 1 b0 - 14:1 Ykk
-M 3 config/scripts/desktop-build/orca-runtime-bun-entry.ts
+M 3 config/scripts/desktop-build/whale-runtime-bun-entry.ts
 F 3 0 b0 402944528 1:1 
 F 3 2 b0 - 26:1 PSH
 F 3 2 o0 - 26:1 PSH
@@ -22,7 +22,7 @@ M 7 internal:shared
 F 7 0 b0 740531020 1:1 
 F 7 2 e0 - 30:1 hideFromStack
 F 7 2 b0 - 30:1 hideFromStack
-M 8 config/scripts/orcad-distribution/server-bundle/orcad-internal-child-dispatch.ts
+M 8 config/scripts/whaled-distribution/server-bundle/whaled-internal-child-dispatch.ts
 F 8 0 o0 - 6:1 gvl
 M 9 node:crypto
 F 9 0 b0 569233239 1:1 
@@ -219,7 +219,7 @@ M 84 src/main/memory/host-malloc-tunables.ts
 F 84 0 b0 93577374 1:1 
 M 85 src/main/ipc/pty/host-env/host-process-token.ts
 F 85 0 b0 797071586 1:1 
-M 86 src/shared/agent-session/identity/orca-session-address-prefix.ts
+M 86 src/shared/agent-session/identity/whale-session-address-prefix.ts
 F 86 0 b0 - 1:1 
 M 87 src/shared/orchestration/workers/structured-worker-handle.ts
 F 87 0 b0 64866119 1:1 
@@ -237,7 +237,7 @@ M 93 src/shared/agent-hook-listener/providers/claude/claude-hook-plugin.ts
 F 93 0 b0 - 1:1 
 M 94 src/main/ipc/pty/host-env/spawn-env-keys.ts
 F 94 0 b0 - 1:1 
-M 95 src/main/ipc/pty/host-env/inherited-orca-identity-env.ts
+M 95 src/main/ipc/pty/host-env/inherited-whale-identity-env.ts
 F 95 0 b0 995064544 1:1 
 M 96 src/main/daemon/protocol/daemon-history-replay-pty.ts
 F 96 0 b0 94374590 1:1 
@@ -370,7 +370,7 @@ M 156 src/shared/process-observation/tables/process-table-snapshot.ts
 F 156 0 b0 940929033 1:1 
 M 157 src/shared/process-observation/tables/process-snapshot-cache.ts
 F 157 0 b0 519780998 1:1 
-M 158 src/shared/remote-runtime/orcad-distribution/orcad-artifacts.ts
+M 158 src/shared/remote-runtime/whaled-distribution/whaled-artifacts.ts
 F 158 0 b0 737820747 1:1 
 F 158 14 e0 - 86:7 
 F 158 14 b0 - 86:7 
@@ -546,7 +546,7 @@ M 232 src/main/daemon/tool-relay-front/daemon-tool-relay-front-requests.ts
 F 232 0 b0 365574067 1:1 
 M 233 src/main/daemon/provider-relay/provider-relay-chat-index.ts
 F 233 0 b0 486818362 1:1 
-M 234 src/main/pty/process-retirement/orca-chromium-process-pids.ts
+M 234 src/main/pty/process-retirement/whale-chromium-process-pids.ts
 F 234 0 b0 671832549 1:1 
 M 235 src/main/pty/process-retirement/windows-process-tree-kill.ts
 F 235 0 b0 557936531 1:1 
@@ -1015,7 +1015,7 @@ F 368 2 b0 - 44:1 pFya
 F 123 3 b0 - 114:1 scS
 M 454 src/shared/shell/launch/agents/claude-shell-function.ts
 F 454 2 b0 - 140:1 A0G
-M 455 src/shared/shell/launch/orca-cli-shell-path.ts
+M 455 src/shared/shell/launch/whale-cli-shell-path.ts
 F 455 0 b0 - 1:1 
 M 456 src/main/pty/shell-startup/fish-xdg-data-dirs-handoff.ts
 F 456 0 b0 897854595 1:1 
@@ -1197,11 +1197,11 @@ M 542 src/shared/shell/launch/terminal-git-credential-guard.ts
 F 542 0 b0 857371266 1:1 
 M 543 src/main/pty/shell-startup/figterm-session-env.ts
 F 543 0 b0 - 1:1 
-M 544 src/shared/remote-runtime/orcad-lifecycle/orcad-idle-exit-env.ts
+M 544 src/shared/remote-runtime/whaled-lifecycle/whaled-idle-exit-env.ts
 F 544 0 b0 - 1:1 
-M 545 src/shared/remote-runtime/serve-supervisor/orcad-managed-launch-env.ts
+M 545 src/shared/remote-runtime/serve-supervisor/whaled-managed-launch-env.ts
 F 545 0 b0 - 1:1 
-M 546 src/shared/remote-runtime/serve-supervisor/orcad-server-launch-env.ts
+M 546 src/shared/remote-runtime/serve-supervisor/whaled-server-launch-env.ts
 F 546 0 b0 - 1:1 
 M 547 src/main/daemon/pty-subprocess/spawn-environment.ts
 F 547 0 b0 505294968 1:1 
@@ -1223,7 +1223,7 @@ M 555 src/main/providers/local-pty/local-pty-shell-ready-wrapper-root.ts
 F 555 0 b0 22778633 1:1 
 M 556 src/main/ipc/pty/host-env/remote-viewer-clipboard-env.ts
 F 556 0 b0 446649489 1:1 
-M 557 src/main/pty/shell-startup/wsl-orca-env.ts
+M 557 src/main/pty/shell-startup/wsl-whale-env.ts
 F 557 0 b0 292769650 1:1 
 M 558 src/main/pty/shell-startup/shell-startup-prompt-suppression-env.ts
 F 558 0 b0 145033499 1:1 
@@ -1673,9 +1673,9 @@ M 753 src/main/ai-vault/parsing/session-scanner-messages.ts
 F 753 0 b0 726436276 1:1 
 M 754 src/main/ai-vault/parsing/session-scan-issues.ts
 F 754 0 b0 105177982 1:1 
-M 755 src/shared/agent-session/view/messages/antigravity-orca-context-blocks.ts
+M 755 src/shared/agent-session/view/messages/antigravity-whale-context-blocks.ts
 F 755 0 b0 155285259 1:1 
-M 756 src/shared/agent-session/view/messages/antigravity-orca-context-prefix.ts
+M 756 src/shared/agent-session/view/messages/antigravity-whale-context-prefix.ts
 F 756 0 b0 146636291 1:1 
 M 757 src/shared/markdown/markdown-fence-scanner.ts
 F 757 0 b0 487457844 1:1 
@@ -1893,7 +1893,7 @@ M 858 src/main/ai-vault/parse-cache/session-parse-file-lane.ts
 F 858 0 b0 936359018 1:1 
 M 859 src/shared/orchestration/workers/dispatch-brief-pointer.ts
 F 859 0 b0 244529733 1:1 
-M 860 src/shared/orchestration/workers/orca-dispatch-status-prompt.ts
+M 860 src/shared/orchestration/workers/whale-dispatch-status-prompt.ts
 F 860 0 b0 916059091 1:1 
 M 861 src/shared/bot-created-kickoff.ts
 F 861 0 b0 100039023 1:1 
@@ -1978,7 +1978,7 @@ M 898 src/main/ai-vault/scanners/cursor/session-scanner-cursor-acp-sessions.ts
 F 898 0 b0 764667562 1:1 
 M 899 src/main/native-chat/agent-session-journal/journal-read-snapshot-span.ts
 F 899 0 b0 420071010 1:1 
-M 900 src/main/ai-vault/scanners/orca-journal/session-scanner-orca-journal-worker.ts
+M 900 src/main/ai-vault/scanners/whale-journal/session-scanner-whale-journal-worker.ts
 F 900 0 b0 432951400 1:1 
 M 901 src/main/ai-vault/scanners/antigravity/antigravity-chunk-resume-validation.ts
 F 901 0 b0 225454025 1:1 
@@ -1998,7 +1998,7 @@ M 908 src/shared/hermes/hermes-active-profile-home.ts
 F 908 0 b0 890114649 1:1 
 M 909 src/main/hermes/hermes-default-home.ts
 F 909 0 b0 124417044 1:1 
-M 910 src/main/ai-vault/scanners/orca-journal/session-scanner-orca-journal-sources.ts
+M 910 src/main/ai-vault/scanners/whale-journal/session-scanner-whale-journal-sources.ts
 F 910 0 b0 725647381 1:1 
 M 911 src/main/ai-vault/scan-paging/codex-compact-listing.ts
 F 911 0 b0 892234236 1:1 
@@ -2624,7 +2624,7 @@ F 994 0 o0 298233420 43:1 jql
 F 927 2 b0 - 25:1 eql
 M 995 src/main/ai-vault/parse-cache/session-resume-state-factories.ts
 F 995 0 b0 25587909 19:1 Ool
-M 996 src/shared/ai-vault/session-display/orca-journal-session-path.ts
+M 996 src/shared/ai-vault/session-display/whale-journal-session-path.ts
 F 996 2 b0 - 7:1 UIH
 M 997 src/main/ai-vault/parse-cache/session-scanner-parse-cache.ts
 F 997 1 o0 - 78:1 gIza
@@ -3539,7 +3539,7 @@ M 1079 src/shared/backend/backend-terminal-port-contract.ts
 F 1079 0 b0 702499447 1:1 
 M 1080 src/main/backend/backend-document-peers.ts
 F 1080 0 b0 606520386 1:1 
-M 1081 src/main/orcad/diagnostics/orcad-event-loop-watchdog.ts
+M 1081 src/main/whaled/diagnostics/whaled-event-loop-watchdog.ts
 F 1081 0 b0 889802933 1:1 
 M 1082 src/main/backend/service-composition.ts
 F 1082 0 b0 66473210 1:1 
@@ -3549,23 +3549,23 @@ M 1084 src/shared/secure-storage/windows-secure-dacl.ts
 F 1084 0 b0 176093918 1:1 
 M 1085 src/shared/secure-storage/secure-path-windows-acl.ts
 F 1085 0 b0 928152434 1:1 
-M 1086 src/main/orcad/instance-lock/orcad-data-root-privacy.ts
+M 1086 src/main/whaled/instance-lock/whaled-data-root-privacy.ts
 F 1086 0 b0 56313189 1:1 
-M 1087 src/main/orcad/instance-lock/orcad-data-root-locality.ts
+M 1087 src/main/whaled/instance-lock/whaled-data-root-locality.ts
 F 1087 0 b0 236737734 1:1 
-M 1088 src/main/orcad/host-lifecycle/orcad-unexpected-exit.ts
+M 1088 src/main/whaled/host-lifecycle/whaled-unexpected-exit.ts
 F 1088 0 b0 375896853 1:1 
-M 1089 src/main/orcad/instance-lock/orcad-lock-clone-machine.ts
+M 1089 src/main/whaled/instance-lock/whaled-lock-clone-machine.ts
 F 1089 0 b0 19733373 1:1 
-M 1090 src/shared/remote-runtime/orcad-lifecycle/orcad-stale-lock-reclaim.ts
+M 1090 src/shared/remote-runtime/whaled-lifecycle/whaled-stale-lock-reclaim.ts
 F 1090 0 b0 918283530 1:1 
-M 1091 src/main/orcad/instance-lock/orcad-instance-lock-reclaim.ts
+M 1091 src/main/whaled/instance-lock/whaled-instance-lock-reclaim.ts
 F 1091 0 b0 509567463 1:1 
-M 1092 src/main/orcad/instance-lock/orcad-instance-lock-record.ts
+M 1092 src/main/whaled/instance-lock/whaled-instance-lock-record.ts
 F 1092 0 b0 179682825 1:1 
-M 1093 src/main/orcad/instance-lock/orcad-lock-timestamp.ts
+M 1093 src/main/whaled/instance-lock/whaled-lock-timestamp.ts
 F 1093 0 b0 606839894 1:1 
-M 1094 src/main/orcad/instance-lock/orcad-instance-lock-hold.ts
+M 1094 src/main/whaled/instance-lock/whaled-instance-lock-hold.ts
 F 1094 0 b0 13507387 1:1 
 M 1095 src/shared/shell/launch/cli-runtime-pairing-inputs.ts
 F 1095 0 b0 578067991 1:1 
@@ -3586,11 +3586,11 @@ M 1102 src/shared/shell/command-resolution/node-cli-command-async-resolution.ts
 F 1102 0 b0 440580510 1:1 
 M 1103 src/main/wsl/filesystem/wsl-guest-windows-drive-path.ts
 F 1103 0 b0 897502370 1:1 
-M 1104 src/main/orcad/instance-lock/orcad-lock-ended-pid-namespace.ts
+M 1104 src/main/whaled/instance-lock/whaled-lock-ended-pid-namespace.ts
 F 1104 0 b0 276333658 1:1 
-M 1105 src/main/orcad/instance-lock/orcad-instance-lock.ts
+M 1105 src/main/whaled/instance-lock/whaled-instance-lock.ts
 F 1105 0 b0 57082445 1:1 
-M 1106 src/main/orcad/host-lifecycle/managed-stop/orcad-stop-deadlines.ts
+M 1106 src/main/whaled/host-lifecycle/managed-stop/whaled-stop-deadlines.ts
 F 1106 0 b0 - 1:1 
 M 1107 src/shared/remote-runtime/wsl-hosts/wsl-host-internal-gate.ts
 F 1107 0 b0 85589508 1:1 
@@ -3644,7 +3644,7 @@ F 1041 3 o0 - 82:1 q3q
 F 1105 1 b0 - 98:1 atq
 F 1105 2 b0 - 90:1 khf
 F 525 5 b0 - 28:1 ktM
-M 1117 src/main/orcad/instance-lock/orcad-process-start-time.ts
+M 1117 src/main/whaled/instance-lock/whaled-process-start-time.ts
 F 1117 4 e0 - 37:1 VSk
 F 1117 4 b0 - 37:1 VSk
 F 298 8 b0 - 59:1 $ZJa
@@ -3658,7 +3658,7 @@ F 298 7 b0 - 44:1 jOya
 F 298 2 b0 - 16:1 zvk
 F 32 8 b0 - 142:17 endianness
 F 1117 1 b0 - 44:1 GEB
-M 1118 src/main/orcad/instance-lock/parse-linux-start-ticks.ts
+M 1118 src/main/whaled/instance-lock/parse-linux-start-ticks.ts
 F 1118 0 b0 - 2:1 USk
 F 1105 6 b0 - 136:33 
 F 1105 7 b0 - 137:32 
@@ -4291,7 +4291,7 @@ M 1375 src/shared/agent-session/journal/agent-session-turn-notice.ts
 F 1375 0 b0 - 1:1 
 M 1376 src/shared/native-chat/transcript/notices/claude-unchecked-actions-result.ts
 F 1376 0 b0 474249032 1:1 
-M 1377 src/shared/agent-session/lifecycle/stopping/agent-session-orca-stop.ts
+M 1377 src/shared/agent-session/lifecycle/stopping/agent-session-whale-stop.ts
 F 1377 0 b0 398463445 1:1 
 M 1378 src/shared/bots/bot-automation-result-note.ts
 F 1378 0 b0 120549271 1:1 
@@ -4629,7 +4629,7 @@ M 1534 src/shared/bot-roster.ts
 F 1534 0 b0 749914630 1:1 
 M 1535 src/shared/native-chat/tools/native-chat-tool-activity.ts
 F 1535 0 b0 189551988 1:1 
-M 1536 src/shared/cli/orca-cli-display-command.ts
+M 1536 src/shared/cli/whale-cli-display-command.ts
 F 1536 0 b0 46223129 1:1 
 M 1537 src/shared/native-chat/transcript/images/native-chat-generated-image.ts
 F 1537 0 b0 748202299 1:1 
@@ -4673,7 +4673,7 @@ F 1505 3 b0 - 34:1 w9ia
 F 1505 4 b0 - 35:15 hXza
 M 1555 src/main/claude/structured/dispatch/claude-structured-dispatch-waiters.ts
 F 1555 0 b0 569501465 1:1 
-M 1556 src/shared/cli/orca-cli-invocations.ts
+M 1556 src/shared/cli/whale-cli-invocations.ts
 F 1556 0 b0 816975445 1:1 
 M 1557 src/main/native-chat/agent-session-journal/journal-sql-item-reads.ts
 F 1557 0 b0 635123864 1:1 
@@ -4801,7 +4801,7 @@ M 1606 src/cli/accounts/auth-handler-group.ts
 F 1606 0 b0 292957881 1:1 
 M 1607 src/cli/bots/bot-handler-groups.ts
 F 1607 0 b0 871687989 1:1 
-M 1608 src/shared/browser/automation/orca-browser-cli-commands.ts
+M 1608 src/shared/browser/automation/whale-browser-cli-commands.ts
 F 1608 0 b0 782857702 1:1 
 F 1608 3 o1 - 111:56 
 F 1608 3 b0 - 111:56 

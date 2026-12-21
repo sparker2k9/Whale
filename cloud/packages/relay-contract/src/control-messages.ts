@@ -45,9 +45,9 @@ export const HostChallengeAckSchema = z
   .strict()
 
 // Advertise via upgrade header: strict deployed HostHelloSchema rejects new hello keys.
-export const RELAY_HOST_CAPABILITIES_HEADER = 'x-orca-host-capabilities'
+export const RELAY_HOST_CAPABILITIES_HEADER = 'x-whale-host-capabilities'
 // Echo director assignment lease on upgrade; older cells ignore unknown headers, current cells shadow-check.
-export const RELAY_ASSIGNMENT_LEASE_HEADER = 'x-orca-relay-assignment-lease'
+export const RELAY_ASSIGNMENT_LEASE_HEADER = 'x-whale-relay-assignment-lease'
 // Advertise before sending pendingConns details: legacy strict parsers would reject the entire ack.
 export const RELAY_HOST_CAPABILITY_PENDING_CONN_DETAILS = 'pending-conn-details'
 export const RELAY_HOST_CAPABILITY_IDLE_REGIONAL_REHOME = 'idle-regional-rehome-v1'
@@ -59,12 +59,12 @@ export const RELAY_HOST_CAPABILITY_EARLY_E2EE_HELLO = 'early-e2ee-hello-v1'
 // Fast-connect WebSocket upgrade headers (strictly additive; older peers ignore them and use frame auth).
 // Phone auth uses standard Authorization Bearer so mobile HTTP clients strip it on cross-origin redirects.
 export const RELAY_PHONE_AUTH_HEADER = 'authorization'
-export const RELAY_PHONE_E2EE_HELLO_HEADER = 'x-orca-e2ee-hello'
-export const RELAY_HOST_DATA_TICKET_HEADER = 'x-orca-host-data-ticket'
-export const RELAY_HOST_DATA_GENERATION_HEADER = 'x-orca-host-data-generation'
-export const RELAY_HOST_DATA_E2EE_READY_HEADER = 'x-orca-e2ee-ready'
-export const RELAY_HOST_DATA_ATTACHED_HEADER = 'x-orca-data-attached'
-export const RELAY_HOST_DATA_E2EE_READY_FORWARDED_HEADER = 'x-orca-e2ee-ready-forwarded'
+export const RELAY_PHONE_E2EE_HELLO_HEADER = 'x-whale-e2ee-hello'
+export const RELAY_HOST_DATA_TICKET_HEADER = 'x-whale-host-data-ticket'
+export const RELAY_HOST_DATA_GENERATION_HEADER = 'x-whale-host-data-generation'
+export const RELAY_HOST_DATA_E2EE_READY_HEADER = 'x-whale-e2ee-ready'
+export const RELAY_HOST_DATA_ATTACHED_HEADER = 'x-whale-data-attached'
+export const RELAY_HOST_DATA_E2EE_READY_FORWARDED_HEADER = 'x-whale-e2ee-ready-forwarded'
 export const MAX_EARLY_E2EE_HEADER_BYTES = 4096
 
 const EARLY_E2EE_HEADER_B64URL_RE = /^[A-Za-z0-9_-]+$/

@@ -1,16 +1,16 @@
 const { execFileSync } = require('node:child_process')
 const { basename, resolve } = require('node:path')
 const {
-  ORCAD_TEMPLATE_MANIFEST_FILENAME
-} = require('../../../../src/shared/remote-runtime/orcad-distribution/orcad-artifacts.ts')
+  WHALED_TEMPLATE_MANIFEST_FILENAME
+} = require('../../../../src/shared/remote-runtime/whaled-distribution/whaled-artifacts.ts')
 const {
-  isOrcadTemplateRequired
-} = require('../../orcad-distribution/template/packaged-orcad-template.cjs')
+  isWhaledTemplateRequired
+} = require('../../whaled-distribution/template/packaged-whaled-template.cjs')
 const {
-  listOrcadTemplateResourcePaths
-} = require('../../orcad-distribution/template/verify-packaged-orcad-template.cjs')
+  listWhaledTemplateResourcePaths
+} = require('../../whaled-distribution/template/verify-packaged-whaled-template.cjs')
 
-const ORCAD_TEMPLATE_MANIFEST_ARCHIVE_PATH = `resources/orcad-template/${ORCAD_TEMPLATE_MANIFEST_FILENAME}`
+const WHALED_TEMPLATE_MANIFEST_ARCHIVE_PATH = `resources/whaled-template/${WHALED_TEMPLATE_MANIFEST_FILENAME}`
 
 // Codecs compiled into nsis-resources 3.4.1's nsis7z.dll (excludes 7-Zip 23+ ARM64/RISCV).
 const NSIS_DECODABLE_7Z_CODECS = new Set([
@@ -94,9 +94,9 @@ function findUnsupportedNsis7zEntries(entries) {
   return unsupported
 }
 
-/** Computes every installer-relative `resources/...` path referenced by `orcad-template.json`. */
-function expectedOrcadTemplatePayloadPaths(manifest) {
-  return listOrcadTemplateResourcePaths(manifest).map((relPath) => `resources/${relPath}`)
+/** Computes every installer-relative `resources/...` path referenced by `whaled-template.json`. */
+function expectedWhaledTemplatePayloadPaths(manifest) {
+  return listWhaledTemplateResourcePaths(manifest).map((relPath) => `resources/${relPath}`)
 }
 
 async function resolveSevenZipBinary(sevenZaPath) {
@@ -135,12 +135,12 @@ async function verifyWindowsInstallerArchive(installerPath, options = {}) {
   }
 
   const fileByPath = new Map(fileEntries.map((entry) => [entry.path, entry]))
-  const manifestEntry = fileByPath.get(ORCAD_TEMPLATE_MANIFEST_ARCHIVE_PATH)
+  const manifestEntry = fileByPath.get(WHALED_TEMPLATE_MANIFEST_ARCHIVE_PATH)
   let checkedTemplatePaths = 0
   if (!manifestEntry) {
-    if (isOrcadTemplateRequired(env)) {
+    if (isWhaledTemplateRequired(env)) {
       throw new Error(
-        `[verify-windows-installer-archive] ${basename(installerPath)} is missing ${ORCAD_TEMPLATE_MANIFEST_ARCHIVE_PATH}`
+        `[verify-windows-installer-archive] ${basename(installerPath)} is missing ${WHALED_TEMPLATE_MANIFEST_ARCHIVE_PATH}`
       )
     }
   } else {
@@ -153,7 +153,7 @@ async function verifyWindowsInstallerArchive(installerPath, options = {}) {
       }
     )
     const manifest = JSON.parse(manifestJson)
-    const expectedPaths = expectedOrcadTemplatePayloadPaths(manifest)
+    const expectedPaths = expectedWhaledTemplatePayloadPaths(manifest)
     const missing = expectedPaths.filter((archivePath) => !fileByPath.has(archivePath))
     if (missing.length > 0) {
       const sample = missing
@@ -162,14 +162,14 @@ async function verifyWindowsInstallerArchive(installerPath, options = {}) {
         .join('\n')
       const suffix = missing.length > 10 ? `\n  ... and ${missing.length - 10} more` : ''
       throw new Error(
-        `[verify-windows-installer-archive] ${basename(installerPath)} is missing ${missing.length} file(s) listed in ${ORCAD_TEMPLATE_MANIFEST_FILENAME}:\n${sample}${suffix}`
+        `[verify-windows-installer-archive] ${basename(installerPath)} is missing ${missing.length} file(s) listed in ${WHALED_TEMPLATE_MANIFEST_FILENAME}:\n${sample}${suffix}`
       )
     }
     checkedTemplatePaths = expectedPaths.length
   }
 
   const templateNote =
-    checkedTemplatePaths > 0 ? ` and ${checkedTemplatePaths} orcad-template path(s)` : ''
+    checkedTemplatePaths > 0 ? ` and ${checkedTemplatePaths} whaled-template path(s)` : ''
   console.log(
     `[verify-windows-installer-archive] OK — verified ${fileEntries.length} NSIS payload file(s)${templateNote}`
   )
@@ -180,7 +180,7 @@ module.exports = {
   NSIS_DECODABLE_7Z_CODECS,
   buildSevenZipExtractArgs,
   buildSevenZipListArgs,
-  expectedOrcadTemplatePayloadPaths,
+  expectedWhaledTemplatePayloadPaths,
   findUnsupportedNsis7zEntries,
   parseSevenZipTechnicalListing,
   verifyWindowsInstallerArchive

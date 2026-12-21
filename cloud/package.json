@@ -1,18 +1,18 @@
 {
-  "name": "orca-cloud",
+  "name": "whale-cloud",
   "version": "0.0.0",
   "private": true,
   "scripts": {
     "build": "pnpm -r build",
     "build:process-host": "tsc -p ../src/packages/process-host/tsconfig.json --typeRoots ./node_modules/@types",
-    "dev": "pnpm --filter @orca-cloud/relay dev",
+    "dev": "pnpm --filter @whale-cloud/relay dev",
     "lint": "pnpm -r lint",
-    "test": "pnpm build:libs && pnpm -r --config.enable-pre-post-scripts=false --filter \"!@orca-cloud/relay\" test && pnpm --filter @orca-cloud/relay test",
+    "test": "pnpm build:libs && pnpm -r --config.enable-pre-post-scripts=false --filter \"!@whale-cloud/relay\" test && pnpm --filter @whale-cloud/relay test",
     "build:libs": "pnpm -r --filter \"./packages/*\" build",
     "typecheck": "pnpm -r typecheck"
   },
   "devDependencies": {
-    "@orca/process-host": "link:../src/packages/process-host",
+    "@whale/process-host": "link:../src/packages/process-host",
     "@types/node": "^24.19.5",
     "bun": "1.5.0",
     "tsrs": "7.1.0",

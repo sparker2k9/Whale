@@ -8,8 +8,8 @@ import { parseExpectedSigners } from './verify-windows-inner-signature.mjs'
 // Smart App Control refuses to load any unsigned Windows binary, so every one we ship must be signed.
 
 const WINDOWS_BINARY_EXTENSION = /\.(exe|dll|node)$/iu
-// The orcad template's Linux/macOS addons are data for SSH hosts, not Windows binaries.
-const NON_WINDOWS_ORCAD_TEMPLATE = /^resources\/orcad-template\/targets\/(?!win32-)/iu
+// The whaled template's Linux/macOS addons are data for SSH hosts, not Windows binaries.
+const NON_WINDOWS_WHALED_TEMPLATE = /^resources\/whaled-template\/targets\/(?!win32-)/iu
 
 const SCRIPT_PATH =
   'config/scripts/desktop-distribution/windows/verify-windows-payload-signatures.mjs'
@@ -34,8 +34,8 @@ const VENDOR_HINT =
 const POWERSHELL_PAYLOAD_SIGNATURE_SCRIPT = String.raw`
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
-$root = $env:ORCA_WINDOWS_SIGNATURE_ROOT
-$rows = Get-Content -LiteralPath $env:ORCA_WINDOWS_SIGNATURE_LIST -Encoding utf8 |
+$root = $env:WHALE_WINDOWS_SIGNATURE_ROOT
+$rows = Get-Content -LiteralPath $env:WHALE_WINDOWS_SIGNATURE_LIST -Encoding utf8 |
   Where-Object { $_ -ne '' } |
   ForEach-Object {
     $signature = Get-AuthenticodeSignature -LiteralPath (Join-Path $root $_)
@@ -51,7 +51,7 @@ ConvertTo-Json -InputObject @($rows) -Compress
 /** `relativePath` uses forward slashes. */
 export function isWindowsPayloadBinary(relativePath) {
   return (
-    WINDOWS_BINARY_EXTENSION.test(relativePath) && !NON_WINDOWS_ORCAD_TEMPLATE.test(relativePath)
+    WINDOWS_BINARY_EXTENSION.test(relativePath) && !NON_WINDOWS_WHALED_TEMPLATE.test(relativePath)
   )
 }
 
@@ -137,7 +137,7 @@ export function formatSignatureLine(signature) {
 
 // One PowerShell process for the whole payload, not one per file.
 export function readPayloadSignatures(root, relativePaths, spawnSyncImpl = spawnSync) {
-  const listDir = mkdtempSync(join(tmpdir(), 'orca-payload-signatures-'))
+  const listDir = mkdtempSync(join(tmpdir(), 'whale-payload-signatures-'))
   try {
     const listPath = join(listDir, 'files.txt')
     writeFileSync(listPath, relativePaths.join('\n'), 'utf8')
@@ -150,8 +150,8 @@ export function readPayloadSignatures(root, relativePaths, spawnSyncImpl = spawn
         timeout: POWERSHELL_TIMEOUT_MS,
         env: {
           ...process.env,
-          ORCA_WINDOWS_SIGNATURE_ROOT: root,
-          ORCA_WINDOWS_SIGNATURE_LIST: listPath
+          WHALE_WINDOWS_SIGNATURE_ROOT: root,
+          WHALE_WINDOWS_SIGNATURE_LIST: listPath
         }
       }
     )

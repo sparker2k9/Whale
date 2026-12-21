@@ -128,7 +128,7 @@ const ZOD_ISOLATED_CLOSURE_BUDGETS: Readonly<
   Record<
     | (typeof ZOD_LIGHT_WORKER_ENTRY_NAMES)[number]
     | (typeof ZOD_ISOLATED_WORKER_ENTRY_NAMES)[number]
-    | 'orca-profiles/profile-index-store',
+    | 'whale-profiles/profile-index-store',
     number
   >
 > = {
@@ -138,7 +138,7 @@ const ZOD_ISOLATED_CLOSURE_BUDGETS: Readonly<
   'journal-sql-worker-entry': 2850 * 1024,
   'journal-sql-reader-entry': 2600 * 1024,
   // Own node-cli-profile-startup chunk keeps unrelated CLI startup code out (~2,170 KiB closure).
-  'orca-profiles/profile-index-store': 2400 * 1024
+  'whale-profiles/profile-index-store': 2400 * 1024
 }
 
 const PACKED_WORKER_CLOSURE_BUDGETS: Readonly<Record<string, number>> = {
@@ -159,7 +159,7 @@ const PACKED_WORKER_CLOSURE_BUDGETS: Readonly<Record<string, number>> = {
  */
 export function createMainChunkBudgetGuardPlugin(): Plugin {
   return {
-    name: 'orca-main-chunk-budget-guard',
+    name: 'whale-main-chunk-budget-guard',
     buildStart(options: NormalizedInputOptions) {
       assertGuardedEntryNamesAreInputs(options.input)
     },

@@ -11,13 +11,15 @@ import { build } from 'esbuild'
 const ROOT = process.cwd()
 
 function defaultReleaseTag() {
-  if (process.env.ORCA_COMPAT_OLD_RELEASE) {
-    return `v${process.env.ORCA_COMPAT_OLD_RELEASE}`
+  if (process.env.WHALE_COMPAT_OLD_RELEASE) {
+    return `v${process.env.WHALE_COMPAT_OLD_RELEASE}`
   }
   const workflow = readFileSync(resolve(ROOT, '.github/workflows/pr.yml'), 'utf8')
-  const match = workflow.match(/^\s*ORCA_COMPAT_OLD_RELEASE:\s*['"]?([^'"\s]+)['"]?/m)
+  const match = workflow.match(/^\s*WHALE_COMPAT_OLD_RELEASE:\s*['"]?([^'"\s]+)['"]?/m)
   if (!match) {
-    throw new Error('Pass a release tag or set ORCA_COMPAT_OLD_RELEASE in .github/workflows/pr.yml')
+    throw new Error(
+      'Pass a release tag or set WHALE_COMPAT_OLD_RELEASE in .github/workflows/pr.yml'
+    )
   }
   return `v${match[1]}`
 }
@@ -83,7 +85,7 @@ if (failures.length > 0) {
 }
 `
 
-const dir = mkdtempSync(join(tmpdir(), 'orca-wire-release-'))
+const dir = mkdtempSync(join(tmpdir(), 'whale-wire-release-'))
 try {
   const archive = execFileSync('git', ['archive', '--format=tar', RELEASE, 'src/shared'], {
     maxBuffer: 1 << 30

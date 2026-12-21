@@ -17,7 +17,7 @@ import {
 import { markdownText } from './main-push-report.mjs'
 import { attributeFiles, compactAttribution, MAX_COMPACT_CHARS } from './push-attribution.mjs'
 
-const scratch = mkdtempSync(join(tmpdir(), 'orca-main-push-report-'))
+const scratch = mkdtempSync(join(tmpdir(), 'whale-main-push-report-'))
 const fixture = createGitFixture()
 afterAll(() => {
   rmSync(scratch, { recursive: true, force: true })

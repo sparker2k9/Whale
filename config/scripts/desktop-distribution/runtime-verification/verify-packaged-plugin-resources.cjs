@@ -47,7 +47,7 @@ function hashPackagedPluginTree(root) {
     }
   }
   visit(root)
-  const hash = createHash('sha256').update('orca-plugin-tree-v1\0')
+  const hash = createHash('sha256').update('whale-plugin-tree-v1\0')
   for (const file of files) {
     const relativePath = relative(root, file.path).replaceAll('\\', '/')
     hashLength(hash, Buffer.byteLength(relativePath, 'utf8'))
@@ -74,7 +74,7 @@ function verifyPackagedPluginResources(resourcesDir) {
     throw new Error(`[verify-packaged-plugin-resources] missing launch directory at ${launchRoot}`)
   }
   const index = readJsonFile(join(launchRoot, 'bundled-plugins.json'), 'bundled plugin index')
-  readJsonFile(join(launchRoot, 'orca-marketplace.json'), 'marketplace index')
+  readJsonFile(join(launchRoot, 'whale-marketplace.json'), 'marketplace index')
   // An empty index is valid: a release may ship no bundled plugins.
   if (index?.version !== 1 || !Array.isArray(index.plugins)) {
     throw new Error('[verify-packaged-plugin-resources] bundled plugin index is invalid')
@@ -93,7 +93,7 @@ function verifyPackagedPluginResources(resourcesDir) {
     if (!fromRoot || fromRoot === '..' || fromRoot.startsWith(`..${sep}`) || isAbsolute(fromRoot)) {
       throw new Error('[verify-packaged-plugin-resources] bundled plugin path escapes launch root')
     }
-    const manifest = readJsonFile(join(pluginRoot, 'orca-plugin.json'), 'plugin manifest')
+    const manifest = readJsonFile(join(pluginRoot, 'whale-plugin.json'), 'plugin manifest')
     if (`${manifest.publisher}.${manifest.id}` !== entry.pluginKey) {
       throw new Error(
         `[verify-packaged-plugin-resources] manifest identity does not match ${entry.pluginKey}`
@@ -110,7 +110,7 @@ function verifyPackagedPluginResources(resourcesDir) {
   )
 }
 
-/** Every author typing in the checkout must ship, or `orca plugin types` fails with ENOENT. */
+/** Every author typing in the checkout must ship, or `whale plugin types` fails with ENOENT. */
 function verifyPackagedPluginTypings(resourcesDir) {
   for (const dir of ['declarative', 'types']) {
     for (const name of readdirSync(join(sourcePluginsDir, dir))) {

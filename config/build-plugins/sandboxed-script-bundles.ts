@@ -8,7 +8,7 @@ import {
 
 type BundledScript = { code: string; moduleIds: string[] }
 
-const SANDBOXED_MINIFY: 'oxc' | false = process.env.ORCA_UNMINIFIED_MAIN === '1' ? false : 'oxc'
+const SANDBOXED_MINIFY: 'oxc' | false = process.env.WHALE_UNMINIFIED_MAIN === '1' ? false : 'oxc'
 
 // Keep ASCII escapes so V8 stores preload scripts as one-byte strings in every renderer.
 export const ONE_BYTE_UNMINIFIED_OUTPUT = {
@@ -64,7 +64,7 @@ async function bundleScript(
       lib: {
         entry: resolve(entry),
         formats: [format],
-        name: 'orcaBrowserExtensionScript',
+        name: 'whaleBrowserExtensionScript',
         fileName: () => fileName
       },
       rollupOptions: { external: ['electron'], output: ONE_BYTE_UNMINIFIED_OUTPUT }
@@ -97,7 +97,7 @@ export function bundleBrowserExtensionContentScript(): Promise<BundledScript> {
 /** Independent builds prevent sandboxed scripts from acquiring shared main-process chunks. */
 export function createSandboxedScriptBundlesPlugin(): Plugin {
   return {
-    name: 'orca-sandboxed-script-bundles',
+    name: 'whale-sandboxed-script-bundles',
     async buildStart() {
       const scripts = [WORKER_SHIM, CONTENT_SCRIPT, ...GUEST_PRELOADS]
       const results = await Promise.all(

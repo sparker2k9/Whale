@@ -13,7 +13,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 export function createKatexWoff2OnlyPlugin(): Plugin {
   let removedFiles = new Set<string>()
   return {
-    name: 'orca-katex-woff2-only',
+    name: 'whale-katex-woff2-only',
     enforce: 'post',
     generateBundle(_options, bundle) {
       removedFiles = new Set<string>()

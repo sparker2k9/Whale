@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Guard that verifies shipped production JS (out/main, out/preload, out/renderer, and the orcad
+// Guard that verifies shipped production JS (out/main, out/preload, out/renderer, and the whaled
 // server bundle) contains none of the test-only seam symbols from production-test-seam-symbols.mjs.
 
 import { execFileSync } from 'node:child_process'
@@ -131,12 +131,12 @@ function runNodeScript(root, scriptRelativePath, env = process.env) {
   })
 }
 
-function verifyAllTargets(root, orcadPath) {
+function verifyAllTargets(root, whaledPath) {
   const targets = [
     { path: join(root, 'out', 'main'), label: 'out/main' },
     { path: join(root, 'out', 'preload'), label: 'out/preload', checkPreloadFold: true },
     { path: join(root, 'out', 'renderer'), label: 'out/renderer' },
-    { path: orcadPath, label: 'orcad server bundle' }
+    { path: whaledPath, label: 'whaled server bundle' }
   ]
   const failures = []
   for (const target of targets) {
@@ -156,7 +156,7 @@ function verifyAllTargets(root, orcadPath) {
 
 async function buildAndVerifyAll(root) {
   const cleanEnv = { ...process.env }
-  delete cleanEnv.ORCA_E2E_BUILD
+  delete cleanEnv.WHALE_E2E_BUILD
   delete cleanEnv.VITE_EXPOSE_STORE
 
   runNodeScript(
@@ -170,11 +170,11 @@ async function buildAndVerifyAll(root) {
     cleanEnv
   )
 
-  const tempOrcadDir = mkdtempSync(join(tmpdir(), 'orca-prod-seams-orcad-'))
+  const tempWhaledDir = mkdtempSync(join(tmpdir(), 'whale-prod-seams-whaled-'))
   try {
-    const orcadOutfile = join(tempOrcadDir, 'orcad.js')
-    const orcadBuildModule = pathToFileURL(
-      join(root, 'config/scripts/orcad-distribution/server-bundle/orcad-entry-build.mjs')
+    const whaledOutfile = join(tempWhaledDir, 'whaled.js')
+    const whaledBuildModule = pathToFileURL(
+      join(root, 'config/scripts/whaled-distribution/server-bundle/whaled-entry-build.mjs')
     ).href
     execFileSync(
       process.execPath,
@@ -182,13 +182,13 @@ async function buildAndVerifyAll(root) {
         '--disable-warning=MODULE_TYPELESS_PACKAGE_JSON',
         '--input-type=module',
         '-e',
-        `const { buildOrcadEntry } = await import(${JSON.stringify(orcadBuildModule)}); await buildOrcadEntry(${JSON.stringify(orcadOutfile)});`
+        `const { buildWhaledEntry } = await import(${JSON.stringify(whaledBuildModule)}); await buildWhaledEntry(${JSON.stringify(whaledOutfile)});`
       ],
       { cwd: root, stdio: 'inherit', env: cleanEnv }
     )
-    verifyAllTargets(root, orcadOutfile)
+    verifyAllTargets(root, whaledOutfile)
   } finally {
-    rmSync(tempOrcadDir, { recursive: true, force: true })
+    rmSync(tempWhaledDir, { recursive: true, force: true })
   }
 }
 
@@ -204,8 +204,8 @@ async function main() {
     await buildAndVerifyAll(root)
     return
   }
-  const orcadPath = argumentValue(argv, '--orcad') ?? join(root, 'out', 'orcad', 'orcad.js')
-  verifyAllTargets(root, resolve(root, orcadPath))
+  const whaledPath = argumentValue(argv, '--whaled') ?? join(root, 'out', 'whaled', 'whaled.js')
+  verifyAllTargets(root, resolve(root, whaledPath))
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {

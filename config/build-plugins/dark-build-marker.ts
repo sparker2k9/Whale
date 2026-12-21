@@ -8,7 +8,7 @@ const darkBuildSwitches: {
 /** Marks a dark switched-on build so packaging refuses it. */
 export function createDarkBuildMarkerPlugin(): Plugin {
   return {
-    name: 'orca-dark-build-marker',
+    name: 'whale-dark-build-marker',
     generateBundle() {
       for (const marker of darkBuildSwitches.darkBuildMarkers()) {
         this.emitFile({ type: 'asset', fileName: marker.fileName, source: marker.text })
