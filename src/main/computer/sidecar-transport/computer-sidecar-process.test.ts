@@ -6,12 +6,12 @@ const { forkProcess, spawnProcess } = vi.hoisted(() => ({
   spawnProcess: vi.fn()
 }))
 
-vi.mock('@orca/process-host', () => ({ spawnProcess }))
-vi.mock('@orca/process-host/fork-process', () => ({ forkProcess }))
+vi.mock('@whale/process-host', () => ({ spawnProcess }))
+vi.mock('@whale/process-host/fork-process', () => ({ forkProcess }))
 vi.mock('node:fs/promises', () => ({ access: vi.fn(async () => undefined) }))
 vi.mock('../../../shared/runtime/desktop-bun-aot-runtime', () => ({
   desktopAppResourcesPathEnv: () => ({}),
-  resolveDesktopBunAotRuntimePath: () => '/runtime/orca-runtime'
+  resolveDesktopBunAotRuntimePath: () => '/runtime/whale-runtime'
 }))
 vi.mock('../../../shared/runtime/bun-compiled-executable', () => ({
   isBunAotExecutable: () => false,
@@ -75,7 +75,7 @@ describe('ComputerSidecarProcess runtime selection', () => {
 
     expect(forkProcess).not.toHaveBeenCalled()
     expect(spawnProcess).toHaveBeenCalledWith(
-      expect.objectContaining({ program: '/runtime/orca-runtime' })
+      expect.objectContaining({ program: '/runtime/whale-runtime' })
     )
   })
 })

@@ -16,7 +16,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createInterface } from 'node:readline'
 import { zstdCompressSync } from 'node:zlib'
-import { spawnProcess } from '@orca/process-host'
+import { spawnProcess } from '@whale/process-host'
 import { afterEach, describe, expect, it } from 'vitest'
 import { shareCodexAccountHistory, unshareCodexAccountHistory } from './codex-account-history-links'
 
@@ -53,7 +53,7 @@ async function holdThreadLock(lock: string): Promise<() => Promise<void>> {
 }
 
 const roots: string[] = []
-// Without a platform, the home is one Orca manages on this host, as share runs it in the app.
+// Without a platform, the home is one Whale manages on this host, as share runs it in the app.
 function fixture(platform?: NodeJS.Platform) {
   const root = realpathSync(mkdtempSync(join(tmpdir(), 'codex-account-history-')))
   roots.push(root)
@@ -62,7 +62,7 @@ function fixture(platform?: NodeJS.Platform) {
   mkdirSync(join(store, 'sessions', DAY), { recursive: true })
   mkdirSync(join(account, 'sessions', DAY), { recursive: true })
   if (!platform && process.platform === 'win32') {
-    writeFileSync(join(account, '.orca-managed-home'), 'account-1\n')
+    writeFileSync(join(account, '.whale-managed-home'), 'account-1\n')
   }
   const pending = join(root, 'index-pending')
   const warnings: unknown[] = []
@@ -111,12 +111,12 @@ describe('shareCodexAccountHistory', () => {
     expect(existsSync(join(f.account, 'memories_v2'))).toBe(false)
     expect(readFileSync(join(f.store, 'sessions', DAY, ROLLOUT), 'utf8')).toBe('store version\n')
     expect(readFileSync(join(f.store, 'sessions', DAY, OTHER), 'utf8')).toBe('account only\n')
-    expect(readFileSync(join(f.account, 'sessions.orca-profile-merge', DAY, ROLLOUT), 'utf8')).toBe(
-      'account version\n'
-    )
+    expect(
+      readFileSync(join(f.account, 'sessions.whale-profile-merge', DAY, ROLLOUT), 'utf8')
+    ).toBe('account version\n')
     expect(readdirSync(f.pending)).toEqual([OTHER])
     expect(readFileSync(join(f.account, 'config.toml'), 'utf8')).toBe(
-      `sqlite_home = ${JSON.stringify(f.store)} # orca: Codex history shared across accounts\n`
+      `sqlite_home = ${JSON.stringify(f.store)} # whale: Codex history shared across accounts\n`
     )
     expect(lstatSync(join(f.account, 'auth.json')).isFile()).toBe(true)
     expect(lstatSync(join(f.account, 'log')).isSymbolicLink()).toBe(false)
@@ -157,11 +157,11 @@ describe('shareCodexAccountHistory', () => {
     expect(existsSync(join(f.account, 'memories_extensions'))).toBe(false)
     expect(lstatSync(join(f.account, 'memories_v3')).isSymbolicLink()).toBe(true)
     expect(realpathSync(join(f.account, 'memories_v3'))).toBe(outside)
-    expect(existsSync(join(f.account, '.orca-memories-migration'))).toBe(false)
+    expect(existsSync(join(f.account, '.whale-memories-migration'))).toBe(false)
     expect(f.warnings).toEqual([])
   })
 
-  it('recovers unique notes from legacy memories.orca-profile-merge folders without clobbering', async () => {
+  it('recovers unique notes from legacy memories.whale-profile-merge folders without clobbering', async () => {
     const f = fixture()
     mkdirSync(join(f.store, 'memories', 'rollout_summaries'), { recursive: true })
     writeFileSync(join(f.store, 'memories', 'MEMORY.md'), 'store index\n')
@@ -169,17 +169,17 @@ describe('shareCodexAccountHistory', () => {
 
     // Case 1: old build linked memories and left an undrained merge folder (unique + conflicting files).
     symlinkSync(join(f.store, 'memories'), join(f.account, 'memories'), 'junction')
-    mkdirSync(join(f.account, 'memories.orca-profile-merge', 'rollout_summaries'), {
+    mkdirSync(join(f.account, 'memories.whale-profile-merge', 'rollout_summaries'), {
       recursive: true
     })
-    writeFileSync(join(f.account, 'memories.orca-profile-merge', 'MEMORY.md'), 'older local\n')
+    writeFileSync(join(f.account, 'memories.whale-profile-merge', 'MEMORY.md'), 'older local\n')
     writeFileSync(
-      join(f.account, 'memories.orca-profile-merge', 'rollout_summaries', 'unique.md'),
+      join(f.account, 'memories.whale-profile-merge', 'rollout_summaries', 'unique.md'),
       'account unique\n'
     )
     // Case 2: old build crashed after renaming memories_v2 to pending before creating a link.
-    mkdirSync(join(f.account, 'memories_v2.orca-profile-merge'), { recursive: true })
-    writeFileSync(join(f.account, 'memories_v2.orca-profile-merge', 'MEMORY.md'), 'v2 pending\n')
+    mkdirSync(join(f.account, 'memories_v2.whale-profile-merge'), { recursive: true })
+    writeFileSync(join(f.account, 'memories_v2.whale-profile-merge', 'MEMORY.md'), 'v2 pending\n')
 
     expect(await f.share()).toBe('shared')
 
@@ -189,24 +189,24 @@ describe('shareCodexAccountHistory', () => {
       readFileSync(join(f.account, 'memories', 'rollout_summaries', 'unique.md'), 'utf8')
     ).toBe('account unique\n')
     // Conflicting pre-share file stays safely in the merge folder; unique file moved out.
-    expect(readFileSync(join(f.account, 'memories.orca-profile-merge', 'MEMORY.md'), 'utf8')).toBe(
+    expect(readFileSync(join(f.account, 'memories.whale-profile-merge', 'MEMORY.md'), 'utf8')).toBe(
       'older local\n'
     )
     expect(
-      existsSync(join(f.account, 'memories.orca-profile-merge', 'rollout_summaries', 'unique.md'))
+      existsSync(join(f.account, 'memories.whale-profile-merge', 'rollout_summaries', 'unique.md'))
     ).toBe(false)
     expect(readFileSync(join(f.account, 'memories_v2', 'MEMORY.md'), 'utf8')).toBe('v2 pending\n')
-    expect(existsSync(join(f.account, 'memories_v2.orca-profile-merge'))).toBe(false)
+    expect(existsSync(join(f.account, 'memories_v2.whale-profile-merge'))).toBe(false)
     expect(f.warnings).toEqual([])
 
     // Case 3: blocked target (file at memories_v3) keeps user file untouched and reports incomplete.
     writeFileSync(join(f.account, 'memories_v3'), 'user file\n')
-    mkdirSync(join(f.account, 'memories_v3.orca-profile-merge'), { recursive: true })
-    writeFileSync(join(f.account, 'memories_v3.orca-profile-merge', 'MEMORY.md'), 'pending v3\n')
+    mkdirSync(join(f.account, 'memories_v3.whale-profile-merge'), { recursive: true })
+    writeFileSync(join(f.account, 'memories_v3.whale-profile-merge', 'MEMORY.md'), 'pending v3\n')
     expect(await f.share()).toBe('incomplete')
     expect(readFileSync(join(f.account, 'memories_v3'), 'utf8')).toBe('user file\n')
     expect(
-      readFileSync(join(f.account, 'memories_v3.orca-profile-merge', 'MEMORY.md'), 'utf8')
+      readFileSync(join(f.account, 'memories_v3.whale-profile-merge', 'MEMORY.md'), 'utf8')
     ).toBe('pending v3\n')
     expect(f.warnings.length).toBeGreaterThan(0)
   })
@@ -219,42 +219,42 @@ describe('shareCodexAccountHistory', () => {
 
     // Blocked staging path fails without dropping the link and keeps the pass incomplete.
     symlinkSync(join(f.store, 'memories'), join(f.account, 'memories'), 'junction')
-    writeFileSync(join(f.account, '.orca-memories-migration'), 'blocked')
+    writeFileSync(join(f.account, '.whale-memories-migration'), 'blocked')
     expect(await f.share()).toBe('incomplete')
     expect(lstatSync(join(f.account, 'memories')).isSymbolicLink()).toBe(true)
     expect(f.warnings.length).toBeGreaterThan(0)
 
     // Unblocked retry with an abandoned .tmp stage cleans up and completes migration.
-    rmSync(join(f.account, '.orca-memories-migration'))
-    mkdirSync(join(f.account, '.orca-memories-migration', 'memories.tmp'), { recursive: true })
-    writeFileSync(join(f.account, '.orca-memories-migration', 'memories.tmp', 'partial.md'), 'old')
+    rmSync(join(f.account, '.whale-memories-migration'))
+    mkdirSync(join(f.account, '.whale-memories-migration', 'memories.tmp'), { recursive: true })
+    writeFileSync(join(f.account, '.whale-memories-migration', 'memories.tmp', 'partial.md'), 'old')
     f.warnings.length = 0
     expect(await f.share()).toBe('shared')
     expect(lstatSync(join(f.account, 'memories')).isSymbolicLink()).toBe(false)
     expect(readFileSync(join(f.account, 'memories', 'MEMORY.md'), 'utf8')).toBe('fresh store\n')
     expect(existsSync(join(f.account, 'memories', 'partial.md'))).toBe(false)
-    expect(existsSync(join(f.account, '.orca-memories-migration'))).toBe(false)
+    expect(existsSync(join(f.account, '.whale-memories-migration'))).toBe(false)
 
     // Interrupted swap (.ready exists, link already removed): finishes moving into place.
     rmSync(join(f.account, 'memories'), { recursive: true })
-    mkdirSync(join(f.account, '.orca-memories-migration', 'memories.ready'), { recursive: true })
+    mkdirSync(join(f.account, '.whale-memories-migration', 'memories.ready'), { recursive: true })
     writeFileSync(
-      join(f.account, '.orca-memories-migration', 'memories.ready', 'MEMORY.md'),
+      join(f.account, '.whale-memories-migration', 'memories.ready', 'MEMORY.md'),
       'staged copy\n'
     )
     expect(await f.share()).toBe('shared')
     expect(readFileSync(join(f.account, 'memories', 'MEMORY.md'), 'utf8')).toBe('staged copy\n')
-    expect(existsSync(join(f.account, '.orca-memories-migration'))).toBe(false)
+    expect(existsSync(join(f.account, '.whale-memories-migration'))).toBe(false)
 
     // Mid-swap race (.ready exists alongside a newly created real folder): merges missing files only.
     writeFileSync(join(f.account, 'memories', 'MEMORY.md'), 'newer local\n')
-    mkdirSync(join(f.account, '.orca-memories-migration', 'memories.ready'), { recursive: true })
+    mkdirSync(join(f.account, '.whale-memories-migration', 'memories.ready'), { recursive: true })
     writeFileSync(
-      join(f.account, '.orca-memories-migration', 'memories.ready', 'MEMORY.md'),
+      join(f.account, '.whale-memories-migration', 'memories.ready', 'MEMORY.md'),
       'older staged\n'
     )
     writeFileSync(
-      join(f.account, '.orca-memories-migration', 'memories.ready', 'summary.md'),
+      join(f.account, '.whale-memories-migration', 'memories.ready', 'summary.md'),
       'restored summary\n'
     )
     expect(await f.share()).toBe('shared')
@@ -262,7 +262,7 @@ describe('shareCodexAccountHistory', () => {
     expect(readFileSync(join(f.account, 'memories', 'summary.md'), 'utf8')).toBe(
       'restored summary\n'
     )
-    expect(existsSync(join(f.account, '.orca-memories-migration'))).toBe(false)
+    expect(existsSync(join(f.account, '.whale-memories-migration'))).toBe(false)
   })
 
   it('drops a hard-linked duplicate name but still owes the store its index row', async () => {
@@ -273,7 +273,7 @@ describe('shareCodexAccountHistory', () => {
     await f.share()
 
     expect(readFileSync(join(f.store, 'sessions', DAY, ROLLOUT), 'utf8')).toBe('same file\n')
-    expect(existsSync(join(f.account, 'sessions.orca-profile-merge'))).toBe(false)
+    expect(existsSync(join(f.account, 'sessions.whale-profile-merge'))).toBe(false)
     expect(readdirSync(f.pending)).toEqual([ROLLOUT])
     expect(f.warnings).toEqual([])
   })
@@ -291,9 +291,9 @@ describe('shareCodexAccountHistory', () => {
 
     expect(realpathSync(join(f.account, 'sessions'))).toBe(join(f.store, 'sessions'))
     expect(readFileSync(join(f.store, 'sessions', DAY, OTHER), 'utf8')).toBe('private while off\n')
-    expect(readFileSync(join(f.account, 'sessions.orca-profile-merge', DAY, ROLLOUT), 'utf8')).toBe(
-      'account version\n'
-    )
+    expect(
+      readFileSync(join(f.account, 'sessions.whale-profile-merge', DAY, ROLLOUT), 'utf8')
+    ).toBe('account version\n')
   })
 
   it('keeps one form of a rollout in the store and sets the other aside', async () => {
@@ -323,10 +323,12 @@ describe('shareCodexAccountHistory', () => {
 
     expect(readdirSync(storeDay).sort()).toEqual([`${ROLLOUT}.zst`, OTHER, `${OTHER}.zst`])
     expect(readdirSync(join(f.store, 'sessions', '2026', '11', '15'))).toEqual([`${ROLLOUT}.zst`])
-    const setAside = join(f.account, '.orca-set-aside-rollouts', 'sessions', '2026', '11')
+    const setAside = join(f.account, '.whale-set-aside-rollouts', 'sessions', '2026', '11')
     expect(readdirSync(join(setAside, '14'))).toEqual([ROLLOUT])
     expect(readdirSync(join(setAside, '15'))).toEqual([ROLLOUT])
-    const manifest = JSON.parse(readFileSync(join(f.account, '.orca-history-cleanup.json'), 'utf8'))
+    const manifest = JSON.parse(
+      readFileSync(join(f.account, '.whale-history-cleanup.json'), 'utf8')
+    )
     expect(manifest).toMatchObject({
       version: 1,
       sharedPasses: 1,
@@ -336,13 +338,13 @@ describe('shareCodexAccountHistory', () => {
 
   it('renames the ownership marker before a Windows home gets junctions', async () => {
     const f = fixture('win32')
-    writeFileSync(join(f.account, '.orca-managed-home'), 'account-1\n')
+    writeFileSync(join(f.account, '.whale-managed-home'), 'account-1\n')
     writeFileSync(join(f.account, 'history.jsonl'), '{"id":"legacy"}\n')
 
     expect(await f.share()).toBe('shared')
 
-    expect(existsSync(join(f.account, '.orca-managed-home'))).toBe(false)
-    expect(readFileSync(join(f.account, '.orca-managed-home-linked'), 'utf8')).toBe('account-1\n')
+    expect(existsSync(join(f.account, '.whale-managed-home'))).toBe(false)
+    expect(readFileSync(join(f.account, '.whale-managed-home-linked'), 'utf8')).toBe('account-1\n')
     expect(readFileSync(join(f.account, 'history.jsonl'), 'utf8')).toBe('{"id":"legacy"}\n')
   })
 
@@ -389,7 +391,7 @@ describe('shareCodexAccountHistory', () => {
 
   it('keeps history apart while a thread lock the merge kept beside the store copy is held', async () => {
     const f = fixture()
-    const kept = join(f.account, 'thread-writer-locks.orca-profile-merge')
+    const kept = join(f.account, 'thread-writer-locks.whale-profile-merge')
     const lock = join(kept, '0199a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5c.lock')
     mkdirSync(join(f.store, 'thread-writer-locks'))
     symlinkSync(
@@ -427,9 +429,9 @@ describe('unshareCodexAccountHistory', () => {
     expect(readFileSync(join(f.account, 'config.toml'), 'utf8')).toBe('')
     expect(readFileSync(join(f.store, 'sessions', DAY, OTHER), 'utf8')).toBe('shared earlier\n')
     expect(existsSync(join(f.account, 'state_5.sqlite'))).toBe(false)
-    const [held] = readdirSync(join(f.account, '.orca-pre-share-db'))
+    const [held] = readdirSync(join(f.account, '.whale-pre-share-db'))
     expect(
-      readFileSync(join(f.account, '.orca-pre-share-db', held, 'state_5.sqlite'), 'utf8')
+      readFileSync(join(f.account, '.whale-pre-share-db', held, 'state_5.sqlite'), 'utf8')
     ).toBe('pre-share index')
   })
 
@@ -454,17 +456,17 @@ describe('unshareCodexAccountHistory', () => {
     writeFileSync(join(f.store, 'memories', 'MEMORY.md'), 'shared notes\n')
     await f.share()
     symlinkSync(join(f.store, 'memories'), join(f.account, 'memories'), 'junction')
-    writeFileSync(join(f.account, '.orca-memories-migration'), 'blocked')
+    writeFileSync(join(f.account, '.whale-memories-migration'), 'blocked')
 
-    // Failed memories migration keeps unshare retryable without leaving .orca-unshare-pending behind.
+    // Failed memories migration keeps unshare retryable without leaving .whale-unshare-pending behind.
     expect(await f.unshare()).toBe(false)
-    expect(existsSync(join(f.account, '.orca-unshare-pending'))).toBe(false)
+    expect(existsSync(join(f.account, '.whale-unshare-pending'))).toBe(false)
     expect(lstatSync(join(f.account, 'sessions')).isSymbolicLink()).toBe(false)
     expect(lstatSync(join(f.account, 'memories')).isSymbolicLink()).toBe(true)
 
     // A private DB created after unsharing survives the retry that finishes migrating memories.
     writeFileSync(join(f.account, 'state_5.sqlite'), 'new private db')
-    rmSync(join(f.account, '.orca-memories-migration'))
+    rmSync(join(f.account, '.whale-memories-migration'))
     f.warnings.length = 0
     expect(await f.unshare()).toBe(true)
 

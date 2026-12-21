@@ -88,7 +88,7 @@ function writeStateDb(
 
 describe('Codex session index heal filtering and batching', () => {
   it('queries >500 thread ids across SQLite chunks and skips already-indexed and internal rollouts while keeping exec/subagent parity', async () => {
-    const root = makeTempDir('orca-heal-filter-')
+    const root = makeTempDir('whale-heal-filter-')
     const codexHome = join(root, 'codex')
     const sessionsRoot = join(codexHome, 'sessions')
     const stateDir = join(root, 'state')
@@ -188,7 +188,7 @@ describe('Codex session index heal filtering and batching', () => {
   })
 
   it('skips the heal without certifying the marker when Codex backfill_state is incomplete', async () => {
-    const root = makeTempDir('orca-heal-incomplete-')
+    const root = makeTempDir('whale-heal-incomplete-')
     const codexHome = join(root, 'codex')
     const sessionsRoot = join(codexHome, 'sessions')
     const stateDir = join(root, 'state')
@@ -231,7 +231,7 @@ describe('Codex session index heal filtering and batching', () => {
   })
 
   it('falls back to healing candidates when the foreign SQLite reader worker dies mid-read', async () => {
-    const root = makeTempDir('orca-heal-worker-crash-')
+    const root = makeTempDir('whale-heal-worker-crash-')
     const codexHome = join(root, 'codex')
     const sessionsRoot = join(codexHome, 'sessions')
     const stateDir = join(root, 'state')
@@ -283,7 +283,7 @@ describe('Codex session index heal filtering and batching', () => {
   })
 
   it('reuses the filter in account history heal and clears markers for already-indexed and internal rollouts without spawning', async () => {
-    const root = makeTempDir('orca-account-heal-')
+    const root = makeTempDir('whale-account-heal-')
     const storeHome = join(root, 'store')
     const idIndexed = makeThreadId(10)
     const idInternal = makeThreadId(11)
@@ -349,7 +349,7 @@ describe('Codex session index heal filtering and batching', () => {
   })
 
   it('persists skipped outcomes so a later audit append only queries the new thread id', async () => {
-    const root = makeTempDir('orca-heal-skip-persist-')
+    const root = makeTempDir('whale-heal-skip-persist-')
     const codexHome = join(root, 'codex')
     const sessionsRoot = join(codexHome, 'sessions')
     const stateDir = join(root, 'state')
@@ -420,7 +420,7 @@ describe('Codex session index heal filtering and batching', () => {
   })
 
   it('caps 250-read batch session timeout at 115s and bounds individual thread/read calls', async () => {
-    const root = makeTempDir('orca-heal-timeout-')
+    const root = makeTempDir('whale-heal-timeout-')
     const codexHome = join(root, 'codex')
     const sessionsRoot = join(codexHome, 'sessions')
     const stateDir = join(root, 'state')
@@ -473,7 +473,7 @@ describe('Codex session index heal filtering and batching', () => {
   })
 
   it('falls back to unreadable when multiple state_*.sqlite versions coexist after a downgrade', () => {
-    const root = makeTempDir('orca-heal-downgrade-')
+    const root = makeTempDir('whale-heal-downgrade-')
     const codexHome = join(root, 'codex')
     writeStateDb(codexHome, 'complete', [makeThreadId(1)])
     const olderDb = new SyncDatabase(join(codexHome, 'state_4.sqlite'))

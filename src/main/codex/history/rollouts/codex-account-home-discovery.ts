@@ -1,7 +1,7 @@
 import { lstatSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import {
-  getOrcaUserDataPath,
+  getWhaleUserDataPath,
   getSystemCodexHomePath
 } from '../../configuration/homes/codex-home-paths'
 import { assertOwnedHostCodexManagedHomePath } from '../../../codex-accounts/managed-homes/host-codex-managed-home-ownership'
@@ -21,7 +21,7 @@ export function ownedCodexRolloutRoots(home: string): string[] {
 
 // Enumerate disk to include retired accounts without a settings store; WSL scans its own homes.
 export function getCodexAccountHomeRolloutRoots(): string[] {
-  const accountsRoot = join(getOrcaUserDataPath(), 'codex-accounts')
+  const accountsRoot = join(getWhaleUserDataPath(), 'codex-accounts')
   try {
     return readdirSync(accountsRoot, { withFileTypes: true })
       .filter((entry) => entry.isDirectory())

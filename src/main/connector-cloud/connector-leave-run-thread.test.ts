@@ -33,7 +33,7 @@ const RUN: ConnectorConversation = { source: 'slack', externalId: 'trigger:run-h
 const TURN_ID = 1_800_000_000_300
 
 beforeEach(() => {
-  testState.dir = mkdtempSync(join(tmpdir(), 'orca-leave-run-thread-'))
+  testState.dir = mkdtempSync(join(tmpdir(), 'whale-leave-run-thread-'))
 })
 
 afterEach(async () => {
@@ -41,7 +41,7 @@ afterEach(async () => {
   rmSync(testState.dir, { recursive: true, force: true })
 })
 
-/** bot1's chat linked to the run's conversation, as a run adopts it (`keepsThread`: by this Orca). */
+/** bot1's chat linked to the run's conversation, as a run adopts it (`keepsThread`: by this Whale). */
 async function runChat(keepsThread: boolean) {
   const store = createStore()
   const group = store.createProjectGroup({

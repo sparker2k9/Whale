@@ -1,8 +1,8 @@
 // "Connect in one trip" for Linear and GitHub: listen on 127.0.0.1, let the cloud send the browser
 // through sign-in (and install), then redeem the one-time result it hands back to this computer.
 import { randomBytes } from 'node:crypto'
-import { serveLoopbackCallback } from '../orca-profiles/cloud-auth/loopback-callback'
-import { orcaCallbackSuccessPage } from '../orca-profiles/cloud-auth/profile-cloud-callback-page'
+import { serveLoopbackCallback } from '../whale-profiles/cloud-auth/loopback-callback'
+import { whaleCallbackSuccessPage } from '../whale-profiles/cloud-auth/profile-cloud-callback-page'
 import type { BotSlackResult } from '../../shared/connector-bot-slack-contract'
 import {
   CONNECT_ACCOUNT_CHANGED,
@@ -61,7 +61,7 @@ const running = new Map<ConnectorConnectSource, AbortController>()
 // such a trip redeems.
 const fallbacks = new Map<ConnectorConnectSource, { until: number; loginKey: LoginKey | null }>()
 
-/** Stops a trip still waiting on the browser; its listener closes and its "Open Orca" link is refused. */
+/** Stops a trip still waiting on the browser; its listener closes and its "Open Whale" link is refused. */
 export function cancelConnectorConnect(source: ConnectorConnectSource): void {
   running.get(source)?.abort()
   fallbacks.delete(source)
@@ -98,7 +98,7 @@ async function keptLogin(
   return { ok: true, value: linked }
 }
 
-/** Redeems an "Open Orca" deep link or client-loopback result for an active client-return trip. */
+/** Redeems an "Open Whale" deep link or client-loopback result for an active client-return trip. */
 export async function redeemConnectorFallback(
   source: ConnectorConnectSource,
   client: Pick<ConnectClient, 'redeemConnect'>,
@@ -129,7 +129,7 @@ function errorCode(error: unknown): string {
 
 /**
  * One trip: resolves with the linked account, or with null when no port could be opened and the trip
- * ends at "Open Orca" instead (that link is redeemed by `redeemConnect`). A newer trip cancels this one.
+ * ends at "Open Whale" instead (that link is redeemed by `redeemConnect`). A newer trip cancels this one.
  */
 export async function connectConnector(
   source: ConnectorConnectSource,
@@ -183,7 +183,7 @@ export async function connectConnector(
   }
 
   if (options.returnTo === 'client') {
-    // The calling device runs the browser and returns the result via its own loopback or "Open Orca".
+    // The calling device runs the browser and returns the result via its own loopback or "Open Whale".
     try {
       await start(options.clientLoopback ?? null, true)
       return { ok: true, value: null }
@@ -202,7 +202,7 @@ export async function connectConnector(
       path: CONNECTOR_CONNECT_LOOPBACK_PATH,
       timeoutMs: CONNECT_TIMEOUT_MS,
       signal: controller.signal,
-      successPage: orcaCallbackSuccessPage(
+      successPage: whaleCallbackSuccessPage(
         translate('connectors.callback.signedInToSource', 'Signed in to {{source}}', {
           source: SOURCE_LABELS[source]
         })
@@ -219,8 +219,8 @@ export async function connectConnector(
           : {
               kind: 'stray',
               message: translate(
-                'auth.callback.notForThisOrca',
-                'This sign-in is not for this Orca. Return to Orca and try again.'
+                'auth.callback.notForThisWhale',
+                'This sign-in is not for this Whale. Return to Whale and try again.'
               )
             }
       },
@@ -235,7 +235,7 @@ export async function connectConnector(
       return { ok: false, error: CONNECT_ACCOUNT_CHANGED }
     }
     if (!listening && !controller.signal.aborted) {
-      // No port on this computer: the trip ends at "Open Orca", whose link comes back as a deep link.
+      // No port on this computer: the trip ends at "Open Whale", whose link comes back as a deep link.
       try {
         await start(null)
         return { ok: true, value: null }

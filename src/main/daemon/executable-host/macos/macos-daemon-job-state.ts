@@ -1,5 +1,5 @@
 import { setTimeout as delay } from 'node:timers/promises'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { macDaemonJobLabel } from './macos-daemon-job-label'
 
 const JOB_REMOVAL_TIMEOUT_MS = 3_000

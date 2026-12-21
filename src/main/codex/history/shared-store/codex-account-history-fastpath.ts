@@ -31,7 +31,7 @@ export const STORE_DIRECTORIES = ['sessions', 'archived_sessions', 'rollout-migr
 
 // Local logs and scratch; per-home process endpoints (a linked daemon socket would attach an
 // account to the ~/.codex login's daemon); state keyed to the home's own path (encrypted secrets
-// whose keyring passphrase is named from CODEX_HOME, the Windows sandbox setup); resources Orca
+// whose keyring passphrase is named from CODEX_HOME, the Windows sandbox setup); resources Whale
 // links or copies itself, including the home's own bundled marketplaces inside `.tmp`.
 const PRIVATE_DIRECTORIES = new Set([
   'log',
@@ -57,13 +57,13 @@ const PRIVATE_DIRECTORIES = new Set([
 export const HISTORY_DIRECTORIES = new Set(['sessions', 'archived_sessions'])
 // Linked before any history, so a home never writes shared rollouts under private locks.
 // Present from the first unlinked folder until the databases moved aside, so a retry finishes.
-export const UNSHARE_PENDING = '.orca-unshare-pending'
+export const UNSHARE_PENDING = '.whale-unshare-pending'
 
 export function isSharedDirectoryName(name: string): boolean {
   return (
     !PRIVATE_DIRECTORIES.has(name) &&
     !isMemoryDirectoryName(name) &&
-    !name.startsWith('.orca') &&
+    !name.startsWith('.whale') &&
     !name.endsWith(MERGE_PENDING_SUFFIX)
   )
 }

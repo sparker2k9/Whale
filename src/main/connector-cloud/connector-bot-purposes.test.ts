@@ -55,7 +55,7 @@ function bot(folder: string, shared: boolean): Bot {
 
 describe('a shared bot’s purpose in the hello', () => {
   it('goes for a shared bot from SOUL.md, and not for one with none or shared with no one', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'orca-bot-purposes-'))
+    const root = mkdtempSync(join(tmpdir(), 'whale-bot-purposes-'))
     roots.push(root)
     const souls: Record<string, string> = {
       ivy: '# Ivy\n\nTriages flaky tests\nand drafts the fix.\n\n## Notes\n\nMore.',

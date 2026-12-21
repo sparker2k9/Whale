@@ -32,7 +32,7 @@ export type CodexFreshnessProbeTarget = {
   readonly stamp?: string | null
 }
 
-const IGNORED_VERSION_ENV_KEY = /^(?:ORCA_|CODEX_HOME$|PWD$|OLDPWD$)/i
+const IGNORED_VERSION_ENV_KEY = /^(?:WHALE_|CODEX_HOME$|PWD$|OLDPWD$)/i
 
 export function parseCodexInitializeVersion(result: unknown): string | null {
   const ua =

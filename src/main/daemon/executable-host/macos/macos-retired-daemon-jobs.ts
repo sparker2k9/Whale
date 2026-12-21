@@ -1,6 +1,6 @@
 import { join } from 'node:path'
 import { PassThrough, type Readable } from 'node:stream'
-import { runProcess, spawnProcess } from '@orca/process-host'
+import { runProcess, spawnProcess } from '@whale/process-host'
 import {
   mapWithConcurrency,
   mapWithConcurrencyUntilFailure
@@ -35,7 +35,7 @@ export type RetiredMacDaemonJob = {
 // Only the current profile's rows should count against runProcess's capture limit.
 function profileJobRows(stdout: Readable, prefix: string): Readable {
   const matches = new PassThrough()
-  // A PID, status and exact Orca label fit in a fraction of this, even with a role suffix.
+  // A PID, status and exact Whale label fit in a fraction of this, even with a role suffix.
   const lines = new SearchSubprocessLineAccumulator(4096, 'discard')
   const keep = (line: string): void => {
     if (line.trimStart().split(/\s+/, 3)[2]?.startsWith(prefix)) {

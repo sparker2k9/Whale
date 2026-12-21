@@ -14,7 +14,7 @@ import { SHORT_DAEMON_SOCKET_DIR_PREFIX } from '../../endpoint/publication/daemo
 
 describe('macOS staged handover guards', () => {
   it('identifies launchd incumbents fail-closed while allowing Electron-fork incumbents to hand over via fork', () => {
-    const userDataPath = '/Users/alice/Library/Application Support/Orca'
+    const userDataPath = '/Users/alice/Library/Application Support/Whale'
 
     expect(isMacLaunchdIncumbentIdentity(null, userDataPath)).toBe(true)
     expect(isMacLaunchdIncumbentIdentity(undefined, userDataPath)).toBe(true)
@@ -27,7 +27,7 @@ describe('macOS staged handover guards', () => {
       isMacLaunchdIncumbentIdentity(
         {
           providerSpawn: true,
-          spawnerExecPath: '/Applications/Orca.app/Contents/MacOS/Orca'
+          spawnerExecPath: '/Applications/Whale.app/Contents/MacOS/Whale'
         },
         userDataPath
       )
@@ -37,7 +37,7 @@ describe('macOS staged handover guards', () => {
       isMacLaunchdIncumbentIdentity(
         {
           spawnerExecPath:
-            '/Users/alice/Library/Application Support/Orca/daemon-host/macos/terminal-host-abc/app.noindex/orca agents.app/Contents/MacOS/orca agents'
+            '/Users/alice/Library/Application Support/Whale/daemon-host/macos/terminal-host-abc/app.noindex/whale agents.app/Contents/MacOS/whale agents'
         },
         userDataPath
       )
@@ -53,7 +53,7 @@ describe('macOS staged handover guards', () => {
 
     expect(
       isMacLaunchdIncumbentIdentity(
-        { spawnerExecPath: '/Applications/Orca.app/Contents/MacOS/Orca' },
+        { spawnerExecPath: '/Applications/Whale.app/Contents/MacOS/Whale' },
         userDataPath
       )
     ).toBe(false)
@@ -61,7 +61,7 @@ describe('macOS staged handover guards', () => {
       isMacLaunchdIncumbentIdentity(
         {
           providerSpawn: false,
-          spawnerExecPath: '/Users/alice/Applications/Orca.app/Contents/MacOS/Orca'
+          spawnerExecPath: '/Users/alice/Applications/Whale.app/Contents/MacOS/Whale'
         },
         userDataPath
       )
@@ -122,7 +122,7 @@ describe('macOS staged handover guards', () => {
     'creates private short socket dirs on sun_path overflow and rejects untrusted dirs with prepare_failed classification',
     async () => {
       const uniqueTag = randomBytes(6).toString('hex')
-      const longRuntimeDir = `/Users/${'a'.repeat(72)}-${uniqueTag}/Library/Application Support/Orca/daemon`
+      const longRuntimeDir = `/Users/${'a'.repeat(72)}-${uniqueTag}/Library/Application Support/Whale/daemon`
       const staged = stagingEndpointsFor(longRuntimeDir, `${longRuntimeDir}/daemon-v74.sock`)
       expect(staged.stagingSocket.startsWith(SHORT_DAEMON_SOCKET_DIR_PREFIX)).toBe(true)
       const socketDir = dirname(staged.stagingSocket)
@@ -159,7 +159,7 @@ describe('macOS staged handover guards', () => {
     'preserves EEXIST-as-non-directory errors when creating the short staging socket dir',
     async () => {
       const uniqueTag = randomBytes(6).toString('hex')
-      const longRuntimeDir = `/Users/${'b'.repeat(72)}-${uniqueTag}/Library/Application Support/Orca/daemon`
+      const longRuntimeDir = `/Users/${'b'.repeat(72)}-${uniqueTag}/Library/Application Support/Whale/daemon`
       const staged = stagingEndpointsFor(longRuntimeDir, `${longRuntimeDir}/daemon-v74.sock`)
       const socketDir = dirname(staged.stagingSocket)
       await mkdir(dirname(socketDir), { recursive: true, mode: 0o700 })

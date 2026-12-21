@@ -35,7 +35,7 @@ export function isGuestCarryForwardEmpty(carry: CodexGuestCarryForward): boolean
   return carry.settings.size === 0 && carry.registrations.length === 0
 }
 
-const SETTINGS_BASELINE_FILE = '.orca-config-settings-baseline.json'
+const SETTINGS_BASELINE_FILE = '.whale-config-settings-baseline.json'
 
 export type CodexSettingsConflict = {
   runtime: string | null
@@ -50,7 +50,7 @@ export type CodexSettingsBaseline = {
   /** MCP server names the last mirror copied from the canonical source. */
   mcpServers: ReadonlySet<string>
   mcpServerRoot: boolean
-  /** False for baselines from before Orca recorded which plugin tables it mirrored. */
+  /** False for baselines from before Whale recorded which plugin tables it mirrored. */
   tracksRegistrations?: boolean
   /** Read-only: kept values a one-way WSL build left; the next two-way pass promotes them and drops this. */
   guestCarryForward?: CodexGuestCarryForward

@@ -85,7 +85,7 @@ export function codexTerminalRowIdentity(
   turnId: string
 ): AgentJournalItemIdentity {
   return {
-    provider: 'orca',
+    provider: 'whale',
     clientMessageId: `terminal-failure:codex:${JSON.stringify([threadId, turnId])}`
   }
 }
@@ -127,7 +127,7 @@ export function writeCodexFrameRow(
   const terminalTurnId = codexTerminalTurnId(body, place.frameTurnId)
   if (!terminalTurnId) {
     const identity = {
-      provider: 'orca' as const,
+      provider: 'whale' as const,
       clientMessageId: `provider-frame:codex:${place.fallbackKey}`
     }
     return appendRow(sink, identity, body, attribution)

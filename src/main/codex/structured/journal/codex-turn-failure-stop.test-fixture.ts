@@ -22,7 +22,7 @@ const CHILD_THREAD = 'child-thread'
 const ERROR = { message: 'stream disconnected before completion' }
 const terminalRow = (thread: string) =>
   agentJournalItemKey({
-    provider: 'orca',
+    provider: 'whale',
     clientMessageId: `terminal-failure:codex:${JSON.stringify([thread, TURN])}`
   })
 export const TERMINAL_ROW = terminalRow(THREAD)
@@ -57,8 +57,8 @@ export function codexTurn(
     translator.beginCommand({
       clientMessageId: name,
       turnId: `${name}-turn`,
-      identity: { provider: 'orca', clientMessageId: `${name}-turn-row` },
-      resultIdentity: { provider: 'orca', clientMessageId: `${name}-result` },
+      identity: { provider: 'whale', clientMessageId: `${name}-turn-row` },
+      resultIdentity: { provider: 'whale', clientMessageId: `${name}-result` },
       running: { kind: 'turn', turnId: `${name}-turn`, state: 'running', startedAt: NOW - 60_000 }
     })
   if (options.command) {

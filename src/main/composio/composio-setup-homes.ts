@@ -25,7 +25,7 @@ export class ComposioSetupHomes {
 
   constructor(
     private readonly path: () => string = () =>
-      join(dirname(getDataFile()), 'orca-composio-setup-homes.json')
+      join(dirname(getDataFile()), 'whale-composio-setup-homes.json')
   ) {}
 
   /** Reads the file once; every read and write after it sees what it held. */

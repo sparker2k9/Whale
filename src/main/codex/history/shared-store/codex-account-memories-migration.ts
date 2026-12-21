@@ -18,8 +18,8 @@ import {
 
 // Codex's memory pipeline rejects a symlinked root (memories, memories_vN, memories_extensions).
 const MEMORY_DIRECTORY = /^memories(?:_v\d+|_extensions)?$/
-// Starts with `.orca` so sharing never links the staging folder into the store.
-export const MEMORIES_MIGRATION_DIR = '.orca-memories-migration'
+// Starts with `.whale` so sharing never links the staging folder into the store.
+export const MEMORIES_MIGRATION_DIR = '.whale-memories-migration'
 const TMP_SUFFIX = '.tmp'
 const TMP_STAGE = /^(memories(?:_v\d+|_extensions)?)(?:\.[^.]+)?\.tmp$/
 const READY_SUFFIX = '.ready'
@@ -121,7 +121,7 @@ async function resolveReadyStage(
 /**
  * Migrates stale memories links created by older builds back into real per-home folders by
  * copying from the store (never modifying or deleting the store's files) and recovers unique
- * notes from legacy `memories*.orca-profile-merge` folders. Returns false when retryable work stays.
+ * notes from legacy `memories*.whale-profile-merge` folders. Returns false when retryable work stays.
  */
 export async function migrateStaleMemoriesLinks(args: {
   accountHome: string

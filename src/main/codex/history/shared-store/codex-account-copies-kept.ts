@@ -8,14 +8,14 @@ import {
 } from './codex-account-copies-sidecar'
 
 /** What later launches may skip or go straight to, by home-relative name; only ever a hint. */
-const KEPT_COPIES_FILE = '.orca-history-copies-kept.json'
+const KEPT_COPIES_FILE = '.whale-history-copies-kept.json'
 // Far past any real record (400k notes are ~150 MiB): a larger file is ignored, never read whole.
 const MAX_NOTES_BYTES = 256 * 1024 * 1024
 // Differing copies found since the record was last written, a `[name, keptKey]` line each:
 // appending costs only the new notes, and the next write of the record takes them in.
-const ADDED_FILE = '.orca-history-copies-kept.added.jsonl'
+const ADDED_FILE = '.whale-history-copies-kept.added.jsonl'
 // Kept apart from the differing notes: changing one name never rewrites them.
-const OVERSIZED_FILE = '.orca-history-copies-oversized.json'
+const OVERSIZED_FILE = '.whale-history-copies-oversized.json'
 
 /** Name to `keptKey` as last compared. */
 export type KeptCopies = Record<string, string>

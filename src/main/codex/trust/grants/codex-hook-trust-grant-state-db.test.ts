@@ -37,14 +37,14 @@ const WSL_HOME = '\\\\wsl.localhost\\Ubuntu\\home\\me\\.codex'
 const plan: CodexManagedTrustGrantPlan = {
   runtimeHomePath: WSL_HOME,
   tomlPath: `${WSL_HOME}\\config.toml`,
-  managedCommand: 'orca-hook',
+  managedCommand: 'whale-hook',
   managedEntries: [
     {
       sourcePath: `${WSL_HOME}\\hooks.json`,
       eventLabel: 'stop',
       groupIndex: 0,
       handlerIndex: 0,
-      command: 'orca-hook'
+      command: 'whale-hook'
     }
   ],
   host: { kind: 'wsl', distro: 'Ubuntu', linuxRuntimeHome: '/home/me/.codex' }

@@ -18,7 +18,7 @@ describe('ConnectorTurnEndFile persistence', () => {
   })
 
   it('persists turnFor and answerDeliveryId across reloads', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-turn-outbox-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-turn-outbox-'))
     directories.push(dir)
     const path = join(dir, 'turn-ends.json')
     const event: TurnEnded = {
@@ -43,7 +43,7 @@ describe('ConnectorTurnEndFile persistence', () => {
   })
 
   it('reads older files saved without turnFor or answerDeliveryId', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-turn-outbox-old-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-turn-outbox-old-'))
     directories.push(dir)
     const path = join(dir, 'turn-ends.json')
     const legacy = {

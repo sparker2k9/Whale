@@ -18,7 +18,7 @@ describe('HostProjectSecretBindingStore Bitbucket SSH re-key', () => {
   let filePath: string
 
   beforeEach(async () => {
-    dir = await fs.mkdtemp(path.join(os.tmpdir(), 'orca-secret-bindings-'))
+    dir = await fs.mkdtemp(path.join(os.tmpdir(), 'whale-secret-bindings-'))
     filePath = path.join(dir, 'project-secret-bindings.json')
     const bindings = [
       hostEnv(SSH_ID, 'ONLY_SSH', 'FROM_SSH'),

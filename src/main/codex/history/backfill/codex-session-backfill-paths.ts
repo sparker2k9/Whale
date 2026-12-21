@@ -1,20 +1,20 @@
 import { join } from 'node:path'
 import {
   getCodexSessionBackfillStateDirPath,
-  getOrcaManagedCodexHomePath,
-  resolveOrcaManagedCodexHomePath,
+  getWhaleManagedCodexHomePath,
+  resolveWhaleManagedCodexHomePath,
   getSystemCodexHomePath
 } from '../../configuration/homes/codex-home-paths'
 import type { CodexSessionBackfillPaths } from './codex-session-backfill-types'
 
 /** Custom CODEX_HOME users need history where their own codex resume looks. */
 export function resolveCodexSessionBackfillPaths(systemHome?: string): CodexSessionBackfillPaths {
-  return resolveBackgroundBackfillPaths(systemHome, getOrcaManagedCodexHomePath())
+  return resolveBackgroundBackfillPaths(systemHome, getWhaleManagedCodexHomePath())
 }
 
 export function resolveBackgroundBackfillPaths(
   systemCodexHomePathOverride?: string,
-  managedHome = resolveOrcaManagedCodexHomePath()
+  managedHome = resolveWhaleManagedCodexHomePath()
 ): CodexSessionBackfillPaths {
   const stateDir = getCodexSessionBackfillStateDirPath()
   return {

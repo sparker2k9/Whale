@@ -123,10 +123,10 @@ describe('decodeCopilotTranscriptLine', () => {
 
 describe('COPILOT_TRANSCRIPT_IMPORT', () => {
   it('resolves session-state/<id>/events.jsonl, blocks traversal and symlink escape, and enforces workspace identity', async () => {
-    const accountHomePath = await makeTempDir('orca-copilot-import-home-')
-    const workspaceCwd = await makeTempDir('orca-copilot-import-ws-')
-    const otherCwd = await makeTempDir('orca-copilot-import-other-')
-    const outsideDir = await makeTempDir('orca-copilot-outside-')
+    const accountHomePath = await makeTempDir('whale-copilot-import-home-')
+    const workspaceCwd = await makeTempDir('whale-copilot-import-ws-')
+    const otherCwd = await makeTempDir('whale-copilot-import-other-')
+    const outsideDir = await makeTempDir('whale-copilot-outside-')
     const sessionId = '2266bfff-6210-4db3-a339-383716b5239b'
     const store = COPILOT_TRANSCRIPT_IMPORT.conversationStore({
       accountHome: { variable: 'COPILOT_HOME', path: accountHomePath },

@@ -23,7 +23,7 @@ export type CodexAccountCopiesWorker = {
 export function startCodexAccountCopiesWorker(): CodexAccountCopiesWorker {
   const worker: Worker = spawnWorkerThread(
     resolveWorkerThreadEntryPath(currentWorkerEntryLayout(__dirname), WORKER_FILENAME),
-    { name: 'orca-codex-account-copies' }
+    { name: 'whale-codex-account-copies' }
   )
   let failure: Error | null = null
   let pending: ((response: CodexAccountCopiesResponse) => void) | null = null

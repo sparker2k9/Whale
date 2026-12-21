@@ -38,7 +38,7 @@ function getRealHomeHookStateDir(userDataPath: string): string {
 
 export class HooksJsonChangedError extends Error {
   constructor() {
-    super('Codex hooks.json changed since Orca read it')
+    super('Codex hooks.json changed since Whale read it')
     this.name = 'HooksJsonChangedError'
   }
 }
@@ -51,10 +51,10 @@ export function readRealHomeHooksFileProblem(): string | null {
   }
   return isAddableHooksFile(config)
     ? null
-    : `Orca cannot add its hook to ${hooksJsonPath}, so Orca shows no status for ~/.codex`
+    : `Whale cannot add its hook to ${hooksJsonPath}, so Whale shows no status for ~/.codex`
 }
 
-// Reject shapes Codex skips so adding Orca hooks cannot clobber unsupported user data.
+// Reject shapes Codex skips so adding Whale hooks cannot clobber unsupported user data.
 export function isAddableHooksFile(config: HooksConfig | null): config is HooksConfig {
   return (
     config !== null &&
@@ -83,7 +83,7 @@ export function backupRealHomeHooksJsonOnce(
     return
   }
   const backupDir = getRealHomeHookStateDir(userDataPath)
-  const backupPath = join(backupDir, 'hooks.json.pre-orca')
+  const backupPath = join(backupDir, 'hooks.json.pre-whale')
   if (existsSync(backupPath)) {
     return
   }

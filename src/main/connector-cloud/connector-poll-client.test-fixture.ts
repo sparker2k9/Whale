@@ -1,4 +1,4 @@
-// One poll client against a fake Orca Cloud, with a fresh profile folder and fake timers per test.
+// One poll client against a fake Whale Cloud, with a fresh profile folder and fake timers per test.
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -33,7 +33,7 @@ export function pollClientHarness() {
       toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'Date', 'performance'],
       now: SERVER_NOW
     })
-    state.userDataPath = mkdtempSync(join(tmpdir(), 'orca-connector-client-'))
+    state.userDataPath = mkdtempSync(join(tmpdir(), 'whale-connector-client-'))
     state.fake = new FakeConnectorCloud()
     state.wake = new FakeWakeSockets()
   })

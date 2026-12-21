@@ -16,11 +16,11 @@ type TomlTable = {
   isArray: boolean
 }
 
-const ORCA_TRUST_LINE = 'trust_level = "trusted"'
+const WHALE_TRUST_LINE = 'trust_level = "trusted"'
 const loggedRefusals = new Set<string>()
 
-/** Repair known Orca trust duplicates while preserving user tables; refuse ambiguous repairs. */
-export function repairOrcaDuplicateTrustTables(content: string): string {
+/** Repair known Whale trust duplicates while preserving user tables; refuse ambiguous repairs. */
+export function repairwhaleduplicateTrustTables(content: string): string {
   const lines = content.split('\n')
   const groups = new Map<string, TomlTable[]>()
   for (const table of readTomlTables(lines)) {
@@ -32,7 +32,7 @@ export function repairOrcaDuplicateTrustTables(content: string): string {
   const removedLines = new Set<number>()
   for (const group of groups.values()) {
     const userTables =
-      group.length > 1 ? group.filter((table) => !isOrcaWrittenTable(lines, table)) : []
+      group.length > 1 ? group.filter((table) => !isWhaleWrittenTable(lines, table)) : []
     const survivor = group.length === 1 ? group[0] : userTables[0]
     // Identical spellings or multiple user tables are outside this repair's provenance.
     if (
@@ -51,7 +51,7 @@ export function repairOrcaDuplicateTrustTables(content: string): string {
       }
     }
     if (getTrustTableKind(survivor) === 'project') {
-      const insertedLine = findOrcaInsertedTrustLine(lines, survivor)
+      const insertedLine = findWhaleInsertedTrustLine(lines, survivor)
       if (insertedLine === 'unsafe') {
         return refuseRepair(content, `duplicate trust_level in ${survivor.header}`)
       }
@@ -114,8 +114,8 @@ function getTrustTableKind(table: TomlTable): TrustTableKind | null {
   return segments.length === 2 ? 'hook-state-parent' : segments.length === 3 ? 'hook-state' : null
 }
 
-// Only exact Orca-written shapes can be removed automatically.
-function isOrcaWrittenTable(lines: string[], table: TomlTable): boolean {
+// Only exact Whale-written shapes can be removed automatically.
+function isWhaleWrittenTable(lines: string[], table: TomlTable): boolean {
   const header = stripCr(lines[table.headerLine])
   const body = lines
     .slice(table.headerLine + 1, table.endLine)
@@ -127,7 +127,7 @@ function isOrcaWrittenTable(lines: string[], table: TomlTable): boolean {
       return (
         header === `[projects."${escapeTomlBasicString(leaf)}"]` &&
         body.length === 1 &&
-        body[0] === ORCA_TRUST_LINE
+        body[0] === WHALE_TRUST_LINE
       )
     case 'hook-state':
       return (
@@ -144,20 +144,20 @@ function isOrcaWrittenTable(lines: string[], table: TomlTable): boolean {
   }
 }
 
-// Older Orca inserted a bare line under the header when it missed a quoted key.
-function findOrcaInsertedTrustLine(lines: string[], table: TomlTable): number | 'unsafe' | null {
+// Older Whale inserted a bare line under the header when it missed a quoted key.
+function findWhaleInsertedTrustLine(lines: string[], table: TomlTable): number | 'unsafe' | null {
   const body = lines.slice(table.headerLine + 1, table.endLine).join('\n')
   const entries = findProjectTrustLevelEntries(body)
   if (entries.length < 2) {
     return null
   }
   const [inserted, ...others] = entries
-  const isOrcaInsert =
+  const isWhaleInsert =
     inserted?.start === 0 &&
-    inserted.line === ORCA_TRUST_LINE &&
+    inserted.line === WHALE_TRUST_LINE &&
     others.length === 1 &&
     !/^[ \t]*trust_level/.test(others[0]?.line ?? '')
-  return isOrcaInsert ? table.headerLine + 1 : 'unsafe'
+  return isWhaleInsert ? table.headerLine + 1 : 'unsafe'
 }
 
 function findDuplicateTable(content: string): string | null {

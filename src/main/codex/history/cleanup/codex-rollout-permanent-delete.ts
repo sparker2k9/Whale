@@ -1,5 +1,5 @@
 import { invalidateDeletedAiVaultSessionPaths } from '../../../ai-vault/deletion/host-session-delete'
-import { resolveOrcaManagedCodexHomePath } from '../../configuration/homes/codex-home-paths'
+import { resolveWhaleManagedCodexHomePath } from '../../configuration/homes/codex-home-paths'
 import { codexRolloutThreadId, resolveRolloutStem, rolloutNames } from './codex-rollout-names'
 import {
   checkFoundRolloutNamesEligible,
@@ -100,7 +100,7 @@ async function deleteRollout(
     }
     const names = [
       ...rolloutNames(homes, stem),
-      ...legacyCopyAsideNames(resolveOrcaManagedCodexHomePath(), stem)
+      ...legacyCopyAsideNames(resolveWhaleManagedCodexHomePath(), stem)
     ]
     const protectedRoots = await resolveProtectedRoots(listed, stem)
     const rolloutId = codexPhysicalRolloutId(stem)

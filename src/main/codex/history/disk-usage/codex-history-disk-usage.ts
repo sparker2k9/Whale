@@ -32,7 +32,7 @@ const REUSE_MS = 5 * 60_000
 function createWorker(): Worker {
   return spawnWorkerThread(
     resolveWorkerThreadEntryPath(currentWorkerEntryLayout(__dirname), WORKER_FILENAME),
-    { name: 'orca-codex-history-disk-usage' }
+    { name: 'whale-codex-history-disk-usage' }
   )
 }
 
@@ -133,7 +133,7 @@ async function measure(
 
 const reader = createCodexHistoryDiskUsageReader(REUSE_MS)
 
-/** Orca deleted rollouts: the next read walks again. */
+/** Whale deleted rollouts: the next read walks again. */
 export function forgetCodexHistoryDiskUsage(): void {
   reader.forget()
 }

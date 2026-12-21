@@ -35,7 +35,7 @@ export function codexHistoryAddresses(input: {
       return identity.threadId === input.threadId && identity.turnId === turn.id
     }
     if (
-      identity?.provider === 'orca' &&
+      identity?.provider === 'whale' &&
       identity.clientMessageId.startsWith('codex-history-item:')
     ) {
       const encoded = identity.clientMessageId.slice('codex-history-item:'.length)
@@ -43,7 +43,7 @@ export function codexHistoryAddresses(input: {
       return Array.isArray(parts) && parts[1] === input.threadId && parts[2] === turn.id
     }
     // A live key names no turn; a helper's item ids are its own across turns.
-    return input.helper === true && identity?.provider === 'orca'
+    return input.helper === true && identity?.provider === 'whale'
   }
   const address = (
     identity: AgentJournalItemIdentity,

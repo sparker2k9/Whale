@@ -1,7 +1,7 @@
 import { constants } from 'node:fs'
 import { access, mkdir, mkdtemp, realpath, rename, stat } from 'node:fs/promises'
 import { dirname, isAbsolute, join, resolve } from 'node:path'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { cloneMacTree } from '../../../filesystem/macos-tree-clone'
 import { rm } from '../../../filesystem/asar-transparent-fs'
 import { ensurePrivateDir } from '../../endpoint/publication/daemon-private-file-modes'
@@ -9,8 +9,8 @@ import { inspectMacProcessCodeIdentity } from './daemon-mac-code-identity'
 import { withMacBundlePublishLock } from './macos-bundle-publish-lock'
 
 /** Plain Node helper packaged by config/scripts/macos/terminal-host-bundle/macos-terminal-host-bundle.cjs. */
-export const MAC_TERMINAL_HOST_BUNDLE = 'Orca Agents.app'
-export const MAC_TERMINAL_HOST_EXECUTABLE = 'Orca Agents'
+export const MAC_TERMINAL_HOST_BUNDLE = 'Whale Agents.app'
+export const MAC_TERMINAL_HOST_EXECUTABLE = 'Whale Agents'
 export const MAC_DAEMON_COPY_PREFIX = 'terminal-host-'
 
 export type MacDaemonBundle = {

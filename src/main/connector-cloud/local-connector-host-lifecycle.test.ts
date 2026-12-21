@@ -11,7 +11,7 @@ import { LarkHostService } from '../lark/lark-host-service'
 import { saveAndConnectLarkApp } from '../lark/lark-setup-service'
 import { installLocalConnectorHost } from './local-connector-host-lifecycle'
 
-const SECRET_STORE_SLOT = Symbol.for('orca.host.secretStore')
+const SECRET_STORE_SLOT = Symbol.for('whale.host.secretStore')
 const LARK_APP_ID = 'cli_a1b2c3d4e5f60001'
 
 function xorBuffer(data: Buffer): Buffer {

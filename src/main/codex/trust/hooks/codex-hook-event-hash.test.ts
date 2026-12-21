@@ -4,8 +4,8 @@ import { computeCodexTrustedHash as computeTrustedHash } from '../identity/codex
 import type { CodexTrustEntry } from '../toml/config-toml-trust'
 
 // Frozen form-1 fixture: codex-cli 0.159.3 hooks/list reported this Interrupt hash with timeout 3.
-const ORCA_FORM_1_COMMAND =
-  ': orca-agent-hook-form=1; if [ -n "${ORCA_PANE_KEY-}" ] && [ -n "${ORCA_AGENT_HOOK_ROOT-}" ] && [ -f "${ORCA_AGENT_HOOK_ROOT-}/agent-hooks/codex-hook.sh" ]; then /bin/sh "${ORCA_AGENT_HOOK_ROOT-}/agent-hooks/codex-hook.sh" || :; elif [ -z "${ORCA_AGENT_HOOK_ROOT-}" ] && [ -n "${ORCA_PANE_KEY-}" ] && [ -n "${ORCA_AGENT_HOOK_PORT-}" ] && [ -f "${HOME-}/.orca/agent-hooks/codex-hook.sh" ]; then /bin/sh "${HOME-}/.orca/agent-hooks/codex-hook.sh" || :; else { command -p cat 2>/dev/null || cat; } >/dev/null 2>&1 || :; fi'
+const WHALE_FORM_1_COMMAND =
+  ': whale-agent-hook-form=1; if [ -n "${WHALE_PANE_KEY-}" ] && [ -n "${WHALE_AGENT_HOOK_ROOT-}" ] && [ -f "${WHALE_AGENT_HOOK_ROOT-}/agent-hooks/codex-hook.sh" ]; then /bin/sh "${WHALE_AGENT_HOOK_ROOT-}/agent-hooks/codex-hook.sh" || :; elif [ -z "${WHALE_AGENT_HOOK_ROOT-}" ] && [ -n "${WHALE_PANE_KEY-}" ] && [ -n "${WHALE_AGENT_HOOK_PORT-}" ] && [ -f "${HOME-}/.whale/agent-hooks/codex-hook.sh" ]; then /bin/sh "${HOME-}/.whale/agent-hooks/codex-hook.sh" || :; else { command -p cat 2>/dev/null || cat; } >/dev/null 2>&1 || :; fi'
 const REAL_INTERRUPT_HASH =
   'sha256:78b430d1d7794c49e6d83a36964d4082d05ec72023ccc38244e97b8e08d054d2'
 
@@ -14,7 +14,7 @@ const INTERRUPT_ENTRY: CodexTrustEntry = {
   eventLabel: 'interrupt',
   groupIndex: 0,
   handlerIndex: 0,
-  command: ORCA_FORM_1_COMMAND,
+  command: WHALE_FORM_1_COMMAND,
   timeoutSec: 3
 }
 

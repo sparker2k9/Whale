@@ -42,7 +42,7 @@ function buildLegacyPowerShellHook(scriptPath: string, response: string): string
   return wrapWindowsPowerShellEncodedCommand(
     `[Console]::InputEncoding = New-Object System.Text.UTF8Encoding; $OutputEncoding = [Console]::InputEncoding; ${buildWindowsHookPowerShellCommand(
       scriptPath,
-      { ORCA_CURSOR_HOOK_RESPONSE: response },
+      { WHALE_CURSOR_HOOK_RESPONSE: response },
       { fallbackStdout: response }
     )}`
   )
@@ -50,22 +50,22 @@ function buildLegacyPowerShellHook(scriptPath: string, response: string): string
 
 describe('Cursor Windows hook command routing', () => {
   it('registers direct forward-slash .cmd paths for cmd-safe profiles without PowerShell', () => {
-    const core = 'C:\\Users\\dev\\.orca\\agent-hooks\\cursor-hook.cmd'
+    const core = 'C:\\Users\\dev\\.whale\\agent-hooks\\cursor-hook.cmd'
     expect(getWindowsManagedCommand(core, 'beforeSubmitPrompt')).toBe(
-      `C:/Users/dev/.orca/agent-hooks/${CURSOR_WINDOWS_PROMPT_WRAPPER_FILE_NAME}`
+      `C:/Users/dev/.whale/agent-hooks/${CURSOR_WINDOWS_PROMPT_WRAPPER_FILE_NAME}`
     )
     for (const event of CURSOR_EVENTS.filter((candidate) => candidate !== 'beforeSubmitPrompt')) {
       expect(getWindowsManagedCommand(core, event)).toBe(
-        'C:/Users/dev/.orca/agent-hooks/cursor-hook.cmd'
+        'C:/Users/dev/.whale/agent-hooks/cursor-hook.cmd'
       )
     }
   })
 
   it.each([
-    ['spaced', 'C:\\Users\\Jane Doe\\.orca\\agent-hooks\\cursor-hook.cmd', false],
-    ['metacharacter', 'C:\\Users\\a&b^c\\.orca\\agent-hooks\\cursor-hook.cmd', false],
-    ['unicode', 'C:\\Users\\Жанна\\.orca\\agent-hooks\\cursor-hook.cmd', true],
-    ['unc', '\\\\server\\share\\.orca\\agent-hooks\\cursor-hook.cmd', false]
+    ['spaced', 'C:\\Users\\Jane Doe\\.whale\\agent-hooks\\cursor-hook.cmd', false],
+    ['metacharacter', 'C:\\Users\\a&b^c\\.whale\\agent-hooks\\cursor-hook.cmd', false],
+    ['unicode', 'C:\\Users\\Жанна\\.whale\\agent-hooks\\cursor-hook.cmd', true],
+    ['unc', '\\\\server\\share\\.whale\\agent-hooks\\cursor-hook.cmd', false]
   ] as const)(
     'falls back to UTF-8 PowerShell with gate fallbackStdout for %s profiles',
     (_kind, core, expectProcessPolicy) => {
@@ -90,7 +90,7 @@ describe('CursorHookService Windows upgrade, refresh, and cleanup', () => {
   let homeDir: string
 
   beforeEach(() => {
-    homeDir = mkdtempSync(join(tmpdir(), 'orca-cursor-win-'))
+    homeDir = mkdtempSync(join(tmpdir(), 'whale-cursor-win-'))
     homedirMock.mockReturnValue(homeDir)
     vi.spyOn(process, 'platform', 'get').mockReturnValue('win32')
   })
@@ -102,19 +102,19 @@ describe('CursorHookService Windows upgrade, refresh, and cleanup', () => {
 
   it('migrates legacy PowerShell hooks on refresh, preserves user hooks, and cleans up on remove', async () => {
     const configPath = join(homeDir, '.cursor', 'hooks.json')
-    const corePath = join(homeDir, '.orca', 'agent-hooks', 'cursor-hook.cmd')
+    const corePath = join(homeDir, '.whale', 'agent-hooks', 'cursor-hook.cmd')
     const wrapperPath = join(
       homeDir,
-      '.orca',
+      '.whale',
       'agent-hooks',
       CURSOR_WINDOWS_PROMPT_WRAPPER_FILE_NAME
     )
     const legacyPrompt = buildLegacyPowerShellHook(
-      'C:\\Users\\dev\\.orca\\agent-hooks\\cursor-hook.cmd',
+      'C:\\Users\\dev\\.whale\\agent-hooks\\cursor-hook.cmd',
       '{"continue":true}'
     )
     const legacyTool = buildLegacyPowerShellHook(
-      'C:\\Users\\dev\\.orca\\agent-hooks\\cursor-hook.cmd',
+      'C:\\Users\\dev\\.whale\\agent-hooks\\cursor-hook.cmd',
       '{}'
     )
 
@@ -148,9 +148,9 @@ describe('CursorHookService Windows upgrade, refresh, and cleanup', () => {
     expect(coreText).toContain('setlocal DisableDelayedExpansion\r\n')
     expect(wrapperText).toContain('setlocal DisableDelayedExpansion\r\n')
     expect(wrapperText).toContain(
-      '\r\n"%ORCA_CURSOR_HOOK_CORE%"\r\n:missing_core\r\necho {"continue":true}\r\n'
+      '\r\n"%WHALE_CURSOR_HOOK_CORE%"\r\n:missing_core\r\necho {"continue":true}\r\n'
     )
-    expect(wrapperText).not.toContain('call "%ORCA_CURSOR_HOOK_CORE%"')
+    expect(wrapperText).not.toContain('call "%WHALE_CURSOR_HOOK_CORE%"')
 
     // Deleting the prompt wrapper while the core remains must be repaired on refresh.
     unlinkSync(wrapperPath)
@@ -176,7 +176,7 @@ describe('CursorHookService Windows upgrade, refresh, and cleanup', () => {
           retiredEvent: [
             {
               command: buildLegacyPowerShellHook(
-                'C:\\Users\\dev\\.orca\\agent-hooks\\cursor-hook.cmd',
+                'C:\\Users\\dev\\.whale\\agent-hooks\\cursor-hook.cmd',
                 '{}'
               )
             }
@@ -190,9 +190,9 @@ describe('CursorHookService Windows upgrade, refresh, and cleanup', () => {
 
     expect(readHooksJson(configPath)?.hooks).toEqual({})
     expect(
-      existsSync(join(homeDir, '.orca', 'agent-hooks', CURSOR_WINDOWS_PROMPT_WRAPPER_FILE_NAME))
+      existsSync(join(homeDir, '.whale', 'agent-hooks', CURSOR_WINDOWS_PROMPT_WRAPPER_FILE_NAME))
     ).toBe(false)
-    expect(existsSync(join(homeDir, '.orca', 'agent-hooks', 'cursor-hook.cmd'))).toBe(false)
+    expect(existsSync(join(homeDir, '.whale', 'agent-hooks', 'cursor-hook.cmd'))).toBe(false)
   })
 })
 
@@ -200,7 +200,7 @@ describe.skipIf(process.platform === 'win32')('CursorHookService remote install'
   let remoteHome: string
 
   beforeEach(() => {
-    remoteHome = mkdtempSync(join(tmpdir(), 'orca-cursor-remote-'))
+    remoteHome = mkdtempSync(join(tmpdir(), 'whale-cursor-remote-'))
   })
 
   afterEach(() => {
@@ -209,7 +209,7 @@ describe.skipIf(process.platform === 'win32')('CursorHookService remote install'
 
   it('wraps remote commands in /bin/sh -c and strips retired events', async () => {
     const configPath = join(remoteHome, '.cursor', 'hooks.json')
-    const remoteScriptPath = `${remoteHome}/.orca/agent-hooks/cursor-hook.sh`
+    const remoteScriptPath = `${remoteHome}/.whale/agent-hooks/cursor-hook.sh`
     const legacyPrompt = getPosixManagedCommand(remoteScriptPath, 'beforeSubmitPrompt')
     const legacyRetired = getPosixManagedCommand(remoteScriptPath, 'stop')
 

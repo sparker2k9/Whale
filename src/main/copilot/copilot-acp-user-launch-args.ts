@@ -5,7 +5,7 @@ import { StructuredAgentArgumentsError } from '../native-chat/agent-launch/struc
 
 // Explicit allowlist of `copilot --acp`-safe user flags. Permission-widening flags (--yolo,
 // --allow-all*, --allow-tool/url, --assisted-approval, --trust-folder, --mcp-github-auth),
-// Orca-owned session/model/mode/instruction flags, and TUI-only flags are intentionally excluded.
+// Whale-owned session/model/mode/instruction flags, and TUI-only flags are intentionally excluded.
 const ALLOWED_VALUE_FLAGS = new Map<string, { option: string; expandHome?: true }>([
   ['add-dir', { option: '--add-dir', expandHome: true }],
   ['add-github-mcp-tool', { option: '--add-github-mcp-tool' }],
@@ -23,7 +23,7 @@ const ALLOWED_VALUE_FLAGS = new Map<string, { option: string; expandHome?: true 
   ['plugin-dir', { option: '--plugin-dir', expandHome: true }]
 ])
 
-// Restrictive variadic options only; never bypass Orca's chat approval picker.
+// Restrictive variadic options only; never bypass Whale's chat approval picker.
 const ALLOWED_VARIADIC_VALUE_FLAGS = new Map<string, string>([
   ['available-tools', '--available-tools'],
   ['deny-tool', '--deny-tool'],
@@ -96,7 +96,7 @@ function expandHomePath(
   return value
 }
 
-/** Extracts safe `copilot --acp`-compatible flags from saved Arguments while dropping permission-widening, Orca-owned, TUI-only, and unknown flags. */
+/** Extracts safe `copilot --acp`-compatible flags from saved Arguments while dropping permission-widening, Whale-owned, TUI-only, and unknown flags. */
 export function resolveCopilotUserLaunchArgs(
   tokens: readonly string[],
   homePath?: string,
@@ -172,7 +172,7 @@ export function resolveCopilotUserLaunchArgs(
       forwarded.push(allowedVariadic, ...values)
       continue
     }
-    // Anything else (permission-widening, Orca-owned, TUI-only, or unknown) is dropped.
+    // Anything else (permission-widening, Whale-owned, TUI-only, or unknown) is dropped.
   }
   return forwarded
 }

@@ -14,10 +14,10 @@ import {
 
 const cleanups: (() => Promise<void>)[] = []
 afterEach(() => Promise.all(cleanups.splice(0).map((fn) => fn())))
-const ua = (version: string) => ({ userAgent: `orca_desktop/${version} (Windows 11; x86_64)` })
+const ua = (version: string) => ({ userAgent: `whale_desktop/${version} (Windows 11; x86_64)` })
 const re = (sessionId: string, relayId: string) => ({ sessionId, reattached: true, relayId })
 async function makeHarness(initialDisk: string | null) {
-  const dir = await mkdtemp(join(tmpdir(), 'orca-codex-freshness-'))
+  const dir = await mkdtemp(join(tmpdir(), 'whale-codex-freshness-'))
   cleanups.push(() => rm(dir, { recursive: true, force: true }))
   const bin = join(dir, process.platform === 'win32' ? 'codex.cmd' : 'codex')
   await writeFile(bin, '#!/usr/bin/env node\n', { mode: 0o755 })
@@ -131,7 +131,7 @@ describe('CodexCliFreshnessTracker', () => {
     await Promise.all([first.close(), second.close(), third.close()])
   })
   it('detects managed release switches, desktop-app fallback replacement, and per-dir shims without looping', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'orca-codex-managed-'))
+    const root = await mkdtemp(join(tmpdir(), 'whale-codex-managed-'))
     cleanups.push(async () => {
       rememberManagedAgentRelease('codex', null)
       await rm(root, { recursive: true, force: true })
@@ -237,7 +237,7 @@ describe('CodexCliFreshnessTracker', () => {
   })
 
   it('scopes version probes by cwd/env for unrecognized PATH wrapper scripts and native launchers while deduplicating static installs', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'orca-codex-wrapper-'))
+    const root = await mkdtemp(join(tmpdir(), 'whale-codex-wrapper-'))
     cleanups.push(() => rm(root, { recursive: true, force: true }))
     const binDir = join(root, 'usr-local-bin')
     const nativeDir = join(root, 'opt-codex')

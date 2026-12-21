@@ -2,7 +2,7 @@ import { lstat, realpath, rm, stat, unlink } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { isPathInsideOrEqual } from '../../../../shared/file-access/cross-platform-path'
 import { isDefinitiveAbsence } from '../../../../shared/errors/definitive-filesystem-absence'
-import { resolveOrcaManagedCodexHomePath } from '../../configuration/homes/codex-home-paths'
+import { resolveWhaleManagedCodexHomePath } from '../../configuration/homes/codex-home-paths'
 import type { CodexRolloutHistoryReferences } from './codex-rollout-history-references'
 import { isOutsideProtectedRoots, type ProtectedRoot } from './codex-rollout-protected-roots'
 import { isEmptyLegacyCopyName } from './codex-rollout-legacy-copy-names'
@@ -154,8 +154,8 @@ export async function finalizeDeletedRollout(args: {
     }
   }
   const marker = join(
-    resolveOrcaManagedCodexHomePath(),
-    '.orca-session-copies',
+    resolveWhaleManagedCodexHomePath(),
+    '.whale-session-copies',
     `${args.stem}.json`
   )
   await removeRolloutCopyMarker(marker, args.protectedRoots).catch(() => undefined)

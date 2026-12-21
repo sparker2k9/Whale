@@ -13,7 +13,7 @@ describe('CrashReportStore', () => {
   })
 
   it('does not overwrite retained crash reports when attachDetails fails to read disk', async () => {
-    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'orca-crash-store-'))
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'whale-crash-store-'))
     dirs.push(dir)
     const filePath = path.join(dir, 'crash-reports.json')
     const store = new CrashReportStore(filePath)

@@ -2,7 +2,7 @@ import { homedir } from 'node:os'
 import { join, resolve as resolvePath } from 'node:path'
 import {
   getSystemCodexHomePath,
-  resolveOrcaManagedCodexHomePath
+  resolveWhaleManagedCodexHomePath
 } from '../../configuration/homes/codex-home-paths'
 import { agentModelCatalogInputStamp } from '../../../native-chat/agent-model-catalog/agent-model-catalog-input-stamp'
 import {
@@ -123,7 +123,7 @@ export function createCodexModelCatalogProbe(
       CODEX_HOME: accountHomePath
     }
     const sourceHome =
-      resolvePath(accountHomePath) === resolvePath(resolveOrcaManagedCodexHomePath())
+      resolvePath(accountHomePath) === resolvePath(resolveWhaleManagedCodexHomePath())
         ? getSystemCodexHomePath()
         : accountHomePath
     return {

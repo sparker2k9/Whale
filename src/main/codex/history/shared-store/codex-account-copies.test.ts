@@ -77,10 +77,10 @@ function put(path: string, content: string | Buffer): string {
   return path
 }
 
-const conflictCopy = (rel = REL): string => join(home, 'sessions.orca-profile-merge', rel)
+const conflictCopy = (rel = REL): string => join(home, 'sessions.whale-profile-merge', rel)
 const storeFile = (rel = REL): string => join(store, 'sessions', rel)
 const otherThread = (n: number): string => REL.replace('0199a1b2', `0199a1b${n}`)
-const trashDir = (): string => join(home, '.orca-copies-trash.orca-profile-merge')
+const trashDir = (): string => join(home, '.whale-copies-trash.whale-profile-merge')
 const inTrash = (copy: string): string =>
   join(trashDir(), copy.slice(home.length + 1).replaceAll('\\', '/'))
 
@@ -163,11 +163,11 @@ function run(
 }
 
 beforeEach(() => {
-  root = mkdtempSync(join(tmpdir(), 'orca-codex-copies-'))
+  root = mkdtempSync(join(tmpdir(), 'whale-codex-copies-'))
   home = join(root, 'codex-accounts', 'acct-1', 'home')
   store = join(root, 'codex')
   mkdirSync(home, { recursive: true })
-  writeFileSync(join(home, '.orca-managed-home'), 'acct-1\n')
+  writeFileSync(join(home, '.whale-managed-home'), 'acct-1\n')
 })
 
 afterEach(() => {
@@ -213,7 +213,7 @@ describe('cleanUpCodexAccountCopies', () => {
     expect(events).not.toContain('trash')
     appendFileSync(storeFile(), LINE_2)
     // That walk found nothing to delete: the home is quiet for a day.
-    rmSync(join(home, '.orca-history-copies-quiet'))
+    rmSync(join(home, '.whale-history-copies-quiet'))
     await run({ events })
 
     expect(events).toContain('trash')
@@ -414,8 +414,8 @@ describe('cleanUpCodexAccountCopies', () => {
       Array.from({ length: 1000 }, (_, n) => [`old/${n}.jsonl`, `key-${n}`])
     )
     writeKeptCopies(home, { differs: many, oversized: [] })
-    const record = join(home, '.orca-history-copies-kept.json')
-    const added = join(home, '.orca-history-copies-kept.added.jsonl')
+    const record = join(home, '.whale-history-copies-kept.json')
+    const added = join(home, '.whale-history-copies-kept.added.jsonl')
     const before = lstatSync(record)
     // An append torn by a crash: the next one still keeps its first note.
     writeFileSync(added, '["torn","ke')
@@ -441,7 +441,7 @@ describe('cleanUpCodexAccountCopies', () => {
     put(storeFile(), LINE_1)
     put(conflictCopy(), LINE_1)
     const second = join(root, 'codex-accounts', 'acct-2', 'home')
-    put(join(second, '.orca-managed-home'), 'acct-2\n')
+    put(join(second, '.whale-managed-home'), 'acct-2\n')
     const budgets: number[] = []
 
     await run({
@@ -461,8 +461,8 @@ describe('cleanUpCodexAccountCopies', () => {
   })
 
   it('removes a notes file too large to be real, unread, so later notes are kept', () => {
-    truncateSync(put(join(home, '.orca-history-copies-kept.json'), ''), 300 * 1024 ** 2)
-    truncateSync(put(join(home, '.orca-history-copies-kept.added.jsonl'), ''), 300 * 1024 ** 2)
+    truncateSync(put(join(home, '.whale-history-copies-kept.json'), ''), 300 * 1024 ** 2)
+    truncateSync(put(join(home, '.whale-history-copies-kept.added.jsonl'), ''), 300 * 1024 ** 2)
     const read: string[] = []
     lstatHook.beforeReadFile = (path) => read.push(path)
 
@@ -473,7 +473,7 @@ describe('cleanUpCodexAccountCopies', () => {
   })
 
   it('puts back a copy whose original changed while they were compared', () => {
-    const copy = put(join(trashDir(), 'sessions.orca-profile-merge', REL), LINE_1)
+    const copy = put(join(trashDir(), 'sessions.whale-profile-merge', REL), LINE_1)
     put(storeFile(), LINE_1)
     lstatHook.beforeRead = () => {
       lstatHook.beforeRead = undefined
@@ -486,7 +486,7 @@ describe('cleanUpCodexAccountCopies', () => {
       [
         {
           trashed: copy,
-          from: `sessions.orca-profile-merge/${REL}`,
+          from: `sessions.whale-profile-merge/${REL}`,
           original: storeFile(),
           size: LINE_1.length
         }
@@ -500,7 +500,7 @@ describe('cleanUpCodexAccountCopies', () => {
   })
 
   it('puts back a copy written to since it was listed, unread', () => {
-    const copy = put(join(trashDir(), 'sessions.orca-profile-merge', REL), LINE_1 + LINE_2)
+    const copy = put(join(trashDir(), 'sessions.whale-profile-merge', REL), LINE_1 + LINE_2)
     put(storeFile(), LINE_1 + LINE_2)
     const read = { bytes: 0 }
     lstatHook.beforeRead = () => {
@@ -513,7 +513,7 @@ describe('cleanUpCodexAccountCopies', () => {
       [
         {
           trashed: copy,
-          from: `sessions.orca-profile-merge/${REL}`,
+          from: `sessions.whale-profile-merge/${REL}`,
           original: storeFile(),
           size: LINE_1.length
         }
@@ -554,12 +554,12 @@ describe('cleanUpCodexAccountCopies', () => {
       put(storeFile(), LINE_1)
       put(conflictCopy(), LINE_1)
       // A folder that can't be listed leaves the walk partial, so its old notes are kept.
-      const locked = join(home, 'sessions.orca-profile-merge', '2025')
+      const locked = join(home, 'sessions.whale-profile-merge', '2025')
       mkdirSync(locked, { recursive: true })
       chmodSync(locked, 0o000)
       writeKeptCopies(home, { differs: { 'old/a.jsonl': 'key-a' }, oversized: [] })
-      writeOversizedCopies(home, [`sessions.orca-profile-merge/${otherThread(7)}`])
-      const notes = lstatSync(join(home, '.orca-history-copies-kept.json')).ino
+      writeOversizedCopies(home, [`sessions.whale-profile-merge/${otherThread(7)}`])
+      const notes = lstatSync(join(home, '.whale-history-copies-kept.json')).ino
 
       try {
         listCodexAccountCopies({
@@ -576,7 +576,7 @@ describe('cleanUpCodexAccountCopies', () => {
       }
 
       expect(readKeptCopies(home).oversized).toEqual([])
-      expect(lstatSync(join(home, '.orca-history-copies-kept.json')).ino).toBe(notes)
+      expect(lstatSync(join(home, '.whale-history-copies-kept.json')).ino).toBe(notes)
     }
   )
 
@@ -588,7 +588,7 @@ describe('cleanUpCodexAccountCopies', () => {
     walked.push((await run())?.missing_original ?? -1)
     walked.push((await run())?.missing_original ?? -1)
     // Long past a day old.
-    utimesSync(join(home, '.orca-history-copies-quiet'), new Date(0), new Date(0))
+    utimesSync(join(home, '.whale-history-copies-quiet'), new Date(0), new Date(0))
     walked.push((await run())?.missing_original ?? -1)
 
     expect(walked).toEqual([1, 0, 1])
@@ -596,7 +596,7 @@ describe('cleanUpCodexAccountCopies', () => {
 
   it('reads no notes for a quiet home', () => {
     writeKeptCopies(home, { differs: { 'old/a.jsonl': 'key-a' }, oversized: [] })
-    writeFileSync(join(home, '.orca-history-copies-quiet'), '')
+    writeFileSync(join(home, '.whale-history-copies-quiet'), '')
     const read: string[] = []
     lstatHook.beforeReadFile = (path) => read.push(path)
 
@@ -610,7 +610,7 @@ describe('cleanUpCodexAccountCopies', () => {
       deadline: Infinity
     })
 
-    expect(read.filter((path) => path.includes('.orca-history-copies'))).toEqual([])
+    expect(read.filter((path) => path.includes('.whale-history-copies'))).toEqual([])
   })
 
   it('keeps a copy on macOS when its original is open at the delete', async () => {
@@ -627,7 +627,7 @@ describe('cleanUpCodexAccountCopies', () => {
 
   it('offers the oversized turn to the next home when the first remembers no such pair', async () => {
     const second = join(root, 'codex-accounts', 'acct-2', 'home')
-    put(join(second, '.orca-managed-home'), 'acct-2\n')
+    put(join(second, '.whale-managed-home'), 'acct-2\n')
     const turns: boolean[] = []
 
     await run({
@@ -717,7 +717,7 @@ describe('cleanUpCodexAccountCopies', () => {
   it('prunes only the folders it moved copies out of', async () => {
     put(storeFile(), LINE_1)
     const copy = put(conflictCopy(), LINE_1)
-    const untouched = join(home, 'sessions.orca-profile-merge', '2025', '01', '01')
+    const untouched = join(home, 'sessions.whale-profile-merge', '2025', '01', '01')
     mkdirSync(untouched, { recursive: true })
 
     await run()
@@ -734,7 +734,7 @@ describe('cleanUpCodexAccountCopies', () => {
 
     await run()
 
-    const beside = readdirSync(dirname(newer)).filter((name) => name.includes('.orca-leftover-'))
+    const beside = readdirSync(dirname(newer)).filter((name) => name.includes('.whale-leftover-'))
     expect(beside).toHaveLength(1)
     expect(readFileSync(join(dirname(newer), beside[0]), 'utf8')).toBe(LINE_1)
     expect(readFileSync(newer, 'utf8')).toBe(LINE_1 + LINE_2 + LINE_2)
@@ -781,8 +781,8 @@ describe('cleanUpCodexAccountCopies', () => {
     expect(existsSync(copy)).toBe(true)
   })
 
-  it('touches nothing in a folder that is not an Orca account home', async () => {
-    rmSync(join(home, '.orca-managed-home'))
+  it('touches nothing in a folder that is not an Whale account home', async () => {
+    rmSync(join(home, '.whale-managed-home'))
     put(storeFile(), LINE_1)
     const copy = put(conflictCopy(), LINE_1)
 
@@ -795,7 +795,7 @@ describe('cleanUpCodexAccountCopies', () => {
     put(storeFile(), LINE_1)
     const elsewhere = join(root, 'backup')
     const backupCopy = put(join(elsewhere, REL), LINE_1)
-    symlinkSync(elsewhere, join(home, 'sessions.orca-profile-merge'), 'junction')
+    symlinkSync(elsewhere, join(home, 'sessions.whale-profile-merge'), 'junction')
 
     await run()
 
@@ -847,7 +847,7 @@ describe('compareTrashedCopies', () => {
       }
       const copy = (trashed: string, rel: string) => ({
         trashed,
-        from: `sessions.orca-profile-merge/${rel}`,
+        from: `sessions.whale-profile-merge/${rel}`,
         original: storeFile(rel),
         size: LINE_1.length
       })

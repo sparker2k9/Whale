@@ -23,7 +23,7 @@ import type { ProviderRateLimits } from '../../shared/agent-usage/rate-limits/ra
 function createStoreInstance() {
   return createEncryptedApiKeyFileStore({
     fileName: 'deepseek-api-key.enc',
-    envelopePrefix: 'orca-deepseek-api-key:v1:',
+    envelopePrefix: 'whale-deepseek-api-key:v1:',
     providerLabel: 'DeepSeek',
     logScope: 'deepseek'
   })
@@ -33,7 +33,7 @@ describe('createEncryptedApiKeyFileStore cross-process invalidation', () => {
   let decryptCalls = 0
 
   beforeEach(() => {
-    homeState.dir = mkdtempSync(join(tmpdir(), 'orca-key-store-'))
+    homeState.dir = mkdtempSync(join(tmpdir(), 'whale-key-store-'))
     decryptCalls = 0
     setSecretStore({
       isEncryptionAvailable: () => true,
@@ -93,7 +93,7 @@ describe('createEncryptedApiKeyFileStore cross-process invalidation', () => {
     const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
     writeFileSync(
       processA.envelopeFile().path,
-      `orca-deepseek-api-key:v1:encrypted:${Buffer.from('other-app-seal', 'utf8').toString('base64')}`,
+      `whale-deepseek-api-key:v1:encrypted:${Buffer.from('other-app-seal', 'utf8').toString('base64')}`,
       'utf8'
     )
     await expect(processA.read()).rejects.toThrow('DeepSeek API key could not be decrypted')

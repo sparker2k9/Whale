@@ -19,7 +19,7 @@ describe('integration state file cache reads', () => {
   it.each([10, 100])(
     'reads once for %i concurrent misses and again after an edit',
     async (count) => {
-      const dir = mkdtempSync(join(tmpdir(), 'orca-state-cache-'))
+      const dir = mkdtempSync(join(tmpdir(), 'whale-state-cache-'))
       dirs.push(dir)
       const file = join(dir, 'state.json')
       writeFileSync(file, 'a')

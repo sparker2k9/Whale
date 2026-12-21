@@ -78,7 +78,7 @@ function opener(
 async function openWith(
   open: ReturnType<typeof opener>
 ): Promise<{ started: boolean; outcome: unknown }> {
-  const folder = mkdtempSync(join(tmpdir(), 'orca-codex-own-launch-'))
+  const folder = mkdtempSync(join(tmpdir(), 'whale-codex-own-launch-'))
   folders.push(folder)
   const mark = join(folder, 'started')
   const ownLaunch = {

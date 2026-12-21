@@ -1,4 +1,4 @@
-// Guards PR #62474: a run of logged resizes, each reflowing full scrollback, held orcad's event loop for seconds.
+// Guards PR #62474: a run of logged resizes, each reflowing full scrollback, held whaled's event loop for seconds.
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ColdRestoreReplayWriter } from './cold-restore-replay-writer'
 import { DurableHistoryReplayEmulator } from './durable-history-replay-emulator'

@@ -60,7 +60,7 @@ afterEach(() => {
 })
 
 function createHealFixture(threadCount: number): CodexSessionIndexHealPaths {
-  root = mkdtempSync(join(tmpdir(), 'orca-index-heal-'))
+  root = mkdtempSync(join(tmpdir(), 'whale-index-heal-'))
   const systemSessionsRoot = join(root, 'codex', 'sessions')
   const stateDir = join(root, 'backfill-state')
   mkdirSync(systemSessionsRoot, { recursive: true })

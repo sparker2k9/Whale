@@ -1,10 +1,10 @@
 import { stat } from 'node:fs/promises'
 import { dirname } from 'node:path'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 
 // Older builds launched probes through LaunchServices, which could leave one suspended forever.
 const LEFTOVER_PROBE =
-  /^\/.*\/Contents\/MacOS\/orca-computer-use-macos --permission-status-file (\/.*\/orca-computer-use-permissions-[A-Za-z0-9]{6}\/status\.json)$/
+  /^\/.*\/Contents\/MacOS\/whale-computer-use-macos --permission-status-file (\/.*\/whale-computer-use-permissions-[A-Za-z0-9]{6}\/status\.json)$/
 // Those probes gave up after 10 s, so an older one is leaked even if its probe directory survived a crash.
 const LEFTOVER_PROBE_MIN_AGE_SECONDS = 60
 
@@ -37,7 +37,7 @@ export async function reapLeftoverMacOSPermissionStatusHelpers(): Promise<void> 
     if (!statusPath) {
       continue
     }
-    // A probe deletes its directory when it finishes, so a young probe with one may still be live in another Orca.
+    // A probe deletes its directory when it finishes, so a young probe with one may still be live in another Whale.
     if (
       elapsedSeconds(match[3]) < LEFTOVER_PROBE_MIN_AGE_SECONDS &&
       (await probeDirectoryMayExist(dirname(statusPath)))

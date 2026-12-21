@@ -15,7 +15,7 @@ import { fileStatSignature } from '../filesystem/file-stat-signature'
 import { ApiKeyFileUnreadableError } from './api-key-file-unreadable-error'
 
 type EncryptedApiKeyFileStore = {
-  /** Envelope location and prefix used by orcad's plaintext migration. */
+  /** Envelope location and prefix used by whaled's plaintext migration. */
   envelopeFile: () => { path: string; envelopePrefix: string }
   protection: () => Promise<SecretAtRestProtection | null>
   has: () => Promise<boolean>
@@ -49,12 +49,12 @@ export function createEncryptedApiKeyFileStore({
     payload: Buffer
   }
 
-  function getOrcaDir(): string {
-    return join(homedir(), '.orca')
+  function getwhaledir(): string {
+    return join(homedir(), '.whale')
   }
 
   function getApiKeyPath(): string {
-    return join(getOrcaDir(), fileName)
+    return join(getwhaledir(), fileName)
   }
 
   function keyFileSignature(stats: BigIntStats): string | null {

@@ -5,7 +5,7 @@ import { resolvePromotionWriteTarget } from './config-settings-promotion-write-t
 import { ConcurrentFileEditError } from '../../../filesystem/concurrent-file-edit-guard'
 import { writeTomlConfigAtomically } from '../toml/config-toml-atomic-write'
 import { resolvesIntoWslShare } from '../../../wsl/filesystem/wsl-share-path-resolution'
-import { getOrcaManagedCodexHomePath, getSystemCodexHomePath } from '../homes/codex-home-paths'
+import { getWhaleManagedCodexHomePath, getSystemCodexHomePath } from '../homes/codex-home-paths'
 import { upsertPromotedSettingsInContent } from './codex-config-settings-upsert'
 import {
   PROMOTED_STRUCTURED_KEYS,
@@ -47,7 +47,7 @@ export type CodexSettingsBaselineSnapshotOptions = {
 
 /** Snapshot only after a successful mirror so pending runtime changes remain promotable. */
 export function snapshotCodexRuntimeSettingsBaseline(
-  runtimeHomePath = getOrcaManagedCodexHomePath(),
+  runtimeHomePath = getWhaleManagedCodexHomePath(),
   options: CodexSettingsBaselineSnapshotOptions = {}
 ): boolean {
   try {
@@ -110,7 +110,7 @@ export type CodexSettingsPromotionPlan = {
 
 function getHostPromotionHomes(): CodexSettingsPromotionHomes {
   return {
-    runtimeHomePath: getOrcaManagedCodexHomePath(),
+    runtimeHomePath: getWhaleManagedCodexHomePath(),
     systemHomePath: getSystemCodexHomePath()
   }
 }
@@ -137,7 +137,7 @@ export function promoteCodexRuntimeSettingsToSystem(
 
 const PUBLISH_ATTEMPTS = 3
 
-/** Null when the user saved the source config after Orca read it; the caller redoes the pass. */
+/** Null when the user saved the source config after Whale read it; the caller redoes the pass. */
 function promoteCodexRuntimeSettingsToSystemUnsafe(
   homes: CodexSettingsPromotionHomes
 ): CodexSettingsPromotionPlan | null {

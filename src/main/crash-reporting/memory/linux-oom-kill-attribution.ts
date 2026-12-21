@@ -6,10 +6,10 @@ import type { LinuxOomKillCounters } from './linux-oom-kill-reader'
 type CrashReportDetails = Record<string, CrashReportDetailValue>
 
 export type LinuxOomKillVerdict =
-  | 'orca-cgroup-oom-kill'
+  | 'whale-cgroup-oom-kill'
   | 'shared-cgroup-oom-kill'
   | 'daemon-cgroup-oom-kill'
-  | 'oom-kill-outside-orca-cgroups'
+  | 'oom-kill-outside-whale-cgroups'
   | 'host-oom-kill-unattributed'
   | 'no-kernel-oom-kill'
 
@@ -29,7 +29,7 @@ function oomKillVerdict(params: {
   cgroupExclusive: boolean
 }): LinuxOomKillVerdict | undefined {
   if ((params.cgroupDelta ?? 0) > 0 || (params.cgroupGroupDelta ?? 0) > 0) {
-    return params.cgroupExclusive ? 'orca-cgroup-oom-kill' : 'shared-cgroup-oom-kill'
+    return params.cgroupExclusive ? 'whale-cgroup-oom-kill' : 'shared-cgroup-oom-kill'
   }
   if ((params.daemonCgroupDelta ?? 0) > 0 || (params.daemonCgroupGroupDelta ?? 0) > 0) {
     return 'daemon-cgroup-oom-kill'
@@ -41,11 +41,11 @@ function oomKillVerdict(params: {
   if (params.vmstatDelta === undefined) {
     return undefined
   }
-  const orcaCgroupQuiet =
+  const whaleCgroupQuiet =
     params.cgroupDelta === 0 &&
     (params.cgroupGroupDelta === undefined || params.cgroupGroupDelta === 0)
-  return orcaCgroupQuiet && params.daemonCovered
-    ? 'oom-kill-outside-orca-cgroups'
+  return whaleCgroupQuiet && params.daemonCovered
+    ? 'oom-kill-outside-whale-cgroups'
     : 'host-oom-kill-unattributed'
 }
 
@@ -139,7 +139,7 @@ export function buildLinuxOomKillDetails(
       baseline.daemonSharesCgroup === true &&
       current.daemonCgroupPath === undefined)
   const cgroupExclusive =
-    current.cgroupLeafKind === 'orca' &&
+    current.cgroupLeafKind === 'whale' &&
     baseline.daemonSharesCgroup !== true &&
     current.daemonSharesCgroup !== true
 
@@ -156,7 +156,7 @@ export function buildLinuxOomKillDetails(
     details.linuxOomKillVerdict = verdict
   }
   const scope =
-    verdict === 'orca-cgroup-oom-kill' || verdict === 'shared-cgroup-oom-kill'
+    verdict === 'whale-cgroup-oom-kill' || verdict === 'shared-cgroup-oom-kill'
       ? oomKillScope(baseline, current)
       : undefined
   if (scope) {

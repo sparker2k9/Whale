@@ -31,7 +31,7 @@ afterEach(() => {
 
 describe('resolveTrustedCodexSessionResumeHome', () => {
   it('trusts a canonical rollout under a junction-backed home and rejects a dated directory escape', async () => {
-    const root = realpathSync.native(mkdtempSync(join(tmpdir(), 'orca-codex-junction-')))
+    const root = realpathSync.native(mkdtempSync(join(tmpdir(), 'whale-codex-junction-')))
     tempRoots.push(root)
     const physicalHome = join(root, 'physical-home')
     const homePath = join(root, '.codex')
@@ -47,7 +47,7 @@ describe('resolveTrustedCodexSessionResumeHome', () => {
     mkdirSync(outside)
     writeFileSync(join(outside, 'rollout-a.jsonl'), '{}\n')
     symlinkSync(outside, join(physicalSessions, '2026', '12', '05'), 'junction')
-    const wslHome = String.raw`\\wsl$\OrcaFixture\home\fixture\.codex`
+    const wslHome = String.raw`\\wsl$\WhaleFixture\home\fixture\.codex`
     vi.mocked(realpath).mockClear()
 
     const find = (transcriptPath: string) =>
@@ -75,7 +75,7 @@ describe('resolveTrustedCodexSessionResumeHome', () => {
   })
 
   it('prefers the selected-account home over list order on canonical junction fallback', async () => {
-    const root = realpathSync.native(mkdtempSync(join(tmpdir(), 'orca-codex-junction-rank-')))
+    const root = realpathSync.native(mkdtempSync(join(tmpdir(), 'whale-codex-junction-rank-')))
     tempRoots.push(root)
     const physicalSessions = join(root, 'shared-sessions')
     const rollout = join('2026', '12', '04', 'rollout-a.jsonl')
@@ -158,7 +158,7 @@ describe('resolveTrustedCodexSessionResumeHome', () => {
   })
 
   it('requires the transcript provenance to name a regular rollout file', async () => {
-    const homePath = mkdtempSync(join(tmpdir(), 'orca-codex-resume-home-'))
+    const homePath = mkdtempSync(join(tmpdir(), 'whale-codex-resume-home-'))
     tempRoots.push(homePath)
     const rolloutDirectory = join(homePath, 'sessions', '2026', '07', '20', 'rollout-a.jsonl')
     mkdirSync(rolloutDirectory, { recursive: true })
@@ -181,7 +181,7 @@ describe('resolveTrustedCodexSessionResumeHome', () => {
   })
 
   it('follows Codex when a persisted plain rollout was compressed in place', async () => {
-    const homePath = mkdtempSync(join(tmpdir(), 'orca-codex-resume-home-'))
+    const homePath = mkdtempSync(join(tmpdir(), 'whale-codex-resume-home-'))
     tempRoots.push(homePath)
     const plainPath = join(
       homePath,
@@ -216,7 +216,7 @@ describe('resolveTrustedCodexSessionResumeHome', () => {
   })
 
   it('finds compressed rollouts for legacy records without transcript provenance', async () => {
-    const homePath = mkdtempSync(join(tmpdir(), 'orca-codex-resume-home-'))
+    const homePath = mkdtempSync(join(tmpdir(), 'whale-codex-resume-home-'))
     tempRoots.push(homePath)
     const sessionId = '019f81b9-19a9-7651-a8d1-352d9420bd11'
     const compressedPath = join(
@@ -262,7 +262,7 @@ describe('resolveTrustedCodexSessionResumeHome', () => {
 
 describe('resolveCodexSessionResumeProvenance', () => {
   function writeRollout(sessionId: string): { homePath: string; rolloutPath: string } {
-    const homePath = mkdtempSync(join(tmpdir(), 'orca-codex-resume-provenance-'))
+    const homePath = mkdtempSync(join(tmpdir(), 'whale-codex-resume-provenance-'))
     tempRoots.push(homePath)
     const rolloutPath = join(
       homePath,
@@ -277,10 +277,10 @@ describe('resolveCodexSessionResumeProvenance', () => {
     return { homePath, rolloutPath }
   }
 
-  it('starts fresh for a rollout file that really exists under a home Orca no longer trusts', async () => {
+  it('starts fresh for a rollout file that really exists under a home Whale no longer trusts', async () => {
     const sessionId = '019f81b9-19a9-7651-a8d1-352d9420bd11'
     const removed = writeRollout(sessionId)
-    const trusted = mkdtempSync(join(tmpdir(), 'orca-codex-resume-provenance-'))
+    const trusted = mkdtempSync(join(tmpdir(), 'whale-codex-resume-provenance-'))
     tempRoots.push(trusted)
 
     await expect(

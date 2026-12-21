@@ -35,12 +35,12 @@ export async function pickImportForm(
   return !compressed?.isFile() || plainWins(plain, compressed) ? key : compressedName
 }
 
-/** `.orca-import-<runId>-<uuid>.tmp`: never a rollout name, and swept once its run is long gone. */
+/** `.whale-import-<runId>-<uuid>.tmp`: never a rollout name, and swept once its run is long gone. */
 export function stagedImportPath(folder: string, runId: string): string {
-  return join(folder, `.orca-import-${runId}-${randomUUID()}.tmp`)
+  return join(folder, `.whale-import-${runId}-${randomUUID()}.tmp`)
 }
 
-// Store folders a probe found without hard links; tried again once the setting changes or Orca restarts.
+// Store folders a probe found without hard links; tried again once the setting changes or Whale restarts.
 const foldersWithoutHardLinks = new Set<string>()
 
 export function forgetStoreFoldersWithoutHardLinks(): void {

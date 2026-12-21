@@ -1,5 +1,5 @@
 import { spawn } from 'node:child_process'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { assertTeamAllowsComputerUse } from '../computer-team-policy'
 import { RuntimeClientError } from '../runtime-client-error'
 import {
@@ -18,7 +18,7 @@ import type {
   ComputerUsePermissionStatusResult
 } from '../../../shared/computer/computer-use-permissions-types'
 
-const DEFAULT_COMPUTER_USE_BUNDLE_ID = 'com.stablyai.orca.computer-use'
+const DEFAULT_COMPUTER_USE_BUNDLE_ID = 'com.sparker2k9.whale.computer-use'
 
 // One setup-helper spawn per 5s across every permission, on the monotonic clock; claimed synchronously.
 const SETUP_HELPER_LAUNCH_WINDOW_MS = 5_000
@@ -35,7 +35,7 @@ let setupGeneration = 0
 // Opens that arrive mid-reset wait for it, so reset's helper cleanup can't kill what they open.
 let resetInProgress: Promise<ComputerUsePermissionResetResult> | null = null
 
-/** `locale` comes from the desktop caller; orcad and CLI opens leave the helper on its default copy. */
+/** `locale` comes from the desktop caller; whaled and CLI opens leave the helper on its default copy. */
 export function openComputerUsePermissions(
   permissionId?: ComputerUsePermissionId,
   options: { locale?: string; skipGranted?: boolean } = {}
@@ -180,7 +180,7 @@ async function openComputerUsePermissionsAsync(
 
   const helperAppPath = resolveMacOSComputerUseAppPath()
   if (!helperAppPath) {
-    throw new RuntimeClientError('accessibility_error', 'Orca Computer Use.app was not found')
+    throw new RuntimeClientError('accessibility_error', 'Whale Computer Use.app was not found')
   }
   // Wait out a reset before reading status, so this Open never sees pre-reset grants.
   while (resetInProgress) {
@@ -201,7 +201,7 @@ async function openComputerUsePermissionsAsync(
     // An error rather than launchedHelper: false, which clients render as "setup complete".
     throw new RuntimeClientError(
       'accessibility_error',
-      'Computer Use setup was cancelled because permissions were reset or Orca is quitting'
+      'Computer Use setup was cancelled because permissions were reset or Whale is quitting'
     )
   }
 
@@ -231,7 +231,7 @@ async function openComputerUsePermissionsAsync(
   if (launch === 'cancelled') {
     throw new RuntimeClientError(
       'accessibility_error',
-      'Computer Use setup was cancelled because permissions were reset or Orca is quitting'
+      'Computer Use setup was cancelled because permissions were reset or Whale is quitting'
     )
   }
 
@@ -279,7 +279,7 @@ async function resetComputerUsePermissionsAsync(): Promise<ComputerUsePermission
 
   const helperAppPath = resolveMacOSComputerUseAppPath()
   if (!helperAppPath) {
-    throw new RuntimeClientError('accessibility_error', 'Orca Computer Use.app was not found')
+    throw new RuntimeClientError('accessibility_error', 'Whale Computer Use.app was not found')
   }
 
   const unavailableReason = resolveComputerUseHelperUnavailableReason()
@@ -307,8 +307,8 @@ async function resetComputerUsePermissionsAsync(): Promise<ComputerUsePermission
 async function closeExistingPermissionHelpers(): Promise<void> {
   // Preserve concurrent status probes when replacing permission-setup helpers.
   const setupHelperPatterns = [
-    'orca-computer-use-macos[[:space:]]+--permission([[:space:]]|$)',
-    'orca-computer-use-macos[[:space:]]+--permissions([[:space:]]|$)'
+    'whale-computer-use-macos[[:space:]]+--permission([[:space:]]|$)',
+    'whale-computer-use-macos[[:space:]]+--permissions([[:space:]]|$)'
   ]
   for (const pattern of setupHelperPatterns) {
     // Only actual completion permits a later launch; a timeout can settle before child exit.
@@ -339,5 +339,5 @@ function nextPermissionStep(
   if (!missing) {
     return null
   }
-  return `Grant ${missing.id === 'accessibility' ? 'Accessibility' : 'Screen Recording'} to Orca Computer Use, then retry get-app-state.`
+  return `Grant ${missing.id === 'accessibility' ? 'Accessibility' : 'Screen Recording'} to Whale Computer Use, then retry get-app-state.`
 }

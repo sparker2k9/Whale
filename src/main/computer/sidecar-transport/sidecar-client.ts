@@ -19,7 +19,7 @@ import {
   type ComputerSidecarMethod
 } from './computer-sidecar-process'
 
-// Bundled beside orcad.js on servers and under out/main on desktop.
+// Bundled beside whaled.js on servers and under out/main on desktop.
 export const COMPUTER_SIDECAR_ENTRY_FILENAME = 'computer-sidecar.js'
 export { computerSidecarMissingMessage }
 

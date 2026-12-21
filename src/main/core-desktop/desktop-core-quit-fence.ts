@@ -1,7 +1,7 @@
 import type { DesktopCore } from './desktop-core'
 import { awaitPackedRefsLockRelease } from '../git/refs/maintenance/local-repo-ref-maintenance'
 import { cancelHistoryGc } from '../pty/history/terminal-history-gc'
-import { flushUnsavedCloudSessions } from '../orca-profiles/cloud-session/profile-cloud-session-owner'
+import { flushUnsavedCloudSessions } from '../whale-profiles/cloud-session/profile-cloud-session-owner'
 
 export function fenceDesktopCore(core: DesktopCore): void {
   flushUnsavedCloudSessions()

@@ -63,7 +63,7 @@ const send = (conversation: ConnectorConversation, text: string, extra = {}) => 
 let orchestration: OrchestrationDb
 
 beforeEach(() => {
-  testState.dir = mkdtempSync(join(tmpdir(), 'orca-opaque-slack-place-'))
+  testState.dir = mkdtempSync(join(tmpdir(), 'whale-opaque-slack-place-'))
   orchestration = new OrchestrationDb(join(testState.dir, 'orchestration.db'))
   journal.items = []
 })

@@ -3,8 +3,8 @@ import { access, mkdir, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
 import { createInterface } from 'node:readline'
 import type { ChildProcessWithoutNullStreams } from 'node:child_process'
-import { spawnProcess } from '@orca/process-host'
-import { windowsPowerShellPath } from '@orca/process-host/windows-system-binary'
+import { spawnProcess } from '@whale/process-host'
+import { windowsPowerShellPath } from '@whale/process-host/windows-system-binary'
 import { isDefinitiveAbsence } from '../../../../shared/errors/definitive-filesystem-absence'
 import { DirectoryLinkError, lstatIfPresent } from '../../../filesystem/merged-directory-link'
 import {
@@ -62,9 +62,9 @@ export async function startCodexThreadLockProbe(
   const stdin = sweepViaStdin ? `${sweepIds.map((id) => id.toLowerCase()).join('\n')}\n` : undefined
   const env = {
     ...process.env,
-    ORCA_CODEX_THREAD_IDS: threadIds.join(',').toLowerCase(),
-    ORCA_CODEX_SWEEP_IDS: sweepViaStdin ? '' : sweepIds.join(',').toLowerCase(),
-    ...(sweepViaStdin ? { ORCA_CODEX_SWEEP_STDIN: '1' } : {})
+    WHALE_CODEX_THREAD_IDS: threadIds.join(',').toLowerCase(),
+    WHALE_CODEX_SWEEP_IDS: sweepViaStdin ? '' : sweepIds.join(',').toLowerCase(),
+    ...(sweepViaStdin ? { WHALE_CODEX_SWEEP_STDIN: '1' } : {})
   }
   const run = (spec: ProbeSpec): Promise<LockHold | null> =>
     runProbe(spec, hold, onSpawn, options.signal)
@@ -74,8 +74,8 @@ export async function startCodexThreadLockProbe(
       args: ['-NoLogo', '-NoProfile', '-NonInteractive', '-Command', POWERSHELL_PROBE],
       env: {
         ...env,
-        ORCA_CODEX_THREAD_LOCKS: dirs.join('|'),
-        ORCA_CODEX_HOLD: options.windowsWriterProbe ?? (hold ? '1' : '0')
+        WHALE_CODEX_THREAD_LOCKS: dirs.join('|'),
+        WHALE_CODEX_HOLD: options.windowsWriterProbe ?? (hold ? '1' : '0')
       },
       stdin
     })

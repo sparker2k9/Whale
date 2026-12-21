@@ -7,7 +7,7 @@ import type {
   CodexRolloutReferencesWorkerData
 } from './codex-rollout-history-references-protocol'
 
-installWorkerSendLedger('orca-codex-rollout-references')
+installWorkerSendLedger('whale-codex-rollout-references')
 
 if (!parentPort) {
   throw new Error('Codex rollout references worker must run with a parent port.')

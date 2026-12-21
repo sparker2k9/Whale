@@ -16,7 +16,7 @@ const PLUGIN_SKILL = 'superpowers:brainstorming'
 let workspace: string
 
 beforeEach(async () => {
-  workspace = await mkdtemp(join(tmpdir(), 'orca-66753-codex-skills-'))
+  workspace = await mkdtemp(join(tmpdir(), 'whale-66753-codex-skills-'))
 })
 
 afterEach(async () => {
@@ -108,7 +108,7 @@ describe('codex at-rest skills probe', () => {
   })
 
   it('ignores the skills/changed that setting skill roots reports before any list', async () => {
-    const { catalog, lists, skillsChanged } = scriptedAppServer({ roots: ['/orca/skills'] })
+    const { catalog, lists, skillsChanged } = scriptedAppServer({ roots: ['/whale/skills'] })
     try {
       await catalog.settled(record, 5_000, true)
       expect(lists).toHaveLength(1)

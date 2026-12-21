@@ -7,8 +7,8 @@ import {
   ConnectorWakeOfferSchema
 } from '../../../cloud/packages/connector-contract/src/wake-messages'
 import { mainSessionFetch } from '../network/main-session-fetch'
-import type { OrcaCloudWakeToken } from '../orca-profiles/cloud-session/profile-cloud-session-exchange'
-import { OrcaCloudRequestError } from '../orca-profiles/cloud-auth/profile-cloud-client'
+import type { WhaleCloudWakeToken } from '../whale-profiles/cloud-session/profile-cloud-session-exchange'
+import { WhaleCloudRequestError } from '../whale-profiles/cloud-auth/profile-cloud-client'
 import {
   requestConnector,
   SIGNED_OUT,
@@ -20,8 +20,8 @@ import type { ConnectorWakeTokenResult } from './connector-transport'
 import type { ConnectorWakeSocketFactory } from './connector-wake-socket'
 
 // On a share-list answer only while this desktop is in the cloud's rollout; absent, no socket.
-const WAKE_URL_HEADER = 'x-orca-wake-url'
-const MACHINE_ID_HEADER = 'x-orca-machine-id'
+const WAKE_URL_HEADER = 'x-whale-wake-url'
+const MACHINE_ID_HEADER = 'x-whale-machine-id'
 
 export type InviteWakeEvent = 'opened' | 'closed' | 'shares-changed'
 
@@ -31,7 +31,7 @@ export type InviteWakeSignIn = {
   /** This install's id, the one connector tokens are minted for. */
   machineId: () => Promise<string>
   /** The session's wake token, after its usual refresh when its access token is about to expire. */
-  freshWakeToken: () => Promise<OrcaCloudWakeToken | null>
+  freshWakeToken: () => Promise<WhaleCloudWakeToken | null>
 }
 
 export type ShareReadOptions = { timeoutMs?: number; signal?: AbortSignal }
@@ -67,7 +67,7 @@ export class InviteWake {
   private offered: { url: string; token: string } | null = null
   private dialed: string | null = null
   // The newest wake token the session gave a read or a dial.
-  private issued: OrcaCloudWakeToken | null = null
+  private issued: WhaleCloudWakeToken | null = null
   // Country refused or a frame too big: no socket until the app restarts.
   private halted = false
   private readonly now: () => number
@@ -185,7 +185,7 @@ export class InviteWake {
     if (this.deps.connectorHolds() || !this.deps.account() || !this.deps.signIn) {
       return 'none'
     }
-    let token: OrcaCloudWakeToken | null
+    let token: WhaleCloudWakeToken | null
     try {
       token = await this.deps.signIn.freshWakeToken()
     } catch {
@@ -242,13 +242,13 @@ export async function readSharesWithSignIn<TSchema extends z.ZodType>(request: {
       )
       // `call` refreshes the session and asks once more; a second 401 is the answer.
       if (!result.ok && result.status === 401) {
-        throw new OrcaCloudRequestError(401)
+        throw new WhaleCloudRequestError(401)
       }
       return { result, wakeUrl: result.ok ? wakeUrl : null }
     })
     return outcome.status === 'ok' ? outcome.value : { result: SIGNED_OUT, wakeUrl: null }
   } catch (error) {
-    const refused = error instanceof OrcaCloudRequestError && error.statusCode === 401
+    const refused = error instanceof WhaleCloudRequestError && error.statusCode === 401
     return {
       result: refused
         ? { ok: false, status: 401, error: null, retryAfterMs: null }

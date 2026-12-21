@@ -260,7 +260,7 @@ it('logs and reports 0 healed when tombstone admission is rejected', async () =>
     journal: {
       reads: {
         visitItems: async (_filter, visit) => {
-          const itemId = `orca:${encodeURIComponent(`codex-prompt:${THREAD}:mcp-elicitation:11111111-1111-4111-8111-111111111111:101`)}`
+          const itemId = `whale:${encodeURIComponent(`codex-prompt:${THREAD}:mcp-elicitation:11111111-1111-4111-8111-111111111111:101`)}`
           const body = {
             kind: 'approval' as const,
             title: 'Allow Gmail to send an email?',

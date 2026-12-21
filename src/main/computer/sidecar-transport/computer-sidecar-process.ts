@@ -1,11 +1,11 @@
-import { spawnProcess } from '@orca/process-host'
-import { forkProcess } from '@orca/process-host/fork-process'
+import { spawnProcess } from '@whale/process-host'
+import { forkProcess } from '@whale/process-host/fork-process'
 import type { ChildProcess } from 'node:child_process'
 import { access } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { isBunStandaloneRuntime } from '../../../shared/runtime/bun-compiled-executable'
 import { deleteEnvKeys, nodeModeEnv } from '../../../shared/runtime/install-sibling-require'
-import { buildOrcaInternalChildArgs } from '../../../shared/runtime/orcad-internal-child'
+import { buildWhaleInternalChildArgs } from '../../../shared/runtime/whaled-internal-child'
 import { getAppEnvironment, hasAppEnvironment } from '../../../shared/app-lifecycle/app-environment'
 import { RuntimeClientError } from '../runtime-client-error'
 import { COMPUTER_SIDECAR_DEV_BUILD_ENV } from './computer-sidecar-dev-build-env'
@@ -53,7 +53,7 @@ const IDLE_SHUTDOWN_MS = 2 * 60_000
 function ignoreStaleChildError(): void {}
 
 export function computerSidecarMissingMessage(entryPath: string): string {
-  return `Computer use isn't available on this host: its Orca install has no computer-use sidecar (${entryPath}). On an Orca server installed before computer use shipped with it, update or reprovision the server.`
+  return `Computer use isn't available on this host: its Whale install has no computer-use sidecar (${entryPath}). On an Whale server installed before computer use shipped with it, update or reprovision the server.`
 }
 
 export class ComputerSidecarProcess {
@@ -166,14 +166,14 @@ export class ComputerSidecarProcess {
 
     const baseEnv = {
       ...process.env,
-      ORCA_COMPUTER_SIDECAR: '1',
+      WHALE_COMPUTER_SIDECAR: '1',
       [COMPUTER_SIDECAR_DEV_BUILD_ENV]:
         hasAppEnvironment() && !getAppEnvironment().isPackaged() ? '1' : '0'
     }
     const child = internalRuntimeExec
       ? spawnProcess({
           program: internalRuntimeExec,
-          args: buildOrcaInternalChildArgs('computer-sidecar'),
+          args: buildWhaleInternalChildArgs('computer-sidecar'),
           cwd: dirname(internalRuntimeExec),
           stdio: ['ignore', 'pipe', 'pipe', 'ipc'],
           env: (() => {

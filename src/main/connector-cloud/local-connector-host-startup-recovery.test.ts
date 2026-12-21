@@ -23,7 +23,7 @@ import type { RpcContext } from '../runtime/rpc/core'
 import { BOT_LARK_METHODS } from '../runtime/rpc/methods/bots-lark'
 import { BOT_TELEGRAM_METHODS } from '../runtime/rpc/methods/bots-telegram'
 
-const SECRET_STORE_SLOT = Symbol.for('orca.host.secretStore')
+const SECRET_STORE_SLOT = Symbol.for('whale.host.secretStore')
 const LARK_APP_ID = 'cli_a1b2c3d4e5f60001'
 const LARK_APP_SECRET = 'sec_valid_lark_secret_99'
 const TELEGRAM_BOT_ID = '777001'
@@ -127,7 +127,7 @@ describe('local connector host startup failure & recovery (Lark + Telegram real 
     } else {
       Reflect.deleteProperty(globalThis, SECRET_STORE_SLOT)
     }
-    delete process.env.ORCA_TELEGRAM_API_BASE_URL
+    delete process.env.WHALE_TELEGRAM_API_BASE_URL
     vi.restoreAllMocks()
     for (const dir of dirs.splice(0)) {
       rmSync(dir, { recursive: true, force: true })
@@ -385,7 +385,7 @@ describe('local connector host startup failure & recovery (Lark + Telegram real 
       supports_inline_queries: false
     })
     await fake.start()
-    process.env.ORCA_TELEGRAM_API_BASE_URL = fake.baseUrl
+    process.env.WHALE_TELEGRAM_API_BASE_URL = fake.baseUrl
 
     // Case A: corrupt bots.enc with ZERO bot.telegramBots records must report credentials_unreadable, not ok-empty.
     const emptyBot = makeBot()

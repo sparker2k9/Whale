@@ -27,7 +27,7 @@ export function resolveDesktopScriptProviderPath(
   const packaged = layout.resourcesPath
     ? [packagedDesktopScriptProviderPath(layout.resourcesPath, platform)]
     : []
-  // orcad has no resourcesPath; its bundled sidecar (this module's main bundle dir) holds the runtimes.
+  // whaled has no resourcesPath; its bundled sidecar (this module's main bundle dir) holds the runtimes.
   const bundled = join(layout.moduleDir, relativePath)
   // Resolve dev scripts from the bundle dir (never process.cwd()), and omit them in packaged builds.
   const checkoutRoot = resolveDevCheckoutRoot(layout)

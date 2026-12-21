@@ -1,5 +1,5 @@
 // This install's connector host key: proves to the auth service that a mint comes from the machine
-// that owns the install id, so a leaked id alone can't act as this host. The Orca Cloud connector
+// that owns the install id, so a leaked id alone can't act as this host. The Whale Cloud connector
 // service verifies it.
 import {
   createHash,
@@ -21,7 +21,7 @@ export const CONNECTOR_HOST_KEY_FILENAME = 'connector-host-key.json'
 // replace the key until the cloud accepts (it does only right after a fresh sign-in).
 const RESET_PENDING_PREFIX = 'connector-host-key-reset-pending.'
 const MAX_KEY_FILE_BYTES = 4 * 1024
-const PROOF_CONTEXT = 'orca-connector-host-proof/v1'
+const PROOF_CONTEXT = 'whale-connector-host-proof/v1'
 
 const KeyFile = lazyZodSchema(() =>
   z.object({ privateKey: z.string().regex(/^[A-Za-z0-9_-]{40,200}$/) }).strict()

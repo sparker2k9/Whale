@@ -81,7 +81,7 @@ export class CodexJournalCompactions {
     const sizes = this.running.get(event.threadId) ?? previous?.sizes
     const admission = appendCodexLifecycleItem(
       this.sink,
-      { provider: 'orca', clientMessageId: `codex-compaction:${key}` },
+      { provider: 'whale', clientMessageId: `codex-compaction:${key}` },
       agentSessionCompactionRow(sizes?.before, sizes?.after),
       this.attributionFor(event.threadId, turnId)
     )

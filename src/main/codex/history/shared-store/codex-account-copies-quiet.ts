@@ -5,7 +5,7 @@ import { replaceSidecarFile, sidecarStats, unlinkSidecarFile } from './codex-acc
 // whose whole walk found nothing to delete is walked again only once this has passed, so copies
 // kept for good (original compressed or gone, linked) stop costing a walk on every launch.
 const QUIET_FOR_MS = 24 * 60 * 60 * 1000
-const QUIET_FILE = '.orca-history-copies-quiet'
+const QUIET_FILE = '.whale-history-copies-quiet'
 
 /** Whether the home's last walk, under a day ago, found nothing to delete. */
 export function skipQuietHome(accountHome: string): boolean {

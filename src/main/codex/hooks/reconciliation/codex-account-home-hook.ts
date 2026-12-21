@@ -5,7 +5,7 @@ import {
   readKnownCodexHookAnswerAsync,
   resolveCodexHookAnswerForLaunch
 } from '../../trust/hooks/codex-hook-hash-lookup'
-import { getInPlaceCodexHookHome } from '../../trust/hooks/codex-hook-orca-approvals'
+import { getInPlaceCodexHookHome } from '../../trust/hooks/codex-hook-whale-approvals'
 import {
   reconcileCodexHookEntriesInHome,
   removeRealHomeCodexHookForOptOut

@@ -1,6 +1,6 @@
 import type { ChildProcess } from 'node:child_process'
 import type { EventEmitter } from 'node:events'
-import { windowsSystem32Binary } from '@orca/process-host/windows-system-binary'
+import { windowsSystem32Binary } from '@whale/process-host/windows-system-binary'
 import { withCliRuntimeOnPath } from '../../../../shared/shell/command-resolution/node-cli-command-resolution'
 import { parseWslUncPath } from '../../../../shared/file-access/wsl-paths'
 import { buildWslCodexAppServerArgs } from '../../../codex-cli/wsl-codex-command'
@@ -54,7 +54,7 @@ export function spawnCodexBackfillRecoveryProcess(
     return { child, supervised: false }
   }
   const command = resolveCommand()
-  // The POSIX watcher stops this long-lived child even if Orca crashes.
+  // The POSIX watcher stops this long-lived child even if Whale crashes.
   const spawnSpec = createProviderSpawnSpec(
     { command, args: [...CODEX_READ_ONLY_APP_SERVER_ARGS], cwd: codexHomePath },
     withCliRuntimeOnPath(command, {

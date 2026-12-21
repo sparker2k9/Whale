@@ -6,7 +6,7 @@ import { CONNECTOR_PATHS } from '../../shared/connectors/connector-cloud-contrac
 import { makeTestBot } from '../bots/bot.test-fixture'
 import { BotSlackIconShownRecords } from '../bots/bot-slack-icon-shown'
 import type { Store } from '../persistence/loading-store/store'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import type { ConnectorCloud } from './connector-cloud'
 import { ConnectorTurnEvents } from './connector-turn-events'
 import { FakeConnectorCloud } from './fake-connector-cloud.test-fixture'
@@ -35,8 +35,8 @@ const fetchWithAvatarRoute: typeof globalThis.fetch = async (input, init) => {
   return await state.fake.fetch(input, init)
 }
 
-vi.mock('../orca-profiles/cloud-auth/profile-cloud-auth-config', () => ({
-  getOrcaCloudAuthConfig: () => ({
+vi.mock('../whale-profiles/cloud-auth/profile-cloud-auth-config', () => ({
+  getWhaleCloudAuthConfig: () => ({
     configured: true,
     config: { connectorTokenEndpoint: 'https://auth.test/token' }
   })
@@ -64,7 +64,7 @@ vi.mock('../runtime/rpc/methods/bots-composio-upkeep', () => ({
 vi.mock('../lark/lark-host-install', () => ({
   installLarkHost: () => ({ stop: () => {}, ensureStarted: async () => null })
 }))
-vi.mock('../orca-profiles/cloud-auth/active-team-capabilities', () => ({
+vi.mock('../whale-profiles/cloud-auth/active-team-capabilities', () => ({
   isActiveCloudFlagOff: () => false,
   onTeamCapabilitiesInvalidated: () => () => {},
   onTeamFeatureBlockChanged: () => () => {}
@@ -113,7 +113,7 @@ it('retries a 404 avatar upload immediately when PUT /hello succeeds through ins
     toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'Date', 'performance'],
     now: 1_800_000_000_000
   })
-  userDataPath = mkdtempSync(join(tmpdir(), 'orca-host-hello-avatar-'))
+  userDataPath = mkdtempSync(join(tmpdir(), 'whale-host-hello-avatar-'))
   state.fake = new FakeConnectorCloud()
   state.avatarAttempts = []
 
@@ -178,7 +178,7 @@ it('retries a 404 avatar upload immediately when PUT /hello succeeds through ins
   state.fake.holdBefore.add(CONNECTOR_PATHS.hello)
   const host = installConnectorHost({
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: installConnectorHost reads only these stubbed runtime fields.
-    runtime: runtimeStub as unknown as OrcaRuntimeService,
+    runtime: runtimeStub as unknown as WhaleRuntimeService,
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: installConnectorHost reads only these stubbed store fields.
     store: storeStub as unknown as Store,
     userDataPath,

@@ -13,10 +13,10 @@ describe('codexStructuredLaunchArgs', () => {
 
   it('drops a --remote-auth-token-env and sees past its value to the next option', () => {
     expect(
-      codexStructuredLaunchArgs(['--remote-auth-token-env', 'ORCA_CODEX_TOKEN', '--search'])
+      codexStructuredLaunchArgs(['--remote-auth-token-env', 'WHALE_CODEX_TOKEN', '--search'])
     ).toEqual(['--search'])
     expect(
-      codexStructuredLaunchArgs(['--remote-auth-token-env=ORCA_CODEX_TOKEN', '-m', 'o3'])
+      codexStructuredLaunchArgs(['--remote-auth-token-env=WHALE_CODEX_TOKEN', '-m', 'o3'])
     ).toEqual(['-m', 'o3'])
   })
 

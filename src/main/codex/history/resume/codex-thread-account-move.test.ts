@@ -20,7 +20,7 @@ describe('moving a compressed Codex thread into another account home', () => {
     vi.stubEnv('HOME', join(root, 'home'))
     vi.stubEnv('USERPROFILE', join(root, 'home'))
     vi.stubEnv('CODEX_HOME', '')
-    vi.stubEnv('ORCA_USER_DATA_PATH', join(root, 'user-data'))
+    vi.stubEnv('WHALE_USER_DATA_PATH', join(root, 'user-data'))
     ;[from, to] = [join(root, 'from'), join(root, 'to')]
   })
 

@@ -1,5 +1,5 @@
 // The hello says this machine takes share deliveries, and carries the key held messages are sealed to
-// as soon as the RPC server has one, even when the connector said hello before it started (orca serve).
+// as soon as the RPC server has one, even when the connector said hello before it started (whale serve).
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -8,8 +8,8 @@ import {
   CONNECTOR_CLOUD_BOT_SHARES_FEATURE,
   CONNECTOR_ITEM_ASK_CARD_FEATURE
 } from '../../shared/connector-cloud-features'
-import { OrcaRuntimeService } from '../runtime/orca-runtime'
-import { OrcaRuntimeRpcServer } from '../runtime/rpc/server/runtime-rpc'
+import { WhaleRuntimeService } from '../runtime/whale-runtime'
+import { WhaleRuntimeRpcServer } from '../runtime/rpc/server/runtime-rpc'
 import { connectorHello, connectorHelloSaid } from './connector-hello'
 import { fakeMachine } from './fake-connector-seam.test-fixture'
 import { isRecord } from './connector-poll-client.test-fixture'
@@ -25,9 +25,9 @@ function helloOf(hostKey: (() => string | null) | null): Record<string, unknown>
 
 describe('the hello and held messages', () => {
   it('lists bots.shares, and a hostKey only once the RPC server has started', async () => {
-    const runtime = new OrcaRuntimeService()
-    const userDataPath = mkdtempSync(join(tmpdir(), 'orca-hello-share-key-'))
-    const server = new OrcaRuntimeRpcServer({
+    const runtime = new WhaleRuntimeService()
+    const userDataPath = mkdtempSync(join(tmpdir(), 'whale-hello-share-key-'))
+    const server = new WhaleRuntimeRpcServer({
       runtime,
       userDataPath,
       enableWebSocket: true,

@@ -151,7 +151,7 @@ describe('a native chat Codex start with a bot’s tools', () => {
       {
         web_search: 'live',
         'sandbox_workspace_write.writable_roots': ['/owner', '/scratch'],
-        'shell_environment_policy.set.ORCA_CHAT_SCRATCH_DIR': '/scratch'
+        'shell_environment_policy.set.WHALE_CHAT_SCRATCH_DIR': '/scratch'
       }
     ])
     expect(start.setPrimaryThreadId).toHaveBeenCalledWith('thread-new')

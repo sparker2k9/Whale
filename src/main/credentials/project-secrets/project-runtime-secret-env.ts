@@ -30,7 +30,7 @@ const RESERVED_SECRET_ENV_EXACT = new Set([
   'OPENAI_BASE_URL'
 ])
 
-const RESERVED_SECRET_ENV_PREFIXES = ['ORCA_', 'LD_', 'DYLD_', 'ELECTRON_', 'NPM_CONFIG_']
+const RESERVED_SECRET_ENV_PREFIXES = ['WHALE_', 'LD_', 'DYLD_', 'ELECTRON_', 'NPM_CONFIG_']
 
 export function isAllowedProjectSecretEnvName(name: string): boolean {
   const upper = name.trim().toUpperCase()

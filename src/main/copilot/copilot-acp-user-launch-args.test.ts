@@ -30,7 +30,7 @@ afterEach(() => {
 })
 
 describe('resolveCopilotUserLaunchArgs', () => {
-  it('forwards safe Copilot ACP flags, expands ~ on path flags, and drops permission-widening, Orca-owned, and unknown flags', () => {
+  it('forwards safe Copilot ACP flags, expands ~ on path flags, and drops permission-widening, Whale-owned, and unknown flags', () => {
     expect(
       resolveCopilotUserLaunchArgs(
         [

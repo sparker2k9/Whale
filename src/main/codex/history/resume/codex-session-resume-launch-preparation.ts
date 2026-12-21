@@ -12,9 +12,9 @@ import { reconcileCodexHooksForLaunch } from '../../hooks/reconciliation/codex-h
 import { ensureCodexDaemonSocketGuard } from '../../configuration/settings/codex-config-mirror'
 import { isAgentStatusHooksEnabledForAgent } from '../../../../shared/agent-hook-listener/configuration/agent-status-hooks-setting'
 import {
-  getOrcaManagedCodexHomePath,
+  getWhaleManagedCodexHomePath,
   getSystemCodexHomePath,
-  resolveOrcaManagedCodexHomePath
+  resolveWhaleManagedCodexHomePath
 } from '../../configuration/homes/codex-home-paths'
 import { normalizeRuntimePathForComparison } from '../../../../shared/file-access/cross-platform-path'
 import type { CodexRuntimeHomeService } from '../../../codex-accounts/runtime-home-service'
@@ -127,7 +127,7 @@ export function createCodexSessionResumeLaunchPreparation(deps: {
     let targetHome = selectedAccountCodexHome ?? systemHomePath
     await settleLegacySessionCopyBeforeResume(
       args.providerSession.transcriptPath,
-      resolveOrcaManagedCodexHomePath()
+      resolveWhaleManagedCodexHomePath()
     )
     const observations = () => deps.getRateLimits?.()?.cachedAccountUsage('codex', true)
     const now = () => (deps.now ?? Date.now)()
@@ -153,7 +153,7 @@ export function createCodexSessionResumeLaunchPreparation(deps: {
       trustedCodexHomes: trustedHomes,
       getSelectedAccountCodexHome: () => selectedAccountCodexHome,
       systemCodexHomePath: systemHomePath,
-      sharedRuntimeCodexHomePath: getOrcaManagedCodexHomePath(),
+      sharedRuntimeCodexHomePath: getWhaleManagedCodexHomePath(),
       resolveVerifiedResumeHome: async (sessionSource) => {
         if (args.accountRestart) {
           if (automaticSwitching && isHomeBlocked(targetHome)) {
@@ -304,7 +304,7 @@ export function createCodexSessionResumeLaunchPreparation(deps: {
         : {}),
       reconcileSharedRuntimeAuth:
         normalizeRuntimePathForComparison(preparation.codexHomePath) ===
-        normalizeRuntimePathForComparison(getOrcaManagedCodexHomePath())
+        normalizeRuntimePathForComparison(getWhaleManagedCodexHomePath())
     }
   }
 

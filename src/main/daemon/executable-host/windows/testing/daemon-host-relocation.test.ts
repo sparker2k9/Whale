@@ -139,7 +139,7 @@ beforeEach(() => {
   hostApp.version = '9.9.9'
   installHostApp()
   setProcessProp('platform', 'win32')
-  setProcessProp('execPath', join(installDir, 'Orca.exe'))
+  setProcessProp('execPath', join(installDir, 'Whale.exe'))
   setProcessProp('resourcesPath', join(installDir, 'resources'))
 })
 
@@ -254,11 +254,11 @@ describe('materializeRelocatedDaemonHost', () => {
         installDir,
         'resources',
         'node_modules',
-        '@orca',
+        '@whale',
         'windows-registry',
         'build',
         'Release',
-        'orca_windows_registry.node'
+        'whale_windows_registry.node'
       )
     )
 
@@ -418,7 +418,7 @@ describe('daemon-host copy with the production manifest', () => {
     const daemonChunks = [chunkAPath, chunkBPath]
     const sources = {
       appDir: installDir,
-      execPath: join(installDir, 'Orca.exe'),
+      execPath: join(installDir, 'Whale.exe'),
       resourcesPath: join(installDir, 'resources'),
       entrySourcePath,
       entryRelPath: toPosixRelative(installDir, entrySourcePath),
@@ -466,7 +466,7 @@ describe('daemon-host copy with the production manifest', () => {
 
 describe('processHostExportsPresentAsync', () => {
   it('rejects a staged process-host copy missing an export the install declares', async () => {
-    const installed = join(installDir, 'resources', 'node_modules', '@orca', 'process-host')
+    const installed = join(installDir, 'resources', 'node_modules', '@whale', 'process-host')
     const staged = join(tempDir, 'staged-process-host')
     mkdirSync(join(staged, 'dist'), { recursive: true })
     writeFileSync(join(staged, 'package.json'), readFileSync(join(installed, 'package.json')))
@@ -809,7 +809,7 @@ describe('pruneOldDaemonHosts', () => {
     expect(existsSync(join(root, '1.0.0'))).toBe(true)
   })
 
-  it('reclaims nothing for a packaged host with no asar root (orcad on win32)', async () => {
+  it('reclaims nothing for a packaged host with no asar root (whaled on win32)', async () => {
     const root = getDaemonHostRootDir()
     mkdirSync(join(root, '1.0.0'), { recursive: true })
     hostApp.appPath = join(installDir, 'resources', 'app')
@@ -850,7 +850,7 @@ describe('collectPinnedDaemonVersions', () => {
       JSON.stringify({
         pid: process.pid,
         binaryPath:
-          'C:\\Users\\user\\AppData\\Local\\Orca\\daemon-host-profiles\\0123456789abcdef\\1.4.307\\build-abc\\resources\\bin\\orca-terminal-host.exe'
+          'C:\\Users\\user\\AppData\\Local\\Whale\\daemon-host-profiles\\0123456789abcdef\\1.4.307\\build-abc\\resources\\bin\\whale-terminal-host.exe'
       })
     )
     writeFileSync(
@@ -858,7 +858,7 @@ describe('collectPinnedDaemonVersions', () => {
       JSON.stringify({
         pid: process.pid,
         binaryPath:
-          'C:\\Users\\user\\AppData\\Local\\Orca\\daemon-host\\1.4.315\\build-xyz\\resources\\bin\\orca-terminal-host.exe'
+          'C:\\Users\\user\\AppData\\Local\\Whale\\daemon-host\\1.4.315\\build-xyz\\resources\\bin\\whale-terminal-host.exe'
       })
     )
     expect(collectPinnedDaemonVersions(runtimeDir)).toEqual({
@@ -873,7 +873,7 @@ describe('collectPinnedDaemonVersions', () => {
       JSON.stringify({
         pid: process.pid,
         binaryPath:
-          'C:\\Users\\user\\AppData\\Local\\Orca\\daemon-host\\1.4.306\\build-def\\resources\\bin\\orca-terminal-host.exe'
+          'C:\\Users\\user\\AppData\\Local\\Whale\\daemon-host\\1.4.306\\build-def\\resources\\bin\\whale-terminal-host.exe'
       })
     )
     expect(collectPinnedDaemonVersions(runtimeDir)).toEqual({

@@ -5,7 +5,7 @@ import { lstatIfPresent } from '../../../filesystem/merged-directory-link'
 import { removeStagedCopy } from '../rollouts/codex-rollout-staged-copy'
 import { replaceImportFile } from './codex-history-import-ledger'
 
-const STAGED_IMPORT = /^\.orca-import-[^-]+-.+\.tmp$/
+const STAGED_IMPORT = /^\.whale-import-[^-]+-.+\.tmp$/
 // Staged copies accumulate here only while removals keep failing; at this many, staging stops.
 const MAX_RECORDED = 32
 
@@ -62,7 +62,7 @@ export async function forgetStagedImport(recordPath: string, staged: string): Pr
 }
 
 /**
- * Removes the staged copies an earlier import left (Orca quit mid-copy, or a removal failed). One
+ * Removes the staged copies an earlier import left (Whale quit mid-copy, or a removal failed). One
  * import runs per profile, so none is live; this works whether or not its folder is listed again.
  */
 export async function removeAbandonedStagedImports(recordPath: string): Promise<void> {

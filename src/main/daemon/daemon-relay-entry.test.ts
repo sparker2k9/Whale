@@ -16,7 +16,7 @@ let capturedServerOptions: CapturedServerOptions | null = null
 vi.mock(import('../ipc/pty/host-env/host-process-bootstrap'), async (original) => ({
   ...(await original()),
   claimHostMallocTunables: vi.fn(),
-  dropInheritedOrcaIdentityEnv: vi.fn()
+  dropInheritedWhaleIdentityEnv: vi.fn()
 }))
 vi.mock('../cli/appimage/appimage-generation-lease', () => ({
   leaseAppImageGenerationForCurrentProcess: vi.fn()

@@ -5,7 +5,7 @@ import { isDefinitiveAbsence } from '../../../../shared/errors/definitive-filesy
 import { wslDistroForPath } from '../../../wsl/filesystem/wsl-unc-access-gate'
 import type { RolloutName } from './codex-rollout-names'
 
-/** Orca's homes to delete in, and roots (the user's import folder) no deletion may reach. */
+/** Whale's homes to delete in, and roots (the user's import folder) no deletion may reach. */
 export type RolloutHomes = { homes: readonly string[]; protectedRoots: readonly string[] }
 
 /**
@@ -223,7 +223,7 @@ async function isHomeRealPath(homes: readonly string[], realPath: string): Promi
 
 /**
  * Each protected root for the rollout at `stem` (`YYYY/MM/DD/<name>`), unless it is the very folder
- * of a home Orca deletes from. A root that can't be read for a reason other than being gone throws.
+ * of a home Whale deletes from. A root that can't be read for a reason other than being gone throws.
  */
 export async function resolveProtectedRoots(
   { homes, protectedRoots }: RolloutHomes,
@@ -258,7 +258,7 @@ export async function resolveProtectedRoots(
       [
         join(realPath, 'sessions', ...dated),
         join(realPath, 'archived_sessions'),
-        join(realPath, '.orca-session-copies', ...dated)
+        join(realPath, '.whale-session-copies', ...dated)
       ].map(folderId)
     )
     resolved.push({

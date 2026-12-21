@@ -29,7 +29,7 @@ describe('macOS retired launchd slot endpoint retirement verification', () => {
   it.skipIf(process.platform === 'win32')(
     'proves a primary-slot job retired via control-only hello without triggering idle shutdown on an idle replacement, and rejects spoofed/partial/wrong-token records',
     async () => {
-      const dir = await mkdtemp(join(tmpdir(), 'orca-mac-slot-retire-'))
+      const dir = await mkdtemp(join(tmpdir(), 'whale-mac-slot-retire-'))
       tempDirs.push(dir)
       const canonicalSocketPath = getDaemonSocketPath(dir, PROTOCOL_VERSION)
       const canonicalTokenPath = getDaemonTokenPath(dir, PROTOCOL_VERSION)
@@ -58,7 +58,7 @@ describe('macOS retired launchd slot endpoint retirement verification', () => {
 
       try {
         const supersededPrimaryJob: RetiredMacDaemonJob = {
-          service: 'gui/501/com.stablyai.orca.terminal.test.v74',
+          service: 'gui/501/com.sparker2k9.whale.terminal.test.v74',
           protocolVersion: PROTOCOL_VERSION,
           pid: process.pid + 99_999,
           launchNonce: 'nonce-old-primary',

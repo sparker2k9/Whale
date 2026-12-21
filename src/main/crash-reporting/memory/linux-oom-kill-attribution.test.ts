@@ -14,8 +14,8 @@ import {
   samplePreGoneSystemMemory
 } from './pre-gone-host-memory'
 
-const SCOPE = '/user.slice/user-1000.slice/user@1000.service/app.slice/orca.scope'
-const DAEMON_SCOPE = '/user.slice/user-1000.slice/user@1000.service/app.slice/orca-daemon-n1.scope'
+const SCOPE = '/user.slice/user-1000.slice/user@1000.service/app.slice/whale.scope'
+const DAEMON_SCOPE = '/user.slice/user-1000.slice/user@1000.service/app.slice/whale-daemon-n1.scope'
 const DAEMON_PID = 4242
 
 function fakeHost(state: {
@@ -101,8 +101,8 @@ afterEach(() => {
 
 describe('Linux OOM parsers', () => {
   it('parses cgroup v2 paths, keyed counters, and PSI averages', () => {
-    expect(parseCgroupV2Path('4:memory:/v1\n0::/user.slice/orca.scope\n')).toBe(
-      '/user.slice/orca.scope'
+    expect(parseCgroupV2Path('4:memory:/v1\n0::/user.slice/whale.scope\n')).toBe(
+      '/user.slice/whale.scope'
     )
     expect(parseCgroupV2Path('4:memory:/v1\n')).toBeUndefined()
     expect(parseKeyedCounter('oom 5\noom_kill 2\noom_group_kill 1\n', 'oom_kill')).toBe(2)
@@ -141,7 +141,7 @@ describe('readLinuxOomKillCounters', () => {
       cgroupDir: `/sys/fs/cgroup${SCOPE}`,
       cgroupOomKill: 1,
       cgroupOomGroupKill: 0,
-      cgroupLeafKind: 'orca',
+      cgroupLeafKind: 'whale',
       chainReachesRoot: true,
       daemonSharesCgroup: false,
       daemonCgroupPath: DAEMON_SCOPE,
@@ -208,7 +208,7 @@ describe('readLinuxOomKillCounters', () => {
 })
 
 describe('buildLinuxOomKillDetails', () => {
-  it('attributes an Orca cgroup memcg-limit kill with pre-gone host and cgroup PSI', () => {
+  it('attributes an Whale cgroup memcg-limit kill with pre-gone host and cgroup PSI', () => {
     const details = buildLinuxOomKillDetails(
       {
         vmstatOomKill: 5,
@@ -227,7 +227,7 @@ describe('buildLinuxOomKillDetails', () => {
         cgroupDir: `/sys/fs/cgroup${SCOPE}`,
         cgroupOomKill: 1,
         cgroupOomGroupKill: 1,
-        cgroupLeafKind: 'orca',
+        cgroupLeafKind: 'whale',
         cgroupMemoryMaxMB: 600,
         chainReachesRoot: true,
         memoryLimits: [{ dir: '/s', maxMB: 600, localOomEvents: 4 }]
@@ -238,8 +238,8 @@ describe('buildLinuxOomKillDetails', () => {
       linuxOomKillHostDelta: 1,
       linuxOomKillCgroupDelta: 1,
       linuxOomKillCgroupGroupDelta: 1,
-      linuxOomKillCgroupLeafKind: 'orca',
-      linuxOomKillVerdict: 'orca-cgroup-oom-kill',
+      linuxOomKillCgroupLeafKind: 'whale',
+      linuxOomKillVerdict: 'whale-cgroup-oom-kill',
       linuxOomKillScope: 'memcg-limit',
       linuxCgroupMemoryMaxMB: 600,
       linuxCgroupChainReachesRoot: true,
@@ -256,7 +256,7 @@ describe('buildLinuxOomKillDetails', () => {
       {
         cgroupDir: `/sys/fs/cgroup${SCOPE}`,
         cgroupOomKill: 0,
-        cgroupLeafKind: 'orca'
+        cgroupLeafKind: 'whale'
       }
     )
     expect(details.linuxOomKillCgroupDelta).toBe(0)
@@ -271,11 +271,11 @@ describe('buildLinuxOomKillDetails', () => {
         vmstatOomKill: 2,
         cgroupDir: `/sys/fs/cgroup${SCOPE}`,
         cgroupOomKill: 1,
-        cgroupLeafKind: 'orca',
+        cgroupLeafKind: 'whale',
         memoryLimitsIncomplete: true
       }
     )
-    expect(details.linuxOomKillVerdict).toBe('orca-cgroup-oom-kill')
+    expect(details.linuxOomKillVerdict).toBe('whale-cgroup-oom-kill')
     expect(details.linuxOomKillScope).toBeUndefined()
   })
 
@@ -294,10 +294,10 @@ describe('buildLinuxOomKillDetails', () => {
         vmstatOomKill: 2,
         cgroupDir: `/sys/fs/cgroup${SCOPE}`,
         cgroupOomKill: 1,
-        cgroupLeafKind: 'orca'
+        cgroupLeafKind: 'whale'
       }
     )
-    expect(details.linuxOomKillVerdict).toBe('orca-cgroup-oom-kill')
+    expect(details.linuxOomKillVerdict).toBe('whale-cgroup-oom-kill')
     expect(details.linuxOomKillScope).toBeUndefined()
   })
 
@@ -313,10 +313,10 @@ describe('buildLinuxOomKillDetails', () => {
       {
         vmstatOomKill: 5,
         cgroupDir:
-          '/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/orca-2.scope',
+          '/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/whale-2.scope',
         cgroupOomKill: 3,
         cgroupOomGroupKill: 1,
-        cgroupLeafKind: 'orca'
+        cgroupLeafKind: 'whale'
       }
     )
     expect(details.linuxOomKillHostDelta).toBe(1)
@@ -352,7 +352,7 @@ describe('buildLinuxOomKillDetails', () => {
       linuxOomKillBaselineAgeMs: 10_500,
       linuxOomKillHostDelta: 1,
       linuxOomKillCgroupDelta: 1,
-      linuxOomKillVerdict: 'orca-cgroup-oom-kill',
+      linuxOomKillVerdict: 'whale-cgroup-oom-kill',
       linuxOomKillScope: 'global'
     })
   })

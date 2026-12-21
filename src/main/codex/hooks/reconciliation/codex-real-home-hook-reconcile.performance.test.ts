@@ -75,7 +75,7 @@ let previousUserDataPath: string | undefined
 function buildLargeConfigToml(workspaceCount: number): string {
   const lines = ['model = "gpt-5"', '']
   for (let i = 0; i < workspaceCount; i += 1) {
-    lines.push(`[projects."/Users/dev/orca/workspaces/repo-${i % 20}/workspace-${i}"]`)
+    lines.push(`[projects."/Users/dev/whale/workspaces/repo-${i % 20}/workspace-${i}"]`)
     lines.push('trust_level = "trusted"')
     lines.push('')
   }
@@ -83,11 +83,11 @@ function buildLargeConfigToml(workspaceCount: number): string {
 }
 
 beforeEach(() => {
-  rootDir = mkdtempSync(join(tmpdir(), 'orca-codex-hook-perf-'))
+  rootDir = mkdtempSync(join(tmpdir(), 'whale-codex-hook-perf-'))
   testState.homeDir = rootDir
   mkdirSync(join(rootDir, '.codex'), { recursive: true })
-  previousUserDataPath = process.env.ORCA_USER_DATA_PATH
-  process.env.ORCA_USER_DATA_PATH = join(rootDir, 'user-data')
+  previousUserDataPath = process.env.WHALE_USER_DATA_PATH
+  process.env.WHALE_USER_DATA_PATH = join(rootDir, 'user-data')
   reconcileInternals.resetForTesting()
   scanHookTrustBlocksSpy.mockClear()
 })
@@ -96,9 +96,9 @@ afterEach(() => {
   reconcileInternals.resetForTesting()
   testState.homeDir = ''
   if (previousUserDataPath === undefined) {
-    delete process.env.ORCA_USER_DATA_PATH
+    delete process.env.WHALE_USER_DATA_PATH
   } else {
-    process.env.ORCA_USER_DATA_PATH = previousUserDataPath
+    process.env.WHALE_USER_DATA_PATH = previousUserDataPath
   }
   rmSync(rootDir, { recursive: true, force: true })
 })

@@ -286,7 +286,7 @@ type CodexRowAddress = { threadId: string; itemId: string; history?: CodexHistor
 /** The Codex thread and item a saved item row came from, read from its key. */
 function codexRowAddress(key: string): CodexRowAddress | null {
   const identity = parseAgentJournalItemKey(key)
-  const id = identity?.provider === 'orca' ? identity.clientMessageId : ''
+  const id = identity?.provider === 'whale' ? identity.clientMessageId : ''
   if (id.startsWith('codex-item:')) {
     const rest = id.slice('codex-item:'.length)
     const at = rest.indexOf(':')

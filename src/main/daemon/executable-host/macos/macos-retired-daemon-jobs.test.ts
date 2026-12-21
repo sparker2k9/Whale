@@ -1,14 +1,14 @@
-import * as processHost from '@orca/process-host'
+import * as processHost from '@whale/process-host'
 import { expect, it, vi } from 'vitest'
 import { macDaemonJobLabel } from './macos-daemon-job-label'
 import { listMacDaemonJobsForUninstall } from './macos-retired-daemon-jobs'
 
-vi.mock('@orca/process-host', async (importOriginal) => ({
+vi.mock('@whale/process-host', async (importOriginal) => ({
   ...(await importOriginal<typeof processHost>()),
   spawnProcess: vi.fn()
 }))
 
-const { spawnProcess } = await vi.importActual<typeof processHost>('@orca/process-host')
+const { spawnProcess } = await vi.importActual<typeof processHost>('@whale/process-host')
 
 it('bounds the launchd snapshot after filtering unrelated rows, including other profiles', async () => {
   const label = macDaemonJobLabel('current', 73, 'relay')

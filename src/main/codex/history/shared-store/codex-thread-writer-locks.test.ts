@@ -2,16 +2,16 @@ import { getEventListeners, once } from 'node:events'
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import type * as ProcessHost from '@orca/process-host'
-import { spawnProcess } from '@orca/process-host'
-import { windowsPowerShellPath } from '@orca/process-host/windows-system-binary'
+import type * as ProcessHost from '@whale/process-host'
+import { spawnProcess } from '@whale/process-host'
+import { windowsPowerShellPath } from '@whale/process-host/windows-system-binary'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const spawnHook: {
   onChild?: (child: { stdout: { destroy: (err: Error) => void } | null }) => void
 } = vi.hoisted(() => ({}))
 
-vi.mock('@orca/process-host', async (importOriginal) => {
+vi.mock('@whale/process-host', async (importOriginal) => {
   const actual = await importOriginal<typeof ProcessHost>()
   return {
     ...actual,
@@ -35,7 +35,7 @@ const OTHER = '0199a1b3-c3d4-7e5f-8a9b-0c1d2e3f4a5b'
 let locks: string
 
 beforeEach(() => {
-  locks = join(mkdtempSync(join(tmpdir(), 'orca-writer-locks-')), 'thread-writer-locks')
+  locks = join(mkdtempSync(join(tmpdir(), 'whale-writer-locks-')), 'thread-writer-locks')
   mkdirSync(locks)
 })
 
@@ -97,9 +97,9 @@ describe('sweepCodexThreadLockFolder', () => {
           '-NoProfile',
           '-NonInteractive',
           '-Command',
-          "$f = [IO.File]::Open($env:ORCA_QA_LOCK, 'OpenOrCreate', 'ReadWrite', 'ReadWrite, Delete'); $f.Lock(0, 1); [Console]::WriteLine('held'); [void][Console]::ReadLine(); $f.Dispose()"
+          "$f = [IO.File]::Open($env:WHALE_QA_LOCK, 'OpenOrCreate', 'ReadWrite', 'ReadWrite, Delete'); $f.Lock(0, 1); [Console]::WriteLine('held'); [void][Console]::ReadLine(); $f.Dispose()"
         ],
-        env: { ...process.env, ORCA_QA_LOCK: heldPath },
+        env: { ...process.env, WHALE_QA_LOCK: heldPath },
         stdio: 'pipe'
       })
       const closed = once(writer, 'close')

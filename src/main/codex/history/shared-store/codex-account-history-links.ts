@@ -91,8 +91,8 @@ export async function isCodexAccountHistoryLinked(
 /**
  * Replaces the account home's folders with links into the store (the user's ~/.codex), moving
  * the home's own entries there first; the store's copy wins a name conflict and the home's copy
- * stays in `<folder>.orca-profile-merge`, and a rollout form the store must not hold beside its
- * twin waits in `.orca-set-aside-rollouts`. Nothing is deleted. Codex's databases follow once the
+ * stays in `<folder>.whale-profile-merge`, and a rollout form the store must not hold beside its
+ * twin waits in `.whale-set-aside-rollouts`. Nothing is deleted. Codex's databases follow once the
  * history is linked.
  */
 export async function shareCodexAccountHistory(

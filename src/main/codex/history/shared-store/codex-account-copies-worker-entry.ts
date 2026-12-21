@@ -6,7 +6,7 @@ import type {
   CodexAccountCopiesResponse
 } from './codex-account-copies-worker-protocol'
 
-installWorkerSendLedger('orca-codex-account-copies')
+installWorkerSendLedger('whale-codex-account-copies')
 
 // Reading tens of GB of old copies stays off Electron main.
 if (!parentPort) {

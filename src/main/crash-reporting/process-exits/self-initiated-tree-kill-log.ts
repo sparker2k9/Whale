@@ -1,9 +1,9 @@
 import type { CrashReportDetailValue } from '../../../shared/crash-reporting/crash-reporting'
-import type { ProcessTreeKillScope } from '@orca/process-host/process-tree-kill-gate'
+import type { ProcessTreeKillScope } from '@whale/process-host/process-tree-kill-gate'
 import { recordCoalescedDurableCrashBreadcrumb } from '../breadcrumbs/durable-crash-breadcrumb'
 
 // Reports see only kills recorded in Electron main; remote-host rings and uninstrumented paths are absent.
-// An empty count does not prove Orca issued no kill.
+// An empty count does not prove Whale issued no kill.
 
 export type SelfInitiatedTreeKillScope = ProcessTreeKillScope | 'win-pty-job'
 
@@ -72,7 +72,7 @@ export function recordSelfInitiatedTreeKill({
   })
 }
 
-/** Record a refused attempt to target Orca's own Chromium process. */
+/** Record a refused attempt to target Whale's own Chromium process. */
 export function recordRefusedOwnChromiumTreeKill(target: {
   pid: number
   site: string

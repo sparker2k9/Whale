@@ -8,7 +8,7 @@ import {
 import type { ConversationSnapshot } from '../external-conversations/external-conversation-events'
 import { startSpan } from '../observability/tracer'
 import type { ConnectorStamp } from './connector-outbox'
-import type { ConnectorCallObserver } from './connector-transport'
+import type { ConnectWhalellObserver } from './connector-transport'
 import { builtCounts, type ConnectorSnapshotWire } from './connector-snapshot-built'
 
 /** Why a client took the snapshot: the watch before its first hello, or what made it say hello. */
@@ -192,7 +192,7 @@ export class ConnectorSnapshotTrace {
   }
 
   /** Watches one events request carrying a snapshot; undefined for any other batch. */
-  requestsFor(batch: readonly ConnectorEvent[]): ConnectorCallObserver | undefined {
+  requestsFor(batch: readonly ConnectorEvent[]): ConnectWhalellObserver | undefined {
     const meta = this.metaIn(batch)
     if (!meta) {
       return undefined

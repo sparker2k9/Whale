@@ -20,7 +20,7 @@ vi.mock('node:fs', async (importOriginal) => {
 })
 
 it('keeps a system setting saved after promotion planned a different value', () => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'orca-codex-promotion-')))
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'whale-codex-promotion-')))
   try {
     const runtimeHomePath = join(root, 'managed')
     const systemHomePath = join(root, 'system')

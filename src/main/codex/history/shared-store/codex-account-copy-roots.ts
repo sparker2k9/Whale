@@ -8,7 +8,7 @@ import { lstatOrNull, removeEmptyFolders } from './codex-account-copy-checks'
 
 // Sync file calls on purpose: this runs on the copies cleanup's own worker thread.
 
-// `sessions.orca-profile-merge`, or `sessions.<ms>.orca-profile-merge` when sharing was toggled.
+// `sessions.whale-profile-merge`, or `sessions.<ms>.whale-profile-merge` when sharing was toggled.
 const MERGE_FOLDER = new RegExp(
   `^(sessions|archived_sessions)(?:\\.\\d+)?${MERGE_PENDING_SUFFIX.replaceAll('.', '\\.')}$`
 )
@@ -16,7 +16,7 @@ const ROLLOUT_FILE = /^rollout-.*\.jsonl(?:\.zst)?$/
 
 function realDirectory(path: string): boolean {
   const stats = lstatOrNull(path)
-  // Never a link: a junction or symlink here is not Orca's copy.
+  // Never a link: a junction or symlink here is not Whale's copy.
   return stats !== null && stats.isDirectory() && !stats.isSymbolicLink()
 }
 

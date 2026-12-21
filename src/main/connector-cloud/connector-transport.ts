@@ -3,7 +3,7 @@ import { CONNECT_ACCOUNT_CHANGED } from '../../shared/connectors/connector-cloud
 import { RemoteRuntimeClientError } from '../../shared/remote-runtime/remote-runtime-client-error'
 import type { RuntimeRequestGuard } from '../../shared/remote-runtime/rpc/runtime-rpc-envelope'
 import { mainSessionFetch } from '../network/main-session-fetch'
-import { getActiveOrcaSessionAccount } from '../orca-profiles/cloud-auth/active-team-capabilities'
+import { getActiveWhaleSessionAccount } from '../whale-profiles/cloud-auth/active-team-capabilities'
 import { isBackgroundRefreshSuspended } from '../power/system-power-lifecycle'
 import {
   requestConnector,
@@ -23,7 +23,7 @@ export type ConnectorToken = {
   wakeToken?: { token: string; expiresAt: number } | undefined
 }
 
-/** Asks Orca's auth service for a short-lived connector token as this machine's signed-in account. */
+/** Asks Whale's auth service for a short-lived connector token as this machine's signed-in account. */
 /** A wake token; `none` when the auth service issues none, `failed` when no mint succeeded just now. */
 export type ConnectorWakeTokenResult = { token: string } | 'none' | 'failed'
 
@@ -37,7 +37,7 @@ export type ConnectorTokenMint = (
  * Watches one call for diagnostics: the call's own lifetime (it can wait on a token mint or renewal
  * between requests) and each HTTP request it actually sends. Changes nothing about the call.
  */
-export type ConnectorCallObserver = {
+export type ConnectWhalellObserver = {
   callStarted(): void
   callSettled(): void
   /** `renewal`: the second request, after a 401 and a fresh token. */
@@ -47,8 +47,8 @@ export type ConnectorCallObserver = {
   noRequest(reason: 'token'): void
 }
 
-export type ConnectorCallOptions = Pick<ConnectorRequest, 'method' | 'timeoutMs' | 'signal'> & {
-  requests?: ConnectorCallObserver | undefined
+export type ConnectWhalellOptions = Pick<ConnectorRequest, 'method' | 'timeoutMs' | 'signal'> & {
+  requests?: ConnectWhalellObserver | undefined
   /** The caller's authority to send, checked again after each token wait. */
   beforeSend?: () => ConnectorFailure | undefined
   /** Proactive background poll/hello calls defer token renewal while the system is suspended. */
@@ -61,7 +61,7 @@ export function connectorSessionMatches(
   connectorAccount: string | null | undefined
 ): boolean {
   return (
-    connectorAccount === expectedAccountId && getActiveOrcaSessionAccount() === expectedAccountId
+    connectorAccount === expectedAccountId && getActiveWhaleSessionAccount() === expectedAccountId
   )
 }
 
@@ -74,7 +74,7 @@ export function guardPairedSlackSetupDispatch(
     if (!connectorSessionMatches(expectedAccountId, readDesktopConnectorAccount())) {
       throw new RemoteRuntimeClientError(
         CONNECT_ACCOUNT_CHANGED,
-        'The desktop Orca account changed before Slack setup was sent.'
+        'The desktop Whale account changed before Slack setup was sent.'
       )
     }
   }
@@ -99,7 +99,7 @@ export class ConnectorAccountTransport {
     path: string,
     body: unknown,
     schema: TSchema,
-    options: ConnectorCallOptions = {}
+    options: ConnectWhalellOptions = {}
   ): Promise<ConnectorResult<z.infer<TSchema>>> {
     const { requests } = options
     requests?.callStarted()
@@ -142,7 +142,7 @@ export class ConnectorAccountTransport {
     path: string,
     body: unknown,
     schema: TSchema,
-    { requests, beforeSend, ...options }: ConnectorCallOptions,
+    { requests, beforeSend, ...options }: ConnectWhalellOptions,
     renewal: boolean
   ): Promise<ConnectorResult<z.infer<TSchema>>> {
     const revoked = options.signal?.aborted ? UNREADABLE_ANSWER : beforeSend?.()

@@ -1,5 +1,5 @@
 // A bot's Slack app, the account's Slack config grants and its Linear and GitHub links, as the
-// signed-in account sees them in Orca Cloud.
+// signed-in account sees them in Whale Cloud.
 import { z } from 'zod'
 import {
   BOT_SLACK_DESKTOP_ERRORS,
@@ -43,7 +43,7 @@ import {
 } from '../../../cloud/packages/connector-contract/src/connect-messages'
 import { botsCloudAnswer as answer, offAnswer } from './bots-cloud-answer'
 import { connectorLinksClient } from './connector-links-cloud-client'
-import type { ConnectorCallOptions } from './connector-transport'
+import type { ConnectWhalellOptions } from './connector-transport'
 import type { ConnectorCloud } from './connector-cloud'
 import type { ConnectorResult } from './connector-cloud-request'
 
@@ -113,7 +113,7 @@ export function botsCloudClient(cloud: Pick<ConnectorCloud, 'call'>) {
     setUpSlackApp: async (
       botId: string,
       teamId: string,
-      beforeSend?: ConnectorCallOptions['beforeSend']
+      beforeSend?: ConnectWhalellOptions['beforeSend']
     ) =>
       answer(
         await cloud.call(
@@ -138,7 +138,7 @@ export function botsCloudClient(cloud: Pick<ConnectorCloud, 'call'>) {
               { timeoutMs: APP_SETUP_TIMEOUT_MS }
             )
       ),
-    /** A one-time code another signed-in Orca account redeems to create this bot's app with its own grant. */
+    /** A one-time code another signed-in Whale account redeems to create this bot's app with its own grant. */
     handOffSlackApp: async (botId: string, teamId: string) =>
       answer(
         await cloud.call(
@@ -221,7 +221,7 @@ export function botsCloudClient(cloud: Pick<ConnectorCloud, 'call'>) {
           { method: 'PUT' }
         )
       ),
-    /** Starts the one-trip sign-in; it returns to `loopback` or, without one, to orca://<source>/link. */
+    /** Starts the one-trip sign-in; it returns to `loopback` or, without one, to whale://<source>/link. */
     startConnect: async (
       source: ConnectorConnectSource,
       options: {

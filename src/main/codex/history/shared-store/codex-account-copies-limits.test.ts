@@ -37,11 +37,11 @@ function put(path: string, content: string): string {
 }
 
 beforeEach(() => {
-  root = mkdtempSync(join(tmpdir(), 'orca-codex-copies-limits-'))
+  root = mkdtempSync(join(tmpdir(), 'whale-codex-copies-limits-'))
   home = join(root, 'codex-accounts', 'acct-1', 'home')
   store = join(root, 'codex')
   mkdirSync(home, { recursive: true })
-  writeFileSync(join(home, '.orca-managed-home'), 'acct-1\n')
+  writeFileSync(join(home, '.whale-managed-home'), 'acct-1\n')
 })
 
 afterEach(() => {
@@ -52,7 +52,7 @@ afterEach(() => {
 describe('codex account copies cancellation and notes limits', () => {
   it('skips pacing waits after cancellation so stopCopiesWorker returns promptly', async () => {
     put(join(store, 'sessions', REL), LINE_1)
-    const copy = put(join(home, 'sessions.orca-profile-merge', REL), LINE_1)
+    const copy = put(join(home, 'sessions.whale-profile-merge', REL), LINE_1)
 
     const pauses: number[] = []
     let stopped = false
@@ -149,8 +149,8 @@ describe('codex account copies cancellation and notes limits', () => {
 
   it('removes record and additions unread when their combined size exceeds 256 MiB', () => {
     // 800k-note repro sizes: each file is under 256 MiB alone, but ~292 MB combined.
-    const recordPath = put(join(home, '.orca-history-copies-kept.json'), '')
-    const addedPath = put(join(home, '.orca-history-copies-kept.added.jsonl'), '')
+    const recordPath = put(join(home, '.whale-history-copies-kept.json'), '')
+    const addedPath = put(join(home, '.whale-history-copies-kept.added.jsonl'), '')
     truncateSync(recordPath, 145_600_025)
     truncateSync(addedPath, 146_400_000)
     const read: string[] = []

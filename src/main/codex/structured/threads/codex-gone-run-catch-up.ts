@@ -1,4 +1,4 @@
-// A Codex run that ended while Orca was closed may have written its final usage-limit failure
+// A Codex run that ended while Whale was closed may have written its final usage-limit failure
 // to its thread rollout JSONL. Read that tail (no Codex process) before stale settlement.
 
 import {
@@ -38,7 +38,7 @@ import {
 } from './codex-gone-run-rollout'
 import {
   getSystemCodexHomePath,
-  resolveOrcaManagedCodexHomePath
+  resolveWhaleManagedCodexHomePath
 } from '../../configuration/homes/codex-home-paths'
 
 const CATCH_UPS = new PrioritySemaphore(4)
@@ -168,7 +168,7 @@ function* codexHomes(record: StructuredAgentSessionGoneRun['record']): Iterable<
   for (const home of [
     launched && isLegacyAgentSessionAccountHome(launched) ? launched.path : undefined,
     isLegacyAgentSessionAccountHome(record.accountHome) ? record.accountHome.path : undefined,
-    resolveOrcaManagedCodexHomePath(),
+    resolveWhaleManagedCodexHomePath(),
     getSystemCodexHomePath()
   ]) {
     const local = home ? localCodexGoneRunPath(home) : undefined

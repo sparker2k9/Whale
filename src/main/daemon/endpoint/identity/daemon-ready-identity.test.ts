@@ -30,7 +30,7 @@ describe('reportDaemonReady', () => {
   })
 
   it('keeps the daemon alive when the launcher disconnected before readiness', async () => {
-    dir = await mkdtemp(join(tmpdir(), 'orca-daemon-ready-'))
+    dir = await mkdtemp(join(tmpdir(), 'whale-daemon-ready-'))
     await writeFile(join(dir, 'daemon.mjs'), DAEMON_SOURCE)
     const daemon = fork(join(dir, 'daemon.mjs'), [], {
       execArgv: ['--import', 'tsx'],

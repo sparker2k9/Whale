@@ -32,7 +32,7 @@ afterEach(() => {
 })
 
 it('refuses to publish when a regular config path is replaced by a symlink before rename', () => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'orca-toml-retarget-reg-')))
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'whale-toml-retarget-reg-')))
   try {
     const configPath = join(root, 'config.toml')
     const externalTarget = join(root, 'external.toml')
@@ -68,7 +68,7 @@ it('refuses to publish when a regular config path is replaced by a symlink befor
 })
 
 it('refuses to publish when a symlinked config is retargeted or turned dangling before rename', () => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'orca-toml-retarget-link-')))
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'whale-toml-retarget-link-')))
   try {
     const targetA = join(root, 'target-a.toml')
     const targetB = join(root, 'target-b.toml')

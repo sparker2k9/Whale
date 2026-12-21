@@ -201,7 +201,7 @@ export class CodexJournalGenericFrames {
           ? `${summary.count} more provider notification${summary.count === 1 ? '' : 's'} not shown across evicted turns`
           : `${summary.count} more provider notification${summary.count === 1 ? '' : 's'} not shown for this turn`
       const identity = {
-        provider: 'orca' as const,
+        provider: 'whale' as const,
         clientMessageId: `provider-frame-suppressed:codex:${bucket}`
       }
       const options = {

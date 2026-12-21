@@ -109,7 +109,7 @@ function setSystemHookEnabled(enabled: boolean): void {
   ])
 }
 
-function runtimeConfigWithInOrcaApproval(): string {
+function runtimeConfigWithInWhaleApproval(): string {
   const scratchPath = join(rootDir, 'approved-config.toml')
   copyFileSync(join(runtimeHome(), 'config.toml'), scratchPath)
   const runtimeEntry = { ...systemHookEntry(), sourcePath: join(runtimeHome(), 'hooks.json') }
@@ -127,7 +127,7 @@ function systemHookEnabled(): boolean | undefined {
 
 beforeEach(() => {
   // Codex keys trust by the resolved home, so fixtures must too (macOS tmpdir is a symlink).
-  rootDir = realpathSync(mkdtempSync(join(tmpdir(), 'orca-hook-provenance-')))
+  rootDir = realpathSync(mkdtempSync(join(tmpdir(), 'whale-hook-provenance-')))
   homedirMock.mockReturnValue(join(rootDir, 'home'))
   mkdirSync(systemHome(), { recursive: true })
   mkdirSync(runtimeHome(), { recursive: true })
@@ -167,14 +167,14 @@ describe.each([
     expect(systemHookEnabled()).toBe(false)
   })
 
-  it('promotes an in-Orca approval again once a later pass completes its snapshot', () => {
+  it('promotes an in-Whale approval again once a later pass completes its snapshot', () => {
     setSystemHookEnabled(false)
     interruption.beforeSnapshot = true
     runPass(runtimeHome())
     interruption.beforeSnapshot = false
     runPass(runtimeHome())
 
-    writeFileSync(join(runtimeHome(), 'config.toml'), runtimeConfigWithInOrcaApproval())
+    writeFileSync(join(runtimeHome(), 'config.toml'), runtimeConfigWithInWhaleApproval())
     runPass(runtimeHome())
 
     expect(systemHookEnabled()).toBe(true)
@@ -195,7 +195,7 @@ describe.each(['refresh', 'install'] as const)('guarded %s pass', (mode) => {
     setSystemHookEnabled(false)
     await runPass()
 
-    const approved = runtimeConfigWithInOrcaApproval()
+    const approved = runtimeConfigWithInWhaleApproval()
     race.afterPromotion = () => writeFileSync(join(runtimeHome(), 'config.toml'), approved)
     await runPass()
 
@@ -207,9 +207,9 @@ describe.each(['refresh', 'install'] as const)('guarded %s pass', (mode) => {
     await runPass()
 
     const provenancePath = getProvenancePath(runtimeHome())
-    // Were it readable, this empty provenance would make the in-Orca approval below promotable.
+    // Were it readable, this empty provenance would make the in-Whale approval below promotable.
     writeFileSync(provenancePath, JSON.stringify({ version: 2, entries: {} }))
-    writeFileSync(join(runtimeHome(), 'config.toml'), runtimeConfigWithInOrcaApproval())
+    writeFileSync(join(runtimeHome(), 'config.toml'), runtimeConfigWithInWhaleApproval())
     unreadable.path = provenancePath
     const result = await runPass()
 

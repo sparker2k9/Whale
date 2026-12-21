@@ -8,17 +8,17 @@ export const THREAD_LOCK_NAME =
 // deleted. Codex takes coordination before opening a thread lock, so nothing can start between the
 // listing and the try, and a Codex that needs coordination meanwhile waits for it instead of failing.
 // Every folder's coordination is taken first; only the first folder's held locks count, and with
-// ORCA_CODEX_THREAD_IDS (comma-separated) only those threads'. With ORCA_CODEX_SWEEP_IDS only those
+// WHALE_CODEX_THREAD_IDS (comma-separated) only those threads'. With WHALE_CODEX_SWEEP_IDS only those
 // threads' locks are tried, each by its own name with no folder listing, so a caller about a few
 // threads never reads or touches the rest. In
 // `hold` mode an idle answer is `ready`, and coordination stays held until stdin closes.
 export const PERL_PROBE = `
 use Fcntl qw(:flock);
 my ($mode, @dirs) = @ARGV;
-my %only = map { lc($_) => 1 } grep { length } split /,/, ($ENV{ORCA_CODEX_THREAD_IDS} // '');
-my %sweep = map { lc($_) => 1 } grep { length } split /,/, ($ENV{ORCA_CODEX_SWEEP_IDS} // '');
-my $scoped_sweep = $ENV{ORCA_CODEX_SWEEP_STDIN} ? 1 : scalar(keys %sweep) > 0;
-if ($ENV{ORCA_CODEX_SWEEP_STDIN}) {
+my %only = map { lc($_) => 1 } grep { length } split /,/, ($ENV{WHALE_CODEX_THREAD_IDS} // '');
+my %sweep = map { lc($_) => 1 } grep { length } split /,/, ($ENV{WHALE_CODEX_SWEEP_IDS} // '');
+my $scoped_sweep = $ENV{WHALE_CODEX_SWEEP_STDIN} ? 1 : scalar(keys %sweep) > 0;
+if ($ENV{WHALE_CODEX_SWEEP_STDIN}) {
   while (my $line = <STDIN>) { $line =~ s/\\r?\\n$//; $sweep{lc($line)} = 1 if length $line; }
 }
 $| = 1;
@@ -88,25 +88,25 @@ try_lock() {
     held)
       # Expansions only: no process per held lock while coordination is locked.
       if [ "$i" -eq 0 ]; then
-        case \${ORCA_CODEX_THREAD_IDS:-} in
+        case \${WHALE_CODEX_THREAD_IDS:-} in
           '') held=1 ;;
           -) ;;
           *)
             stem=\${path##*/}
             stem=\${stem%%.*}
             case $stem in *[A-F]*) stem=$(printf '%s' "$stem" | tr 'A-F' 'a-f') ;; esac
-            case ",$ORCA_CODEX_THREAD_IDS," in *",$stem,"*) held=1 ;; esac ;;
+            case ",$WHALE_CODEX_THREAD_IDS," in *",$stem,"*) held=1 ;; esac ;;
         esac
       fi ;;
     *) [ -e "$path" ] && answer unknown ;;
   esac
 }
 for dir in "$@"; do
-  if [ -n "\${ORCA_CODEX_SWEEP_IDS:-}" ]; then
+  if [ -n "\${WHALE_CODEX_SWEEP_IDS:-}" ]; then
     # Each named thread's lock by name: the folder is never listed.
     saved=$IFS
     IFS=,
-    for id in $ORCA_CODEX_SWEEP_IDS; do
+    for id in $WHALE_CODEX_SWEEP_IDS; do
       IFS=$saved
       try_lock "$dir/$id.lock"
     done
@@ -131,12 +131,12 @@ case "$line" in first*) exec 3>&-; echo released; IFS= read -r line ;; esac
 // PowerShell wraps .NET errors, so it's read from the base exception.
 export const POWERSHELL_PROBE = [
   "$ErrorActionPreference = 'Stop'",
-  "$dirs = $env:ORCA_CODEX_THREAD_LOCKS -split '\\|'",
+  "$dirs = $env:WHALE_CODEX_THREAD_LOCKS -split '\\|'",
   'function Answer($a) { [Console]::Out.WriteLine($a); exit 0 }',
-  "$sweepStdin = $env:ORCA_CODEX_SWEEP_STDIN -eq '1'",
-  "$sweep = if ($sweepStdin) { @([Console]::In.ReadToEnd() -split '\\r?\\n' | Where-Object { $_ }) } else { @($env:ORCA_CODEX_SWEEP_IDS -split ',' | Where-Object { $_ }) }",
-  "$waitForIdle = $env:ORCA_CODEX_HOLD -eq 'wait'",
-  "$checkOnly = $env:ORCA_CODEX_HOLD -eq 'check'",
+  "$sweepStdin = $env:WHALE_CODEX_SWEEP_STDIN -eq '1'",
+  "$sweep = if ($sweepStdin) { @([Console]::In.ReadToEnd() -split '\\r?\\n' | Where-Object { $_ }) } else { @($env:WHALE_CODEX_SWEEP_IDS -split ',' | Where-Object { $_ }) }",
+  "$waitForIdle = $env:WHALE_CODEX_HOLD -eq 'wait'",
+  "$checkOnly = $env:WHALE_CODEX_HOLD -eq 'check'",
   'do {',
   '$coordination = @()',
   '$retry = $false',
@@ -151,7 +151,7 @@ export const POWERSHELL_PROBE = [
   '}',
   `$pattern = '${THREAD_LOCK_NAME.source}'`,
   '$held = $false',
-  "$ids = @($env:ORCA_CODEX_THREAD_IDS -split ',' | Where-Object { $_ })",
+  "$ids = @($env:WHALE_CODEX_THREAD_IDS -split ',' | Where-Object { $_ })",
   'for ($i = 0; $i -lt $dirs.Count; $i++) {',
   // Named threads: each lock by its own name, the folder never listed.
   '  if ($sweepStdin -or $sweep.Count -gt 0) { $paths = @($sweep | ForEach-Object { Join-Path $dirs[$i] "$_.lock" }) } else { try { $paths = [IO.Directory]::GetFiles($dirs[$i]) } catch { Answer \'unknown\' } }',
@@ -170,7 +170,7 @@ export const POWERSHELL_PROBE = [
   '}',
   '} while ($waitForIdle -and ($retry -or $held))',
   "if ($held) { Answer 'held' }",
-  "if ($env:ORCA_CODEX_HOLD -ne '1') { Answer 'idle' }",
+  "if ($env:WHALE_CODEX_HOLD -ne '1') { Answer 'idle' }",
   "[Console]::Out.WriteLine('ready')",
   // `first`: let go of the first folder's coordination only (it's about to be renamed).
   "if ([Console]::In.ReadLine() -eq 'first') { $coordination[0].Dispose(); [Console]::Out.WriteLine('released'); [void][Console]::In.ReadLine() }"

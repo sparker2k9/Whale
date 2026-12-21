@@ -6,10 +6,10 @@ import {
 } from '../../shared/execution-host/execution-host'
 import { recordSessionWriteTrace } from '../ipc/session-write-trace'
 import type { WindowWriteAttribution } from '../observability/window-write-attribution'
-import type { PersistedUIState } from '../../shared/orca-profiles/persisted-ui-state-types'
+import type { PersistedUIState } from '../../shared/whale-profiles/persisted-ui-state-types'
 import type { WorkspaceSessionState } from '../../shared/workspace-session/workspace-session-state-types'
 import type { Store } from '../persistence/loading-store/store'
-import { isFrozenOrcadSourceSessionPartition } from '../persistence/migrating-orcad-catalog/source/catalog/orcad-source-visibility'
+import { isFrozenWhaledSourceSessionPartition } from '../persistence/migrating-whaled-catalog/source/catalog/whaled-source-visibility'
 import { isWslMoveWindowWriteHeld } from '../persistence/moving-wsl-projects/quiescence/wsl-move-window-write-hold'
 import type { ReconnectFactsFor } from '../persistence/window-save-view'
 import type { WrittenWorkspaceScope } from '../persistence/loading-store/workspace-sessions/workspace-session-write-listeners'
@@ -150,7 +150,7 @@ export function createRendererShutdownCheckpointService(
           // The same boundary as every window save: no teammates' partition, no view's entries.
           const stored = store.getWorkspaceSession(hostId)
           const state =
-            !isFrozenOrcadSourceSessionPartition(store, hostId) &&
+            !isFrozenWhaledSourceSessionPartition(store, hostId) &&
             windowSessionWrite(hostId, windowState, stored)
           if (state) {
             const secondaryClaims = ownershipFence?.hasSecondaryClaims?.()

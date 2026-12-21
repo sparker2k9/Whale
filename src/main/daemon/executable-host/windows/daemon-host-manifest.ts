@@ -26,7 +26,7 @@ export const WINDOWS_PROCESS_TREE_REQUIRED = [
 export const WINDOWS_REGISTRY_REQUIRED = [
   'package.json',
   'index.js',
-  'build/Release/orca_windows_registry.node'
+  'build/Release/whale_windows_registry.node'
 ] as const
 
 export type CopyOp = {
@@ -51,11 +51,11 @@ export type DaemonHostSources = {
 }
 
 export function daemonHostProcessPackageDir(sources: DaemonHostSources): string {
-  return join(sources.resourcesPath, 'node_modules', '@orca', 'process-host')
+  return join(sources.resourcesPath, 'node_modules', '@whale', 'process-host')
 }
 
 export function daemonHostWindowsRegistryDir(sources: DaemonHostSources): string {
-  return join(sources.resourcesPath, 'node_modules', '@orca', 'windows-registry')
+  return join(sources.resourcesPath, 'node_modules', '@whale', 'windows-registry')
 }
 
 function daemonHostNodePtyDir(sources: DaemonHostSources): string {
@@ -63,7 +63,7 @@ function daemonHostNodePtyDir(sources: DaemonHostSources): string {
 }
 
 export function daemonHostRustPtyBinPath(sources: DaemonHostSources): string {
-  return join(sources.resourcesPath, 'bin', 'orca-terminal-host.exe')
+  return join(sources.resourcesPath, 'bin', 'whale-terminal-host.exe')
 }
 
 /** Plain-path conpty.dll loading can fail past 250 characters even with Windows long paths enabled. */

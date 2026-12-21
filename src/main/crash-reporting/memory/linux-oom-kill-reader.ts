@@ -7,7 +7,7 @@ import { getKnownLocalDaemonPid } from '../../memory/local-daemon-pid'
 const CGROUP_V2_MOUNT = '/sys/fs/cgroup'
 const BYTES_PER_MB = 1024 * 1024
 
-export type LinuxCgroupLeafKind = 'orca' | 'login-session' | 'root' | 'other'
+export type LinuxCgroupLeafKind = 'whale' | 'login-session' | 'root' | 'other'
 
 export type MemoryStallAverages = {
   someAvg10?: number
@@ -26,24 +26,24 @@ export type LinuxCgroupMemoryLimit = {
 export type LinuxOomKillCounters = {
   /** Host-wide kernel OOM kills from /proc/vmstat (kernel 4.13+). */
   vmstatOomKill?: number
-  /** Resolved cgroup v2 directory for Orca main's counters. */
+  /** Resolved cgroup v2 directory for Whale main's counters. */
   cgroupDir?: string
-  /** Kills inside Orca main's cgroup v2 subtree from memory.events `oom_kill`. */
+  /** Kills inside Whale main's cgroup v2 subtree from memory.events `oom_kill`. */
   cgroupOomKill?: number
   /** Whole-cgroup OOM kills from memory.events `oom_group_kill`. */
   cgroupOomGroupKill?: number
   cgroupLeafKind?: LinuxCgroupLeafKind
   /** True when the walked chain reached the machine's real root cgroup (not a cgroup namespace root). */
   chainReachesRoot?: boolean
-  /** The terminal daemon's cgroup when it runs in a separate scope from Orca main. */
+  /** The terminal daemon's cgroup when it runs in a separate scope from Whale main. */
   daemonCgroupPath?: string
   daemonCgroupOomKill?: number
   daemonCgroupOomGroupKill?: number
-  /** True when the daemon shares Orca main's cgroup. */
+  /** True when the daemon shares Whale main's cgroup. */
   daemonSharesCgroup?: boolean
-  /** Smallest numeric memory.max at or above Orca's cgroup; undefined when unlimited. */
+  /** Smallest numeric memory.max at or above Whale's cgroup; undefined when unlimited. */
   cgroupMemoryMaxMB?: number
-  /** Every limited cgroup at or above Orca's, deepest first. */
+  /** Every limited cgroup at or above Whale's, deepest first. */
   memoryLimits?: LinuxCgroupMemoryLimit[]
   /** True when an ancestor memory.max was unreadable or hidden above a cgroup namespace root. */
   memoryLimitsIncomplete?: boolean
@@ -157,7 +157,7 @@ export function classifyCgroupLeafKind(cgroupPath: string): LinuxCgroupLeafKind 
   if (/^session-[^/]+\.scope$/.test(leaf)) {
     return 'login-session'
   }
-  return /orca/i.test(leaf) ? 'orca' : 'other'
+  return /whale/i.test(leaf) ? 'whale' : 'other'
 }
 
 export function cgroupV2AncestorDirs(dir: string): string[] {

@@ -1,4 +1,4 @@
-import { LOCAL_BUILD_COMPATIBILITY_CONTRACT } from '../../../../shared/remote-runtime/orcad-distribution/local-build-compatibility-contract'
+import { LOCAL_BUILD_COMPATIBILITY_CONTRACT } from '../../../../shared/remote-runtime/whaled-distribution/local-build-compatibility-contract'
 import {
   buildDaemonScriptArgs,
   DAEMON_V8_FLAGS,
@@ -27,8 +27,8 @@ export function buildMacDaemonLaunchJob(
 ): Record<string, unknown> {
   const env: NodeJS.ProcessEnv = {
     ...process.env,
-    ORCA_USER_DATA_PATH: options.userDataPath,
-    ORCA_PROVIDER_HOST: '1'
+    WHALE_USER_DATA_PATH: options.userDataPath,
+    WHALE_PROVIDER_HOST: '1'
   }
   // Plain Node does not use Electron’s Node-mode switch or inherited IPC descriptors.
   delete env.ELECTRON_RUN_AS_NODE
@@ -48,7 +48,7 @@ export function buildMacDaemonLaunchJob(
     RunAtLoad: true,
     KeepAlive: false,
     AbandonProcessGroup: true,
-    // Associate plist-launched jobs with Orca for Local Network access.
+    // Associate plist-launched jobs with Whale for Local Network access.
     AssociatedBundleIdentifiers: [LOCAL_BUILD_COMPATIBILITY_CONTRACT.appId],
     ProcessType: 'Interactive',
     // launchd disables cloud-file downloads for jobs unless asked; shells need them like Terminal.app.

@@ -84,7 +84,7 @@ function rollout(turnId: string): string {
 it('recovers ten roots with indexed reads and zero directory listings across 5,010 dated rollouts', async ({
   onTestFinished
 }) => {
-  const temp = fs.realpathSync.native(fs.mkdtempSync(join(tmpdir(), 'orca-codex-gone-perf-')))
+  const temp = fs.realpathSync.native(fs.mkdtempSync(join(tmpdir(), 'whale-codex-gone-perf-')))
   const state = join(temp, 'journal')
   onTestFinished(async () => {
     await closeTestAgentSessionDatabase(state)
@@ -166,7 +166,7 @@ it('recovers ten roots with indexed reads and zero directory listings across 5,0
     )
     const appendTurn = (turnId: string, helper = false) =>
       session.journal.appendItem(
-        { provider: 'orca', clientMessageId: turnId },
+        { provider: 'whale', clientMessageId: turnId },
         { kind: 'turn', turnId, state: 'running', startedAt: NOW + Number(helper) },
         {
           fence: 1,
@@ -241,7 +241,7 @@ it('recovers ten roots with indexed reads and zero directory listings across 5,0
     .mockImplementation((codexHomePath, _env, threadId) =>
       client.readCodexGoneRunRollout({ codexHomePath, sqliteHomeEnv: null, threadId })
     )
-  using _managed = vi.spyOn(homes, 'resolveOrcaManagedCodexHomePath').mockReturnValue(managed)
+  using _managed = vi.spyOn(homes, 'resolveWhaleManagedCodexHomePath').mockReturnValue(managed)
   using _system = vi.spyOn(homes, 'getSystemCodexHomePath').mockReturnValue(system)
   const listingCount = () => listings.reduce((sum, spy) => sum + spy.mock.calls.length, 0)
   const seeks = () =>

@@ -25,7 +25,7 @@ import {
   wrapReadablePosixHookCommand
 } from '../../hooks/definitions/codex-hook-definition'
 import { buildCodexHookCommand as getManagedCommand } from '../../hooks/definitions/codex-hook-command-form'
-import { getOrcaManagedCodexHomePath } from '../../configuration/homes/codex-home-paths'
+import { getWhaleManagedCodexHomePath } from '../../configuration/homes/codex-home-paths'
 import {
   removeCodexManagedHookTrustEntries,
   removeStaleWslCodexManagedHookTrustEntries
@@ -133,7 +133,7 @@ export function removeSystemManagedHookTrustEntries(
 export function removeRuntimeManagedHookTrustEntries(
   configPath: string,
   codexHashes: readonly CodexHookHashes[],
-  runtimeHomePath: string = getOrcaManagedCodexHomePath()
+  runtimeHomePath: string = getWhaleManagedCodexHomePath()
 ): void {
   try {
     removeCodexManagedHookTrustEntries({
@@ -183,7 +183,7 @@ export function removeStaleWslRuntimeManagedHookTrustEntries(
     managedEventLabels: CODEX_MANAGED_EVENT_LABELS,
     timeoutSec: MANAGED_HOOK_TIMEOUT_SECONDS,
     buildManagedCommand: (linuxRuntimeHome) =>
-      wrapReadablePosixHookCommand(`${linuxRuntimeHome}/.orca/agent-hooks/codex-hook.sh`),
+      wrapReadablePosixHookCommand(`${linuxRuntimeHome}/.whale/agent-hooks/codex-hook.sh`),
     priorLedgerHomes
   })
 }

@@ -21,7 +21,7 @@ vi.mock('node:os', async (importOriginal) => {
 })
 
 import { readHooksJson } from '../../../agent-hooks/installation/configuration/hooks-json-read'
-import type { CodexHookHome } from '../../trust/hooks/codex-hook-orca-approvals'
+import type { CodexHookHome } from '../../trust/hooks/codex-hook-whale-approvals'
 import type { CodexHookHashes } from '../../trust/hooks/codex-hook-trust-derivation'
 import { readHookTrustEntries } from '../../trust/toml/config-toml-trust'
 import { computeCodexTrustKey } from '../../trust/identity/codex-trust-identity'
@@ -62,24 +62,24 @@ function stopApprovalKey(home: CodexHookHome, groupIndex = 0): string {
 }
 
 beforeEach(() => {
-  rootDir = mkdtempSync(join(tmpdir(), 'orca-codex-real-home-'))
+  rootDir = mkdtempSync(join(tmpdir(), 'whale-codex-real-home-'))
   testHome.dir = rootDir
-  previousUserDataPath = process.env.ORCA_USER_DATA_PATH
-  process.env.ORCA_USER_DATA_PATH = join(rootDir, 'user-data')
+  previousUserDataPath = process.env.WHALE_USER_DATA_PATH
+  process.env.WHALE_USER_DATA_PATH = join(rootDir, 'user-data')
 })
 
 afterEach(() => {
   testHome.dir = ''
   if (previousUserDataPath === undefined) {
-    delete process.env.ORCA_USER_DATA_PATH
+    delete process.env.WHALE_USER_DATA_PATH
   } else {
-    process.env.ORCA_USER_DATA_PATH = previousUserDataPath
+    process.env.WHALE_USER_DATA_PATH = previousUserDataPath
   }
   rmSync(rootDir, { recursive: true, force: true })
 })
 
 describe('reconcileCodexHookEntriesInHome', () => {
-  it('reinstalls approvals when the user edits config.toml outside Orca', async () => {
+  it('reinstalls approvals when the user edits config.toml outside Whale', async () => {
     const home = createHome()
     writeFileSync(
       home.tomlPath,
@@ -122,7 +122,7 @@ describe('reconcileCodexHookEntriesInHome', () => {
     expect(repairedToml).toContain('trust_level = "trusted"')
   })
 
-  it('reinstalls a modified same-length hash edited in place outside Orca', async () => {
+  it('reinstalls a modified same-length hash edited in place outside Whale', async () => {
     const home = createHome('same-length-edit')
     await reconcileCodexHookEntriesInHome(home, {
       hashes: HASHES,
@@ -150,7 +150,7 @@ describe('reconcileCodexHookEntriesInHome', () => {
     })
   })
 
-  it('reinstalls Orca hooks and approvals when the user edits hooks.json outside Orca', async () => {
+  it('reinstalls Whale hooks and approvals when the user edits hooks.json outside Whale', async () => {
     const home = createHome('hooks-edit')
     await reconcileCodexHookEntriesInHome(home, {
       hashes: HASHES,
@@ -180,7 +180,7 @@ describe('reconcileCodexHookEntriesInHome', () => {
     })
   })
 
-  it('rebuilds a NUL-filled hooks.json from its .bak even when Orca hooks are already there', async () => {
+  it('rebuilds a NUL-filled hooks.json from its .bak even when Whale hooks are already there', async () => {
     const home = createHome('nul-filled')
     const args = { hashes: HASHES, isEnabled: () => true, convertOlderForms: false }
     writeFileSync(

@@ -46,7 +46,7 @@ describe('credential file staging', () => {
   let dir = ''
 
   beforeEach(async () => {
-    dir = await mkdtemp(join(tmpdir(), 'orca-credential-metadata-'))
+    dir = await mkdtemp(join(tmpdir(), 'whale-credential-metadata-'))
   })
 
   afterEach(async () => {

@@ -8,8 +8,8 @@ import {
 import { installConnectorStopCoverage } from '../native-chat/agent-session-journal/connector-replies/journal-connector-stop-coverage'
 import { getAppEnvironment } from '../../shared/app-lifecycle/app-environment'
 import { runtimeConversationHost } from '../external-conversations/external-conversation-runtime-host'
-import { getOrcaCloudAuthConfig } from '../orca-profiles/cloud-auth/profile-cloud-auth-config'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import { getWhaleCloudAuthConfig } from '../whale-profiles/cloud-auth/profile-cloud-auth-config'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import type { RuntimeStore } from '../runtime/construction/runtime-store-contract'
 import { ConnectorCloud } from './connector-cloud'
 import { resolveConnectorOrigin } from './connector-origin'
@@ -47,9 +47,9 @@ export type ConnectorCloudStore = ConnectorPlacesStore &
   Required<Pick<RuntimeStore, 'listAutomations' | 'listAutomationRuns'>>
 
 export type ConnectorCloudHost = {
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
   store: ConnectorCloudStore
-  /** This host's own data folder: its Orca account and install id, never another computer's. */
+  /** This host's own data folder: its Whale account and install id, never another computer's. */
   userDataPath: string
   kind: ConnectorRuntimeKind
   isFenced: () => boolean
@@ -63,7 +63,7 @@ export type ConnectorCloudHost = {
   onHelloAnswered?: () => void
 }
 
-/** The connector acts as this host's own signed-in Orca account; null without Orca Cloud auth config. */
+/** The connector acts as this host's own signed-in Whale account; null without Whale Cloud auth config. */
 export function createConnectorCloud({
   runtime,
   store,
@@ -75,7 +75,7 @@ export function createConnectorCloud({
   google,
   onHelloAnswered
 }: ConnectorCloudHost): ConnectorCloud | null {
-  const auth = getOrcaCloudAuthConfig()
+  const auth = getWhaleCloudAuthConfig()
   if (!auth.configured) {
     return null
   }
@@ -129,7 +129,7 @@ export function createConnectorCloud({
       }
     }
   })
-  // Batches held when Orca last quit go out when due.
+  // Batches held when Whale last quit go out when due.
   prWaker.resume()
   if ((store.getBots?.() ?? []).length > 0) {
     setImmediate(() => {
@@ -176,9 +176,9 @@ export function createConnectorCloud({
     botItemNumbers: () => runtime.botItems.numbers.known(),
     machine: {
       runtime: kind,
-      orcaVersion: environment.getVersion(),
+      whaleVersion: environment.getVersion(),
       hostName: () => runtime.readMachineName(),
-      ownerName: () => displayText(runtime.getConnectorCloud()?.orcaAccountName() ?? ''),
+      ownerName: () => displayText(runtime.getConnectorCloud()?.whaleAccountName() ?? ''),
       seam: () => runtime.getExternalConversationSeam(),
       resetConversations: () => runtime.getExternalConversationSeam()?.resetAccount(),
       conversationHost: () => runtimeConversationHost(runtime),
@@ -299,7 +299,7 @@ export function createConnectorCloud({
 }
 
 /** A bot thread's mute as its link keeps it. */
-function threadMuteDeps(runtime: OrcaRuntimeService, store: ConnectorCloudStore): ThreadMuteDeps {
+function threadMuteDeps(runtime: WhaleRuntimeService, store: ConnectorCloudStore): ThreadMuteDeps {
   return {
     waiting: new Map(),
     read: (key) => readThreadMute(store, key),

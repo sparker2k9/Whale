@@ -5,11 +5,11 @@ import { hasWorktreeConversationLinks } from '../persistence/loading-store/workt
 import { profileUsesBotSubsystems } from './bot-subsystems-demand'
 
 const auth = vi.hoisted(() => ({ signedIn: false }))
-vi.mock('../orca-profiles/cloud-auth/active-team-capabilities', () => ({
-  getActiveOrcaProfileAccount: () => (auth.signedIn ? {} : null)
+vi.mock('../whale-profiles/cloud-auth/active-team-capabilities', () => ({
+  getActiveWhaleProfileAccount: () => (auth.signedIn ? {} : null)
 }))
 vi.mock('../imessage/imessage-switch', () => ({ imessageConnectorOn: () => false }))
-vi.mock('../orca-profiles/profile-storage-paths', () => ({
+vi.mock('../whale-profiles/profile-storage-paths', () => ({
   getProfileUserDataPath: () => '/missing-profile-29967'
 }))
 vi.mock('../google/google-trigger-state-path', () => ({

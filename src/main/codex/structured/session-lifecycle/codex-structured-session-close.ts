@@ -7,7 +7,7 @@ import {
 import type { CodexAppServerConnection } from '../../app-server/codex-app-server-connection-types'
 import { CodexSharedServerLease } from '../../app-server/shared-servers/codex-shared-server-lease'
 import { stopCodexDedicatedSubtree } from '../../app-server/shared-servers/codex-thread-subtree-stop'
-import { closeProcessRegistry } from '@orca/process-host/close-process-registry'
+import { closeProcessRegistry } from '@whale/process-host/close-process-registry'
 import {
   cancelCodexAcquisitionAttempt,
   type CodexAcquisitionRegistry,
@@ -23,8 +23,8 @@ export function handleCodexSessionExit(input: {
   sessionId: string
   connection: CodexAppServerConnection | null
   error: Error
-  /** Includes root exits reported during or after an Orca close attempt. */
-  closedByOrca?: true
+  /** Includes root exits reported during or after an Whale close attempt. */
+  closedByWhale?: true
   prompts?: CodexSession['prompts']
   onEvent?: (event: CodexStructuredSessionEvent) => void
   logger?: StructuredAgentSessionLogger
@@ -41,15 +41,15 @@ export function handleCodexSessionExit(input: {
     type: 'ended',
     sessionId: input.sessionId,
     // Preserve the initiating close reason when its exit arrives.
-    reason: ((input.closedByOrca && session.orcaClose?.reason) || input.error).message,
-    // Orca-initiated closes are host faults, regardless of the exit report. No spawn ENOENT reaches
+    reason: ((input.closedByWhale && session.whaleClose?.reason) || input.error).message,
+    // Whale-initiated closes are host faults, regardless of the exit report. No spawn ENOENT reaches
     // here: a session registers only after the CLI answered thread/start, so the acquire path owns it.
     failure:
-      input.closedByOrca || providerOutcomeLost(input.error)
+      input.closedByWhale || providerOutcomeLost(input.error)
         ? agentSessionFailureFact('hostFault')
         : agentSessionFailureFact('providerExited', { detail: providerDiagnosticOf(input.error) }),
-    cause: session.orcaClose?.requested ? 'requested-close' : 'unexpected-exit',
-    ...(input.closedByOrca && input.connection?.closeResult
+    cause: session.whaleClose?.requested ? 'requested-close' : 'unexpected-exit',
+    ...(input.closedByWhale && input.connection?.closeResult
       ? {
           processExit: {
             root: input.connection.closeResult.root,
@@ -123,7 +123,7 @@ export async function closeCodexPublishedSession(
     return true
   }
   // Preserve unexpected-death settlement when sink failure forces a close.
-  session.orcaClose ??= {
+  session.whaleClose ??= {
     requested: options?.requestedClose ?? true,
     reason: options?.unexpectedReason ?? new Error('codex session closed')
   }
@@ -137,8 +137,8 @@ export async function closeCodexPublishedSession(
       sessions,
       sessionId,
       connection: session.connection,
-      error: session.orcaClose.reason,
-      closedByOrca: true,
+      error: session.whaleClose.reason,
+      closedByWhale: true,
       prompts: session.prompts,
       ...(onEvent ? { onEvent } : {}),
       ...(options?.logger ? { logger: options.logger } : {})

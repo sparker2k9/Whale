@@ -28,7 +28,7 @@ import {
 import { quoteStartupArg } from '../../shared/agent-launch/startup/tui-agent-startup-shell'
 import { getCursorHookResponse, type CursorEvent } from './hook-events'
 
-const CURSOR_HOOK_RESPONSE_ENV = 'ORCA_CURSOR_HOOK_RESPONSE'
+const CURSOR_HOOK_RESPONSE_ENV = 'WHALE_CURSOR_HOOK_RESPONSE'
 // Only beforeSubmitPrompt replies differently from {}; one wrapper avoids per-event PowerShell startup.
 export const CURSOR_WINDOWS_PROMPT_WRAPPER_FILE_NAME = 'cursor-before-submit-prompt-hook.cmd'
 
@@ -46,10 +46,10 @@ export function getWindowsPromptWrapperScript(): string {
     // Preserve literal ! characters in the percent-expanded core path.
     'setlocal DisableDelayedExpansion',
     `set "${CURSOR_HOOK_RESPONSE_ENV}=${response}"`,
-    'set "ORCA_CURSOR_HOOK_CORE=%~dp0cursor-hook.cmd"',
-    'if not exist "%ORCA_CURSOR_HOOK_CORE%" goto :missing_core',
+    'set "WHALE_CURSOR_HOOK_CORE=%~dp0cursor-hook.cmd"',
+    'if not exist "%WHALE_CURSOR_HOOK_CORE%" goto :missing_core',
     // Transfer control without CALL's second expansion of percent signs in the path.
-    '"%ORCA_CURSOR_HOOK_CORE%"',
+    '"%WHALE_CURSOR_HOOK_CORE%"',
     ':missing_core',
     `echo ${response}`,
     'exit /b 0',
@@ -161,7 +161,7 @@ export function getManagedScript(target: 'local' | 'posix' = 'local'): string {
       'setlocal DisableDelayedExpansion',
       // Cursor permission hooks reject empty or invalid stdout (#15462).
       `if defined ${CURSOR_HOOK_RESPONSE_ENV} (echo %${CURSOR_HOOK_RESPONSE_ENV}%) else (echo {})`,
-      // Refresh endpoints for PTYs that survived an Orca restart.
+      // Refresh endpoints for PTYs that survived an Whale restart.
       WINDOWS_HOOK_ENDPOINT_LOAD_COMMAND,
       ...buildWindowsHookEnvironmentGuardLines(),
       ...buildWindowsGrokReplayGuardLines(),
@@ -182,11 +182,11 @@ export function getManagedScript(target: 'local' | 'posix' = 'local'): string {
     ...buildPosixHookPayloadCapture(),
     ...buildPosixGrokReplayGuardLines(),
     ...buildPosixHookSpoolLines('cursor'),
-    // Refresh endpoints for PTYs that survived an Orca restart.
-    'if [ -n "$ORCA_AGENT_HOOK_ENDPOINT" ] && [ -r "$ORCA_AGENT_HOOK_ENDPOINT" ]; then',
-    '  . "$ORCA_AGENT_HOOK_ENDPOINT" 2>/dev/null || :',
+    // Refresh endpoints for PTYs that survived an Whale restart.
+    'if [ -n "$WHALE_AGENT_HOOK_ENDPOINT" ] && [ -r "$WHALE_AGENT_HOOK_ENDPOINT" ]; then',
+    '  . "$WHALE_AGENT_HOOK_ENDPOINT" 2>/dev/null || :',
     'fi',
-    'if [ -z "$ORCA_AGENT_HOOK_PORT" ] || [ -z "$ORCA_AGENT_HOOK_TOKEN" ] || [ -z "$ORCA_PANE_KEY" ]; then',
+    'if [ -z "$WHALE_AGENT_HOOK_PORT" ] || [ -z "$WHALE_AGENT_HOOK_TOKEN" ] || [ -z "$WHALE_PANE_KEY" ]; then',
     '  spool_hook_event',
     '  exit 0',
     'fi',
@@ -195,11 +195,11 @@ export function getManagedScript(target: 'local' | 'posix' = 'local'): string {
       pathname: '/hook/cursor',
       includeLaunchToken: true,
       dataUrlencodeFields: [
-        'paneKey=${ORCA_PANE_KEY}',
-        'tabId=${ORCA_TAB_ID}',
-        'worktreeId=${ORCA_WORKTREE_ID}',
-        'env=${ORCA_AGENT_HOOK_ENV}',
-        'version=${ORCA_AGENT_HOOK_VERSION}'
+        'paneKey=${WHALE_PANE_KEY}',
+        'tabId=${WHALE_TAB_ID}',
+        'worktreeId=${WHALE_WORKTREE_ID}',
+        'env=${WHALE_AGENT_HOOK_ENV}',
+        'version=${WHALE_AGENT_HOOK_VERSION}'
       ],
       suffix: ' >/dev/null 2>&1 || spool_hook_event'
     }),

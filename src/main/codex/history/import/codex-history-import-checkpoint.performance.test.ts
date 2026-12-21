@@ -46,7 +46,7 @@ afterEach(() => {
 it.runIf(process.platform === 'linux')(
   'publishes import deltas atomically without widening the checkpoint window',
   async () => {
-    root = realpathSync(mkdtempSync(join(tmpdir(), 'orca-import-ø-')))
+    root = realpathSync(mkdtempSync(join(tmpdir(), 'whale-import-ø-')))
     const importHome = join(root, 'source')
     const storeHome = join(root, 'store')
     const ledgerPath = join(root, 'ledger.json')

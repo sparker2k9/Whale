@@ -5,7 +5,7 @@ import type { FileFacts } from './codex-account-history-cleanup-manifest'
 import { isFileFacts } from './codex-account-history-cleanup-manifest-shape'
 
 /** What the last shared pass wrote into the manifest, so a repeat pass needn't parse it to skip. */
-export const HISTORY_CLEANUP_STAMP = '.orca-history-cleanup-stamp.json'
+export const HISTORY_CLEANUP_STAMP = '.whale-history-cleanup-stamp.json'
 
 type ManifestIdentity = { ino: string; size: string; mtimeNs: string }
 

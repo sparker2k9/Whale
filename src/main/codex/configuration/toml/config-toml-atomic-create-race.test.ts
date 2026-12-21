@@ -25,7 +25,7 @@ vi.mock('node:fs', async (importOriginal) => {
 })
 
 it('creates config when a Windows sharing violation prevents linking the staged file', () => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'orca-codex-create-')))
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'whale-codex-create-')))
   const target = join(root, 'config.toml')
   const platform = process.platform
   try {
@@ -47,7 +47,7 @@ it('creates config when a Windows sharing violation prevents linking the staged 
 })
 
 it('keeps a config created by another writer during first publication', () => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'orca-codex-create-')))
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'whale-codex-create-')))
   try {
     const target = join(root, 'config.toml')
     beforePublish.mockImplementation((destination) => {

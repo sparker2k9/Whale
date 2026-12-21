@@ -65,11 +65,11 @@ let closeJournal: (() => Promise<void>) | undefined
 const lookup = (sqliteHomeEnv: string | null = null, id = threadId) =>
   readCodexGoneRunRollout({ codexHomePath: home, sqliteHomeEnv, threadId: id })
 beforeEach(() => {
-  temp = mkdtempSync(join(tmpdir(), 'orca-codex-gone-'))
+  temp = mkdtempSync(join(tmpdir(), 'whale-codex-gone-'))
   home = join(temp, 'provider')
   mkdirSync(home)
   vi.stubEnv('CODEX_SQLITE_HOME', '')
-  vi.spyOn(homes, 'resolveOrcaManagedCodexHomePath').mockReturnValue(join(temp, 'managed'))
+  vi.spyOn(homes, 'resolveWhaleManagedCodexHomePath').mockReturnValue(join(temp, 'managed'))
   vi.spyOn(homes, 'getSystemCodexHomePath').mockReturnValue(join(temp, 'system'))
   vi.spyOn(foreignReads, 'readCodexGoneRunRolloutFromWorker').mockImplementation(
     (codexHomePath, sqliteHomeEnv, threadId) =>
@@ -118,7 +118,7 @@ async function runningRoot(suffix?: string) {
   const { journal } = session
   closeJournal = () => journal.close()
   const turn = await journal.appendItem(
-    { provider: 'orca', clientMessageId: 'root' },
+    { provider: 'whale', clientMessageId: 'root' },
     { kind: 'turn', turnId: 'root', state: 'running', startedAt: NOW },
     { fence: 1, turnScope: AGENT_JOURNAL_THREAD_SCOPE }
   )
@@ -244,13 +244,13 @@ it('rebases a hint through a shared sessions link and preserves a terminal statu
   writeRollout(hint, rollout, shared)
   const failure = agentSessionFailureFact('usageLimitReached')
   await journal.appendItem(
-    { provider: 'orca', clientMessageId: 'old-limit' },
+    { provider: 'whale', clientMessageId: 'old-limit' },
     { kind: 'status', tone: 'warning', ...agentSessionFailureWords(failure, { surface: 'row' }) },
     { fence: 1, turnScope: { kind: 'turn', turnItemId: itemId }, observedAt: failedAt }
   )
   for (let n = 0; n < 33; n++) {
     await journal.appendItem(
-      { provider: 'orca', clientMessageId: `note-${n}` },
+      { provider: 'whale', clientMessageId: `note-${n}` },
       { kind: 'status', tone: 'info', text: 'later journal row' },
       { fence: 1, turnScope: AGENT_JOURNAL_THREAD_SCOPE }
     )
@@ -273,7 +273,7 @@ it('defers a locked database and cannot commit through a newer journal fence', a
     await expect(catchUpCodexGoneRun(input)).resolves.toBe('incomplete')
     db.exec('ROLLBACK')
     await journal.appendItem(
-      { provider: 'orca', clientMessageId: 'new-fence' },
+      { provider: 'whale', clientMessageId: 'new-fence' },
       { kind: 'status', tone: 'info', text: 'new generation' },
       { fence: 2, turnScope: AGENT_JOURNAL_THREAD_SCOPE }
     )

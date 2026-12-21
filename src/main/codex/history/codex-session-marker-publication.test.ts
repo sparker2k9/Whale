@@ -52,8 +52,8 @@ const debt = {
   baselineScannedFiles: 1
 }
 beforeEach(() => {
-  root = mkdtempSync(join(tmpdir(), 'orca-marker-'))
-  vi.stubEnv('ORCA_USER_DATA_PATH', root)
+  root = mkdtempSync(join(tmpdir(), 'whale-marker-'))
+  vi.stubEnv('WHALE_USER_DATA_PATH', root)
   home = join(root, 'system')
   sessions = join(home, 'sessions')
   state = join(root, 'codex-session-backfill')

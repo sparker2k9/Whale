@@ -10,5 +10,5 @@ export function macDaemonJobLabel(
 ): string {
   const profileKey = createHash('sha256').update(resolve(userDataPath)).digest('hex').slice(0, 16)
   const suffix = labelSuffix ? `.${labelSuffix}` : ''
-  return `com.stablyai.orca.terminal.${profileKey}.v${protocolVersion}${suffix}`
+  return `com.sparker2k9.whale.terminal.${profileKey}.v${protocolVersion}${suffix}`
 }

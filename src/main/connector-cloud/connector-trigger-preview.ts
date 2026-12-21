@@ -1,6 +1,6 @@
 import { withTimeout } from '../../shared/concurrency/promise-timeout-fallback'
 import { omittedTriggers } from './connector-hello'
-import { readActiveProfileCloud } from '../orca-profiles/profile-index-store'
+import { readActiveProfileCloud } from '../whale-profiles/profile-index-store'
 import { displayText } from './connector-places'
 import { accountDisplayName } from './connector-token-mint'
 import type { ConnectorCloudOptions } from './connector-cloud-options'

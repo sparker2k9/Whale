@@ -27,7 +27,7 @@ describe('codex trust grant ledger', () => {
   const ledgerPath = (): string => join(dir, 'trust-grant-ledger.json')
 
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), 'orca-trust-grant-ledger-'))
+    dir = mkdtempSync(join(tmpdir(), 'whale-trust-grant-ledger-'))
   })
 
   afterEach(() => {

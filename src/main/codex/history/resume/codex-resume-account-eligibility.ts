@@ -11,7 +11,7 @@ import { effectiveProviderCooldowns } from '../../../../shared/settings/account-
 import { isCodexHistorySharedAcrossAccounts } from '../../../codex-accounts/runtime-home/routing/codex-history-sharing'
 import {
   getSystemCodexHomePath,
-  resolveOrcaManagedCodexHomePath
+  resolveWhaleManagedCodexHomePath
 } from '../../configuration/homes/codex-home-paths'
 import { resolveCodexPaneLaunchAccount } from '../../configuration/homes/codex-pane-launch-account'
 import { CODEX_RESUME_AUTH_UNAVAILABLE_MESSAGE } from '../../../ipc/pty/host-env/codex-home'
@@ -78,7 +78,7 @@ export function resolveCodexHostHomeOwner(
   if (
     launchCodexHomePath &&
     normalizeRuntimePathForComparison(launchCodexHomePath) ===
-      normalizeRuntimePathForComparison(resolveOrcaManagedCodexHomePath())
+      normalizeRuntimePathForComparison(resolveWhaleManagedCodexHomePath())
   ) {
     return hostSelectionId('codex', settings)
   }

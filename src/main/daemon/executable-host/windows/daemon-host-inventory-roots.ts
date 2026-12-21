@@ -34,7 +34,7 @@ function processHostExportPaths(manifestText: string, packageDir: string): strin
   const manifest: unknown = JSON.parse(manifestText)
   if (
     !isRecord(manifest) ||
-    manifest.name !== '@orca/process-host' ||
+    manifest.name !== '@whale/process-host' ||
     !isRecord(manifest.exports)
   ) {
     return null

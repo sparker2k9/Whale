@@ -24,7 +24,7 @@ import { ConnectorPromptPublications } from './connector-prompt-publications'
 import { answerFor, answerTextFor, toConnectorEvent } from './connector-event-wire'
 import { slackReplyBody } from './connector-slack-text'
 import { installedLeaveLines } from '../external-conversations/external-conversation-leave-lines'
-import type { ConnectorCallObserver } from './connector-transport'
+import type { ConnectWhalellObserver } from './connector-transport'
 import {
   ConnectorReplyOutbox,
   isReplyEvent,
@@ -187,7 +187,7 @@ export class ConnectorTurnEvents {
   }
 
   /** Watches an events request carrying a snapshot, for its trace; undefined for any other. */
-  requestsFor(batch: readonly ConnectorEvent[]): ConnectorCallObserver | undefined {
+  requestsFor(batch: readonly ConnectorEvent[]): ConnectWhalellObserver | undefined {
     const trace = this.trace.requestsFor(batch)
     const publications = this.publications.requestsFor(batch)
     if (!trace && !publications) {
