@@ -7,7 +7,7 @@ function state(settingOn: boolean, hostState?: string): never {
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the selector reads only these fields
   return {
     settings: { experimentalWslHosts: settingOn },
-    runtimeEnvironments: [{ id: 'wsl-1', orcadDeployment: { kind: 'wsl', distro: 'Ubuntu' } }],
+    runtimeEnvironments: [{ id: 'wsl-1', whaledDeployment: { kind: 'wsl', distro: 'Ubuntu' } }],
     wslHostStatuses: hostState ? { 'wsl-1': { state: hostState } } : {}
   } as never
 }

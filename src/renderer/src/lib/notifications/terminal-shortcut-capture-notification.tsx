@@ -12,7 +12,7 @@ import { useAppStore } from '../../store/index'
 import { translate } from '@/i18n/i18n'
 import { loadChunkWithRetry } from '@/app-shell/startup/lazy-with-retry'
 
-const STORAGE_PREFIX = 'orca.terminalShortcutCapturedNotice.'
+const STORAGE_PREFIX = 'whale.terminalShortcutCapturedNotice.'
 const NOTICE_DURATION_MS = 20_000
 const pendingNoticeActions = new Set<KeybindingActionId>()
 

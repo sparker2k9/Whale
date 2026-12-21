@@ -32,7 +32,7 @@ export {
   writeWorkspaceFileDragPaths
 }
 
-export const WORKSPACE_FILE_DRAG_SOURCE_MIME = 'application/x-orca-workspace-file-source'
+export const WORKSPACE_FILE_DRAG_SOURCE_MIME = 'application/x-whale-workspace-file-source'
 
 const WORKSPACE_FILE_DRAG_SOURCE_MAX_BYTES = 4096
 

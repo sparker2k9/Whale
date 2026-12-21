@@ -2,7 +2,7 @@ import { URI } from 'monaco-editor/esm/vs/base/common/uri.js'
 import { JSONSchemaService } from 'monaco-editor/esm/external/vscode-json-languageservice/lib/esm/services/jsonSchemaService.js'
 
 // Monaco resolves a reference without `://` against the referring schema, so the marker needs an authority to stay absolute.
-const BLOCKED_SCHEMA_PREFIX = 'orca-blocked-schema://'
+const BLOCKED_SCHEMA_PREFIX = 'whale-blocked-schema://'
 const BLOCKED_SCHEMA_ERRORS = new Map<string, string>([
   ['cross-host', 'A JSON schema must be on the same host as the file that uses it'],
   [

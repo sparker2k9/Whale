@@ -6,7 +6,7 @@ Import the hooks from [`@/store/use-app-store-keys`](./use-app-store-keys.ts). T
 
 ```tsx
 const tabId = useAppStoreKey('activeTabId')
-const email = useAppStoreKey('orcaProfileAuthStatus', (auth) => auth?.cloud?.email)
+const email = useAppStoreKey('whaleProfileAuthStatus', (auth) => auth?.cloud?.email)
 const muted = useAppStoreEntry('notificationsMutedByWorktree', worktreeId) ?? false
 const hasSelection = useAppStoreFields(['activeRepoId', 'activeWorktreeId'], (s) =>
   Boolean(s.activeRepoId && s.activeWorktreeId)

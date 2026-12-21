@@ -3,7 +3,7 @@ declare module 'monaco-editor/esm/vs/language/json/jsonWorker.js' {
   import type { ManifestSchemas } from '@/lib/editor/monaco/json-manifest-schema'
   type JsonSeverityLevel = 'error' | 'warning' | 'ignore'
   type JsonLanguageSettings = {
-    orcaManifests?: Record<string, ManifestSchemas>
+    whaleManifests?: Record<string, ManifestSchemas>
     validate?: boolean
     comments?: JsonSeverityLevel
     trailingCommas?: JsonSeverityLevel

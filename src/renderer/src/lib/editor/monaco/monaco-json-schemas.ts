@@ -34,7 +34,7 @@ const schemaCache = createJsonSchemaCache(
 
 export function connectJsonSchemaWorker(worker: Worker): Worker {
   worker.addEventListener('message', (event: MessageEvent) => {
-    if (event.data?.orcaJsonSchema !== 'request') {
+    if (event.data?.whaleJsonSchema !== 'request') {
       return
     }
     event.stopImmediatePropagation()
@@ -43,10 +43,10 @@ export function connectJsonSchemaWorker(worker: Worker): Worker {
       return
     }
     void schemaCache.read(uri).then(
-      (content) => worker.postMessage({ orcaJsonSchema: 'response', id, content }),
+      (content) => worker.postMessage({ whaleJsonSchema: 'response', id, content }),
       (error: unknown) =>
         worker.postMessage({
-          orcaJsonSchema: 'response',
+          whaleJsonSchema: 'response',
           id,
           error: error instanceof Error ? error.message : 'Unable to load JSON schema'
         })
@@ -123,7 +123,7 @@ export function installMonacoJsonSchemas(monaco: typeof Monaco): () => void {
       enableSchemaRequest: true,
       schemaValidation: 'error',
       schemas: remoteOn ? buildSchemasOption() : [],
-      ...(manifests.size ? { orcaManifests: Object.fromEntries(manifests) } : {})
+      ...(manifests.size ? { whaleManifests: Object.fromEntries(manifests) } : {})
     }
     const configuration = JSON.stringify([remoteOn, options])
     if (configuration !== lastConfiguration) {

@@ -19,7 +19,7 @@ import {
   flushSleptRemoteMirroredPtyDropBatch
 } from '../../web-session-tabs-sync/snapshots/slept-remote-pty-drop-batch'
 
-const automaticAccountSwitchChanged = hostWindowEvent('orca:automatic-account-switch-changed')
+const automaticAccountSwitchChanged = hostWindowEvent('whale:automatic-account-switch-changed')
 export const onAutomaticAccountSwitchChanged = automaticAccountSwitchChanged.on
 export type RuntimeClientEventSubscription = {
   unsubscribe: () => void

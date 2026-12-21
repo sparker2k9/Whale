@@ -47,7 +47,7 @@ export function clearPairedTerminalTabCloseIntents(
 
 /** Only the closes owed to a host still known (`knownRuntimeHostIds`); the rest can never be sent.
  *  Unknown (null) keeps them all. */
-export function retainPairedTerminalTabCloseIntentsForCatalog(
+export function retainPairedTerminalTabCloseIntentsFWhaletalog(
   intents: PairedTerminalTabCloseIntentsByEnvironment,
   known: ReadonlySet<string> | null
 ): PairedTerminalTabCloseIntentsByEnvironment {

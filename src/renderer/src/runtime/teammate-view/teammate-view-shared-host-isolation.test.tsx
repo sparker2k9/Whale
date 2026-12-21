@@ -67,21 +67,21 @@ const OWNER_VIEW_HOST = teammateViewHostId(OWNER_VIEW_KEY)
 
 const LOCAL_REPO: Repo = {
   id: '924ca4dc-b59b-4688-874a-84077e405ec3',
-  path: 'C:\\Users\\teammate\\git\\orca',
-  displayName: 'orca',
+  path: 'C:\\Users\\teammate\\git\\whale',
+  displayName: 'whale',
   badgeColor: '#3b82f6',
   addedAt: 1,
   executionHostId: LOCAL_EXECUTION_HOST_ID
 }
 const LOCAL_WORKTREE: Worktree = {
-  id: `${LOCAL_REPO.id}::C:\\Users\\teammate\\git\\orca`,
+  id: `${LOCAL_REPO.id}::C:\\Users\\teammate\\git\\whale`,
   repoId: LOCAL_REPO.id,
-  path: 'C:\\Users\\teammate\\git\\orca',
+  path: 'C:\\Users\\teammate\\git\\whale',
   head: 'abc1234',
   branch: 'main',
   isBare: false,
   isMainWorktree: true,
-  displayName: 'orca',
+  displayName: 'whale',
   comment: '',
   linkedIssue: null,
   linkedLinearIssue: null,
@@ -96,15 +96,15 @@ const LOCAL_WORKTREE: Worktree = {
 
 const OWNER_GHOST_REPO: Repo = {
   id: '32a0226d-9f33-42e8-8b7b-24867dea06d4',
-  path: '/Users/owner/git/orca',
-  displayName: 'orca',
+  path: '/Users/owner/git/whale',
+  displayName: 'whale',
   badgeColor: '#10b981',
   addedAt: 1
 }
 const OWNER_GHOST_WORKTREE: Worktree = {
-  id: `${OWNER_GHOST_REPO.id}::/Users/owner/orca/workspaces/orca/pencilfish-1572`,
+  id: `${OWNER_GHOST_REPO.id}::/Users/owner/whale/workspaces/whale/pencilfish-1572`,
   repoId: OWNER_GHOST_REPO.id,
-  path: '/Users/owner/orca/workspaces/orca/pencilfish-1572',
+  path: '/Users/owner/whale/workspaces/whale/pencilfish-1572',
   head: 'def5678',
   branch: 'pencilfish-1572',
   isBare: false,

@@ -9,5 +9,5 @@ export function runtimeSiblingTempPath(relativePath: string, kind: 'save' | 'upl
   const normalized = normalizeRelativePath(relativePath)
   const dir = normalized.slice(0, normalized.lastIndexOf('/') + 1)
   const nonce = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`
-  return `${dir}.orca-${kind}-${nonce}`
+  return `${dir}.whale-${kind}-${nonce}`
 }

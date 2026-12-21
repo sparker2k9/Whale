@@ -1,8 +1,8 @@
 import { createNonSecureContextUuid } from '../../../../../shared/identifiers/non-secure-context-uuid'
 
-export const WORKSPACE_FILE_PATH_MIME = 'text/x-orca-file-path'
-export const WORKSPACE_FILE_PATHS_MIME = 'text/x-orca-file-paths'
-export const WORKSPACE_FILE_DRAG_TOKEN_MIME = 'application/x-orca-workspace-file-drag-token'
+export const WORKSPACE_FILE_PATH_MIME = 'text/x-whale-file-path'
+export const WORKSPACE_FILE_PATHS_MIME = 'text/x-whale-file-paths'
+export const WORKSPACE_FILE_DRAG_TOKEN_MIME = 'application/x-whale-workspace-file-drag-token'
 
 // Per-drag in-memory token prevents untrusted webviews or external browsers from forging
 // internal workspace-file MIME payloads across Chromium's custom-data drag clipboard.

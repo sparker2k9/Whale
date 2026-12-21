@@ -8,7 +8,7 @@ import {
   toRuntimeExecutionHostId,
   type ExecutionHostId
 } from '../../../../../shared/execution-host/execution-host'
-import { indexExecutionHostsById } from '../../../../../shared/execution-host/managed-orcad-execution-host'
+import { indexExecutionHostsById } from '../../../../../shared/execution-host/managed-whaled-execution-host'
 import type { Project, ProjectHostSetup } from '../../../../../shared/project/project-types'
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import { runtimeEnvironmentStatusFromSnapshot } from '../../../../../shared/remote-runtime/host-status/runtime-host-status'
@@ -46,26 +46,26 @@ const verified = (environmentId: string, installationId: string, runtimeId: stri
 const repo = (id: string, executionHostId: ExecutionHostId): Repo => ({
   id,
   path: `/src/${id}`,
-  displayName: 'orca',
+  displayName: 'whale',
   badgeColor: '#666666',
   addedAt: 1,
   executionHostId
 })
 const setup = (id: string, repoId: string, hostId: ExecutionHostId): ProjectHostSetup => ({
   id,
-  projectId: 'orca',
+  projectId: 'whale',
   hostId,
   repoId,
   path: `/src/${repoId}`,
-  displayName: 'orca',
+  displayName: 'whale',
   setupState: 'ready',
   setupMethod: 'imported-existing-folder',
   createdAt: 1,
   updatedAt: 1
 })
 const project: Project = {
-  id: 'orca',
-  displayName: 'orca',
+  id: 'whale',
+  displayName: 'whale',
   badgeColor: '#111111',
   sourceRepoIds: ['repo-local', 'repo-relayed'],
   createdAt: 1,

@@ -543,7 +543,7 @@ describe('paired + share workspace identity separation', () => {
 
     // Legacy localStorage kept list normalizes on read (idempotent, local profile only).
     localStorage.setItem(
-      `orca.bots.pairedHostList.v2:${SHARE_HOST}`,
+      `whale.bots.pairedHostList.v2:${SHARE_HOST}`,
       JSON.stringify({
         bots: [
           makeBot({ hostId: SHARE_HOST, folderWorkspaceId: RAW_HOME_ID, chatSessionId: 's1' })

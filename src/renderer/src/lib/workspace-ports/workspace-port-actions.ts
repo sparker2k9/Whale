@@ -101,7 +101,7 @@ export async function openWorkspacePortInBrowser(args: {
   runtimeTarget: RuntimeClientTarget | null
   createBrowserTab: AppStoreActions['createBrowserTab']
   setRemoteBrowserPageHandle: AppStoreActions['setRemoteBrowserPageHandle']
-  openInOrcaBrowser?: boolean
+  openInWhaleBrowser?: boolean
   localhostLabelRoute?: LocalhostWorktreeLabelRoute | null
 }): Promise<{ ok: true } | { ok: false; reason: string }> {
   if (!args.runtimeTarget) {
@@ -113,7 +113,7 @@ export async function openWorkspacePortInBrowser(args: {
     localhostLabelRoute: args.localhostLabelRoute
   })
   const openInSystemBrowser =
-    args.openInOrcaBrowser === false
+    args.openInWhaleBrowser === false
       ? portSystemBrowserOpener(
           url,
           args.runtimeTarget,

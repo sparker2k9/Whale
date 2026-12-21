@@ -1,4 +1,4 @@
-// An upload is a person's act and may wake a WSL host Orca stopped idle; the cleanup that follows
+// An upload is a person's act and may wake a WSL host Whale stopped idle; the cleanup that follows
 // it (temp file delete, partial-directory rollback) is not, and must never wake one on its own.
 import { beforeEach, expect, it, vi } from 'vitest'
 import { toRelayedWslHostEnvironmentId } from '../../../../../shared/remote-runtime/relay/relayed-wsl-host-id'
@@ -75,14 +75,14 @@ it('commits a person’s upload as theirs, and deletes its temp file without wak
     assertCurrent: () => {}
   }
   const source = { sourceRootPath: '/local/a.png', entryRelativePath: '', expected: identity }
-  await uploadRuntimeFileWithoutClobber(session, 'wt', '.orca/drops/a.png', source)
+  await uploadRuntimeFileWithoutClobber(session, 'wt', '.whale/drops/a.png', source)
   expect(background('files.commitUpload')).toEqual([false])
   expect(background('files.delete')).toEqual([true])
 
   calls.length = 0
   uploadExternalFileToRuntime.mockRejectedValueOnce(new Error('host went away'))
   await expect(
-    uploadRuntimeFileWithoutClobber(session, 'wt', '.orca/drops/a.png', source)
+    uploadRuntimeFileWithoutClobber(session, 'wt', '.whale/drops/a.png', source)
   ).rejects.toThrow('host went away')
   expect(background('files.delete')).toEqual([true])
 })
@@ -92,13 +92,13 @@ it('rolls back a partly uploaded directory without waking the host', async () =>
   const { results } = await importExternalPathsToRuntime(
     { target, worktreeId: 'wt', worktreePath: '/home/me/repo' },
     ['/local/shots'],
-    '/home/me/repo/.orca/drops'
+    '/home/me/repo/.whale/drops'
   )
   expect(results).toMatchObject([{ status: 'failed' }])
   expect(background('files.createDirNoClobber')).toEqual([false])
   const deletes = calls.filter((call) => call.method === 'files.delete')
   expect(deletes.map(({ params, options }) => [params, options.background])).toEqual([
     [expect.objectContaining({ recursive: false }), true],
-    [expect.objectContaining({ relativePath: '.orca/drops/shots', recursive: true }), true]
+    [expect.objectContaining({ relativePath: '.whale/drops/shots', recursive: true }), true]
   ])
 })

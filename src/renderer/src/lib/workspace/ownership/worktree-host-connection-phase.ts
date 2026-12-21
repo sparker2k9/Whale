@@ -20,7 +20,7 @@ import {
   parseExecutionHostId,
   type ExecutionHostId
 } from '../../../../../shared/execution-host/execution-host'
-import { getOrcadSshDeployment } from '../../../../../shared/remote-runtime/host-catalog/runtime-environments'
+import { getWhaledSshDeployment } from '../../../../../shared/remote-runtime/host-catalog/runtime-environments'
 import { isConnectedRuntimeHostState } from '../../../../../shared/remote-runtime/host-status/runtime-host-connection-state'
 import { runtimeHostConnectionStateForEntry } from '@/runtime/hosts/connections/runtime-host-connection-state'
 
@@ -164,7 +164,7 @@ export function resolveBrowserRouteHostConnection(
     return resolveWorktreeHostConnection(state, statuses, worktreeId, targetId, null)
   }
   const environmentId = state.runtimeEnvironments?.find(
-    (environment) => getOrcadSshDeployment(environment)?.sshTargetId === targetId
+    (environment) => getWhaledSshDeployment(environment)?.sshTargetId === targetId
   )?.id
   if (!environmentId) {
     return LOCAL_HOST_CONNECTION

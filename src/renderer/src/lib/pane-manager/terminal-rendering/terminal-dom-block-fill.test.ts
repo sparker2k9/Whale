@@ -17,7 +17,7 @@ describe('applyDomBlockFills', () => {
     applyDomBlockFills(root)
     const span = root.querySelector('span')!
     expect(span.style.color).toBe('rgb(255, 0, 0)')
-    expect(span.style.getPropertyValue('--orca-block-fg').toLowerCase()).toBe('currentcolor')
+    expect(span.style.getPropertyValue('--whale-block-fg').toLowerCase()).toBe('currentcolor')
     expect(span.style.backgroundImage).toContain('linear-gradient')
   })
 })

@@ -10,7 +10,7 @@ import {
   shouldClaimTextControlPastePayload
 } from '../../text-input/paste/text-control-paste-ownership'
 
-export const APP_MENU_PASTE_EVENT = 'orca-app-menu-paste'
+export const APP_MENU_PASTE_EVENT = 'whale-app-menu-paste'
 
 type ResolvedTargetNativePasteReason = 'clipboard-read-failed' | 'no-clipboard-text' | 'small-text'
 

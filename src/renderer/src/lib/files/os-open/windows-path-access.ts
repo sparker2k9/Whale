@@ -6,7 +6,10 @@ import {
 import type { PublicKnownRuntimeEnvironment } from '../../../../../shared/remote-runtime/host-catalog/runtime-environments'
 import { isWebClientLocation } from '../../../app-shell/platform/web-client-location'
 
-type WslEnvironmentSource = readonly Pick<PublicKnownRuntimeEnvironment, 'id' | 'orcadDeployment'>[]
+type WslEnvironmentSource = readonly Pick<
+  PublicKnownRuntimeEnvironment,
+  'id' | 'whaledDeployment'
+>[]
 
 // Why an accessor, not an import of the store: path guards load from inside store slices.
 let readKnownEnvironments: () => WslEnvironmentSource = () => []
@@ -38,7 +41,7 @@ export function getWindowsPathAccess(
     wslDistroForEnvironment: (environmentId) => {
       const deployment = (environments ?? readKnownEnvironments()).find(
         (entry) => entry.id === environmentId
-      )?.orcadDeployment
+      )?.whaledDeployment
       return deployment?.kind === 'wsl' ? deployment.distro : null
     }
   })

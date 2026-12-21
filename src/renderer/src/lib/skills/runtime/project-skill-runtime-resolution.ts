@@ -28,11 +28,11 @@ export type ProjectSkillRuntime = {
   discoveryTarget?: SkillDiscoveryTarget
   discoveryRuntimeTarget: RuntimeClientTarget | null
   agentRuntime?: ProjectAgentSkillRuntime
-  // COMPAT(wsl-bridge): removed when WSL runs as an orcad host.
+  // COMPAT(wsl-bridge): removed when WSL runs as an whaled host.
   terminalShellOverride?: string
   installDisabledReason: string | null
   canUseSkillFreshness: boolean
-  /** Where Update skills plans Orca's skills; null while that host is unknown. */
+  /** Where Update skills plans Whale's skills; null while that host is unknown. */
   bundledSkillTarget: BundledSkillTarget | null
 }
 
@@ -149,7 +149,7 @@ export function resolveProjectSkillRuntime(input: ProjectSkillRuntimeInput): Pro
     discoveryRuntimeTarget,
     discoveryTarget: getProjectSkillDiscoveryTarget(projectRuntime),
     agentRuntime,
-    // COMPAT(wsl-bridge): removed when WSL runs as an orcad host.
+    // COMPAT(wsl-bridge): removed when WSL runs as an whaled host.
     terminalShellOverride: getProjectAgentSkillTerminalShellOverride(
       currentPlatform,
       state.settings,

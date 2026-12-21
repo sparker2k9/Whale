@@ -2,18 +2,18 @@ import { findHookRepo, hookRepoOwnerHostId } from './hook-owner-resolution'
 import { projectGroupHookTrustKey } from '../../../../shared/workspace-setup/hooks/workspace-hook-owner'
 import type { AppState } from '@/store/types'
 import type {
-  OrcaHooks,
-  PersistedTrustedOrcaHooks
-} from '../../../../shared/workspace-setup/orca-yaml-hook-types'
+  WhaleHooks,
+  PersistedTrustedWhaleHooks
+} from '../../../../shared/workspace-setup/whale-yaml-hook-types'
 import {
   isPairedRuntimeHostId,
-  readPairedHostOrcaHookTrust,
+  readPairedHostWhaleHookTrust,
   reposForPairedHookTrustHost
-} from './remote-orca-hook-trust'
+} from './remote-whale-hook-trust'
 import { resolveHookCommandSourcePolicy } from '../../../../shared/workspace-setup/hooks/hook-command-source-policy'
-import { getSetupTrustContent } from '../../../../shared/workspace-setup/hooks/orca-hook-setup-config'
-import { hashOrcaHookScript } from './orca-hook-trust'
-import type { OrcaHookTrustKind } from '../../../../shared/workspace-setup/hooks/orca-hook-trust-entries'
+import { getSetupTrustContent } from '../../../../shared/workspace-setup/hooks/whale-hook-setup-config'
+import { hashWhaleHookScript } from './whale-hook-trust'
+import type { WhaleHookTrustKind } from '../../../../shared/workspace-setup/hooks/whale-hook-trust-entries'
 import { getVmRecipeTrustContent } from './vm-recipe-trust-content'
 import type { SetupHooksCreateSource } from '../../../../shared/worktree/setup-hooks-create-source'
 import { getIssueCommandTrustContent, isUserOwnedIssueCommand } from './issue-command-trust-content'
@@ -110,13 +110,13 @@ export function confirmCreatedWorktreeSetupContent(
     )
     // Repo-wide trust approves any content, but the host runs only content it can match.
     return approval.decision === 'run' && approval.approvedContentHash === undefined
-      ? { decision: 'run', approvedContentHash: await hashOrcaHookScript(scriptContent) }
+      ? { decision: 'run', approvedContentHash: await hashWhaleHookScript(scriptContent) }
       : approval
   })
 }
 
-/** Prompt to review and approve a repo's orca.yaml script from a post-delete toast or settings. */
-export function reviewOrcaYamlApproval(
+/** Prompt to review and approve a repo's whale.yaml script from a post-delete toast or settings. */
+export function reviewWhaleYamlApproval(
   getState: () => AppState,
   repoId: string,
   scriptKind: 'setup' | 'archive',
@@ -132,7 +132,7 @@ export function reviewOrcaYamlApproval(
     const state = getState()
     let resolvedHostId: ExecutionHostId
     let scriptContent: string
-    let pairedTrust: PersistedTrustedOrcaHooks | undefined
+    let pairedTrust: PersistedTrustedWhaleHooks | undefined
     try {
       resolvedHostId = hookRepoOwnerHostId(state, repoId, hostId, runtimeOwnerEnvironmentId)
       if (!findHookRepo(state, repoId, resolvedHostId)) {
@@ -140,7 +140,7 @@ export function reviewOrcaYamlApproval(
       }
       if (isPairedRuntimeHostId(resolvedHostId)) {
         const remoteTrust = await raceHookTrustAbort(
-          readPairedHostOrcaHookTrust(resolvedHostId, { signal }),
+          readPairedHostWhaleHookTrust(resolvedHostId, { signal }),
           signal
         )
         if (remoteTrust === HOOK_TRUST_ABORTED || signal?.aborted) {
@@ -148,13 +148,13 @@ export function reviewOrcaYamlApproval(
         }
         pairedTrust = remoteTrust ?? {}
       }
-      const trustKind: OrcaHookTrustKind = review === 'settings' ? 'archive' : scriptKind
+      const trustKind: WhaleHookTrustKind = review === 'settings' ? 'archive' : scriptKind
       const trustRepos = pairedTrust
         ? [...reposForPairedHookTrustHost(state.repos, resolvedHostId)]
         : state.repos
       if (
         isDesktopHookRepoTrusted(
-          pairedTrust ? { ...state, repos: trustRepos, trustedOrcaHooks: pairedTrust } : state,
+          pairedTrust ? { ...state, repos: trustRepos, trustedWhaleHooks: pairedTrust } : state,
           repoId,
           'workspace',
           trustKind,
@@ -173,11 +173,11 @@ export function reviewOrcaYamlApproval(
       if (result === HOOK_TRUST_ABORTED || signal?.aborted) {
         return skipHookApproval('cancelled')
       }
-      // Why: malformed or empty orca.yaml returns status='ok' with hasHooks=true, hooks=null; fail closed on Approve.
+      // Why: malformed or empty whale.yaml returns status='ok' with hasHooks=true, hooks=null; fail closed on Approve.
       if (result.status === 'error' || (result.hasHooks && !result.hooks)) {
         return skipHookApproval('inspection-failed')
       }
-      const yamlHooks = (result.hooks as OrcaHooks | null) ?? null
+      const yamlHooks = (result.hooks as WhaleHooks | null) ?? null
       scriptContent =
         scriptKind === 'setup'
           ? getSetupTrustContent(yamlHooks)
@@ -209,12 +209,12 @@ export async function ensureHooksApproved(
   // Read current trust when dequeued so earlier prompts’ decisions apply.
   stateOrGetter: AppState | (() => AppState),
   repoId: string,
-  scriptKind: OrcaHookTrustKind,
+  scriptKind: WhaleHookTrustKind,
   hostId?: ExecutionHostId,
   runtimeOwnerEnvironmentId?: string | null,
   isCancelled: () => boolean = NEVER_CANCEL_TRUST_CHECK,
   signal?: AbortSignal,
-  /** Setup for a create: read orca.yaml at the ref it checks out, not the project checkout. */
+  /** Setup for a create: read whale.yaml at the ref it checks out, not the project checkout. */
   createSource?: SetupHooksCreateSource,
   context: HookTrustContext = 'workspace'
 ): Promise<HookTrustApproval> {
@@ -272,7 +272,7 @@ export async function ensureHooksApproved(
         if (result.status === 'error') {
           return skipHookApproval('inspection-failed')
         }
-        const yamlHooks = (result.hooks as OrcaHooks | null) ?? null
+        const yamlHooks = (result.hooks as WhaleHooks | null) ?? null
         scriptContent =
           scriptKind === 'setup'
             ? getSetupTrustContent(yamlHooks)

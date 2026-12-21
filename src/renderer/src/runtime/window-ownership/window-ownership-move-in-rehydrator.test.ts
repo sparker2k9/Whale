@@ -3,7 +3,7 @@ import {
   LOCAL_EXECUTION_HOST_ID,
   toRuntimeExecutionHostId
 } from '../../../../shared/execution-host/execution-host'
-import { getDefaultWorkspaceSession } from '../../../../shared/orca-profiles/constants'
+import { getDefaultWorkspaceSession } from '../../../../shared/whale-profiles/constants'
 import {
   MAIN_WINDOW_KEY,
   workspaceIdentityOf,

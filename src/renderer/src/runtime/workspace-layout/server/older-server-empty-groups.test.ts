@@ -1,7 +1,7 @@
 // Older server compatibility (no layout.emptyGroups.v1) and downgrade renderer hydration.
 import { afterEach, describe, expect, it } from 'vitest'
 import { toRuntimeExecutionHostId } from '../../../../../shared/execution-host/execution-host'
-import { getDefaultWorkspaceSession } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultWorkspaceSession } from '../../../../../shared/whale-profiles/constants'
 import type { PublishedWorkspaceLayout } from '../../../../../shared/workspace-layout/published-layout/workspace-layout-published'
 import { buildHydratedTabState } from '@/store/slices/tabs/tabs-hydration'
 import { NO_HELD_TABS } from '@/store/workspace-layout/frames/workspace-layout-frame-held-tabs'

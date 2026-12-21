@@ -10,7 +10,7 @@ import {
 import { isFolderRepo } from '../../../../../../shared/repository/repo-kind'
 import type { SetupDecision } from '../../../../../../shared/worktree/create-types'
 import type { ApprovedSetupHashes } from '../../../../../../shared/worktree/creation/approved-setup-hashes'
-import { approvedOrcaHookContentHashes } from '../../../../../../shared/workspace-setup/hooks/orca-hook-trust-entries'
+import { approvedWhaleHookContentHashes } from '../../../../../../shared/workspace-setup/hooks/whale-hook-trust-entries'
 import { ensureHooksApproved } from '../../../../runtime/repo-hooks/ensure-hooks-confirmed'
 import { settleComposerSubmit } from '../composer-submit-cancellation'
 import type { SetupHooksCreateSource } from '../../../../../../shared/worktree/setup-hooks-create-source'
@@ -57,8 +57,8 @@ export async function confirmWorkspaceSetupDecision<T extends SetupDecision | un
     }
   }
   // The host runs shared setup only if the created branch's content hashes to one of these.
-  const approvedSetupHashes = approvedOrcaHookContentHashes(
-    state.trustedOrcaHooks,
+  const approvedSetupHashes = approvedWhaleHookContentHashes(
+    state.trustedWhaleHooks,
     repoId,
     'setup'
   ).filter((hash) => hash !== approvedContentHash)

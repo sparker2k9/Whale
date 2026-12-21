@@ -14,7 +14,7 @@ export type SourceControlLaunchCheckResult = { ok: true } | { ok: false; error: 
 /** Where the agent runs, as the launch resolves it. */
 export type SourceControlLaunchHost = {
   platform: NodeJS.Platform
-  // SSH installs the CLI shim as orca; never apply the local Linux orca-ide rename to remote launches.
+  // SSH installs the CLI shim as whale; never apply the local Linux whale-ide rename to remote launches.
   isRemote: boolean
   /** The execution host's startup shell; undefined means that platform's default. */
   shell: AgentStartupShell | undefined

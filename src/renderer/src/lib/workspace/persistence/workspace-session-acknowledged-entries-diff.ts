@@ -1,5 +1,5 @@
 import type { ExecutionHostId } from '../../../../../shared/execution-host/execution-host'
-import { getDefaultWorkspaceSession } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultWorkspaceSession } from '../../../../../shared/whale-profiles/constants'
 import { structuralValuesEqual } from '../../../../../shared/collections/structural-value-equality'
 import { isWorkspaceSessionRecord } from '../../../../../shared/workspace-session/workspace-session-host-records'
 import {

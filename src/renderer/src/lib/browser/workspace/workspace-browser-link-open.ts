@@ -65,7 +65,7 @@ export function workspaceBrowserLinkDestination(
   const state = useAppStore.getState()
   const sessionHostId = runtimeId ? toRuntimeExecutionHostId(runtimeId) : profileHostId
   const session = resolveBrowserLinkSession(state, request.workspaceId, sessionHostId)
-  // Desktop-hosted links on orcad (no client profile-switch capability) land in Default.
+  // Desktop-hosted links on whaled (no client profile-switch capability) land in Default.
   const statuses = runtimeId ? readRuntimeStatuses() : undefined
   const caps = runtimeId ? runtimeHostStatusEntry(statuses!, runtimeId)?.status?.capabilities : null
   const defaultOnly =

@@ -10,7 +10,7 @@ import { movedAgentSenderChannels, readAgentSender } from './agent-sender-index'
 
 function makeChatRow(id: string, worktreeId: string): AgentSenderAssociation {
   return {
-    identity: `orca_session_id:${id}`,
+    identity: `whale_session_id:${id}`,
     paneKey: chatPaneKey(id),
     worktreeId,
     sessionId: id
@@ -72,7 +72,7 @@ describe('agent-sender-index incremental whole-host and lazy chat tab resolution
   it('applies incremental whole-host diffs and scope shadowing identically to a fresh index', () => {
     const baseRows = Array.from({ length: 40 }, (_, i) => makeChatRow(`s-${i}`, `wt-${i % 4}`))
     const state1 = makeState({ local: { '*': makePub(1, baseRows) } })
-    expect(readAgentSender(state1, 'local', 'orca_session_id:s-4')?.sessionId).toBe('s-4')
+    expect(readAgentSender(state1, 'local', 'whale_session_id:s-4')?.sessionId).toBe('s-4')
 
     // Replace one unshadowed row (s-4 in wt-0) and add a scope shadowing wt-1 at the same time.
     const updatedRow = { ...baseRows[4], paneKey: chatPaneKey('s-4-moved'), sessionId: 's-4-moved' }
@@ -85,13 +85,13 @@ describe('agent-sender-index incremental whole-host and lazy chat tab resolution
       }
     })
 
-    expect(readAgentSender(state2, 'local', 'orca_session_id:s-4')?.sessionId).toBe('s-4-moved')
-    expect(readAgentSender(state2, 'local', 'orca_session_id:s-1')).toBeUndefined()
-    expect(readAgentSender(state2, 'local', 'orca_session_id:s-5')).toBeUndefined()
-    expect(readAgentSender(state2, 'local', 'orca_session_id:s-1-override')?.sessionId).toBe(
+    expect(readAgentSender(state2, 'local', 'whale_session_id:s-4')?.sessionId).toBe('s-4-moved')
+    expect(readAgentSender(state2, 'local', 'whale_session_id:s-1')).toBeUndefined()
+    expect(readAgentSender(state2, 'local', 'whale_session_id:s-5')).toBeUndefined()
+    expect(readAgentSender(state2, 'local', 'whale_session_id:s-1-override')?.sessionId).toBe(
       's-1-override'
     )
-    expect(readAgentSender(state2, 'local', 'orca_session_id:s-6')?.sessionId).toBe('s-6')
+    expect(readAgentSender(state2, 'local', 'whale_session_id:s-6')?.sessionId).toBe('s-6')
 
     // Remove the wt-1 scope while also mutating whole-host row 6 -> wt-1 rows from whole-host return.
     const updatedRow6 = { ...baseRows[6], sessionId: 's-6-moved' }
@@ -100,16 +100,16 @@ describe('agent-sender-index incremental whole-host and lazy chat tab resolution
         '*': makePub(4, [...nextRows.slice(0, 6), updatedRow6, ...nextRows.slice(7)])
       }
     })
-    expect(readAgentSender(state3, 'local', 'orca_session_id:s-1')?.sessionId).toBe('s-1')
-    expect(readAgentSender(state3, 'local', 'orca_session_id:s-5')?.sessionId).toBe('s-5')
-    expect(readAgentSender(state3, 'local', 'orca_session_id:s-1-override')).toBeUndefined()
-    expect(readAgentSender(state3, 'local', 'orca_session_id:s-6')?.sessionId).toBe('s-6-moved')
+    expect(readAgentSender(state3, 'local', 'whale_session_id:s-1')?.sessionId).toBe('s-1')
+    expect(readAgentSender(state3, 'local', 'whale_session_id:s-5')?.sessionId).toBe('s-5')
+    expect(readAgentSender(state3, 'local', 'whale_session_id:s-1-override')).toBeUndefined()
+    expect(readAgentSender(state3, 'local', 'whale_session_id:s-6')?.sessionId).toBe('s-6-moved')
 
     const moved = movedAgentSenderChannels(state1, state2, [
-      `sender\0${JSON.stringify(['local', 'orca_session_id:s-4'])}`,
-      `sender\0${JSON.stringify(['local', 'orca_session_id:s-6'])}`
+      `sender\0${JSON.stringify(['local', 'whale_session_id:s-4'])}`,
+      `sender\0${JSON.stringify(['local', 'whale_session_id:s-6'])}`
     ])
-    expect(moved).toEqual([`sender\0${JSON.stringify(['local', 'orca_session_id:s-4'])}`])
+    expect(moved).toEqual([`sender\0${JSON.stringify(['local', 'whale_session_id:s-4'])}`])
   })
 
   it('attaches the latest chat tab lazily when unifiedTabsByWorktree changes without losing identity', () => {
@@ -121,7 +121,7 @@ describe('agent-sender-index incremental whole-host and lazy chat tab resolution
     const state1 = makeState(pubs, { 'wt-0': [tab1] })
     const state2 = makeState(pubs, { 'wt-0': [tab2] })
 
-    expect(readAgentSender(state1, 'local', 'orca_session_id:chat-1')?.tab).toBe(tab1)
-    expect(readAgentSender(state2, 'local', 'orca_session_id:chat-1')?.tab).toBe(tab2)
+    expect(readAgentSender(state1, 'local', 'whale_session_id:chat-1')?.tab).toBe(tab1)
+    expect(readAgentSender(state2, 'local', 'whale_session_id:chat-1')?.tab).toBe(tab2)
   })
 })

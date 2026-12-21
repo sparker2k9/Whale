@@ -483,7 +483,7 @@ describe('a click on a shared agent that isn’t connecting for the first time',
 
   it('does what it does today on a row kept from an earlier session, even while connecting', async () => {
     localStorage.setItem(
-      `orca.bots.pairedHostList.v2:${HOST}`,
+      `whale.bots.pairedHostList.v2:${HOST}`,
       JSON.stringify({ pairing: 'share|share-1', bots: [hostIvy], threadReplies: false })
     )
     await mainPublishes({ hosts: [accepted], sharing: true, requests: [] })

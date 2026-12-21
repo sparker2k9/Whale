@@ -8,7 +8,7 @@ import { noteTerminalWebglAtlasTyping } from '@/lib/pane-manager/terminal-render
 import type { RuntimeTerminalSend } from '../../../../../shared/terminal/runtime/runtime-terminal-send-contract'
 import { captureOwnershipHeldInput } from '../../window-ownership/pty-ownership-release-hold'
 
-const DESKTOP_RUNTIME_CLIENT = { id: 'orca-desktop', type: 'desktop' } as const
+const DESKTOP_RUNTIME_CLIENT = { id: 'whale-desktop', type: 'desktop' } as const
 
 export function sendRuntimePtyInput(
   ptyId: string,

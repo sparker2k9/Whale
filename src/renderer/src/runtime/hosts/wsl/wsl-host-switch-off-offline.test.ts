@@ -5,7 +5,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { renderHook } from '@testing-library/react'
 import { useAppStore } from '@/store'
-import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../shared/whale-profiles/constants'
 import type { PublicKnownRuntimeEnvironment } from '../../../../../shared/remote-runtime/host-catalog/runtime-environments'
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import { registerWslHostIpcBridge } from './wsl-host-ipc-bridge'
@@ -22,7 +22,7 @@ const wslEnvironment: PublicKnownRuntimeEnvironment = {
   runtimeId: 'rt-wsl-1',
   endpoints: [{ id: 'ws', kind: 'websocket', label: 'WebSocket', endpoint: 'ws://127.0.0.1:1' }],
   preferredEndpointId: 'ws',
-  orcadDeployment: { kind: 'wsl', distro: 'Ubuntu', localPort: 1, remotePort: 1 }
+  whaledDeployment: { kind: 'wsl', distro: 'Ubuntu', localPort: 1, remotePort: 1 }
 }
 
 const movedRepo: Repo = {

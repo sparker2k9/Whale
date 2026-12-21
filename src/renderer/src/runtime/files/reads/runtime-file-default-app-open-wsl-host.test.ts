@@ -30,17 +30,17 @@ vi.mock('./runtime-remote-file-download', () => ({
 import { openRuntimeFileWithDefaultApp } from './runtime-file-default-app-open'
 import { downloadAndOpenRemoteTerminalFile } from '@/components/terminal-pane/links/files/terminal-remote-file-download-open'
 
-const WINDOWS_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Orca'
-const MAC_AGENT = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) Orca'
+const WINDOWS_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Whale'
+const MAC_AGENT = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) Whale'
 
 const openFilePath = vi.fn(async () => true)
 const downloadFile = vi.fn()
 
 const WSL_HOST = {
   id: 'wsl-ubuntu',
-  orcadDeployment: { kind: 'wsl' as const, distro: 'Ubuntu', localPort: 7000, remotePort: 7001 }
+  whaledDeployment: { kind: 'wsl' as const, distro: 'Ubuntu', localPort: 7000, remotePort: 7001 }
 }
-const SERVER = { id: 'paired-server', orcadDeployment: undefined }
+const SERVER = { id: 'paired-server', whaledDeployment: undefined }
 
 function hostFile(environmentId: string) {
   return {
@@ -91,7 +91,7 @@ describe('default-app open of a WSL host file (#63251)', () => {
   it('asks the host first and refuses, untouched, when a stopped host cannot answer (E9)', async () => {
     statRemoteRuntimeFile.mockRejectedValue(new Error('Runtime environment is not connected'))
     await expect(openRuntimeFileWithDefaultApp(hostFile('wsl-ubuntu'))).rejects.toThrow(
-      "Orca couldn't check whether Ubuntu is running"
+      "Whale couldn't check whether Ubuntu is running"
     )
     expect(openFilePath).not.toHaveBeenCalled()
   })
@@ -115,7 +115,7 @@ describe('default-app open of a WSL host file (#63251)', () => {
 
   it('keeps the download path in a web client, which has no Windows shell', async () => {
     vi.stubGlobal('window', {
-      __ORCA_WEB_CLIENT__: true,
+      __WHALE_WEB_CLIENT__: true,
       api: { shell: { openFilePath }, fs: { downloadFile } }
     })
     await openRuntimeFileWithDefaultApp(hostFile('wsl-ubuntu')).catch(() => undefined)

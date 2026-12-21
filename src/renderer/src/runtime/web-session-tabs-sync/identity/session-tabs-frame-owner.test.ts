@@ -22,7 +22,7 @@ const MACHINE = '6847da7c-1d2e-4f50-9a61-0c3b5e7d8f90'
 // The id exactly as minted for a distro, with its `:` encoded.
 const RELAYED = toRelayedWslHostEnvironmentId({
   pairedEnvironmentId: MACHINE,
-  hostEnvironmentId: 'wsl:orca-qa-bots1'
+  hostEnvironmentId: 'wsl:whale-qa-bots1'
 })
 const WSL_REPO = '03866b18-2c4e-4a8b-9f1d-6e5a7b3c2d10'
 const WSL_WT = `${WSL_REPO}::/home/qa/src/projW`

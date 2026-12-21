@@ -65,7 +65,7 @@ describe('pierre-highlights-loader', () => {
     const spans = markdownCode.highlightMarkdownCodeSpans('ts', 'const x: number = 1')
     expect(spans?.[0]).toEqual({
       text: 'const ',
-      style: '--orca-hl-light:#0000ff;--orca-hl-dark:#569cd6'
+      style: '--whale-hl-light:#0000ff;--whale-hl-dark:#569cd6'
     })
     expect(spans?.map((span) => span.text).join('')).toBe('const x: number = 1')
   })
@@ -113,7 +113,7 @@ describe('pierre-highlights-loader', () => {
     const spans = markdownCode.highlightMarkdownCodeSpans('ts', 'const y = 2')
     expect(spans?.[0]).toEqual({
       text: 'const ',
-      style: '--orca-hl-light:#0000ff;--orca-hl-dark:#569cd6'
+      style: '--whale-hl-light:#0000ff;--whale-hl-dark:#569cd6'
     })
   })
 

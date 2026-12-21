@@ -87,7 +87,7 @@ export function buildNavigationTargetUri(
   const leadingPath = normalizedPath.startsWith('/') ? normalizedPath : `/${normalizedPath}`
   const scopeQuery = `wt=${encodeURIComponent(worktreeId)}&env=${encodeURIComponent(runtimeEnvironmentId ?? 'local')}`
   return monaco.Uri.from({
-    scheme: 'orca-nav',
+    scheme: 'whale-nav',
     path: leadingPath,
     query: scopeQuery
   })

@@ -15,7 +15,7 @@ beforeAll(() => {
 })
 
 type SplicingState = Monaco.languages.IState & {
-  orcaSpliceLines(changes: Monaco.editor.IModelContentChange[]): void
+  whaleSpliceLines(changes: Monaco.editor.IModelContentChange[]): void
 }
 
 function createProvider(): Monaco.languages.TokensProvider {
@@ -83,7 +83,7 @@ it('retokenizes only edited lines after a batched multi-cursor edit', () => {
     tokens.splice(i, 1, ...pieces.map(() => []))
     invalid.splice(i, 1, ...pieces.map(() => true))
   }
-  initial.orcaSpliceLines(changes)
+  initial.whaleSpliceLines(changes)
 
   // 200 edited lines plus the lines whose tokens Pierre reports changed; same as applying each change alone.
   expect(retokenize()).toBe(234)

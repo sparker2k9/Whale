@@ -61,7 +61,7 @@ export async function resolveRuntimeGitConflict(
       throw new Error(
         translate(
           'auto.runtime.runtimeGitWorkingTreeClient.resolveConflictNeedsNewerHost',
-          'Resolving conflicts needs a newer Orca on this host. Update Orca on that host.'
+          'Resolving conflicts needs a newer Whale on this host. Update Whale on that host.'
         )
       )
     }
@@ -181,7 +181,7 @@ export async function discardStagedRuntimeGitPaths(
     throw new Error(
       translate(
         'auto.runtime.runtimeGitWorkingTreeClient.discardStagedNeedsNewerHost',
-        'Safe staged discard needs a newer Orca on this host. Update Orca, or use Unstage and review the changes before discarding.'
+        'Safe staged discard needs a newer Whale on this host. Update Whale, or use Unstage and review the changes before discarding.'
       )
     )
   }

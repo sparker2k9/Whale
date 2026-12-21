@@ -43,7 +43,7 @@ export function applyActivePaneStyles(
 
 export function applyRootBackground(root: HTMLElement, styleOptions: PaneStyleOptions): void {
   if (styleOptions.splitBackground) {
-    root.style.setProperty('--orca-pane-surface', styleOptions.splitBackground)
+    root.style.setProperty('--whale-pane-surface', styleOptions.splitBackground)
   }
   if (styleOptions.paddingX !== undefined) {
     root.style.setProperty('--pane-padding-x', `${styleOptions.paddingX}px`)
@@ -54,10 +54,10 @@ export function applyRootBackground(root: HTMLElement, styleOptions: PaneStyleOp
   // Divider thickness setting; terminal.css sizes every .pane-divider (and its crossing joins) from this.
   if (styleOptions.dividerThicknessPx !== undefined) {
     root.style.setProperty(
-      '--orca-terminal-divider-thickness',
+      '--whale-terminal-divider-thickness',
       `${styleOptions.dividerThicknessPx}px`
     )
   } else {
-    root.style.removeProperty('--orca-terminal-divider-thickness')
+    root.style.removeProperty('--whale-terminal-divider-thickness')
   }
 }

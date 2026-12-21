@@ -35,7 +35,7 @@ export async function importExternalPathsToRuntime(
     assertCurrent?: (provenRuntimeId?: string) => void
     /** Local imports only; remote destinations stay root-relative. */
     access?: LocalFileAccess
-    /** Remote `.orca/drops` uploads: name an extensionless image by its bytes. */
+    /** Remote `.whale/drops` uploads: name an extensionless image by its bytes. */
     nameExtensionlessImages?: boolean
     /** A person dropped these: the first call may wake a host stopped idle. A drop is no user
      *  activation in Chromium, so the recent-gesture default would read it as automatic. */

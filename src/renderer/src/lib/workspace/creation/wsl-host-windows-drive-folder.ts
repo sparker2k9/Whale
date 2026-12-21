@@ -1,9 +1,9 @@
-// An agents-only folder project on a WSL host's Windows drive (/mnt/<letter>/…): Orca runs no Git
+// An agents-only folder project on a WSL host's Windows drive (/mnt/<letter>/…): Whale runs no Git
 // there, so the Windows entry keeps Source Control, worktrees and branches.
 import { toast } from 'sonner'
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import type { AddRepoPathOptions } from '@/store/repos/repo-state'
-import { WSL_HOST_WINDOWS_DRIVE_FOLDER_RUNTIME_CAPABILITY } from '../../../../../shared/remote-runtime/protocol/orcad-runtime-capabilities'
+import { WSL_HOST_WINDOWS_DRIVE_FOLDER_RUNTIME_CAPABILITY } from '../../../../../shared/remote-runtime/protocol/whaled-runtime-capabilities'
 import {
   isRuntimeHostContactRevoked,
   lastVerifiedRuntimeStatus
@@ -61,7 +61,7 @@ export function wslHostWindowsDriveFolderUpdateCopy(
 ): string {
   return t(
     'wslHostWindowsDriveFolder.updateHost',
-    'Update Orca in {{distro}} to run agents on a Windows-drive folder there.',
+    'Update Whale in {{distro}} to run agents on a Windows-drive folder there.',
     { distro }
   )
 }

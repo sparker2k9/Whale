@@ -14,7 +14,7 @@ import { makeOpenFile } from '@/store/slices/editor/types/open-file.test-fixture
 import { applyWorkspaceSessionEntriesPatch } from '../../../../../shared/workspace-session/workspace-session-entries-patch'
 import type { WorkspaceSessionState } from '../../../../../shared/workspace-session/workspace-session-state-types'
 import type { WindowViewRecord } from '../../../../../shared/workspace-layout/persistence/window-view-record'
-import { getDefaultWorkspaceSession } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultWorkspaceSession } from '../../../../../shared/whale-profiles/constants'
 import { LAYOUT_CACHE_ORACLE_ENV } from '../../../../../shared/workspace-layout/layout-cache-oracle-diff'
 
 // Perf contract (#45731): one background title change rebuilt and routed every workspace's saved tabs and layouts,

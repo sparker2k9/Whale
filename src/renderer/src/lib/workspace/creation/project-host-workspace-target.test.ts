@@ -51,16 +51,16 @@ describe('normalizeDefaultWorktreeHostId', () => {
 })
 
 describe('resolveWorkspaceCreationTarget', () => {
-  const projectOrca: Project = {
-    id: 'github:stablyai/orca',
-    displayName: 'orca',
+  const projectWhale: Project = {
+    id: 'github:sparker2k9/Whale',
+    displayName: 'whale',
     badgeColor: '#111111',
-    sourceRepoIds: ['repo-orca-local', 'repo-orca-remote', 'repo-orca-ssh'],
+    sourceRepoIds: ['repo-whale-local', 'repo-whale-remote', 'repo-whale-ssh'],
     createdAt: 1,
     updatedAt: 1
   }
   const projectDocs: Project = {
-    id: 'github:stablyai/docs',
+    id: 'github:sparker2k9/docs',
     displayName: 'docs',
     badgeColor: '#222222',
     sourceRepoIds: ['repo-docs-local'],
@@ -68,19 +68,19 @@ describe('resolveWorkspaceCreationTarget', () => {
     updatedAt: 1
   }
 
-  const localOrcaRepo = makeRepo({
-    id: 'repo-orca-local',
-    path: '/Users/dev/orca',
+  const localWhaleRepo = makeRepo({
+    id: 'repo-whale-local',
+    path: '/Users/dev/whale',
     executionHostId: LOCAL_EXECUTION_HOST_ID
   })
-  const remoteServerOrcaRepo = makeRepo({
-    id: 'repo-orca-remote',
-    path: '/home/dev/orca',
+  const remoteServerWhaleRepo = makeRepo({
+    id: 'repo-whale-remote',
+    path: '/home/dev/whale',
     executionHostId: REMOTE_SERVER_HOST
   })
-  const remoteSshOrcaRepo = makeRepo({
-    id: 'repo-orca-ssh',
-    path: '/srv/orca',
+  const remoteSshWhaleRepo = makeRepo({
+    id: 'repo-whale-ssh',
+    path: '/srv/whale',
     connectionId: 'prod-builder',
     executionHostId: REMOTE_SSH_HOST
   })
@@ -90,29 +90,29 @@ describe('resolveWorkspaceCreationTarget', () => {
     executionHostId: LOCAL_EXECUTION_HOST_ID
   })
 
-  const projects = [projectOrca, projectDocs]
-  const eligibleRepos = [localOrcaRepo, remoteServerOrcaRepo, remoteSshOrcaRepo, localDocsRepo]
+  const projects = [projectWhale, projectDocs]
+  const eligibleRepos = [localWhaleRepo, remoteServerWhaleRepo, remoteSshWhaleRepo, localDocsRepo]
   const projectHostSetups = [
     makeSetup({
-      id: 'setup-orca-local',
-      projectId: projectOrca.id,
+      id: 'setup-whale-local',
+      projectId: projectWhale.id,
       hostId: LOCAL_EXECUTION_HOST_ID,
-      repoId: localOrcaRepo.id,
-      path: localOrcaRepo.path
+      repoId: localWhaleRepo.id,
+      path: localWhaleRepo.path
     }),
     makeSetup({
-      id: 'setup-orca-remote',
-      projectId: projectOrca.id,
+      id: 'setup-whale-remote',
+      projectId: projectWhale.id,
       hostId: REMOTE_SERVER_HOST,
-      repoId: remoteServerOrcaRepo.id,
-      path: remoteServerOrcaRepo.path
+      repoId: remoteServerWhaleRepo.id,
+      path: remoteServerWhaleRepo.path
     }),
     makeSetup({
-      id: 'setup-orca-ssh',
-      projectId: projectOrca.id,
+      id: 'setup-whale-ssh',
+      projectId: projectWhale.id,
       hostId: REMOTE_SSH_HOST,
-      repoId: remoteSshOrcaRepo.id,
-      path: remoteSshOrcaRepo.path
+      repoId: remoteSshWhaleRepo.id,
+      path: remoteSshWhaleRepo.path
     }),
     makeSetup({
       id: 'setup-docs-local',
@@ -133,7 +133,7 @@ describe('resolveWorkspaceCreationTarget', () => {
       eligibleRepos,
       projects,
       projectHostSetups,
-      activeRepoId: localOrcaRepo.id,
+      activeRepoId: localWhaleRepo.id,
       activeHostId: LOCAL_EXECUTION_HOST_ID,
       focusedHostScope: 'all',
       preferredHostId: REMOTE_SERVER_HOST,
@@ -143,8 +143,8 @@ describe('resolveWorkspaceCreationTarget', () => {
     expect(result.status).toBe('ready')
     if (result.status === 'ready') {
       expect(result.target.hostId).toBe(REMOTE_SERVER_HOST)
-      expect(result.target.repoId).toBe(remoteServerOrcaRepo.id)
-      expect(result.target.projectHostSetupId).toBe('setup-orca-remote')
+      expect(result.target.repoId).toBe(remoteServerWhaleRepo.id)
+      expect(result.target.projectHostSetupId).toBe('setup-whale-remote')
     }
   })
 
@@ -153,10 +153,10 @@ describe('resolveWorkspaceCreationTarget', () => {
       eligibleRepos,
       projects,
       projectHostSetups,
-      initialRepoId: localOrcaRepo.id,
-      projectId: projectOrca.id,
+      initialRepoId: localWhaleRepo.id,
+      projectId: projectWhale.id,
       hostId: LOCAL_EXECUTION_HOST_ID,
-      projectHostSetupId: 'setup-orca-local',
+      projectHostSetupId: 'setup-whale-local',
       projectHostSetupHostId: LOCAL_EXECUTION_HOST_ID,
       focusedHostScope: 'all',
       preferredHostId: REMOTE_SERVER_HOST,
@@ -166,7 +166,7 @@ describe('resolveWorkspaceCreationTarget', () => {
     expect(result.status).toBe('ready')
     if (result.status === 'ready') {
       expect(result.target.hostId).toBe(LOCAL_EXECUTION_HOST_ID)
-      expect(result.target.repoId).toBe(localOrcaRepo.id)
+      expect(result.target.repoId).toBe(localWhaleRepo.id)
     }
   })
 
@@ -204,32 +204,32 @@ describe('resolveWorkspaceCreationTarget', () => {
     expect(result.status).toBe('ready')
     if (result.status === 'ready') {
       expect(result.target.hostId).toBe(REMOTE_SSH_HOST)
-      expect(result.target.repoId).toBe(remoteSshOrcaRepo.id)
+      expect(result.target.repoId).toBe(remoteSshWhaleRepo.id)
     }
   })
 
   it('preserves activeHostId in Automatic mode when local and remote hosts share a repo id', () => {
     const sharedLocal = makeRepo({
       id: 'shared-repo-id',
-      path: '/Users/dev/orca',
+      path: '/Users/dev/whale',
       executionHostId: LOCAL_EXECUTION_HOST_ID
     })
     const sharedRemote = makeRepo({
       id: 'shared-repo-id',
-      path: '/home/dev/orca',
+      path: '/home/dev/whale',
       executionHostId: REMOTE_SERVER_HOST
     })
     const sharedSetups = [
       makeSetup({
         id: 'shared-local-setup',
-        projectId: projectOrca.id,
+        projectId: projectWhale.id,
         hostId: LOCAL_EXECUTION_HOST_ID,
         repoId: 'shared-repo-id',
         path: sharedLocal.path
       }),
       makeSetup({
         id: 'shared-remote-setup',
-        projectId: projectOrca.id,
+        projectId: projectWhale.id,
         hostId: REMOTE_SERVER_HOST,
         repoId: 'shared-repo-id',
         path: sharedRemote.path
@@ -238,7 +238,7 @@ describe('resolveWorkspaceCreationTarget', () => {
 
     const result = resolveWorkspaceCreationTarget({
       eligibleRepos: [sharedLocal, sharedRemote],
-      projects: [projectOrca],
+      projects: [projectWhale],
       projectHostSetups: sharedSetups,
       activeRepoId: 'shared-repo-id',
       activeHostId: REMOTE_SERVER_HOST,
@@ -257,25 +257,25 @@ describe('resolveWorkspaceCreationTarget', () => {
   it('keeps preferredHostId ahead of activeHostId when draftRepoId is shared across hosts', () => {
     const sharedLocal = makeRepo({
       id: 'shared-repo-id',
-      path: '/Users/dev/orca',
+      path: '/Users/dev/whale',
       executionHostId: LOCAL_EXECUTION_HOST_ID
     })
     const sharedRemote = makeRepo({
       id: 'shared-repo-id',
-      path: '/home/dev/orca',
+      path: '/home/dev/whale',
       executionHostId: REMOTE_SERVER_HOST
     })
     const sharedSetups = [
       makeSetup({
         id: 'shared-local-setup',
-        projectId: projectOrca.id,
+        projectId: projectWhale.id,
         hostId: LOCAL_EXECUTION_HOST_ID,
         repoId: 'shared-repo-id',
         path: sharedLocal.path
       }),
       makeSetup({
         id: 'shared-remote-setup',
-        projectId: projectOrca.id,
+        projectId: projectWhale.id,
         hostId: REMOTE_SERVER_HOST,
         repoId: 'shared-repo-id',
         path: sharedRemote.path
@@ -284,7 +284,7 @@ describe('resolveWorkspaceCreationTarget', () => {
 
     const result = resolveWorkspaceCreationTarget({
       eligibleRepos: [sharedLocal, sharedRemote],
-      projects: [projectOrca],
+      projects: [projectWhale],
       projectHostSetups: sharedSetups,
       draftRepoId: 'shared-repo-id',
       activeHostId: LOCAL_EXECUTION_HOST_ID,
@@ -302,7 +302,7 @@ describe('resolveWorkspaceCreationTarget', () => {
     // When the preferred host is unreachable, the reachable copy of the same shared repo id must still win.
     const fallbackResult = resolveWorkspaceCreationTarget({
       eligibleRepos: [sharedLocal, sharedRemote],
-      projects: [projectOrca],
+      projects: [projectWhale],
       projectHostSetups: sharedSetups,
       draftRepoId: 'shared-repo-id',
       activeHostId: LOCAL_EXECUTION_HOST_ID,

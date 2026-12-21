@@ -8,7 +8,7 @@ import { aiVaultTitleOfSession } from '../../../../../shared/ai-vault/contracts/
 import type { Worktree } from '../../../../../shared/worktree/types'
 import {
   getAgentRowPrimaryText,
-  isOrcaDispatchPrompt,
+  iswhaledispatchPrompt,
   orchestrationLabelsMatchLiveDispatch
 } from '../../../../../shared/agent-status/presentation/agent-row-primary-text'
 import { formatAgentToolPreview } from '../../../../../shared/agent-status/presentation/agent-row-tool-preview'
@@ -31,7 +31,7 @@ export function isTerseAgentFollowUpPrompt(prompt: string): boolean {
 
 function taskTitleFromPrompt(prompt: string): string | null {
   const title = getAgentRowPrimaryText({ prompt })
-  if (!title || (!isOrcaDispatchPrompt(prompt) && isTerseAgentFollowUpPrompt(title))) {
+  if (!title || (!iswhaledispatchPrompt(prompt) && isTerseAgentFollowUpPrompt(title))) {
     return null
   }
   return title
@@ -63,7 +63,7 @@ function orchestrationLabelForEntry(
   if (!label) {
     return null
   }
-  if (isOrcaDispatchPrompt(entry.prompt)) {
+  if (iswhaledispatchPrompt(entry.prompt)) {
     return orchestrationLabelsMatchLiveDispatch(entry) ? label : null
   }
   if (taskTitleFromPrompt(entry.prompt)) {

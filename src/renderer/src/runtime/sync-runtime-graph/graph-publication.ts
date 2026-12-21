@@ -29,7 +29,7 @@ import {
   getMountedTerminalTabRegisteredAt,
   mountedTerminalTabEntries
 } from '../hosted-terminals/mounted-surfaces/mounted-terminal-tab-registry'
-import { ORCA_SIDEBAR_INPUTS_IS_MAIN } from '../../../../shared/sidebar-list/feed/sidebar-inputs-switch'
+import { WHALE_SIDEBAR_INPUTS_IS_MAIN } from '../../../../shared/sidebar-list/feed/sidebar-inputs-switch'
 import {
   readLiveRuntimePaneTitle,
   readLiveRuntimePaneTitles,
@@ -68,7 +68,7 @@ export async function syncRuntimeGraph(): Promise<void> {
   const fontSize = state.settings?.terminalFontSize ?? 14
   const gridSizes = getCachedTerminalGroupGridSizes(fontSize, state.settings)
   // Switch point: main answers mobileRelay.projectSections from its own catalog.
-  const projectSectionCatalog = ORCA_SIDEBAR_INPUTS_IS_MAIN
+  const projectSectionCatalog = WHALE_SIDEBAR_INPUTS_IS_MAIN
     ? null
     : getProjectSectionCatalogFromState(state)
   const senderWhole = state.agentSenderPublicationsByHost?.local?.['*']

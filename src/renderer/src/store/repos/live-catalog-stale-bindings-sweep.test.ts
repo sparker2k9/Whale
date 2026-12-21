@@ -9,7 +9,7 @@ import { dropReplacedDistroSessionBindings } from './live-catalog-stale-bindings
 const HOST = toRuntimeExecutionHostId('wsl:ubuntu')
 const ENVIRONMENT = publicRuntimeEnvironment({
   id: 'wsl:ubuntu',
-  orcadDeployment: { kind: 'wsl', distro: 'Ubuntu', localPort: 6768, remotePort: 6768 }
+  whaledDeployment: { kind: 'wsl', distro: 'Ubuntu', localPort: 6768, remotePort: 6768 }
 })
 
 function hostRepo(id: string): Repo {

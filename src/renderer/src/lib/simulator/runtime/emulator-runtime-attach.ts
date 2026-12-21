@@ -47,7 +47,7 @@ async function assertServerStreamForwardable(environmentId: string): Promise<voi
     throw new Error(
       translate(
         'auto.lib.simulator.runtime.emulatorRuntimeAttach.updateServer',
-        "Couldn't show {{host}}'s simulator here. Update Orca on {{host}} and try again.",
+        "Couldn't show {{host}}'s simulator here. Update Whale on {{host}} and try again.",
         { host: serverLabel(environmentId) }
       )
     )
@@ -70,7 +70,7 @@ type WorkspaceStream = { generation: number; accepted?: AcceptedStream; startedH
 const workspaceStreams = new Map<string, WorkspaceStream>()
 let watchingForwards = false
 
-export const EMULATOR_STREAM_LOST_EVENT = 'orca:emulator-stream-lost'
+export const EMULATOR_STREAM_LOST_EVENT = 'whale:emulator-stream-lost'
 
 function workspaceStream(worktreeId: string): WorkspaceStream {
   let stream = workspaceStreams.get(worktreeId)

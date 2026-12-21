@@ -2,16 +2,16 @@ import type { HookCheckResult } from '@/runtime/repo-hooks/runtime-hooks-client'
 import { checkRuntimeHooks } from '@/runtime/repo-hooks/runtime-hooks-client'
 import type { ExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
 import type {
-  OrcaHooks,
+  WhaleHooks,
   RepoHookSettings
-} from '../../../../../../shared/workspace-setup/orca-yaml-hook-types'
+} from '../../../../../../shared/workspace-setup/whale-yaml-hook-types'
 import type { SetupDecision } from '../../../../../../shared/worktree/create-types'
 import { resolveHookCommandSourcePolicy } from '../../../../../../shared/workspace-setup/hooks/hook-command-source-policy'
 import {
   getSetupConfig,
   getDefaultSetupDecision,
   type SetupConfig
-} from '../../../../../../shared/workspace-setup/hooks/orca-hook-setup-config'
+} from '../../../../../../shared/workspace-setup/hooks/whale-hook-setup-config'
 import { settleComposerSubmit } from '../composer-submit-cancellation'
 
 type SetupRepo = { hookSettings?: RepoHookSettings }
@@ -40,7 +40,7 @@ export async function readWorkspaceSetupInspection(
 export function getComposerSetupInspectionCommit(
   outcome: SetupReadOutcome,
   phase: 'background' | 'submit'
-): { hooks: OrcaHooks | null } | null {
+): { hooks: WhaleHooks | null } | null {
   if (outcome.status === 'cancelled') {
     return null
   }
@@ -75,7 +75,7 @@ export async function inspectRequiredWorkspaceSetup(
   repo: SetupRepo,
   ownerHostId: ExecutionHostId
 ): Promise<WorkspaceSetupInspection> {
-  let yamlHooks: OrcaHooks | null = null
+  let yamlHooks: WhaleHooks | null = null
   if (
     resolveHookCommandSourcePolicy(repo.hookSettings?.commandSourcePolicy, {
       hasLocalScript: Boolean(repo.hookSettings?.scripts?.setup?.trim())

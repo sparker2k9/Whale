@@ -8,6 +8,6 @@ export function ChangedFileOpenIcon({
   target: ChangedFileOpenTarget
   className?: string
 }): React.JSX.Element {
-  const Icon = target === 'orca-browser' ? Globe : target === 'editor' ? FileText : Eye
+  const Icon = target === 'whale-browser' ? Globe : target === 'editor' ? FileText : Eye
   return <Icon aria-hidden className={className} />
 }

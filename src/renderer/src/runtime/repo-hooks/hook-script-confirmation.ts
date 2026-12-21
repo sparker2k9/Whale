@@ -2,18 +2,18 @@ import { toast } from 'sonner'
 import { translate } from '@/i18n/i18n'
 import type { AppState } from '@/store/types'
 import type { ExecutionHostId } from '../../../../shared/execution-host/execution-host'
-import type { PersistedTrustedOrcaHooks } from '../../../../shared/workspace-setup/orca-yaml-hook-types'
+import type { PersistedTrustedWhaleHooks } from '../../../../shared/workspace-setup/whale-yaml-hook-types'
 import {
   canUseRepoWideTrust,
-  isOrcaHookContentApproved,
-  isOrcaHookRepoIdOnSeveralHosts,
-  isOrcaHookRepoTrusted,
-  type OrcaHookTrustKind
-} from '../../../../shared/workspace-setup/hooks/orca-hook-trust-entries'
+  isWhaleHookContentApproved,
+  isWhaleHookRepoIdOnSeveralHosts,
+  isWhaleHookRepoTrusted,
+  type WhaleHookTrustKind
+} from '../../../../shared/workspace-setup/hooks/whale-hook-trust-entries'
 import { MODAL_DISMISSED_KEY } from '@/store/slices/ui/modal-slot-dismissal'
-import { hashOrcaHookScript } from './orca-hook-trust'
+import { hashWhaleHookScript } from './whale-hook-trust'
 import { findHookRepo, hookExecutionHostLabel } from './hook-owner-resolution'
-import { reposForPairedHookTrustHost } from './remote-orca-hook-trust'
+import { reposForPairedHookTrustHost } from './remote-whale-hook-trust'
 
 export const HOOK_SKIPPED_WARNING_TOAST_MS = 15_000
 
@@ -31,13 +31,13 @@ export function showHookSkippedWarningToast(args: {
   })
 }
 
-export function showOrcaYamlReviewInspectionError(): void {
+export function showWhaleYamlReviewInspectionError(): void {
   toast.error(
-    translate('worktree.archiveTrust.inspectionFailed', "Couldn't load orca.yaml for approval."),
+    translate('worktree.archiveTrust.inspectionFailed', "Couldn't load whale.yaml for approval."),
     {
       description: translate(
         'worktree.archiveTrust.inspectionFailedDescription',
-        'Check that the repository host is reachable and orca.yaml is valid, then try again.'
+        'Check that the repository host is reachable and whale.yaml is valid, then try again.'
       )
     }
   )
@@ -51,14 +51,14 @@ export function usesVersionedHookTrust(
   repoId: string,
   context: HookTrustContext
 ): boolean {
-  return context === 'vm' || isOrcaHookRepoIdOnSeveralHosts(state.repos, repoId)
+  return context === 'vm' || isWhaleHookRepoIdOnSeveralHosts(state.repos, repoId)
 }
 
 /** The folder every workspace shares, where a folder owner's archive runs. */
 function sharedArchiveFolder(
   state: Pick<AppState, 'repos' | 'projectGroups'>,
   repoId: string,
-  scriptKind: OrcaHookTrustKind | undefined,
+  scriptKind: WhaleHookTrustKind | undefined,
   hostId: ExecutionHostId | undefined
 ): string | null {
   if (scriptKind !== 'archive') {
@@ -69,15 +69,15 @@ function sharedArchiveFolder(
 }
 
 export function isDesktopHookRepoTrusted(
-  state: Pick<AppState, 'repos' | 'projectGroups' | 'trustedOrcaHooks'>,
+  state: Pick<AppState, 'repos' | 'projectGroups' | 'trustedWhaleHooks'>,
   repoId: string,
   context: HookTrustContext,
-  scriptKind?: OrcaHookTrustKind,
+  scriptKind?: WhaleHookTrustKind,
   hostId?: ExecutionHostId
 ): boolean {
   return context === 'vm'
-    ? canUseRepoWideTrust(state.trustedOrcaHooks, state.repos, repoId)
-    : isOrcaHookRepoTrusted(state.trustedOrcaHooks, state.repos, repoId, {
+    ? canUseRepoWideTrust(state.trustedWhaleHooks, state.repos, repoId)
+    : isWhaleHookRepoTrusted(state.trustedWhaleHooks, state.repos, repoId, {
         sharedFolderArchive: sharedArchiveFolder(state, repoId, scriptKind, hostId) !== null
       })
 }
@@ -140,7 +140,7 @@ export function raceHookTrustAbort<T>(
 export async function confirmScriptContent(
   state: AppState,
   repoId: string,
-  scriptKind: OrcaHookTrustKind,
+  scriptKind: WhaleHookTrustKind,
   scriptContent: string,
   hostId?: ExecutionHostId,
   isCancelled: () => boolean = NEVER_CANCEL_TRUST_CHECK,
@@ -148,20 +148,20 @@ export async function confirmScriptContent(
   skippedSetupReview?: SkippedSetupReview,
   context: HookTrustContext = 'workspace',
   inspectedHostId: ExecutionHostId | undefined = hostId,
-  effectiveTrustedOrcaHooks?: PersistedTrustedOrcaHooks
+  effectiveTrustedWhaleHooks?: PersistedTrustedWhaleHooks
 ): Promise<HookTrustApproval> {
   if (isCancelled() || signal?.aborted) {
     return skipHookApproval('cancelled')
   }
-  const trustedOrcaHooks = effectiveTrustedOrcaHooks ?? state.trustedOrcaHooks
-  const trustRepos = effectiveTrustedOrcaHooks
+  const trustedWhaleHooks = effectiveTrustedWhaleHooks ?? state.trustedWhaleHooks
+  const trustRepos = effectiveTrustedWhaleHooks
     ? [...reposForPairedHookTrustHost(state.repos, inspectedHostId)]
     : state.repos
-  const trustCheckKind: OrcaHookTrustKind =
+  const trustCheckKind: WhaleHookTrustKind =
     skippedSetupReview === 'settings' ? 'archive' : scriptKind
   if (
     isDesktopHookRepoTrusted(
-      { ...state, repos: trustRepos, trustedOrcaHooks },
+      { ...state, repos: trustRepos, trustedWhaleHooks },
       repoId,
       context,
       trustCheckKind,
@@ -172,19 +172,19 @@ export async function confirmScriptContent(
   }
 
   const versionOnly = usesVersionedHookTrust(state, repoId, context)
-  const contentHash = await hashOrcaHookScript(scriptContent)
+  const contentHash = await hashWhaleHookScript(scriptContent)
   if (isCancelled() || signal?.aborted) {
     return skipHookApproval('cancelled')
   }
   const approved: HookTrustApproval = { decision: 'run', approvedContentHash: contentHash }
-  const existingHash = trustedOrcaHooks[repoId]?.[scriptKind]?.contentHash
+  const existingHash = trustedWhaleHooks[repoId]?.[scriptKind]?.contentHash
   const sharedFolder = sharedArchiveFolder(state, repoId, scriptKind, hostId)
   // A folder archive's own approval of this content still counts, as on the phone.
   if (
     !scriptContent ||
     (skippedSetupReview !== 'settings' &&
       (versionOnly || sharedFolder !== null) &&
-      isOrcaHookContentApproved(trustedOrcaHooks, repoId, scriptKind, contentHash))
+      isWhaleHookContentApproved(trustedWhaleHooks, repoId, scriptKind, contentHash))
   ) {
     return approved
   }
@@ -218,7 +218,7 @@ export async function confirmScriptContent(
       state.closeModal()
     }
     signal?.addEventListener('abort', cancel, { once: true })
-    state.openModal('confirm-orca-yaml-hooks', {
+    state.openModal('confirm-whale-yaml-hooks', {
       repoId,
       repoName,
       scriptKind,
@@ -226,7 +226,7 @@ export async function confirmScriptContent(
       contentHash,
       previouslyApproved,
       versionOnly,
-      repoWideTrust: !isOrcaHookRepoIdOnSeveralHosts(state.repos, repoId),
+      repoWideTrust: !isWhaleHookRepoIdOnSeveralHosts(state.repos, repoId),
       automation: context === 'automation',
       ...(executionHostName ? { executionHostName } : {}),
       ...(inspectedHostId ? { hostId: inspectedHostId } : {}),

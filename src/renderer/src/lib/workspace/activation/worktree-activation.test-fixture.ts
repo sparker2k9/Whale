@@ -1,6 +1,6 @@
 import { afterEach, vi } from 'vitest'
 import type { Mock } from 'vitest'
-import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../shared/whale-profiles/constants'
 import { resetHookCommandDelayedDeliveryForTests } from '../creation/setup/hook-command-delayed-delivery'
 import { useAppStore } from '@/store/index'
 
@@ -23,7 +23,7 @@ export function setLegacySetupScriptLaunchMode(
 /** Restores the module-level store slices these activation suites mutate. */
 export function registerWorktreeActivationReset(): void {
   afterEach(() => {
-    delete (globalThis as { __ORCA_WEB_CLIENT__?: boolean }).__ORCA_WEB_CLIENT__
+    delete (globalThis as { __WHALE_WEB_CLIENT__?: boolean }).__WHALE_WEB_CLIENT__
     useAppStore.setState((state) => ({
       settings: state.settings
         ? { ...state.settings, activeRuntimeEnvironmentId: null }

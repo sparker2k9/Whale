@@ -1,7 +1,9 @@
 import { describe, expect, it, vi } from 'vitest'
 import type { AppState } from '@/store/types'
 
-const { openOwnedHttpLink } = vi.hoisted(() => ({ openOwnedHttpLink: vi.fn(() => 'orca-browser') }))
+const { openOwnedHttpLink } = vi.hoisted(() => ({
+  openOwnedHttpLink: vi.fn(() => 'whale-browser')
+}))
 
 vi.mock('@/components/native-chat/links/actions/native-chat-http-link-source-owner', () => ({
   resolveNativeChatHttpLinkSourceOwner: () => ({ kind: 'ssh', connectionId: 'conn-1' })

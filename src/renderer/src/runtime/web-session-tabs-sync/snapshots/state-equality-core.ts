@@ -72,7 +72,7 @@ export function agentStatusEntryEqual(
     a.resumeRetired === b.resumeRetired &&
     programStatusFacetsEqual(a.programStatus, b.programStatus) &&
     agentProviderSessionsEqual(a.agentType, a.providerSession, b.providerSession) &&
-    a.orcaSessionId === b.orcaSessionId &&
+    a.whaleSessionId === b.whaleSessionId &&
     // Paired clients nest workers by these alone; a lineage-only frame must still land.
     a.terminalHandle === b.terminalHandle &&
     (a.orchestration === b.orchestration ||

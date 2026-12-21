@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { getSetupConfig } from '../../../../shared/workspace-setup/hooks/orca-hook-setup-config'
+import { getSetupConfig } from '../../../../shared/workspace-setup/hooks/whale-hook-setup-config'
 import type { Repo } from '../../../../shared/repository/repo-types'
 import { buildImportedHookSettings } from './setup-script-prompt'
 
@@ -19,7 +19,7 @@ const candidate = {
 }
 
 describe('buildImportedHookSettings', () => {
-  it('does not pin local-only when only a local script exists so clearing it restores orca.yaml', () => {
+  it('does not pin local-only when only a local script exists so clearing it restores whale.yaml', () => {
     const imported = buildImportedHookSettings(repo, candidate, false)
     expect(imported.commandSourcePolicy).toBeUndefined()
 

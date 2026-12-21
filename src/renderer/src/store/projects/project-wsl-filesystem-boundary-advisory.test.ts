@@ -57,7 +57,7 @@ describe('WSL filesystem boundary advisory on add', () => {
     const OLD_TITLE = 'This project is stored on a Windows drive'
 
     it('classified as the distro’s share: says so, and offers the existing move, only on click', async () => {
-      const injected = deps('\\\\wsl.localhost\\orca-qa-g16')
+      const injected = deps('\\\\wsl.localhost\\whale-qa-g16')
       await warnIfProjectCrossesWslFilesystemBoundary(
         mappedRepo,
         async () => [project()],
@@ -66,12 +66,12 @@ describe('WSL filesystem boundary advisory on add', () => {
       )
       expect(injected.driveShare).toHaveBeenCalledWith('W')
       const [title, options] = warning.mock.calls[0]
-      expect(title).toBe("app is orca-qa-g16's own files, opened through a drive letter")
+      expect(title).toBe("app is whale-qa-g16's own files, opened through a drive letter")
       expect(options.description).toBe(
-        'W: maps to orca-qa-g16 over a network share. Git for this project runs in Ubuntu through /mnt/w, which is slow, and fails if that drive is not mounted there.'
+        'W: maps to whale-qa-g16 over a network share. Git for this project runs in Ubuntu through /mnt/w, which is slow, and fails if that drive is not mounted there.'
       )
-      expect(options.action.label).toBe('Move to orca-qa-g16 host…')
-      expect(injected.moveToHost).toHaveBeenCalledWith(mappedRepo, 'orca-qa-g16')
+      expect(options.action.label).toBe('Move to whale-qa-g16 host…')
+      expect(injected.moveToHost).toHaveBeenCalledWith(mappedRepo, 'whale-qa-g16')
       expect(open).not.toHaveBeenCalled()
       options.action.onClick()
       expect(open).toHaveBeenCalledOnce()
@@ -82,11 +82,11 @@ describe('WSL filesystem boundary advisory on add', () => {
         mappedRepo,
         async () => [project()],
         settings,
-        deps('\\\\wsl$\\orca-qa-g16', false)
+        deps('\\\\wsl$\\whale-qa-g16', false)
       )
       const [, options] = warning.mock.calls[0]
       expect(options.action).toBeUndefined()
-      expect(options.description).toContain('Add it from \\\\wsl.localhost\\orca-qa-g16 instead')
+      expect(options.description).toContain('Add it from \\\\wsl.localhost\\whale-qa-g16 instead')
     })
 
     it('unclassified, or mapped to another machine, keeps today’s advisory', async () => {
@@ -104,7 +104,7 @@ describe('WSL filesystem boundary advisory on add', () => {
     })
 
     it('a real Windows drive is unchanged, and its letter is never asked about', async () => {
-      const injected = deps('\\\\wsl.localhost\\orca-qa-g16')
+      const injected = deps('\\\\wsl.localhost\\whale-qa-g16')
       await warnIfProjectCrossesWslFilesystemBoundary(
         repo,
         async () => [project()],
@@ -120,7 +120,7 @@ describe('WSL filesystem boundary advisory on add', () => {
         mappedRepo,
         async () => [project()],
         settings,
-        deps('\\\\wsl.localhost\\orca-qa-g16\\mnt\\d')
+        deps('\\\\wsl.localhost\\whale-qa-g16\\mnt\\d')
       )
       expect(warning.mock.calls[0]?.[0]).toBe(OLD_TITLE)
     })
@@ -142,7 +142,7 @@ describe('WSL filesystem boundary advisory on add', () => {
 
       warning.mockClear()
       const failingMove = {
-        driveShare: vi.fn(async () => '\\\\wsl.localhost\\orca-qa-g16'),
+        driveShare: vi.fn(async () => '\\\\wsl.localhost\\whale-qa-g16'),
         moveToHost: vi.fn((): null => {
           throw new Error('store not ready')
         })
@@ -161,7 +161,7 @@ describe('WSL filesystem boundary advisory on add', () => {
       const second: Repo = { ...mappedRepo, id: 'r2', displayName: 'mapapp4' }
       const opened: string[] = []
       const injected = {
-        driveShare: vi.fn(async () => '\\\\wsl.localhost\\orca-qa-g16'),
+        driveShare: vi.fn(async () => '\\\\wsl.localhost\\whale-qa-g16'),
         moveToHost: vi.fn((added: Repo, distro: string) => ({
           distro,
           open: () => opened.push(added.id)
@@ -176,8 +176,8 @@ describe('WSL filesystem boundary advisory on add', () => {
         )
       }
       const [first, next] = warning.mock.calls
-      expect(first[0]).toBe("app is orca-qa-g16's own files, opened through a drive letter")
-      expect(next[0]).toBe("mapapp4 is orca-qa-g16's own files, opened through a drive letter")
+      expect(first[0]).toBe("app is whale-qa-g16's own files, opened through a drive letter")
+      expect(next[0]).toBe("mapapp4 is whale-qa-g16's own files, opened through a drive letter")
       expect(first[1].id).not.toBe(next[1].id)
       // The older toast's button moves the project it names, not the newer one.
       first[1].action.onClick()

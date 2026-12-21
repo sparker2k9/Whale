@@ -13,7 +13,7 @@ import {
 import { getNeedsSetupDetail } from './project-host-needs-setup-detail'
 import { isRepoKeyedProjectId } from '../../../../../shared/project/host-setup/project-host-setup-projection'
 import { isEphemeralVmRuntimeEnvironment } from '../../../../../shared/remote-runtime/host-catalog/runtime-environments'
-import { isMergedAwayExecutionHost } from '../../../../../shared/execution-host/managed-orcad-execution-host'
+import { isMergedAwayExecutionHost } from '../../../../../shared/execution-host/managed-whaled-execution-host'
 import type { ProjectHostSetup } from '../../../../../shared/project/project-types'
 import type { Repo, RepoKind } from '../../../../../shared/repository/repo-types'
 import {

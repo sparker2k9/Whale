@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import { useAppStore } from '@/store'
-import { signedInOrcaAccount } from './signed-in-orca-account'
+import { signedInWhaleAccount } from './signed-in-whale-account'
 import type { BotSlackResult } from '../../../shared/connector-bot-slack-contract'
 import {
   CONNECTOR_CONNECT_SOURCES,
@@ -121,16 +121,16 @@ export function useConnectorConnect(
 let watching = false
 let shownAccount: string | null = null
 
-// A trip on this window's own host belongs to the Orca account that started it; another starts clean.
+// A trip on this window's own host belongs to the Whale account that started it; another starts clean.
 // Starts on first use, not import: state is pristine until then, and importers may mock the store.
 function watchSignedInAccount(): void {
   if (watching) {
     return
   }
   watching = true
-  shownAccount = signedInOrcaAccount()
+  shownAccount = signedInWhaleAccount()
   useAppStore.subscribe(() => {
-    const account = signedInOrcaAccount()
+    const account = signedInWhaleAccount()
     if (account === shownAccount) {
       return
     }

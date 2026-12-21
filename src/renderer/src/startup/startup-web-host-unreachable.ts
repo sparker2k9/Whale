@@ -11,8 +11,8 @@ import { relaunchFromStartupNotice } from './startup-relaunch'
 // Web transport messages the shared classifier doesn't list: the connection waiter's deadline and
 // a socket that dropped mid-request.
 const WEB_CONNECTION_FAILURE_FRAGMENTS = [
-  'timed out while connecting to the remote orca runtime',
-  'remote orca runtime connection interrupted'
+  'timed out while connecting to the remote whale runtime',
+  'remote whale runtime connection interrupted'
 ]
 
 function isConnectionFailure(error: unknown): boolean {
@@ -43,18 +43,21 @@ export async function isWebHostUnreachableAtStartup(error: unknown): Promise<boo
 
 /** Report unreachable host and reload cleanly when its independently reconnecting transport becomes ready. */
 export function announceWebHostUnreachableAtStartup(signal: AbortSignal): void {
-  toast.error(translate('auto.startup.webHostUnreachable.title', "Couldn't reach your Orca host"), {
-    description: translate(
-      'auto.startup.webHostUnreachable.description',
-      "Nothing was lost. Orca will reload when the host answers, and won't save changes until then."
-    ),
-    duration: Infinity,
-    dismissible: true,
-    action: {
-      label: translate('auto.startup.webHostUnreachable.retry', 'Retry now'),
-      onClick: relaunchFromStartupNotice
+  toast.error(
+    translate('auto.startup.webHostUnreachable.title', "Couldn't reach your Whale host"),
+    {
+      description: translate(
+        'auto.startup.webHostUnreachable.description',
+        "Nothing was lost. Whale will reload when the host answers, and won't save changes until then."
+      ),
+      duration: Infinity,
+      dismissible: true,
+      action: {
+        label: translate('auto.startup.webHostUnreachable.retry', 'Retry now'),
+        onClick: relaunchFromStartupNotice
+      }
     }
-  })
+  )
   let reloading = false
   let unsubscribe: (() => void) | undefined
   const reloadOnce = (snapshots: readonly RuntimeHostStatusSnapshot[]): void => {

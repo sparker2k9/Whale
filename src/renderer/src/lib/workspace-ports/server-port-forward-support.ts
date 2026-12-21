@@ -20,13 +20,13 @@ import {
   type ExecutionHostId
 } from '../../../../shared/execution-host/execution-host'
 import {
-  getOrcadSshDeployment,
+  getWhaledSshDeployment,
   isWslHostRuntimeEnvironment,
-  type OrcadDeploymentLink
+  type WhaledDeploymentLink
 } from '../../../../shared/remote-runtime/host-catalog/runtime-environments'
 
 type ServerPortForwardState = Omit<WorktreeRuntimeOwnerState, 'runtimeEnvironments'> & {
-  runtimeEnvironments?: readonly { id: string; orcadDeployment?: OrcadDeploymentLink }[]
+  runtimeEnvironments?: readonly { id: string; whaledDeployment?: WhaledDeploymentLink }[]
   /** This desktop's own SSH targets; a paired server's targets live on that server. */
   sshTargetLabels?: ReadonlyMap<string, string>
 }
@@ -38,12 +38,12 @@ export function registerServerPortForwardStateAccessor(fn: () => ServerPortForwa
   readOwnerState = fn
 }
 
-/** A server Orca deployed over SSH forwards through that SSH connection, as its Ports panel does. */
+/** A server Whale deployed over SSH forwards through that SSH connection, as its Ports panel does. */
 export function serverSshForwardTargetId(environmentId: string): string | null {
   const environment = readOwnerState?.()?.runtimeEnvironments?.find(
     (candidate) => candidate.id === environmentId
   )
-  return (environment && getOrcadSshDeployment(environment)?.sshTargetId) || null
+  return (environment && getWhaledSshDeployment(environment)?.sshTargetId) || null
 }
 
 /** A WSL distro of this computer added as a host; its loopback can be Windows' own. */

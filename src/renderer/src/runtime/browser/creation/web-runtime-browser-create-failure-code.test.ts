@@ -4,7 +4,7 @@ import { toBrowserClientHostPrepareIpcError } from '../../../../../shared/browse
 import {
   RUNTIME_IDLE_STOPPED_ERROR_CODE,
   RUNTIME_IDLE_STOPPED_MESSAGE
-} from '../../../../../shared/remote-runtime/orcad-lifecycle/orcad-idle-stop-signal'
+} from '../../../../../shared/remote-runtime/whaled-lifecycle/whaled-idle-stop-signal'
 import { RemoteRuntimeClientError } from '../../../../../shared/remote-runtime/remote-runtime-client-error'
 import { RuntimeEnvironmentStoreError } from '../../../../../shared/remote-runtime/host-store/runtime-environment-store-records'
 import {

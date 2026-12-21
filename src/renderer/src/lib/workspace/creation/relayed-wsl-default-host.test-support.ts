@@ -1,7 +1,7 @@
 // A Mac paired with a Windows desktop and, directly, with that desktop's WSL host, while both links
 // are live, so the relayed copy folds into the direct pairing's row. One project is set up on this
 // computer and, through the relay, on the WSL host; the saved default host is the relayed id.
-import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../shared/whale-profiles/constants'
 import {
   LOCAL_EXECUTION_HOST_ID,
   toRuntimeExecutionHostId,
@@ -51,26 +51,26 @@ export const foldedStatuses = () =>
 const repo = (id: string, executionHostId: ExecutionHostId): Repo => ({
   id,
   path: `/src/${id}`,
-  displayName: 'orca',
+  displayName: 'whale',
   badgeColor: '#666666',
   addedAt: 1,
   executionHostId
 })
 const setup = (id: string, repoId: string, hostId: ExecutionHostId): ProjectHostSetup => ({
   id,
-  projectId: 'orca',
+  projectId: 'whale',
   hostId,
   repoId,
   path: `/src/${repoId}`,
-  displayName: 'orca',
+  displayName: 'whale',
   setupState: 'ready',
   setupMethod: 'imported-existing-folder',
   createdAt: 1,
   updatedAt: 1
 })
 const project: Project = {
-  id: 'orca',
-  displayName: 'orca',
+  id: 'whale',
+  displayName: 'whale',
   badgeColor: '#111111',
   sourceRepoIds: ['repo-local', 'repo-relayed'],
   createdAt: 1,

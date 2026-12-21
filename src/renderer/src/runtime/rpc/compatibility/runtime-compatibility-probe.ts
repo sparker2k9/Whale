@@ -10,7 +10,7 @@ import {
   rememberRuntimeEnvironmentCompatibility,
   runtimeCompatibilityChecks
 } from './runtime-compatibility-cache'
-import { RUNTIME_IDLE_STOPPED_ERROR_CODE } from '../../../../../shared/remote-runtime/orcad-lifecycle/orcad-idle-stop-signal'
+import { RUNTIME_IDLE_STOPPED_ERROR_CODE } from '../../../../../shared/remote-runtime/whaled-lifecycle/whaled-idle-stop-signal'
 import { waitForPromiseWithSignal } from '../../../../../shared/concurrency/abort-signal-reason'
 
 function isIdleStopRefusal(error: unknown): boolean {

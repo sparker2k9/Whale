@@ -19,9 +19,9 @@ function seed(settingOn: boolean): void {
   useAppStore.setState({
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the selectors read only this setting
     settings: { experimentalWslHosts: settingOn } as never,
-    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the selectors read only id and orcadDeployment
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the selectors read only id and whaledDeployment
     runtimeEnvironments: [
-      { id: 'wsl-1', orcadDeployment: { kind: 'wsl', distro: 'Ubuntu' } }
+      { id: 'wsl-1', whaledDeployment: { kind: 'wsl', distro: 'Ubuntu' } }
     ] as never,
     wslHostStatuses: {}
   })

@@ -5,13 +5,13 @@ import {
 import { hostWindowEvent } from './host-window-event'
 
 /** A host's MCP server list changed (another window, a phone or the CLI edited it), so its pages re-read. */
-const mcpServersChanged = hostWindowEvent('orca:mcp-servers-changed')
+const mcpServersChanged = hostWindowEvent('whale:mcp-servers-changed')
 
 export const emitMcpServersChangedWindowEvent = mcpServersChanged.emit
 export const onMcpServersChanged = mcpServersChanged.on
 
-const STALE_SESSIONS_EVENT = 'orca:mcp-stale-sessions-restarted'
-const STALE_SESSIONS_CHANNEL = 'orca:mcp-stale-sessions-restarted'
+const STALE_SESSIONS_EVENT = 'whale:mcp-stale-sessions-restarted'
+const STALE_SESSIONS_CHANNEL = 'whale:mcp-stale-sessions-restarted'
 const mcpStaleSessionsRestarted = hostWindowEvent(STALE_SESSIONS_EVENT)
 
 let staleSessionsChannel: BroadcastChannel | null | undefined

@@ -58,7 +58,7 @@ type CachedOwnerState = { state: OwnerAccountsState; cachedAt: number }
 
 // One accounts stream per host, shared by every reader while mounted; bounded cache prevents empty-bar flashes across focus switches.
 const streams = new Map<string, Stream>()
-export const observedOwnerPauseChanged = hostWindowEvent('orca:observed-owner-pause-changed')
+export const observedOwnerPauseChanged = hostWindowEvent('whale:observed-owner-pause-changed')
 const lastKnownStates = new Map<string, CachedOwnerState>()
 
 function readCachedState(environmentId: string): OwnerAccountsState | null {

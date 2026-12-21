@@ -252,7 +252,7 @@ describe('frame-drawn remote split browser tab creation', () => {
     const creating = createWebRuntimeSessionBrowserTabOnHost(
       {
         worktreeId: WT,
-        url: 'https://github.com/stablyai/orca/issues/72894',
+        url: 'https://github.com/sparker2k9/Whale/issues/72894',
         placementPreference: 'server',
         selectWorktree: false,
         ...targetArgs
@@ -331,7 +331,7 @@ describe('frame-drawn remote split browser tab creation', () => {
       await createWebRuntimeSessionBrowserTabOnHost(
         {
           worktreeId: WT,
-          url: 'https://github.com/stablyai/orca/issues/72894',
+          url: 'https://github.com/sparker2k9/Whale/issues/72894',
           placementPreference: 'server',
           selectWorktree: false,
           ...targetArgs
@@ -392,7 +392,7 @@ describe('frame-drawn remote split browser tab creation', () => {
     const creating = createWebRuntimeSessionBrowserTabOnHost(
       {
         worktreeId: WT,
-        url: 'https://github.com/stablyai/orca/issues/72894',
+        url: 'https://github.com/sparker2k9/Whale/issues/72894',
         placementPreference: 'server',
         selectWorktree: false,
         isCurrentRequest,

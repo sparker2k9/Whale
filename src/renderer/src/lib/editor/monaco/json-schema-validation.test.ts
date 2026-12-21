@@ -205,7 +205,7 @@ describe('JSON schema host boundary, prototype safety & JSONC/diff validation', 
     }
 
     // Prototype lookup in blockedSchemaError never returns Object.prototype methods.
-    expect(blockedSchemaError('orca-blocked-schema://toString/x')).toBe(CROSS_HOST)
+    expect(blockedSchemaError('whale-blocked-schema://toString/x')).toBe(CROSS_HOST)
 
     // Remote schema $ref to file:// is blocked before reaching renderer.
     fetchSchemaMock.mockClear()
@@ -214,7 +214,7 @@ describe('JSON schema host boundary, prototype safety & JSONC/diff validation', 
     expect(linkedMsgs.some((m) => m.includes(CROSS_HOST))).toBe(true)
     expect(fetchSchemaMock.mock.calls.map(([url]) => url)).toEqual([
       `${REMOTE}/repo/schema.json`,
-      'orca-blocked-schema://cross-host/file:///local/schema.json'
+      'whale-blocked-schema://cross-host/file:///local/schema.json'
     ])
 
     // `__proto__` injection (root, properties map, and `#/__proto__` pointer) cannot reach `file:///local/schema.json`!

@@ -4,7 +4,7 @@ export type PanePtyResizeHoldFlushDetail = {
   claim: boolean
 }
 
-export const PANE_PTY_RESIZE_HOLD_FLUSH_EVENT = 'orca-pane-pty-resize-hold-flush'
+export const PANE_PTY_RESIZE_HOLD_FLUSH_EVENT = 'whale-pane-pty-resize-hold-flush'
 
 type ResizeHoldState = {
   depth: number

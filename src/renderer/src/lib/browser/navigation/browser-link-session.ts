@@ -5,9 +5,9 @@ import {
   LOCAL_EXECUTION_HOST_ID,
   parseExecutionHostId
 } from '../../../../../shared/execution-host/execution-host'
-import '../../../../../shared/orca-profiles/constants'
-import { ORCA_BROWSER_PARTITION } from '../../../../../shared/browser/browser-session-partition'
-import { getOrcaProfileBrowserDefaultPartition } from '../../../../../shared/orca-profiles/orca-profiles'
+import '../../../../../shared/whale-profiles/constants'
+import { WHALE_BROWSER_PARTITION } from '../../../../../shared/browser/browser-session-partition'
+import { getWhaleProfileBrowserDefaultPartition } from '../../../../../shared/whale-profiles/whale-profiles'
 import { resolveNewBrowserTabProfile } from '@/store/slices/browser/profiles/browser-new-tab-profile'
 
 function createPartitionResolver(
@@ -20,9 +20,9 @@ function createPartitionResolver(
   const defaultPartition =
     profiles.get('default')?.partition ??
     (hostId === LOCAL_EXECUTION_HOST_ID
-      ? ((state.activeOrcaProfileId
-          ? getOrcaProfileBrowserDefaultPartition(state.activeOrcaProfileId)
-          : null) ?? ORCA_BROWSER_PARTITION)
+      ? ((state.activeWhaleProfileId
+          ? getWhaleProfileBrowserDefaultPartition(state.activeWhaleProfileId)
+          : null) ?? WHALE_BROWSER_PARTITION)
       : null)
   return (id, explicit) => {
     if (explicit) {

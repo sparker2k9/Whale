@@ -32,14 +32,14 @@ globalThis.fetch = (input) => {
       reject(new Error('JSON schema request timed out'))
     }, WORKER_SCHEMA_TIMEOUT_MS)
     pending.set(id, { resolve, reject, timer })
-    globalThis.postMessage({ orcaJsonSchema: 'request', id, uri })
+    globalThis.postMessage({ whaleJsonSchema: 'request', id, uri })
   })
 }
 
 globalThis.addEventListener(
   'message',
   (event: MessageEvent) => {
-    if (event.data?.orcaJsonSchema !== 'response') {
+    if (event.data?.whaleJsonSchema !== 'response') {
       return
     }
     event.stopImmediatePropagation()
@@ -61,7 +61,7 @@ globalThis.addEventListener(
 // Same bootstrap as Monaco's json.worker entry, with JSONC severity handling and host-bound schema loading.
 self.onmessage = () => {
   initialize((ctx, createData) => {
-    const manifests = createData.languageSettings.orcaManifests
+    const manifests = createData.languageSettings.whaleManifests
     restrictJsonSchemaHosts((uri, document) => selectManifestSchema(manifests?.[uri], document))
     return new JsoncAwareJSONWorker(ctx, createData)
   })

@@ -18,7 +18,7 @@ import {
 } from '@/store/slices/tabs/tabs-drawn-from-main.test-fixture'
 import type { Bot } from '../../../shared/bot-types'
 import { BROWSER_SCREENCAST_RUNTIME_CAPABILITY } from '../../../shared/browser/runtime/browser-runtime-capabilities'
-import { getDefaultSettings } from '../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../shared/whale-profiles/constants'
 import type { RuntimeEnvironmentStatus } from '../../../shared/remote-runtime/host-status/runtime-host-status'
 import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../shared/workspace/identity/floating-workspace-id'
 import { folderWorkspaceKey } from '../../../shared/workspace/identity/workspace-scope'
@@ -181,7 +181,7 @@ it('confirms the install page in Settings when another window owns the listed bo
   await expect(
     openConnectorPageIn('local', bot, url, new AbortController().signal, {
       keepViewForForeignHome: true,
-      onOpenedInOrca: (page) => {
+      onOpenedInWhale: (page) => {
         if (page) {
           pages.push(page.browserPageId)
         }

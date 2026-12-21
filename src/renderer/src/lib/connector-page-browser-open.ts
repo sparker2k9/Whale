@@ -185,7 +185,7 @@ async function openOnBotHost(bot: BotRef, url: string, signal: AbortSignal): Pro
       linkContext: { ...connectorLinkContext(signal), foreground: true },
       onBrowserOpenComplete: ({ pageId }) => finish(Boolean(pageId))
     })
-    if (destination !== 'orca-browser') {
+    if (destination !== 'whale-browser') {
       finish(false)
     }
   })
@@ -199,13 +199,13 @@ export async function openConnectorPageIn(
   {
     keepView,
     keepViewForForeignHome = false,
-    onOpenedInOrca,
+    onOpenedInWhale,
     onBeforeWorkspaceReveal
   }: {
     /** Some setup dialogs belong to the current view and must survive opening the local browser. */
     keepView?: boolean
     keepViewForForeignHome?: boolean
-    onOpenedInOrca?: (localPage?: BrowserOpenResult) => void
+    onOpenedInWhale?: (localPage?: BrowserOpenResult) => void
     onBeforeWorkspaceReveal?: () => void
   } = {}
 ): Promise<boolean> {
@@ -240,7 +240,7 @@ export async function openConnectorPageIn(
       }
       const opened = await openOnBotHost(bot, parsed.href, signal)
       if (opened && !signal.aborted) {
-        onOpenedInOrca?.()
+        onOpenedInWhale?.()
         return true
       }
       return false
@@ -261,7 +261,7 @@ export async function openConnectorPageIn(
       showBrowserOpenFailure(null)
       return false
     }
-    onOpenedInOrca?.(localPage)
+    onOpenedInWhale?.(localPage)
     return true
   } catch (error) {
     if (!signal.aborted) {

@@ -53,7 +53,7 @@ it.each(['secondary', 'other'])(
   'checks the initial %s claim before opening a routed URL',
   async (owner) => {
     const initial = Promise.withResolvers<WindowOwnershipSnapshot>()
-    const open = vi.spyOn(browser, 'openOwnedHttpLink').mockReturnValue('orca-browser')
+    const open = vi.spyOn(browser, 'openOwnedHttpLink').mockReturnValue('whale-browser')
     vi.stubGlobal('api', {
       ...window.api,
       ownership: {
@@ -90,7 +90,7 @@ it.each(['secondary', 'other'])(
 )
 
 it('opens a routed web link once in the current home and rejects a stale home', async () => {
-  const open = vi.spyOn(browser, 'openOwnedHttpLink').mockReturnValue('orca-browser')
+  const open = vi.spyOn(browser, 'openOwnedHttpLink').mockReturnValue('whale-browser')
   const request: BotOpenRequest = {
     botId: fixtureCos.id,
     hostId: 'local',
@@ -190,8 +190,8 @@ async function expectFocusedFile(name: string, contentType: 'editor' | 'browser'
 it.each([
   ['activity', 'notes.md', 'editor'],
   ['settings', 'notes.md', 'editor'],
-  ['activity', 'report.html', 'orca-browser'],
-  ['settings', 'report.html', 'orca-browser'],
+  ['activity', 'report.html', 'whale-browser'],
+  ['settings', 'report.html', 'whale-browser'],
   ['activity', 'source.html', 'editor']
 ] as const)('switches from %s to %s in the requested %s', async (activeView, name, destination) => {
   const frames = await drawTabsFromMain(useAppStore)

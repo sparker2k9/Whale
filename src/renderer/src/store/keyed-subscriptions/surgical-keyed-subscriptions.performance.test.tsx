@@ -17,17 +17,17 @@ describe('surgical keyed subscription performance contracts', () => {
 
   it('causes zero selector evaluations across 50 mounted key-scoped hooks on unrelated writes', () => {
     const CARDS = 50
-    let selectorCalls = 0
+    let selectWhalells = 0
 
     function CardProbe({ worktreeId }: { worktreeId: string }): null {
       useAppStoreKey('activeTabId', (id) => {
-        selectorCalls += 1
+        selectWhalells += 1
         return id === worktreeId
       })
       useAppStoreFields(
         ['activeTabId', 'activeWorktreeId'],
         ({ activeTabId, activeWorktreeId }) => {
-          selectorCalls += 1
+          selectWhalells += 1
           return activeTabId === worktreeId || activeWorktreeId === worktreeId
         }
       )
@@ -43,14 +43,14 @@ describe('surgical keyed subscription performance contracts', () => {
         ))}
       </>
     )
-    selectorCalls = 0
+    selectWhalells = 0
 
     for (let i = 0; i < 25; i += 1) {
       act(() => {
         useAppStore.setState((s) => ({ sortEpoch: s.sortEpoch + 1 }))
       })
     }
-    expect(selectorCalls).toBe(0)
+    expect(selectWhalells).toBe(0)
   })
 
   it('keeps released-layout-inputs off wildcard store notifications', () => {

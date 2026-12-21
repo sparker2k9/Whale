@@ -55,12 +55,12 @@ describe('terminal divider color', () => {
     expect(
       terminalDividerColors({ dividerColor: '#3f3f46', mode: 'dark', forcedColors: false })
     ).toEqual({
-      '--orca-terminal-divider-color': '#3f3f46',
-      '--orca-terminal-divider-color-strong': 'color-mix(in srgb, white 40%, #3f3f46)'
+      '--whale-terminal-divider-color': '#3f3f46',
+      '--whale-terminal-divider-color-strong': 'color-mix(in srgb, white 40%, #3f3f46)'
     })
     expect(
       terminalDividerColors({ dividerColor: '#d4d4d8', mode: 'light', forcedColors: false })[
-        '--orca-terminal-divider-color-strong'
+        '--whale-terminal-divider-color-strong'
       ]
     ).toBe('color-mix(in srgb, black 40%, #d4d4d8)')
   })
@@ -69,8 +69,8 @@ describe('terminal divider color', () => {
     expect(
       terminalDividerColors({ dividerColor: '#000000', mode: 'dark', forcedColors: true })
     ).toEqual({
-      '--orca-terminal-divider-color': 'CanvasText',
-      '--orca-terminal-divider-color-strong': 'Highlight'
+      '--whale-terminal-divider-color': 'CanvasText',
+      '--whale-terminal-divider-color-strong': 'Highlight'
     })
   })
 })

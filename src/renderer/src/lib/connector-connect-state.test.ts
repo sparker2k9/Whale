@@ -19,10 +19,10 @@ import {
 const { rpc, readStatus, openHostPage, openPairedPage } = vi.hoisted(() => ({
   rpc: vi.fn(),
   readStatus: vi.fn(),
-  openHostPage: vi.fn(() => 'orca-browser'),
+  openHostPage: vi.fn(() => 'whale-browser'),
   openPairedPage: vi.fn((_host, _url, options) => {
     options.onBrowserOpenComplete({ pageId: 'page' })
-    return 'orca-browser'
+    return 'whale-browser'
   })
 }))
 vi.mock('@/runtime/rpc/calls/runtime-rpc-call', () => ({ callRuntimeRpc: rpc }))
@@ -525,7 +525,7 @@ it('does not forward a loopback callback to another window’s newer paired host
     pairingRevision: 9,
     expiresAt: Date.now() + 10 * 60_000
   })
-  localStorage.setItem('orca.bots.connectorReturn.v1.linear', otherWindowRecord)
+  localStorage.setItem('whale.bots.connectorReturn.v1.linear', otherWindowRecord)
   rpc.mockClear()
 
   await act(async () => {
@@ -541,7 +541,7 @@ it('does not forward a loopback callback to another window’s newer paired host
     expect(result.current).toEqual({ status: 'failed', error: 'expired' })
   })
   expect(rpc).not.toHaveBeenCalled()
-  expect(localStorage.getItem('orca.bots.connectorReturn.v1.linear')).toBe(otherWindowRecord)
+  expect(localStorage.getItem('whale.bots.connectorReturn.v1.linear')).toBe(otherWindowRecord)
   expect(oauthLoopback.finish).toHaveBeenCalledWith({
     listenerId: 'L-1',
     outcome: { ok: false }
@@ -593,7 +593,7 @@ it('recovers via the local loopback callback after an expired deep link fails re
   })
 })
 
-it('falls back to the orca:// deep link when loopback bind fails or an older host ignores clientLoopback', async () => {
+it('falls back to the whale:// deep link when loopback bind fails or an older host ignores clientLoopback', async () => {
   // 1. Desktop loopback bind fails (open returns null).
   const unavailable = stubLoopback()
   unavailable.oauthLoopback.open.mockResolvedValueOnce(null)

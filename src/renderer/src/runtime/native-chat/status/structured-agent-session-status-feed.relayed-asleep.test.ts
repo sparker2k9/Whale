@@ -57,7 +57,7 @@ it('stops retrying a host listed asleep and follows it again once it is listed a
 
   // The host stops idle: its stream errors, and its machine now lists it asleep.
   setRelayedWslHosts([listed(true)])
-  mocks.opened[0].onError(new Error('orcad stopped idle'))
+  mocks.opened[0].onError(new Error('whaled stopped idle'))
   await vi.advanceTimersByTimeAsync(60 * 60_000)
   expect(mocks.opened).toHaveLength(1)
 

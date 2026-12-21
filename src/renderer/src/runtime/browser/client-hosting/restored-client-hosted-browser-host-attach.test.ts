@@ -1,4 +1,4 @@
-// @orca-isolated-worker: the reclaim case sets this desktop's host id, which the identity module keeps for the process.
+// @whale-isolated-worker: the reclaim case sets this desktop's host id, which the identity module keeps for the process.
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   ensureBrowserClientHostOnRuntimeContact,
@@ -7,7 +7,7 @@ import {
 } from './restored-client-hosted-browser-host-attach'
 import { buildRestoredRemoteBrowserPageHandles } from '@/store/slices/browser/hosts/browser-host-state'
 import { toBrowserClientHostPrepareIpcError } from '../../../../../shared/browser/client-hosting/browser-client-host-prepare-error-code'
-import { RUNTIME_IDLE_STOPPED_MESSAGE } from '../../../../../shared/remote-runtime/orcad-lifecycle/orcad-idle-stop-signal'
+import { RUNTIME_IDLE_STOPPED_MESSAGE } from '../../../../../shared/remote-runtime/whaled-lifecycle/whaled-idle-stop-signal'
 import { toRelayedWslHostEnvironmentId } from '../../../../../shared/remote-runtime/relay/relayed-wsl-host-id'
 
 function stubPlacementProbe(): ReturnType<typeof vi.fn> {
@@ -116,7 +116,7 @@ it('reclaims a lost host with backoff, and only while this desktop owes pages to
   let lose = (_event: { environmentId: string }): void => {}
   const prepare = vi.fn(async () => {
     if (!dialable) {
-      throw new Error('Could not connect to the remote Orca runtime.')
+      throw new Error('Could not connect to the remote Whale runtime.')
     }
     return serverKeepsPages
       ? { kind: 'server' as const }

@@ -5,19 +5,19 @@ import {
   type ExecutionHostId
 } from '../../../../../shared/execution-host/execution-host'
 import {
-  getManagedOrcadSshTargetId,
-  type ManagedOrcadEnvironmentSummary
-} from '../../../../../shared/execution-host/managed-orcad-execution-host'
+  getManagedWhaledSshTargetId,
+  type ManagedWhaledEnvironmentSummary
+} from '../../../../../shared/execution-host/managed-whaled-execution-host'
 import type { ProjectExecutionRuntimeResolution } from '../../../../../shared/execution-host/project-execution-runtime'
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 
-/** The host whose Orca skills the Update dialog, badge and nudge plan and update. */
+/** The host whose Whale skills the Update dialog, badge and nudge plan and update. */
 export type BundledSkillTarget =
   /** `agent` plans for that agent only; `includeAgent` adds it to the detected agents. */
   | { kind: 'local'; agent?: SkillInstallProviderId; includeAgent?: SkillInstallProviderId }
   /** A paired server or the managed server on an SSH host; it plans its own disk. */
   | { kind: 'environment'; environmentId: string }
-  /** An SSH host no Orca server serves yet: nothing can plan it until it connects. */
+  /** An SSH host no Whale server serves yet: nothing can plan it until it connects. */
   | { kind: 'ssh'; targetId: string }
 
 /** Keys runs and nudge dismissals, so one host's result never reads as another's. */
@@ -39,14 +39,14 @@ export function bundledSkillTargetKey(target: BundledSkillTarget): string {
 /** An SSH host's owner id, rewritten to the managed server that serves that host, if any. */
 export function servingExecutionHostId(
   hostId: ExecutionHostId | null,
-  runtimeEnvironments: readonly ManagedOrcadEnvironmentSummary[] | undefined
+  runtimeEnvironments: readonly ManagedWhaledEnvironmentSummary[] | undefined
 ): string | null {
   const owner = parseExecutionHostId(hostId)
   if (owner?.kind !== 'ssh') {
     return hostId
   }
   const server = runtimeEnvironments?.find(
-    (environment) => getManagedOrcadSshTargetId(environment) === owner.targetId
+    (environment) => getManagedWhaledSshTargetId(environment) === owner.targetId
   )
   return server ? toRuntimeExecutionHostId(server.id.trim()) : hostId
 }

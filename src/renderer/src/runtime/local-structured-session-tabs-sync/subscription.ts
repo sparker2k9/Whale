@@ -134,7 +134,7 @@ export async function startLocalStructuredSessionTabsSync(args: {
       }
     })
   }
-  const watchWindowFocusForCapabilityRecovery = (): void => {
+  const watchWindowFocusFWhalepabilityRecovery = (): void => {
     if (
       stopFocusWatch ||
       !isCurrent() ||
@@ -162,7 +162,7 @@ export async function startLocalStructuredSessionTabsSync(args: {
     if (!capabilitySupported) {
       watchCapabilitiesBecomingKnown()
       if (capabilityRetryCount >= MAX_CAPABILITY_OUTAGE_RETRIES) {
-        watchWindowFocusForCapabilityRecovery()
+        watchWindowFocusFWhalepabilityRecovery()
         return
       }
       capabilityRetryCount += 1

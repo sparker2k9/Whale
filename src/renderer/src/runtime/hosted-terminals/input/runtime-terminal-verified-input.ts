@@ -15,7 +15,7 @@ import {
   writeAcceptedPtyOrHoldDuringRelease
 } from '../../window-ownership/pty-ownership-release-hold'
 
-const DESKTOP_RUNTIME_CLIENT = { id: 'orca-desktop', type: 'desktop' } as const
+const DESKTOP_RUNTIME_CLIENT = { id: 'whale-desktop', type: 'desktop' } as const
 
 /**
  * True means accepted, false means refusal. `requireWriteSettlement` asks the local provider or a

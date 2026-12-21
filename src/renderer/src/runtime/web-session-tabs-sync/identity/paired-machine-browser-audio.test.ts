@@ -21,7 +21,7 @@ import { makeWorktree } from '@/store/slices/worktrees/worktree.test-fixture'
 
 const MACHINE = '6847da7c-1d2e-4f50-9a61-0c3b5e7d8f90'
 const OTHER_MACHINE = 'b1c2d3e4-0000-4000-8000-000000000000'
-const WSL_HOST = 'wsl:orca-qa-bots1'
+const WSL_HOST = 'wsl:whale-qa-bots1'
 const RELAYED = toRelayedWslHostEnvironmentId({
   pairedEnvironmentId: MACHINE,
   hostEnvironmentId: WSL_HOST

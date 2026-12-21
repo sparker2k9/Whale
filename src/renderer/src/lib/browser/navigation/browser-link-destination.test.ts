@@ -25,7 +25,7 @@ function stateFor(placement: 'split' | 'tab', withBrowser: boolean): AppState {
     repos: [],
     worktreesByRepo: {},
     settings: { openLinksInAppPlacement: placement },
-    activeOrcaProfileId: null,
+    activeWhaleProfileId: null,
     browserSessionProfilesByHostId: {},
     remoteBrowserPageHandlesByPageId: {},
     groupsByWorktree: {

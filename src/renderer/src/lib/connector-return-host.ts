@@ -25,7 +25,7 @@ const returnLoopbacks = new Map<
   { record: PairedConnectorReturn; cancel: () => void }
 >()
 const storageKey = (source: ConnectorConnectSource): string =>
-  `orca.bots.connectorReturn.v1.${source}`
+  `whale.bots.connectorReturn.v1.${source}`
 
 const samePairedReturn = (a: PairedConnectorReturn, b: PairedConnectorReturn): boolean =>
   a.hostId === b.hostId && a.pairingRevision === b.pairingRevision && a.expiresAt === b.expiresAt

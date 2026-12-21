@@ -1,4 +1,4 @@
-// One account connector's state per host as Orca Cloud reports it (GitHub's link and installs, Linear's
+// One account connector's state per host as Whale Cloud reports it (GitHub's link and installs, Linear's
 // workspaces): read on demand, shared by every surface for that host, and followed while the owner is
 // away on the provider's page. Each connector supplies only how to read it and what a change is.
 import { useEffect, useSyncExternalStore } from 'react'
@@ -9,7 +9,7 @@ import {
 } from '../../../shared/execution-host/execution-host'
 import { followProviderReturn } from './browser-return-watch'
 import { onBotsChanged } from './bots-changed-window-event'
-import { hostConnectorAccount, signedInOrcaAccount } from './signed-in-orca-account'
+import { hostConnectorAccount, signedInWhaleAccount } from './signed-in-whale-account'
 
 /** `unchanged`: the last wait ran out with nothing new from the provider. */
 export type ConnectorAwait = 'checking' | 'unchanged' | null
@@ -45,7 +45,7 @@ export function createConnectorHostState<View>({
   returnUrl,
   followBotsSettings
 }: {
-  /** Before any answer, and after this window's Orca account changes. */
+  /** Before any answer, and after this window's Whale account changes. */
   loading: View
   /** One read of the host's state; never rejects. */
   ask: (hostId: ExecutionHostId) => Promise<View>
@@ -222,16 +222,16 @@ export function createConnectorHostState<View>({
 
   let watching = false
   let shownAccount: string | null = null
-  // Another Orca account's state must never show as this window's own host's: it reads as loading and
+  // Another Whale account's state must never show as this window's own host's: it reads as loading and
   // is asked again at once. Starts on first use, not import: importers may mock the store.
   function watchSignedInAccount(): void {
     if (watching) {
       return
     }
     watching = true
-    shownAccount = signedInOrcaAccount()
+    shownAccount = signedInWhaleAccount()
     useAppStore.subscribe(() => {
-      const account = signedInOrcaAccount()
+      const account = signedInWhaleAccount()
       if (account === shownAccount) {
         return
       }

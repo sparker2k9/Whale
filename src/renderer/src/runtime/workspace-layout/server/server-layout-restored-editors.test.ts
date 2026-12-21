@@ -48,7 +48,7 @@ function serverStore(openFiles: OpenFile[], serverWorktree = true) {
     runtimeEnvironments: [
       publicRuntimeEnvironment({
         id: ENV,
-        orcadDeployment: {
+        whaledDeployment: {
           kind: 'ssh',
           sshTargetId: 'ssh-1',
           sshTargetGeneration: 1,

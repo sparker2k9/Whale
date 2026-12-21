@@ -24,7 +24,7 @@ import { buildSanitizedTabsByWorktree } from './workspace-session-sanitized-tabs
 import { withStrandedEditorDrafts, type StrandedEditorDrafts } from './stranded-editor-drafts'
 import { filterPersistedActiveTabTypes } from './workspace-session-editor-filters'
 
-/** Why (issue #1158): require both flags so a hydration failure can't overwrite orca-data.json with empty error-path state. */
+/** Why (issue #1158): require both flags so a hydration failure can't overwrite whale-data.json with empty error-path state. */
 export function shouldPersistWorkspaceSession(
   state: Pick<AppState, 'workspaceSessionReady' | 'hydrationSucceeded'>
 ): boolean {
