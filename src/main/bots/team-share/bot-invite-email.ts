@@ -1,9 +1,9 @@
-// The invite email for someone a bot was just shared with, sent by Orca Cloud's sign-in service as
+// The invite email for someone a bot was just shared with, sent by Whale Cloud's sign-in service as
 // this host's signed-in account (the bot's owner). Only the email: the share stands either way.
 import { mainSessionFetch } from '../../network/main-session-fetch'
 import { randomUUID } from 'node:crypto'
 import * as z from 'zod'
-import { OrcaCloudRequestError } from '../../orca-profiles/cloud-auth/profile-cloud-client'
+import { WhaleCloudRequestError } from '../../whale-profiles/cloud-auth/profile-cloud-client'
 import type { BotMascotId } from '../../../shared/bot-avatar'
 import { lazyZodSchema } from '../../../shared/schema/lazy-zod-schema'
 
@@ -38,7 +38,7 @@ export async function postBotInvite(
     signal: AbortSignal.timeout(INVITE_TIMEOUT_MS)
   })
   if (response.status === 401) {
-    throw new OrcaCloudRequestError(401)
+    throw new WhaleCloudRequestError(401)
   }
   // Past its hourly limit (429), on an older cloud with no such route (404), and in log mode or on
   // a refusal (sent: false), the email waits for Resend.
@@ -49,7 +49,7 @@ export async function postBotInvite(
   return answer.data?.sent === true
 }
 
-/** Whether the email went out; false (Email not sent yet) on a host with no Orca Cloud. Never
+/** Whether the email went out; false (Email not sent yet) on a host with no Whale Cloud. Never
  *  throws, since a share is never refused for its email. */
 export async function sendBotInviteEmail(
   call: BotInviteCloudCall | null,

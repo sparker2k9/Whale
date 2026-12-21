@@ -21,7 +21,7 @@ import { ORCHESTRATION_RESET_METHODS } from '../../runtime/rpc/methods/orchestra
 import { resolveStructuredWorkerIdentityForSession } from '../../runtime/orchestration/terminal-authority/structured-sessions/structured-worker-authority'
 import { insertStartingDispatchContextRow } from '../../runtime/orchestration/db/dispatch-row-writer'
 import { ORCHESTRATION_CONTRACT_VERSION } from '../../../shared/orchestration/orchestration-runtime-capabilities'
-import { isOrcaSessionId } from '../../../shared/agent-session/identity/orca-session-address'
+import { isWhaleSessionId } from '../../../shared/agent-session/identity/whale-session-address'
 
 afterEach(settleTeammateRig)
 
@@ -85,7 +85,7 @@ it('starts no one’s work from a removed teammate’s chat in a Home still shar
   expect(await hostChatsOf(r, r.home)).not.toContain(theirs)
 })
 
-/** `orca orchestration reset --all`, through its method. */
+/** `whale orchestration reset --all`, through its method. */
 async function resetAll(r: Awaited<ReturnType<typeof rig>>) {
   const reset = await new RpcDispatcher({
     runtime: r.runtime,
@@ -106,14 +106,14 @@ const fromWorkerChat = (worker: {
   paneKey: string
   sessionId: string
 }): DispatchCreator => {
-  if (!isOrcaSessionId(worker.sessionId)) {
-    throw new Error('a worker chat is named by its Orca session id')
+  if (!isWhaleSessionId(worker.sessionId)) {
+    throw new Error('a worker chat is named by its Whale session id')
   }
   return {
     kind: 'terminal',
     handle: worker.handle,
     paneKey: worker.paneKey,
-    orcaSessionId: worker.sessionId
+    whaleSessionId: worker.sessionId
   }
 }
 

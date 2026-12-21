@@ -42,7 +42,7 @@ export function mockBrowserManager(
     getInFlightNavigationUrl: () => null,
     getBrowserPageCertificateFailure: vi.fn(() => null),
     unregisterGuest: vi.fn(),
-    holdPaintForCapture: () => () => {},
+    holdPaintFWhalepture: () => () => {},
     holdGuestActive: () => () => {},
     showAgentViewportInPane: () => {},
     beginAgentCommand: () => ({

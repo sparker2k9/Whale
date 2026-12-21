@@ -99,7 +99,7 @@ export function setupGuestShortcutForwarding(args: {
       doubleTapDetector.reset()
       return
     }
-    // Agent-injected keys must not trigger Orca actions (#20595).
+    // Agent-injected keys must not trigger Whale actions (#20595).
     if (isAgentInjectingInput(guest)) {
       return
     }

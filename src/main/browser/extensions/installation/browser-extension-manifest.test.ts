@@ -8,7 +8,7 @@ describe('localizeManifestString', () => {
   let directory: string
 
   beforeEach(async () => {
-    directory = await mkdtemp(join(tmpdir(), 'orca-extension-manifest-'))
+    directory = await mkdtemp(join(tmpdir(), 'whale-extension-manifest-'))
     await mkdir(join(directory, '_locales', 'en'), { recursive: true })
     await writeFile(
       join(directory, '_locales', 'en', 'messages.json'),

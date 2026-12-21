@@ -130,7 +130,7 @@ export async function dispatchPageKeyEvents(
     const keyUp = events.findIndex((params, index) => index >= start && params.type === 'keyUp')
     const end = keyUp === -1 ? events.length : keyUp + 1
     const key = events.slice(start, end)
-    // Tab from the last frame field can escape into Orca's window.
+    // Tab from the last frame field can escape into Whale's window.
     const release = key.some(isTabDown) ? await guardFocus() : () => {}
     try {
       for (const params of key) {
@@ -154,7 +154,7 @@ export async function dispatchPageKeyEvents(
   const remaining = events.slice(start)
   const plans = remaining.map((params) => planCdpKeyEvent(params))
   if (route.kind === 'widget' && plans.every((plan) => plan !== null)) {
-    // Tab from the last page field can escape into Orca's window.
+    // Tab from the last page field can escape into Whale's window.
     const release = remaining.some(isTabDown) ? await guardFocus() : () => {}
     try {
       await withAgentInputInjection(webContents, async () => {
@@ -211,7 +211,7 @@ export async function releaseHeldPageInput(
       return await send(release.method, release.params)
     }
     const button = normalizeCdpPointerButton(String(release.releaseButton ?? release.params.button))
-    // Held input belongs to an SSH host's orca CLI, an agent.
+    // Held input belongs to an SSH host's whale CLI, an agent.
     const state = cdpPointerStateFor(webContents, 'agent')
     const remaining = { ...state }
     releaseCdpPointerButton(remaining, button)

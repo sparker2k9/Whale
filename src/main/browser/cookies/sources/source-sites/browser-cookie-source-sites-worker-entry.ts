@@ -8,7 +8,7 @@ import type {
   CookieSourceSitesWorkerResponse
 } from './browser-cookie-source-sites-protocol'
 
-installWorkerSendLedger('orca-cookie-source-sites')
+installWorkerSendLedger('whale-cookie-source-sites')
 
 if (!parentPort) {
   throw new Error('Cookie source sites worker requires a parent port.')

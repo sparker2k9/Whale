@@ -59,7 +59,7 @@ function htmlGuest(url: string, html: string) {
 describe('detectBrowserAuthNotice', () => {
   it('runs zero DOM probes on normal HTTP 200 pages, non-sign-in paths, 401/403, and explicit sign-in URLs', async () => {
     const cases: [string, number, string | undefined][] = [
-      ['https://github.com/stablyai/orca/pull/123', 200, undefined],
+      ['https://github.com/sparker2k9/Whale/pull/123', 200, undefined],
       ['https://example.com/docs/login', 200, undefined],
       ['https://example.com/oauth/authorize', 200, undefined],
       ['https://example.com/logout', 200, undefined],

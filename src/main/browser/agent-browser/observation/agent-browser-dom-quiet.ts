@@ -3,7 +3,7 @@ import { withTimeout } from '../../../../shared/concurrency/promise-timeout-fall
 import { readRemoteCliAdmittedPage } from '../../routing/input-ownership/remote-cli-page-admission'
 
 const QUIET_MS = 100
-// Clear of Electron's 999, extension worlds and the 1207/1209-1213/1998/1999 Orca already uses.
+// Clear of Electron's 999, extension worlds and the 1207/1209-1213/1998/1999 Whale already uses.
 const DOM_QUIET_WORLD_ID = 1_208
 
 // Resolves true once the DOM went quietMs without mutations, false at the cap.

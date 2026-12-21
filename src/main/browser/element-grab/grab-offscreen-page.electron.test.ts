@@ -21,7 +21,7 @@ it('a serve page picks through the offscreen preload, also after a re-arm during
   const result = await runElectronFixture(
     join(import.meta.dirname, 'testing/grab-offscreen-page-electron-fixture.ts'),
     {
-      ORCA_BROWSER_OFFSCREEN_PRELOAD: join(preloadRoot, 'browser-offscreen-preload.cjs'),
+      WHALE_BROWSER_OFFSCREEN_PRELOAD: join(preloadRoot, 'browser-offscreen-preload.cjs'),
       HOME: join(preloadRoot, 'home'),
       XDG_CONFIG_HOME: join(preloadRoot, 'home', 'config')
     },

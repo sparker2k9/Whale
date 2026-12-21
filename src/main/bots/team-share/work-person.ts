@@ -11,7 +11,7 @@ import type { Bot } from '../../../shared/bot-types'
 import { structuredAgentSessionIdOfTab } from '../../../shared/agent-session/view/structured-agent-session-tab'
 import { parsePaneKey } from '../../../shared/workspace-layout/stable-pane-id'
 import { parsePersonWorkspaceKey } from '../../../shared/workspace/identity/person-workspace-key'
-import { createChatOrcaSessionIdResolver } from '../../runtime/orchestration/addressing/session-lineage/canonical-orca-session-id'
+import { createChatWhaleSessionIdResolver } from '../../runtime/orchestration/addressing/session-lineage/canonical-whale-session-id'
 import {
   readDispatchStarters,
   readTaskCreatorStarters
@@ -65,7 +65,7 @@ export function workPersonOfSession(sources: WorkPersonSources, sessionId: strin
   if (worker && run) {
     return runWorkPerson(run.starter_person)
   }
-  const root = createChatOrcaSessionIdResolver()(sessionId)
+  const root = createChatWhaleSessionIdResolver()(sessionId)
   return chatWorkPerson(readBotConversationActsFor(sources, root, db))
 }
 

@@ -1,4 +1,4 @@
-// The notes Orca adds to a bot chat's turns, each scoped by whom the chat is for (botTurnScope): a
+// The notes Whale adds to a bot chat's turns, each scoped by whom the chat is for (botTurnScope): a
 // turn lists only its own person's items, the owner's other chats, workers and questions go only
 // where the owner may hear them, and a teammate's turn is told who is asking.
 import { withTimeout } from '../../shared/concurrency/promise-timeout-fallback'
@@ -13,7 +13,7 @@ import type { BotActiveWorkScope } from './bot-active-work-read'
 import { type BotItemAccess, botItemPeopleOfAudience, botItemsOfPeople } from './bot-item-access'
 import type { BotRecentChatsSection } from './bot-recent-chats'
 import { type BotTurnAudience, botTurnAskerLine, botTurnScope } from './bot-turn-audience'
-import { botMessageTypist } from './bot-typed-in-orca'
+import { botMessageTypist } from './bot-typed-in-whale'
 import type { Bot, BotAgent } from '../../shared/bot-types'
 import { BOT_WORK_NOTE_TIMEOUT_MS } from './bot-work-record'
 import { botNeedsYouInChatNote, botUnansweredQuestionNote } from './bot-unanswered-question-note'

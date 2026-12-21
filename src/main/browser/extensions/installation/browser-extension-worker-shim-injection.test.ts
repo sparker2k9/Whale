@@ -4,7 +4,7 @@ import {
   withBrowserExtensionModuleShimImport
 } from './browser-extension-worker-shim-injection'
 
-const LOAD = 'import "/orca-extension-api.js";'
+const LOAD = 'import "/whale-extension-api.js";'
 
 describe('module worker shim import', () => {
   it.each([

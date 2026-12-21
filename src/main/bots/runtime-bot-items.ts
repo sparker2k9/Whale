@@ -1,10 +1,10 @@
 // The runtime's items host, wired to its stores, chat records and bots.
 import type { Bot } from '../../shared/bot-types'
 import type { BotChangeScope } from '../../shared/bots/bot-change-scope'
-import { isOrcaSessionId } from '../../shared/agent-session/identity/orca-session-address'
+import { isWhaleSessionId } from '../../shared/agent-session/identity/whale-session-address'
 import { allLinks } from '../external-conversations/external-conversation-links'
 import type { RuntimeStore } from '../runtime/construction/runtime-store-contract'
-import { createCanonicalOrcaSessionResolver } from '../runtime/orchestration/addressing/session-lineage/canonical-orca-session-id'
+import { createCanonicalWhaleSessionResolver } from '../runtime/orchestration/addressing/session-lineage/canonical-whale-session-id'
 import { readAgentSessionRecordStore } from '../runtime/orchestration/addressing/session-lineage/structured-session-lineage'
 import { BotItemsHost, type BotItemsHostDeps } from './bot-items-runtime'
 import { installBotItemSlackQuestionCardsReader } from './bot-item-question-origin-card'
@@ -16,7 +16,7 @@ import {
 } from './bot-item-close-guard'
 import { botItemsStoreFile } from './bot-items-input'
 import { access } from 'node:fs/promises'
-import { getProfileUserDataPath } from '../orca-profiles/profile-storage-paths'
+import { getProfileUserDataPath } from '../whale-profiles/profile-storage-paths'
 import type { BotWorkRuntime } from './bot-work-runtime'
 import type { BotsDbWorkerClient } from './db-worker/bots-db-worker-client'
 
@@ -39,8 +39,8 @@ export function runtimeBotItems(runtime: {
   runtime.db.setSlackIntentsEnabledReader(readSlackQuestionCards)
   const rootOf = (sessionId: string) => {
     const records = readAgentSessionRecordStore()
-    return records && isOrcaSessionId(sessionId)
-      ? createCanonicalOrcaSessionResolver(records)(sessionId)
+    return records && isWhaleSessionId(sessionId)
+      ? createCanonicalWhaleSessionResolver(records)(sessionId)
       : sessionId
   }
   const host = new BotItemsHost({

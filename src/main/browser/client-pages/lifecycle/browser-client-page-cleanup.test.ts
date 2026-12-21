@@ -1,7 +1,7 @@
 import { EventEmitter } from 'node:events'
 import type { Session, WebContents } from 'electron'
 import { describe, expect, it, vi } from 'vitest'
-import { ORCA_BROWSER_BLANK_URL } from '../../../../shared/browser/browser-blank-page'
+import { WHALE_BROWSER_BLANK_URL } from '../../../../shared/browser/browser-blank-page'
 import type { BrowserClientHostCommandEvent } from '../../../../shared/browser/client-hosting/browser-client-host-protocol'
 import type {
   BrowserClientPageRendererOutcome,
@@ -20,7 +20,7 @@ import { BrowserClientPageRendererBridgeRegistry } from '../renderer/browser-cli
 import { createBrowserClientPageCleanup } from './browser-client-page-cleanup'
 
 const RENDERER_ID = 11
-const OTHER_PARTITION = `persist:orca-browser-v1-${'b'.repeat(64)}`
+const OTHER_PARTITION = `persist:whale-browser-v1-${'b'.repeat(64)}`
 
 function createFakeGuest(id: number, guestPartition: string, hostId = RENDERER_ID) {
   let destroyed = false
@@ -33,7 +33,7 @@ function createFakeGuest(id: number, guestPartition: string, hostId = RENDERER_I
     session,
     hostWebContents: { id: hostId },
     getType: () => 'webview',
-    getURL: () => ORCA_BROWSER_BLANK_URL,
+    getURL: () => WHALE_BROWSER_BLANK_URL,
     isDestroyed: () => destroyed,
     setWindowOpenHandler: vi.fn(),
     setWebRTCIPHandlingPolicy: vi.fn(),

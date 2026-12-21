@@ -5,8 +5,8 @@ import { onBrowserInputPress } from '../../guest-lifecycle/input/browser-guest-i
 /** Long enough for an X11 window manager to focus the next window after the popup's blur. */
 export const BROWSER_EXTENSION_POPUP_FOCUS_SETTLE_MS = 100
 
-/** Orca's window, its pages, and views laid over it such as docked DevTools. */
-function orcaWindowContents(mainWindow: BrowserWindow): Set<WebContents> {
+/** Whale's window, its pages, and views laid over it such as docked DevTools. */
+function whaleWindowContents(mainWindow: BrowserWindow): Set<WebContents> {
   const host = mainWindow.webContents
   const contents = new Set([host])
   for (const page of webContents.getAllWebContents()) {
@@ -25,9 +25,9 @@ function orcaWindowContents(mainWindow: BrowserWindow): Set<WebContents> {
 /**
  * Calls `dismiss` when the popup should close because the user went elsewhere.
  *
- * Why not every blur on Linux: focus-follows-mouse window managers focus Orca's window as soon
+ * Why not every blur on Linux: focus-follows-mouse window managers focus Whale's window as soon
  * as the pointer crosses it, so the popup closed before it could be used. There a blur only
- * dismisses once focus has settled outside Orca, and a click or key press in Orca's window, its
+ * dismisses once focus has settled outside Whale, and a click or key press in Whale's window, its
  * pages or a docked DevTools pane dismisses it the way a click outside does elsewhere. An agent's
  * injected input is not the user's and never dismisses it (#20595).
  */
@@ -41,19 +41,19 @@ export function watchBrowserExtensionPopupDismissal(
     return
   }
   let settleTimer: ReturnType<typeof setTimeout> | null = null
-  const dismissUnlessOrcaFocused = (): void => {
+  const dismissUnlessWhaleFocused = (): void => {
     settleTimer = null
-    const orcaFocused =
+    const whaleFocused =
       (!popup.isDestroyed() && popup.isFocused()) ||
       (!mainWindow.isDestroyed() && mainWindow.isFocused())
-    if (!orcaFocused) {
+    if (!whaleFocused) {
       dismiss()
     }
   }
   const onBlur = (): void => {
-    settleTimer ??= setTimeout(dismissUnlessOrcaFocused, BROWSER_EXTENSION_POPUP_FOCUS_SETTLE_MS)
+    settleTimer ??= setTimeout(dismissUnlessWhaleFocused, BROWSER_EXTENSION_POPUP_FOCUS_SETTLE_MS)
   }
-  const stopWatchingInput = [...orcaWindowContents(mainWindow)].map((contents) =>
+  const stopWatchingInput = [...whaleWindowContents(mainWindow)].map((contents) =>
     onBrowserInputPress(contents, () => {
       if (!isAgentInjectingInput(contents)) {
         dismiss()

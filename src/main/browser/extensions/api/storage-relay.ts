@@ -13,7 +13,7 @@ import {
  * same session (see src/preload/browser/extensions/storage/browser-extension-storage-relay.ts). Workers deliver their own.
  * Sync is not relayed: main owns that area and fires its events (api/storage-sync.ts).
  */
-const STORAGE_RELAY_NAMESPACE = 'orcaStorageRelay'
+const STORAGE_RELAY_NAMESPACE = 'whaleStorageRelay'
 
 const changesSchema = lazyZodSchema(() =>
   z.record(

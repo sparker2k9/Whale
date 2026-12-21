@@ -65,7 +65,7 @@ describe('BrowserClientPageMemorySaver lazy restoration', () => {
         type: 'createPage',
         browserProfileId: 'profile-a',
         executionHostKey: 'execution-host-a',
-        initialUrl: 'https://kagi.com/search?q=orca&token=secret-token',
+        initialUrl: 'https://kagi.com/search?q=whale&token=secret-token',
         deferred: true
       }
     })
@@ -81,16 +81,16 @@ describe('BrowserClientPageMemorySaver lazy restoration', () => {
       expect.objectContaining({
         browserPageId: 'page-a',
         state: 'outcomeUnknown',
-        currentUrl: 'https://kagi.com/search?q=orca'
+        currentUrl: 'https://kagi.com/search?q=whale'
       })
     ])
 
     const navEvent = createCommand('navigate', {
-      command: { type: 'navigate', url: 'https://kagi.com/search?q=orca&token=secret-token' }
+      command: { type: 'navigate', url: 'https://kagi.com/search?q=whale&token=secret-token' }
     })
     await expect(dispatcher.dispatch(navEvent)).resolves.toEqual({
       status: 'completed',
-      value: 'https://kagi.com/search?q=orca'
+      value: 'https://kagi.com/search?q=whale'
     })
     expect(renderer.mountPage).not.toHaveBeenCalled()
     expect(dependencies.routeWebContents.navigateGuest).not.toHaveBeenCalled()
@@ -100,7 +100,7 @@ describe('BrowserClientPageMemorySaver lazy restoration', () => {
       expect.objectContaining({
         browserPageId: 'page-a',
         state: 'active',
-        currentUrl: 'https://kagi.com/search?q=orca'
+        currentUrl: 'https://kagi.com/search?q=whale'
       })
     ])
 
@@ -108,7 +108,7 @@ describe('BrowserClientPageMemorySaver lazy restoration', () => {
     expect(renderer.mountPage).toHaveBeenCalledTimes(1)
     expect(dependencies.routeWebContents.navigateGuest).toHaveBeenCalledWith(
       expect.anything(),
-      'https://kagi.com/search?q=orca'
+      'https://kagi.com/search?q=whale'
     )
     await dispatcher.close()
   })

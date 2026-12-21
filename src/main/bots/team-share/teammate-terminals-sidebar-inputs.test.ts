@@ -1,8 +1,8 @@
-// The build where main feeds the owner's sidebar (`ORCA_SIDEBAR_INPUTS=main`): a teammate's own
+// The build where main feeds the owner's sidebar (`WHALE_SIDEBAR_INPUTS=main`): a teammate's own
 // terminal in a shared agent's Home never reaches the owner's sidebar inputs, while the owner's do.
 import { afterEach, expect, it, vi } from 'vitest'
 
-vi.hoisted(() => Reflect.set(globalThis, 'ORCA_SIDEBAR_INPUTS', 'main'))
+vi.hoisted(() => Reflect.set(globalThis, 'WHALE_SIDEBAR_INPUTS', 'main'))
 import { chatTabCommandsSettled } from '../../runtime/terminal/layout/session-layout-apply.test-fixture'
 import { requireSwitchedOn } from '../../runtime/construction/require-sidebar-inputs-enabled'
 import { makePaneKey } from '../../../shared/workspace-layout/stable-pane-id'

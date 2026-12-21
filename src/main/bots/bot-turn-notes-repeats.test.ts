@@ -1,6 +1,6 @@
 // End-to-end checks for the two turn-note repeat fixes:
 // 1. Worker-report turns do not advance the unanswered-question 5-turn counter (person turns do).
-// 2. Idle-item notes persist across a simulated Orca restart in botContextKeys.
+// 2. Idle-item notes persist across a simulated Whale restart in botContextKeys.
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { afterEach, expect, it } from 'vitest'
@@ -24,7 +24,7 @@ import {
   type QueuedMessageTestRig
 } from '../native-chat/agent-session-wire/host/testing/structured-agent-session-queued-message-rig.test-fixture'
 import { eventually } from '../native-chat/agent-session-wire/host/testing/structured-agent-session-queued-message-rig-provider.test-fixture'
-import { writeStructuredAgentSessionOrcaNote } from '../native-chat/agent-session-wire/structured-agent-session-orca-note'
+import { writeStructuredAgentSessionWhaleNote } from '../native-chat/agent-session-wire/structured-agent-session-whale-note'
 import { subscribeTurnContextFeeds } from '../runtime/agent-session/installation/structured-agent-session-turn-context-feeds'
 import { OrchestrationDb } from '../runtime/orchestration/db/orchestration-db'
 import { readBotActiveWork } from './bot-active-work-read'
@@ -73,7 +73,7 @@ const workerReportMsg = (text: string): AgentJournalMessageItem => ({
     kind: 'agent',
     senders: [
       {
-        party: { address: 'worker-1', terminalHandle: null, orcaSessionId: null },
+        party: { address: 'worker-1', terminalHandle: null, whaleSessionId: null },
         name: 'Worker'
       }
     ],
@@ -202,7 +202,7 @@ async function setupWiredChat() {
       rig!.host,
       wiredTurnContext,
       (sessionId, clientMessageId, body) =>
-        writeStructuredAgentSessionOrcaNote(rig!.host, sessionId, clientMessageId, body),
+        writeStructuredAgentSessionWhaleNote(rig!.host, sessionId, clientMessageId, body),
       (sessionId, keys) =>
         void rig!.store.updateRecord(sessionId, { kind: 'bot-context-keys', keys }).catch(() => {})
     )
@@ -262,7 +262,7 @@ async function setupWiredChat() {
       .providerEvents()
       .appendItem(
         { provider: 'claude', sessionId: THREAD, uuid: `${turnId}-open` },
-        { kind: 'turn', turnId, state: 'running', userItemId: `orca:${sendId}` },
+        { kind: 'turn', turnId, state: 'running', userItemId: `whale:${sendId}` },
         { turnScope: AGENT_JOURNAL_THREAD_SCOPE }
       )
     rig!
@@ -279,7 +279,7 @@ async function setupWiredChat() {
         turnId,
         state: 'completed',
         outcome: 'success',
-        userItemId: `orca:${sendId}`
+        userItemId: `whale:${sendId}`
       },
       { turnScope: AGENT_JOURNAL_THREAD_SCOPE }
     )
@@ -288,13 +288,13 @@ async function setupWiredChat() {
     return dispatched ? sentText(dispatched.body) : ''
   }
 
-  const restartOrca = async () => {
+  const restartWhale = async () => {
     await rig!.crashRestartHostFromDisk()
     turnContext = makeTurnContext()
     wireFeeds()
   }
 
-  return { sendAndComplete, restartOrca, now: () => now }
+  return { sendAndComplete, restartWhale, now: () => now }
 }
 
 it('does not advance the unanswered-question counter on worker-report turns, and fires on the 5th person turn', async () => {
@@ -319,7 +319,7 @@ it('does not advance the unanswered-question counter on worker-report turns, and
   )
 })
 
-it('persists the idle-item note across a simulated Orca restart without repeating', async () => {
+it('persists the idle-item note across a simulated Whale restart without repeating', async () => {
   const chat = await setupWiredChat()
   items!.add(
     {
@@ -339,13 +339,13 @@ it('persists the idle-item note across a simulated Orca restart without repeatin
     await chat.sendAndComplete(workerReportMsg('Unrelated report'), { internal: true })
   ).not.toContain('Item 1 is In progress')
 
-  await chat.restartOrca()
+  await chat.restartWhale()
   expect(
     await chat.sendAndComplete(workerReportMsg('After restart report'), { internal: true })
   ).not.toContain('Item 1 is In progress')
 })
 
-it('preserves the unanswered-question person-turn count across an Orca restart and fires on the 5th person turn', async () => {
+it('preserves the unanswered-question person-turn count across an Whale restart and fires on the 5th person turn', async () => {
   const chat = await setupWiredChat()
   for (let i = 1; i <= 4; i += 1) {
     expect(await chat.sendAndComplete(personMsg(`Person ${i}`))).not.toContain(
@@ -353,7 +353,7 @@ it('preserves the unanswered-question person-turn count across an Orca restart a
     )
   }
 
-  await chat.restartOrca()
+  await chat.restartWhale()
 
   // Mail after restart must not count toward the 5-turn cadence.
   expect(

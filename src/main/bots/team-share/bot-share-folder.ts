@@ -7,9 +7,9 @@ import { isAbsolute, relative, resolve, sep } from 'node:path'
 import type { BotFolderRead } from '../../../shared/bots/bot-share-rpc-methods'
 import { folderWorkspaceKey } from '../../../shared/workspace/identity/workspace-scope'
 import type { BotShareCallerScope } from '../../runtime/rpc/callers/rpc-caller-scope'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 
-type FolderSources = Pick<OrcaRuntimeService, 'bots' | 'resolveRuntimeFileTarget'>
+type FolderSources = Pick<WhaleRuntimeService, 'bots' | 'resolveRuntimeFileTarget'>
 
 /** The read as it may run: the folder's real path, and the path in it with every symlink resolved. */
 export type ConfinedFolderRead = { realRoot: string; relativePath: string }

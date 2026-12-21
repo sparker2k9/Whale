@@ -33,7 +33,7 @@ function install(): void {
     const addon: unknown = requireNative(
       join(
         app.isPackaged ? process.resourcesPath : join(app.getAppPath(), 'out/native'),
-        'orca_history_swipe.node'
+        'whale_history_swipe.node'
       )
     )
     if (

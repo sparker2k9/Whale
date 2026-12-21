@@ -1,6 +1,6 @@
 import { lazyZodSchema } from '../../../shared/schema/lazy-zod-schema'
 // A shared bot's transport manifest: package identity and every file with its role and hashes. These
-// are the rules the Orca Cloud connector service checks bot envelopes by, kept the same here.
+// are the rules the Whale Cloud connector service checks bot envelopes by, kept the same here.
 import { createHash } from 'node:crypto'
 import * as z from 'zod'
 import { MAX_BOT_AVATAR_BYTES } from '../../../shared/bot-avatar'
@@ -18,7 +18,7 @@ import {
 } from '../../../shared/skills/packages/skill-package-manifest'
 import { sliceAtCodeUnitLimit } from '../../../shared/text/surrogate-safe-text-slice'
 
-export const BOT_TRANSPORT_MANIFEST_PATH = 'dev.orca.bot-sharing/manifest.json'
+export const BOT_TRANSPORT_MANIFEST_PATH = 'dev.whale.bot-sharing/manifest.json'
 
 const ID_PATTERN = /^[A-Za-z0-9_-]{1,128}$/
 const SHA256_PATTERN = /^[a-f0-9]{64}$/

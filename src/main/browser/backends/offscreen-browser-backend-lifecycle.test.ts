@@ -96,11 +96,11 @@ vi.mock('../guest-lifecycle/manager/registration/browser-guest-discard-protectio
 vi.mock('../sessions/partition-policies/browser-session-partition-policies', () => ({}))
 vi.mock('../sessions/profiles/browser-session-registry', () => ({
   browserSessionRegistry: {
-    getDefaultProfile: vi.fn(() => ({ id: 'default', partition: 'persist:orca-browser' })),
-    getDefaultNewTabProfile: vi.fn(() => ({ id: 'default', partition: 'persist:orca-browser' })),
+    getDefaultProfile: vi.fn(() => ({ id: 'default', partition: 'persist:whale-browser' })),
+    getDefaultNewTabProfile: vi.fn(() => ({ id: 'default', partition: 'persist:whale-browser' })),
     getProfile: vi.fn((id: string) => ({
       id,
-      partition: id === 'default' ? 'persist:orca-browser' : `persist:orca-browser-${id}`
+      partition: id === 'default' ? 'persist:whale-browser' : `persist:whale-browser-${id}`
     })),
     attachExtensions: vi.fn(),
     beginCookieClear: vi.fn(),
@@ -120,8 +120,8 @@ import { browserSessionRegistry } from '../sessions/profiles/browser-session-reg
 describe('OffscreenBrowserBackend lifecycle', () => {
   beforeEach(() => {
     const sessions = new BrowserSessionLazyInitializer(new BrowserSessionProfileMap())
-    sessions.markCreated('persist:orca-browser')
-    sessions.markCreated('persist:orca-browser-work')
+    sessions.markCreated('persist:whale-browser')
+    sessions.markCreated('persist:whale-browser-work')
     vi.mocked(browserSessionRegistry.beginCookieClear).mockImplementation(
       sessions.beginCookieClear.bind(sessions)
     )
@@ -271,7 +271,7 @@ describe('OffscreenBrowserBackend lifecycle', () => {
       browserManager as never
     )
     const tab = { browserPageId: 'held', url: 'https://example.com/' }
-    const release = browserSessionRegistry.beginCookieClear('persist:orca-browser')
+    const release = browserSessionRegistry.beginCookieClear('persist:whale-browser')
     const create = backend.createTab(tab)
     const cancelled = backend.createTab({ ...tab, browserPageId: 'cancelled' })
     const closed = expect(cancelled).rejects.toThrow('was closed')
@@ -285,7 +285,7 @@ describe('OffscreenBrowserBackend lifecycle', () => {
     const startup = Promise.withResolvers<void>()
     mocks.extensionsReady = startup.promise
     const switching = backend.setTabProfile('held', 'work')
-    const releaseSwitch = browserSessionRegistry.beginCookieClear('persist:orca-browser-work')
+    const releaseSwitch = browserSessionRegistry.beginCookieClear('persist:whale-browser-work')
     startup.resolve()
     await new Promise<void>((resolve) => setImmediate(resolve))
     expect(backend.getWebContentsId('held')).toBe(1)

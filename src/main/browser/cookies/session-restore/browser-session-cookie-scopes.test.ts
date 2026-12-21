@@ -335,7 +335,7 @@ describe('row validation and snapshot preservation (C5.2)', () => {
   let dir: string
 
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), 'orca-cookie-validation-'))
+    dir = mkdtempSync(join(tmpdir(), 'whale-cookie-validation-'))
     configureBrowserSessionCookieSnapshots(dir)
     setSecretStore({
       isEncryptionAvailable: () => true,
@@ -423,7 +423,7 @@ describe('row validation and snapshot preservation (C5.2)', () => {
 
     // Write a mixed-row v1 snapshot payload directly to simulate legacy/partial corruption.
     const mixedPayload = JSON.stringify({
-      format: 'orca-browser-session-cookies-v1',
+      format: 'whale-browser-session-cookies-v1',
       cookies: Buffer.from(
         JSON.stringify([
           sessionCookie(),

@@ -22,7 +22,7 @@ describe("Draw's capture after the picker turns off", () => {
     const result = await runElectronFixture(
       join(import.meta.dirname, 'testing/grab-capture-clean-electron-fixture.ts'),
       {
-        ORCA_BROWSER_GUEST_PRELOAD: join(preloadRoot, 'browser-guest-preload.cjs'),
+        WHALE_BROWSER_GUEST_PRELOAD: join(preloadRoot, 'browser-guest-preload.cjs'),
         HOME: join(preloadRoot, 'home'),
         XDG_CONFIG_HOME: join(preloadRoot, 'home', 'config')
       },

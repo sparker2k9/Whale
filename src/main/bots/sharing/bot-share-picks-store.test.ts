@@ -21,7 +21,7 @@ describe('BotSharePicksStore when the file is missing', () => {
   })
 
   it('creates the file on the first publish', async () => {
-    dir = mkdtempSync(join(tmpdir(), 'orca-share-picks-'))
+    dir = mkdtempSync(join(tmpdir(), 'whale-share-picks-'))
     const file = join(dir, 'bot-share-picks.json')
     await new BotSharePicksStore(file).set('bot-a', picks)
     expect(readBots(file)['bot-a']).toEqual(picks)
@@ -41,7 +41,7 @@ describe.skipIf(process.platform === 'win32' || process.getuid?.() === 0)(
     })
 
     function lockedStore(): BotSharePicksStore {
-      dir = mkdtempSync(join(tmpdir(), 'orca-share-picks-'))
+      dir = mkdtempSync(join(tmpdir(), 'whale-share-picks-'))
       file = join(dir, 'bot-share-picks.json')
       writeFileSync(file, JSON.stringify({ bots: { 'bot-a': picks } }))
       chmodSync(file, 0o000)

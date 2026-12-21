@@ -139,7 +139,7 @@ it('stamps a teammate’s chat attached at a location they name, so its workers 
     await r.call('mate-desk', method, attachAt(chat, r.workspace))
     expect(r.host.deps.store.getRecord(chat)?.location.workspaceId, method).toBe(r.workspace)
     expect(readBotConversationActsFor(r.runtime, chat)?.actsFor, method).toMatchObject([
-      { kind: 'person', source: 'orca', userId: TEAMMATE.accountId }
+      { kind: 'person', source: 'whale', userId: TEAMMATE.accountId }
     ])
     expect(r.host.isSessionTabVisible(chat), method).toBe(false)
     const worker = (await startWorker(r, sessionCreator(chat))).sessionId

@@ -8,7 +8,7 @@ import { join } from 'node:path'
 import nacl from 'tweetnacl'
 import { afterEach, expect, it, vi } from 'vitest'
 import { z } from 'zod'
-import { OrcaRuntimeRpcServer } from '../../runtime/rpc/server/runtime-rpc'
+import { WhaleRuntimeRpcServer } from '../../runtime/rpc/server/runtime-rpc'
 import type { AuthenticatedMobileSocket } from '../../runtime/rpc/mobile/mobile-socket-wiring'
 import { ELECTRON_REMOTE_RUNTIME_CLIENT_CAPABILITIES } from '../../../shared/remote-runtime/protocol/electron-remote-runtime-client-capabilities'
 import { remoteRuntimeClientCapabilities } from '../../../shared/remote-runtime/remote-runtime-client-capabilities'
@@ -68,7 +68,7 @@ async function otherViews(
 ) {
   // The rig's devices stand for Mate's and the owner's; the server only signs in Other's.
   const devices = r.runtime.botShareDevices
-  const server = new OrcaRuntimeRpcServer({
+  const server = new WhaleRuntimeRpcServer({
     runtime: r.runtime,
     userDataPath: mkdtempSync(join(tmpdir(), 'teammate-peer-view-'))
   })
@@ -303,13 +303,13 @@ it('refuses every call of a signed-in teammate while sharing is off, and serves 
   const r = await rig()
   const view = await otherViews(r)
   await view.ok('bots.list', {})
-  delete process.env.ORCA_TEST_TEAM_SHARING
+  delete process.env.WHALE_TEST_TEAM_SHARING
   expect(await view.call('bots.list', {})).toMatchObject({
     ok: false,
     error: { code: 'unauthorized' }
   })
   // Its device row was kept, so turning sharing back on needs no new pairing.
-  process.env.ORCA_TEST_TEAM_SHARING = '1'
+  process.env.WHALE_TEST_TEAM_SHARING = '1'
   await view.ok('bots.list', {})
 })
 

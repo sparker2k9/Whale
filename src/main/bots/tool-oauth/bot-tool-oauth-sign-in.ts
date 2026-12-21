@@ -63,7 +63,7 @@ export type BotToolSignInAttempt = {
   completeFromCallback(query: URLSearchParams): Promise<void>
 }
 
-/** What Orca registers as: a public native client (RFC 8252) for one exact redirect. */
+/** What Whale registers as: a public native client (RFC 8252) for one exact redirect. */
 function clientMetadata(redirectUri: string, metadata: AuthorizationServerMetadata) {
   const methods = metadata.token_endpoint_auth_methods_supported
   const method = methods?.includes('none')
@@ -72,7 +72,7 @@ function clientMetadata(redirectUri: string, metadata: AuthorizationServerMetada
       ? 'client_secret_post'
       : undefined
   return {
-    client_name: 'Orca',
+    client_name: 'Whale',
     redirect_uris: [redirectUri],
     grant_types: ['authorization_code', 'refresh_token'],
     response_types: ['code'],
@@ -90,10 +90,10 @@ function requestedScope(server: BotToolAuthServer): string | undefined {
 }
 
 /**
- * Registers Orca for `scope`. A server that answers a scoped registration with an OAuth error
+ * Registers Whale for `scope`. A server that answers a scoped registration with an OAuth error
  * (e.g. `invalid_client_metadata`) is registered without one, as before scopes were sent.
  */
-async function registerOrcaClient(
+async function registerWhaleClient(
   server: BotToolAuthServer,
   redirectUri: string,
   scope: string | undefined,
@@ -170,7 +170,7 @@ export async function beginBotToolSignIn(
       ? stored.client
       : undefined
   const { startAuthorization } = await import('@modelcontextprotocol/sdk/client/auth.js')
-  client ??= await registerOrcaClient(need, redirectUri, wanted, fetchFn)
+  client ??= await registerWhaleClient(need, redirectUri, wanted, fetchFn)
   const scope = authorizableScope(client, wanted)
   const state = randomBytes(32).toString('base64url')
   let started: Awaited<ReturnType<typeof StartAuthorizationFn>>

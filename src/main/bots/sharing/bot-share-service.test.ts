@@ -26,7 +26,7 @@ import { readBotShareable } from './bot-share-sources'
 let root: string
 
 beforeEach(async () => {
-  root = await mkdtemp(join(tmpdir(), 'orca-bot-share-service-test-'))
+  root = await mkdtemp(join(tmpdir(), 'whale-bot-share-service-test-'))
   useBotToolCredentialsRoot(join(root, 'credentials'))
 })
 
@@ -159,7 +159,7 @@ function reviewService(fetcher: typeof fetch, downloadRoot: string): BotShareSer
   const candidates = new BotShareCandidates(join(root, 'candidates'))
   return new BotShareService({
     client: new BotShareClient({
-      apiUrl: 'https://share.onorca.dev',
+      apiUrl: 'https://share.onwhale.dev',
       fetcher,
       auth: async () => {
         throw new Error('not signed in')
@@ -216,7 +216,7 @@ async function newerSchemaArchive(): Promise<{
       versionId: 'ver_future_1',
       name: 'bot-future',
       displayName: 'Future Bot',
-      description: 'Made by a newer Orca',
+      description: 'Made by a newer Whale',
       createdAt: '2026-12-01T00:00:00Z',
       files,
       botDigest
@@ -277,7 +277,7 @@ it('logs only step and sanitized status or code on review failure without URLs, 
       packageId: 'pkg_future_1',
       versionId: 'ver_future_1',
       name: 'bot-future',
-      description: 'Made by a newer Orca',
+      description: 'Made by a newer Whale',
       packageDigest: archive.botDigest,
       archiveSha256: archive.archiveSha256,
       compressedBytes: archive.compressedBytes,

@@ -11,10 +11,10 @@ import { journalCloseLabel } from '../bot-memory-journal'
 import { askedByLine } from '../bot-owner-writes'
 import { botTurnAskerLine, botTurnAudienceOf } from '../bot-turn-audience'
 import { makeTestBot } from '../bot.test-fixture'
-import { installOrcaServerSignIn } from '../../orca-profiles/orca-server-sign-in-slot'
+import { installWhaleServerSignIn } from '../../whale-profiles/whale-server-sign-in-slot'
 import { typedByOf } from '../../runtime/rpc/callers/rpc-caller-typed-by'
 import { ownerActor } from '../../runtime/rpc/methods/bots-items-owner-person'
-import { OrcaRuntimeRpcServer } from '../../runtime/rpc/server/runtime-rpc'
+import { WhaleRuntimeRpcServer } from '../../runtime/rpc/server/runtime-rpc'
 import { botShareAsker } from './bot-share-chats'
 import { hostOwnerName } from './bot-share-scoped-view'
 import { botShareListedBots, removeBotShare, type BotShareDevices } from './bot-share-access'
@@ -76,7 +76,7 @@ describe('teammate access from the share list', () => {
 
   it('names the owner to a teammate by display name, else email, else null when neither is set', () => {
     const setStatus = (status: Record<string, unknown>) =>
-      installOrcaServerSignIn(
+      installWhaleServerSignIn(
         // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the owner's name reads only status().
         {
           status: () => status,
@@ -98,7 +98,7 @@ describe('teammate access from the share list', () => {
       setStatus({ state: 'signed-out', email: 'host@example.com' })
       expect(hostOwnerName()).toBeNull()
     } finally {
-      installOrcaServerSignIn(null)
+      installWhaleServerSignIn(null)
     }
   })
 
@@ -277,10 +277,10 @@ describe('teammate access from the share list', () => {
 
     // 3. Mirrored Slack post author uses pairedDeviceTypist -> typedByOf -> postSlackMirrorMessage.
     const dir = mkdtempSync(join(tmpdir(), 'bot-share-slack-mirror-'))
-    const prevSwitch = process.env.ORCA_TEST_TEAM_SHARING
-    process.env.ORCA_TEST_TEAM_SHARING = '1'
+    const prevSwitch = process.env.WHALE_TEST_TEAM_SHARING
+    process.env.WHALE_TEST_TEAM_SHARING = '1'
     try {
-      const server = new OrcaRuntimeRpcServer({
+      const server = new WhaleRuntimeRpcServer({
         // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: pairedDeviceTypist reads only runtime.bots.list().
         runtime: {
           bots: { list: () => [shared] },
@@ -327,14 +327,14 @@ describe('teammate access from the share list', () => {
             blocks: [{ type: 'text', text: 'please check this' }],
             typedBy
           },
-          orcaName: 'Scout'
+          whaleName: 'Scout'
         }
       )
       expect(res.ok).toBe(true)
       expect(posted).toHaveLength(1)
       expect(posted[0]).toMatchObject({
         author: {
-          orcaName: 'Scout',
+          whaleName: 'Scout',
           typist: { kind: 'account', name: 'Teammate' }
         }
       })
@@ -353,9 +353,9 @@ describe('teammate access from the share list', () => {
       })
     } finally {
       if (prevSwitch === undefined) {
-        delete process.env.ORCA_TEST_TEAM_SHARING
+        delete process.env.WHALE_TEST_TEAM_SHARING
       } else {
-        process.env.ORCA_TEST_TEAM_SHARING = prevSwitch
+        process.env.WHALE_TEST_TEAM_SHARING = prevSwitch
       }
       rmSync(dir, { recursive: true, force: true })
     }

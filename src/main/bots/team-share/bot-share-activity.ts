@@ -3,7 +3,7 @@
 import type { Bot } from '../../../shared/bot-types'
 import type { BotActivityRead } from '../../../shared/bots/bot-activity-schema'
 import type { BotShareCallerScope } from '../../runtime/rpc/callers/rpc-caller-scope'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { readBotChats } from '../../runtime/rpc/methods/bots-chats'
 import {
   lineageLiveSession,
@@ -13,7 +13,7 @@ import { readBotActivity, runtimeBotActivityHost, type BotActivityHost } from '.
 import { botShareChatIsTheirs } from './bot-share-chats'
 
 export async function readBotShareActivity(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   scope: BotShareCallerScope,
   base: BotActivityHost = runtimeBotActivityHost(runtime)
 ): Promise<BotActivityRead> {

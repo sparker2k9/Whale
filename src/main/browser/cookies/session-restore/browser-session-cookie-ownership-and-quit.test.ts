@@ -171,7 +171,7 @@ async function launchProfiles(
 }
 
 beforeEach(() => {
-  directory = mkdtempSync(join(tmpdir(), 'orca-cookie-ownership-quit-'))
+  directory = mkdtempSync(join(tmpdir(), 'whale-cookie-ownership-quit-'))
   decryptFails = false
   Object.assign(io, {
     rmFailures: 0,
@@ -863,13 +863,13 @@ describe('held CDP read authorization, unread clear recovery, and retry bounds (
     const { releaseBrowserRoutePartitionStorage } =
       await import('../../routing/partitions/browser-route-partition-storage-lifecycle')
     const derived = deriveBrowserRoutePartition({
-      orcaProfileId: 'orca-profile-1',
+      whaleProfileId: 'whale-profile-1',
       browserProfileId: 'default',
       authorityConnectionIdentity: 'conn-1',
       executionHostIdentity: 'host-1'
     })
     const scope = deriveBrowserRoutePartitionStorageScope({
-      orcaProfileId: 'orca-profile-1',
+      whaleProfileId: 'whale-profile-1',
       environmentId: 'env-1'
     })
     const bindingStore = new BrowserRoutePartitionBindingStore({

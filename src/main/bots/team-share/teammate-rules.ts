@@ -148,7 +148,7 @@ export const HOST_WINDOW_CONDITIONS: Record<
 > = {
   // Without a client kind the create activates on the host unless it names the caller; running its
   // hooks activates it as `activate` does.
-  activatesOnlyForCaller: (params) =>
+  activatesOnlyFWhaleller: (params) =>
     (params.activate !== true && params.runHooks !== true) || params.navigation === 'caller',
   // Omitted navigation publishes the reveal for every screen, the host's included.
   callerNavigation: (params) => params.navigation === 'caller',

@@ -88,7 +88,7 @@ const { lz4CompressBlock } = await import('../../../daemon/sessions/checkpoint-l
 let root: string
 
 beforeEach(() => {
-  root = fs.mkdtempSync(join(tmpdir(), 'orca-firefox-import-test-'))
+  root = fs.mkdtempSync(join(tmpdir(), 'whale-firefox-import-test-'))
   sqliteHandles.open = 0
   cleanupOrder.length = 0
   removedPaths.length = 0

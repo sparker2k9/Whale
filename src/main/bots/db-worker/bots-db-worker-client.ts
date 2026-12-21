@@ -29,7 +29,7 @@ const MAX_QUEUED_CALLS = 500
 function spawnBotsDbWorker(): WorkerRequestTransport {
   return spawnWorkerThread(
     resolveWorkerThreadEntryPath(currentWorkerEntryLayout(__dirname), WORKER_ENTRY_FILENAME),
-    { name: 'orca-bots-db' }
+    { name: 'whale-bots-db' }
   )
 }
 
@@ -55,7 +55,7 @@ export class BotsDbWorkerClient {
   ) {
     this.readSlackIntentsEnabled = readSlackIntentsEnabled
     this.queue = new WorkerThreadRequestQueue({
-      name: 'orca-bots-db',
+      name: 'whale-bots-db',
       factory,
       idleTeardownMs: IDLE_TEARDOWN_MS,
       maxConsecutiveDeaths: 2,

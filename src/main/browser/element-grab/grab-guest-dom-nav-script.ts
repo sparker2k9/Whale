@@ -13,7 +13,7 @@ export const GRAB_GUEST_DOM_NAV_SCRIPT = `  var NAV_SKIP_TAGS = { HTML: 1, BODY:
     if (!el || !pickerFrameDom.isConnected(el) || el.nodeType !== 1) return false;
     var tag = el.tagName ? el.tagName.toUpperCase() : '';
     if (NAV_SKIP_TAGS[tag]) return false;
-    if (el.id === '__orca-grab-host' || (el.hasAttribute && el.hasAttribute('data-orca-browser-annotation-overlay'))) return false;
+    if (el.id === '__whale-grab-host' || (el.hasAttribute && el.hasAttribute('data-whale-browser-annotation-overlay'))) return false;
     return true;
   }
 
@@ -139,7 +139,7 @@ export const GRAB_GUEST_DOM_NAV_SCRIPT = `  var NAV_SKIP_TAGS = { HTML: 1, BODY:
       return;
     }
     if (key === 'Enter' && !e.altKey && currentEl && isSelectableNavEl(currentEl)) {
-      var keyboardPick = { type: 'click', clientX: lastPointer ? lastPointer.x : 0, clientY: lastPointer ? lastPointer.y : 0, shiftKey: e.shiftKey, metaKey: e.metaKey, ctrlKey: e.ctrlKey, __orcaKeyboardPick: true };
+      var keyboardPick = { type: 'click', clientX: lastPointer ? lastPointer.x : 0, clientY: lastPointer ? lastPointer.y : 0, shiftKey: e.shiftKey, metaKey: e.metaKey, ctrlKey: e.ctrlKey, __whaleKeyboardPick: true };
       if (grab.handlePickEvent(keyboardPick)) {
         e.preventDefault();
         e.stopImmediatePropagation();

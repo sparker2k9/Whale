@@ -65,7 +65,7 @@ beforeEach(async () => {
     stdinWrites: mocks.stdin,
     cdpWsProxyInstances: mocks.proxies
   })
-  directory = await mkdtemp(join(tmpdir(), 'orca-private-upload-'))
+  directory = await mkdtemp(join(tmpdir(), 'whale-private-upload-'))
   file = join(directory, 'upload.txt')
   await writeFile(file, 'synthetic upload')
 })

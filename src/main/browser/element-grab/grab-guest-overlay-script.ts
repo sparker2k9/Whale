@@ -5,7 +5,7 @@ import { GRAB_GUEST_LABEL_PLACEMENT_SCRIPT } from './grab-guest-overlay-helpers-
 import { GRAB_GUEST_SELECTION_TRACKING_SCRIPT } from './grab-guest-selection-tracking-script'
 
 export const GRAB_GUEST_OVERLAY_SCRIPT = `  var host = document.createElement('div');
-  host.id = '__orca-grab-host';
+  host.id = '__whale-grab-host';
   host.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:2147483647;pointer-events:all;cursor:crosshair;';
   document.documentElement.appendChild(host);
 
@@ -153,7 +153,7 @@ ${GRAB_GUEST_SELECTION_TRACKING_SCRIPT}
 
   // Never published on window: page code cannot swap the picker, its pick or its cleanup.
   var grab = {
-    // Orca's palette moved, resized or closed: re-place the label for the hovered element.
+    // Whale's palette moved, resized or closed: re-place the label for the hovered element.
     setLabelAvoidArea: function(area) {
       labelAvoidArea = area;
       if (currentEl && selectedEl === null) updateHighlight(currentEl);
@@ -176,7 +176,7 @@ ${GRAB_GUEST_SELECTION_TRACKING_SCRIPT}
       if (selectedEl !== null || !hasAdditivePick || e.type !== 'click' || !(e.shiftKey || e.metaKey || e.ctrlKey)) {
         return false;
       }
-      if (!e.__orcaKeyboardPick) lastPointer = { x: e.clientX, y: e.clientY };
+      if (!e.__whaleKeyboardPick) lastPointer = { x: e.clientX, y: e.clientY };
       settleHover();
       if (currentEl && isSelectableNavEl(currentEl) && pendingAdditivePicks.length < MAX_QUEUED_ADDITIVE_PICKS) {
         pendingAdditivePicks.push(currentEl);
@@ -242,13 +242,13 @@ ${GRAB_GUEST_SELECTION_TRACKING_SCRIPT}
       grab.onPick = function(e) {
         grab.onPick = null;
         grab.cancelAwait = null;
-        host.removeAttribute('data-orca-grab-awaiting');
-        if (!e.__orcaKeyboardPick) lastPointer = { x: e.clientX, y: e.clientY };
+        host.removeAttribute('data-whale-grab-awaiting');
+        if (!e.__whaleKeyboardPick) lastPointer = { x: e.clientX, y: e.clientY };
         settleHover();
         var el = currentEl;
         if (!el) {
           grab.cleanup();
-          resolve({ __orcaCancelled: true });
+          resolve({ __whaleCancelled: true });
           return;
         }
         var isContext = e.type === 'contextmenu';
@@ -258,12 +258,12 @@ ${GRAB_GUEST_SELECTION_TRACKING_SCRIPT}
       grab.cancelAwait = function(removeOverlay) {
         grab.onPick = null;
         grab.cancelAwait = null;
-        host.removeAttribute('data-orca-grab-awaiting');
+        host.removeAttribute('data-whale-grab-awaiting');
         if (removeOverlay !== false) grab.cleanup();
-        resolve({ __orcaCancelled: true, __orcaPreserveOverlay: removeOverlay === false });
+        resolve({ __whaleCancelled: true, __whalePreserveOverlay: removeOverlay === false });
       };
       // Observable readiness for automation; not an authority for anything.
-      host.setAttribute('data-orca-grab-awaiting', String(++awaitCount));
+      host.setAttribute('data-whale-grab-awaiting', String(++awaitCount));
     });
   }
 

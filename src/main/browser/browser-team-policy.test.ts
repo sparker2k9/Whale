@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
-  ORCA_CLOUD_TEAM_POLICY_FLAGS,
-  ORCA_CLOUD_TEAM_SETTINGS
-} from '../../shared/orca-profiles/orca-cloud-team-policy'
+  WHALE_CLOUD_TEAM_POLICY_FLAGS,
+  WHALE_CLOUD_TEAM_SETTINGS
+} from '../../shared/whale-profiles/whale-cloud-team-policy'
 import { assertAgentBrowserPassthroughStaysOnPage } from './agent-browser/protocol/agent-browser-passthrough-arguments'
 import {
   assertTeamAllowsBrowserRpc,
@@ -13,9 +13,9 @@ import {
 
 let activeFlags: Record<string, boolean> = {}
 
-vi.mock('../orca-profiles/cloud-auth/active-team-capabilities', () => ({
+vi.mock('../whale-profiles/cloud-auth/active-team-capabilities', () => ({
   isTeamFeatureBlocked: (flag: string) =>
-    activeFlags[ORCA_CLOUD_TEAM_SETTINGS] === true && activeFlags[flag] === false
+    activeFlags[WHALE_CLOUD_TEAM_SETTINGS] === true && activeFlags[flag] === false
 }))
 
 const AGENT_CALLER = { kind: 'local-cli' as const }
@@ -38,8 +38,8 @@ describe('browser team policy controls', () => {
 
   it('blocks cookie import RPC when browser.cookieImport is false', () => {
     activeFlags = {
-      [ORCA_CLOUD_TEAM_SETTINGS]: true,
-      [ORCA_CLOUD_TEAM_POLICY_FLAGS.browserCookieImport]: false
+      [WHALE_CLOUD_TEAM_SETTINGS]: true,
+      [WHALE_CLOUD_TEAM_POLICY_FLAGS.browserCookieImport]: false
     }
     expect(isTeamBrowserCookieImportBlocked()).toBe(true)
     for (const method of [
@@ -58,16 +58,16 @@ describe('browser team policy controls', () => {
 
   it('blocks password import flag when browser.passwordImport is false', () => {
     activeFlags = {
-      [ORCA_CLOUD_TEAM_SETTINGS]: true,
-      [ORCA_CLOUD_TEAM_POLICY_FLAGS.browserPasswordImport]: false
+      [WHALE_CLOUD_TEAM_SETTINGS]: true,
+      [WHALE_CLOUD_TEAM_POLICY_FLAGS.browserPasswordImport]: false
     }
     expect(isTeamBrowserPasswordImportBlocked()).toBe(true)
   })
 
   it('blocks agent cookie RPCs and passthrough cookies commands when browser.agentCookieAccess is false', () => {
     activeFlags = {
-      [ORCA_CLOUD_TEAM_SETTINGS]: true,
-      [ORCA_CLOUD_TEAM_POLICY_FLAGS.browserAgentCookieAccess]: false
+      [WHALE_CLOUD_TEAM_SETTINGS]: true,
+      [WHALE_CLOUD_TEAM_POLICY_FLAGS.browserAgentCookieAccess]: false
     }
     expect(isTeamBrowserAgentCookieAccessBlocked()).toBe(true)
 

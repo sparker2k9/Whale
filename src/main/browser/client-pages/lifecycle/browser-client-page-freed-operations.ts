@@ -3,7 +3,7 @@ import {
   type BrowserClientHostedPageInventory,
   type BrowserClientHostCommandEvent
 } from '../../../../shared/browser/client-hosting/browser-client-host-protocol'
-import { ORCA_BROWSER_BLANK_URL } from '../../../../shared/browser/browser-blank-page'
+import { WHALE_BROWSER_BLANK_URL } from '../../../../shared/browser/browser-blank-page'
 import { normalizeBrowserNavigationUrl } from '../../../../shared/browser/navigation/browser-url'
 import { getBrowserPageIdleDiscard } from '../../guest-lifecycle/browser-page-idle-discard'
 import { browserGuestShowsFormPost } from '../../guest-lifecycle/browser-guest-freeing'
@@ -267,7 +267,7 @@ export function startFreedPageReopen(input: {
 }): Promise<void> | undefined {
   const { page, freed } = input
   const targetUrl = freed.restoreUrl ?? freed.inventory.currentUrl
-  if (!targetUrl || targetUrl === ORCA_BROWSER_BLANK_URL || targetUrl === 'about:blank') {
+  if (!targetUrl || targetUrl === WHALE_BROWSER_BLANK_URL || targetUrl === 'about:blank') {
     return undefined
   }
   page.pendingRestoreUrl = targetUrl

@@ -99,7 +99,7 @@ export abstract class AgentBrowserBridgeUtilityCommands extends AgentBrowserBrid
     throw new BrowserError(
       'browser_no_dialog',
       passkeyRequest
-        ? `No JavaScript dialog is open on this page. ${formatBrowserPasskeyRequest(passkeyRequest.origin, `orca dialog dismiss --page ${target.browserPageId}`)}`
+        ? `No JavaScript dialog is open on this page. ${formatBrowserPasskeyRequest(passkeyRequest.origin, `whale dialog dismiss --page ${target.browserPageId}`)}`
         : 'No JavaScript dialog is open on this page'
     )
   }
@@ -158,7 +158,7 @@ export abstract class AgentBrowserBridgeUtilityCommands extends AgentBrowserBrid
     })
   }
 
-  // Orca's will-download handler picks every save path, so agent-browser's own download
+  // Whale's will-download handler picks every save path, so agent-browser's own download
   // (CDP download behavior + rename) never sees the file; claim the download here instead.
   async download(
     selector: string,

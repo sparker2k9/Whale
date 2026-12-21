@@ -12,7 +12,7 @@ import {
   type QueuedMessageTestRig
 } from '../native-chat/agent-session-wire/host/testing/structured-agent-session-queued-message-rig.test-fixture'
 import { eventually } from '../native-chat/agent-session-wire/host/testing/structured-agent-session-queued-message-rig-provider.test-fixture'
-import { writeStructuredAgentSessionOrcaNote } from '../native-chat/agent-session-wire/structured-agent-session-orca-note'
+import { writeStructuredAgentSessionWhaleNote } from '../native-chat/agent-session-wire/structured-agent-session-whale-note'
 import { readTurnEndedItems } from '../native-chat/agent-session-wire/structured-agent-session-turn-context'
 import { localBotHomeFilesystem } from './bot-home'
 import { createBotTurnContext } from './bot-turn-context'
@@ -79,7 +79,7 @@ it.each([
             return readTurnEndedItems(await rig!.host.journalReads(sessionId), turnId, since)
           },
           (clientMessageId, body) =>
-            writeStructuredAgentSessionOrcaNote(rig!.host, sessionId, clientMessageId, body),
+            writeStructuredAgentSessionWhaleNote(rig!.host, sessionId, clientMessageId, body),
           { outcome }
         )
       }

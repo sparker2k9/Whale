@@ -26,7 +26,7 @@ import {
 import { runBrowserExtensionToolbarAction } from '../actions/browser-extension-toolbar'
 import { noteBrowserExtensionUserGesture } from '../permissions/browser-extension-user-gesture'
 
-function isOrcaShortcut(input: Electron.Input): boolean {
+function isWhaleShortcut(input: Electron.Input): boolean {
   const overrides = browserManager.getKeybindingOverrides()
   const floatingActive = browserManager.getFloatingWorkspaceShortcutsActive()
   return KEYBINDING_DEFINITIONS.some(
@@ -50,7 +50,7 @@ function findCommand(
   return null
 }
 
-/** Shortcut keys typed into a tab or popout in an extension session; Orca's shortcuts win. */
+/** Shortcut keys typed into a tab or popout in an extension session; Whale's shortcuts win. */
 export function observeBrowserExtensionCommands(contents: Electron.WebContents): void {
   contents.on('before-input-event', (event, input) => {
     if (
@@ -64,7 +64,7 @@ export function observeBrowserExtensionCommands(contents: Electron.WebContents):
     const session = contents.session
     const browserProfileId = getBrowserExtensionProfileIdForSession(session)
     const match = browserProfileId ? findCommand(session, input) : null
-    if (!browserProfileId || !match || isOrcaShortcut(input)) {
+    if (!browserProfileId || !match || isWhaleShortcut(input)) {
       return
     }
     event.preventDefault()

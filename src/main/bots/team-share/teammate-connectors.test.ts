@@ -7,7 +7,7 @@ import type { BotOwnTool, BotTools, BotToolProblem } from '../../../shared/bot-t
 import type { ComposioConnection } from '../../../shared/composio/composio-apps'
 import { botConnectorEntries } from '../../../shared/bots/bot-connector-entries'
 import { BOTS_SHARE_WORKSPACES_CAPABILITY } from '../../../shared/bot-runtime-capabilities'
-import { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import type { RpcCallerScope } from '../../runtime/rpc/callers/rpc-caller-scope'
 import { RpcDispatcher } from '../../runtime/rpc/dispatcher'
 import { ALL_RPC_METHODS } from '../../runtime/rpc/methods/rpc-method-registry'
@@ -97,7 +97,7 @@ const TEAMMATE = botShareCallerScopeOf(device, [BOTS_SHARE_WORKSPACES_CAPABILITY
 const CHATS_ONLY = botShareCallerScopeOf(device, [])
 const OWNER: RpcCallerScope = { kind: 'owner' }
 
-let runtime: OrcaRuntimeService
+let runtime: WhaleRuntimeService
 let dispatcher: RpcDispatcher
 
 /** A partial fake: only the fields the code under test reads. */
@@ -107,7 +107,7 @@ function fake<T>(value: unknown): T {
 }
 
 beforeEach(() => {
-  runtime = new OrcaRuntimeService(fake({ getBots: () => [AGENT], getSettings: () => ({}) }))
+  runtime = new WhaleRuntimeService(fake({ getBots: () => [AGENT], getSettings: () => ({}) }))
   vi.spyOn(runtime.bots, 'list').mockReturnValue([AGENT])
   const composio = composioBotsOf(runtime)
   vi.spyOn(composio, 'connections').mockResolvedValue({

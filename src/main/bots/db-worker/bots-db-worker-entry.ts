@@ -17,7 +17,7 @@ import type {
 } from './bots-db-worker-protocol'
 import { installWorkerSendLedger } from '../../worker-threads/worker-send-ledger'
 
-installWorkerSendLedger('orca-bots-db')
+installWorkerSendLedger('whale-bots-db')
 
 const IDLE_SHRINK_MS = 30_000
 export const BOT_WORK_PRUNE_DRAIN_COOLDOWN_MS = 60_000

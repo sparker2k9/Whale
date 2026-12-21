@@ -9,7 +9,7 @@ import type { DispatchCreator } from '../../runtime/orchestration/db/dispatch-de
 import type { BotConversationActsForSources } from '../bot-conversation-acts-for'
 import { chatPersonOf, runStarter } from './chat-tab-person'
 
-/** The owner (`owner`), one teammate by account (`botHomeKey`: `account:<id>`), or a starter Orca
+/** The owner (`owner`), one teammate by account (`botHomeKey`: `account:<id>`), or a starter Whale
  *  cannot name (`no-one`): a worker chat with no Dispatch. A teammate of no agent here (their share
  *  gone) is no one in every Home. */
 export type DispatchStarter = string
@@ -48,12 +48,12 @@ export function dispatchStarterOf(
     const run = sources
       .getOrchestrationDb()
       .getLatestDispatchForTerminal(creator.handle, creator.paneKey)
-    if (run && !creator.orcaSessionId) {
+    if (run && !creator.whaleSessionId) {
       return runStarter(run)
     }
   }
-  return creator.orcaSessionId
-    ? chatPersonOf(sources, bots, creator.orcaSessionId).starter
+  return creator.whaleSessionId
+    ? chatPersonOf(sources, bots, creator.whaleSessionId).starter
     : 'owner'
 }
 

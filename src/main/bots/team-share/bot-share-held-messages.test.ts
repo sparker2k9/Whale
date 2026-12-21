@@ -52,7 +52,7 @@ let journal: Set<string>
 let chats: number
 
 beforeEach(async () => {
-  dir = mkdtempSync(join(tmpdir(), 'orca-held-'))
+  dir = mkdtempSync(join(tmpdir(), 'whale-held-'))
   db = new OrchestrationDb(join(dir, 'orchestration.db'))
   // As the server makes it: rows stand on the bot's share list.
   store = new BotShareDeviceStore(dir, (grant) =>
@@ -135,7 +135,7 @@ async function delivery(
     kind: 'share_send' as const,
     deliveryId: `d-${held.clientMessageId}`,
     expiresAt: 10,
-    conversation: { source: 'orca' as const, externalId: held.shareId },
+    conversation: { source: 'whale' as const, externalId: held.shareId },
     shareId: held.shareId,
     botId: held.botId,
     accountId: fields.accountId ?? 'acct-alice',

@@ -1,4 +1,4 @@
-// The accepts made on this computer, each owed one share-list read that waits on Orca Cloud for the
+// The accepts made on this computer, each owed one share-list read that waits on Whale Cloud for the
 // host's offer to this device, plus per-session retry backoff while an accept stays unanswered.
 import type { SharedBotHostEntry } from './shared-bot-host-store'
 import type { SharedBotOfferWait } from './shared-bots-cloud'

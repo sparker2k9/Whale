@@ -175,7 +175,7 @@ describe('paired-server durable workspace botOwner forwarding', () => {
       await resolveRemoteOwnedWorktreeLinkage(
         mockRuntime,
         'new-child',
-        'orca_session_id:sess-nova',
+        'whale_session_id:sess-nova',
         undefined
       )
     ).toEqual({ crossStoreParent, botOwner: stamp })
@@ -188,7 +188,7 @@ describe('paired-server durable workspace botOwner forwarding', () => {
       await resolveRemoteOwnedWorktreeLinkage(
         mockRuntime,
         'new-top-level',
-        'orca_session_id:sess-nova',
+        'whale_session_id:sess-nova',
         undefined
       )
     ).toEqual({ botOwner: stamp })
@@ -205,7 +205,7 @@ describe('paired-server durable workspace botOwner forwarding', () => {
         }),
         stub({ runtime: {}, orchestrationCaller: undefined })
       )
-    ).rejects.toThrow(/Only the paired Orca/)
+    ).rejects.toThrow(/Only the paired Whale/)
 
     expect(
       await resolveWorkerWorktreeCreationTarget({
@@ -401,7 +401,7 @@ describe('paired-server durable workspace botOwner forwarding', () => {
         getRuntimeId: () => 'rt-alpha'
       }),
       worktree: 'new-top-level',
-      from: 'orca_session_id:sess-nova',
+      from: 'whale_session_id:sess-nova',
       callerSession: undefined,
       serverCapabilities: ['worktree.lineage.crossMachine'],
       serverName: 'box-b'

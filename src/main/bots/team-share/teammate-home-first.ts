@@ -2,7 +2,7 @@
 // reads or writes a tab list, their Home Chat is opened into it, selected, as `bots.chat.open` makes it.
 import { botHomeOpenable } from '../../../shared/bots/bot-home-of'
 import { folderWorkspaceKey } from '../../../shared/workspace/identity/workspace-scope'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { tabListOfPty } from '../../runtime/session-tabs/person/person-workspace-target'
 import { runtimeBotChats } from '../bot-chat-session'
 import { showBotSessionTab } from '../bot-session-tab-show'
@@ -10,14 +10,14 @@ import { teammateTabListKey, type TabTeammate } from './teammate-rules'
 
 // One in-flight open per list and share; dropped only once it settles, so retries join it instead of
 // starting a second concurrent open.
-const opening = new WeakMap<OrcaRuntimeService, Map<string, Promise<void>>>()
+const opening = new WeakMap<WhaleRuntimeService, Map<string, Promise<void>>>()
 const inFlight = new Set<Promise<void>>()
 
 /** How long a tab call waits for the open; past it the call answers unpublished while the open continues. */
 export const TEAMMATE_HOME_FIRST_WAIT_MS = 3000
 
 /** Resolves once every in-flight first-Home open (on `runtime`, or globally when omitted) has settled. */
-export async function teammateHomeFirstSettled(runtime?: OrcaRuntimeService): Promise<void> {
+export async function teammateHomeFirstSettled(runtime?: WhaleRuntimeService): Promise<void> {
   while (true) {
     const pending = runtime ? [...(opening.get(runtime)?.values() ?? [])] : [...inFlight]
     if (pending.length === 0) {
@@ -30,7 +30,7 @@ export async function teammateHomeFirstSettled(runtime?: OrcaRuntimeService): Pr
 /** Resolves once the teammate's own list has held a tab, opening their Home into it if it never has.
  *  Never rejects: a Home that fails or is slow to open leaves the list unpublished for this call. */
 export function teammateHomeFirst(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   teammate: TabTeammate
 ): Promise<void> {
   const agent = runtime.bots.list().find((entry) => entry.id === teammate.botId)

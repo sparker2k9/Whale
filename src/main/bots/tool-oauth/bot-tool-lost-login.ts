@@ -1,6 +1,6 @@
 // A tool whose tools file names a saved login this computer can't use: nothing is stored under its
 // id (a deleted or older-layout file, a moved home folder) or what is stored doesn't open here (a
-// reset keychain). What its server offers decides how the owner replaces it: Orca's sign-in, or its
+// reset keychain). What its server offers decides how the owner replaces it: Whale's sign-in, or its
 // key entered again.
 import type { BotToolProblem, BotToolServer } from '../../../shared/bot-tools'
 import { BoundedMap } from '../../../shared/collections/bounded-map'
@@ -19,12 +19,12 @@ import { isSecureOAuthEndpoint } from './secure-oauth-fetch'
 
 export type BotToolLostLogin = 'missing' | 'unreadable'
 
-/** How a lost login is replaced: Orca's sign-in, or the key again; null while the server can't say. */
+/** How a lost login is replaced: Whale's sign-in, or the key again; null while the server can't say. */
 export type BotToolLostLoginFix = 'sign-in' | 'key' | null
 
-/** What the relay tells an agent, and `orca bot tools` its owner, about a lost login. */
+/** What the relay tells an agent, and `whale bot tools` its owner, about a lost login. */
 export const BOT_TOOL_LOST_LOGIN =
-  'Orca can’t find this tool’s saved sign-in or key on this computer. Sign in again, or enter its key again, in Orca.'
+  'Whale can’t find this tool’s saved sign-in or key on this computer. Sign in again, or enter its key again, in Whale.'
 
 export function lostBotToolLogin(
   reader: BotToolCredentialsReader,
@@ -191,7 +191,7 @@ export function lostBotToolLoginProblems(
 }
 
 /**
- * Starts a lost login over as a signed-out Orca sign-in, when its server offers one; throws
+ * Starts a lost login over as a signed-out Whale sign-in, when its server offers one; throws
  * `BotToolSignInError` when it doesn't. Answers whether it did: not when the entry came back or
  * changed since it was read.
  */

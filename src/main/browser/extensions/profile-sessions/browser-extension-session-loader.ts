@@ -80,7 +80,7 @@ const profileIdByPartition = new Map<string, string>()
 const unloadingByProfileId = new Map<string, Promise<void>>()
 const reattachRequestedProfileIds = new Set<string>()
 const PRELOAD_FILE_NAME = 'browser-extension-preload.js'
-const PRELOAD_ID = 'orca-browser-extension-frame'
+const PRELOAD_ID = 'whale-browser-extension-frame'
 
 /** Session setup hook for a profile (local, or an SSH or This-device page's): wire the host, register the preload, load what's enabled. */
 export function attachBrowserExtensionsToProfileSession(
@@ -171,7 +171,7 @@ export function attachBrowserExtensionsToProfileSession(
   return sess
 }
 
-/** Unloads a profile session's extensions and Orca's wiring; its saved extension data stays. */
+/** Unloads a profile session's extensions and Whale's wiring; its saved extension data stays. */
 async function unloadProfileSession(state: ProfileSessionState): Promise<void> {
   forgetBrowserExtensionLoadFailures({ profileId: state.profile.id })
   await Promise.all([state.loading.catch(() => {}), state.loads.close()])
@@ -315,7 +315,7 @@ export async function loadBrowserExtensionIntoProfile(
 }
 
 /**
- * Developer "Load unpacked": loads Orca's copy of the folder, whose key gives it `extensionId`.
+ * Developer "Load unpacked": loads Whale's copy of the folder, whose key gives it `extensionId`.
  * `refresh` copies the folder again, so pass it only when no profile can be running the copy.
  */
 export async function loadBrowserExtensionFolderIntoProfile(

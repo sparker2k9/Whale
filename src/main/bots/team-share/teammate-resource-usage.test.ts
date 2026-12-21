@@ -158,7 +158,7 @@ it('groups a teammateâ€™s terminal and chat under their name, leaving the ownerâ
   expect(ptyIdOfKillTarget(handle)).toBe(mates.ptyId)
   expect(() => ptyIdOfKillTarget('teammate-terminal:0')).toThrow()
 
-  // `orca diagnostics memory` reads the paired reply: the teammate's usage is in it and its total.
+  // `whale diagnostics memory` reads the paired reply: the teammate's usage is in it and its total.
   const reply = toPairedMemoryReply(after)
   const replyBefore = toPairedMemoryReply(before)
   expect(reply.teammates).toEqual(after.teammates)
@@ -277,14 +277,14 @@ it('counts surviving teammate terminals after a host restart without changing th
     survivingMatePtyId
   )
 
-  // Diagnostics (`orca diagnostics memory`) also includes the surviving teammate terminal.
+  // Diagnostics (`whale diagnostics memory`) also includes the surviving teammate terminal.
   const replyAfter = toPairedMemoryReply(afterSnapshot)
   const replyBefore = toPairedMemoryReply(beforeSnapshot)
   expect(replyAfter.teammates).toEqual(afterSnapshot.teammates)
   expect(replyAfter.totalMemory - replyBefore.totalMemory).toBe(300 * MB)
 
   // Switching team sharing off omits teammate rows from snapshots while keeping totals intact.
-  delete process.env.ORCA_TEST_TEAM_SHARING
+  delete process.env.WHALE_TEST_TEAM_SHARING
   const offSnapshot = await collectMemorySnapshot(r.profile)
   expect(offSnapshot.teammates).toBeUndefined()
   expect(toPairedMemoryReply(offSnapshot).teammates).toBeUndefined()

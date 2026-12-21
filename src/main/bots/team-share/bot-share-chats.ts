@@ -30,7 +30,7 @@ import type {
   RpcCallerScope
 } from '../../runtime/rpc/callers/rpc-caller-scope'
 import type { RpcContext } from '../../runtime/rpc/core'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { botOfSession } from '../bot-session-tabs'
 import { actingShareScopeOf } from './teammate-view-caller'
 import {
@@ -72,7 +72,7 @@ export function botShareAsker(
 function botShareAccountAsker(bot: Pick<Bot, 'shares'>, accountId: string): BotRequestPerson {
   return {
     kind: 'person',
-    source: 'orca',
+    source: 'whale',
     userId: accountId,
     name: botShareGivenName(bot, accountId),
     workspaceId: null,
@@ -87,7 +87,7 @@ function botShareAccountAsker(bot: Pick<Bot, 'shares'>, accountId: string): BotR
  *  Written only for a chat that does not exist yet: attaching to one that does (an old owner chat
  *  with no record included) never names whose it is. */
 export function stampHomeChatActsFor(
-  runtime: Pick<OrcaRuntimeService, 'bots' | 'getOrchestrationDb'>,
+  runtime: Pick<WhaleRuntimeService, 'bots' | 'getOrchestrationDb'>,
   workspaceId: string,
   sessionId: string,
   person: TabPerson,
@@ -141,9 +141,9 @@ export function chatAuthorOf(scope: RpcCallerScope | undefined): ChatAuthor | un
 
 /** A worker chat's stamp, written as it is created (`stampHomeChatActsFor`), from its Run's starter
  *  (`starter_person`), never its tab: outside a Home a teammate's worker takes the host's one list
- *  and is still theirs. A starter Orca cannot name records nothing, so it never reads as the owner. */
+ *  and is still theirs. A starter Whale cannot name records nothing, so it never reads as the owner. */
 export function stampWorkerChatActsFor(
-  runtime: Pick<OrcaRuntimeService, 'bots' | 'getOrchestrationDb'>,
+  runtime: Pick<WhaleRuntimeService, 'bots' | 'getOrchestrationDb'>,
   workspaceId: string,
   sessionId: string,
   starter: string
@@ -169,7 +169,7 @@ export function stampWorkerChatActsFor(
   }
 }
 
-/** By chat id (its /clear root): the teammate's own when Orca's record says it acts for them alone.
+/** By chat id (its /clear root): the teammate's own when Whale's record says it acts for them alone.
  *  Whose, not access: it lists their own chats first, never hides another's. */
 export function botShareChatIsTheirs(
   sources: BotConversationActsForSources,
@@ -182,7 +182,7 @@ export function botShareChatIsTheirs(
 
 /** Whether a teammate reaches a session: any chat of the shared agent, whoever it is for (rule 1). */
 export function botShareReachesSession(
-  sources: Pick<OrcaRuntimeService, 'bots'>,
+  sources: Pick<WhaleRuntimeService, 'bots'>,
   scope: BotShareCallerScope,
   sessionId: string
 ): boolean {
@@ -190,7 +190,7 @@ export function botShareReachesSession(
 }
 
 /** Whose empty chat New chat may open again: one that acts for its opener alone, since reopening
- *  it keeps acting for whom it was made. For the owner (and a view of his list), his own or one Orca
+ *  it keeps acting for whom it was made. For the owner (and a view of his list), his own or one Whale
  *  never recorded (chats from before records were kept); for a teammate, theirs alone. Never one
  *  started in someone else's list. */
 export function emptyChatReusableBy(

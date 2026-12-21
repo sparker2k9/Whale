@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { ORCA_BROWSER_BLANK_URL } from '../../../../shared/browser/browser-blank-page'
+import { WHALE_BROWSER_BLANK_URL } from '../../../../shared/browser/browser-blank-page'
 import { BrowserClientPageRendererRequest } from '../../../../shared/browser/client-hosting/browser-client-page-renderer-protocol'
 import { BrowserClientPageCommandExecutor } from '../execution/browser-client-page-command-executor'
 import {
@@ -69,7 +69,7 @@ describe('BrowserClientPageMemorySaver cross-window relocation', () => {
         preparePage: vi.fn(async ({ rendererWebContentsId: r, identity }) => {
           events.push(`p:${r}`)
           const h = (identity.browserProfileId === 'profile-b' ? 'b' : 'a').repeat(64)
-          return { partition: `persist:orca-browser-v1-${h}`, release: vi.fn() }
+          return { partition: `persist:whale-browser-v1-${h}`, release: vi.fn() }
         })
       }
     })
@@ -102,7 +102,7 @@ describe('BrowserClientPageMemorySaver cross-window relocation', () => {
       expect(await executor.handle(baseCmd, signal)).toEqual({ status: 'completed' })
       expect(await wake('page-a', 999)).toBe(false)
       expect(await wake('server-streamed-page', 22)).toBe(false)
-      liveUrl = ORCA_BROWSER_BLANK_URL
+      liveUrl = WHALE_BROWSER_BLANK_URL
       expect(await wake('page-a', 22, 7)).toBe(true)
       expect(events.join(',')).toBe('p:11,m:11:g7,r:11:g7,p:22,m:22:g7')
       expect(nav).not.toHaveBeenCalled()
@@ -126,7 +126,7 @@ describe('BrowserClientPageMemorySaver cross-window relocation', () => {
       onRetire = () => ((onRetire = undefined), meta(8, 12))
       expect(await wake('page-a', 11, 8)).toBe(true)
       expect(lastRev).toBe(12)
-      liveUrl = ORCA_BROWSER_BLANK_URL
+      liveUrl = WHALE_BROWSER_BLANK_URL
       expect(await wake('page-a', 22, 8)).toBe(true)
       holdNav?.()
       expect(nav).toHaveBeenLastCalledWith(expect.anything(), longUrl)

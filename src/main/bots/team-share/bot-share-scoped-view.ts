@@ -2,7 +2,7 @@
 // of the shared bot that show less to them: the one place that decides it, so no handler hides details
 // its own way.
 import { botAccountDisplayName, type BotHomeOf } from '../../../shared/bots/bot-home-of'
-import { getOrcaServerSignIn } from '../../orca-profiles/orca-server-sign-in-slot'
+import { getWhaleServerSignIn } from '../../whale-profiles/whale-server-sign-in-slot'
 import type { Bot } from '../../../shared/bot-types'
 import { botRosterFields, type BotRosterEntry } from '../../../shared/bot-roster'
 import type { BotShareScopedMethod } from '../../../shared/bots/bot-share-rpc-methods'
@@ -52,7 +52,7 @@ export type BotShareScopedView = EveryScopedMethod<{
     sessionId: string,
     inScope?: (sessionId: string) => boolean
   ) => boolean
-  /** The protocol and capabilities a teammate's Orca checks; nothing of the owner's computer. */
+  /** The protocol and capabilities a teammate's Whale checks; nothing of the owner's computer. */
   'status.get': (status: RuntimeStatus) => RuntimeStatus
   /** The host account's Linear and GitHub links, without install links or other agents' ids. */
   'bots.linear.state': (state: ConnectorLinearState) => ConnectorLinearState
@@ -73,10 +73,10 @@ export type BotShareScopedView = EveryScopedMethod<{
   'bots.composio.connections': (connections: ComposioConnections) => ComposioConnections
 }>
 
-/** The owner as this host's Orca sign-in names them to a teammate: display name, else email;
+/** The owner as this host's Whale sign-in names them to a teammate: display name, else email;
  *  null when signed out or neither is set. */
 export function hostOwnerName(): string | null {
-  const account = getOrcaServerSignIn()?.status()
+  const account = getWhaleServerSignIn()?.status()
   return account?.state === 'signed-in' ? botAccountDisplayName(account) : null
 }
 

@@ -1,6 +1,6 @@
 import { hkdfSync, pbkdf2Sync } from 'node:crypto'
 import { join } from 'node:path'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { diag } from '../browser-cookie-import-diagnostics'
 import {
   CHROMIUM_BROWSERS,

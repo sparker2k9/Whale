@@ -45,7 +45,7 @@ export function markBrowserSessionGuestPartitionPoisoned(s: Session): void {
     // Frame-only: a service-worker preload crashes the renderer during GC (electron#52310).
     if (typeof s.registerPreloadScript === 'function') {
       const filePath = join(resolveMainBundleDir(__dirname), PRELOAD_FILE)
-      s.registerPreloadScript({ id: 'orca-browser-shared-worker-guard', type: 'frame', filePath })
+      s.registerPreloadScript({ id: 'whale-browser-shared-worker-guard', type: 'frame', filePath })
     }
     webContents?.getAllWebContents?.().forEach((c) => guardIf(c, s))
   }

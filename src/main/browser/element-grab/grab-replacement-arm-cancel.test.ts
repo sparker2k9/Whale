@@ -8,7 +8,7 @@ import { executeGrabScript, grabDocumentScope, retireGrabOverlay } from './grab-
 afterEach(() => {
   vi.useRealTimers()
   document.body.replaceChildren()
-  for (const host of document.querySelectorAll('#__orca-grab-host')) {
+  for (const host of document.querySelectorAll('#__whale-grab-host')) {
     host.remove()
   }
 })
@@ -34,7 +34,7 @@ function pickerPage(): {
           await held
         }
         const host = document.createElement('div')
-        host.id = '__orca-grab-host'
+        host.id = '__whale-grab-host'
         document.documentElement.appendChild(host)
         hosts.set(code, host)
         if (code === 'failing-replacement') {

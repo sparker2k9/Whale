@@ -1,4 +1,4 @@
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { mkdir, mkdtemp, readFile, rm } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { join } from 'node:path'
@@ -23,7 +23,7 @@ export async function runElectronFixture(
   // Inside the repo, so a package the bundle leaves external resolves from its node_modules.
   const cache = join(import.meta.dirname, '../../../../node_modules/.cache')
   await mkdir(cache, { recursive: true })
-  const root = await mkdtemp(join(cache, 'orca-electron-fixture-'))
+  const root = await mkdtemp(join(cache, 'whale-electron-fixture-'))
   try {
     await build({
       configFile: false,
@@ -94,7 +94,7 @@ export async function runElectronFixture(
       env: {
         ...baseEnvironment,
         ...env,
-        ORCA_BACKGROUND_LAUNCH: '1',
+        WHALE_BACKGROUND_LAUNCH: '1',
         [ELECTRON_FIXTURE_PRIVATE_DISPLAY_ENV]: '1',
         [ELECTRON_FIXTURE_RESULT_ENV]: resultPath
       },

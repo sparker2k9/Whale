@@ -105,7 +105,7 @@ const ROUTE_PROFILE: BrowserSessionProfile = {
   id: 'route-abc123',
   scope: 'default',
   label: 'Default',
-  partition: 'persist:orca-browser-v1-abc123',
+  partition: 'persist:whale-browser-v1-abc123',
   source: null
 }
 
@@ -113,7 +113,7 @@ const LOCAL_PROFILE: BrowserSessionProfile = {
   id: 'default',
   scope: 'default',
   label: 'Default',
-  partition: 'persist:orca-browser-default',
+  partition: 'persist:whale-browser-default',
   source: null
 }
 

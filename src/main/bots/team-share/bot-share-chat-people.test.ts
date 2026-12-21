@@ -1,4 +1,4 @@
-// Whose chat the owner's list says each one is, from Orca's acts-for record alone: a teammate's own
+// Whose chat the owner's list says each one is, from Whale's acts-for record alone: a teammate's own
 // chat names them, the owner's and an unrecorded (older) chat name no one, and nothing is stored.
 import { describe, expect, it } from 'vitest'
 import type { Bot } from '../../../shared/bot-types'
@@ -28,17 +28,17 @@ const SHARES: NonNullable<Bot['shares']> = [
   { kind: 'account', shareId: 's2', accountId: 'acc-bo', email: 'bo@x.dev', addedAt: 1 },
   { kind: 'invite', shareId: 's3', email: 'eli@x.dev', addedAt: 1 }
 ]
-const orcaPerson = (userId: string): BotRequestAsker => ({
+const whalePerson = (userId: string): BotRequestAsker => ({
   kind: 'person',
-  source: 'orca',
+  source: 'whale',
   userId,
   workspaceId: null,
   role: 'member'
 })
 const RECORDS: Record<string, BotRequestAsker[]> = {
   own: [{ kind: 'owner' }],
-  alice: [orcaPerson('acc-alice')],
-  // Bo asked in Slack, through the Slack login linked to their Orca account.
+  alice: [whalePerson('acc-alice')],
+  // Bo asked in Slack, through the Slack login linked to their Whale account.
   boSlack: [
     {
       kind: 'person',
@@ -49,8 +49,8 @@ const RECORDS: Record<string, BotRequestAsker[]> = {
       viaAccount: 'acc-bo'
     }
   ],
-  both: [orcaPerson('acc-alice'), orcaPerson('acc-bo')],
-  stranger: [orcaPerson('acc-gone')]
+  both: [whalePerson('acc-alice'), whalePerson('acc-bo')],
+  stranger: [whalePerson('acc-gone')]
 }
 
 // The real database, so the one batched read is the query that runs.

@@ -29,7 +29,7 @@ export const GRAB_PICK_CONTROL_SCRIPT = `  function pickControl(element, payload
       if (action === 'hide') {
         var rect = snapshot();
         if (!rect || hidden) return false;
-        var nodes = [host].concat(Array.from(document.querySelectorAll('[data-orca-browser-annotation-overlay]')));
+        var nodes = [host].concat(Array.from(document.querySelectorAll('[data-whale-browser-annotation-overlay]')));
         hidden = { id: id, nodes: nodes.map(function(node) { return { node: node, display: node.style.display }; }) };
         hidden.nodes.forEach(function(item) { item.node.style.display = 'none'; });
         return rect;

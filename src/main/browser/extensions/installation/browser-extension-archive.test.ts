@@ -11,7 +11,7 @@ import { readBrowserExtensionIconDataUrl } from './browser-extension-manifest'
 
 describe('dot-prefixed extension folders', () => {
   it('extracts and reads files under names that only start with two dots', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'orca-extension-archive-'))
+    const root = await mkdtemp(join(tmpdir(), 'whale-extension-archive-'))
     try {
       const archive = zipSync({
         'manifest.json': Buffer.from('{}'),
@@ -29,7 +29,7 @@ describe('dot-prefixed extension folders', () => {
   })
 
   it('still refuses parent references', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'orca-extension-archive-'))
+    const root = await mkdtemp(join(tmpdir(), 'whale-extension-archive-'))
     try {
       for (const path of ['../escape', 'a/../../escape']) {
         await expect(

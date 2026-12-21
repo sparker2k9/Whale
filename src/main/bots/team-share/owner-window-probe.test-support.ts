@@ -6,7 +6,7 @@ import {
   type RuntimeDesktopSurface
 } from '../../runtime/construction/runtime-desktop-surface'
 import type { RuntimeNotifier } from '../../runtime/client/events/runtime-notifier-contract'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import type { Store } from '../../persistence/loading-store/store'
 import { parseWorkspaceKey } from '../../../shared/workspace/identity/workspace-scope'
 
@@ -23,7 +23,7 @@ export type OwnerWindowProbe = {
 /** Installs a window on `runtime` that records every call, and a desktop that records every send. */
 /** `ownerPtyIds`: the owner's terminals whose sizes a teammate's act must leave as they are. */
 export function ownerWindowProbe(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   store: Store,
   home: string,
   { ownerPtyIds = [] }: { ownerPtyIds?: readonly string[] } = {}

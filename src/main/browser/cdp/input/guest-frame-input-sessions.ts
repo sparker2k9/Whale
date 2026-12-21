@@ -1,7 +1,7 @@
 import type { WebContents } from 'electron'
 import { withTimeout } from '../../../../shared/concurrency/promise-timeout-fallback'
 
-// Orca owns these frame-input sessions; hide their traffic from the agent's CDP client.
+// Whale owns these frame-input sessions; hide their traffic from the agent's CDP client.
 
 export type GuestSessionCdpSender = (
   method: string,
@@ -86,8 +86,8 @@ export async function settleWithin<T>(request: Promise<T>, fallback: T): Promise
   return settled.outcome === 'ok' ? settled.value : fallback
 }
 
-/** Hide Orca-owned session traffic that the agent's client did not request. */
-export function isOrcaFrameSessionTraffic(
+/** Hide Whale-owned session traffic that the agent's client did not request. */
+export function isWhaleFrameSessionTraffic(
   webContents: WebContents,
   method: string,
   params: Record<string, unknown> | undefined,
@@ -257,7 +257,7 @@ const PAGE_SESSION_ATTACH_TIMEOUT_MS = 8_000
 const ATTACH_TIMED_OUT = Symbol('attach-timed-out')
 
 /** A second CDP session on the page itself, hidden from the agent's client like frame sessions. */
-export async function attachOrcaPageSession(
+export async function attachWhalePageSession(
   webContents: WebContents,
   send: GuestSessionCdpSender
 ): Promise<string> {
@@ -312,16 +312,16 @@ export async function attachOrcaPageSession(
 }
 
 /** After its detach: Chromium reports the detach before answering it, so the event stayed hidden. */
-export function releaseOrcaPageSession(webContents: WebContents, sessionId: string): void {
+export function releaseWhalePageSession(webContents: WebContents, sessionId: string): void {
   frameSessionsByGuest.get(webContents)?.ownedSessionIds.delete(sessionId)
 }
 
 /** Best effort: a closed debugger already ended the session. */
-export async function detachOrcaPageSession(
+export async function detachWhalePageSession(
   webContents: WebContents,
   send: GuestSessionCdpSender,
   sessionId: string
 ): Promise<void> {
   await send('Target.detachFromTarget', { sessionId }).catch(() => {})
-  releaseOrcaPageSession(webContents, sessionId)
+  releaseWhalePageSession(webContents, sessionId)
 }

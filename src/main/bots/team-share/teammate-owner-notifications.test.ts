@@ -14,7 +14,7 @@ import type { AgentSessionExecutionLocation } from '../../../shared/agent-sessio
 import { chatPaneKey } from '../../../shared/agent-session/view/structured-agent-session-projection'
 import { folderWorkspaceKey } from '../../../shared/workspace/identity/workspace-scope'
 import { makePaneKey } from '../../../shared/workspace-layout/stable-pane-id'
-import { getDefaultSettings } from '../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../shared/whale-profiles/constants'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../shared/execution-host/execution-host'
 import { OrchestrationDb } from '../../runtime/orchestration/db/orchestration-db'
 import { AgentTransitionDetector } from '../../agent-hooks/observations/agent-transition-detector'
@@ -26,7 +26,7 @@ import {
 } from '../../runtime/push/needs-you-badge-count'
 import { createStructuredAttentionMobileDelivery } from '../../runtime/agent-session/lifecycle/structured-agent-session-mobile-attention'
 import { TerminalAgentPhonePush } from '../../runtime/push/notifications/terminal-agent-phone-push'
-import { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { HEADLESS_RUNTIME_WINDOW_ID } from '../../../shared/remote-runtime/session-graph/runtime-session-contracts'
 import type { RuntimeClientEvent } from '../../../shared/remote-runtime/session-graph/runtime-client-events'
 import type { MobileNotificationDispatchEvent } from '../../runtime/push/notifications/runtime-mobile-notification-controller'
@@ -87,7 +87,7 @@ const TEAMMATE_STRUCTURED_WORKER = '10000000-0000-4000-8000-000000000006'
 
 const TEAMMATE_ASKER: BotRequestAsker = {
   kind: 'person',
-  source: 'orca',
+  source: 'whale',
   userId: 'acct-teammate-1',
   workspaceId: null,
   role: 'member'
@@ -178,7 +178,7 @@ function statusRow(
 }
 
 beforeEach(() => {
-  directory = mkdtempSync(join(tmpdir(), 'orca-shared-owner-notify-'))
+  directory = mkdtempSync(join(tmpdir(), 'whale-shared-owner-notify-'))
   db = new OrchestrationDb(join(directory, 'orchestration.db'))
   itemsStore = BotItemsStore.open(':memory:')
   previousHost = getStructuredAgentSessionHost()
@@ -686,8 +686,8 @@ it('suppresses windowless terminal phone pushes for teammate lead-finish-while-w
   ])
 })
 
-it('wires host-list and phone-push ownership gates on OrcaRuntimeService regardless of sidebar-inputs mode', () => {
-  const runtime = new OrcaRuntimeService(null)
+it('wires host-list and phone-push ownership gates on WhaleRuntimeService regardless of sidebar-inputs mode', () => {
+  const runtime = new WhaleRuntimeService(null)
   runtime.attachWindow(HEADLESS_RUNTIME_WINDOW_ID)
   vi.spyOn(runtime.bots, 'list').mockReturnValue([BOT])
   vi.spyOn(runtime, 'getExistingOrchestrationDb').mockReturnValue(db)

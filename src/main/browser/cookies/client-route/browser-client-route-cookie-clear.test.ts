@@ -7,7 +7,7 @@ it('fails a local cookie clear when the paired host disconnects during startup c
   const cleanup = Promise.withResolvers<void>()
   startBrowserRoutePartitionCleanup(() => cleanup.promise)
   clientHostRouteIdentities.set('server', {
-    orcaProfileId: 'local',
+    whaleProfileId: 'local',
     authorityConnectionIdentity: 'connection',
     pairingAuthorityConnectionIdentity: 'pairing',
     legacyAuthorityConnectionIdentity: 'legacy',

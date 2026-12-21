@@ -40,7 +40,7 @@ function writeIni(iniDir: string, content: string): void {
 }
 
 beforeEach(() => {
-  sandbox = realpathSync.native(mkdtempSync(join(tmpdir(), 'orca-firefox-ini-')))
+  sandbox = realpathSync.native(mkdtempSync(join(tmpdir(), 'whale-firefox-ini-')))
   vi.stubEnv('HOME', sandbox)
   vi.stubEnv('APPDATA', join(sandbox, 'AppData'))
   vi.stubEnv('XDG_CONFIG_HOME', join(sandbox, '.config'))

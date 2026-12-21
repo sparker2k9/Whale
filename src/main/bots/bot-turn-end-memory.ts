@@ -119,7 +119,7 @@ async function memoryWriter(
 
 // The bot's own SOUL.md or MEMORY.md edit is what its next turn already knows; any other change
 // stays unrecorded so the next turn sends it. A MEMORY.md change made during the turn is the
-// bot's own, however it wrote it, unless Orca saw another writer: a record change (another
+// bot's own, however it wrote it, unless Whale saw another writer: a record change (another
 // chat's turn end, Settings, Forget, Undo, tidy-up) or an overlapping turn without a matching edit.
 // One made before the turn started is never its own. SOUL.md, which has no record, counts only
 // the turn's edit rows.

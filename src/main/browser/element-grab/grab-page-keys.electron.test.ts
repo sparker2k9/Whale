@@ -25,7 +25,7 @@ describe('tool letters from a real page during a pick', () => {
       const result = await runElectronFixture(
         join(import.meta.dirname, 'testing/grab-page-keys-electron-fixture.ts'),
         {
-          ORCA_BROWSER_GUEST_PRELOAD: join(runRoot, 'browser-guest-preload.cjs'),
+          WHALE_BROWSER_GUEST_PRELOAD: join(runRoot, 'browser-guest-preload.cjs'),
           HOME: join(runRoot, 'home'),
           XDG_CONFIG_HOME: join(runRoot, 'home', 'config')
         },

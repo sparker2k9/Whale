@@ -78,8 +78,8 @@ export async function settleTeammateRig(): Promise<void> {
 
 /** The app's data folder, where a started chat's agent home is made: the test's own. */
 export function stubUserData(): void {
-  userData ??= mkdtempSync(join(tmpdir(), 'orca-teammate-user-data-'))
-  vi.stubEnv('ORCA_USER_DATA_PATH', userData)
+  userData ??= mkdtempSync(join(tmpdir(), 'whale-teammate-user-data-'))
+  vi.stubEnv('WHALE_USER_DATA_PATH', userData)
 }
 
 const share = (accountId: string, name: string) => ({

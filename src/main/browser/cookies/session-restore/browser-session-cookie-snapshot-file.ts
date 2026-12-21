@@ -6,7 +6,7 @@ import { getSecretStore, hasSecretStore } from '../../../../shared/secure-storag
 import { writeSecureFile } from '../../../../shared/secure-storage/secure-file'
 import { isValidCdpCookie, type CdpCookie } from '../browser-cdp-cookie'
 
-const SNAPSHOT_FORMAT = 'orca-browser-session-cookies-v1'
+const SNAPSHOT_FORMAT = 'whale-browser-session-cookies-v1'
 const SNAPSHOT_DIRECTORY = 'browser-session-cookies'
 const ROUTE_SNAPSHOT_DIRECTORY = 'route-partitions'
 const MAX_ALTERNATE_SNAPSHOTS = 3
@@ -102,7 +102,7 @@ type SessionCookieSnapshotReadOutcome =
   | { ok: false; reason: SessionCookieSnapshotUnreadReason }
 
 /**
- * A missing file reads as no saved cookies, and so does one that isn't JSON: no key or later Orca
+ * A missing file reads as no saved cookies, and so does one that isn't JSON: no key or later Whale
  * can read those bytes, so live cookies may replace them. `{ ok: false, reason }` means a file that
  * might read on a later launch (an I/O error, a newer format, mixed/unusable rows, or a locked
  * keychain): keep it intact for a later retry.
@@ -193,7 +193,7 @@ function keychainProbeFailure(): 'keychain_unavailable' | 'keychain_locked' | nu
     if (store.describeSealing?.().kind !== 'os-keychain' || store.mockKeychain?.() === true) {
       return 'keychain_unavailable'
     }
-    const probe = 'orca-browser-session-cookies-probe'
+    const probe = 'whale-browser-session-cookies-probe'
     return store.decryptString(store.encryptString(probe)) === probe ? null : 'keychain_locked'
   } catch {
     return 'keychain_locked'

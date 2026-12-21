@@ -55,16 +55,16 @@ function persistCompletedBrowserCookieImports(
 export async function applyPendingBrowserCookieImports({
   metadataPath,
   defaultPartition,
-  activeOrcaProfileId,
+  activeWhaleProfileId,
   snapshot
 }: PendingCookieImportTarget & {
-  activeOrcaProfileId: string
+  activeWhaleProfileId: string
   snapshot: BrowserSessionSnapshot
 }): Promise<void> {
   // Partition-derived write paths must pass the same validation as the webview allowlist.
   const knownPartitions = new Set([defaultPartition])
   for (const profile of snapshot.meta.profiles) {
-    if (isValidPersistedBrowserSessionProfile(profile, activeOrcaProfileId)) {
+    if (isValidPersistedBrowserSessionProfile(profile, activeWhaleProfileId)) {
       knownPartitions.add(profile.partition)
     }
   }

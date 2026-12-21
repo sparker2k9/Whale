@@ -56,7 +56,7 @@ export const clearStreamedBrowserClipboardCreditOnAgentWithdraw = (
   clearStreamedBrowserClipboardCredits([...guestIds, ...popups])
 }
 
-export const clearStreamedBrowserClipboardCreditForCaller = (
+export const clearStreamedBrowserClipboardCreditFWhaleller = (
   id: number,
   personRunning: boolean
 ): void => clearStreamedBrowserClipboardCredit(id, personRunning ? activePersonDeviceId() : null)
@@ -100,7 +100,7 @@ export function prepareViewerPointerClipboard(
   }
   const id = guest.id
   if (!isBrowserEngineSidecarLaunch()) {
-    clearStreamedBrowserClipboardCreditForCaller(id, person)
+    clearStreamedBrowserClipboardCreditFWhaleller(id, person)
   }
   // Pre-arm on a viewer's first hover or scroll so the bridge is already installed before copy clicks.
   if (person && hasBrowserClipboardViewers(id)) {

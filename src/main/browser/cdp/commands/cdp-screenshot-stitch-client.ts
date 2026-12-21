@@ -19,7 +19,7 @@ const IDLE_TEARDOWN_MS = 10_000
 
 function createWorker(): Worker {
   const path = resolveWorkerThreadEntryPath(currentWorkerEntryLayout(__dirname), WORKER_FILENAME)
-  return spawnWorkerThread(path, { name: 'orca-screenshot-stitch' })
+  return spawnWorkerThread(path, { name: 'whale-screenshot-stitch' })
 }
 
 function toStandaloneBytes(tile: Uint8Array): Uint8Array {

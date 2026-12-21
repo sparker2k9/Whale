@@ -1,6 +1,6 @@
-// Orca's loopback relay for bots' HTTP tools: a bot's agent sends each call to 127.0.0.1 with its own
-// token, and Orca adds the tool's saved headers or its own sign-in's token and streams it to the
-// real server and back. A host list command server Orca runs once is reached through it too.
+// Whale's loopback relay for bots' HTTP tools: a bot's agent sends each call to 127.0.0.1 with its own
+// token, and Whale adds the tool's saved headers or its own sign-in's token and streams it to the
+// real server and back. A host list command server Whale runs once is reached through it too.
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http'
 import { resolve } from 'node:path'
 import { BoundedMap } from '../../../shared/collections/bounded-map'
@@ -61,7 +61,7 @@ export class BotToolRelay {
   }
 
   /**
-   * The relay's address and the owner's token for this run of Orca; starts listening on first use.
+   * The relay's address and the owner's token for this run of Whale; starts listening on first use.
    * The token reaches only `folders`, as the owner's latest launch named them.
    */
   grant(
@@ -163,7 +163,7 @@ export class BotToolRelay {
     let call: RelayCall | null = null
     let label = ''
     try {
-      // A browser page can reach loopback too; Orca's agents send no Origin and name this address.
+      // A browser page can reach loopback too; Whale's agents send no Origin and name this address.
       if (!this.kept.answers(req, res, this.port) || req.headers.origin !== undefined) {
         throw new RelayRefusal(403, 'Not allowed.')
       }
@@ -182,7 +182,7 @@ export class BotToolRelay {
         return
       }
       if (!grant) {
-        throw new RelayRefusal(401, 'This tool needs the bot’s Orca token.')
+        throw new RelayRefusal(401, 'This tool needs the bot’s Whale token.')
       }
       const folder =
         match.scope === 'host' && this.kept.isHostRevoked(grant.owner)
@@ -218,7 +218,7 @@ export class BotToolRelay {
         await this.forward(req, res, target, abort.signal)
         return
       }
-      // A host list command server Orca runs once: its child answers, not an upstream address.
+      // A host list command server Whale runs once: its child answers, not an upstream address.
       const processes = this.processes()
       if (!processes) {
         throw new RelayRefusal(404, 'This token has no such tool.')
@@ -254,7 +254,7 @@ export class BotToolRelay {
         ? new RelayRefusal(404, SESSION_ENDED)
         : error instanceof RelayRefusal
           ? error
-          : new RelayRefusal(502, 'Orca couldn’t reach this tool’s server.')
+          : new RelayRefusal(502, 'Whale couldn’t reach this tool’s server.')
     if (refusal.status >= 500 && label) {
       console.warn(`[bot-tool-relay] ${label} failed: ${refusal.message}`)
     }
@@ -302,7 +302,7 @@ export class BotToolRelay {
         }
       }
       upstream = await upstreamClient.sendUpstream(this.fetchUpstream, req, answer, body, signal)
-      // Only Orca's own sign-in can renew a refused token; saved headers are passed on as refused.
+      // Only Whale's own sign-in can renew a refused token; saved headers are passed on as refused.
       if (upstream.status !== 401 || answer.bearer === undefined) {
         break
       }
@@ -318,7 +318,7 @@ export class BotToolRelay {
       await upstream.body?.cancel()
       throw new RelayRefusal(
         502,
-        'The tool’s server redirected; Orca won’t send its saved values elsewhere.'
+        'The tool’s server redirected; Whale won’t send its saved values elsewhere.'
       )
     }
     if (upstream.status === 401 || upstream.status === 403) {

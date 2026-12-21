@@ -39,7 +39,7 @@ function createChromiumProfile(
 }
 
 beforeEach(() => {
-  sandbox = realpathSync.native(mkdtempSync(join(tmpdir(), 'orca-chrome-detect-')))
+  sandbox = realpathSync.native(mkdtempSync(join(tmpdir(), 'whale-chrome-detect-')))
   vi.stubEnv('HOME', sandbox)
   vi.stubEnv('LOCALAPPDATA', join(sandbox, 'LocalAppData'))
   vi.stubEnv('XDG_CONFIG_HOME', join(sandbox, '.config'))

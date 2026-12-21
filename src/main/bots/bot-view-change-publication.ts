@@ -2,7 +2,7 @@
 // titles, which the chat records work out from the bots' share rows, and teammates' usage on this
 // computer, which the Resource Manager names from them.
 import type { Bot } from '../../shared/bot-types'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { publishBotSidebarViewChanges } from '../runtime/client/settings/runtime-workspace-view-change-events'
 import { getStructuredAgentSessionHost } from '../native-chat/agent-session-wire/host/structured-agent-session-registry'
 import {
@@ -14,7 +14,7 @@ import type { ShareNamesChange } from './bot-share-name-changes'
 import { installTeammateResourceReader } from './team-share/teammate-resource-reader'
 
 type BotViewRuntime = Pick<
-  OrcaRuntimeService,
+  WhaleRuntimeService,
   | 'bots'
   | 'botShareDevices'
   | 'notifyBotsChanged'

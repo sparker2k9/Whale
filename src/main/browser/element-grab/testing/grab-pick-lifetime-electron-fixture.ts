@@ -29,7 +29,7 @@ export async function verifyGrabPickLifetime(
     const deadline = Date.now() + 5_000
     while (
       !(await page.executeJavaScript(
-        "Boolean(document.getElementById('__orca-grab-host')?.hasAttribute('data-orca-grab-awaiting'))"
+        "Boolean(document.getElementById('__whale-grab-host')?.hasAttribute('data-whale-grab-awaiting'))"
       ))
     ) {
       if (Date.now() > deadline) {

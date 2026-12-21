@@ -1,5 +1,5 @@
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../shared/orca-profiles/orca-cloud-team-policy'
-import { isTeamFeatureBlocked } from '../orca-profiles/cloud-auth/active-team-capabilities'
+import { WHALE_CLOUD_TEAM_POLICY_FLAGS } from '../../shared/whale-profiles/whale-cloud-team-policy'
+import { isTeamFeatureBlocked } from '../whale-profiles/cloud-auth/active-team-capabilities'
 import {
   isAgentRpcCaller,
   type RpcCallerIdentity
@@ -110,19 +110,19 @@ const COOKIE_IMPORT_RPC_METHODS = new Set([
 ])
 
 export function isTeamBrowserUseBlocked(): boolean {
-  return isTeamFeatureBlocked(ORCA_CLOUD_TEAM_POLICY_FLAGS.browserUse)
+  return isTeamFeatureBlocked(WHALE_CLOUD_TEAM_POLICY_FLAGS.browserUse)
 }
 
 export function isTeamBrowserCookieImportBlocked(): boolean {
-  return isTeamFeatureBlocked(ORCA_CLOUD_TEAM_POLICY_FLAGS.browserCookieImport)
+  return isTeamFeatureBlocked(WHALE_CLOUD_TEAM_POLICY_FLAGS.browserCookieImport)
 }
 
 export function isTeamBrowserPasswordImportBlocked(): boolean {
-  return isTeamFeatureBlocked(ORCA_CLOUD_TEAM_POLICY_FLAGS.browserPasswordImport)
+  return isTeamFeatureBlocked(WHALE_CLOUD_TEAM_POLICY_FLAGS.browserPasswordImport)
 }
 
 export function isTeamBrowserAgentCookieAccessBlocked(): boolean {
-  return isTeamFeatureBlocked(ORCA_CLOUD_TEAM_POLICY_FLAGS.browserAgentCookieAccess)
+  return isTeamFeatureBlocked(WHALE_CLOUD_TEAM_POLICY_FLAGS.browserAgentCookieAccess)
 }
 
 export function assertTeamAllowsBrowserUse(): void {

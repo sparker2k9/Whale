@@ -37,7 +37,7 @@ it('keeps scripted charts working with missing images and reads only the entry f
       .mockReset()
       .mockResolvedValueOnce({ ok: true, result: { content, isBinary: false } })
       .mockResolvedValue({ ok: true, result: image })
-    return handleDocPreviewRequest(new Request(`orca-preview://${grant.id}/page.html`))
+    return handleDocPreviewRequest(new Request(`whale-preview://${grant.id}/page.html`))
   }
 
   let previewPolicy = ''

@@ -18,7 +18,7 @@ import {
 } from '../../cookies/sign-in-import/browser-sign-in-page'
 import { readRemoteCliAdmittedPage } from '../../routing/input-ownership/remote-cli-page-admission'
 
-// Clear of Electron's 999, extension worlds and the 1207-1212/1998/1999 Orca already uses.
+// Clear of Electron's 999, extension worlds and the 1207-1212/1998/1999 Whale already uses.
 const SIGN_IN_PROMPT_WORLD_ID = 1_213
 const AUTH_PROBE_TIMEOUT_MS = 1_500
 

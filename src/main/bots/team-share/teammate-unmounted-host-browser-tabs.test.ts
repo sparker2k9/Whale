@@ -11,7 +11,7 @@ import { join } from 'node:path'
 import nacl from 'tweetnacl'
 import { afterEach, expect, it, vi } from 'vitest'
 import { z } from 'zod'
-import { OrcaRuntimeRpcServer } from '../../runtime/rpc/server/runtime-rpc'
+import { WhaleRuntimeRpcServer } from '../../runtime/rpc/server/runtime-rpc'
 import type { AuthenticatedMobileSocket } from '../../runtime/rpc/mobile/mobile-socket-wiring'
 import { ELECTRON_REMOTE_RUNTIME_CLIENT_CAPABILITIES } from '../../../shared/remote-runtime/protocol/electron-remote-runtime-client-capabilities'
 import { remoteRuntimeClientCapabilities } from '../../../shared/remote-runtime/remote-runtime-client-capabilities'
@@ -104,14 +104,14 @@ const MATRIX_TABS = [
     browserPageId: 'host-page-scratch',
     unifiedTabId: 'tab-host-scratch',
     title: 'Bot Reach Map',
-    url: 'file:///Users/owner/Library/Application%20Support/orca/chat-scratch/0123456789abcdef0123456789abcdef/bot-reach-map.html'
+    url: 'file:///Users/owner/Library/Application%20Support/whale/chat-scratch/0123456789abcdef0123456789abcdef/bot-reach-map.html'
   },
   {
     kind: 'PDF',
     browserPageId: 'host-page-pdf',
     unifiedTabId: 'tab-host-pdf',
     title: 'Architecture PDF',
-    url: 'file:///Users/owner/Library/Application%20Support/orca/chat-scratch/0123456789abcdef0123456789abcdef/architecture.pdf'
+    url: 'file:///Users/owner/Library/Application%20Support/whale/chat-scratch/0123456789abcdef0123456789abcdef/architecture.pdf'
   }
 ] as const
 
@@ -347,7 +347,7 @@ it('streams unmounted host browser tabs of every kind for a viewer without chang
   const serverDir = mkdtempSync(join(tmpdir(), 'teammate-unmounted-host-tabs-'))
   tempDirs.push(serverDir)
   const devices = r.runtime.botShareDevices
-  const server = new OrcaRuntimeRpcServer({ runtime: r.runtime, userDataPath: serverDir })
+  const server = new WhaleRuntimeRpcServer({ runtime: r.runtime, userDataPath: serverDir })
   server['loadPairingIdentity']()
   r.runtime.botShareDevices = devices
   const row = await server.getBotShareDevices()!.add({

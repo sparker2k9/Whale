@@ -8,10 +8,10 @@ import {
 } from '../../runtime/workspaces/process-listing/agent-workspace-set'
 import type { BotShareCallerScope } from '../../runtime/rpc/callers/rpc-caller-scope'
 import type { RpcContext } from '../../runtime/rpc/core'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { teammateClientEvent } from './teammate-client-events'
 
-type TrackerRuntime = Pick<OrcaRuntimeService, 'readAgentWorkspaceSet' | 'onClientEvent'>
+type TrackerRuntime = Pick<WhaleRuntimeService, 'readAgentWorkspaceSet' | 'onClientEvent'>
 
 export const NO_WORKSPACES: AgentWorkspaceSet = {
   homeKey: 'folder:',
@@ -29,7 +29,7 @@ export function workspaceTeammateOf(
 }
 
 export async function readTeammateWorkspaceSet(
-  runtime: Pick<OrcaRuntimeService, 'readAgentWorkspaceSet'>,
+  runtime: Pick<WhaleRuntimeService, 'readAgentWorkspaceSet'>,
   scope: BotShareCallerScope
 ): Promise<AgentWorkspaceSet> {
   return (await runtime.readAgentWorkspaceSet(scope.botId)) ?? NO_WORKSPACES

@@ -53,7 +53,7 @@ export type BotShareable = {
   connectors: BotPackageConnector[]
 }
 
-/** `.orca/bot-tools.json`, as the tools file module names it. */
+/** `.whale/bot-tools.json`, as the tools file module names it. */
 const BOT_TOOLS_FILE_SEGMENTS = relative('home', botToolsPath('home')).split(sep)
 
 /** An HTTP tool's address without its sign-in part, query or fragment; the path stays. */
@@ -175,7 +175,7 @@ async function readMemory(
     .sort((left, right) => left.topic.localeCompare(right.topic, 'en-US'))
 }
 
-/** The bot's tools file, read only when neither it nor `.orca` is a link. */
+/** The bot's tools file, read only when neither it nor `.whale` is a link. */
 async function readOwnToolServers(
   home: Home,
   leftOut: BotShareable['leftOut']
@@ -262,7 +262,7 @@ export async function readBotShareable(
   )
   const soulPath = await ownPath(home, 'SOUL.md')
   if (soulPath === null || soulPath === 'linked') {
-    throw new Error("SOUL.md is missing or is a link; Orca shares only the bot's own files.")
+    throw new Error("SOUL.md is missing or is a link; Whale shares only the bot's own files.")
   }
   const soul = await readFile(soulPath.own, 'utf8')
   const automationParts = readAutomations(input.bot, input.automations, leftOut)

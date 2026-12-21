@@ -115,7 +115,7 @@ describe('a teammate’s view of the shared bot’s connectors', () => {
 
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: carries unknown fields on purpose.
     const github = {
-      installUrl: 'https://github.com/apps/orca/installations/new?state=SECRET',
+      installUrl: 'https://github.com/apps/whale/installations/new?state=SECRET',
       account: { userId: '1', login: 'owner', ...FUTURE },
       accounts: [
         { userId: '1', login: 'owner', installations: ['7'], defaultBotId: 'bot-shared', ...FUTURE }

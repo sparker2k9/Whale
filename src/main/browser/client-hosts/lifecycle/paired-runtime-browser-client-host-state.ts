@@ -2,7 +2,7 @@ import type { BrowserClientPageAuthorityIdentity } from '../../client-pages/exec
 import { getBrowserClientHostId } from './browser-client-host-id'
 
 export type ClientHostRouteIdentity = BrowserClientPageAuthorityIdentity & {
-  orcaProfileId: string
+  whaleProfileId: string
   /** Pairs with `authorityConnectionIdentity` and `pairingAuthorityConnectionIdentity`. */
   executionHostIdentity: string
   /** Pairs with `legacyAuthorityConnectionIdentity`, naming the partition an older build populated. */
@@ -10,22 +10,22 @@ export type ClientHostRouteIdentity = BrowserClientPageAuthorityIdentity & {
   storageScope: string
 }
 
-let activeOrcaProfileId: string | null = null
+let activeWhaleProfileId: string | null = null
 // Storage operations need a route identity even without an open page.
 export const clientHostRouteIdentities = new Map<string, ClientHostRouteIdentity>()
 let hostPageQuery: ((environmentId: string, browserPageId: string) => boolean) | null = null
 
-export function configurePairedRuntimeBrowserClientHostsForOrcaProfile(options: {
-  orcaProfileId: string
+export function configurePairedRuntimeBrowserClientHostsForWhaleProfile(options: {
+  whaleProfileId: string
 }): void {
-  if (activeOrcaProfileId && activeOrcaProfileId !== options.orcaProfileId) {
+  if (activeWhaleProfileId && activeWhaleProfileId !== options.whaleProfileId) {
     throw new Error('paired_runtime_browser_client_host_profile_conflict')
   }
-  activeOrcaProfileId = options.orcaProfileId
+  activeWhaleProfileId = options.whaleProfileId
 }
 
-export function getActivePairedRuntimeBrowserOrcaProfileId(): string | null {
-  return activeOrcaProfileId
+export function getActivePairedRuntimeBrowserWhaleProfileId(): string | null {
+  return activeWhaleProfileId
 }
 
 export function getPairedRuntimeBrowserClientRouteIdentity(

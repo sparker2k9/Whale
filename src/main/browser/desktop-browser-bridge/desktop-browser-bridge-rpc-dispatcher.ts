@@ -1,7 +1,7 @@
 import { isDesktopBrowserBridgeMethod } from '../../../shared/browser/client-hosting/desktop-browser-bridge-protocol'
 import { randomUUID } from 'node:crypto'
 import { captureRemoteCliBrowserRevocation } from '../../runtime/desktop-browser-bridge/remote-cli-browser-scope'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { RpcDispatcher } from '../../runtime/rpc/dispatcher'
 import type { RpcResponse } from '../../runtime/rpc/core'
 import type { LazyRpcMethodGroup } from '../../runtime/rpc/lazy-rpc-method-group'
@@ -18,7 +18,7 @@ const BRIDGE_LAZY_GROUPS: readonly LazyRpcMethodGroup[] =
 
 /** Restrict the registry to the bridge allowlist even if an upstream caller misroutes a method. */
 export function createDesktopBrowserBridgeRpcDispatcher(
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
 ): RpcDispatcher {
   return new RpcDispatcher({
     runtime,
@@ -37,7 +37,7 @@ export async function dispatchDesktopBrowserBridgeRpc(
   await dispatcher.ensureMethodLoaded(method)
   // The bridge can be revoked while the lazy group loads; nothing may reach the renderer after that.
   assertNotRevoked()
-  // Why: the SSH host's orca CLI is an agent caller; the cursor and tab badge key off it.
+  // Why: the SSH host's whale CLI is an agent caller; the cursor and tab badge key off it.
   return dispatcher.dispatch(
     { id: randomUUID(), authToken: '', method, params },
     { caller: { kind: 'local-cli' } }

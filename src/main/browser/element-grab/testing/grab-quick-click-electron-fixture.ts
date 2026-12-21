@@ -17,7 +17,7 @@ export async function verifyGrabQuickClick(page: WebContents, manager: BrowserMa
   const deadline = Date.now() + 10_000
   while (
     !(await evalPage(
-      "Boolean(document.getElementById('__orca-grab-host')?.hasAttribute('data-orca-grab-awaiting'))"
+      "Boolean(document.getElementById('__whale-grab-host')?.hasAttribute('data-whale-grab-awaiting'))"
     ))
   ) {
     if (Date.now() > deadline) {

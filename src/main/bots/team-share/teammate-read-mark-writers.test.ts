@@ -3,9 +3,9 @@
 // handlers; the store is an in-memory one holding one unread worker workspace.
 import { afterEach, expect, it, vi } from 'vitest'
 
-// The build where main holds the phone-session hold (`ORCA_SIDEBAR_INPUTS=main`), read at import.
-vi.hoisted(() => Reflect.set(globalThis, 'ORCA_SIDEBAR_INPUTS', 'main'))
-import { OrcaRuntimeService } from '../../runtime/orca-runtime'
+// The build where main holds the phone-session hold (`WHALE_SIDEBAR_INPUTS=main`), read at import.
+vi.hoisted(() => Reflect.set(globalThis, 'WHALE_SIDEBAR_INPUTS', 'main'))
+import { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { requireSwitchedOn } from '../../runtime/construction/require-sidebar-inputs-enabled'
 import { partialRuntimeStore } from '../../runtime/construction/test-context/runtime-store-partial-fixture'
 import type { RpcContext } from '../../runtime/rpc/core'
@@ -37,7 +37,7 @@ function host() {
       return meta
     }
   })
-  const runtime = new OrcaRuntimeService(store)
+  const runtime = new WhaleRuntimeService(store)
   const facts = requireSwitchedOn(runtime.sidebarFacts)
   runtime['graphStatus'] = 'ready'
   vi.spyOn(runtime, 'resolveGitWorktreeSelector').mockResolvedValue(
@@ -65,7 +65,7 @@ const UNTOUCHED = { unread: true, held: false, acknowledged: 0 }
 const call = (
   method: { handler: (params: never, context: RpcContext) => unknown; params?: unknown },
   params: unknown,
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   callerScope: RpcCallerScope
 ) =>
   method.handler(

@@ -1,6 +1,6 @@
-import { runProcess } from '@orca/process-host'
-import type { ProcessResult } from '@orca/process-host/process-spec'
-import { ORCA_TAB_SESSION_PREFIX } from './agent-browser-session-name'
+import { runProcess } from '@whale/process-host'
+import type { ProcessResult } from '@whale/process-host/process-spec'
+import { WHALE_TAB_SESSION_PREFIX } from './agent-browser-session-name'
 
 const SWEEP_TIMEOUT_MS = 5_000
 const SWEEP_MAX_OUTPUT_BYTES = 256 * 1024
@@ -34,7 +34,7 @@ export async function sweepOrphanedAgentBrowserSessions(options: {
   ownsSocketDirectory: boolean
   isSessionLive?: (sessionName: string) => boolean
 }): Promise<string[]> {
-  if (!options.ownsSocketDirectory || process.env.ORCA_DISABLE_AGENT_BROWSER_SWEEP === '1') {
+  if (!options.ownsSocketDirectory || process.env.WHALE_DISABLE_AGENT_BROWSER_SWEEP === '1') {
     return []
   }
   let listed: string[]
@@ -53,7 +53,7 @@ export async function sweepOrphanedAgentBrowserSessions(options: {
 
   const closed: string[] = []
   for (const sessionName of listed) {
-    if (!sessionName.startsWith(ORCA_TAB_SESSION_PREFIX) || options.isSessionLive?.(sessionName)) {
+    if (!sessionName.startsWith(WHALE_TAB_SESSION_PREFIX) || options.isSessionLive?.(sessionName)) {
       continue
     }
     try {

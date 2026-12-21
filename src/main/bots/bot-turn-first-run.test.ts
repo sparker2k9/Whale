@@ -1,4 +1,4 @@
-// First-run rules ask a bot to write SOUL.md only while it is confirmed missing or Orca's seed (#52596);
+// First-run rules ask a bot to write SOUL.md only while it is confirmed missing or Whale's seed (#52596);
 // any other SOUL.md, or one that could not be read, gets the append-only rule.
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -11,7 +11,7 @@ import { createBotMemoryRecord } from './bot-memory-record'
 import { createBotTurnContext } from './bot-turn-context'
 import { HELD_BOT_RULES, TAKEN } from './bot-turn-rules.test-fixture'
 
-const FOLDER = '/home/me/.orca/bots/scout'
+const FOLDER = '/home/me/.whale/bots/scout'
 const SOUL = join(FOLDER, 'SOUL.md')
 const MEMORY = join(FOLDER, 'MEMORY.md')
 const WRITE_SOUL = 'Then write SOUL.md'

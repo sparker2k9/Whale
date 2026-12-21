@@ -17,7 +17,7 @@ export class CdpTargetDiscovery {
   handleHttpRequest(url: string, res: ServerResponse): void {
     if (url === '/json/version' || url === '/json/version/') {
       res.writeHead(200, { 'Content-Type': 'application/json' })
-      // Report the bundled Chrome version without exposing Orca’s automation identity.
+      // Report the bundled Chrome version without exposing Whale’s automation identity.
       const chromeVersion = process.versions.chrome ?? '134.0.0.0'
       res.end(
         JSON.stringify({
@@ -34,7 +34,7 @@ export class CdpTargetDiscovery {
         JSON.stringify([
           {
             ...this.buildTargetInfo(),
-            id: 'orca-proxy-target',
+            id: 'whale-proxy-target',
             webSocketDebuggerUrl: this.getEndpoint()
           }
         ])
@@ -98,7 +98,7 @@ export class CdpTargetDiscovery {
   private buildTargetInfo(): Record<string, unknown> {
     const destroyed = this.webContents.isDestroyed()
     return {
-      targetId: 'orca-proxy-target',
+      targetId: 'whale-proxy-target',
       type: 'page',
       title: destroyed ? '' : redactKagiSessionToken(this.webContents.getTitle()),
       url: destroyed ? '' : redactKagiSessionToken(this.webContents.getURL()),

@@ -20,7 +20,7 @@ import {
   botMemorySourcesOf
 } from '../../shared/bots/bot-memory-source'
 
-/** The ended turn was a completed real turn (any sender): not Orca's kickoff, a restart continuation, or a command. */
+/** The ended turn was a completed real turn (any sender): not Whale's kickoff, a restart continuation, or a command. */
 export function realTurnCompleted(journal: AgentJournalTurnOpenerRows, turnId: string): boolean {
   const turn = journal.items.findLast(
     ({ body }) => body.kind === 'turn' && body.turnId === turnId && body.state !== 'running'
@@ -142,7 +142,7 @@ export function ownerOnlyTurns(
 /** A bot's conversations as a turn end reads them, never more of a chat than the end needs. */
 export type BotChatJournal = {
   /** Where the chat's person messages after `after` came from; all of them when null (a chat's
-   *  first end since Orca started can't tell where its last end read through). Never its rows. */
+   *  first end since Whale started can't tell where its last end read through). Never its rows. */
   sourcesAfter: (sessionId: string, after: number | null) => Promise<BotMemorySources>
   /** Batched multi-session `sourcesAfter` for peers in one host database read. */
   sourcesAfterMany: (

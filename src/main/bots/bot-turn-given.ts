@@ -1,4 +1,4 @@
-// What a bot chat's agent was given, as far as Orca knows: per session, in memory.
+// What a bot chat's agent was given, as far as Whale knows: per session, in memory.
 import type { AgentSessionBotContextKeys } from '../../shared/agent-session/lifecycle/agent-session-record'
 import { botContextNoteBody, type BotContextChange } from '../../shared/bots/bot-context-note'
 import type { BotMemoryTopics } from './bot-turn-memory-update'
@@ -57,8 +57,8 @@ export type BotTurnGiven = BotTurnSkills & {
   lastTurnCompletedAt: number | null
   /** True while a turn may be in flight (from launch/handover/plan/turnEnded entry until endBotTurnMemory settles). */
   turnActive: boolean
-  /** Orca's Tools and Rules: the host's now, and what the agent holds. */
-  orcaRules: BotTurnRules
+  /** Whale's Tools and Rules: the host's now, and what the agent holds. */
+  whaleRules: BotTurnRules
 }
 
 /** What a launch gave its agent: the files when `delivered`, memory/ as the session's agent last saw
@@ -70,7 +70,7 @@ export function launchedBotTurnGiven(launch: {
   delivered: boolean
   memoryRecord: number
   skillProjects: string | null
-  orcaRules: BotLaunchedRules
+  whaleRules: BotLaunchedRules
   /** What the session's launch before this one left. */
   prior: BotTurnGiven | undefined
   /** It carries on the earlier conversation; a fresh one (/clear, a provider switch, a portable
@@ -83,7 +83,7 @@ export function launchedBotTurnGiven(launch: {
   const launchedHomeKeys = { soul: fingerprint(files.soul), memory: fingerprint(files.memory) }
   // A rewind wipes the record's rules receipt; ignore in-memory `prior` from before the rewind.
   const rewound =
-    prior !== undefined && prior.orcaRules.recorded !== null && launch.orcaRules.recorded === null
+    prior !== undefined && prior.whaleRules.recorded !== null && launch.whaleRules.recorded === null
   const kept = resumed && !rewound ? prior : undefined
   const resumedKey = <K extends keyof AgentSessionBotContextKeys>(k: K) =>
     resumed ? (kept ? kept[k] : (recordedKeys?.[k] ?? null)) : null
@@ -121,7 +121,7 @@ export function launchedBotTurnGiven(launch: {
     skillsNow: null,
     skills: fingerprint(null),
     skillProjects: launch.skillProjects,
-    orcaRules: botLaunchedTurnRules(launch.orcaRules)
+    whaleRules: botLaunchedTurnRules(launch.whaleRules)
   }
 }
 
@@ -145,7 +145,7 @@ export function clearedBotTurnFiles(entry: BotTurnGiven): Partial<BotTurnGiven> 
 
 /** A rewind in place (Codex) drops the record's rules receipt (`held` null) without a relaunch. */
 export function rewoundBotTurnFiles(entry: BotTurnGiven, held: Held): Partial<BotTurnGiven> {
-  return held === null && entry.orcaRules.recorded !== null ? clearedBotTurnFiles(entry) : {}
+  return held === null && entry.whaleRules.recorded !== null ? clearedBotTurnFiles(entry) : {}
 }
 
 /** SOUL.md, MEMORY.md and memory/ as a turn of any kind sends them: each that differs from what the

@@ -26,7 +26,7 @@ import {
 import { readDocPreviewFile } from './doc-preview-file-reader'
 import { streamDocPreviewHtml } from './doc-preview-ranged-read'
 
-const ATTACHMENT_DIR = '/home/host/.local/share/orca/agent-session-attachments/item-1'
+const ATTACHMENT_DIR = '/home/host/.local/share/whale/agent-session-attachments/item-1'
 const ATTACHMENT_PATH = `${ATTACHMENT_DIR}/mock.html`
 
 function grantedAttachmentGrant() {

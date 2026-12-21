@@ -30,7 +30,7 @@ function requestSender(
   const accountId = holder && isTeammateTabList(holder) ? tabListTeammate(holder).accountId : null
   return accountId &&
     recorded.actsFor.some(
-      (asker) => asker.kind === 'person' && asker.source === 'orca' && asker.userId === accountId
+      (asker) => asker.kind === 'person' && asker.source === 'whale' && asker.userId === accountId
     )
     ? accountId
     : null

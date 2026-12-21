@@ -15,7 +15,7 @@ export async function verifyGrabSelectionReplacement(
   const oldPick = manager.awaitGrabSelection('page-1', 'replaced-pick', page)
   while (
     !(await evalPage(
-      "Boolean(document.getElementById('__orca-grab-host')?.hasAttribute('data-orca-grab-awaiting'))"
+      "Boolean(document.getElementById('__whale-grab-host')?.hasAttribute('data-whale-grab-awaiting'))"
     ))
   ) {
     if (Date.now() > deadline) {
@@ -24,7 +24,7 @@ export async function verifyGrabSelectionReplacement(
     await wait(20)
   }
   const firstWait = await evalPage(
-    "document.getElementById('__orca-grab-host')?.getAttribute('data-orca-grab-awaiting') ?? null"
+    "document.getElementById('__whale-grab-host')?.getAttribute('data-whale-grab-awaiting') ?? null"
   )
   const newPick = manager.awaitGrabSelection('page-1', 'replacement-pick', page)
   const oldResult = await oldPick
@@ -32,7 +32,7 @@ export async function verifyGrabSelectionReplacement(
   while (
     [null, firstWait].includes(
       await evalPage(
-        "document.getElementById('__orca-grab-host')?.getAttribute('data-orca-grab-awaiting') ?? null"
+        "document.getElementById('__whale-grab-host')?.getAttribute('data-whale-grab-awaiting') ?? null"
       )
     )
   ) {

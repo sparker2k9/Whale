@@ -30,7 +30,7 @@ export function pageAuthorityIdentity(
 }
 
 export type BrowserClientPageCommandExecutorDependencies = BrowserClientPageAuthorityIdentity & {
-  orcaProfileId: string
+  whaleProfileId: string
   /** Environment record that owns this host's partitions for storage lifecycle. */
   storageScope: string
   retainNetworkRoute(

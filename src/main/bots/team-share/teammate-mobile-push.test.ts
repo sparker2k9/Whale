@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { AgentSessionExecutionLocation } from '../../../shared/agent-session/lifecycle/agent-session-record'
 import { chatPaneKey } from '../../../shared/agent-session/view/chat-pane-address'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../shared/execution-host/execution-host'
-import { getDefaultSettings } from '../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../shared/whale-profiles/constants'
 import { sharedFolderWorkspaceId } from '../../../shared/workspace/identity/shared-folder-workspace-id'
 import { folderWorkspaceKey } from '../../../shared/workspace/identity/workspace-scope'
 import { executionHostPushCoverage } from '../../notifications/execution-host-push-coverage'
@@ -32,7 +32,7 @@ describe('teammate shared-agent mobile push forwarding and deduplication', () =>
   let dir: string
 
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), 'orca-teammate-mobile-push-'))
+    dir = mkdtempSync(join(tmpdir(), 'whale-teammate-mobile-push-'))
   })
 
   afterEach(() => {

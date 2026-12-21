@@ -1,4 +1,4 @@
-import { ORCA_BROWSER_BLANK_URL } from '../../../../shared/browser/browser-blank-page'
+import { WHALE_BROWSER_BLANK_URL } from '../../../../shared/browser/browser-blank-page'
 import { BROWSER_CLIENT_HOST_PAGE_INVENTORY_URL_MAX_LENGTH as MAX_URL } from '../../../../shared/browser/client-hosting/browser-client-host-protocol'
 import {
   normalizeBrowserNavigationUrl as normUrl,
@@ -81,7 +81,7 @@ export function resolveRelocationUrl(liveRaw?: string, recordedRaw?: string, pen
   const fallback = pending ?? recorded
   // A guest moved before its navigation commits can still report about:blank.
   const chosen =
-    (!live || live === ORCA_BROWSER_BLANK_URL) && fallback && fallback !== ORCA_BROWSER_BLANK_URL
+    (!live || live === WHALE_BROWSER_BLANK_URL) && fallback && fallback !== WHALE_BROWSER_BLANK_URL
       ? fallback
       : (live ?? fallback)
   return !chosen

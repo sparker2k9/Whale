@@ -32,7 +32,7 @@ vi.mock('../../../shared/remote-runtime/pairing/shared-host-keys', () => ({
   sharedHostEnvironment: () => ({ id: 'env-1' })
 }))
 vi.mock('../../../shared/remote-runtime/host-catalog/runtime-environments', () => ({
-  getPreferredPairedRuntimeConnection: () => ({ endpoint: 'orca-relay:x' })
+  getPreferredPairedRuntimeConnection: () => ({ endpoint: 'whale-relay:x' })
 }))
 
 const { sharedBotHostLink } = await import('./shared-bot-host-link')

@@ -9,7 +9,7 @@ import { translateMain } from '../i18n/main-i18n'
  * so a fill or reveal unseals exactly one. Sealing goes through the host's SecretStore.
  */
 
-const VAULT_FORMAT = 'orca-browser-passwords-v1'
+const VAULT_FORMAT = 'whale-browser-passwords-v1'
 
 type PersistedVault = {
   version: 1

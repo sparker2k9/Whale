@@ -4,8 +4,8 @@ import { join } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { describe, expect, it, vi } from 'vitest'
 import { BotWorktreeLineageController } from '../runtime/workspaces/lineage/runtime-bot-worktree-lineage-controller'
-import { OrcaRuntimeWithCreateManagedWorktree } from '../runtime/workspaces/creation/workspace-creation'
-import { OrcaRuntimeWithListManagedWorktrees } from '../runtime/workspaces/managed-workspace-operations'
+import { WhaleRuntimeWithCreateManagedWorktree } from '../runtime/workspaces/creation/workspace-creation'
+import { WhaleRuntimeWithListManagedWorktrees } from '../runtime/workspaces/managed-workspace-operations'
 import { WORKTREE_SHOW_METHOD } from '../runtime/rpc/methods/workspaces/worktree-show-method'
 import { botOwnerOf, readHostBotWorkspacePlace } from './bot-workspace-place'
 import { buildRuntimeWorktreePsSummaries } from '../runtime/workspaces/process-listing/runtime-worktree-ps-summaries'
@@ -144,7 +144,7 @@ function makeInMemoryStore(init?: {
   const store = stub<RuntimeStore>({
     getSettings: () => ({
       botsEnabled: true,
-      workspaceDir: init?.workspaceDir ?? '/tmp/orca-test-ws',
+      workspaceDir: init?.workspaceDir ?? '/tmp/whale-test-ws',
       nestWorkspaces: false,
       disabledTuiAgents: []
     }),
@@ -336,7 +336,7 @@ describe('durable workspace botOwner (step 1)', () => {
       orchestrationProvenance: res.orchestrationProvenance
     })
     expect(recordCreatedWorktreeLineage(store, row, res).workspaceLineage).toBeNull()
-    const raw = await OrcaRuntimeWithListManagedWorktrees.prototype.showManagedWorktree.call(
+    const raw = await WhaleRuntimeWithListManagedWorktrees.prototype.showManagedWorktree.call(
       stub({ store, resolveWorkspaceSelector: async () => row }),
       `id:${row.id}`
     )
@@ -750,7 +750,7 @@ describe('durable workspace botOwner (step 1)', () => {
   })
 
   it('createManagedWorktree persists botOwner from lineage resolution on folder and git repos', async () => {
-    const tmpRoot = mkdtempSync(join(tmpdir(), 'orca-bot-owner-create-'))
+    const tmpRoot = mkdtempSync(join(tmpdir(), 'whale-bot-owner-create-'))
     const repoPath = join(tmpRoot, 'repo')
     const wsDir = join(tmpRoot, 'workspaces')
     try {
@@ -782,7 +782,7 @@ describe('durable workspace botOwner (step 1)', () => {
 
       const host = Object.assign(
         stub<Record<string, unknown>>(
-          Object.create(OrcaRuntimeWithCreateManagedWorktree.prototype)
+          Object.create(WhaleRuntimeWithCreateManagedWorktree.prototype)
         ),
         {
           authoritativeWindowId: null,
@@ -820,7 +820,7 @@ describe('durable workspace botOwner (step 1)', () => {
 
       const expected = { botOwner: stamp, orchestrationProvenance: prov }
       const create = (extra: Record<string, unknown>) =>
-        OrcaRuntimeWithCreateManagedWorktree.prototype.createManagedWorktree.call(
+        WhaleRuntimeWithCreateManagedWorktree.prototype.createManagedWorktree.call(
           stub(host),
           stub({
             setupDecision: 'skip',

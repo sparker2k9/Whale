@@ -541,7 +541,7 @@ it('never tells the owner’s window of a teammate’s terminal’s phone, take-
 it('stamps a headless host’s Recent for the owner’s new terminal, never for a teammate’s', async () => {
   const r = await rig()
   startTerminalsOnTheHost(r)
-  // A headless host (serve, orcad) stamps Recent itself: no window does.
+  // A headless host (serve, whaled) stamps Recent itself: no window does.
   r.runtime['authoritativeWindowId'] = HEADLESS_RUNTIME_WINDOW_ID
   const recent = () => r.profile.getFolderWorkspace(r.home.slice('folder:'.length))?.lastActivityAt
   const before = recent()

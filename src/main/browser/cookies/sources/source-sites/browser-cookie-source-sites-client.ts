@@ -19,7 +19,7 @@ const IDLE_TEARDOWN_MS = 10_000
 function createWorker(): Worker {
   return spawnWorkerThread(
     resolveWorkerThreadEntryPath(currentWorkerEntryLayout(__dirname), WORKER_FILENAME),
-    { name: 'orca-cookie-source-sites' }
+    { name: 'whale-cookie-source-sites' }
   )
 }
 

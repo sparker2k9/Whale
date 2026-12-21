@@ -1,4 +1,4 @@
-// Incident (1.4.283-hourly): `orca-bots-db` hit 88,698 sends in 22m (67-140/sec) on a bot with
+// Incident (1.4.283-hourly): `whale-bots-db` hit 88,698 sends in 22m (67-140/sec) on a bot with
 // 2,269 open `bot_work` rows (1,982 local + 287 remote): `BotWorkRecord.checkAll` ran N serial
 // `isOpen` worker RPCs, `workspaceReader` did not share an `exists` map (thousands of `existsSync`
 // calls), `readBotActiveWork` probed remote/failed/non-PR completed workspaces that
@@ -103,7 +103,7 @@ describe('bot_work open-row storm performance contract', () => {
     return { store: client.work(botWorkStoreFile(dir)), ops }
   }
 
-  it('lists 200 open bot_work rows in O(1) (<= 3) orca-bots-db store calls instead of N+1 isOpen RPCs', async () => {
+  it('lists 200 open bot_work rows in O(1) (<= 3) whale-bots-db store calls instead of N+1 isOpen RPCs', async () => {
     const { store, ops } = openCountedWorkerStore()
     for (let i = 0; i < 200; i += 1) {
       await store.makeCurrent(

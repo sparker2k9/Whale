@@ -132,7 +132,7 @@ class FakeApp {
       json(201, {
         ...rest,
         ...(this.registrationScope === 'keep' && scope ? { scope } : {}),
-        client_id: 'orca-client'
+        client_id: 'whale-client'
       })
     } else if (path === '/token') {
       const params = form(body)
@@ -219,12 +219,12 @@ async function signIn(): Promise<void> {
 
 const stored = () => readBotToolOAuth(key.folder, key.credentialId)
 
-describe('Orca signing in to a bot’s app', () => {
-  it('registers as Orca and signs in with PKCE, the exact resource and offline access', async () => {
+describe('Whale signing in to a bot’s app', () => {
+  it('registers as Whale and signs in with PKCE, the exact resource and offline access', async () => {
     const attempt = await beginBotToolSignIn(key, { redirectUri: REDIRECT })
 
     expect(app.hitsTo('/register')[0]!.body).toMatchObject({
-      client_name: 'Orca',
+      client_name: 'Whale',
       redirect_uris: [REDIRECT],
       grant_types: ['authorization_code', 'refresh_token'],
       scope: 'read offline_access',
@@ -245,7 +245,7 @@ describe('Orca signing in to a bot’s app', () => {
     const exchange = form(app.hitsTo('/token')[0]!.body)
     expect(exchange.get('resource')).toBe(app.url)
     expect(exchange.get('redirect_uri')).toBe(REDIRECT)
-    expect(exchange.get('client_id')).toBe('orca-client')
+    expect(exchange.get('client_id')).toBe('whale-client')
     expect(botToolSignInState(key)).toEqual({ state: 'signed-in', limited: false })
     expect(await botToolAccessToken(key)).toEqual({ token: 'access-1', grant: 1 })
     // The sealed file never holds a token in the clear.
@@ -416,7 +416,7 @@ describe('Orca signing in to a bot’s app', () => {
     app.tokenAnswer = async () => [400, { error: 'invalid_grant' }]
     expect(await refreshBotToolAccessToken(key, 'access-1')).toBeNull()
     expect(botToolSignInState(key)).toEqual({ state: 'lost' })
-    expect(stored()?.record.client).toMatchObject({ client_id: 'orca-client' })
+    expect(stored()?.record.client).toMatchObject({ client_id: 'whale-client' })
   })
 
   it('ends a sign-in the app refused right after a refresh, never one a refresh replaced', async () => {
@@ -431,7 +431,7 @@ describe('Orca signing in to a bot’s app', () => {
     expect(botToolSignInState(key)).toEqual({ state: 'lost' })
     expect(stored()?.record.tokens).toBeUndefined()
     expect(stored()?.record.obtainedAt).toBeUndefined()
-    expect(stored()?.record.client).toMatchObject({ client_id: 'orca-client' })
+    expect(stored()?.record.client).toMatchObject({ client_id: 'whale-client' })
     expect(stored()?.grant).toBe(rotated?.grant)
     await settleBotToolRevocations()
     expect(revoked()).toEqual([])
@@ -588,7 +588,7 @@ describe('Orca signing in to a bot’s app', () => {
 })
 
 describe('what an app’s address needs', () => {
-  it('needs Orca’s sign-in when it challenges and offers registration', async () => {
+  it('needs Whale’s sign-in when it challenges and offers registration', async () => {
     expect(await discoverBotToolAuth(app.url)).toMatchObject({
       kind: 'oauth',
       issuer: app.base,

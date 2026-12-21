@@ -10,7 +10,7 @@ const PAGE = `<!doctype html><meta charset="utf-8"><title>Serve</title>
 
 const wait = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms))
 
-/** A serve page: an offscreen window with the offscreen page preload, as `orca serve` renders it. */
+/** A serve page: an offscreen window with the offscreen page preload, as `whale serve` renders it. */
 async function run(): Promise<void> {
   app.on('window-all-closed', () => {})
   const isolatedHome = process.env.HOME
@@ -34,7 +34,7 @@ async function run(): Promise<void> {
       sandbox: true,
       contextIsolation: true,
       backgroundThrottling: false,
-      preload: process.env.ORCA_BROWSER_OFFSCREEN_PRELOAD
+      preload: process.env.WHALE_BROWSER_OFFSCREEN_PRELOAD
     }
   })
   await window.loadURL(`data:text/html,${encodeURIComponent(PAGE)}`)
@@ -44,7 +44,7 @@ async function run(): Promise<void> {
     const deadline = Date.now() + 10_000
     while (
       !(await page.executeJavaScript(
-        "Boolean(document.getElementById('__orca-grab-host')?.hasAttribute('data-orca-grab-awaiting'))"
+        "Boolean(document.getElementById('__whale-grab-host')?.hasAttribute('data-whale-grab-awaiting'))"
       ))
     ) {
       if (Date.now() > deadline) {

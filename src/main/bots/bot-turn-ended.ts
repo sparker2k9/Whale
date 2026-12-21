@@ -1,4 +1,4 @@
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { botGroupRoomOfSession } from './bot-group-runtime'
 import { botGroupRoomMembers, isBotGroupMemberSession } from '../../shared/bots/bot-group'
 import { folderWorkspaceKey } from '../../shared/workspace/identity/workspace-scope'
@@ -26,7 +26,7 @@ import { noteBotGroupMemberReply } from './bot-group-latest'
 
 /** A bot session's turn ended, its work too: settle the request it answered. */
 export function botTurnEnded(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   sessionId: string,
   turnId: string,
   ended?: TurnEndedVerdict
@@ -45,7 +45,7 @@ export function botTurnEnded(
 }
 
 /** A bot session's reply is final: raise its group room and note the reply there. */
-function botTurnReplied(runtime: OrcaRuntimeService, sessionId: string, turnId: string): void {
+function botTurnReplied(runtime: WhaleRuntimeService, sessionId: string, turnId: string): void {
   if (!isBotGroupMemberSession(sessionId)) {
     return
   }
@@ -126,7 +126,7 @@ export type BotSessionHooks = {
   sendItemMail: (mail: BotItemMail) => Promise<boolean>
 }
 
-export function botSessionHooks(runtime: OrcaRuntimeService): BotSessionHooks {
+export function botSessionHooks(runtime: WhaleRuntimeService): BotSessionHooks {
   const bots = createBotLookupIndex(() => runtime.bots.list())
   const routeIdleItem = createBotIdleItemChatRouter()
   const notes = createBotTurnNotes({

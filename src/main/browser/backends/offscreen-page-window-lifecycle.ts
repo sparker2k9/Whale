@@ -4,7 +4,7 @@ import { resolveMainBundleDir } from '../../worker-threads/worker-thread-entry-p
 import { redactBrowserMetadata } from '../../../shared/browser/browser-metadata-redaction'
 import { redactKagiSessionToken } from '../../../shared/browser/navigation/browser-url'
 import { browserPageAttachFailureReason } from '../../../shared/browser/guest-lifecycle/browser-guest-discard-protection'
-import { ORCA_BROWSER_GUEST_WEB_PREFERENCES } from '../../../shared/browser/guest-lifecycle/browser-guest-web-preferences'
+import { WHALE_BROWSER_GUEST_WEB_PREFERENCES } from '../../../shared/browser/guest-lifecycle/browser-guest-web-preferences'
 import { BrowserError } from '../browser-error'
 import type { BrowserSessionProfile } from '../../../shared/browser/workspaces/browser-workspace-types'
 import { CookieClearInProgress } from '../sessions/profiles/browser-session-lazy-init-state'
@@ -149,8 +149,8 @@ export async function prepareOffscreenProfile<T>(
           throw new BrowserError(
             'browser_session_cookie_restore_unread',
             process.platform === 'linux'
-              ? 'Cannot read saved cookies. Set up and unlock GNOME Keyring or KWallet on the host, restart Orca with the matching --password-store setting, then try again.'
-              : 'Cannot read saved cookies. Unlock the host’s login keychain, restart orca serve from a signed-in desktop session, then try again.'
+              ? 'Cannot read saved cookies. Set up and unlock GNOME Keyring or KWallet on the host, restart Whale with the matching --password-store setting, then try again.'
+              : 'Cannot read saved cookies. Unlock the host’s login keychain, restart whale serve from a signed-in desktop session, then try again.'
           )
         }
         if (!(error instanceof CookieClearInProgress)) {
@@ -254,7 +254,7 @@ export function createOffscreenPageWindow(partition: string): BrowserWindow {
     width: DEFAULT_VIEWPORT_WIDTH,
     height: DEFAULT_VIEWPORT_HEIGHT,
     webPreferences: {
-      ...ORCA_BROWSER_GUEST_WEB_PREFERENCES,
+      ...WHALE_BROWSER_GUEST_WEB_PREFERENCES,
       partition,
       // Reports typed form input, so Memory Saver keeps these pages as it keeps desktop ones.
       preload: join(resolveMainBundleDir(__dirname), 'browser-offscreen-page-preload.js'),

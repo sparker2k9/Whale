@@ -5,7 +5,7 @@ import nacl from 'tweetnacl'
 import { z } from 'zod'
 import { afterEach, describe, expect, it } from 'vitest'
 import { SharedBotHosts } from './shared-bot-hosts'
-import { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { UNREADABLE_ANSWER } from '../../connector-cloud/connector-cloud-request'
 import { SharedBotHeldSends } from './shared-bot-held-sends'
 import { SharedBotHeldUploads } from './shared-bot-held-uploads'
@@ -186,7 +186,7 @@ describe('shared agent pairing', () => {
   })
 
   it('tells its phone through botsChanged of a share it reached, with no bots of its own', async () => {
-    const runtime = new OrcaRuntimeService()
+    const runtime = new WhaleRuntimeService()
     expect(runtime.bots.list()).toEqual([])
     const events: unknown[] = []
     runtime.onClientEvent((event) => void (event.type === 'botsChanged' && events.push(event)))
@@ -479,7 +479,7 @@ describe('a held message and a cloud read that cross', () => {
   it('settles a message kept from an earlier run that the cloud no longer lists, so its chat goes live', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'shared-bot-aged-'))
     dirs.push(dir)
-    // Held, then Orca quit before any read listed it; the cloud aged it out meanwhile.
+    // Held, then Whale quit before any read listed it; the cloud aged it out meanwhile.
     const kept = entry({
       hostKey: HOST_KEY,
       held: [{ clientMessageId: 'm1', chat: { sessionId: 'chat-0001' }, text: 'Hi', sentAt: 0 }]

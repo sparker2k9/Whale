@@ -5,7 +5,7 @@ import {
   DESKTOP_BROWSER_BRIDGE_NOT_FORWARDED_CODE,
   DESKTOP_BROWSER_BRIDGE_UNAVAILABLE_CODE
 } from '../../../shared/browser/client-hosting/desktop-browser-bridge-protocol'
-import { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { executeDesktopBrowserBridgeRequest } from './desktop-browser-bridge-executor'
 import { DesktopBrowserBridgeHostFiles } from './desktop-browser-bridge-host-files'
 import {
@@ -14,7 +14,7 @@ import {
 } from './desktop-browser-bridge-rpc-dispatcher'
 
 function bridge() {
-  const runtime = new OrcaRuntimeService(null)
+  const runtime = new WhaleRuntimeService(null)
   const tabList = vi.spyOn(runtime, 'browserTabList').mockResolvedValue({ tabs: [] })
   const cookieGet = vi
     .spyOn(runtime, 'browserCookieGet')
@@ -27,7 +27,7 @@ function bridge() {
     dispatchDesktopBrowserBridgeRpc(dispatcher, method, params)
   )
   const hostFiles = new DesktopBrowserBridgeHostFiles({
-    stagingRoot: path.join(tmpdir(), `orca-bridge-test-${process.pid}`),
+    stagingRoot: path.join(tmpdir(), `whale-bridge-test-${process.pid}`),
     hostLabel: () => 'host'
   })
   const execute = (method: string, signal?: AbortSignal, params: Record<string, unknown> = {}) =>
@@ -118,7 +118,7 @@ describe('desktop browser bridge restricted dispatcher', () => {
   it('resolves a copied workspace tab id to its page id without leaking out-of-scope pages', async () => {
     const { dispatch } = bridge()
     const hostFiles = new DesktopBrowserBridgeHostFiles({
-      stagingRoot: path.join(tmpdir(), `orca-bridge-alias-test-${process.pid}`),
+      stagingRoot: path.join(tmpdir(), `whale-bridge-alias-test-${process.pid}`),
       hostLabel: () => 'host'
     })
     const seenPages: (string | null)[] = []

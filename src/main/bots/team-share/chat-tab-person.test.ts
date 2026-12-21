@@ -15,6 +15,6 @@ describe('chatPersonOf without an orchestration database', () => {
         throw new Error('gone')
       }
     }
-    expect(chatPersonOf(sources, [], 'orca-session-1')).toEqual({ starter: 'owner', tab: 'owner' })
+    expect(chatPersonOf(sources, [], 'whale-session-1')).toEqual({ starter: 'owner', tab: 'owner' })
   })
 })

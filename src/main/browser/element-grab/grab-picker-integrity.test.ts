@@ -14,7 +14,7 @@ import { isPickedElementPresent } from './grab-picked-element'
 // picker's cleanup and pick control through its global, so only the preload's own references count.
 afterEach(() => {
   document.body.replaceChildren()
-  for (const host of document.querySelectorAll('#__orca-grab-host')) {
+  for (const host of document.querySelectorAll('#__whale-grab-host')) {
     host.remove()
   }
 })
@@ -35,7 +35,7 @@ it('reports a clean page only when the overlay host it armed is really gone, wha
   const guest = guestWith(async (code) => {
     if (code === 'arm') {
       const host = document.createElement('div')
-      host.id = '__orca-grab-host'
+      host.id = '__whale-grab-host'
       document.documentElement.appendChild(host)
       hosts.push(host)
       // A page-substituted cleanup: claims success and leaves the overlay in place.
@@ -56,7 +56,7 @@ it('still removes a failed arm’s hosts when its page-side teardown throws, so 
     if (code === 'ambiguous') {
       for (let i = 0; i < 2; i++) {
         const host = document.createElement('div')
-        host.id = '__orca-grab-host'
+        host.id = '__whale-grab-host'
         document.documentElement.appendChild(host)
         hosts.push(host)
       }
@@ -76,7 +76,7 @@ it('keeps a clean negative after a failed arm until every overlay host it left i
   const hosts: HTMLElement[] = []
   const addHost = (parent: Element): HTMLElement => {
     const host = document.createElement('div')
-    host.id = '__orca-grab-host'
+    host.id = '__whale-grab-host'
     parent.appendChild(host)
     hosts.push(host)
     return host
@@ -162,7 +162,7 @@ it('keeps presence tied to the originally picked node and refuses a pick the tru
   window.dispatchEvent(new MouseEvent('click', { clientX: 5, clientY: 5 }))
   await expect(requestGrabExecution(guest, 'pick', { capturePick: 'held' })).resolves.toEqual({
     ok: true,
-    value: { __orcaCancelled: true }
+    value: { __whaleCancelled: true }
   })
 })
 
@@ -216,7 +216,7 @@ it('keeps hit testing around the live picker after a replacement arm the preload
           : true
     }
     const host = document.createElement('div')
-    host.id = '__orca-grab-host'
+    host.id = '__whale-grab-host'
     document.documentElement.appendChild(host)
     hosts.push(host)
     return code === 'rejected' ? 'not a control' : () => true

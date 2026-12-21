@@ -1,5 +1,5 @@
 import { isAgentBrowserStaleRefError } from '../protocol/agent-browser-batch-command'
-import { ORCA_TAB_SESSION_PREFIX } from '../session-lifecycle/agent-browser-session-name'
+import { WHALE_TAB_SESSION_PREFIX } from '../session-lifecycle/agent-browser-session-name'
 
 // Stale refs need a distinct code so agents can retry with a fresh snapshot.
 export function classifyErrorCode(message: string): string {
@@ -15,13 +15,13 @@ export function isTabClosedTransportError(message: string): boolean {
   )
 }
 
-/** agent-browser's handshake error when Orca's CDP proxy refuses its endpoint (wrong or missing token). */
+/** agent-browser's handshake error when Whale's CDP proxy refuses its endpoint (wrong or missing token). */
 export function isCdpProxyRejectedError(message: string): boolean {
   return /websocket connect failed\b.*\b40[34]\b/i.test(message)
 }
 
 export function pageUnavailableMessageForSession(sessionName: string): string {
-  const prefix = ORCA_TAB_SESSION_PREFIX
+  const prefix = WHALE_TAB_SESSION_PREFIX
   const browserPageId = sessionName.startsWith(prefix) ? sessionName.slice(prefix.length) : null
   return browserPageId
     ? `Browser page ${browserPageId} is no longer available`

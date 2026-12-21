@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, expect, it, vi } from 'vitest'
 import { z } from 'zod'
-import { OrcaRuntimeRpcServer } from '../../runtime/rpc/server/runtime-rpc'
+import { WhaleRuntimeRpcServer } from '../../runtime/rpc/server/runtime-rpc'
 import type { AuthenticatedMobileSocket } from '../../runtime/rpc/mobile/mobile-socket-wiring'
 import { devicePrincipalOf } from '../../runtime/rpc/server/pairing/device-principal'
 import { ELECTRON_REMOTE_RUNTIME_CLIENT_CAPABILITIES } from '../../../shared/remote-runtime/protocol/electron-remote-runtime-client-capabilities'
@@ -41,7 +41,7 @@ const Created = z.object({ tab: z.looseObject({ id: z.string(), parentTabId: z.s
 /** The owner's laptop, paired to the host, signed in on its socket handler naming `viewed`. */
 function ownersLaptopViews(r: Rig, viewed: string = TEAMMATE.accountId) {
   const devices = r.runtime.botShareDevices
-  const server = new OrcaRuntimeRpcServer({
+  const server = new WhaleRuntimeRpcServer({
     runtime: r.runtime,
     userDataPath: mkdtempSync(join(tmpdir(), 'teammate-owner-device-view-'))
   })
@@ -139,12 +139,12 @@ it('refuses the laptop’s view while sharing is off, of a share not accepted, a
   const view = ownersLaptopViews(r)
   await view.ok('session.tabs.list', { worktree: view.worktree })
 
-  delete process.env.ORCA_TEST_TEAM_SHARING
+  delete process.env.WHALE_TEST_TEAM_SHARING
   expect(await view.call('session.tabs.list', { worktree: view.worktree })).toMatchObject({
     ok: false,
     error: { code: 'forbidden' }
   })
-  process.env.ORCA_TEST_TEAM_SHARING = '1'
+  process.env.WHALE_TEST_TEAM_SHARING = '1'
 
   // Someone the agent isn't shared with.
   const stranger = ownersLaptopViews(r, 'usr_stranger')

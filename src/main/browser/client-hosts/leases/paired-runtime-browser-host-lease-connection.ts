@@ -15,7 +15,7 @@ import type {
 } from '../../../../shared/remote-runtime/requests/remote-runtime-subscription-contract'
 import { RemoteRuntimeClientError } from '../../../../shared/remote-runtime/remote-runtime-client-error'
 import { createBrowserClientHostAttachRequest } from '../lifecycle/browser-client-host-attach-request'
-import { isOrcadIdleStopClose } from '../../../../shared/remote-runtime/orcad-lifecycle/orcad-idle-stop-signal'
+import { isWhaledIdleStopClose } from '../../../../shared/remote-runtime/whaled-lifecycle/whaled-idle-stop-signal'
 import {
   browserHostLeaseIdleCapabilities,
   browserHostIdleStopRefusal,
@@ -152,7 +152,7 @@ export class PairedRuntimeBrowserHostLeaseConnection {
       onClose: (closeCode, closeReason) =>
         this.fail(
           // Stopped idle: not a dropped link to reconnect, or the reconnect could boot the distro.
-          isOrcadIdleStopClose(closeCode, closeReason)
+          isWhaledIdleStopClose(closeCode, closeReason)
             ? browserHostLeaseIdleStoppedError()
             : new RemoteRuntimeClientError(
                 'remote_runtime_unavailable',

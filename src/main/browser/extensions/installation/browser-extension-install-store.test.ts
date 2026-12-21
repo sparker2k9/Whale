@@ -71,7 +71,7 @@ describe('browser extension install store', () => {
   ])(
     'refuses writes and preserves installed.json byte-for-byte on %s',
     async (_label, rawContents) => {
-      const directory = makeTempDir('orca-extension-store-')
+      const directory = makeTempDir('whale-extension-store-')
       const installedPath = join(directory, 'installed.json')
       writeFileSync(installedPath, rawContents)
 
@@ -87,7 +87,7 @@ describe('browser extension install store', () => {
   )
 
   it('loads valid siblings of an unparseable newer-build row while writes and sweeps stay fail-closed', async () => {
-    const directory = makeTempDir('orca-extension-store-')
+    const directory = makeTempDir('whale-extension-store-')
     const installedPath = join(directory, 'installed.json')
     const rawContents = JSON.stringify([record(ID_A), { ...record(ID_B), source: 'enterprise' }])
     writeFileSync(installedPath, rawContents)
@@ -112,7 +112,7 @@ describe('browser extension install store', () => {
   })
 
   it('never reads a non-ENOENT read failure as empty and writes all entries once readable', () => {
-    const directory = makeTempDir('orca-extension-store-')
+    const directory = makeTempDir('whale-extension-store-')
     const installedPath = join(directory, 'installed.json')
     // A directory at installed.json triggers a real cross-platform non-ENOENT read error (EISDIR).
     mkdirSync(installedPath)
@@ -132,7 +132,7 @@ describe('browser extension install store', () => {
   })
 
   it('treats missing installed.json as empty and keeps cache unchanged when persist fails', () => {
-    const directory = makeTempDir('orca-extension-store-')
+    const directory = makeTempDir('whale-extension-store-')
     const store = new BrowserExtensionInstallStore(directory)
     expect(store.listIfReadable()).toEqual([])
 
@@ -147,7 +147,7 @@ describe('browser extension install store', () => {
   })
 
   it('discards staged folder without touching existing version when installed.json is unreadable, and rolls back target when save fails after rename', async () => {
-    mocks.userData = makeTempDir('orca-extension-webstore-commit-')
+    mocks.userData = makeTempDir('whale-extension-webstore-commit-')
     const storeRoot = join(mocks.userData, 'browser-extensions')
     const installedPath = join(storeRoot, 'installed.json')
     const existingVersionDir = join(storeRoot, ID_A, '1.0')

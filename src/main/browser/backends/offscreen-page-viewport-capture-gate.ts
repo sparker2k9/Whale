@@ -11,7 +11,7 @@ type Gate = { captures: Set<Promise<unknown>>; viewportChange: Promise<void> | n
 // A page that stopped drawing leaves captures and frames pending; it cannot draw the crashing frame either.
 const CAPTURE_SETTLE_LIMIT_MS = 1_000
 const NEW_SIZE_FRAME_LIMIT_MS = 500
-const FRAME_WAIT_WORLD_NAME = 'orca-viewport-frame-wait'
+const FRAME_WAIT_WORLD_NAME = 'whale-viewport-frame-wait'
 // Covers both waits plus a slow viewport reply.
 const VIEWPORT_CHANGE_HOLD_LIMIT_MS = 5_000
 // The second frame starts only after the first, at the new size, was submitted.

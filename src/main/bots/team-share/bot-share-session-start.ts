@@ -3,7 +3,7 @@
 // only when it is already theirs, never the owner's or another teammate's.
 import type { Bot } from '../../../shared/bot-types'
 import type { BotShareCallerScope } from '../../runtime/rpc/callers/rpc-caller-scope'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { startBotSession } from '../bot-chat-session'
 import { openEmptyBotChat, runtimeBotChatTreeHost } from '../bot-chat-tree-host'
 import { botShareAsker, emptyChatReusableBy } from './bot-share-chats'
@@ -12,7 +12,7 @@ import { OWNER_ACTS_FOR } from '../../../shared/bots/bot-acts-for'
 import { teammateTabListKey } from './teammate-rules'
 
 export async function startBotShareSession(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   bot: Bot,
   scope: BotShareCallerScope,
   /** Their device's id for this new chat: one chat per id, whether it comes live or held. */
@@ -43,7 +43,7 @@ export async function startBotShareSession(
 }
 
 async function startNewBotShareSession(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   bot: Bot,
   scope: BotShareCallerScope
 ): Promise<string> {

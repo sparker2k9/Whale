@@ -21,7 +21,7 @@ export function carriesBotFirstRunRules(
 }
 
 /** Null outside first run. `soul`: SOUL.md as the turn read it; null when the read failed. The bot
- *  may write it only when it is confirmed missing or still as Orca seeded it. Any other file, or one
+ *  may write it only when it is confirmed missing or still as Whale seeded it. Any other file, or one
  *  that could not be read, may be the owner's and gets the append-only rule. */
 export async function botTurnFirstRunRules(
   fs: Partial<Pick<BotHomeFilesystem, 'fileMissing'>>,

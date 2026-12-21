@@ -10,7 +10,7 @@ import type { RuntimeMobileSessionTabsResult } from '../../../shared/remote-runt
 import { setStructuredAgentSessionHost } from '../../native-chat/agent-session-wire/host/structured-agent-session-registry'
 import type { StructuredAgentSessionHost } from '../../native-chat/agent-session-wire/host/structured-agent-session-host'
 import { OrchestrationDb } from '../../runtime/orchestration/db/orchestration-db'
-import { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import type { RpcCallerScope } from '../../runtime/rpc/callers/rpc-caller-scope'
 import { RpcDispatcher } from '../../runtime/rpc/dispatcher'
 import type { RpcDispatchStreamingOptions } from '../../runtime/rpc/dispatch/dispatcher-stream-options'
@@ -44,7 +44,7 @@ const OWNERS_IN_AGENT_REPO = 'repo-agent::/work/owner-in-agent-repo'
 const WORKER_2 = 'repo-agent::/work/agent-task-2'
 const alice: BotRequestAsker = {
   kind: 'person',
-  source: 'orca',
+  source: 'whale',
   userId: 'acct-alice',
   workspaceId: null,
   role: 'member'
@@ -80,7 +80,7 @@ const repo = (id: string, projectGroupId: string) => ({
 
 let directory: string
 let db: OrchestrationDb
-let runtime: OrcaRuntimeService
+let runtime: WhaleRuntimeService
 let dispatcher: RpcDispatcher
 let scanned: string[]
 let lineage: Record<string, unknown>
@@ -105,7 +105,7 @@ beforeEach(() => {
   }
   scanned = [WORKER, OWNERS, OWNERS_IN_AGENT_REPO]
   lineage = { [`worktree:${WORKER}`]: workerRecord(WORKER) }
-  runtime = new OrcaRuntimeService(fake(store))
+  runtime = new WhaleRuntimeService(fake(store))
   // The host's cached worktree scan, which the set reads.
   vi.spyOn(
     fake<{ listResolvedWorktreeSnapshot: () => Promise<unknown> }>(runtime),
@@ -237,7 +237,7 @@ const StreamedEvent = z.looseObject({
 })
 
 describe('a workspace teammate on a shared agent', () => {
-  it('is admitted to workspace methods only when its Orca works in workspaces, never to the owner’s own', async () => {
+  it('is admitted to workspace methods only when its Whale works in workspaces, never to the owner’s own', async () => {
     expect(await call(CHATS_ONLY, 'repo.list', {})).toMatchObject({ code: 'forbidden' })
     expect(await call(TEAMMATE, 'repo.list', {})).toHaveProperty('result')
     for (const method of ['notifications.subscribe', 'accounts.subscribe', 'settings.set']) {
