@@ -31,7 +31,7 @@ import { startGitCommonPrimaryPolling } from '../../../ipc/worktrees/git/worktre
 const FIXED_RESET_EPOCH_S = 1_900_000_000
 
 function createTempLocalGitRepo(): string {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-no-remote-pr-'))
+  const dir = mkdtempSync(join(tmpdir(), 'whale-no-remote-pr-'))
   execFileSync('git', ['init', '-b', 'main'], { cwd: dir, stdio: 'ignore' })
   execFileSync('git', ['config', 'user.email', 'test@example.com'], { cwd: dir, stdio: 'ignore' })
   execFileSync('git', ['config', 'user.name', 'Test'], { cwd: dir, stdio: 'ignore' })

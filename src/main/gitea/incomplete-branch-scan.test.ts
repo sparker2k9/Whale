@@ -18,7 +18,7 @@ afterEach(() => {
 })
 
 it('keeps found reviews but cannot confirm absence from a capped list', async () => {
-  vi.stubEnv('ORCA_GITEA_API_BASE_URL', 'https://gitea.example/api/v1')
+  vi.stubEnv('WHALE_GITEA_API_BASE_URL', 'https://gitea.example/api/v1')
   const review = (number: number, branch: string) => ({
     number,
     title: 'Existing review',
@@ -64,7 +64,7 @@ it('keeps found reviews but cannot confirm absence from a capped list', async ()
 })
 
 it('confirms absence after reaching the end of the list', async () => {
-  vi.stubEnv('ORCA_GITEA_API_BASE_URL', 'https://gitea.example/api/v1')
+  vi.stubEnv('WHALE_GITEA_API_BASE_URL', 'https://gitea.example/api/v1')
   setMainHttpClient({ fetch: async () => Response.json([]), proxySession: () => null })
 
   await expect(getGiteaPullRequestForBranchOrThrow('/repo', 'missing')).resolves.toBeNull()

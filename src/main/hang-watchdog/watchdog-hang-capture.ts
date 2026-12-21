@@ -3,7 +3,7 @@ import { createNativeHangCaptureId, NativeHangCaptureStore } from './native-hang
 import type { NativeHangProcessMetadata } from './native-hang-report'
 import type { HangObservation } from './hang-observations'
 import type { captureNativeHang } from './native-hang-capture'
-import type { runProcess } from '@orca/process-host'
+import type { runProcess } from '@whale/process-host'
 
 type NativeCaptureOwner = { stop?: () => void }
 type NativeCaptureModule = { captureNativeHang: typeof captureNativeHang }
@@ -20,7 +20,7 @@ export function preloadHangCaptureModules(): ReturnType<typeof setTimeout> {
     if (process.platform !== 'darwin') {
       return
     }
-    void Promise.all([import('./native-hang-capture'), import('@orca/process-host')])
+    void Promise.all([import('./native-hang-capture'), import('@whale/process-host')])
       .then(([native, host]) => {
         preloaded = { native, host }
       })

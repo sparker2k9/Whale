@@ -35,28 +35,28 @@ class FakeChildProcess extends EventEmitter {
 }
 
 describe('launchWatcherChild Rust sidecar fallback latch', () => {
-  const originalSidecarBin = process.env.ORCA_SIDECAR_BIN
-  const originalUseRust = process.env.ORCA_USE_RUST_WATCHER
+  const originalSidecarBin = process.env.WHALE_SIDECAR_BIN
+  const originalUseRust = process.env.WHALE_USE_RUST_WATCHER
 
   beforeEach(() => {
     spawnMock.mockReset()
     forkMock.mockReset()
     resetRustSidecarStateForTest()
-    process.env.ORCA_SIDECAR_BIN = '/fake/orca-sidecar'
-    delete process.env.ORCA_USE_RUST_WATCHER
+    process.env.WHALE_SIDECAR_BIN = '/fake/whale-sidecar'
+    delete process.env.WHALE_USE_RUST_WATCHER
   })
 
   afterEach(() => {
     resetRustSidecarStateForTest()
     if (originalSidecarBin === undefined) {
-      delete process.env.ORCA_SIDECAR_BIN
+      delete process.env.WHALE_SIDECAR_BIN
     } else {
-      process.env.ORCA_SIDECAR_BIN = originalSidecarBin
+      process.env.WHALE_SIDECAR_BIN = originalSidecarBin
     }
     if (originalUseRust === undefined) {
-      delete process.env.ORCA_USE_RUST_WATCHER
+      delete process.env.WHALE_USE_RUST_WATCHER
     } else {
-      process.env.ORCA_USE_RUST_WATCHER = originalUseRust
+      process.env.WHALE_USE_RUST_WATCHER = originalUseRust
     }
   })
 

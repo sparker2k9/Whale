@@ -13,7 +13,7 @@ afterEach(async () => {
 })
 
 async function createRepoWithTrackedFile(trackedPath: string): Promise<string> {
-  const repo = await mkdtemp(path.join(tmpdir(), 'orca-restore-collision-'))
+  const repo = await mkdtemp(path.join(tmpdir(), 'whale-restore-collision-'))
   repos.push(repo)
   const git = (...args: string[]) => execFileSync('git', args, { cwd: repo, encoding: 'utf8' })
   git('init', '--quiet')
@@ -76,7 +76,7 @@ it('restores over a replacement directory whose untracked files are all being di
 })
 
 it('matches backslash-separated Windows request paths against what is in the way', async () => {
-  const repo = await mkdtemp(path.join(tmpdir(), 'orca-restore-collision-'))
+  const repo = await mkdtemp(path.join(tmpdir(), 'whale-restore-collision-'))
   repos.push(repo)
   await mkdir(path.join(repo, 'docs', 'nested'), { recursive: true })
   await writeFile(path.join(repo, 'docs', 'draft.md'), 'draft content\n')

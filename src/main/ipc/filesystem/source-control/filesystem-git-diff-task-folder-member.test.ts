@@ -25,7 +25,7 @@ function git(cwd: string, ...args: string[]): void {
 }
 
 it('diffs a Task Folder member checkout only for the workspace that records it', async () => {
-  base = realpathSync(mkdtempSync(join(tmpdir(), 'orca-task-folder-diff-')))
+  base = realpathSync(mkdtempSync(join(tmpdir(), 'whale-task-folder-diff-')))
   const source = join(base, 'parent', 'api')
   mkdirSync(source, { recursive: true })
   git(source, 'init', '-q', '-b', 'main')

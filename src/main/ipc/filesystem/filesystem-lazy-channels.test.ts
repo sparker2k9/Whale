@@ -12,7 +12,7 @@ const { handlers, groups } = vi.hoisted(() => {
 })
 
 vi.mock('electron', () => ({
-  app: { getPath: () => '/tmp/orca-test', on: vi.fn(), isPackaged: false },
+  app: { getPath: () => '/tmp/whale-test', on: vi.fn(), isPackaged: false },
   shell: {},
   dialog: {},
   BrowserWindow: { getAllWindows: () => [] },

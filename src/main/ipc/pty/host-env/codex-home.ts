@@ -28,8 +28,8 @@ export function shouldSkipCodexHomeEnvForWindowsShell(
   return isWslTerminalSpawn(shellPath, cwd)
 }
 
-// System-default real-home launches must remove inherited Orca overrides when no managed home is selected.
-export function shouldStripInheritedOrcaCodexHome(args: {
+// System-default real-home launches must remove inherited Whale overrides when no managed home is selected.
+export function shouldStripInheritedWhaleCodexHome(args: {
   target: CodexAccountSelectionTarget
   selectedCodexHomePath: string | null
   skipCodexHomeEnv: boolean
@@ -40,21 +40,21 @@ export function shouldStripInheritedOrcaCodexHome(args: {
   )
 }
 
-export const CODEX_HOME_ENV_KEYS = ['CODEX_HOME', 'ORCA_CODEX_HOME'] as const
+export const CODEX_HOME_ENV_KEYS = ['CODEX_HOME', 'WHALE_CODEX_HOME'] as const
 
-// Remove only overrides matching Orca's private marker, then drop the marker so wrappers cannot restore them; preserve user CODEX_HOME (#8606).
-export function stripInheritedOrcaCodexHomeOverride(baseEnv: Record<string, string>): void {
-  for (const key of getLocalOrcaCodexHomeEnvKeysToDelete(baseEnv)) {
+// Remove only overrides matching Whale's private marker, then drop the marker so wrappers cannot restore them; preserve user CODEX_HOME (#8606).
+export function stripInheritedWhaleCodexHomeOverride(baseEnv: Record<string, string>): void {
+  for (const key of getLocalWhaleCodexHomeEnvKeysToDelete(baseEnv)) {
     delete baseEnv[key]
   }
 }
 
 // Local spawns share this environment; persistent daemons must compare their own inherited values.
-export function getLocalOrcaCodexHomeEnvKeysToDelete(env: Record<string, string>): string[] {
-  const inheritedOrcaOverride = env.ORCA_CODEX_HOME ?? process.env.ORCA_CODEX_HOME
+export function getLocalWhaleCodexHomeEnvKeysToDelete(env: Record<string, string>): string[] {
+  const inheritedWhaleOverride = env.WHALE_CODEX_HOME ?? process.env.WHALE_CODEX_HOME
   const inheritedCodexHome = env.CODEX_HOME ?? process.env.CODEX_HOME
-  const keysToDelete = ['ORCA_CODEX_HOME']
-  if (inheritedOrcaOverride && inheritedCodexHome === inheritedOrcaOverride) {
+  const keysToDelete = ['WHALE_CODEX_HOME']
+  if (inheritedWhaleOverride && inheritedCodexHome === inheritedWhaleOverride) {
     keysToDelete.push('CODEX_HOME')
   }
   return keysToDelete

@@ -9,7 +9,7 @@ const NOW = 4_000_000_000_000
 describe('currentHangBlockingCall', () => {
   it('names the innermost call main is inside, redacted, then its caller, then nothing', () => {
     ensureMainBlockingCallSlot()
-    const path = '/Users/someone/Library/Application Support/orca/agent-session-domain.db'
+    const path = '/Users/someone/Library/Application Support/whale/agent-session-domain.db'
     const sql = "SELECT * FROM t WHERE id = 'secret'"
     const outer = enterSyncCall('fs.openSync', path)
     const inner = enterSyncCall('state.db', sql)

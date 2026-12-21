@@ -135,7 +135,7 @@ const stoppedPartway = (destinationPath: string, reason: string): string =>
 async function anotherAppSaves(destinationPath: string): Promise<void> {
   const theirs = path.join(path.dirname(destinationPath), 'their-save')
   await fs.writeFile(theirs, 'theirs')
-  // Windows can't rename over a file Orca still holds open, but the name can be removed first.
+  // Windows can't rename over a file Whale still holds open, but the name can be removed first.
   await fs.rm(destinationPath, { force: true })
   await fs.rename(theirs, destinationPath)
 }
@@ -157,8 +157,8 @@ describe('moving a download into Downloads on a volume without hard links', () =
   it.each<[string, Trouble, 'atTrouble' | 'onInspect']>([
     ['write fails, saved as it fails', { write: true }, 'atTrouble'],
     ['close fails, saved as it fails', { close: true }, 'atTrouble'],
-    ['write fails, saved when Orca looks at the name', { write: true }, 'onInspect'],
-    ['close fails, saved when Orca looks at the name', { close: true }, 'onInspect']
+    ['write fails, saved when Whale looks at the name', { write: true }, 'onInspect'],
+    ['close fails, saved when Whale looks at the name', { close: true }, 'onInspect']
   ])(
     'never removes a file another app saved under the name (%s)',
     async (_name, trouble, moment) => {
@@ -170,7 +170,7 @@ describe('moving a download into Downloads on a volume without hard links', () =
         }
       }
       const { dir, destinationPath, outcome } = await copyWithTrouble(trouble, { [moment]: save })
-      // Orca never looked at the name: the app saves now, after Orca stopped.
+      // Whale never looked at the name: the app saves now, after Whale stopped.
       await save(destinationPath)
 
       // Custody first, whatever the error says.

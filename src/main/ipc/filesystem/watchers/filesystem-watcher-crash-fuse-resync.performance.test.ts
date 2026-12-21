@@ -13,10 +13,10 @@ import { notifyMainWindowBecameVisible } from '../../../window/visibility/main-w
 // Guards #52678: crash-fuse cooldown resyncs must not keep a timer running while the window is hidden.
 // Why every input: a windowless launch keeps resyncing, and an inherited E2E variable would make every launch windowless.
 function stubLaunch(background: boolean): void {
-  vi.stubEnv('ORCA_BACKGROUND_LAUNCH', background ? '1' : '')
-  vi.stubEnv('ORCA_ORCAD_SIDECAR', '')
-  vi.stubEnv('ORCA_E2E_HEADLESS', '')
-  vi.stubEnv('ORCA_E2E_HEADFUL', '')
+  vi.stubEnv('WHALE_BACKGROUND_LAUNCH', background ? '1' : '')
+  vi.stubEnv('WHALE_WHALED_SIDECAR', '')
+  vi.stubEnv('WHALE_E2E_HEADLESS', '')
+  vi.stubEnv('WHALE_E2E_HEADFUL', '')
 }
 
 describe('crash-fuse cooldown resync while hidden', () => {

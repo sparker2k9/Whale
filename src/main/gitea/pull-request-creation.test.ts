@@ -24,8 +24,8 @@ afterEach(() => {
 const input = { provider: 'gitea', base: 'main', head: 'feature', title: 'A change' } as const
 
 function stubFetch(createResponse: (init?: RequestInit) => Response): void {
-  vi.stubEnv('ORCA_GITEA_TOKEN', 'test-token')
-  vi.stubEnv('ORCA_GITEA_API_BASE_URL', 'https://gitea.example')
+  vi.stubEnv('WHALE_GITEA_TOKEN', 'test-token')
+  vi.stubEnv('WHALE_GITEA_API_BASE_URL', 'https://gitea.example')
   setMainHttpClient({
     fetch: async (_input: string | URL, init?: RequestInit) =>
       init?.method === 'POST'
@@ -74,13 +74,13 @@ it('does not suggest creation completed when a success response is a non-JSON pa
   })
 })
 
-it('only attaches ORCA_GITEA_TOKEN when ORCA_GITEA_API_BASE_URL matches the request origin', () => {
-  vi.stubEnv('ORCA_GITEA_TOKEN', 'secret-token')
-  vi.stubEnv('ORCA_GITEA_API_BASE_URL', '')
+it('only attaches WHALE_GITEA_TOKEN when WHALE_GITEA_API_BASE_URL matches the request origin', () => {
+  vi.stubEnv('WHALE_GITEA_TOKEN', 'secret-token')
+  vi.stubEnv('WHALE_GITEA_API_BASE_URL', '')
   expect(giteaAuthHeadersForBaseUrl('https://attacker.example/api/v1')).toEqual({})
   expect(isGiteaReviewCreationAuthenticated()).toBe(false)
 
-  vi.stubEnv('ORCA_GITEA_API_BASE_URL', 'https://gitea.example')
+  vi.stubEnv('WHALE_GITEA_API_BASE_URL', 'https://gitea.example')
   expect(giteaAuthHeadersForBaseUrl('https://attacker.example/api/v1')).toEqual({})
   expect(giteaAuthHeadersForBaseUrl('https://gitea.example/api/v1')).toEqual({
     Authorization: 'token secret-token'
@@ -90,7 +90,7 @@ it('only attaches ORCA_GITEA_TOKEN when ORCA_GITEA_API_BASE_URL matches the requ
 
 it('only reroutes a repo through the Settings server URL when it is on that host', () => {
   const repo = { apiBaseUrl: 'https://gitea.example/api/v1' }
-  vi.stubEnv('ORCA_GITEA_API_BASE_URL', '')
+  vi.stubEnv('WHALE_GITEA_API_BASE_URL', '')
 
   setGiteaApiBaseUrlResolver(() => 'https://other.example')
   expect(giteaApiBaseUrlForRepo(repo)).toBe('https://gitea.example/api/v1')
@@ -105,13 +105,13 @@ it('only reroutes a repo through the Settings server URL when it is on that host
   )
 
   // The env override keeps its documented process-wide reach for uninferable remotes.
-  vi.stubEnv('ORCA_GITEA_API_BASE_URL', 'https://env.gitea.example')
+  vi.stubEnv('WHALE_GITEA_API_BASE_URL', 'https://env.gitea.example')
   expect(giteaApiBaseUrlForRepo(repo)).toBe('https://env.gitea.example/api/v1')
 })
 
 it('creates the PR on the repository host, not a Settings server on another host', async () => {
-  vi.stubEnv('ORCA_GITEA_TOKEN', 'secret-token')
-  vi.stubEnv('ORCA_GITEA_API_BASE_URL', '')
+  vi.stubEnv('WHALE_GITEA_TOKEN', 'secret-token')
+  vi.stubEnv('WHALE_GITEA_API_BASE_URL', '')
   setGiteaApiBaseUrlResolver(() => 'https://settings.example')
   const requested: string[] = []
   setMainHttpClient({
@@ -143,9 +143,9 @@ it('creates the PR on the repository host, not a Settings server on another host
   }
 })
 
-it('uses persisted giteaApiBaseUrl setting when ORCA_GITEA_API_BASE_URL is unset and lets env override it', () => {
-  vi.stubEnv('ORCA_GITEA_TOKEN', 'secret-token')
-  vi.stubEnv('ORCA_GITEA_API_BASE_URL', '')
+it('uses persisted giteaApiBaseUrl setting when WHALE_GITEA_API_BASE_URL is unset and lets env override it', () => {
+  vi.stubEnv('WHALE_GITEA_TOKEN', 'secret-token')
+  vi.stubEnv('WHALE_GITEA_API_BASE_URL', '')
   setGiteaApiBaseUrlResolver(() => 'https://gitea.example')
 
   expect(giteaAuthHeadersForBaseUrl('https://gitea.example/api/v1')).toEqual({
@@ -160,7 +160,7 @@ it('uses persisted giteaApiBaseUrl setting when ORCA_GITEA_API_BASE_URL is unset
   expect(isGiteaReviewCreationAuthenticated()).toBe(false)
 
   // Explicit env var takes precedence over settings.
-  vi.stubEnv('ORCA_GITEA_API_BASE_URL', 'https://env.gitea.example')
+  vi.stubEnv('WHALE_GITEA_API_BASE_URL', 'https://env.gitea.example')
   expect(giteaAuthHeadersForBaseUrl('https://env.gitea.example/api/v1')).toEqual({
     Authorization: 'token secret-token'
   })

@@ -33,7 +33,7 @@ afterEach(async () => {
 })
 
 async function connectStore({ dropEnd = false } = {}) {
-  const path = await mkdtemp(join(tmpdir(), 'orca-attachment-stream-'))
+  const path = await mkdtemp(join(tmpdir(), 'whale-attachment-stream-'))
   roots.push(path)
   const root = join(path, 'attachments')
   const store = new AgentSessionAttachmentStore(root, { hasSession: () => true })

@@ -100,7 +100,7 @@ describe('writing the waiting card again', () => {
   let dir: string
   let runs: GoogleSetupRuns
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), 'orca-google-setup-cards-'))
+    dir = mkdtempSync(join(tmpdir(), 'whale-google-setup-cards-'))
     runs = new GoogleSetupRuns(() => join(dir, 'runs.json'))
     state.runs = runs
   })

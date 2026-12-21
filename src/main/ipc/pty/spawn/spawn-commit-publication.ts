@@ -67,7 +67,7 @@ export function publishCommittedPtySpawn(input: PtySpawnCommitInput): PtySpawnOu
     state.isDaemonHostSpawn ? peekCodexPaneAccount(result.id) : null,
     input.registration.rendererLaunchAuthority?.launchToken ??
       result.launchNote?.launchToken ??
-      input.codexLaunchEnv?.ORCA_AGENT_LAUNCH_TOKEN
+      input.codexLaunchEnv?.WHALE_AGENT_LAUNCH_TOKEN
   )
   recordTerminalMcpPaneForSpawn({
     ptyId: result.id,

@@ -1,6 +1,6 @@
 /**
  * Converts a Parcel-style glob (including extglobs like `** /*.@(log|bak)`) into an anchored RegExp
- * matching normalized relative paths, matching `native/orca-sidecar/src/filter.rs`.
+ * matching normalized relative paths, matching `native/whale-sidecar/src/filter.rs`.
  */
 export function globIgnoreToRegExp(pattern: string, caseInsensitive = false): RegExp {
   const normalized = process.platform === 'win32' ? pattern.replace(/\\/g, '/') : pattern

@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from 'node:util'
-import type { PersistedState } from '../../../../shared/orca-profiles/persisted-state-types'
+import type { PersistedState } from '../../../../shared/whale-profiles/persisted-state-types'
 import type { PRInfo } from '../../../../shared/github/pull-requests/pull-request-types'
 import type { PRSnapshotReply } from '../../../../shared/github/pull-requests/refresh/pull-request-refresh-types'
 import type { Repo } from '../../../../shared/repository/repo-types'

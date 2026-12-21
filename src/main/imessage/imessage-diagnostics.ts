@@ -1,5 +1,5 @@
 import { release } from 'node:os'
-import { diagnosticsJson, resolveOrcaVersion } from '../connector-cloud/connector-diagnostics'
+import { diagnosticsJson, resolveWhaleVersion } from '../connector-cloud/connector-diagnostics'
 import type { IMessageCard, IMessageProblem } from '../../shared/connector-imessage-contract'
 import type { Transport } from './imessage-transport'
 
@@ -48,7 +48,7 @@ export function createIMessageDiagnostics(now: () => number) {
       generatedAt: new Date(at).toISOString(),
       platform: process.platform,
       arch: process.arch,
-      orcaVersion: version(resolveOrcaVersion()),
+      whaleVersion: version(resolveWhaleVersion()),
       osVersion: version(release()),
       nodeVersion: version(process.versions.node),
       electronVersion: version(process.versions.electron),

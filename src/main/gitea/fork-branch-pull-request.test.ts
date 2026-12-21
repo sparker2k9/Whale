@@ -39,7 +39,7 @@ function servePulls(...pulls: ReturnType<typeof review>[]): void {
 }
 
 beforeEach(() => {
-  vi.stubEnv('ORCA_GITEA_API_BASE_URL', 'https://gitea.example/api/v1')
+  vi.stubEnv('WHALE_GITEA_API_BASE_URL', 'https://gitea.example/api/v1')
   getReviewBranchSource.mockResolvedValue({ urls: ['https://gitea.example/team/repo.git'] })
 })
 

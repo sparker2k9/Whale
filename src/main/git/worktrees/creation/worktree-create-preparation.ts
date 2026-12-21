@@ -97,7 +97,7 @@ export async function prepareWorktreeCreateCheckout(
         }
         const workers = await checkoutWorkersArgs
         options.signal?.throwIfAborted()
-        // Prepared paths live under `<workspaceRoot>/.orca-preparing/<id>`.
+        // Prepared paths live under `<workspaceRoot>/.whale-preparing/<id>`.
         const workspaceRoot = dirname(dirname(worktreePath))
         const readyTemplate = getReadyCowTemplate(repoPath, workspaceRoot)
         const seededFromCow = readyTemplate
@@ -122,7 +122,7 @@ export async function prepareWorktreeCreateCheckout(
       })
     )
   } finally {
-    // Hidden `.orca-preparing/` checkouts are filtered from visible catalogs; only fence raw scans.
+    // Hidden `.whale-preparing/` checkouts are filtered from visible catalogs; only fence raw scans.
     bumpPreparationWorktreeScanGeneration(repoPath)
   }
 }

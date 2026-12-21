@@ -1,7 +1,7 @@
 import type { IPty } from 'node-pty'
 import { setImmediate } from 'node:timers/promises'
 import { expect, it } from 'vitest'
-import { getDefaultWorkspaceSession } from '../../../../shared/orca-profiles/constants'
+import { getDefaultWorkspaceSession } from '../../../../shared/whale-profiles/constants'
 import { DaemonPtyAdapter } from '../../../daemon/providers/adapter/daemon-pty-adapter'
 import {
   runCoalescedDaemonRestart,

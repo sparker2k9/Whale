@@ -4,7 +4,7 @@ import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import * as path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import type * as GitDiscardPathSafety from '../../../../shared/git/paths/git-discard-path-safety'
 import { bulkUnstageFiles, unstageFile } from './staging'
 import { bulkDiscardChanges, discardChanges } from './discard-changes'
@@ -53,7 +53,7 @@ describe('staging and discard preserve index authority', () => {
   let repo: string
 
   beforeEach(() => {
-    repo = mkdtempSync(path.join(tmpdir(), 'orca-real-git-'))
+    repo = mkdtempSync(path.join(tmpdir(), 'whale-real-git-'))
     gitInit(repo)
   })
 

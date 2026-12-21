@@ -8,7 +8,7 @@ import * as launch from '../child-lifecycle/parcel-watcher-child-launch'
 import * as ipc from '../child-lifecycle/parcel-watcher-child-messaging'
 import * as recovery from './parcel-watcher-child-recovery'
 import { resetWatcherChildRegistryForTest } from '../child-lifecycle/parcel-watcher-child-registry'
-import { WatcherSupervisorCapacityWait } from './parcel-watcher-supervisor-capacity-wait'
+import { WatcherSupervisWhalepacityWait } from './parcel-watcher-supervisor-capacity-wait'
 import { WatcherProcessCrashFuse } from './parcel-watcher-crash-fuse'
 import { WatcherDeliveryHealthMonitor } from '../event-delivery/parcel-watcher-delivery-health'
 import {
@@ -48,7 +48,7 @@ export class WatcherProcessSupervisor {
   private readonly deliveryHealth = new WatcherDeliveryHealthMonitor(this.records, this.crashFuse)
   private readonly pendingUnsubscribes = new Map<number, PendingWatcherUnsubscribe>()
   private readonly cancelledSubscribes = new WatcherCancellationTracker()
-  private readonly capacityWait = new WatcherSupervisorCapacityWait()
+  private readonly capacityWait = new WatcherSupervisWhalepacityWait()
   private ownedChildren = new WatcherOwnedChildren()
   private readonly drainingChildren = new Set<ChildProcess>()
 

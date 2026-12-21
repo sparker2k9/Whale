@@ -74,7 +74,7 @@ describe('notebook:startKernel', () => {
   })
 
   it('lets a workspace removal stop the kernel and tells the window it is gone', async () => {
-    const workspace = await mkdtemp(join(tmpdir(), 'orca-notebook-'))
+    const workspace = await mkdtemp(join(tmpdir(), 'whale-notebook-'))
     try {
       const notebookPath = join(workspace, 'a.ipynb')
       await writeFile(notebookPath, '{}')
@@ -111,7 +111,7 @@ describe('notebook:startKernel', () => {
   })
 
   it('does not mark the replacement kernel dead when removal stops the one it superseded', async () => {
-    const base = await mkdtemp(join(tmpdir(), 'orca-notebook-'))
+    const base = await mkdtemp(join(tmpdir(), 'whale-notebook-'))
     try {
       const notebookPath = join(base, 'a.ipynb')
       await writeFile(notebookPath, '{}')

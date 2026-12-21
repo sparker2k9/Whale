@@ -22,7 +22,7 @@ export function createIMessageWorkerQueue(userData: string, idleTeardownMs = 2_1
         currentWorkerEntryLayout(__dirname),
         'imessage-worker-entry.js'
       )
-      return spawnWorkerThread(path, { name: 'orca-imessage', workerData })
+      return spawnWorkerThread(path, { name: 'whale-imessage', workerData })
     },
     maxConsecutiveDeaths: 1,
     idleTeardownMs,

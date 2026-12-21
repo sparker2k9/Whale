@@ -22,7 +22,7 @@ vi.mock('../runtime-environments/requests/runtime-environment-transport-routing'
 it('keeps distro histories separate while pinning them to the Windows pairing', async ({
   onTestFinished
 }) => {
-  const root = mkdtempSync(join(tmpdir(), 'orca-vault-'))
+  const root = mkdtempSync(join(tmpdir(), 'whale-vault-'))
   onTestFinished(() => removeTempDirs([root]))
   const pairingCode = encodePairingOffer({
     v: 2,

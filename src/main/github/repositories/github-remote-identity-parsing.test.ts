@@ -15,36 +15,36 @@ describe('parseGitHubOwnerRepo', () => {
   })
 
   it('parses SCP-style GitHub SSH remotes with leading or trailing slashes', () => {
-    expect(parseGitHubOwnerRepo('git@github.com:/stablyai/orca.git')).toEqual({
-      owner: 'stablyai',
-      repo: 'orca'
+    expect(parseGitHubOwnerRepo('git@github.com:/sparker2k9/Whale.git')).toEqual({
+      owner: 'sparker2k9',
+      repo: 'whale'
     })
-    expect(parseGitHubOwnerRepo('git@github.com:stablyai/orca/')).toEqual({
-      owner: 'stablyai',
-      repo: 'orca'
+    expect(parseGitHubOwnerRepo('git@github.com:sparker2k9/Whale/')).toEqual({
+      owner: 'sparker2k9',
+      repo: 'whale'
     })
-    expect(parseGitHubOwnerRepo('git@github.com:/stablyai/orca.git/')).toEqual({
-      owner: 'stablyai',
-      repo: 'orca'
+    expect(parseGitHubOwnerRepo('git@github.com:/sparker2k9/Whale.git/')).toEqual({
+      owner: 'sparker2k9',
+      repo: 'whale'
     })
   })
 
   it('preserves SSH host alias expansion for SCP-style remotes with a leading slash', () => {
-    const remote = 'git@github-work:/stablyai/orca.git'
+    const remote = 'git@github-work:/sparker2k9/Whale.git'
     expect(parseGitHubRemoteIdentity(remote)).toEqual({
       host: 'github-work',
-      owner: 'stablyai',
-      repo: 'orca'
+      owner: 'sparker2k9',
+      repo: 'whale'
     })
     expect(gitHubSshConfigHostAlias(remote)).toBe('github-work')
     expect(parseGitHubOwnerRepoWithResolvedSshHostname(remote, 'github.com')).toEqual({
-      owner: 'stablyai',
-      repo: 'orca'
+      owner: 'sparker2k9',
+      repo: 'whale'
     })
   })
 
   it('rejects SCP-style remotes with nested paths or empty repo names', () => {
     expect(parseGitHubRemoteIdentity('git@github.com:group/sub/repo.git')).toBeNull()
-    expect(parseGitHubRemoteIdentity('git@github.com:stablyai/.git')).toBeNull()
+    expect(parseGitHubRemoteIdentity('git@github.com:sparker2k9/.git')).toBeNull()
   })
 })

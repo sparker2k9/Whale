@@ -9,7 +9,7 @@ import { FakeAcpChild } from '../acp/process/testing/acp-scripted-connection.tes
 import { agentModelCatalogEntryWithSuccess } from '../native-chat/agent-model-catalog/agent-model-catalog-entry'
 
 it('lets a relisted Grok default replace the model an earlier chat recorded', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-grok-configured-default-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-grok-configured-default-'))
   try {
     const grokHome = join(root, 'home', '.grok')
     const executable = join(root, process.platform === 'win32' ? 'grok.cmd' : 'grok')

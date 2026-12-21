@@ -6,7 +6,7 @@ import type {
 } from './command-path-directory-worker-protocol'
 import { installWorkerSendLedger } from '../../worker-threads/worker-send-ledger'
 
-installWorkerSendLedger('orca-command-path-directory')
+installWorkerSendLedger('whale-command-path-directory')
 
 if (!parentPort) {
   throw new Error('Detection directory worker must run with a parent port.')

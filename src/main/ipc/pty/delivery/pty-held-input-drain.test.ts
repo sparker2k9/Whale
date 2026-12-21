@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { OrcaRuntimeService } from '../../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../../runtime/whale-runtime'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../shared/execution-host/execution-host'
 import { TERMINAL_INPUT_CHUNK_MAX_BYTES } from '../../../../shared/terminal/input/terminal-input'
 import { setPtyHostBindings } from '../pty-host-bindings'
@@ -40,7 +40,7 @@ describe('pty-held-input-drain', () => {
       },
       noteRemoteDesktopHostInput: () => {},
       claimStartupDialogChoice: () => true
-    } as unknown as OrcaRuntimeService
+    } as unknown as WhaleRuntimeService
     const { fakeProvider } = setupHarness([windowB], { runtime })
     ptyOwnership.set('pty-1', LOCAL_EXECUTION_HOST_ID)
     ptyOwnership.set('pty-2', LOCAL_EXECUTION_HOST_ID)

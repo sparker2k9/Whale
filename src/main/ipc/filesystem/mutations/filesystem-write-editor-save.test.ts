@@ -20,7 +20,7 @@ vi.mock('../access/local-file-access-resolution', () => ({
   resolveLocalWriteRequestPath: async (path: string) => path
 }))
 
-const dir = mkdtempSync(join(tmpdir(), 'orca-fs-write-save-'))
+const dir = mkdtempSync(join(tmpdir(), 'whale-fs-write-save-'))
 afterAll(() => rmSync(dir, { recursive: true, force: true }))
 
 it('hands a local save to what records it only once the write lands', async () => {

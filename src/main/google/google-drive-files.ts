@@ -54,7 +54,7 @@ export function driveIdOf(ref: string): string | null {
       }
     }
     throw new GoogleToolError(
-      'That Google link has no file id Orca can use. Use the id `orca drive search` prints.'
+      'That Google link has no file id Whale can use. Use the id `whale drive search` prints.'
     )
   }
   return ID.test(trimmed) ? trimmed : null
@@ -65,7 +65,7 @@ export function requireDriveId(ref: string, what = 'file'): string {
   const id = driveIdOf(ref)
   if (!id) {
     throw new GoogleToolError(
-      `"${sliceAtCodeUnitLimit(ref.trim(), 80)}" isn't a Google ${what} id or link. \`orca drive search <words>\` finds one.`
+      `"${sliceAtCodeUnitLimit(ref.trim(), 80)}" isn't a Google ${what} id or link. \`whale drive search <words>\` finds one.`
     )
   }
   return id
@@ -210,7 +210,7 @@ export async function resolveFolder(
       throw unseenDriveFile(api, id)
     }
     throw new GoogleToolError(
-      `No folder named "${inlineName(trimmed)}" in ${api.email}'s Drive. \`orca drive search\` finds it; \`orca drive mkdir\` makes one.`
+      `No folder named "${inlineName(trimmed)}" in ${api.email}'s Drive. \`whale drive search\` finds it; \`whale drive mkdir\` makes one.`
     )
   }
   return only
@@ -239,7 +239,7 @@ export function multipart(
   metadata: Record<string, unknown>,
   media: { body: Buffer; contentType: string }
 ): { body: Uint8Array<ArrayBuffer>; contentType: string } {
-  const boundary = `orca-${Math.random().toString(36).slice(2)}${Date.now().toString(36)}`
+  const boundary = `whale-${Math.random().toString(36).slice(2)}${Date.now().toString(36)}`
   const head = [
     `--${boundary}`,
     'Content-Type: application/json; charset=UTF-8',

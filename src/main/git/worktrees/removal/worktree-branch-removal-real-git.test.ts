@@ -41,7 +41,7 @@ async function setupBareOrigin(
 }
 
 beforeEach(async () => {
-  scratchDir = await realpath(await mkdtemp(join(tmpdir(), 'orca-branch-removal-')))
+  scratchDir = await realpath(await mkdtemp(join(tmpdir(), 'whale-branch-removal-')))
   repoPath = join(scratchDir, 'repo')
   workspaceRoot = join(scratchDir, 'workspaces')
   worktreePath = join(workspaceRoot, 'repo', 'feature')
@@ -74,7 +74,7 @@ describe('worktree branch deletion merge proof against the real Git binary', () 
     await git(['push', '-q', '-u', 'origin', 'feature'], worktreePath)
     const head = (await git(['rev-parse', 'HEAD'], worktreePath)).trim()
 
-    // `git branch -d` would accept `@{upstream}` containment; Orca must prove merge into base first.
+    // `git branch -d` would accept `@{upstream}` containment; Whale must prove merge into base first.
     const result = await removeWorktree(repoPath, worktreePath, false)
 
     expect(result).toEqual({

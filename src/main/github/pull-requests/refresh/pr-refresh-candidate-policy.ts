@@ -15,7 +15,7 @@ import type {
 import type { GitHubPRBranchLookupOptions } from '../../client/lookup/pull-request-lookup-data'
 import { PR_CHECK_PAGE_LIMIT } from '../../client/check/pr-check-rollup'
 import { parsePRKey } from '../../pr-watch/pr-watch-types'
-import { quietPRIntervalForCandidate } from '../../client/lookup/pr-quiet-policy-evidence'
+import { quietPRIntervalFWhalendidate } from '../../client/lookup/pr-quiet-policy-evidence'
 import type { readTimedPROutcome } from '../../client/lookup/pr-last-outcome'
 import { cachedPRBranchOutcome, type prBranchReadKeys } from '../../client/lookup/pr-read-identity'
 import type { PRBranchReadRequest } from '../../client/lookup/pr-branch-read-resources'
@@ -153,20 +153,20 @@ export function shouldSkipFresh(
   ) {
     return false
   }
-  return Date.now() - candidate.cachedFetchedAt < refreshIntervalForCandidate(candidate)
+  return Date.now() - candidate.cachedFetchedAt < refreshIntervalFWhalendidate(candidate)
 }
 
 export function freshRetryAt(candidate: GitHubPRRefreshCandidate): number | null {
   return candidate.cachedFetchedAt == null || hasStaleHead(candidate)
     ? null
-    : candidate.cachedFetchedAt + refreshIntervalForCandidate(candidate)
+    : candidate.cachedFetchedAt + refreshIntervalFWhalendidate(candidate)
 }
 
 /** When a visible row's automatic follow-up is due under the current cadence: its validated
  *  interval after its data, now when it has none yet, or null when there is no timer for it (Off,
  *  or data even Default does not poll). Creation, retiming and the check before a start all use it. */
 export function automaticDueAt(candidate: GitHubPRRefreshCandidate): number | null {
-  return Number.isFinite(refreshIntervalForCandidate(candidate))
+  return Number.isFinite(refreshIntervalFWhalendidate(candidate))
     ? (freshRetryAt(candidate) ?? Date.now())
     : null
 }
@@ -175,7 +175,7 @@ export function automaticDueAt(candidate: GitHubPRRefreshCandidate): number | nu
  *  validated quiet one where that applies), or the settled age for data Default runs no timer for.
  *  The same age decides whether a return earns a read and whether a cached answer satisfies it. */
 export function foregroundAgeMs(candidate: GitHubPRRefreshCandidate): number {
-  const defaultInterval = refreshIntervalForCandidate(candidate, 'default')
+  const defaultInterval = refreshIntervalFWhalendidate(candidate, 'default')
   return Number.isFinite(defaultInterval) ? defaultInterval : settledForegroundAgeMs()
 }
 
@@ -243,12 +243,12 @@ export function hasStaleHead(candidate: GitHubPRRefreshCandidate): boolean {
   )
 }
 
-export function refreshIntervalForCandidate(
+export function refreshIntervalFWhalendidate(
   candidate: GitHubPRRefreshCandidate,
   cadence?: PRAutoRefreshCadence
 ): number {
   if (candidate.cachedFetchedAt != null && !hasStaleHead(candidate)) {
-    const quiet = quietPRIntervalForCandidate(candidate)
+    const quiet = quietPRIntervalFWhalendidate(candidate)
     if (quiet !== null) {
       return scaleReviewRefreshInterval(quiet, cadence) ?? Number.POSITIVE_INFINITY
     }
@@ -298,13 +298,13 @@ export function foregroundExposureAgeMs(
   priority: number,
   reexposed: boolean
 ): number | null {
-  const defaultInterval = refreshIntervalForCandidate(candidate, 'default')
+  const defaultInterval = refreshIntervalFWhalendidate(candidate, 'default')
   if (!Number.isFinite(defaultInterval)) {
     return reexposed ? foregroundAgeMs(candidate) : null
   }
   const foreground =
     reexposed || (reason === 'visible' && candidate.isSelected === true && priority >= 80)
-  return foreground && defaultInterval < refreshIntervalForCandidate(candidate)
+  return foreground && defaultInterval < refreshIntervalFWhalendidate(candidate)
     ? defaultInterval
     : null
 }

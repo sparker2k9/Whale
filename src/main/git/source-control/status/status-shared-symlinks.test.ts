@@ -25,7 +25,7 @@ beforeAll(async () => {
 })
 
 beforeEach(() => {
-  root = mkdtempSync(join(tmpdir(), 'orca-status-shared-links-'))
+  root = mkdtempSync(join(tmpdir(), 'whale-status-shared-links-'))
   worktree = join(root, 'worktree')
   const target = join(root, 'target')
   mkdirSync(worktree)

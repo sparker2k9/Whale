@@ -1,5 +1,5 @@
 // Each bot's Google setup run on this computer, saved beside this runtime's data so it survives a
-// restart. The bot moves it with `orca bot google-setup`; the owner's card answers change its path.
+// restart. The bot moves it with `whale bot google-setup`; the owner's card answers change its path.
 // Nothing a bot sends can hand itself the clicks back: only an owner answer leaves Guide me here.
 import type { BotHomeOf } from '../../shared/bots/bot-home-of'
 import { randomUUID } from 'node:crypto'
@@ -66,9 +66,9 @@ export type GoogleSetupChange =
     }
   | { action: 'answer'; card: GoogleSetupCard; values: string[] }
   | { action: 'done' }
-  /** Orca's own reading that the key didn't arrive; never sent by a bot. */
+  /** Whale's own reading that the key didn't arrive; never sent by a bot. */
   | { action: 'key-missed'; reason?: string }
-  /** Orca's own reading that a working sign-in shows these steps finished; never sent by a bot. */
+  /** Whale's own reading that a working sign-in shows these steps finished; never sent by a bot. */
   | { action: 'finished-outside'; steps: GoogleSetupStep[] }
   | { action: 'fail'; error: string }
   | { action: 'cancel'; runId?: string }
@@ -79,7 +79,7 @@ export class GoogleSetupRuns {
 
   constructor(
     private readonly path: () => string = () =>
-      join(dirname(getDataFile()), 'orca-google-setup-runs.json'),
+      join(dirname(getDataFile()), 'whale-google-setup-runs.json'),
     private readonly now: () => number = Date.now
   ) {}
 
@@ -194,7 +194,7 @@ export class GoogleSetupRuns {
     }
     if (current?.state !== 'running') {
       throw new GoogleSetupError(
-        'No Google setup is running for this bot. Start one with `orca bot google-setup start`.'
+        'No Google setup is running for this bot. Start one with `whale bot google-setup start`.'
       )
     }
     const next: GoogleSetupRun = structuredClone(current)

@@ -37,7 +37,7 @@ import {
 export type EphemeralVmProvisionIpcResult =
   | {
       ok: true
-      connectionType: 'orca-server'
+      connectionType: 'whale-server'
       runtime: EphemeralVmProvisionedRuntimeRecord
       environment: PublicKnownRuntimeEnvironment
       stderr: string
@@ -48,7 +48,7 @@ export type EphemeralVmProvisionIpcResult =
       connectionType: 'ssh'
       runtime: EphemeralVmProvisionedRuntimeRecord
       sshTargetId: string
-      /** The managed Orca server the host runs; its workspace lives there. */
+      /** The managed Whale server the host runs; its workspace lives there. */
       environmentId?: string
       expectedRefHead?: string
       stderr: string
@@ -253,7 +253,7 @@ export async function handleEphemeralVmProvision(
     )
     return {
       ok: true,
-      connectionType: 'orca-server',
+      connectionType: 'whale-server',
       runtime,
       environment: redactRuntimeEnvironment(environment),
       stderr: redactEphemeralVmRecipeDiagnosticText(result.start.stderr),

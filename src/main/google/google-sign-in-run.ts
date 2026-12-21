@@ -14,8 +14,8 @@ import type { CallerOwnedSignInChannel } from '../runtime/caller-owned-sign-in-c
 import {
   serveHeldLoopbackCallback,
   type HeldLoopbackReturn
-} from '../orca-profiles/cloud-auth/loopback-callback'
-import { createOrcaCloudPkceSecrets } from '../orca-profiles/cloud-auth/profile-cloud-pkce'
+} from '../whale-profiles/cloud-auth/loopback-callback'
+import { createWhaleCloudPkceSecrets } from '../whale-profiles/cloud-auth/profile-cloud-pkce'
 import { checkGoogleClientKey } from './google-client-check'
 import { exchangeFailureCategory, signInFailure } from './google-sign-in-failures'
 import { checkGoogleServices } from './google-readiness'
@@ -47,13 +47,13 @@ import { getRuntimeDesktopSurface } from '../runtime/construction/runtime-deskto
 export const GOOGLE_SIGN_IN_TTL_MS = 5 * 60_000
 
 export const NO_GOOGLE_CLIENT =
-  'Add your team’s Google client first, in Orca, from its Desktop app client file.'
+  'Add your team’s Google client first, in Whale, from its Desktop app client file.'
 
 export type GoogleSignInDeps = {
   http: GoogleHttp
   now: () => number
   client: () => GoogleClientConfig | null | Promise<GoogleClientConfig | null>
-  /** Absent on a host with no browser of its own (orca serve). */
+  /** Absent on a host with no browser of its own (whale serve). */
   openBrowser?: (url: string) => Promise<void>
 }
 
@@ -138,7 +138,7 @@ export async function runGoogleSignIn(
     throw new Error(NO_GOOGLE_CLIENT)
   }
   channel.signal.throwIfAborted()
-  const { codeVerifier, codeChallenge, state } = createOrcaCloudPkceSecrets()
+  const { codeVerifier, codeChallenge, state } = createWhaleCloudPkceSecrets()
   const expiresAt = deps.now() + GOOGLE_SIGN_IN_TTL_MS
   const expected: { current: GoogleSignInExpectation | null } = { current: null }
 
@@ -203,8 +203,8 @@ export async function runGoogleSignIn(
             return {
               kind: 'stray',
               message: translate(
-                'bots.google.callback.notForThisOrca',
-                'This sign-in isn’t for this Orca. Return to Orca and try again.'
+                'bots.google.callback.notForThisWhale',
+                'This sign-in isn’t for this Whale. Return to Whale and try again.'
               )
             }
           }

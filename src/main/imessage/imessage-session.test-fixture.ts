@@ -22,7 +22,7 @@ vi.mock('./imessage-switch', () => ({ requireIMessageHost: () => {} }))
 const checks = vi.hoisted((): string[] => [])
 export const scripts: string[] = []
 export const launches: string[][] = []
-vi.mock('@orca/process-host', () => ({
+vi.mock('@whale/process-host', () => ({
   runProcess: async ({
     program,
     args,
@@ -42,7 +42,7 @@ vi.mock('@orca/process-host', () => ({
       const stderr = scripts.shift() ?? ''
       return {
         code: stderr ? 1 : null,
-        timedOut: !stderr || stderr === 'ORCA_SEND_STARTED',
+        timedOut: !stderr || stderr === 'WHALE_SEND_STARTED',
         stdout: '',
         stderr
       }

@@ -5,7 +5,7 @@ import { expect, it, vi } from 'vitest'
 import { runPtyIpcSpawn } from './spawn-run'
 import { makeRuntimePtySpawnTestDeps } from '../runtime/spawn-preflight-test-deps-fixture'
 import type { PtySpawnIpcDeps } from './spawn-types'
-import { getDefaultSettings } from '../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../shared/whale-profiles/constants'
 import { getLocalPtyProvider } from '../provider/registry'
 import { DaemonPtyInventoryObservation } from '../../../daemon/providers/adapter/daemon-pty-inventory-observation'
 import { createCodexSessionResumeLaunchPreparation } from '../../../codex/history/resume/codex-session-resume-launch-preparation'
@@ -19,8 +19,8 @@ import { resolveCodexPaneLaunchAccount } from '../../../codex/configuration/home
 it.each(['original writer is unproven', 'destination lock folder is a file'])(
   'keeps a verified conversation running when the %s',
   async (failure) => {
-    const dataDir = await mkdtemp(join(tmpdir(), 'orca-codex-unproven-writer-'))
-    vi.stubEnv('ORCA_USER_DATA_PATH', dataDir)
+    const dataDir = await mkdtemp(join(tmpdir(), 'whale-codex-unproven-writer-'))
+    vi.stubEnv('WHALE_USER_DATA_PATH', dataDir)
     const probe = vi.spyOn(writerLocks, 'startCodexThreadLockProbe')
     try {
       const home = join(dataDir, 'codex')
@@ -68,8 +68,8 @@ it.each(['original writer is unproven', 'destination lock folder is a file'])(
 )
 
 it('restarts the old session in its original home when the post-stop lock wait fails', async () => {
-  const dataDir = await mkdtemp(join(tmpdir(), 'orca-codex-post-stop-wait-'))
-  vi.stubEnv('ORCA_USER_DATA_PATH', dataDir)
+  const dataDir = await mkdtemp(join(tmpdir(), 'whale-codex-post-stop-wait-'))
+  vi.stubEnv('WHALE_USER_DATA_PATH', dataDir)
   const probe = vi
     .spyOn(writerLocks, 'startCodexThreadLockProbe')
     .mockResolvedValueOnce({ answer: 'held' })
@@ -209,9 +209,9 @@ it('restarts the old session in its original home when the post-stop lock wait f
 })
 
 it('keeps the old native Windows Codex PTY when its resume cannot be verified', async () => {
-  const dataDir = await mkdtemp(join(tmpdir(), 'orca-codex-restart-'))
+  const dataDir = await mkdtemp(join(tmpdir(), 'whale-codex-restart-'))
   const realPlatform = process.platform
-  vi.stubEnv('ORCA_USER_DATA_PATH', dataDir)
+  vi.stubEnv('WHALE_USER_DATA_PATH', dataDir)
   const inventory = new DaemonPtyInventoryObservation(new Set(), new Map())
   const listing = inventory.begin()
   inventory.commit(

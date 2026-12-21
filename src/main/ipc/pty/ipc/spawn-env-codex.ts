@@ -51,7 +51,7 @@ export async function assemblePtyIpcSpawnCodexEnv(ctx: PtyIpcSpawnState): Promis
   ctx.selectedCodexHomePath = hostEnv.selectedCodexHomePath
   ctx.codexResumeHomeSelected = hostEnv.codexResumeHomeSelected
   ctx.skipCodexHomeEnv = hostEnv.skipCodexHomeEnv
-  ctx.stripInheritedOrcaCodexHome = hostEnv.stripInheritedOrcaCodexHome
+  ctx.stripInheritedWhaleCodexHome = hostEnv.stripInheritedWhaleCodexHome
   ctx.validateCodexResumeDispatch = hostEnv.validateCodexResumeDispatch
   ctx.spawnTiming.mark('host_env')
 }

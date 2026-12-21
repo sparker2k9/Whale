@@ -24,13 +24,13 @@ it('asks to hear when a distro that refused a branch compare as stopped runs, so
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the gate refuses before git:branchCompare reads the store.
   const context = { store: {} } as unknown as FilesystemHandlerContext
   registerGitRemoteCompareHandlers(context, ipc)
-  const refusal = new WslDistroStoppedError('orca-qa-f4')
+  const refusal = new WslDistroStoppedError('whale-qa-f4')
   vi.mocked(assertWslUncPathRunning).mockRejectedValue(refusal)
 
   await expect(
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: git:branchCompare ignores its event.
     handlers.get('git:branchCompare')?.({} as IpcMainInvokeEvent, {
-      worktreePath: '\\\\wsl.localhost\\orca-qa-f4\\home\\qa\\repo',
+      worktreePath: '\\\\wsl.localhost\\whale-qa-f4\\home\\qa\\repo',
       baseRef: 'origin/main'
     })
   ).rejects.toBe(refusal)
@@ -43,11 +43,11 @@ it('asks to hear when a distro that refused a branch compare as stopped runs, so
 it("lets a refused compare's wait lapse once no project uses that distro", async () => {
   const handlers = new Map<string, IpcHandleListener>()
   const ipc: IpcHandleRegistrar = { handle: (channel, listener) => handlers.set(channel, listener) }
-  let repos = [{ id: 'r1', path: '\\\\wsl.localhost\\orca-qa-f4\\home\\qa\\repo' }]
+  let repos = [{ id: 'r1', path: '\\\\wsl.localhost\\whale-qa-f4\\home\\qa\\repo' }]
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the gate refuses first; only the in-use reader reads getRepos.
   const context = { store: { getRepos: () => repos } } as unknown as FilesystemHandlerContext
   registerGitRemoteCompareHandlers(context, ipc)
-  const refusal = new WslDistroStoppedError('orca-qa-f4')
+  const refusal = new WslDistroStoppedError('whale-qa-f4')
   vi.mocked(assertWslUncPathRunning).mockRejectedValue(refusal)
   vi.mocked(broadcastWhenRefusedWslDistroRuns).mockClear()
 
@@ -59,8 +59,8 @@ it("lets a refused compare's wait lapse once no project uses that distro", async
     })
   ).rejects.toBe(refusal)
   const inUse = vi.mocked(broadcastWhenRefusedWslDistroRuns).mock.calls[0]?.[1]?.inUse
-  expect(inUse?.()?.has('orca-qa-f4')).toBe(true)
+  expect(inUse?.()?.has('whale-qa-f4')).toBe(true)
   // The project is removed: the prune pass must see its distro gone and drop the wait.
   repos = []
-  expect(inUse?.()?.has('orca-qa-f4')).toBe(false)
+  expect(inUse?.()?.has('whale-qa-f4')).toBe(false)
 })

@@ -1,7 +1,7 @@
 // The brand prevents structural matches. Only the original token is valid during the callback.
 const HOST_PROCESS_BOOTSTRAP_BRAND: unique symbol = Symbol('HostProcessBootstrap')
 
-export type HostProcessEntryKind = 'daemon-entry' | 'daemon-relay-entry' | 'orcad-main'
+export type HostProcessEntryKind = 'daemon-entry' | 'daemon-relay-entry' | 'whaled-main'
 
 export type HostProcessBootstrap = {
   readonly [HOST_PROCESS_BOOTSTRAP_BRAND]: HostProcessEntryKind

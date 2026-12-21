@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { OrcaRuntimeService } from '../../../runtime/orca-runtime'
+import { WhaleRuntimeService } from '../../../runtime/whale-runtime'
 import type { IPtyProvider } from '../../../providers/pty/provider-contract'
 import { clearProviderPtyState } from '../provider/state-cleanup'
 import { getLocalPtyProvider, setLocalPtyProvider } from '../provider/registry'
@@ -13,8 +13,8 @@ const TAB_ID = 'tab-adopt-seq'
 const LEAF_ID = '22222222-2222-4222-8222-222222222222'
 const GRID = { cols: 80, rows: 24 }
 
-function createRuntime(): OrcaRuntimeService {
-  const runtime = new OrcaRuntimeService()
+function createRuntime(): WhaleRuntimeService {
+  const runtime = new WhaleRuntimeService()
   runtime.setPtyController({
     write: () => true,
     kill: () => true,
@@ -24,7 +24,11 @@ function createRuntime(): OrcaRuntimeService {
   return runtime
 }
 
-function establishProviderOffset(runtime: OrcaRuntimeService, ptyId: string, offset: number): void {
+function establishProviderOffset(
+  runtime: WhaleRuntimeService,
+  ptyId: string,
+  offset: number
+): void {
   runtime.onPtyData(ptyId, 'x'.repeat(offset), 1)
   runtime.synchronizePtyOutputSequenceFromProvider(ptyId, { value: 0, generation: 'reset' }, offset)
 }

@@ -6,7 +6,7 @@ import type {
 } from '../../../shared/feedback/feedback-submit-contract'
 
 // Main-process HTTP avoids CORS preflights rejected by feedback when packaged renderers use file origins.
-export const FEEDBACK_API_URL = 'https://orca.dev/v1/feedback'
+export const FEEDBACK_API_URL = 'https://whale.dev/v1/feedback'
 const FEEDBACK_REQUEST_TIMEOUT_MS = 10_000
 const DIAGNOSTIC_BUNDLE_CONTENT_TYPE = 'application/x-ndjson'
 
@@ -101,7 +101,7 @@ function feedbackRequestBodyInit(body: FeedbackSubmitBody): Pick<RequestInit, 'b
     formData.append(
       'diagnosticBundleFile',
       new Blob([body.diagnosticBundle.content], { type: DIAGNOSTIC_BUNDLE_CONTENT_TYPE }),
-      `orca-diagnostics-${body.diagnosticBundle.bundleSubmissionId}.ndjson`
+      `whale-diagnostics-${body.diagnosticBundle.bundleSubmissionId}.ndjson`
     )
   }
   appendFeedbackImagesToFormData(formData, body.images ?? [])

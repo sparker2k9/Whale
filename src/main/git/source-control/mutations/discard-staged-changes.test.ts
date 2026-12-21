@@ -25,7 +25,7 @@ describe('discardStagedChanges', () => {
   const status = (): string => git('-c', 'core.quotePath=false', 'status', '--porcelain')
 
   beforeEach(async () => {
-    repo = await mkdtemp(path.join(tmpdir(), 'orca-discard-staged-'))
+    repo = await mkdtemp(path.join(tmpdir(), 'whale-discard-staged-'))
     git('init', '--quiet')
     git('config', 'core.autocrlf', 'false')
   })

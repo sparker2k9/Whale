@@ -25,7 +25,7 @@ describe.skipIf(process.platform === 'win32')(
     }
 
     beforeEach(() => {
-      root = realpathSync(mkdtempSync(join(tmpdir(), 'orca-git-path-')))
+      root = realpathSync(mkdtempSync(join(tmpdir(), 'whale-git-path-')))
       for (const name of [
         'GIT_DIR',
         'GIT_COMMON_DIR',

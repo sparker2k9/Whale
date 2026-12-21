@@ -38,7 +38,7 @@ function localBranches(): Promise<string> {
 
 beforeEach(async () => {
   // Canonicalize macOS /var temp paths to match Git's /private/var output.
-  scratchDir = await realpath(await mkdtemp(join(tmpdir(), 'orca-detached-removal-')))
+  scratchDir = await realpath(await mkdtemp(join(tmpdir(), 'whale-detached-removal-')))
   repoPath = join(scratchDir, 'repo')
   detachedPath = join(scratchDir, 'workspaces', 'scratch')
   await mkdir(repoPath, { recursive: true })
@@ -146,7 +146,7 @@ describe('deleting a detached worktree against the real Git binary', () => {
 
   it('creates no branch when any ref, such as a review head, already holds the commit', async () => {
     const sha = await commitInDetached('work.txt')
-    await git(['update-ref', 'refs/orca/pull/origin/123', sha], repoPath)
+    await git(['update-ref', 'refs/whale/pull/origin/123', sha], repoPath)
     const before = await localBranches()
 
     await expect(removeWorktree(repoPath, detachedPath, false)).resolves.toEqual({
@@ -164,7 +164,7 @@ describe('deleting a detached worktree against the real Git binary', () => {
       ['commit-tree', 'HEAD^{tree}', '-p', 'HEAD', '-m', 'cp'],
       detachedPath
     )
-    await git(['update-ref', 'refs/orca/checkpoints/session/turn', checkpoint], repoPath)
+    await git(['update-ref', 'refs/whale/checkpoints/session/turn', checkpoint], repoPath)
 
     const result = await removeWorktree(repoPath, detachedPath, false)
 

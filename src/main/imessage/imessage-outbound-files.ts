@@ -8,8 +8,8 @@ import { runMessagesSend } from './messages-sender'
 import { withMessagesSnapshot } from './messages-snapshot'
 import { verifyChat } from './verified-chat'
 
-const OUTBOUND_DIR = '.orca-outbound'
-const OWNED_MARKER = '.orca-owned'
+const OUTBOUND_DIR = '.whale-outbound'
+const OWNED_MARKER = '.whale-owned'
 const UUID_DIR = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const STALE_MS = 10 * 60_000
 const DELIVERY_SQL = `SELECT m.is_sent, m.is_delivered, m.error, a.transfer_state, a.transfer_name

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { PersistedState } from '../../../../shared/orca-profiles/persisted-state-types'
+import type { PersistedState } from '../../../../shared/whale-profiles/persisted-state-types'
 import type { PRInfo } from '../../../../shared/github/pull-requests/pull-request-types'
 import type { Repo } from '../../../../shared/repository/repo-types'
 import { readWorkspaceReviewPR } from '../../../../shared/sidebar-list/feed-facts/workspace-review-facts'
@@ -60,7 +60,7 @@ function setup(
   const hostCache = createHostPRCache({
     store,
     listWorktrees: async () => ({ worktrees, repos: [repo] }),
-    // The served read records its own reply, as getRepoPRForBranch does on orcad.
+    // The served read records its own reply, as getRepoPRForBranch does on whaled.
     readPR: vi.fn(async (target: Repo, branch: string) => {
       hostCache.record(target, branch, { kind: 'found', pr: pr('merged'), fetchedAt: time })
     }),

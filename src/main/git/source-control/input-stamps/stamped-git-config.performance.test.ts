@@ -39,7 +39,7 @@ function settleStampClock(): void {
 async function createRepoWithWorktrees(
   linkedCount: number
 ): Promise<{ root: string; repoPath: string; worktrees: string[] }> {
-  const root = await realpath(await mkdtemp(join(tmpdir(), 'orca-stamped-git-config-perf-')))
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'whale-stamped-git-config-perf-')))
   roots.push(root)
   const repoPath = join(root, 'repo')
   execFileSync('git', ['init', '--quiet', repoPath])

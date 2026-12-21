@@ -13,7 +13,7 @@ import * as gitExecution from '../../git/command-runner/git-exec-file'
 import { resolveIssueGitHubApiRepositorySource } from './github-api-repository'
 
 it('uses the configured issue namespace and leaves it unresolved when upstream cannot be read', async () => {
-  const checkout = mkdtempSync(join(tmpdir(), 'orca-issue-reference-'))
+  const checkout = mkdtempSync(join(tmpdir(), 'whale-issue-reference-'))
   try {
     const git = (...args: string[]) =>
       execFileSync('git', ['-C', checkout, ...args], { stdio: 'pipe' })

@@ -152,7 +152,7 @@ it('reports uncertain delivery durably and does not double send on resume', asyn
   const h = await harness()
   h.add('question', 0)
   await h.poll()
-  scripts.push('ORCA_SEND_STARTED')
+  scripts.push('WHALE_SEND_STARTED')
   await h.complete()
   await h.poll()
   await h.reboot()
@@ -525,7 +525,7 @@ it.each(['pause', 'export'])('preserves an uncertain send across concurrent %s',
       await done.promise
     }
   }
-  scripts.push('ORCA_SEND_STARTED')
+  scripts.push('WHALE_SEND_STARTED')
   if (action === 'pause') {
     const sending = h.poll()
     await started.promise

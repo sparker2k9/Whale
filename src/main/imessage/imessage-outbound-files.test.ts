@@ -38,7 +38,7 @@ type RunProcessResult = {
 }
 
 const runProcessMock = vi.fn<(opts: RunProcessInput) => Promise<RunProcessResult>>()
-vi.mock('@orca/process-host', () => ({
+vi.mock('@whale/process-host', () => ({
   runProcess: (opts: RunProcessInput) => runProcessMock(opts)
 }))
 vi.mock('./imessage-switch', () => ({ requireIMessageHost: () => {} }))
@@ -103,7 +103,7 @@ describe('iMessage outbound workspace files', () => {
   async function setupStack() {
     const { reader, add, addAttachment } = fixture()
     const messagesDir = dirname(reader.path)
-    const outboundDir = join(messagesDir, '.orca-outbound')
+    const outboundDir = join(messagesDir, '.whale-outbound')
     disconnect(reader.state, reader.connection, reader.target)
     let nowMs = start
     const commands = workerCommands(
@@ -189,7 +189,7 @@ describe('iMessage outbound workspace files', () => {
       return {
         code: 0,
         stdout: '',
-        stderr: 'ORCA_SEND_STARTED',
+        stderr: 'WHALE_SEND_STARTED',
         timedOut: false,
         stderrTruncated: false
       }
@@ -198,7 +198,7 @@ describe('iMessage outbound workspace files', () => {
     const res = await stack.send('rep_1', [{ path: pdfA, name: '../a.pdf' }])
     expect(res.files).toBe(1)
     expect(existsSync(dirname(stagedPath))).toBe(false)
-    expect(readdirSync(stack.outboundDir)).toEqual(['.orca-owned'])
+    expect(readdirSync(stack.outboundDir)).toEqual(['.whale-owned'])
 
     // Reflected attachment never triggers a turn or 3-minute echo hold.
     stack.advance(2_500)
@@ -213,7 +213,7 @@ describe('iMessage outbound workspace files', () => {
       return {
         code: 0,
         stdout: '',
-        stderr: 'ORCA_SEND_STARTED',
+        stderr: 'WHALE_SEND_STARTED',
         timedOut: false,
         stderrTruncated: false
       }
@@ -242,7 +242,7 @@ describe('iMessage outbound workspace files', () => {
       return {
         code: 0,
         stdout: '',
-        stderr: 'ORCA_SEND_STARTED',
+        stderr: 'WHALE_SEND_STARTED',
         timedOut: false,
         stderrTruncated: false
       }
@@ -271,7 +271,7 @@ describe('iMessage outbound workspace files', () => {
       return {
         code: 0,
         stdout: '',
-        stderr: 'ORCA_SEND_STARTED',
+        stderr: 'WHALE_SEND_STARTED',
         timedOut: false,
         stderrTruncated: false
       }
@@ -301,7 +301,7 @@ describe('iMessage outbound workspace files', () => {
       return {
         code: 1,
         stdout: '',
-        stderr: 'ORCA_SEND_STARTED',
+        stderr: 'WHALE_SEND_STARTED',
         timedOut: false,
         stderrTruncated: false
       }
@@ -323,9 +323,9 @@ describe('iMessage outbound workspace files', () => {
     expect(safeOutboundFileName('...')).toBe('file')
 
     const oldTime = new Date(Date.now() - 20 * 60_000)
-    // 1. Unowned directory (missing .orca-owned) must not be touched.
+    // 1. Unowned directory (missing .whale-owned) must not be touched.
     const unownedMessages = join(workDir, 'unowned-messages')
-    const unownedUuid = join(unownedMessages, '.orca-outbound', randomUUID())
+    const unownedUuid = join(unownedMessages, '.whale-outbound', randomUUID())
     mkdirSync(unownedUuid, { recursive: true })
     utimesSync(unownedUuid, oldTime, oldTime)
     await sweepStaleOutboundFiles(unownedMessages)
@@ -333,14 +333,14 @@ describe('iMessage outbound workspace files', () => {
 
     // 2. Owned directory removes only stale UUID folders; keeps fresh UUIDs and non-UUID entries.
     const ownedMessages = join(workDir, 'owned-messages')
-    const root = join(ownedMessages, '.orca-outbound')
+    const root = join(ownedMessages, '.whale-outbound')
     const oldUuid = join(root, randomUUID())
     const freshUuid = join(root, randomUUID())
     const nonUuid = join(root, 'keep-me')
     mkdirSync(oldUuid, { recursive: true })
     mkdirSync(freshUuid, { recursive: true })
     mkdirSync(nonUuid, { recursive: true })
-    writeFileSync(join(root, '.orca-owned'), '')
+    writeFileSync(join(root, '.whale-owned'), '')
     utimesSync(oldUuid, oldTime, oldTime)
     utimesSync(nonUuid, oldTime, oldTime)
     await sweepStaleOutboundFiles(ownedMessages)
@@ -356,11 +356,11 @@ describe('iMessage outbound workspace files', () => {
       const victimDir = join(workDir, 'victim')
       const victimUuid = join(victimDir, randomUUID())
       mkdirSync(victimUuid, { recursive: true })
-      writeFileSync(join(victimDir, '.orca-owned'), '')
+      writeFileSync(join(victimDir, '.whale-owned'), '')
       utimesSync(victimUuid, oldTime, oldTime)
       const symMessages = join(workDir, 'sym-messages')
       mkdirSync(symMessages)
-      symlinkSync(victimDir, join(symMessages, '.orca-outbound'))
+      symlinkSync(victimDir, join(symMessages, '.whale-outbound'))
       await sweepStaleOutboundFiles(symMessages)
       expect(existsSync(victimUuid)).toBe(true)
     }

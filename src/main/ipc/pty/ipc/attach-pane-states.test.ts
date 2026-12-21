@@ -4,7 +4,7 @@ import {
   clearHiddenRendererPtyDeliveryState,
   markRuntimeOwnedHiddenRendererPty
 } from '../delivery/pty-hidden-delivery-gate'
-import type { OrcaRuntimeService } from '../../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../../runtime/whale-runtime'
 import type { PtySpawnIpcArgs, PtySpawnIpcDeps } from './spawn-types'
 import { attachPaneView } from './attach-pane'
 
@@ -24,7 +24,7 @@ vi.mock('./spawn-run', () => ({
 }))
 
 const pane = { worktreeId: 'wt', tabId: 'tab', leafId: '44444444-4444-4444-8444-444444444444' }
-type Found = Awaited<ReturnType<OrcaRuntimeService['settledPaneForAttach']>>
+type Found = Awaited<ReturnType<WhaleRuntimeService['settledPaneForAttach']>>
 
 function depsWith(settledPaneForAttach: () => Promise<Found>, live = true): PtySpawnIpcDeps {
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: attachPaneView reads only these runtime and transition ports.

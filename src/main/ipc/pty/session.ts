@@ -1,4 +1,4 @@
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import type { Store } from '../../persistence/loading-store/store'
 import type { GlobalSettings } from '../../../shared/settings/global-settings-types'
 import type { IPtyProvider } from '../../providers/pty/provider-contract'
@@ -41,7 +41,7 @@ export type {
 
 export type PtyIpcSession = {
   ptyWindowHolders: PtyWindowHolderRegistry
-  runtime?: OrcaRuntimeService
+  runtime?: WhaleRuntimeService
   store?: Store
   getSettings?: () => GlobalSettings
   options?: PtyIpcSessionOptions
@@ -187,7 +187,7 @@ const unsetSessionFn = (): never => {
 
 export function createPtyIpcSession(args: {
   mainWindow?: PtyRendererDelivery
-  runtime?: OrcaRuntimeService
+  runtime?: WhaleRuntimeService
   store?: Store
   getSettings?: () => GlobalSettings
   options?: PtyIpcSessionOptions

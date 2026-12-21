@@ -1,9 +1,9 @@
-// Google rules ride the host's automation tick beside Look around, on desktop and `orca serve` alike.
+// Google rules ride the host's automation tick beside Look around, on desktop and `whale serve` alike.
 import { access } from 'node:fs/promises'
 import { isGoogleTrigger } from '../../shared/automation-google-triggers'
 import type { AutomationService } from '../automations/automation-service'
 import type { Store } from '../persistence/loading-store/store'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import type { GoogleTriggerChecker } from './google-trigger-checker'
 import { googleTriggerStatePath } from './google-trigger-state-path'
 
@@ -26,7 +26,7 @@ function hasEnabledGoogleRule(store: Pick<Store, 'listAutomations' | 'getBots'>)
 export function bindGoogleTriggersToAutomations(
   service: Pick<AutomationService, 'onTick' | 'stop'>,
   store: Pick<Store, 'listAutomations' | 'getBots'>,
-  runtime: Pick<OrcaRuntimeService, 'runAutomationForEvent'>
+  runtime: Pick<WhaleRuntimeService, 'runAutomationForEvent'>
 ): void {
   let checker: GoogleTriggerChecker | null = null
   let loading: Promise<GoogleTriggerChecker> | null = null

@@ -34,7 +34,7 @@ function ripgrepExitingWith(stderr: string): FailedRipgrep {
 let root: string
 
 beforeEach(() => {
-  root = mkdtempSync(join(tmpdir(), 'orca-markdown-listing-'))
+  root = mkdtempSync(join(tmpdir(), 'whale-markdown-listing-'))
 })
 
 afterEach(() => {

@@ -41,7 +41,7 @@ const {
         method === 'agentSessionAttachment.uploadStart'
           ? { uploadId: 'u1' }
           : method === 'agentSessionAttachment.uploadCommit'
-            ? { path: '/home/me/.orca/attachments/notes.txt', name: 'notes.txt', byteLength: 5 }
+            ? { path: '/home/me/.whale/attachments/notes.txt', name: 'notes.txt', byteLength: 5 }
             : {}
       return { id: 'r', ok: true, result, _meta: meta }
     }
@@ -134,7 +134,7 @@ const environmentId = toRelayedWslHostEnvironmentId({
   pairedEnvironmentId: 'windows',
   hostEnvironmentId: 'wsl:Ubuntu'
 })
-const dir = mkdtempSync(join(tmpdir(), 'orca-relayed-attachment-'))
+const dir = mkdtempSync(join(tmpdir(), 'whale-relayed-attachment-'))
 const source = join(dir, 'notes.txt')
 writeFileSync(source, 'hello')
 afterAll(() => rmSync(dir, { recursive: true, force: true }))
@@ -179,7 +179,7 @@ beforeEach(() => {
 describe('a chat attachment for a WSL host relayed through a paired machine', () => {
   it('goes through the machine’s relay to the WSL host, and may wake it', async () => {
     await expect(upload()).resolves.toMatchObject({
-      uploaded: [{ sourcePath: source, path: '/home/me/.orca/attachments/notes.txt' }],
+      uploaded: [{ sourcePath: source, path: '/home/me/.whale/attachments/notes.txt' }],
       failed: []
     })
     expect(relayed.map(({ method }) => method)).toEqual([
@@ -243,7 +243,7 @@ describe('a chat attachment for a WSL host relayed through a paired machine', ()
         Buffer.from('png'),
         'paste.png'
       )
-    ).resolves.toBe('/home/me/.orca/attachments/notes.txt')
+    ).resolves.toBe('/home/me/.whale/attachments/notes.txt')
     expect(relayed.map(({ method }) => method)).toContain('agentSessionAttachment.uploadCommit')
     expect(ownSocket).toEqual([])
   })

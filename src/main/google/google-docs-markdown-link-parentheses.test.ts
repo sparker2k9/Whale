@@ -3,10 +3,10 @@ import { markdownToDocText } from './google-docs-markdown'
 
 it('keeps the parentheses that belong to a link address', () => {
   expect(
-    markdownToDocText('See [Orca](https://en.wikipedia.org/wiki/Orca_(disambiguation)) first.')
+    markdownToDocText('See [Whale](https://en.wikipedia.org/wiki/Whale_(disambiguation)) first.')
   ).toMatchObject({
-    text: 'See Orca first.',
-    spans: [{ start: 4, end: 8, link: 'https://en.wikipedia.org/wiki/Orca_(disambiguation)' }]
+    text: 'See Whale first.',
+    spans: [{ start: 4, end: 8, link: 'https://en.wikipedia.org/wiki/Whale_(disambiguation)' }]
   })
 })
 

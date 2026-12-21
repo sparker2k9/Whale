@@ -2,7 +2,7 @@ import { readPersistedWindowsPathSegmentsAsync } from '../../../pty/environment/
 import { getClaudeAgentViewService } from '../../../claude/agent-view/agent-view-service'
 import { inheritOmpLaunchEnvironment } from '../host-env/omp-launch-environment'
 import { getAppEnvironment } from '../../../../shared/app-lifecycle/app-environment'
-import type { OrcaRuntimeService } from '../../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../../runtime/whale-runtime'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 import { isAgentStatusHooksEnabled } from '../../../../shared/agent-hook-listener/configuration/agent-status-hooks-setting'
 import { isTuiAgentEnabled } from '../../../../shared/agent-launch/catalog/tui-agent-selection'
@@ -16,9 +16,9 @@ import { workspaceIdentityOf } from '../../../../shared/window-ownership/window-
 import type { LocalPtyProviderOptions } from '../../../providers/local-pty/local-pty-provider-types'
 import { runAsWslLaunchUserAct } from '../../../wsl/discovery/wsl-background-exec-gate'
 import {
-  addOrcaWslInteropEnv,
+  addWhaleWslInteropEnv,
   stampWslOrchestrationCompatibilityHost
-} from '../../../pty/shell-startup/wsl-orca-env'
+} from '../../../pty/shell-startup/wsl-whale-env'
 import type { CodexAccountSelectionTarget } from '../../../../shared/agent-accounts/codex/codex-selection-lane'
 import { buildPtyHostEnv } from '../host-env/assembly'
 import { detectBareShellPluginAgentsOnPath } from '../../../agent-hooks/installation/bare-shell-plugin-agent-presence'
@@ -26,7 +26,7 @@ import { stampRuntimeSourceEnv } from '../../../../shared/remote-runtime/host-ca
 import { getRuntimeSourceStamp } from '../../../runtime/hosts/platform-probe/host-descriptor'
 import {
   getCompatibleSelectedCodexHomePath,
-  shouldStripInheritedOrcaCodexHome
+  shouldStripInheritedWhaleCodexHome
 } from '../host-env/codex-home'
 import type { GetSelectedCodexHomePath } from '../host-env/types'
 import { isCurrentPtyExit, ptyOwnership } from './ownership-state'
@@ -40,7 +40,7 @@ import {
 import { prepareAntigravityAccountForTerminalLaunch } from '../../../antigravity/native-account-launch'
 
 export function configureLocalPtyProvider(args: {
-  runtime?: OrcaRuntimeService
+  runtime?: WhaleRuntimeService
   getSettings?: () => GlobalSettings
   getSelectedCodexHomePath?: GetSelectedCodexHomePath
   trustedTerminalHandleEnv: Set<string>
@@ -123,7 +123,7 @@ export function configureLocalPtyProvider(args: {
       selectedCodexHomePath,
       skipCodexHomeEnv,
       wslHookRelay,
-      stripInheritedOrcaCodexHome: shouldStripInheritedOrcaCodexHome({
+      stripInheritedWhaleCodexHome: shouldStripInheritedWhaleCodexHome({
         target: codexSelectionTarget,
         selectedCodexHomePath,
         skipCodexHomeEnv,
@@ -143,16 +143,16 @@ export function configureLocalPtyProvider(args: {
       routeBrowserOpensToClient: runtime?.shouldRelayTerminalBrowserOpens?.()
     })
     // Supply terminal identity at process start so agents can address orchestration without another RPC.
-    const requestedHandle = baseEnv.ORCA_TERMINAL_HANDLE
+    const requestedHandle = baseEnv.WHALE_TERMINAL_HANDLE
     const preAllocatedHandle =
       requestedHandle && trustedTerminalHandleEnv.has(requestedHandle)
         ? requestedHandle
         : runtime?.preAllocateHandleForPty(id)
     if (requestedHandle && requestedHandle !== preAllocatedHandle) {
-      delete env.ORCA_TERMINAL_HANDLE
+      delete env.WHALE_TERMINAL_HANDLE
     }
     if (preAllocatedHandle) {
-      env.ORCA_TERMINAL_HANDLE = preAllocatedHandle
+      env.WHALE_TERMINAL_HANDLE = preAllocatedHandle
     }
     stampWslOrchestrationCompatibilityHost(
       env,
@@ -164,7 +164,7 @@ export function configureLocalPtyProvider(args: {
       getRuntimeSourceStamp(runtime, getAppEnvironment().getPath('userData'))
     )
     if (ctx?.isWsl === true) {
-      addOrcaWslInteropEnv(env)
+      addWhaleWslInteropEnv(env)
     }
     return env
   }

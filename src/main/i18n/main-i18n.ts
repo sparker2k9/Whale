@@ -1,7 +1,7 @@
 import { getSystemLanguageDetection } from './system-language'
 import type { i18n as I18nInstance } from 'i18next'
 
-import { createOrcaI18n } from '../../shared/i18n/orca-i18n-instance'
+import { createWhaleI18n } from '../../shared/i18n/whale-i18n-instance'
 import {
   DEFAULT_UI_LOCALE,
   resolveUiLocale,
@@ -32,14 +32,14 @@ const LAZY_LOCALE_LOADER_MAP = new Map<string, () => Promise<{ default: Record<s
 )
 
 // Initializes synchronously, so startup dialogs can translate before settings load.
-const orcaI18n = createOrcaI18n({
+const whaleI18n = createWhaleI18n({
   loadCatalog: (language) => LAZY_LOCALE_LOADER_MAP.get(language)?.().then((mod) => mod.default),
   englishResources: {}
 })
 
-export const mainI18n: I18nInstance = orcaI18n.i18n
-export const translateMain = orcaI18n.translate
-export const setMainPluginLanguagePacks = orcaI18n.setPluginLanguagePacks
+export const mainI18n: I18nInstance = whaleI18n.i18n
+export const translateMain = whaleI18n.translate
+export const setMainPluginLanguagePacks = whaleI18n.setPluginLanguagePacks
 
 export function getMainSystemLocale(): string {
   return getSystemLanguageDetection()?.locale ?? DEFAULT_UI_LOCALE
@@ -47,7 +47,7 @@ export function getMainSystemLocale(): string {
 
 export async function setMainUiLanguage(language: UiLanguage): Promise<string> {
   const request = ++languageGeneration
-  const locale = orcaI18n.resolveResourceLanguage(
+  const locale = whaleI18n.resolveResourceLanguage(
     resolveUiLocale(
       language,
       language === UI_LANGUAGE_SYSTEM ? getMainSystemLocale() : DEFAULT_UI_LOCALE

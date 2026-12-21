@@ -1,7 +1,7 @@
 import { BrowserWindow, type WebContents } from 'electron'
 import type { NotificationDispatchRequest } from '../../../shared/notifications/notification-settings-types'
 import type { WorkspaceIdentity } from '../../../shared/window-ownership/window-claims'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { workspaceIdentityFor } from '../../runtime/window-ownership/workspace-identity-resolution'
 import {
   appWindowByKey,
@@ -16,7 +16,7 @@ import {
   shareIdOfSharedHostId
 } from '../../../shared/workspace/identity/shared-folder-workspace-id'
 
-export type NotificationWorkspaceRuntime = Pick<OrcaRuntimeService, 'resolveWorkspaceIdentity'>
+export type NotificationWorkspaceRuntime = Pick<WhaleRuntimeService, 'resolveWorkspaceIdentity'>
 
 export function resolveNotificationWorkspace(
   request: NotificationDispatchRequest | undefined,

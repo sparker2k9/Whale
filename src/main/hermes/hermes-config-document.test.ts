@@ -4,8 +4,8 @@ import {
   disablePlugin,
   enablePlugin,
   HERMES_CLIENT_ENV_PASSTHROUGH,
-  installOrcaStatusConfig,
-  removeOrcaStatusConfig,
+  installWhaleStatusConfig,
+  removeWhaleStatusConfig,
   updateConfigContent
 } from './hermes-config-yaml'
 
@@ -24,7 +24,7 @@ const fixture = [
   '    - "zeta" # last alphabetically',
   '    - alpha # first occurrence',
   '    - alpha # duplicate belongs to user',
-  '  disabled: [orca-status, blocked] # disabled choices',
+  '  disabled: [whale-status, blocked] # disabled choices',
   '  custom: "off" # unrelated plugin setting',
   '# End documentation',
   ''
@@ -40,7 +40,7 @@ describe('Hermes YAML document edits', () => {
     expect(parse(enabled)).toEqual({
       ...parse(initial),
       plugins: {
-        enabled: ['zeta', 'alpha', 'alpha', 'orca-status'],
+        enabled: ['zeta', 'alpha', 'alpha', 'whale-status'],
         disabled: ['blocked'],
         custom: 'off'
       }
@@ -65,8 +65,8 @@ describe('Hermes YAML document edits', () => {
   })
 
   it.each([
-    '# existing\r\nplugins:\r\n  enabled: [zeta, orca-status, alpha, alpha]\r\n',
-    'plugins: &plugins\n  enabled: [orca-status]\nother: *plugins\n'
+    '# existing\r\nplugins:\r\n  enabled: [zeta, whale-status, alpha, alpha]\r\n',
+    'plugins: &plugins\n  enabled: [whale-status]\nother: *plugins\n'
   ])('returns exact bytes for a semantic no-op', (input) => {
     expect(updateConfigContent(input, enablePlugin)).toEqual({ content: input })
   })
@@ -105,7 +105,7 @@ describe('Hermes YAML document edits', () => {
     '{\n  plugins: {custom: "off", enabled: # ours\n  },\n  terminal: # env\n}\n',
     'plugins:\r\n  ~\r\nterminal:\r\n  client_env_passthrough: NULL\r\n'
   ])('fills a key that has no value as if it were absent (%j)', (input) => {
-    const installed = updateConfigContent(input, installOrcaStatusConfig)
+    const installed = updateConfigContent(input, installWhaleStatusConfig)
     expect(installed.detail).toBeUndefined()
     const output = installed.content ?? ''
     const parsed = parse(input)
@@ -114,7 +114,7 @@ describe('Hermes YAML document edits', () => {
       plugins: { ...parsed.plugins, enabled },
       terminal: { ...parsed.terminal, client_env_passthrough: passthrough }
     })
-    expect(parse(output)).toEqual(withLists(['orca-status'], HERMES_CLIENT_ENV_PASSTHROUGH))
+    expect(parse(output)).toEqual(withLists(['whale-status'], HERMES_CLIENT_ENV_PASSTHROUGH))
     for (const comment of input.match(/#[^\r\n]*/g) ?? []) {
       expect(output).toContain(comment)
     }
@@ -122,19 +122,19 @@ describe('Hermes YAML document edits', () => {
     if (input.includes('\r\n')) {
       expect(output.replaceAll('\r\n', '')).not.toContain('\n')
     }
-    const removed = updateConfigContent(output, removeOrcaStatusConfig).content ?? ''
+    const removed = updateConfigContent(output, removeWhaleStatusConfig).content ?? ''
     expect(parse(removed)).toEqual(withLists([], []))
   })
 
   it('adds the passthrough beside an anchored terminal setting', () => {
     const input =
       'terminal:\n  docker_env: &env {A: "1"}\n  backend: local\nshared_env: *env\nplugins:\n  enabled: [other]\n'
-    const output = updateConfigContent(input, installOrcaStatusConfig).content ?? ''
+    const output = updateConfigContent(input, installWhaleStatusConfig).content ?? ''
     expect(parse(output)).toMatchObject({
       terminal: { docker_env: { A: '1' }, backend: 'local' },
       shared_env: { A: '1' }
     })
-    expect(parse(output).terminal.client_env_passthrough).toContain('ORCA_AGENT_PANE')
+    expect(parse(output).terminal.client_env_passthrough).toContain('WHALE_AGENT_PANE')
     expect(output).toContain('docker_env: &env {A: "1"}')
     expect(output).toContain('shared_env: *env')
   })
@@ -171,7 +171,7 @@ describe('Hermes YAML document edits', () => {
     const parsed = parse(input)
     expect(parse(output)).toEqual({
       ...parsed,
-      plugins: { ...parsed.plugins, enabled: ['orca-status'] }
+      plugins: { ...parsed.plugins, enabled: ['whale-status'] }
     })
     for (const comment of input.match(/#[^\r\n]*/g) ?? []) {
       expect(output).toContain(comment)
@@ -184,11 +184,11 @@ describe('Hermes YAML document edits', () => {
   it.each([
     [
       'plugins:\r\n  enabled:\r\n    - other\r\n    # - spare\r\n\r\n\r\nmodel: x\r\n',
-      'plugins:\r\n  enabled:\r\n    - other\r\n    - orca-status\r\n    # - spare\r\n\r\n\r\nmodel: x\r\n'
+      'plugins:\r\n  enabled:\r\n    - other\r\n    - whale-status\r\n    # - spare\r\n\r\n\r\nmodel: x\r\n'
     ],
     [
       '---\r\n# a\r\n\r\n# b\r\n',
-      '---\r\nplugins:\r\n  enabled:\r\n    - orca-status\r\n# a\r\n\r\n# b\r\n'
+      '---\r\nplugins:\r\n  enabled:\r\n    - whale-status\r\n# a\r\n\r\n# b\r\n'
     ]
   ])(
     'keeps a CRLF edit free of stray carriage returns when comments follow (%j)',

@@ -16,7 +16,7 @@ function writeAuth(entries: Record<string, unknown>): void {
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] })
   vi.setSystemTime(NOW)
-  grokHome = mkdtempSync(join(tmpdir(), 'orca-grok-status-'))
+  grokHome = mkdtempSync(join(tmpdir(), 'whale-grok-status-'))
   process.env.GROK_HOME = grokHome
 })
 

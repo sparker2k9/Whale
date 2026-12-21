@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { PANE_NOT_LIVE_ERROR } from '../../../../shared/terminal/pty/lifecycle/pane-attach-only-view'
-import type { OrcaRuntimeService } from '../../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../../runtime/whale-runtime'
 import type { PtySpawnIpcArgs, PtySpawnIpcDeps } from './spawn-types'
 import { attachPaneView } from './attach-pane'
 
@@ -21,7 +21,7 @@ vi.mock('./spawn-run', () => ({
 const pane = { worktreeId: 'wt', tabId: 'tab', leafId: '11111111-1111-4111-8111-111111111111' }
 const request = { ...pane, cols: 80, rows: 24, initiallyHidden: true }
 
-type Settled = Awaited<ReturnType<OrcaRuntimeService['settledPaneForAttach']>>
+type Settled = Awaited<ReturnType<WhaleRuntimeService['settledPaneForAttach']>>
 type Found = Omit<Settled, 'resumable'> & { resumable?: boolean }
 
 function depsFor(found: Found, live = true): PtySpawnIpcDeps {

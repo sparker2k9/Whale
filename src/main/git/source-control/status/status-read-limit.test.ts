@@ -30,13 +30,13 @@ beforeAll(async () => {
 })
 
 beforeEach(() => {
-  repo = mkdtempSync(join(tmpdir(), 'orca-status-limit-'))
+  repo = mkdtempSync(join(tmpdir(), 'whale-status-limit-'))
   // Developer config such as status.renames or status.showUntrackedFiles must not change the rows.
   vi.stubEnv('GIT_CONFIG_GLOBAL', join(repo, 'no-global-config'))
   vi.stubEnv('GIT_CONFIG_NOSYSTEM', '1')
   git('init', '--quiet', '--initial-branch=main')
-  git('config', 'user.name', 'Orca')
-  git('config', 'user.email', 'orca@example.test')
+  git('config', 'user.name', 'Whale')
+  git('config', 'user.email', 'whale@example.test')
   git('config', 'commit.gpgSign', 'false')
 })
 

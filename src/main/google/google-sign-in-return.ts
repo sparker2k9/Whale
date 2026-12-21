@@ -3,12 +3,12 @@
 import { HOST_ACCOUNT_SIGN_IN_FAILURE_COPY } from '../../shared/agent-accounts/host-account-sign-in-types'
 import { sliceAtCodeUnitLimit } from '../../shared/text/surrogate-safe-text-slice'
 import type { GoogleSignInPrompt } from '../../shared/google/google-connect-types'
-import type { LoopbackCallbackHold } from '../orca-profiles/cloud-auth/loopback-callback'
+import type { LoopbackCallbackHold } from '../whale-profiles/cloud-auth/loopback-callback'
 import type { SignInFlowStop } from '../runtime/caller-owned-sign-in-contract'
 import {
-  orcaCallbackOutcome,
-  orcaCallbackReceivedPage
-} from '../orca-profiles/cloud-auth/profile-cloud-callback-page'
+  whaleCallbackOutcome,
+  whaleCallbackReceivedPage
+} from '../whale-profiles/cloud-auth/profile-cloud-callback-page'
 import { englishTranslate } from '../../shared/i18n/english-translate'
 import { getRuntimeDesktopSurface } from '../runtime/construction/runtime-desktop-surface'
 
@@ -24,19 +24,19 @@ export function googleRedirectUri(port: number): string {
 export const GOOGLE_RETURN_PAGES = {
   get signedIn(): string {
     const translate = returnTranslate()
-    return orcaCallbackOutcome({
+    return whaleCallbackOutcome({
       ok: true,
       heading: translate('bots.google.callback.signedIn', 'Signed in to Google'),
       line: translate(
-        'auth.callback.closeTabReturnOrca',
-        'You can close this tab and return to Orca.'
+        'auth.callback.closeTabReturnWhale',
+        'You can close this tab and return to Whale.'
       )
     })
   },
-  /** Says why, in the same words Orca and the CLI show. */
+  /** Says why, in the same words Whale and the CLI show. */
   notSignedIn: (reason: string): string => {
     const translate = returnTranslate()
-    return orcaCallbackOutcome({
+    return whaleCallbackOutcome({
       ok: false,
       heading: translate('bots.google.callback.failed', 'Couldn’t sign in to Google'),
       line: reason
@@ -45,17 +45,17 @@ export const GOOGLE_RETURN_PAGES = {
   // An ended sign-in, so the cross the other ends show; `ok: null` is a page still waiting and has no icon.
   get cancelled(): string {
     const translate = returnTranslate()
-    return orcaCallbackOutcome({
+    return whaleCallbackOutcome({
       ok: false,
       heading: translate('bots.google.callback.cancelled', 'Google sign-in was cancelled'),
       line: translate(
         'auth.callback.stoppedWaiting',
-        'Orca stopped waiting for this sign-in. Return to Orca to sign in again.'
+        'Whale stopped waiting for this sign-in. Return to Whale to sign in again.'
       )
     })
   }
 } as const
-/** A tab whose sign-in ended without an account says what Orca and the CLI say: a silent stop wins over the step that failed. */
+/** A tab whose sign-in ended without an account says what Whale and the CLI say: a silent stop wins over the step that failed. */
 export function googleFailedReturnPage(stopped: SignInFlowStop | null, error: unknown): string {
   if (stopped === 'cancelled') {
     return GOOGLE_RETURN_PAGES.cancelled
@@ -66,18 +66,18 @@ export function googleFailedReturnPage(stopped: SignInFlowStop | null, error: un
       ? HOST_ACCOUNT_SIGN_IN_FAILURE_COPY[stopped === 'silent' ? 'ownerSilent' : 'noPrompt']
       : error instanceof Error
         ? error.message
-        : translate('auth.callback.returnAndTryAgain', 'Return to Orca and try again.')
+        : translate('auth.callback.returnAndTryAgain', 'Return to Whale and try again.')
   )
 }
 
 export function googleReturnHold(): LoopbackCallbackHold {
   const translate = returnTranslate()
   return {
-    received: orcaCallbackReceivedPage(),
-    pending: orcaCallbackOutcome({
+    received: whaleCallbackReceivedPage(),
+    pending: whaleCallbackOutcome({
       ok: null,
       heading: translate('bots.toolApp.finishing', 'Finishing sign-in…'),
-      line: translate('bots.google.callback.returnToFinish', 'Return to Orca to finish.')
+      line: translate('bots.google.callback.returnToFinish', 'Return to Whale to finish.')
     }),
     ms: 15_000
   }
@@ -99,7 +99,7 @@ function notThisSignInMessage(): string {
   const translate = returnTranslate()
   return translate(
     'bots.google.callback.notThisSignIn',
-    "That address isn't from the Google sign-in Orca just started on this computer. Start again in Orca."
+    "That address isn't from the Google sign-in Whale just started on this computer. Start again in Whale."
   )
 }
 
@@ -148,7 +148,7 @@ export function googleCallbackQuery(
     throw new Error(
       translate(
         'bots.google.callback.pasteWholeAddress',
-        "That address isn't from the Google sign-in Orca just started on this computer. Start again in Orca. Paste the whole address from the browser."
+        "That address isn't from the Google sign-in Whale just started on this computer. Start again in Whale. Paste the whole address from the browser."
       )
     )
   }

@@ -8,7 +8,7 @@ import { getGiteaAuthStatus } from './client'
 import { normalizeGiteaApiBaseUrlSetting } from '../../shared/source-control/gitea-settings'
 import { reconcileSourceControlSettingsUpdate } from '../persistence/applying-settings/source-control-settings'
 import type { GlobalSettings } from '../../shared/settings/global-settings-types'
-import { getDefaultSettings } from '../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../shared/whale-profiles/constants'
 
 describe('Gitea auth config and settings validation (STA-21665, STA-21666)', () => {
   afterEach(() => {
@@ -17,8 +17,8 @@ describe('Gitea auth config and settings validation (STA-21665, STA-21666)', () 
   })
 
   it('guards non-string resolver values without throwing in getGiteaAuthConfig, giteaApiBaseUrlForRepo, and getGiteaAuthStatus', async () => {
-    vi.stubEnv('ORCA_GITEA_API_BASE_URL', '')
-    vi.stubEnv('ORCA_GITEA_TOKEN', '')
+    vi.stubEnv('WHALE_GITEA_API_BASE_URL', '')
+    vi.stubEnv('WHALE_GITEA_TOKEN', '')
     for (const invalidValue of [123, true, {}, ['https://git.example.com']]) {
       setGiteaApiBaseUrlResolver(() => invalidValue)
       expect(getGiteaAuthConfig()).toEqual({
@@ -40,9 +40,9 @@ describe('Gitea auth config and settings validation (STA-21665, STA-21666)', () 
     }
   })
 
-  it('reports baseUrlFromEnv accurately when ORCA_GITEA_API_BASE_URL overrides settings', async () => {
-    vi.stubEnv('ORCA_GITEA_TOKEN', '')
-    vi.stubEnv('ORCA_GITEA_API_BASE_URL', 'not-a-url')
+  it('reports baseUrlFromEnv accurately when WHALE_GITEA_API_BASE_URL overrides settings', async () => {
+    vi.stubEnv('WHALE_GITEA_TOKEN', '')
+    vi.stubEnv('WHALE_GITEA_API_BASE_URL', 'not-a-url')
     setGiteaApiBaseUrlResolver(() => 'https://settings.example.com')
 
     expect(getGiteaAuthConfig()).toEqual({
@@ -72,7 +72,7 @@ describe('Gitea auth config and settings validation (STA-21665, STA-21666)', () 
     const updates: Partial<GlobalSettings> = {}
     // A renderer or older client can send any JSON value, whatever the declared type says.
     Reflect.set(updates, 'giteaApiBaseUrl', 123)
-    reconcileSourceControlSettingsUpdate(getDefaultSettings('/home/orca'), updates)
+    reconcileSourceControlSettingsUpdate(getDefaultSettings('/home/whale'), updates)
     expect(updates.giteaApiBaseUrl).toBeNull()
   })
 })

@@ -140,7 +140,7 @@ export async function stageAndDisposeLinkedWorktreeAdminDir(args: {
 
   const worktreesAdminParent = dirname(adminDir)
   // Stage outside `worktrees/` so Git no longer lists it while we re-verify and dispose the private copy.
-  const stagedDir = join(dirname(worktreesAdminParent), `.orca-pruning-worktree-${randomUUID()}`)
+  const stagedDir = join(dirname(worktreesAdminParent), `.whale-pruning-worktree-${randomUUID()}`)
   try {
     await rename(adminDir, stagedDir)
   } catch (error) {

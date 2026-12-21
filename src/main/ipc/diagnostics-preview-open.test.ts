@@ -40,7 +40,7 @@ vi.mock('node:fs', async () => {
   }
 })
 
-vi.mock('@orca/process-host', () => ({ spawnProcess: spawnProcessMock }))
+vi.mock('@whale/process-host', () => ({ spawnProcess: spawnProcessMock }))
 
 vi.mock('electron', () => ({
   app: { getPath: () => '/tmp', getVersion: () => '1.2.3-test' },
@@ -57,7 +57,7 @@ vi.mock('../observability', () => ({
 }))
 
 vi.mock('../observability/diagnostic-upload-endpoint', () => ({
-  resolveDiagnosticOrcaChannel: () => 'dev',
+  resolveDiagnosticWhaleChannel: () => 'dev',
   resolveDiagnosticTokenEndpoint: () => 'https://example.invalid/token'
 }))
 

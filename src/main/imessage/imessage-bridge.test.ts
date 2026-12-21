@@ -162,7 +162,7 @@ it.each([
       paneKey: 'chat',
       worktreeId: 'workspace'
     }
-    emit({ ...event, prompt: { ...prompt, raisedBy: 'orca' } })
+    emit({ ...event, prompt: { ...prompt, raisedBy: 'whale' } })
     await bridge.poll()
     expect(replies).toEqual([])
     emit({ ...event, prompt: { ...prompt, raisedBy: 'conversation' } })

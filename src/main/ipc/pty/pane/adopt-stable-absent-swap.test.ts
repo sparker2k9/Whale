@@ -3,7 +3,7 @@ import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { getDaemonRuntimeDirPath } from '../../../daemon/launch/daemon-launch-paths'
-import { getDefaultWorkspaceSession } from '../../../../shared/orca-profiles/constants'
+import { getDefaultWorkspaceSession } from '../../../../shared/whale-profiles/constants'
 import type { WorkspaceSessionState } from '../../../../shared/workspace-session/workspace-session-state-types'
 import { SessionNotFoundError } from '../../../daemon/protocol/daemon-errors'
 import type { IPtyProvider } from '../../../providers/pty/provider-contract'
@@ -152,7 +152,7 @@ describe('a pane whose terminal the host no longer has', () => {
       writeFileSync(join(getDaemonRuntimeDirPath(), 'daemon-v55.pid'), JSON.stringify({ pid }))
     }
 
-    // #37909: an older daemon Orca never reconnected still runs the agent; a fresh start duplicates it.
+    // #37909: an older daemon Whale never reconnected still runs the agent; a fresh start duplicates it.
     it('holds the pane while that daemon may still run', async () => {
       const { store, retired } = deadBindingStore()
       hostWithoutTheTerminal()

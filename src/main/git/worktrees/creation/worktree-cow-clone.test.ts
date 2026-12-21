@@ -44,8 +44,8 @@ async function initRepo(
   // Avoid `git init -b` (Git 2.28+) so fixtures work on the Git 2.25 baseline.
   await git(dir, 'init', ...extraInitArgs)
   await git(dir, 'symbolic-ref', 'HEAD', 'refs/heads/main')
-  await git(dir, 'config', 'user.email', 'cow-test@orca.test')
-  await git(dir, 'config', 'user.name', 'Orca CoW Test')
+  await git(dir, 'config', 'user.email', 'cow-test@whale.test')
+  await git(dir, 'config', 'user.name', 'Whale CoW Test')
   await mkdir(join(dir, 'src'), { recursive: true })
   await writeFile(join(dir, 'README.md'), 'v1\n')
   await writeFile(join(dir, 'src', 'run.sh'), '#!/bin/sh\necho ok\n')
@@ -74,9 +74,9 @@ describeCow('worktree CoW clone helper and template engine', () => {
       return
     }
     // Compile the C helper on demand when running unit tests without a prior native build step.
-    tempBuildDir = await mkdtemp(join(tmpdir(), 'orca-cow-helper-build-'))
+    tempBuildDir = await mkdtemp(join(tmpdir(), 'whale-cow-helper-build-'))
     const srcPath = resolve(__dirname, '../../../../../native/worktree-cow-clone/main.c')
-    const outPath = join(tempBuildDir, 'orca-worktree-cow-clone')
+    const outPath = join(tempBuildDir, 'whale-worktree-cow-clone')
     const compiler = process.platform === 'darwin' ? 'clang' : 'cc'
     await execFileAsync(compiler, ['-O2', '-std=c11', '-pthread', srcPath, '-o', outPath])
     _setWorktreeCowHelperPathForTests(outPath)
@@ -90,7 +90,7 @@ describeCow('worktree CoW clone helper and template engine', () => {
   })
 
   beforeEach(async () => {
-    root = await mkdtemp(join(tmpdir(), 'orca-cow-test-'))
+    root = await mkdtemp(join(tmpdir(), 'whale-cow-test-'))
   })
 
   afterEach(async () => {

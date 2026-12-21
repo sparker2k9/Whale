@@ -180,7 +180,7 @@ export function clearVisiblePRRefreshWindow(windowId: number): void {
  *  cadence visible rows then get their automatic work back without waiting for the windows to
  *  report again: a row whose failure is still current gets that failure's own retry, others the
  *  follow-up the cadence gives them. Either stays automatic, so the next Off retires it. */
-export function retimePRRefreshesForCadence(): void {
+export function retimePRRefreshesFwhaledence(): void {
   const failureRetries = retry.retimeErrors(queue)
   queue.retimeVisible((key, candidate) => visibility.candidate(key, candidate))
   retimeQueuedErrorRetries(queue, retry, (key, candidate) => visibility.candidate(key, candidate))

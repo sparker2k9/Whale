@@ -90,7 +90,7 @@ describe('a paused git am against real git', () => {
 
   it('refuses a push or force push', async () => {
     const { repoPath, git } = pauseCleanAm()
-    const remotePath = mkdtempSync(join(tmpdir(), 'orca-paused-am-remote-'))
+    const remotePath = mkdtempSync(join(tmpdir(), 'whale-paused-am-remote-'))
     tempPaths.push(remotePath)
     git('init', '--quiet', '--bare', remotePath)
     git('remote', 'add', 'origin', remotePath)

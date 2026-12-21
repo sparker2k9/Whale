@@ -210,7 +210,7 @@ describe('tracked upstream lookups follow each linked worktree’s effective con
   })
 
   it('does not cache a failed probe', async () => {
-    const notRepo = await realpath(await mkdtemp(join(tmpdir(), 'orca-tracked-upstream-none-')))
+    const notRepo = await realpath(await mkdtemp(join(tmpdir(), 'whale-tracked-upstream-none-')))
     roots.push(notRepo)
     await expect(getTrackedUpstreamBranch(notRepo, 'feature')).resolves.toBeNull()
     await expect(getTrackedUpstreamBranch(notRepo, 'feature')).resolves.toBeNull()

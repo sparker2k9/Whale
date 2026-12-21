@@ -16,7 +16,7 @@ describe('readWorktreeAtRiskLocalFiles (real git)', () => {
   let worktreePath = ''
 
   beforeEach(async () => {
-    scratch = realpathSync(mkdtempSync(join(tmpdir(), 'orca-at-risk-files-')))
+    scratch = realpathSync(mkdtempSync(join(tmpdir(), 'whale-at-risk-files-')))
     mainPath = join(scratch, 'main')
     worktreePath = join(scratch, 'feature')
     await mkdir(join(mainPath, 'src', 'App'), { recursive: true })

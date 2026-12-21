@@ -14,8 +14,8 @@ import {
   serveHeldLoopbackCallback,
   type HeldLoopbackReturn,
   type LoopbackBindHost
-} from '../orca-profiles/cloud-auth/loopback-callback'
-import { orcaCallbackReceivedPage } from '../orca-profiles/cloud-auth/profile-cloud-callback-page'
+} from '../whale-profiles/cloud-auth/loopback-callback'
+import { whaleCallbackReceivedPage } from '../whale-profiles/cloud-auth/profile-cloud-callback-page'
 import {
   oauthLoopbackHoldPendingHtml,
   oauthLoopbackOutcomeHtml,
@@ -176,7 +176,7 @@ export function createOauthLoopbackRelay(holdMs = HOLD_MS) {
       signal: controller.signal,
       errors: RELAY_ERRORS,
       hold: {
-        received: orcaCallbackReceivedPage(),
+        received: whaleCallbackReceivedPage(),
         pending: oauthLoopbackHoldPendingHtml(),
         ms: holdMs
       },
@@ -218,7 +218,7 @@ export function createOauthLoopbackRelay(holdMs = HOLD_MS) {
     return { listenerId, port: openResult }
   }
 
-  const finishOrCancel = (
+  const finishWhalencel = (
     ownerId: number,
     listenerId: string,
     outcome?: OauthLoopbackOutcome
@@ -248,8 +248,8 @@ export function createOauthLoopbackRelay(holdMs = HOLD_MS) {
     },
     wait: (ownerId: number, listenerId: string): Promise<OauthLoopbackWaitResult> =>
       owned(ownerId, listenerId)?.received.promise ?? Promise.resolve({ status: 'ended' }),
-    finish: finishOrCancel,
-    cancel: (ownerId: number, listenerId: string): void => finishOrCancel(ownerId, listenerId),
+    finish: finishWhalencel,
+    cancel: (ownerId: number, listenerId: string): void => finishWhalencel(ownerId, listenerId),
     activeCount: (): number => entries.size
   }
 }

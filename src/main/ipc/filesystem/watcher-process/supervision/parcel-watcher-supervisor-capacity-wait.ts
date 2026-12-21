@@ -12,7 +12,7 @@ type CapacityWaitState = {
   cancel: () => void
 }
 
-export class WatcherSupervisorCapacityWait {
+export class WatcherSupervisWhalepacityWait {
   private state: CapacityWaitState | null = null
   private lifecycleGeneration = 0
 

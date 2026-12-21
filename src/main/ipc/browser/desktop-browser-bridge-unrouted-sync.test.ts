@@ -19,7 +19,7 @@ const { targets, settings, sharedControlMap } = vi.hoisted(() => {
 })
 vi.mock('../../ssh/targets/ssh-target-registry', () => ({
   getSshTargetRegistryStore: () => ({
-    getOrcadRuntimeClaims: () => ({ listTargets: () => targets })
+    getWhaledRuntimeClaims: () => ({ listTargets: () => targets })
   })
 }))
 vi.mock('../ssh/ssh-ipc-context', () => ({
@@ -44,7 +44,7 @@ const host = (id: string, extra: Partial<SshTarget> = {}): SshTarget => ({
   host: `${id}.example`,
   port: 22,
   username: 'dev',
-  orcadFence: { environmentId: `env-${id}` },
+  whaledFence: { environmentId: `env-${id}` },
   ...extra
 })
 const connected = {

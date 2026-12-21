@@ -1,4 +1,4 @@
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { canonicalEmail } from '../../shared/imessage-address'
 import type { IMessageAccess } from '../../shared/connector-imessage-contract'
 

@@ -1,4 +1,4 @@
-// Calendar reads for `orca calendar list|get`: events in a window (today and tomorrow by default,
+// Calendar reads for `whale calendar list|get`: events in a window (today and tomorrow by default,
 // in the calendar's own time zone), one event in full, or the calendars there are. Repeating events
 // come back as single occurrences.
 import { z } from 'zod'
@@ -79,7 +79,7 @@ export const EventSchema = lazyZodSchema(() =>
             organizer: z.boolean().optional(),
             self: z.boolean().optional()
           })
-          // A write sends attendees back whole; fields Orca doesn't show (optional, comment) stay.
+          // A write sends attendees back whole; fields Whale doesn't show (optional, comment) stay.
           .passthrough()
       )
       .default([]),
@@ -114,7 +114,7 @@ function parseCalendarEventRef(
     return { calendarId: calendar, eventId: trimmed }
   }
   throw new GoogleToolError(
-    `"${sliceAtCodeUnitLimit(trimmed, 80)}" isn't an event id. Use the calendar:…:event:… ref \`orca calendar list\` prints.`
+    `"${sliceAtCodeUnitLimit(trimmed, 80)}" isn't an event id. Use the calendar:…:event:… ref \`whale calendar list\` prints.`
   )
 }
 
@@ -147,8 +147,8 @@ export async function pickCalendar(
     matches.length > 1
       ? `Several calendars are named "${id}"; pass one's id: ${matches.map((entry) => entry.id).join(', ')}.`
       : looksLikeId
-        ? `${api.email} has no calendar ${id}. \`orca calendar list --calendars\` lists them.`
-        : `No calendar is named "${id}". \`orca calendar list --calendars\` lists them.`
+        ? `${api.email} has no calendar ${id}. \`whale calendar list --calendars\` lists them.`
+        : `No calendar is named "${id}". \`whale calendar list --calendars\` lists them.`
   )
 }
 

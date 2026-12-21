@@ -1,15 +1,15 @@
 import type { PtyWindowHolderRegistry } from '../delivery/pty-window-holder'
 import { getPtyIpc } from '../pty-host-bindings'
-import type { OrcaRuntimeService } from '../../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../../runtime/whale-runtime'
 import { createPtyWriteInput } from './write-input'
 import { installPtyTerminalAttentionIpcHandler } from './terminal-attention'
 import { observeTerminalUserInput } from '../../../telemetry/protected-milestones'
-import { isActiveManagedAuthBlocked } from '../../../orca-profiles/cloud-auth/active-team-capabilities'
+import { isActiveManagedAuthBlocked } from '../../../whale-profiles/cloud-auth/active-team-capabilities'
 
 export function installPtyWriteIpcHandlers(deps: {
   ptyWindowHolders: PtyWindowHolderRegistry
   pendingHeldInputWriteByPty?: Map<string, Promise<void>>
-  runtime?: OrcaRuntimeService
+  runtime?: WhaleRuntimeService
 }): void {
   const ipcMain = getPtyIpc()
   const { runtime, pendingHeldInputWriteByPty } = deps

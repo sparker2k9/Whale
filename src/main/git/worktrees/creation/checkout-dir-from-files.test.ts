@@ -14,7 +14,7 @@ afterEach(async () => {
 it.skipIf(process.platform === 'win32')(
   'proves a submodule checkout reached through a symlink owns its relative gitdir',
   async () => {
-    root = await realpath(await mkdtemp(join(tmpdir(), 'orca-checkout-dir-')))
+    root = await realpath(await mkdtemp(join(tmpdir(), 'whale-checkout-dir-')))
     const gitDir = join(root, 'parent', '.git', 'modules', 'sub')
     const checkout = join(root, 'parent', 'sub')
     await mkdir(gitDir, { recursive: true })

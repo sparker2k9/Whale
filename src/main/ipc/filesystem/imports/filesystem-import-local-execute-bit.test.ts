@@ -17,7 +17,7 @@ describe('importOneSource execute permission', () => {
   it.skipIf(process.platform === 'win32')(
     'keeps an executable script runnable and a text file plain',
     async () => {
-      root = await mkdtemp(join(tmpdir(), 'orca-import-exec-'))
+      root = await mkdtemp(join(tmpdir(), 'whale-import-exec-'))
       const destDir = join(root, 'dest')
       await mkdir(destDir)
       const script = join(root, 'build.sh')

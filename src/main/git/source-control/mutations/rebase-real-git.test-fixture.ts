@@ -5,7 +5,7 @@ import { join } from 'node:path'
 
 /** Two feature commits each conflict with one main commit on the same files. */
 export function createConflictingRebaseRepo(tempPaths: string[]) {
-  const repoPath = mkdtempSync(join(tmpdir(), 'orca-continue-rebase-'))
+  const repoPath = mkdtempSync(join(tmpdir(), 'whale-continue-rebase-'))
   tempPaths.push(repoPath)
   const git = (...args: string[]): string =>
     execFileSync('git', args, {
@@ -16,8 +16,8 @@ export function createConflictingRebaseRepo(tempPaths: string[]) {
     })
   const write = (file: string, text: string) => writeFileSync(join(repoPath, file), text)
   git('init', '--quiet', '-b', 'main')
-  git('config', 'user.name', 'Orca Test')
-  git('config', 'user.email', 'orca@example.test')
+  git('config', 'user.name', 'Whale Test')
+  git('config', 'user.email', 'whale@example.test')
   git('config', 'commit.gpgSign', 'false')
   git('config', 'core.hooksPath', '.git/no-hooks')
   // Local, so Git and the code under test agree whatever the machine's global config says.

@@ -79,7 +79,7 @@ export function installElectronJournalReaderHost(): void {
   setJournalSqlReaderSpawner((filename, workerData, inProcessWorkerData) =>
     host.spawn({
       filename,
-      name: 'orca-journal-sql-reader',
+      name: 'whale-journal-sql-reader',
       workerData,
       ...(inProcessWorkerData ? { inProcessWorkerData } : {}),
       ...largeSendLog()
@@ -135,7 +135,7 @@ export function installElectronHeavyWorkerHost(): void {
     )
     // A paused heavy host still keeps catalog classification off main on an in-process worker thread.
     if (host.pauseMessage !== null) {
-      const fallback = spawnWorkerThread(filename, { name: 'orca-worktree-catalog' })
+      const fallback = spawnWorkerThread(filename, { name: 'whale-worktree-catalog' })
       catalogFallback = fallback
       fallback.once('exit', () => {
         if (catalogFallback === fallback) {
@@ -146,7 +146,7 @@ export function installElectronHeavyWorkerHost(): void {
     }
     return host.spawn({
       filename,
-      name: 'orca-worktree-catalog',
+      name: 'whale-worktree-catalog',
       relayBudgetBytes: WORKTREE_CATALOG_REPLY_CREDIT_BYTES,
       ...largeSendLog()
     })

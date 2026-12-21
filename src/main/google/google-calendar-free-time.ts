@@ -1,4 +1,4 @@
-// `orca calendar suggest-time`: free slots for this account and the people named, from Google's
+// `whale calendar suggest-time`: free slots for this account and the people named, from Google's
 // free/busy, between set hours on weekdays in this account's zone. A calendar Google won't show is
 // unknown, never free.
 import { z } from 'zod'
@@ -32,7 +32,7 @@ const FreeBusySchema = lazyZodSchema(() =>
 )
 
 const REASONS: Record<string, string> = {
-  notFound: "Orca can't see their calendar",
+  notFound: "Whale can't see their calendar",
   groupTooBig: 'that group is too big to check',
   tooManyCalendarsRequested: 'too many people at once'
 }

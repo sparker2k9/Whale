@@ -1,9 +1,9 @@
-import type { OrcaAccountService } from '../../orca-profiles/orca-account-service'
+import type { WhaleAccountService } from '../../whale-profiles/whale-account-service'
 import type {
   AiVaultPrepareSessionResumeArgs,
   AiVaultPrepareSessionResumeResult
 } from '../../../shared/ai-vault/resume/ai-vault-resume-preparation'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import type { RendererShutdownCheckpointService } from '../../core-desktop/renderer-shutdown-checkpoint-service'
 import type { PluginService } from '../../plugins/plugin-service'
 import { settleWithinMs } from '../../startup/quit/quit-teardown-deadline'
@@ -11,7 +11,7 @@ import { settleWithinMs } from '../../startup/quit/quit-teardown-deadline'
 const RELAUNCH_DISMISSAL_CLOSE_TIMEOUT_MS = 2_000
 
 export async function closeNotificationDismissalsBeforeRelaunch(
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
 ): Promise<void> {
   const result = await settleWithinMs(
     runtime.closeNotificationDismissals(),
@@ -28,7 +28,7 @@ export type CoreHandlerLifecycleOptions = {
   onBeforeRelaunch?: () => void | Promise<void>
   onRelaunchCommitted?: () => void
   onQuit?: () => void
-  orcaAccount?: OrcaAccountService
+  whaleAccount?: WhaleAccountService
   rendererCheckpoint?: RendererShutdownCheckpointService
   getAdditionalAiVaultCodexHomePaths?: () => readonly string[]
   prepareAiVaultSessionResume?: (

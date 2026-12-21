@@ -59,7 +59,7 @@ describe('status run identity', () => {
   })
 
   function createPausedMerge(): string {
-    const repoPath = mkdtempSync(join(tmpdir(), 'orca-status-run-identity-'))
+    const repoPath = mkdtempSync(join(tmpdir(), 'whale-status-run-identity-'))
     tempPaths.push(repoPath)
     const git = (...args: string[]) => {
       try {
@@ -73,8 +73,8 @@ describe('status run identity', () => {
     }
     const write = (text: string) => writeFileSync(join(repoPath, 'app.txt'), text)
     git('init', '--quiet', '-b', 'main')
-    git('config', 'user.name', 'Orca Test')
-    git('config', 'user.email', 'orca@example.test')
+    git('config', 'user.name', 'Whale Test')
+    git('config', 'user.email', 'whale@example.test')
     git('config', 'commit.gpgSign', 'false')
     git('config', 'core.hooksPath', '.git/no-hooks')
     write('base\n')

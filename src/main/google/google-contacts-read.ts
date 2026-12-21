@@ -1,4 +1,4 @@
-// `orca contacts find`: a person's email by name, from the account's contacts, the people it has
+// `whale contacts find`: a person's email by name, from the account's contacts, the people it has
 // emailed ("other contacts") and the company directory, so "email Sam" needs no address.
 import { z } from 'zod'
 import { lazyZodSchema } from '../../shared/schema/lazy-zod-schema'

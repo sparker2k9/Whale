@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { OrcaRuntimeService } from '../../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../../runtime/whale-runtime'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../shared/execution-host/execution-host'
 import {
   TERMINAL_INPUT_CHUNK_MAX_BYTES,
@@ -737,7 +737,7 @@ describe('PTY per-window holder, delivery, input, and view-state invariants (P3)
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: attachPaneView only calls settledPaneForAttach here.
     const fakeRuntime = {
       settledPaneForAttach: vi.fn(async () => ({ ptyId: 'pty-1', consumed: false, start: null }))
-    } as unknown as OrcaRuntimeService
+    } as unknown as WhaleRuntimeService
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: attachPaneView only reads runtime, ptyWindowHolders, and getLocalPtyStartupPromise before holder rejection.
     const attachDeps = {
       runtime: fakeRuntime,

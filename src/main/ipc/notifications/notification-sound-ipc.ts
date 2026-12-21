@@ -10,7 +10,7 @@ import {
   getSelectedNotificationSoundPath,
   NOTIFICATION_SOUND_MIME_BY_EXTENSION
 } from './notification-sound-selection'
-import { isOrcaSilencedByFocus } from '../../notifications/notification-focus-state'
+import { isWhaleSilencedByFocus } from '../../notifications/notification-focus-state'
 import type { IpcHandleRegistrar } from '../lazy-ipc-handle-group'
 
 const MAX_NOTIFICATION_SOUND_BYTES = 10 * 1024 * 1024
@@ -27,7 +27,7 @@ export function registerNotificationSoundHandlers(
     'notifications:resolveSoundPath',
     async (_event, options?: { force?: boolean }): Promise<NotificationSoundPathResult> => {
       // Custom audio bypasses OS notification muting; explicit previews bypass this gate.
-      if (options?.force !== true && (await isOrcaSilencedByFocus())) {
+      if (options?.force !== true && (await isWhaleSilencedByFocus())) {
         return { ok: false, reason: 'focus-active' }
       }
       const selectedSound = getSelectedNotificationSoundPath(store.getSettings().notifications)

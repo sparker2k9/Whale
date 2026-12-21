@@ -44,7 +44,7 @@ const NOW = 1_700_000_000_000
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] })
   vi.setSystemTime(NOW)
-  testState.dir = mkdtempSync(join(tmpdir(), 'orca-allowed-roots-cache-'))
+  testState.dir = mkdtempSync(join(tmpdir(), 'whale-allowed-roots-cache-'))
 })
 
 afterEach(async () => {
@@ -187,7 +187,7 @@ describe('getAllowedRoots cache invalidation', () => {
         workspaceDir: '',
         nestWorkspaces: false,
         refreshLocalBaseRefOnWorktreeCreate: false,
-        branchPrefix: 'orca/',
+        branchPrefix: 'whale/',
         branchPrefixCustom: ''
       })
     }
@@ -218,8 +218,8 @@ describe('getAllowedRoots cache invalidation', () => {
       const fallbackWorkspaceDir = 'C:\\workspaces'
       const ubuntuHome = '\\\\wsl.localhost\\Ubuntu\\home\\dev'
       const debianHome = '\\\\wsl.localhost\\Debian\\home\\dev'
-      const ubuntuMirroredRoot = resolve(win32.join(ubuntuHome, 'orca', 'workspaces'))
-      const debianMirroredRoot = resolve(win32.join(debianHome, 'orca', 'workspaces'))
+      const ubuntuMirroredRoot = resolve(win32.join(ubuntuHome, 'whale', 'workspaces'))
+      const debianMirroredRoot = resolve(win32.join(debianHome, 'whale', 'workspaces'))
       const resolvedFallbackRoot = resolve(fallbackWorkspaceDir)
 
       store.updateSettings({ workspaceDir: fallbackWorkspaceDir })

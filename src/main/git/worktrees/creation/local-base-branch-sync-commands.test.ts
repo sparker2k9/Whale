@@ -62,7 +62,7 @@ const roots: string[] = []
 
 // Why: keep the user's global/system Git config (hooks, signing, case handling) out of these repos.
 beforeEach(async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-local-base-sync-config-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-local-base-sync-config-'))
   roots.push(root)
   await writeFile(join(root, 'empty-gitconfig'), '')
   // Hooks, `git bisect run` and `rebase --exec` export these; they would point Git at the launching repo.
@@ -93,7 +93,7 @@ function git(cwd: string, args: string[]): string {
 
 /** `main` has one commit origin/main lacks and is checked out nowhere. */
 async function createRepo(): Promise<{ repoPath: string; localOid: string; remoteOid: string }> {
-  const root = await mkdtemp(join(tmpdir(), 'orca-local-base-sync-host-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-local-base-sync-host-'))
   roots.push(root)
   const repoPath = join(root, 'repo')
   execFileSync('git', ['init', '--quiet', repoPath])

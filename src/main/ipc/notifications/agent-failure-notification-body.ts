@@ -59,7 +59,7 @@ export function buildAgentFailureNotificationText(
   const hostName =
     (fact.kind === 'startFailed' || fact.kind === 'restartFailed') && fact.refusal
       ? args.executionHost
-        ? translate('components.native-chat.notices.orcaStopUnnamedServer', 'the remote server')
+        ? translate('components.native-chat.notices.whaleStopUnnamedServer', 'the remote server')
         : translate('components.native-chat.receipt.thisComputer', 'this computer')
       : undefined
   return agentSessionFailureSentence(

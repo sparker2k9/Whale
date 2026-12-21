@@ -8,7 +8,7 @@ let root = ''
 let project = ''
 
 beforeEach(async () => {
-  root = await mkdtemp(join(tmpdir(), 'orca-import-nesting-'))
+  root = await mkdtemp(join(tmpdir(), 'whale-import-nesting-'))
   project = join(root, 'project')
   await mkdir(join(project, 'sub'), { recursive: true })
   await writeFile(join(project, 'readme.md'), 'hello')

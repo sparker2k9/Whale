@@ -1,4 +1,4 @@
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { canonicalPeer, participantPattern } from '../../shared/imessage-address'
 import type { IMessageProblem } from '../../shared/connector-imessage-contract'
 import type { SelfChat } from './imessage-state'
@@ -31,7 +31,7 @@ on run
       set actualHandle to current application's NSString's stringWithString:(handle of item 1 of chatParticipants as text)
       set matched to (actualHandle's lowercaseString())'s rangeOfString:handlePattern options:(current application's NSRegularExpressionSearch)
       if (|length| of matched) is 0 then error number 1006
-      set marker to current application's NSString's stringWithString:"ORCA_SEND_STARTED"
+      set marker to current application's NSString's stringWithString:"WHALE_SEND_STARTED"
       current application's NSFileHandle's fileHandleWithStandardError()'s writeData:(marker's dataUsingEncoding:4)
       if filePath is not missing value then
         send targetFile to candidateChat
@@ -68,7 +68,7 @@ export async function runMessagesSend(
   if (!result.timedOut && result.code === 0) {
     return
   }
-  if (result.timedOut || result.stderrTruncated || result.stderr.includes('ORCA_SEND_STARTED')) {
+  if (result.timedOut || result.stderrTruncated || result.stderr.includes('WHALE_SEND_STARTED')) {
     throw new Error('IMESSAGE_DELIVERY_UNKNOWN')
   }
   if (/-174[34]/.test(result.stderr)) {

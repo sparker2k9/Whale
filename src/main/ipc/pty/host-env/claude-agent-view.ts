@@ -6,7 +6,7 @@ import { getClaudeHookPluginDir } from '../../../claude/hooks/claude-hook-plugin
 import type { WslHookRelayManager } from '../../../agent-hooks/wsl-relay/wsl-hook-relay-manager'
 import type { BuildPtyHostEnvOptions } from './types'
 
-/** Drop an inherited Orca plugin path (named by `markerKey`) so a nested Orca's panes don't load another Orca's plugin. */
+/** Drop an inherited Whale plugin path (named by `markerKey`) so a nested Whale's panes don't load another Whale's plugin. */
 export function stripInheritedClaudePluginDir(
   env: Record<string, string>,
   markerKey: string
@@ -16,7 +16,7 @@ export function stripInheritedClaudePluginDir(
     const paths = env.CLAUDE_CODE_PLUGIN_DIRS ?? process.env.CLAUDE_CODE_PLUGIN_DIRS
     if (paths?.split(delimiter).includes(previous)) {
       const remaining = paths.split(delimiter).filter((path) => path !== previous)
-      // An empty override is needed only to strip an inherited Orca path merged later by a daemon.
+      // An empty override is needed only to strip an inherited Whale path merged later by a daemon.
       env.CLAUDE_CODE_PLUGIN_DIRS = remaining.join(delimiter)
     }
   }
@@ -26,9 +26,9 @@ export function applyClaudeAgentViewEnv(
   env: Record<string, string>,
   opts: BuildPtyHostEnvOptions
 ): void {
-  stripInheritedClaudePluginDir(env, 'ORCA_CLAUDE_AGENT_VIEW_PLUGIN_DIR')
-  delete env.ORCA_CLAUDE_AGENT_VIEW_PLUGIN_DIR
-  delete env.ORCA_CLAUDE_CONFIG_DIR
+  stripInheritedClaudePluginDir(env, 'WHALE_CLAUDE_AGENT_VIEW_PLUGIN_DIR')
+  delete env.WHALE_CLAUDE_AGENT_VIEW_PLUGIN_DIR
+  delete env.WHALE_CLAUDE_CONFIG_DIR
   if (
     !opts.agentStatusHooksEnabled ||
     opts.claudeSubagentNavigationEnabled === false ||
@@ -50,8 +50,8 @@ export function applyClaudeAgentViewEnv(
     paths.push(cached.pluginDir)
   }
   env.CLAUDE_CODE_PLUGIN_DIRS = paths.join(delimiter)
-  env.ORCA_CLAUDE_AGENT_VIEW_PLUGIN_DIR = cached.pluginDir
-  env.ORCA_CLAUDE_CONFIG_DIR = cached.configDir
+  env.WHALE_CLAUDE_AGENT_VIEW_PLUGIN_DIR = cached.pluginDir
+  env.WHALE_CLAUDE_CONFIG_DIR = cached.configDir
 }
 
 export function applyClaudeHookPluginEnv(
@@ -82,7 +82,7 @@ export function applyWslClaudeAgentViewEnv(
   }
   const claude = wslHookRelay.getClaudeAgentView(distro)
   if (claude) {
-    env.ORCA_CLAUDE_AGENT_VIEW_PLUGIN_DIR = claude.pluginDir
-    env.ORCA_CLAUDE_CONFIG_DIR = claude.configDir
+    env.WHALE_CLAUDE_AGENT_VIEW_PLUGIN_DIR = claude.pluginDir
+    env.WHALE_CLAUDE_CONFIG_DIR = claude.configDir
   }
 }

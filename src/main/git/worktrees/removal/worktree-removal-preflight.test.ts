@@ -23,7 +23,7 @@ vi.mock('../../command-runner/git-exec-file', async (importOriginal) => {
 let worktree: string
 
 beforeEach(() => {
-  worktree = mkdtempSync(join(tmpdir(), 'orca-removal-preflight-'))
+  worktree = mkdtempSync(join(tmpdir(), 'whale-removal-preflight-'))
   execFileSync('git', ['init', '--quiet'], { cwd: worktree })
 })
 

@@ -28,7 +28,7 @@ describe('replacePRCheckContexts performance contract', () => {
     dbs.push(db)
     ensurePRWatchTables(db)
 
-    const prKey = 'github.com/stablyai/orca#50481'
+    const prKey = 'github.com/sparker2k9/Whale#50481'
     const headSha = 'a'.repeat(40)
     const initial = Array.from({ length: 50 }, (_, i) => makeContext(i, 'pending'))
     replacePRCheckContexts(db, prKey, headSha, initial)

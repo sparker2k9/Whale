@@ -25,13 +25,13 @@ it('asks to hear when a distro that refused a status poll as stopped runs, so th
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the gate refuses before git:status reads anything but these.
   const context = stub as unknown as FilesystemHandlerContext
   registerFilesystemGitStatusHandlers(context, ipc)
-  const refusal = new WslDistroStoppedError('orca-qa-f4')
+  const refusal = new WslDistroStoppedError('whale-qa-f4')
   vi.mocked(assertWslUncPathRunning).mockRejectedValue(refusal)
 
   await expect(
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: git:status passes its event only to the cancellations stub.
     handlers.get('git:status')?.({} as IpcMainInvokeEvent, {
-      worktreePath: '\\\\wsl.localhost\\orca-qa-f4\\home\\qa\\repo'
+      worktreePath: '\\\\wsl.localhost\\whale-qa-f4\\home\\qa\\repo'
     })
   ).rejects.toBe(refusal)
   expect(broadcastWhenRefusedWslDistroRuns).toHaveBeenCalledWith(

@@ -19,7 +19,7 @@ export function resetRustSidecarStateForTest(): void {
 }
 
 export function disableRustSidecarAfterFailure(): void {
-  // Standalone Bun orcad excludes @parcel/watcher, so orca-sidecar is its sole watcher backend.
+  // Standalone Bun whaled excludes @parcel/watcher, so whale-sidecar is its sole watcher backend.
   if (isBunStandaloneRuntime()) {
     return
   }
@@ -34,27 +34,27 @@ export function isRustSidecarEnabled(): boolean {
   if (isBunStandaloneRuntime()) {
     return true
   }
-  return process.env.ORCA_USE_RUST_WATCHER !== '0'
+  return process.env.WHALE_USE_RUST_WATCHER !== '0'
 }
 
 export function rustSidecarCandidates(
   layout: WorkerEntryLayout = currentWorkerEntryLayout(__dirname)
 ): string[] {
-  const binName = process.platform === 'win32' ? 'orca-sidecar.exe' : 'orca-sidecar'
+  const binName = process.platform === 'win32' ? 'whale-sidecar.exe' : 'whale-sidecar'
   const execDir = dirname(process.execPath)
-  // Electron's argv[1] is a user argument, not a script: only plain-Node hosts (orcad) get a script dir.
+  // Electron's argv[1] is a user argument, not a script: only plain-Node hosts (whaled) get a script dir.
   const scriptDir = resolveEntryScriptDir()
-  // Never resolve relative to process.cwd(): a cloned repo could plant native/orca-sidecar/... and run at startup.
+  // Never resolve relative to process.cwd(): a cloned repo could plant native/whale-sidecar/... and run at startup.
   const checkoutRoot = resolveDevCheckoutRoot(layout)
   const devCandidates = checkoutRoot
     ? [
         join(
           checkoutRoot,
-          'native/orca-sidecar/.build',
+          'native/whale-sidecar/.build',
           `${process.platform}-${process.arch}`,
           binName
         ),
-        join(checkoutRoot, 'native/orca-sidecar/target/release', binName)
+        join(checkoutRoot, 'native/whale-sidecar/target/release', binName)
       ]
     : []
   return [
@@ -99,7 +99,7 @@ export function waitForRustSidecarBeforeLaunch<T>(
     !allowRustSidecar ||
     !isRustSidecarEnabled() ||
     rustSidecarDisabledAfterFailure ||
-    process.env.ORCA_SIDECAR_BIN ||
+    process.env.WHALE_SIDECAR_BIN ||
     rustSidecarProbeSettled
   ) {
     return null
@@ -137,8 +137,8 @@ export function awaitRustSidecarProbe(): Promise<string | null> {
   if (!isRustSidecarEnabled() || rustSidecarDisabledAfterFailure) {
     return Promise.resolve(null)
   }
-  if (process.env.ORCA_SIDECAR_BIN) {
-    return Promise.resolve(process.env.ORCA_SIDECAR_BIN)
+  if (process.env.WHALE_SIDECAR_BIN) {
+    return Promise.resolve(process.env.WHALE_SIDECAR_BIN)
   }
   return startRustSidecarProbe()
 }
@@ -151,8 +151,8 @@ export function resolveRustSidecarPath(allowRustSidecar: boolean): string | null
   if (!allowRustSidecar || !isRustSidecarEnabled() || rustSidecarDisabledAfterFailure) {
     return null
   }
-  if (process.env.ORCA_SIDECAR_BIN) {
-    return process.env.ORCA_SIDECAR_BIN
+  if (process.env.WHALE_SIDECAR_BIN) {
+    return process.env.WHALE_SIDECAR_BIN
   }
   startRustSidecarProbe()
   return probedRustSidecarPath

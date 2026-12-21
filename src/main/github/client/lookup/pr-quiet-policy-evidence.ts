@@ -70,7 +70,7 @@ export function projectPRPolicyOutcome(
   }
 }
 
-export function quietPRIntervalForCandidate(candidate: GitHubPRRefreshCandidate): number | null {
+export function quietPRIntervalFWhalendidate(candidate: GitHubPRRefreshCandidate): number | null {
   const evidence = projections.get(key(candidate))
   if (!evidence || evidence.revision !== revision || !evidence.current()) {
     return null

@@ -1,5 +1,5 @@
 import type { RuntimeTerminalAttention } from '../../../../shared/terminal/runtime/runtime-terminal-contracts'
-import type { OrcaRuntimeService } from '../../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../../runtime/whale-runtime'
 import type { PtyWindowHolderRegistry } from '../delivery/pty-window-holder'
 import { getPtyIpc } from '../pty-host-bindings'
 
@@ -8,7 +8,7 @@ const MAX_ATTENTION_PTY_IDS = 10_000
 /** Agent sleep in this window must see what paired clients and phones are doing with its PTYs. */
 export function installPtyTerminalAttentionIpcHandler(deps: {
   ptyWindowHolders?: PtyWindowHolderRegistry
-  runtime?: OrcaRuntimeService
+  runtime?: WhaleRuntimeService
 }): void {
   const ipcMain = getPtyIpc()
   ipcMain.removeHandler('pty:getTerminalAttention')

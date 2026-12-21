@@ -12,7 +12,7 @@ import {
 type IpcListener = (...args: unknown[]) => void
 
 const ipcListeners = vi.hoisted(() => new Map<string, Set<IpcListener>>())
-const userDataPath = join(tmpdir(), 'orca-visual-guest-theme-test')
+const userDataPath = join(tmpdir(), 'whale-visual-guest-theme-test')
 
 vi.mock('electron', async () => {
   const { EventEmitter: NodeEventEmitter } = await import('node:events')
@@ -58,7 +58,7 @@ vi.mock('electron', async () => {
   }
 })
 
-vi.mock('../orca-profiles/profile-storage-paths', () => ({
+vi.mock('../whale-profiles/profile-storage-paths', () => ({
   getProfileUserDataPath: () => userDataPath
 }))
 

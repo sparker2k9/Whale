@@ -6,8 +6,8 @@ import type { PluginService } from '../../plugins/plugin-service'
 import { registerLazyIpcHandleGroup } from '../lazy-ipc-handle-group'
 
 const EPHEMERAL_VM_STORE_FILES = [
-  'orca-ephemeral-vm-runtimes.json',
-  'orca-ephemeral-vm-runtimes-write-ahead.json'
+  'whale-ephemeral-vm-runtimes.json',
+  'whale-ephemeral-vm-runtimes-write-ahead.json'
 ] as const
 
 export const EPHEMERAL_VM_IPC_CHANNELS = [

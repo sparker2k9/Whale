@@ -5,7 +5,7 @@ import { folderWorkspaceKey } from '../../shared/workspace/identity/workspace-sc
 import { setPageTextWithheld } from '../browser/agent-browser/agent-browser-withheld-page-text'
 import type { StandingDownloadClaimResolver } from '../browser/guest-lifecycle/manager/downloads/browser-manager-download-creation'
 import { setClientDownloadClaimant } from '../runtime/browser/downloads/client-download-claims'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { resolveGoogleConnect } from './google-connect-slot'
 import {
   googleSetupClientDownloadClaimant,
@@ -20,13 +20,13 @@ export type GoogleSetupHostBrowser = {
   /** This host's own browser (a desktop window or an offscreen one) saves its downloads here. */
   setStandingDownloadClaim(resolver: StandingDownloadClaimResolver | null): void
   getWorktreeIdForTab(browserPageId: string): string | undefined
-  /** Orca's own folder for a key while it's imported; never a workspace. */
+  /** Whale's own folder for a key while it's imported; never a workspace. */
   keyStagingDir: string
 }
 
 /** Installs the watches; the returned function removes them. */
 export function installGoogleSetupHostWatch(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   browser?: GoogleSetupHostBrowser
 ): () => void {
   const botWorkspace = (botId: string): string | null => {

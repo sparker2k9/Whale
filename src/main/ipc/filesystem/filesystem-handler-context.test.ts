@@ -20,7 +20,7 @@ it('fails a finish whose staged file reports a lost write on close, and removes 
     createSenderScopedRequestCancellations(),
     createSenderScopedRequestCancellations()
   )
-  const dir = await mkdtemp(path.join(tmpdir(), 'orca-download-close-'))
+  const dir = await mkdtemp(path.join(tmpdir(), 'whale-download-close-'))
   dirs.push(dir)
   const tempPath = path.join(dir, 'report.pdf.download')
   const handle = await open(tempPath, 'wx')

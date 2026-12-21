@@ -42,7 +42,7 @@ async function initRepo(path: string): Promise<void> {
 }
 
 beforeEach(async () => {
-  scratch = await realpath(await mkdtemp(join(tmpdir(), 'orca-submodule-removal-')))
+  scratch = await realpath(await mkdtemp(join(tmpdir(), 'whale-submodule-removal-')))
   repo = join(scratch, 'repo')
   worktree = join(scratch, 'feature')
   const libOrigin = join(scratch, 'lib-origin')

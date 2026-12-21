@@ -12,10 +12,10 @@ import {
   disablePlugin,
   enablePlugin,
   getConfigEnablement,
-  installOrcaStatusContent,
+  installWhaleStatusContent,
   parseHermesConfig,
-  refreshProfileOrcaStatusContent,
-  removeOrcaStatusContent,
+  refreshProfileWhaleStatusContent,
+  removeWhaleStatusContent,
   updateConfigContent
 } from './hermes-config-yaml'
 import { getHermesHome, resolveHermesActiveProfileHome } from './hermes-default-home'
@@ -47,8 +47,8 @@ function buildStatus(configPath: string, config: HermesConfig): AgentHookInstall
   const details = [
     pluginFiles.detail,
     enablement.detail,
-    !enablement.enabled ? 'orca-status is not enabled in Hermes config.yaml' : null,
-    enablement.disabled ? 'orca-status is disabled in Hermes config.yaml' : null
+    !enablement.enabled ? 'whale-status is not enabled in Hermes config.yaml' : null,
+    enablement.disabled ? 'whale-status is disabled in Hermes config.yaml' : null
   ].filter((detail): detail is string => Boolean(detail))
 
   let state: AgentHookInstallState
@@ -76,7 +76,7 @@ function buildStatus(configPath: string, config: HermesConfig): AgentHookInstall
 
 type HermesHomes = { processHome: string; launchHome: string; roots: string[] }
 
-/** This process's Hermes home, and the roots whose homes Orca's copies serve: its own, and the one
+/** This process's Hermes home, and the roots whose homes Whale's copies serve: its own, and the one
  *  the settings' launch env pins (a HERMES_HOME inside `profiles/` belongs to its root). */
 function hermesHomesForSettings(
   settings: AgentLaunchProfileSettings,
@@ -90,8 +90,8 @@ function hermesHomesForSettings(
   }
 }
 
-// Why: each named profile loads plugins and client_env_passthrough from its own home, so a copy there must track Orca's.
-// A failed write must not leave orca-status enabled without its plugin: install writes the plugin
+// Why: each named profile loads plugins and client_env_passthrough from its own home, so a copy there must track Whale's.
+// A failed write must not leave whale-status enabled without its plugin: install writes the plugin
 // before the config, remove takes it out after.
 function updateManagedProfiles(
   homes: HermesHomes,
@@ -128,7 +128,7 @@ function reloadStaleGateway(home: string): void {
   void ensureHermesGatewayPluginCurrent(home).then(
     (state) => {
       if (state === 'stale') {
-        console.warn(`[hermes] the gateway for ${home} still runs an older Orca plugin`)
+        console.warn(`[hermes] the gateway for ${home} still runs an older Whale plugin`)
       }
     },
     (error: unknown) => console.warn(`[hermes] could not check the gateway for ${home}:`, error)
@@ -189,7 +189,7 @@ export class HermesHookService {
       return buildStatus(configPath, parsed.config)
     }
 
-    const next = installOrcaStatusContent(parsed.content)
+    const next = installWhaleStatusContent(parsed.content)
     if (next.content === null) {
       return {
         agent: 'hermes',
@@ -207,7 +207,7 @@ export class HermesHookService {
     // A root's chats and bots run its active profile, which loads only its own plugins.
     updateManagedProfiles(
       homes,
-      refreshProfileOrcaStatusContent,
+      refreshProfileWhaleStatusContent,
       {
         beforeConfig: writePluginFiles,
         afterConfig: (pluginDir) => reloadStaleGateway(dirname(dirname(pluginDir)))
@@ -233,7 +233,7 @@ export class HermesHookService {
         detail: `Could not parse Hermes config.yaml: ${parsed.detail}`
       }
     }
-    const next = removeOrcaStatusContent(parsed.content)
+    const next = removeWhaleStatusContent(parsed.content)
     if (next.content === null) {
       return {
         agent: 'hermes',
@@ -252,7 +252,7 @@ export class HermesHookService {
     }
     updateManagedProfiles(
       hermesHomesForSettings(options?.launchSettings ?? {}, getHermesHome()),
-      removeOrcaStatusContent,
+      removeWhaleStatusContent,
       {
         afterConfig: (dir) => rmSync(dir, { recursive: true, force: true })
       }

@@ -284,7 +284,7 @@ export function runWatchdog(
 
 if (!isMainThread && isHangWatchdogWorkerData(workerData)) {
   runWatchdog(workerData)
-} else if (!isMainThread && workerData === 'orca-hang-pressure') {
+} else if (!isMainThread && workerData === 'whale-hang-pressure') {
   void import('./hang-incident-snapshot')
     .then(({ serveMacPressureProbe }) => serveMacPressureProbe())
     .catch(() => parentPort?.close())

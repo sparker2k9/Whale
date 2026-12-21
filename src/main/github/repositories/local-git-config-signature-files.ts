@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { access, readFile, realpath, stat } from 'node:fs/promises'
 import { delimiter, dirname, isAbsolute, join, normalize } from 'node:path'
-import { resolveWindowsPathExecutable } from '@orca/process-host/windows-path-executable'
+import { resolveWindowsPathExecutable } from '@whale/process-host/windows-path-executable'
 import { findEnclosingGitDir, hasRelocatingGitEnv } from '../../git/source-control/resolve-git-dir'
 import {
   gitHomeDirectories,

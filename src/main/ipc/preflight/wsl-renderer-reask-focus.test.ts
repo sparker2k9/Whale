@@ -84,7 +84,7 @@ it('lists at most once for 20 window focuses in a minute while a read waits', as
   // Nothing waiting: focus lists nothing.
   await focus()
   expect(running.probes).toBe(0)
-  await refuse('orca-qa-f7')
+  await refuse('whale-qa-f7')
   for (let i = 0; i < 20; i++) {
     await focus()
     clock.offset += 2_900
@@ -98,7 +98,7 @@ it('lists at most once for 20 window focuses in a minute while a read waits', as
 
 it("takes no focus list within a minute of any reader's list", async () => {
   const { focus, clock } = focusHook()
-  await refuse('orca-qa-f7c')
+  await refuse('whale-qa-f7c')
   await readConfirmedRunningWslDistros({ startedAfter: performance.now() })
   clock.offset = 59_000
   await focus()
@@ -107,30 +107,30 @@ it("takes no focus list within a minute of any reader's list", async () => {
 
 it('drains an expired wait on the first focus after an outside start', async () => {
   const { focus, clock } = focusHook()
-  await refuse('orca-qa-f7b')
+  await refuse('whale-qa-f7b')
   await vi.advanceTimersByTimeAsync(RENDERER_REASK_POLL_LIFETIME_MS)
   // Past its lifetime, hidden or not, the poll has stopped: only focus lists for it now.
   const probesAtLifetime = running.probes
   await vi.advanceTimersByTimeAsync(RENDERER_REASK_POLL_LIFETIME_MS)
   expect(running.probes).toBe(probesAtLifetime)
 
-  running.distros = ['orca-qa-f7b']
+  running.distros = ['whale-qa-f7b']
   clock.offset += RENDERER_REASK_POLL_LIFETIME_MS * 2
   await focus()
   await vi.advanceTimersByTimeAsync(0)
 
-  expect(sent).toEqual([[PREFLIGHT_WSL_DISTRO_RUNNING_CHANNEL, 'orca-qa-f7b']])
+  expect(sent).toEqual([[PREFLIGHT_WSL_DISTRO_RUNNING_CHANNEL, 'whale-qa-f7b']])
 })
 
 it('takes no focus list for an expired wait whose distro is unused or unregistered', async () => {
   const { focus, clock } = focusHook()
   const projects = { remaining: true }
-  await refuse('orca-qa-f7d', () => new Set(projects.remaining ? ['orca-qa-f7d'] : []))
-  await refuse('orca-qa-f7e')
+  await refuse('whale-qa-f7d', () => new Set(projects.remaining ? ['whale-qa-f7d'] : []))
+  await refuse('whale-qa-f7e')
   await vi.advanceTimersByTimeAsync(RENDERER_REASK_POLL_LIFETIME_MS * 2)
   // Both expired; then the project is removed and the other distro unregistered.
   projects.remaining = false
-  unregistered.add('orca-qa-f7e')
+  unregistered.add('whale-qa-f7e')
   const before = running.probes
 
   for (let minute = 0; minute < 5; minute++) {
@@ -145,7 +145,7 @@ it('keeps the focus minute free when the shared throttle skipped the list', asyn
   // The 5 s throttle shared with a user's call turns the first focus list away.
   const recheck = vi.fn(async (_due: boolean) => recheck.mock.calls.length > 1)
   const { focus, clock } = focusHook(recheck)
-  await refuse('orca-qa-f7f')
+  await refuse('whale-qa-f7f')
   await focus()
   clock.offset += 6_000
   await focus()
