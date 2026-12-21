@@ -29,7 +29,7 @@ import './bot-deep-link-open'
 
 let uninstallCatalog: (() => void) | null = null
 
-/** Opens one `orca://<source>/link` "Open Orca" fallback through the bridge. */
+/** Opens one `whale://<source>/link` "Open Whale" fallback through the bridge. */
 async function openConnectorLink(source: string, sharing: boolean | null = true): Promise<void> {
   const pending = [{ kind: 'connector-link', source, token: 't' }]
   vi.stubGlobal('window', {
@@ -60,20 +60,20 @@ afterEach(() => {
   Object.values(mocks).forEach((mock) => mock.mockReset())
 })
 
-describe('the "Open Orca" fallback of Sign in with Slack', () => {
+describe('the "Open Whale" fallback of Sign in with Slack', () => {
   it('says Slack linked and opens the linked accounts', async () => {
     mocks.redeem.mockResolvedValue({ ok: true, value: {} })
     await openConnectorLink('slack')
     expect(mocks.redeem).toHaveBeenCalledWith('slack', 't')
     expect(mocks.success).toHaveBeenCalledWith('Slack linked.')
-    expect(mocks.openSettingsTarget).toHaveBeenCalledWith({ pane: 'orca-account', repoId: null })
+    expect(mocks.openSettingsTarget).toHaveBeenCalledWith({ pane: 'whale-account', repoId: null })
   })
 
   it("explains Slack's own failure, never GitHub's", async () => {
     mocks.redeem.mockResolvedValue({ ok: false, error: 'wrong_account' })
     await openConnectorLink('slack')
     expect(mocks.error).toHaveBeenCalledWith(
-      'This sign-in was started from another Orca account. Sign in with Slack again from this one.'
+      'This sign-in was started from another Whale account. Sign in with Slack again from this one.'
     )
   })
 

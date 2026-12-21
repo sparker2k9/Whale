@@ -10,7 +10,7 @@ import { useCurrentWindowProjectClaim } from '@/lib/workspace/ownership/window-o
 import { getHeaderCreateWorkspaceTarget } from '@/components/sidebar/worktree-list/rows/header-create-workspace-target'
 import { buildExecutionHostRegistry } from '../../../../../shared/execution-host/execution-host-registry'
 import { normalizeDefaultWorktreeHostId } from '../../../../../shared/execution-host/default-worktree-host'
-import { indexExecutionHostsById } from '../../../../../shared/execution-host/managed-orcad-execution-host'
+import { indexExecutionHostsById } from '../../../../../shared/execution-host/managed-whaled-execution-host'
 import { executionHostRouteId } from '../../../../../shared/remote-runtime/relay/relayed-wsl-direct-copies'
 import { getHostDisplayLabelOverrides } from '../../../../../shared/execution-host/host-setting-overrides'
 import type { GitHubWorkItem } from '../../../../../shared/github/work-items/work-item-types'

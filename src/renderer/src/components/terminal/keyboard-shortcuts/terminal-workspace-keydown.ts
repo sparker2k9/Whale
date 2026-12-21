@@ -61,7 +61,7 @@ export function handleTerminalWorkspaceKeyDown(
   const matchTabShortcut = (actionId: KeybindingActionId): boolean =>
     matchShortcut(actionId) && !(modalCoversWorkspace ??= isModalBackdropShown())
   const notifyTerminalCapture = (actionId: KeybindingActionId): void => {
-    if (context !== 'terminal' || terminalShortcutPolicy !== 'orca-first') {
+    if (context !== 'terminal' || terminalShortcutPolicy !== 'whale-first') {
       return
     }
     showTerminalShortcutCaptureNotification({

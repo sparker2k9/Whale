@@ -120,7 +120,7 @@ it.each([
         api: { ...window.api, ownership: { windowKind: 'workspace' } }
       })
   ],
-  ['a paired web client', () => vi.stubGlobal('__ORCA_WEB_CLIENT__', true)]
+  ['a paired web client', () => vi.stubGlobal('__WHALE_WEB_CLIENT__', true)]
 ])('never sleeps a finished pane while %s is hidden', async (_name, stubWindow) => {
   seedPanes(['finished'])
   stubWindow()

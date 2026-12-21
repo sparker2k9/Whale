@@ -80,7 +80,7 @@ async function openMacTerminal(
     searchStateRef: { current: { query: '', caseSensitive: false, regex: false } },
     macOptionAsAltRef: { current: 'false' as const },
     paneKittyKeyboardModesRef: { current: new Map([[1, kittyModes]]) },
-    terminalShortcutPolicy: 'orca-first' as const
+    terminalShortcutPolicy: 'whale-first' as const
   }
   const runtime = createTerminalKeyboardRuntime({
     ...deps,

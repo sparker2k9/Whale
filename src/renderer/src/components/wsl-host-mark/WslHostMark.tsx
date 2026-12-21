@@ -10,7 +10,7 @@ import { parseExecutionHostId } from '../../../../shared/execution-host/executio
 import { relayedWslHostOf } from '../../../../shared/remote-runtime/relay/relayed-wsl-hosts'
 import {
   isWslHostRuntimeEnvironment,
-  type OrcadDeploymentLink
+  type WhaledDeploymentLink
 } from '../../../../shared/remote-runtime/host-catalog/runtime-environments'
 
 /** The distro a WSL host runs in; null for any other host, including an unknown runtime id. */
@@ -19,7 +19,7 @@ export function selectWslHostDistro(
     /** Optional: some list builders run before the environments load. */
     runtimeEnvironments?: readonly {
       id: string
-      orcadDeployment?: OrcadDeploymentLink | null
+      whaledDeployment?: WhaledDeploymentLink | null
     }[]
   },
   hostId: string | null | undefined
@@ -37,7 +37,7 @@ export function selectWslHostDistro(
     (candidate) => candidate.id === host.environmentId
   )
   return environment && isWslHostRuntimeEnvironment(environment)
-    ? environment.orcadDeployment.distro
+    ? environment.whaledDeployment.distro
     : null
 }
 

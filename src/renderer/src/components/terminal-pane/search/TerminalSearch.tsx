@@ -199,7 +199,7 @@ export default function TerminalSearch({
       ref={ref}
       data-terminal-search-root
       role="search"
-      className="pointer-events-none absolute top-[var(--orca-pane-top-banner-offset,0px)] right-0 z-50 w-[calc(372px+1rem)] max-w-full p-2"
+      className="pointer-events-none absolute top-[var(--whale-pane-top-banner-offset,0px)] right-0 z-50 w-[calc(372px+1rem)] max-w-full p-2"
       onKeyDown={handleKeyDown}
     >
       <div className="@container pointer-events-auto rounded-lg border border-border bg-popover px-2 py-1 text-popover-foreground shadow-floating">

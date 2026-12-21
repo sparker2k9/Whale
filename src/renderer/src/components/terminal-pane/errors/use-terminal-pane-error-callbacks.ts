@@ -9,7 +9,7 @@ import {
 import type { TerminalPaneFoundation } from '../controller/use-terminal-pane-foundation'
 import { reloadWslDistrosAfterMissingRefusal } from '@/runtime/hosts/wsl/wsl-distro-unregistered'
 
-export function useTerminalPaneErrorCallbacks({
+export function useTerminalPaneErrWhalellbacks({
   managerRef,
   paneTransportsRef,
   setSessionStateSaveFailureMessage,

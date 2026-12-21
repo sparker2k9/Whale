@@ -24,7 +24,7 @@ export function wslDriveUncConversionMessages(
       return [
         translate(
           'wslDriveUnc.pauseFailed',
-          'Orca could not pause this project’s terminals, so nothing changed.'
+          'Whale could not pause this project’s terminals, so nothing changed.'
         )
       ]
   }
@@ -35,7 +35,7 @@ function blockerMessage(blocker: WslDriveUncConversionBlocker, drivePath: string
     case 'conversion-pending':
       return translate(
         'wslDriveUnc.blocker.pending',
-        'Orca is already converting a project. It finishes when Orca restarts.'
+        'Whale is already converting a project. It finishes when Whale restarts.'
       )
     case 'windows-git-missing':
       return wslDriveProjectBlockerMessage(blocker)
@@ -50,7 +50,7 @@ function blockerMessage(blocker: WslDriveUncConversionBlocker, drivePath: string
       if (blocker.cause === 'differing-saved-data') {
         return translate(
           'wslDriveUnc.blocker.differingState',
-          'Orca saved different details for this folder under both its WSL path and {{drivePath}}, so nothing changed.',
+          'Whale saved different details for this folder under both its WSL path and {{drivePath}}, so nothing changed.',
           { drivePath }
         )
       }
@@ -62,14 +62,14 @@ function blockerMessage(blocker: WslDriveUncConversionBlocker, drivePath: string
       }
       return translate(
         'wslDriveUnc.blocker.state',
-        'Orca found saved state for this project it can’t convert safely, so nothing changed.'
+        'Whale found saved state for this project it can’t convert safely, so nothing changed.'
       )
     case 'not-convertible':
       switch (blocker.reason) {
         case 'duplicate-windows-project':
           return translate(
             'wslDriveUnc.blocker.duplicate',
-            '{{drivePath}} is already a project in Orca.',
+            '{{drivePath}} is already a project in Whale.',
             { drivePath }
           )
         case 'mixed-locations':
@@ -86,7 +86,7 @@ function blockerMessage(blocker: WslDriveUncConversionBlocker, drivePath: string
         case 'overlaps-refused-project':
           return translate(
             'wslDriveUnc.blocker.overlap',
-            'This project shares folders with a project Orca can’t convert, so they would split.'
+            'This project shares folders with a project Whale can’t convert, so they would split.'
           )
         case 'not-local':
         case 'not-in-scope':

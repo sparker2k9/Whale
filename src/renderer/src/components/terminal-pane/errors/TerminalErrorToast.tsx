@@ -206,7 +206,7 @@ export function TerminalErrorToast({
               'If this persists, please'
             )}{' '}
             <a
-              href="https://github.com/stablyai/orca/issues"
+              href="https://github.com/sparker2k9/Whale/issues"
               className="underline underline-offset-2"
             >
               {t('auto.components.terminal.pane.TerminalErrorToast.a7e2fd2699', 'file an issue')}
@@ -229,7 +229,7 @@ export function TerminalErrorToast({
               : isPaneOwnerUnaskedDaemonError(error)
                 ? t(
                     'auto.components.terminal.pane.TerminalErrorToast.retryStillHeld',
-                    'Still held. Quit and reopen Orca.'
+                    'Still held. Quit and reopen Whale.'
                   )
                 : t(
                     'auto.components.terminal.pane.TerminalErrorToast.retryUnavailable',

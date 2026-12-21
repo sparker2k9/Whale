@@ -1,13 +1,13 @@
-import type { OrcaProfileAuthStatus } from '../../../../shared/orca-profiles/orca-profiles'
+import type { WhaleProfileAuthStatus } from '../../../../shared/whale-profiles/whale-profiles'
 
 export type UnexpectedSignoutGate = {
-  authStatus: OrcaProfileAuthStatus | null
+  authStatus: WhaleProfileAuthStatus | null
   persistedUIReady: boolean
   dismissedEventIds: readonly string[]
 }
 
 export function unexpectedSignoutEventIdOf(
-  authStatus: OrcaProfileAuthStatus | null
+  authStatus: WhaleProfileAuthStatus | null
 ): string | null {
   if (
     authStatus?.configured !== true ||

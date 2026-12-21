@@ -33,7 +33,7 @@ import { AgentSessionContextCopyMenuItem } from '../clipboard/AgentSessionContex
 import { ClearPaneTitleMenuItem } from '../titles/ClearPaneTitleMenuItem'
 import { TerminalQuickCommandsSubmenu } from '../quick-commands/TerminalQuickCommandsSubmenu'
 import { AddToChatSubmenu } from '../../native-chat/selection-quotes/AddToChatMenu'
-import { CopyOrcaIdMenuItem } from '../../native-chat/pane/actions/NativeChatCopyOrcaSessionIdMenuItem'
+import { CopyWhaleIdMenuItem } from '../../native-chat/pane/actions/NativeChatCopyWhaleSessionIdMenuItem'
 
 // Build menu rows only when Radix mounts the open content, after terminal activation.
 export function TerminalContextMenuItems({
@@ -221,25 +221,25 @@ export function TerminalContextMenuItems({
         </DropdownMenuItem>
       ) : null}
       {agentIdCopy ? (
-        <CopyOrcaIdMenuItem
-          resolveOrcaSessionId={agentIdCopy.resolve}
+        <CopyWhaleIdMenuItem
+          resolveWhaleSessionId={agentIdCopy.resolve}
           onSettled={agentIdCopy.focusPane}
           copy={{
             label: t(
-              'components.terminalPane.TerminalContextMenu.copyOrcaSessionId',
-              'Copy Orca Session ID'
+              'components.terminalPane.TerminalContextMenu.copyWhaleSessionId',
+              'Copy Whale Session ID'
             ),
             tooltip: t(
-              'components.terminalPane.TerminalContextMenu.orcaSessionIdTooltip',
-              "Orca's ID for this agent, separate from the agent CLI's own session ID. Agents use it to refer to each other through Orca."
+              'components.terminalPane.TerminalContextMenu.whaleSessionIdTooltip',
+              "Whale's ID for this agent, separate from the agent CLI's own session ID. Agents use it to refer to each other through Whale."
             ),
             copied: t(
-              'components.terminalPane.TerminalContextMenu.orcaSessionIdCopied',
-              'Orca session ID copied'
+              'components.terminalPane.TerminalContextMenu.whaleSessionIdCopied',
+              'Whale session ID copied'
             ),
             failed: t(
-              'components.terminalPane.TerminalContextMenu.orcaSessionIdCopyFailed',
-              'Unable to copy Orca session ID'
+              'components.terminalPane.TerminalContextMenu.whaleSessionIdCopyFailed',
+              'Unable to copy Whale session ID'
             )
           }}
         />

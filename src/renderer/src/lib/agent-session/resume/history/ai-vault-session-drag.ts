@@ -10,9 +10,9 @@ import {
   type ExecutionHostId
 } from '../../../../../../shared/execution-host/execution-host'
 
-export const AI_VAULT_SESSION_DRAG_TYPE = 'application/x-orca-ai-vault-session'
-export const AI_VAULT_SESSION_DRAG_START_EVENT = 'orca-ai-vault-session-drag-start'
-export const AI_VAULT_SESSION_DRAG_END_EVENT = 'orca-ai-vault-session-drag-end'
+export const AI_VAULT_SESSION_DRAG_TYPE = 'application/x-whale-ai-vault-session'
+export const AI_VAULT_SESSION_DRAG_START_EVENT = 'whale-ai-vault-session-drag-start'
+export const AI_VAULT_SESSION_DRAG_END_EVENT = 'whale-ai-vault-session-drag-end'
 export const AI_VAULT_SESSION_DRAG_PAYLOAD_MAX_BYTES = 16 * 1024
 
 export type AiVaultSessionDragPayload = {
@@ -163,7 +163,7 @@ export function writeAiVaultSessionDragData(
   }
   activeAiVaultSessionDragPayload = { ...effectivePayload }
   dataTransfer.effectAllowed = 'copy'
-  // Avoid text/plain so native terminal drops cannot paste the resume command before Orca handles it.
+  // Avoid text/plain so native terminal drops cannot paste the resume command before Whale handles it.
   dataTransfer.setData(AI_VAULT_SESSION_DRAG_TYPE, serialized)
 }
 

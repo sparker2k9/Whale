@@ -1,4 +1,4 @@
-import { getDefaultSetupDecision } from '../../../../../shared/workspace-setup/hooks/orca-hook-setup-config'
+import { getDefaultSetupDecision } from '../../../../../shared/workspace-setup/hooks/whale-hook-setup-config'
 import type { ComposerModel } from '../composer-model'
 
 export function composerSetupCardProps(state: ComposerModel) {

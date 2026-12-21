@@ -6,7 +6,7 @@ import {
   removeAppKeyListener
 } from '@/lib/keyboard/app-keyboard-router'
 import { useAppStore } from '@/store/index'
-import { getDefaultSettings } from '../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../shared/whale-profiles/constants'
 import type { DetectedDoubleTap } from '../../../../shared/keybindings/modifier-double-tap-detector'
 import type { KeybindingOverrides } from '../../../../shared/keybindings/types'
 import { createKeyboardDoubleTapReader } from './keyboard-double-tap-reader'
@@ -20,7 +20,7 @@ const route = createSecondaryWindowShortcutRouter(notify)
 const routeKeyDown = (event: KeyboardEvent): void =>
   route(event, detected, {
     keybindings,
-    terminalShortcutPolicy: 'orca-first',
+    terminalShortcutPolicy: 'whale-first',
     floatingWorkspaceShortcutsActive: false
   })
 

@@ -42,6 +42,6 @@
   caret-color: transparent;
 }
 
-.xterm.orca-ime-composer-placeholder .xterm-composition-remainder {
+.xterm.whale-ime-composer-placeholder .xterm-composition-remainder {
   visibility: hidden;
 }

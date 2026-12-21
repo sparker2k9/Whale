@@ -1,5 +1,5 @@
 import { defineFixture } from '@/component-fixtures/component-fixture'
-import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../shared/whale-profiles/constants'
 import type { WorkspaceCleanupCandidate } from '../../../../../shared/workspace-cleanup/workspace-cleanup'
 import { CandidateRow } from './workspace-cleanup-candidate-row'
 

@@ -11,7 +11,7 @@ afterEach(() => {
 describe('the move menu drive answers', () => {
   it('asks main for saved answers only, never a read of the drive', async () => {
     const mappedDrives = vi.fn(async () => [
-      { letter: 'L', share: '\\\\wsl.localhost\\orca-qa-own' }
+      { letter: 'L', share: '\\\\wsl.localhost\\whale-qa-own' }
     ])
     const resolveMappedDrivePath = vi.fn(async () => null)
     vi.stubGlobal('window', {

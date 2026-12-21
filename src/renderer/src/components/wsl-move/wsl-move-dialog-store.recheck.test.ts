@@ -14,7 +14,7 @@ const IDS = ['mapapp', 'mapapp2', 'mapapp3', 'mapapp4', 'mapapp5']
 function ready(repoIds: string[]): WslMovePreview {
   return {
     outcome: 'ready',
-    distro: 'orca-qa-g16',
+    distro: 'whale-qa-g16',
     repoIds,
     folderWorkspaceIds: [],
     changed: [],
@@ -44,7 +44,7 @@ afterEach(() => {
 describe('checking a refused move again', () => {
   it('keeps the one project the dialog was opened for, not every project of the distro', async () => {
     preview.mockResolvedValueOnce(NOT_READY)
-    await openWslMoveDialog({ distro: 'orca-qa-g16', only: { kind: 'repo', id: 'mapapp3' } })
+    await openWslMoveDialog({ distro: 'whale-qa-g16', only: { kind: 'repo', id: 'mapapp3' } })
     expect(getWslMoveDialog()).toMatchObject({ stage: 'preview', selected: [] })
 
     // The host is ready now: the distro lists all five, and the selection is checked alone.
@@ -64,7 +64,7 @@ describe('checking a refused move again', () => {
 
   it('opened for the whole distro, still checks every project', async () => {
     preview.mockResolvedValueOnce(NOT_READY)
-    await openWslMoveDialog({ distro: 'orca-qa-g16' })
+    await openWslMoveDialog({ distro: 'whale-qa-g16' })
     preview.mockResolvedValue(ready(IDS))
     await recheckWslMove()
     expect(getWslMoveDialog()).toMatchObject({

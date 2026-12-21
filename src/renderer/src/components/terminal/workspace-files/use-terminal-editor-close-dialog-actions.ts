@@ -6,8 +6,8 @@ import { useCallback, useEffect } from 'react'
 import { toast } from 'sonner'
 import { useAppStore } from '../../../store/index'
 import {
-  ORCA_EDITOR_REQUEST_FILE_CLOSE_EVENT,
-  ORCA_EDITOR_SAVE_AND_CLOSE_EVENT,
+  WHALE_EDITOR_REQUEST_FILE_CLOSE_EVENT,
+  WHALE_EDITOR_SAVE_AND_CLOSE_EVENT,
   type EditorRequestFileCloseDetail,
   type EditorSaveAndCloseDetail
 } from '../../editor/autosave/editor-autosave'
@@ -97,7 +97,7 @@ export function useTerminalEditorCloseDialogActions(
           resolve(false)
         }
       }
-      window.dispatchEvent(new CustomEvent(ORCA_EDITOR_SAVE_AND_CLOSE_EVENT, { detail }))
+      window.dispatchEvent(new CustomEvent(WHALE_EDITOR_SAVE_AND_CLOSE_EVENT, { detail }))
     })
     const closed = await awaitEditorSaveAndClose(
       fileId,
@@ -210,12 +210,12 @@ export function useTerminalEditorCloseDialogActions(
       queueEditorCloseRequests([customEvent.detail.tabId ?? fileId])
     }
     window.addEventListener(
-      ORCA_EDITOR_REQUEST_FILE_CLOSE_EVENT,
+      WHALE_EDITOR_REQUEST_FILE_CLOSE_EVENT,
       onRequestEditorClose as EventListener
     )
     return () =>
       window.removeEventListener(
-        ORCA_EDITOR_REQUEST_FILE_CLOSE_EVENT,
+        WHALE_EDITOR_REQUEST_FILE_CLOSE_EVENT,
         onRequestEditorClose as EventListener
       )
   }, [closedReactionsRef, queueEditorCloseRequests])

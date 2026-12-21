@@ -7,7 +7,7 @@ import { LOCAL_EXECUTION_HOST_ID } from '../../../../../shared/execution-host/ex
 import { workspaceIdentityOf } from '../../../../../shared/window-ownership/window-claims'
 import { AllTabsElsewhereSurface } from './AllTabsElsewhereNotice'
 
-const WT = 'repo-orca::/repo/orca/acme-api'
+const WT = 'repo-whale::/repo/whale/acme-api'
 
 /** The workspace's window after its only group's tab popped out: no group is left here. */
 function OwnerWindow(): React.JSX.Element {

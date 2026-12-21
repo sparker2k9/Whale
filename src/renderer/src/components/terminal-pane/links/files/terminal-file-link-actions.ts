@@ -89,7 +89,7 @@ export function handleTerminalFileLink(
   })
 }
 
-/** The file-link popover's rows (open in Orca, default app, reveal), shared by terminal and chat. */
+/** The file-link popover's rows (open in Whale, default app, reveal), shared by terminal and chat. */
 export function buildFileLinkActions(
   filePath: string,
   line: number | null,
@@ -243,7 +243,7 @@ export function buildFileLinkActions(
         ? {
             primary: {
               external: false,
-              label: httpLinkDestinationLabel('orca', t),
+              label: httpLinkDestinationLabel('whale', t),
               run: () => openDetectedFilePath(filePath, line, column, deps)
             },
             ...(systemDefaultRow ? { alternate: systemDefaultRow } : {})

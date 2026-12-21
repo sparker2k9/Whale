@@ -156,7 +156,7 @@ export function SortableTabContextMenu({
           unifiedTabId,
           kind: nativeChat ? 'chat' : 'terminal',
           terminalTabId: nativeChat ? null : tab.id,
-          orcaSessionId: nativeChat?.sessionId ?? null
+          whaleSessionId: nativeChat?.sessionId ?? null
         }}
       />
       <ContextMenuSeparator />

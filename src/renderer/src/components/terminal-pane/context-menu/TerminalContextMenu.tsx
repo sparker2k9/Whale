@@ -61,7 +61,7 @@ export type TerminalContextMenuProps = {
   onCopyPaneId: () => void
   canCopyAgentSessionId: boolean
   onCopyAgentSessionId: () => void
-  /** Copies `orca_session_id:<id>` from the pane's host; absent where the menu has no agent. */
+  /** Copies `whale_session_id:<id>` from the pane's host; absent where the menu has no agent. */
   agentIdCopy?: TerminalPaneAgentIdCopy
   onRestoreTerminalFocus: () => void
 }

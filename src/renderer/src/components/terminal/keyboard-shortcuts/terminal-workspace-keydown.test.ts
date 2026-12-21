@@ -29,7 +29,7 @@ function controller(
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: these paths read only the active worktree id, shortcut policy and close handlers.
   return {
     activeWorktreeId: MAIN_WORKTREE_ID,
-    terminalShortcutPolicy: 'orca-first',
+    terminalShortcutPolicy: 'whale-first',
     ...overrides
   } as TerminalActivationController
 }

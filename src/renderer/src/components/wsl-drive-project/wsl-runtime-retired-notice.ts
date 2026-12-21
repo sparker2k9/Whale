@@ -15,7 +15,7 @@ import {
 import { wslRuntimeRetiredHint } from '../settings/general/project-runtime/wsl-runtime-retired-choices'
 import { translate } from '@/i18n/i18n'
 
-type HostEnvironment = Pick<PublicKnownRuntimeEnvironment, 'id' | 'orcadDeployment'>
+type HostEnvironment = Pick<PublicKnownRuntimeEnvironment, 'id' | 'whaledDeployment'>
 
 /** The WSL host for `distro`, only while hosts take new work: main refuses the add otherwise. */
 export function wslRuntimeRetiredNoticeHost(
@@ -29,10 +29,10 @@ export function wslRuntimeRetiredNoticeHost(
   const host = environments.find(
     (environment) =>
       isWslHostRuntimeEnvironment(environment) &&
-      environment.orcadDeployment.distro.toLowerCase() === distro.toLowerCase()
+      environment.whaledDeployment.distro.toLowerCase() === distro.toLowerCase()
   )
   return host && isWslHostRuntimeEnvironment(host)
-    ? { id: host.id, distro: host.orcadDeployment.distro }
+    ? { id: host.id, distro: host.whaledDeployment.distro }
     : null
 }
 
@@ -55,7 +55,7 @@ export function showWslRuntimeRetiredNotice(args: {
     // Describes the pin that just happened; the action's own trade-offs show where it is chosen.
     description: translate(
       'wslRuntimeRetired.pinnedBody',
-      "Orca doesn't run projects stored on Windows drives in WSL anymore, so this project's Git, terminals and agents run on Windows. To run agents in {{distro}} too, add the folder to {{distro}} as well.",
+      "Whale doesn't run projects stored on Windows drives in WSL anymore, so this project's Git, terminals and agents run on Windows. To run agents in {{distro}} too, add the folder to {{distro}} as well.",
       { distro: host.distro }
     ),
     duration: Number.POSITIVE_INFINITY,

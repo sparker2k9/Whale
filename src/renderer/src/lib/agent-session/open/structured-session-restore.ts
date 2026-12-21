@@ -19,7 +19,7 @@ import { runtimeEnvironmentSupportsCapability } from '@/runtime/rpc/compatibilit
 import { runtimeTargetForOwnerEnvironment } from '@/runtime/rpc/targets/runtime-client-target'
 import { isRuntimeCompatBlockError } from '@/runtime/rpc/compatibility/runtime-protocol-compat'
 import { answersAsTeammateDevice } from '@/runtime/hosts/teammate-views/teammate-view-environment'
-import { parseOrcaSessionAddress } from '../../../../../shared/agent-session/identity/orca-session-address'
+import { parseWhaleSessionAddress } from '../../../../../shared/agent-session/identity/whale-session-address'
 
 export const STRUCTURED_SESSION_RESTORE_TIMEOUT_MS = 5_000
 
@@ -43,9 +43,9 @@ export function openingSessionId(source: StructuredSessionOpenSource): string | 
     ? source.structuredSession.sessionId
     : source.kind === 'notification'
       ? source.sessionId
-      : (source.party.orcaSessionId ??
+      : (source.party.whaleSessionId ??
         source.fallback?.sessionId ??
-        parseOrcaSessionAddress(source.party.address) ??
+        parseWhaleSessionAddress(source.party.address) ??
         undefined)
 }
 

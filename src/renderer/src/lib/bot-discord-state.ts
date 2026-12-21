@@ -1,4 +1,4 @@
-// Each host account's Discord links and servers as Orca Cloud reports them, read on demand and
+// Each host account's Discord links and servers as Whale Cloud reports them, read on demand and
 // shared by every Discord surface for that host (createConnectorHostState).
 import { useEffect, useState } from 'react'
 import {
@@ -15,7 +15,7 @@ import {
   type ConnectorWait,
   createConnectorHostState
 } from './connector-host-state'
-import { hostConnectorAccount } from './signed-in-orca-account'
+import { hostConnectorAccount } from './signed-in-whale-account'
 
 /** `off`: the cloud has Discord off (404), so Discord surfaces stay hidden. */
 export type BotDiscordView =

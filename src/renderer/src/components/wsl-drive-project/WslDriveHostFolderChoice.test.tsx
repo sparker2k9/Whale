@@ -5,7 +5,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { useAppStore } from '@/store'
 import type { AppState } from '@/store/types'
 import type { Repo } from '../../../../shared/repository/repo-types'
-import { getDefaultSettings } from '../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../shared/whale-profiles/constants'
 import { WslDriveRuntimeProjectAsk } from './WslDriveRuntimeProjectAsk'
 
 const LABEL = 'Keep on C:\\, run agents in Ubuntu'
@@ -57,7 +57,7 @@ beforeEach(() => {
     repos: [windowsRepo],
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the card reads only id and the WSL deployment's distro
     runtimeEnvironments: [
-      { id: 'wsl-env', orcadDeployment: { kind: 'wsl', distro: 'Ubuntu' } }
+      { id: 'wsl-env', whaledDeployment: { kind: 'wsl', distro: 'Ubuntu' } }
     ] as unknown as AppState['runtimeEnvironments'],
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the test only observes the call
     addRepoPath: addRepoPath as unknown as AppState['addRepoPath'],

@@ -13,7 +13,7 @@ vi.mock('@/runtime/skills/bundled/runtime-bundled-skills-client', () => ({
 import { useSkillFreshness } from './useSkillFreshness'
 
 const PLAN_WRAPPER =
-  "Error invoking remote method 'skills:bundledPlan': Error: EACCES: permission denied, open '/home/u/.orca/skills'"
+  "Error invoking remote method 'skills:bundledPlan': Error: EACCES: permission denied, open '/home/u/.whale/skills'"
 
 describe('useSkillFreshness IPC error detail', () => {
   afterEach(() => {
@@ -26,7 +26,7 @@ describe('useSkillFreshness IPC error detail', () => {
     const { result } = renderHook(() => useSkillFreshness({ kind: 'local' }))
 
     await waitFor(() =>
-      expect(result.current.error).toBe("EACCES: permission denied, open '/home/u/.orca/skills'")
+      expect(result.current.error).toBe("EACCES: permission denied, open '/home/u/.whale/skills'")
     )
   })
 })

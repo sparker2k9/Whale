@@ -9,10 +9,10 @@ const toastInfo = vi.hoisted(() => vi.fn())
 vi.mock('sonner', () => ({ toast: { info: toastInfo } }))
 
 const repo = { path: 'C:\\code\\app', displayName: 'app' }
-type Environment = Pick<PublicKnownRuntimeEnvironment, 'id' | 'orcadDeployment'>
+type Environment = Pick<PublicKnownRuntimeEnvironment, 'id' | 'whaledDeployment'>
 const ubuntuHost: Environment = {
   id: 'env-ubuntu',
-  orcadDeployment: { kind: 'wsl', distro: 'Ubuntu', localPort: 1, remotePort: 2 }
+  whaledDeployment: { kind: 'wsl', distro: 'Ubuntu', localPort: 1, remotePort: 2 }
 }
 
 function deps() {
@@ -52,7 +52,7 @@ describe('the notice after a drive add under a WSL default', () => {
     expect(options.action.label).toBe('Keep on C:\\, run agents in Ubuntu')
     // The body describes the pin that happened, not the trade-offs of the offer.
     expect(options.description).toBe(
-      "Orca doesn't run projects stored on Windows drives in WSL anymore, so this project's Git, terminals and agents run on Windows. To run agents in Ubuntu too, add the folder to Ubuntu as well."
+      "Whale doesn't run projects stored on Windows drives in WSL anymore, so this project's Git, terminals and agents run on Windows. To run agents in Ubuntu too, add the folder to Ubuntu as well."
     )
     expect(injected.addRepoPath).not.toHaveBeenCalled()
 

@@ -52,7 +52,7 @@ function resolveSourceAgent(args: {
   return isTuiAgent(tabAgent) ? tabAgent : null
 }
 
-// Orca does not record Grok's hook path, so this machine's Grok store is searched for the session.
+// Whale does not record Grok's hook path, so this machine's Grok store is searched for the session.
 async function findLocalGrokTranscriptPath({
   status,
   worktreeId,

@@ -14,18 +14,18 @@ function layoutPaneTopBanners(pane: HTMLElement, leaving?: HTMLElement): void {
     if (banner === leaving) {
       continue
     }
-    banner.style.setProperty('--orca-pane-top-banner-offset', `${offset}px`)
+    banner.style.setProperty('--whale-pane-top-banner-offset', `${offset}px`)
     offset += banner.offsetHeight
     count += 1
   }
   const search = pane.querySelector<HTMLElement>(':scope > [data-terminal-search-root]')
   if (search && search !== leaving) {
-    search.style.setProperty('--orca-pane-top-banner-offset', `${offset}px`)
+    search.style.setProperty('--whale-pane-top-banner-offset', `${offset}px`)
   }
   if (count === 0) {
-    pane.style.removeProperty('--orca-pane-top-banner-height')
+    pane.style.removeProperty('--whale-pane-top-banner-height')
   } else {
-    pane.style.setProperty('--orca-pane-top-banner-height', `${offset}px`)
+    pane.style.setProperty('--whale-pane-top-banner-height', `${offset}px`)
   }
 }
 
@@ -54,7 +54,7 @@ function measureControlsInset(banner: HTMLElement, controls: HTMLElement | null)
   // Why from the bar's own edge: the overlay repositions after the pane resizes, so page coordinates can be a frame stale.
   const inset =
     controls && bar ? bar.getBoundingClientRect().right - controls.getBoundingClientRect().left : 0
-  banner.style.setProperty('--orca-pane-top-banner-controls-inset', `${Math.ceil(inset)}px`)
+  banner.style.setProperty('--whale-pane-top-banner-controls-inset', `${Math.ceil(inset)}px`)
 }
 
 /** Reserves the banner's height at the top of its pane so the terminal refits below it. */
@@ -338,11 +338,11 @@ export function PaneTopBanner({
           'group/banner @container relative overflow-hidden bg-quiet-banner-surface pl-(--pane-padding-x,4px) text-xs',
           wrapAction
             ? cn(
-                'grid items-center gap-x-1 gap-y-0.5 py-1.5 pr-[max(var(--pane-padding-x,4px),calc(var(--orca-pane-top-banner-controls-inset,0px)+0.25rem))] [&>button]:col-span-full [&>button]:-ml-1 [&>button]:justify-self-start',
+                'grid items-center gap-x-1 gap-y-0.5 py-1.5 pr-[max(var(--pane-padding-x,4px),calc(var(--whale-pane-top-banner-controls-inset,0px)+0.25rem))] [&>button]:col-span-full [&>button]:-ml-1 [&>button]:justify-self-start',
                 badge ? 'grid-cols-[auto_minmax(0,1fr)]' : 'grid-cols-1'
               )
             : cn(
-                'flex h-8 items-center pr-[max(var(--pane-padding-x,4px),var(--orca-pane-top-banner-controls-inset,0px))]',
+                'flex h-8 items-center pr-[max(var(--pane-padding-x,4px),var(--whale-pane-top-banner-controls-inset,0px))]',
                 actionPlacement === 'start' ? 'gap-1' : 'gap-2'
               ),
           className

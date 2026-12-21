@@ -21,7 +21,7 @@ const SHARED: SharedBotHostView = {
   held: []
 }
 const HOST = toRuntimeExecutionHostId(SHARED.environmentId)
-const KEY = `orca.bots.pairedHostList.v2:${HOST}`
+const KEY = `whale.bots.pairedHostList.v2:${HOST}`
 
 const ivy: Bot = {
   id: 'bot-1',

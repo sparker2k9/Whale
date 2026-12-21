@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
 import { useListedDomainParserReady } from '@/components/tab-bar/create-entry/tab-create-entry-url-classification'
 import {
-  ORCA_BROWSER_FOCUS_REQUEST_EVENT,
+  WHALE_BROWSER_FOCUS_REQUEST_EVENT,
   queueBrowserFocusRequest
 } from '@/components/browser-pane/host-guest/input/browser-focus'
 import { captureCmdJActiveGroupSnapshot } from '@/components/cmd-j/quick-action-context'
@@ -108,7 +108,7 @@ export function useWorktreeJumpPaletteSelectionLifecycle({
               )?.activePageId ?? null)
             : null
         previousBrowserFocusTargetRef.current = focused?.closest(
-          '[data-orca-browser-address-bar="true"]'
+          '[data-whale-browser-address-bar="true"]'
         )
           ? 'address-bar'
           : 'webview'
@@ -251,7 +251,7 @@ export function useWorktreeJumpPaletteSelectionLifecycle({
   const requestBrowserFocus = useCallback(
     (detail: { pageId: string; target: 'webview' | 'address-bar' }) => {
       queueBrowserFocusRequest(detail)
-      window.dispatchEvent(new CustomEvent(ORCA_BROWSER_FOCUS_REQUEST_EVENT, { detail }))
+      window.dispatchEvent(new CustomEvent(WHALE_BROWSER_FOCUS_REQUEST_EVENT, { detail }))
     },
     []
   )

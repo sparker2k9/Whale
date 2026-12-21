@@ -27,7 +27,7 @@ const RELAYED = toRelayedWslHostEnvironmentId({
   hostEnvironmentId: 'wsl:Ubuntu'
 })
 const HOST = toRuntimeExecutionHostId(RELAYED)
-const KEY = `orca.bots.pairedHostList.v2:${HOST}`
+const KEY = `whale.bots.pairedHostList.v2:${HOST}`
 const view = (overrides: Partial<RelayedWslHostView> = {}): RelayedWslHostView => ({
   environmentId: RELAYED,
   pairedEnvironmentId: MACHINE,
@@ -116,7 +116,7 @@ describe('bots on a paired machine’s own WSL host', () => {
     expect(listing(view({ relay: 'unavailable' }), statuses(null), false).state).toBeNull()
   })
 
-  it('asks for an update when the host’s Orca can’t list bots or can’t be relayed to', () => {
+  it('asks for an update when the host’s Whale can’t list bots or can’t be relayed to', () => {
     expect(listing(view(), statuses([]))).toEqual({ state: null, updateNeeded: true })
     expect(listing(view({ needsUpdate: true }), statuses(null))).toEqual({
       state: null,

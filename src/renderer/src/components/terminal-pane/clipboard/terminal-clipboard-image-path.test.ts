@@ -19,7 +19,7 @@ vi.mock('@/runtime/hosts/preflight/local-preflight-context', () => ({
 import { createTerminalClipboardCopiedFiles } from './terminal-clipboard-copied-files'
 import { pasteTerminalClipboard } from './terminal-clipboard-paste'
 
-const SAVED = 'C:\\Users\\me\\AppData\\Local\\Temp\\orca-pasted.png'
+const SAVED = 'C:\\Users\\me\\AppData\\Local\\Temp\\whale-pasted.png'
 
 describe('pasted clipboard image path', () => {
   it.each([
@@ -27,13 +27,13 @@ describe('pasted clipboard image path', () => {
       'a WSL UNC worktree',
       '\\\\wsl.localhost\\Ubuntu\\home\\me\\repo',
       null,
-      '/mnt/c/Users/me/AppData/Local/Temp/orca-pasted.png'
+      '/mnt/c/Users/me/AppData/Local/Temp/whale-pasted.png'
     ],
     [
       'a drive-letter project that runs in WSL',
       'C:\\repo',
       'Ubuntu',
-      '/mnt/c/Users/me/AppData/Local/Temp/orca-pasted.png'
+      '/mnt/c/Users/me/AppData/Local/Temp/whale-pasted.png'
     ],
     ['a native Windows project', 'C:\\repo', null, SAVED]
   ])(

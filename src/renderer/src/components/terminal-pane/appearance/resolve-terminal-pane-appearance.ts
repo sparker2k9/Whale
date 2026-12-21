@@ -17,19 +17,19 @@ const DIVIDER_STRONG_MIX = 40
 /** Divider line colors for the pane root: the setting at rest, a stronger step on hover and drag. */
 export function terminalDividerColors(
   appearance: Pick<EffectiveTerminalAppearance, 'dividerColor' | 'mode' | 'forcedColors'> | null
-): Record<'--orca-terminal-divider-color' | '--orca-terminal-divider-color-strong', string> {
+): Record<'--whale-terminal-divider-color' | '--whale-terminal-divider-color-strong', string> {
   // Why: forced colors need a system color in every state; a configured color can match the OS canvas.
   if (appearance?.forcedColors) {
     return {
-      '--orca-terminal-divider-color': 'CanvasText',
-      '--orca-terminal-divider-color-strong': 'Highlight'
+      '--whale-terminal-divider-color': 'CanvasText',
+      '--whale-terminal-divider-color-strong': 'Highlight'
     }
   }
   const color = appearance?.dividerColor ?? DEFAULT_TERMINAL_DIVIDER_DARK
   const toward = appearance?.mode === 'light' ? 'black' : 'white'
   return {
-    '--orca-terminal-divider-color': color,
-    '--orca-terminal-divider-color-strong': `color-mix(in srgb, ${toward} ${DIVIDER_STRONG_MIX}%, ${color})`
+    '--whale-terminal-divider-color': color,
+    '--whale-terminal-divider-color-strong': `color-mix(in srgb, ${toward} ${DIVIDER_STRONG_MIX}%, ${color})`
   }
 }
 

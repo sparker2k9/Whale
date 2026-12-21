@@ -1,5 +1,5 @@
 import { structuredAgentSessionCreateParams } from '../../../../../shared/agent-session/lifecycle/operations/structured-agent-session-create'
-import { createOrcaSessionId } from '../../../../../shared/agent-session/identity/orca-session-address'
+import { createWhaleSessionId } from '../../../../../shared/agent-session/identity/whale-session-address'
 import type {
   StructuredAgentSessionCreateParams,
   StructuredAgentSessionFirstMessage,
@@ -100,7 +100,7 @@ export function createStructuredAgentSessionLaunchIntent(
     worktreeId,
     executionHostId ?? resolveStructuredAgentSessionOwner(useAppStore.getState(), worktreeId)
   )
-  const sessionId = createOrcaSessionId(createNonSecureContextUuid)
+  const sessionId = createWhaleSessionId(createNonSecureContextUuid)
   if (activate) {
     recordWebSessionFocusIntent(
       structuredAgentSessionFocusOwner(owner.target),

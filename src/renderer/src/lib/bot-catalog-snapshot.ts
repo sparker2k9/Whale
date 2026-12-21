@@ -34,7 +34,7 @@ let hostIds: readonly ExecutionHostId[] = [...hosts.keys()]
 let liveHostIds: readonly ExecutionHostId[] = hostIds
 let flattened: readonly Bot[] = []
 let hasSyncedBot: boolean | undefined
-// Paired servers whose Orca is too old to list bots, for the sidebar's update line.
+// Paired servers whose Whale is too old to list bots, for the sidebar's update line.
 let updateNeeded: readonly ExecutionHostId[] = []
 let listingHydrated = false
 
@@ -237,7 +237,7 @@ export function readBotHostState(hostId: ExecutionHostId): BotHostState | null {
   return entryOf(hostId)?.state ?? null
 }
 
-/** Paired servers whose Orca is too old to list bots. */
+/** Paired servers whose Whale is too old to list bots. */
 export function readUpdateNeededBotHosts(): readonly ExecutionHostId[] {
   return updateNeeded
 }

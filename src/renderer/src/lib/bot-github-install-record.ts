@@ -113,7 +113,7 @@ function startWait(): void {
 }
 
 /** Only GitHub saving ends the record's waiting (or Close, ✕ and Turn on). A wait that stops for
- *  anything else (a failed read, the Orca account signing in after a restart) is followed again. */
+ *  anything else (a failed read, the Whale account signing in after a restart) is followed again. */
 function onGitHubRead(): void {
   if (!record?.waiting) {
     return
@@ -214,7 +214,7 @@ function signInToGitHub(
     bot,
     owner: gitHubSetupOwner(bot),
     onOpened: (destination) => {
-      if (destination === 'orca-browser') {
+      if (destination === 'whale-browser') {
         minimizeGitHubInstall()
       }
     }
@@ -234,7 +234,7 @@ export function expandGitHubInstall(): void {
   update({ surface: 'dialog' })
 }
 
-/** A trip to GitHub's install page: in Orca's browser the dialog minimizes so the page is free. */
+/** A trip to GitHub's install page: in Whale's browser the dialog minimizes so the page is free. */
 export function tripToGitHubInstall(
   destinationHost: ExecutionHostId,
   destination: HttpLinkDestination,
@@ -248,7 +248,7 @@ export function tripToGitHubInstall(
   update({
     before: before ?? record.before ?? [],
     inSystemBrowser: destination === 'system-browser',
-    ...(destination === 'orca-browser' ? { surface: 'pill' as const } : {})
+    ...(destination === 'whale-browser' ? { surface: 'pill' as const } : {})
   })
   own(started)
 }

@@ -1,7 +1,7 @@
 import { useState, useSyncExternalStore } from 'react'
 
 /** Where a GitHub install wait still pending is kept across restarts. */
-export const GITHUB_INSTALL_STORAGE_KEY = 'orca.bots.githubInstall.v1'
+export const GITHUB_INSTALL_STORAGE_KEY = 'whale.bots.githubInstall.v1'
 
 let started = false
 const listeners = new Set<() => void>()

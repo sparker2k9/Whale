@@ -10,7 +10,7 @@ import * as agentLaunchPickerRows from '../../../../../shared/agent-launch/picke
 import * as stringFingerprint from '../../../../../shared/text/string-fingerprint'
 import * as tabBarItemModel from '../model/tab-bar-item-model'
 import * as workspaceEditorFiles from '@/store/slices/editor/tabs/workspace-editor-files'
-import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../shared/whale-profiles/constants'
 import { setLocalRuntimeCapabilitiesForTests } from '@/runtime/hosts/capabilities/local-runtime-capabilities'
 import { useAppStore } from '@/store'
 import { TEST_REPO } from '@/store/repos/repo.test-fixture'

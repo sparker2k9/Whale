@@ -23,7 +23,7 @@ vi.mock('@/lib/workspace/search/palette/cmd-j-github-url-lookup', () => ({
 }))
 
 const initialState = useAppStore.getState()
-const URL = 'https://github.com/stablyai/orca/pull/4541'
+const URL = 'https://github.com/sparker2k9/Whale/pull/4541'
 
 beforeEach(() => vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true))
 afterEach(() => {

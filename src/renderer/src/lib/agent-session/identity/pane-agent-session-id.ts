@@ -24,7 +24,7 @@ export function resolvePaneAgentSessionId(
   return state.sleepingAgentSessionsByPaneKey[paneKey]?.providerSession.id ?? null
 }
 
-/** Copy Orca Session ID's gate. A trusted live row offers it only when its host stamped the field (an id,
+/** Copy Whale Session ID's gate. A trusted live row offers it only when its host stamped the field (an id,
  *  or null while unresolved), which older hosts never do; a sleeping record only when this app owns the pane on a non-Windows
  *  host, the one place its saved provider key resolves. */
 export function canPaneOfferAgentId(
@@ -39,7 +39,7 @@ export function canPaneOfferAgentId(
   const live = state.agentStatusByPaneKey.get(paneKey)
   if (live && live.restoredUnconfirmed !== true) {
     // Null: the host can name it but its first link failed; the click retries there.
-    return live.orcaSessionId !== undefined
+    return live.whaleSessionId !== undefined
   }
   const record = state.sleepingAgentSessionsByPaneKey[paneKey]
   return Boolean(record?.providerSession.id) && !record?.connectionId && ownerResolvesSleeping()

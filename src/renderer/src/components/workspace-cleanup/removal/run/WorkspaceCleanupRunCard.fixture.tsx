@@ -23,7 +23,7 @@ function makeCandidate(index: number): WorkspaceCleanupCandidate {
   return {
     worktreeId: `repo-1::/repo/${name}`,
     repoId: 'repo-1',
-    repoName: 'orca',
+    repoName: 'whale',
     connectionId: null,
     displayName: name,
     branch: name,
@@ -189,7 +189,7 @@ function ChatInContext(): React.JSX.Element {
 
       {/* Status bar */}
       <div
-        data-orca-status-bar=""
+        data-whale-status-bar=""
         className="relative flex h-6 min-h-[24px] shrink-0 items-center gap-4 bg-background px-3.5 text-xs text-muted-foreground select-none"
       >
         <span className="inline-flex items-center gap-1 text-2xs tabular-nums">
@@ -204,7 +204,7 @@ function ChatInContext(): React.JSX.Element {
   )
 }
 
-const waitForCard = async (frame: HTMLElement): Promise<void> => {
+const waitFWhalerd = async (frame: HTMLElement): Promise<void> => {
   for (let i = 0; i < 40; i += 1) {
     if (frame.querySelector('[role="group"]')) {
       return
@@ -218,7 +218,7 @@ export const narrowExpanded = defineFixture({
   setup: () => {
     useWorkspaceCleanupRunStore.setState({ run: makeRun(76, 24), minimized: false })
   },
-  interact: waitForCard,
+  interact: waitFWhalerd,
   render: () => <ChatInContext />
 })
 
@@ -246,7 +246,7 @@ export const narrowWorstCounts = defineFixture({
   setup: () => {
     useWorkspaceCleanupRunStore.setState({ run: makeRun(999, 998), minimized: false })
   },
-  interact: waitForCard,
+  interact: waitFWhalerd,
   render: () => <ChatInContext />
 })
 
@@ -263,7 +263,7 @@ export const narrowSingleCount = defineFixture({
   setup: () => {
     useWorkspaceCleanupRunStore.setState({ run: makeRun(1, 0), minimized: false })
   },
-  interact: waitForCard,
+  interact: waitFWhalerd,
   render: () => <ChatInContext />
 })
 
@@ -273,7 +273,7 @@ export const narrowInteractiveMinimize = defineFixture({
     useWorkspaceCleanupRunStore.setState({ run: makeRun(76, 24), minimized: false })
   },
   interact: async (frame) => {
-    await waitForCard(frame)
+    await waitFWhalerd(frame)
     const chip = frame.querySelector<HTMLButtonElement>('[data-workspace-cleanup-chip]')
     if (!chip || chip.getAttribute('aria-pressed') !== 'true') {
       throw new Error('Status-bar chip should be visible and pressed while expanded')
@@ -289,7 +289,7 @@ export const narrowInteractiveMinimize = defineFixture({
       throw new Error('Chip click did not minimize card')
     }
     chip.click()
-    await waitForCard(frame)
+    await waitFWhalerd(frame)
     if (chip.getAttribute('aria-pressed') !== 'true') {
       throw new Error('Chip click did not restore card')
     }
@@ -314,7 +314,7 @@ export const wideExpanded = defineFixture({
   setup: () => {
     useWorkspaceCleanupRunStore.setState({ run: makeRun(76, 24), minimized: false })
   },
-  interact: waitForCard,
+  interact: waitFWhalerd,
   render: () => <ChatInContext />
 })
 

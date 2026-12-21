@@ -34,7 +34,7 @@ function setPairedEnvironments(
 
 const sender = (address: string) => ({
   kind: 'sender' as const,
-  party: { address, terminalHandle: null, orcaSessionId: null },
+  party: { address, terminalHandle: null, whaleSessionId: null },
   messageIds: [] as const,
   displayName: 'Worker'
 })

@@ -121,7 +121,7 @@ export function createTerminalPredictiveEchoOverlay(
     if (existing) {
       return existing
     }
-    const el = createOverlayCellElement('orca-predictive-echo-cell')
+    const el = createOverlayCellElement('whale-predictive-echo-cell')
     root.appendChild(el)
     cellPool.push(el)
     return el

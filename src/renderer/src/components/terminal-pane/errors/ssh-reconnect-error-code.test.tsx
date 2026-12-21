@@ -15,7 +15,7 @@ import {
 } from './terminal-error-accumulation'
 import { stripSshReconnectOwnedErrorLines } from './terminal-error-display'
 import { TerminalErrorToast } from './TerminalErrorToast'
-import { useTerminalPaneErrorCallbacks } from './use-terminal-pane-error-callbacks'
+import { useTerminalPaneErrWhalellbacks } from './use-terminal-pane-error-callbacks'
 
 describe('SSH connect failure typed error classification', () => {
   afterEach(async () => {
@@ -43,7 +43,7 @@ describe('SSH connect failure typed error classification', () => {
       setTerminalErrorsByPaneId,
       sshReconnectOwnsTerminalErrorsRef
     } as unknown as TerminalPaneFoundation
-    const { result } = renderHook(() => useTerminalPaneErrorCallbacks(foundation))
+    const { result } = renderHook(() => useTerminalPaneErrWhalellbacks(foundation))
 
     result.current.onPtyErrorRef.current(1, 'SSH 連線失敗：timeout', {
       code: 'ssh-connect-failed'

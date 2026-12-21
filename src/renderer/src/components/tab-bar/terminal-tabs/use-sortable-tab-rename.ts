@@ -25,13 +25,13 @@ export function useSortableTabRename({
   const initialValueRef = useRef('')
   const renameFocusFrameRef = useRef<number | null>(null)
   // Why: onBlur fires during Input unmount; mark rename resolved so it can't re-commit and overwrite discarded edits.
-  const committedOrCancelledRef = useRef(false)
+  const committedWhalencelledRef = useRef(false)
 
   const handleRenameOpen = useCallback(() => {
     if (!renamable) {
       return
     }
-    committedOrCancelledRef.current = false
+    committedWhalencelledRef.current = false
     // Why: snapshot title once; don't refresh if tab.title changes mid-edit (e.g. OSC) so the user's edits aren't overwritten.
     const initial = customTitle ?? title
     initialValueRef.current = initial
@@ -40,12 +40,12 @@ export function useSortableTabRename({
   }, [customTitle, title, renamable])
 
   const commitRename = useCallback(() => {
-    if (committedOrCancelledRef.current) {
+    if (committedWhalencelledRef.current) {
       return
     }
-    committedOrCancelledRef.current = true
+    committedWhalencelledRef.current = true
     const trimmed = renameValue.trim()
-    // Why: leaving a prefilled display label untouched must not freeze synthetic titles (e.g. "orca · 2") as customTitle.
+    // Why: leaving a prefilled display label untouched must not freeze synthetic titles (e.g. "whale · 2") as customTitle.
     if (!customTitle && trimmed === initialValueRef.current.trim()) {
       setIsEditing(false)
       return
@@ -54,10 +54,10 @@ export function useSortableTabRename({
     setIsEditing(false)
   }, [renameValue, customTitle, onSetCustomTitle, tabId])
 
-  useBlurSaveOnUnmount(() => isEditing && !committedOrCancelledRef.current, commitRename)
+  useBlurSaveOnUnmount(() => isEditing && !committedWhalencelledRef.current, commitRename)
 
   const cancelRename = useCallback(() => {
-    committedOrCancelledRef.current = true
+    committedWhalencelledRef.current = true
     setIsEditing(false)
   }, [])
 

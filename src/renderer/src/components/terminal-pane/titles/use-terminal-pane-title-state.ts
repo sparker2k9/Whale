@@ -1,4 +1,4 @@
-import { useTerminalPaneErrorCallbacks } from '../errors/use-terminal-pane-error-callbacks'
+import { useTerminalPaneErrWhalellbacks } from '../errors/use-terminal-pane-error-callbacks'
 import { useTerminalPaneRecoveryCallback } from '../pty-transport/recovery/use-terminal-pane-recovery-callback'
 import { useCallback, useRef, useState } from 'react'
 import type { PaneTitleOverlayRect } from './pane-title-overlay-rects'
@@ -86,7 +86,7 @@ export function useTerminalPaneTitleState(controller: TerminalPaneFoundation) {
     [cancelPendingRenameFrames]
   )
   const { onPtyErrorRef, onPtyErrorClearedRef, dismissTerminalError } =
-    useTerminalPaneErrorCallbacks({
+    useTerminalPaneErrWhalellbacks({
       managerRef,
       paneTransportsRef,
       setSessionStateSaveFailureMessage,

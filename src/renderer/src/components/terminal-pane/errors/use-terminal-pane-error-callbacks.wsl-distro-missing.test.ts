@@ -5,7 +5,7 @@ import { resolveProjectExecutionRuntime } from '../../../../../shared/execution-
 import { terminalSpawnRepairRefusal } from '../../../../../shared/execution-host/project-runtime-terminal-refusal'
 import { loadWindowsTerminalCapabilities } from '@/runtime/hosts/capabilities/windows-terminal-capabilities'
 import { getCachedLocalProjectRuntimeWslContext } from '@/runtime/hosts/preflight/local-preflight-context-cache'
-import { useTerminalPaneErrorCallbacks } from './use-terminal-pane-error-callbacks'
+import { useTerminalPaneErrWhalellbacks } from './use-terminal-pane-error-callbacks'
 import type { TerminalPaneFoundation } from '../controller/use-terminal-pane-foundation'
 
 let installed = ['Debian']
@@ -53,7 +53,7 @@ it('lets the next terminal start once a refused distro is re-imported, re-readin
     setTerminalErrorsByPaneId: vi.fn(),
     sshReconnectOwnsTerminalErrorsRef: { current: false }
   } as unknown as TerminalPaneFoundation
-  const { result } = renderHook(() => useTerminalPaneErrorCallbacks(foundation))
+  const { result } = renderHook(() => useTerminalPaneErrWhalellbacks(foundation))
 
   installed = ['Ubuntu', 'Debian']
   listDistros.mockClear()

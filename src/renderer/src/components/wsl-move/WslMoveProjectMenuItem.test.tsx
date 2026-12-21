@@ -19,7 +19,7 @@ const repo = (path: string) => ({ id: 'r', path, displayName: 'r', addedAt: 0 })
 const ubuntuHost = {
   id: 'wsl:ubuntu',
   name: 'Ubuntu',
-  orcadDeployment: { kind: 'wsl', distro: 'Ubuntu' }
+  whaledDeployment: { kind: 'wsl', distro: 'Ubuntu' }
 }
 
 function rightClick(path: string, environments: unknown[]): ReturnType<typeof vi.fn> {
@@ -36,7 +36,7 @@ function rightClick(path: string, environments: unknown[]): ReturnType<typeof vi
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the gate reads only experimentalWslHosts.
     settings: { ...useAppStore.getState().settings, experimentalWslHosts: true } as never,
     wslHostsAcceptNewWork: true,
-    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the hook reads only orcadDeployment.
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the hook reads only whaledDeployment.
     runtimeEnvironments: environments as never
   })
   render(<WslMoveProjectMenuItem repo={repo(path)} />)

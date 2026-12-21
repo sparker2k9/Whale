@@ -19,41 +19,41 @@ function makePage(overrides: Partial<BrowserPage> & { id: string }): BrowserPage
 }
 
 describe('formatTabReference', () => {
-  it('keeps the orcaTabId line first so earlier references read the same', () => {
+  it('keeps the whaleTabId line first so earlier references read the same', () => {
     expect(formatTabReference({ unifiedTabId: 'tab-1', kind: 'terminal' }).split('\n')[0]).toBe(
-      'orcaTabId: tab-1'
+      'whaleTabId: tab-1'
     )
   })
 
   it('adds the page id for a browser tab and omits it when unknown', () => {
     expect(
       formatTabReference({ unifiedTabId: 'tab-1', kind: 'browser', browserPageId: 'page-9' })
-    ).toBe('orcaTabId: tab-1\ntabKind: browser\nbrowserPageId: page-9')
+    ).toBe('whaleTabId: tab-1\ntabKind: browser\nbrowserPageId: page-9')
     expect(
       formatTabReference({ unifiedTabId: 'tab-1', kind: 'browser', browserPageId: null })
-    ).toBe('orcaTabId: tab-1\ntabKind: browser')
+    ).toBe('whaleTabId: tab-1\ntabKind: browser')
   })
 
   it('adds the file path for an editor tab and omits it for virtual tabs', () => {
     expect(
       formatTabReference({ unifiedTabId: 'tab-2', kind: 'editor', filePath: '/repo/src/a.ts' })
-    ).toBe('orcaTabId: tab-2\ntabKind: editor\nfilePath: /repo/src/a.ts')
+    ).toBe('whaleTabId: tab-2\ntabKind: editor\nfilePath: /repo/src/a.ts')
     expect(formatTabReference({ unifiedTabId: 'tab-2', kind: 'editor', filePath: null })).toBe(
-      'orcaTabId: tab-2\ntabKind: editor'
+      'whaleTabId: tab-2\ntabKind: editor'
     )
   })
 
-  it('adds orcaSessionId for a chat tab and ignores fields for other tab kinds', () => {
+  it('adds whaleSessionId for a chat tab and ignores fields for other tab kinds', () => {
     expect(
       formatTabReference({
         unifiedTabId: 'agent-chat-tab-v1-1',
         kind: 'chat',
-        orcaSessionId: 'sess-42',
+        whaleSessionId: 'sess-42',
         terminalTabId: 'term-entity-1',
         browserPageId: 'page-9',
         filePath: '/repo/a.ts'
       })
-    ).toBe('orcaTabId: agent-chat-tab-v1-1\ntabKind: chat\norcaSessionId: sess-42')
+    ).toBe('whaleTabId: agent-chat-tab-v1-1\ntabKind: chat\nwhaleSessionId: sess-42')
   })
 
   it('adds terminalTabId only when a terminal entity id differs from unifiedTabId', () => {
@@ -63,14 +63,14 @@ describe('formatTabReference', () => {
         kind: 'terminal',
         terminalTabId: 'entity-1'
       })
-    ).toBe('orcaTabId: unified-1\ntabKind: terminal\nterminalTabId: entity-1')
+    ).toBe('whaleTabId: unified-1\ntabKind: terminal\nterminalTabId: entity-1')
     expect(
       formatTabReference({
         unifiedTabId: 'same-1',
         kind: 'terminal',
         terminalTabId: 'same-1'
       })
-    ).toBe('orcaTabId: same-1\ntabKind: terminal')
+    ).toBe('whaleTabId: same-1\ntabKind: terminal')
   })
 })
 

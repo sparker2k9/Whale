@@ -7,7 +7,7 @@ import { localAgentInventoryContextKey } from '@/runtime/hosts/preflight/local-p
 import { useAppStore } from '@/store'
 import { TEST_REPO } from '@/store/repos/repo.test-fixture'
 import { makeWorktree } from '@/store/slices/worktrees/worktree.test-fixture'
-import { getDefaultSettings } from '../../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../../shared/whale-profiles/constants'
 import {
   AGENT_DETECTION_LOCAL_TARGET_KEY,
   useAgentDetectionTargetForWorktree

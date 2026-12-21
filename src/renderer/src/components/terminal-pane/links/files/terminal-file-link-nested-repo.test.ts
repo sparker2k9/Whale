@@ -21,7 +21,7 @@ import {
   type TerminalPathExistsCache
 } from './terminal-path-exists-cache'
 
-const scratch = realpathSync.native(mkdtempSync(join(tmpdir(), 'orca-diff-header-')))
+const scratch = realpathSync.native(mkdtempSync(join(tmpdir(), 'whale-diff-header-')))
 const app = join(scratch, 'app')
 const worktreeId = composeWorktreeId('repo', app)
 const initialState = useAppStore.getState()

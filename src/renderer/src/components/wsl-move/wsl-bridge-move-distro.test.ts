@@ -23,7 +23,7 @@ vi.mock('./wsl-move-entry', () => ({ openWslMoveDialogFor: mocks.openWslMoveDial
 const { moveWslBridgeDistro, shortWslFailureReason } = await import('./wsl-bridge-move-distro')
 
 const RAW =
-  'Command "sed -n \'s/.*"publicKeyB64".*/\\1/p\' < "$HOME/.orca/orca-e2ee-keypair.json"" failed (exit 4294967295): Catastrophic failure\r\nError code: Wsl/Service/E_UNEXPECTED'
+  'Command "sed -n \'s/.*"publicKeyB64".*/\\1/p\' < "$HOME/.whale/whale-e2ee-keypair.json"" failed (exit 4294967295): Catastrophic failure\r\nError code: Wsl/Service/E_UNEXPECTED'
 
 beforeEach(() => {
   vi.clearAllMocks()
@@ -36,10 +36,10 @@ describe('moveWslBridgeDistro', () => {
         "Error invoking remote method 'wslHosts:add': Error: Catastrophic failure E_UNEXPECTED"
       )
     )
-    await expect(moveWslBridgeDistro('orca-qa-s3a')).resolves.toBeUndefined()
+    await expect(moveWslBridgeDistro('whale-qa-s3a')).resolves.toBeUndefined()
     expect(mocks.openWslMoveDialogFor).not.toHaveBeenCalled()
-    expect(mocks.toastError).toHaveBeenCalledWith("Couldn't set up the orca-qa-s3a host.", {
-      id: 'wsl-bridge-move-failed:orca-qa-s3a',
+    expect(mocks.toastError).toHaveBeenCalledWith("Couldn't set up the whale-qa-s3a host.", {
+      id: 'wsl-bridge-move-failed:whale-qa-s3a',
       description: 'Catastrophic failure E_UNEXPECTED'
     })
   })
@@ -58,12 +58,12 @@ describe('moveWslBridgeDistro', () => {
 
   it("shows a refusal's short WSL reason, never the command, once per distro", async () => {
     mocks.runWslDistroAsHost.mockResolvedValue({ ok: false, kind: 'failed', message: RAW })
-    await moveWslBridgeDistro('orca-qa-s3a')
-    await moveWslBridgeDistro('orca-qa-s3a')
+    await moveWslBridgeDistro('whale-qa-s3a')
+    await moveWslBridgeDistro('whale-qa-s3a')
     const expected = [
-      "Couldn't set up the orca-qa-s3a host.",
+      "Couldn't set up the whale-qa-s3a host.",
       {
-        id: 'wsl-bridge-move-failed:orca-qa-s3a',
+        id: 'wsl-bridge-move-failed:whale-qa-s3a',
         description: 'Catastrophic failure (Wsl/Service/E_UNEXPECTED)'
       }
     ]
@@ -83,8 +83,8 @@ describe('moveWslBridgeDistro', () => {
 describe('shortWslFailureReason', () => {
   it("keeps WSL's reason and code, and drops a bare command line", () => {
     expect(shortWslFailureReason(RAW)).toBe('Catastrophic failure (Wsl/Service/E_UNEXPECTED)')
-    expect(shortWslFailureReason('Command "cat ~/.orca/x" failed (exit 1): ')).toBeNull()
-    expect(shortWslFailureReason('Command "cat ~/.orca/x" timed out')).toBeNull()
+    expect(shortWslFailureReason('Command "cat ~/.whale/x" failed (exit 1): ')).toBeNull()
+    expect(shortWslFailureReason('Command "cat ~/.whale/x" timed out')).toBeNull()
     expect(shortWslFailureReason('The distro is busy.')).toBe('The distro is busy.')
     expect(shortWslFailureReason(`${'a'.repeat(199)}😀 tail`)).toBe('a'.repeat(199))
   })

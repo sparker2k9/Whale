@@ -86,7 +86,7 @@ export function handleTerminalHttpLink(
         ...deps,
         url,
         openInSourceGroup: () =>
-          openRoutedHttpLink(url, { ...deps, forceDestination: 'orca', openInSourceGroup: true })
+          openRoutedHttpLink(url, { ...deps, forceDestination: 'whale', openInSourceGroup: true })
       }
     )
   })

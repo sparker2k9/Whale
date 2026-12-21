@@ -15,8 +15,8 @@ import {
 // Synthetic data only: section order for typed queries that pit workspace names against tab matches.
 const repo: Repo = {
   id: 'repo-1',
-  path: '/repos/acme-orca',
-  displayName: 'acme/orca',
+  path: '/repos/acme-whale',
+  displayName: 'acme/whale',
   badgeColor: '#22c55e',
   addedAt: 0
 }

@@ -224,7 +224,7 @@ export function registerRuntimeClientIpcBridge(
     publish: (environments) => useAppStore.getState().setRuntimeEnvironments(environments)
   })
   unsubs.push(() => setRuntimeEnvironmentCatalogSource(null))
-  // `orca environment add/rm` edits the registry without any renderer request (#25251).
+  // `whale environment add/rm` edits the registry without any renderer request (#25251).
   const stopCatalogChanged = window.api.runtimeEnvironments?.onCatalogChanged?.(() => {
     // A newly added host has no status, so it is never subscribed until probed (#55586).
     void refreshRuntimeEnvironmentCatalog().then(

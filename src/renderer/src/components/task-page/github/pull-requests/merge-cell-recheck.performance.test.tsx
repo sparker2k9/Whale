@@ -7,7 +7,7 @@ import { ConfirmationDialogContext } from '@/components/dismiss/confirmation/con
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { useAppStore } from '@/store/index'
 import type { GitHubWorkItem } from '../../../../../../shared/github/work-items/work-item-types'
-import { getDefaultSettings } from '../../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../../shared/whale-profiles/constants'
 import type { Repo } from '../../../../../../shared/repository/repo-types'
 import {
   countIo,
@@ -37,7 +37,7 @@ vi.mock('@/runtime/rpc/calls/runtime-rpc-call', async () => {
 const REPO: Repo = {
   id: 'repo-1',
   path: '/fixture/repo',
-  displayName: 'orca',
+  displayName: 'whale',
   badgeColor: '#000000',
   addedAt: 1
 }
@@ -65,7 +65,7 @@ function makeUnknownMergeabilityPRs(count: number): GitHubWorkItem[] {
     number: index + 1,
     title: `Pull request ${index + 1}`,
     state: 'open',
-    url: `https://github.com/stablyai/orca/pull/${index + 1}`,
+    url: `https://github.com/sparker2k9/Whale/pull/${index + 1}`,
     labels: [],
     updatedAt: '2026-12-16T00:00:00Z',
     author: 'alice',

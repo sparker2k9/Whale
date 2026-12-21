@@ -1,5 +1,5 @@
 import {
-  canSourceOwnerOpenInOrca,
+  canSourceOwnerOpenInWhale,
   type HttpLinkActionDestinations
 } from '@/lib/browser/navigation/http-link-destinations'
 import type { HttpLinkSourceOwner } from '@/lib/browser/navigation/http-link-routing'
@@ -32,26 +32,26 @@ export function getTerminalFileOpenHint(showActions = true): string {
       )
 }
 
-export function getTerminalOrcaFileOpenHint(showActions = true): string {
+export function getTerminalWhaleFileOpenHint(showActions = true): string {
   if (isMacPlatform()) {
     return showActions
       ? translate(
-          'auto.components.terminal.pane.linkOpenHints.orcaFileMacActions',
-          'Click for actions or ⌘+click to open in Orca'
+          'auto.components.terminal.pane.linkOpenHints.whaleFileMacActions',
+          'Click for actions or ⌘+click to open in Whale'
         )
       : translate(
-          'auto.components.terminal.pane.linkOpenHints.orcaFileMac',
-          '⌘+click to open in Orca'
+          'auto.components.terminal.pane.linkOpenHints.whaleFileMac',
+          '⌘+click to open in Whale'
         )
   }
   return showActions
     ? translate(
-        'auto.components.terminal.pane.linkOpenHints.orcaFileOtherActions',
-        'Click for actions or Ctrl+click to open in Orca'
+        'auto.components.terminal.pane.linkOpenHints.whaleFileOtherActions',
+        'Click for actions or Ctrl+click to open in Whale'
       )
     : translate(
-        'auto.components.terminal.pane.linkOpenHints.orcaFileOther',
-        'Ctrl+click to open in Orca'
+        'auto.components.terminal.pane.linkOpenHints.whaleFileOther',
+        'Ctrl+click to open in Whale'
       )
 }
 
@@ -61,7 +61,7 @@ export function getTerminalHtmlFileOpenHint(
   showActions = true
 ): string {
   return getTerminalUrlOpenHint({
-    openLinksInApp: destinations.primary === 'orca',
+    openLinksInApp: destinations.primary === 'whale',
     modifierInverts: true,
     showActions
   })
@@ -73,7 +73,7 @@ export type TerminalUrlOpenHintOptions = {
   showActions?: boolean
 }
 
-// Why: remote owners advertise Orca only when their existing browser route is eligible.
+// Why: remote owners advertise Whale only when their existing browser route is eligible.
 export function terminalUrlOpenHintOptionsFor(
   settings:
     | {
@@ -86,39 +86,39 @@ export function terminalUrlOpenHintOptionsFor(
   sourceOwner?: HttpLinkSourceOwner,
   canOpenOwnedBrowser = false
 ): TerminalUrlOpenHintOptions {
-  const sourceCanOpenInOrca = sourceOwner
-    ? canSourceOwnerOpenInOrca(sourceOwner, canOpenOwnedBrowser)
+  const sourceCanOpenInWhale = sourceOwner
+    ? canSourceOwnerOpenInWhale(sourceOwner, canOpenOwnedBrowser)
     : !settings?.activeRuntimeEnvironmentId?.trim()
   return {
     openLinksInApp: settings?.openLinksInApp === true,
-    modifierInverts: settings?.openLinksInAppModifierInverts === true && sourceCanOpenInOrca
+    modifierInverts: settings?.openLinksInAppModifierInverts === true && sourceCanOpenInWhale
   }
 }
 
 // With inversion, Shift means the other destination; name the resolved one instead of always promising the system browser.
 export function getTerminalUrlOpenHint(options: TerminalUrlOpenHintOptions = {}): string {
-  const invertsToOrca = options.modifierInverts === true && options.openLinksInApp !== true
+  const invertsToWhale = options.modifierInverts === true && options.openLinksInApp !== true
   const showActions = options.showActions !== false
-  if (invertsToOrca) {
+  if (invertsToWhale) {
     if (isMacPlatform()) {
       return showActions
         ? translate(
-            'auto.components.terminal.pane.linkOpenHints.urlInvertOrcaMacActions',
-            'Click for actions, ⌘+click to open, or ⇧⌘+click to open in Orca'
+            'auto.components.terminal.pane.linkOpenHints.urlInvertWhaleMacActions',
+            'Click for actions, ⌘+click to open, or ⇧⌘+click to open in Whale'
           )
         : translate(
-            'auto.components.terminal.pane.linkOpenHints.urlInvertOrcaMac',
-            '⌘+click to open, or ⇧⌘+click to open in Orca'
+            'auto.components.terminal.pane.linkOpenHints.urlInvertWhaleMac',
+            '⌘+click to open, or ⇧⌘+click to open in Whale'
           )
     }
     return showActions
       ? translate(
-          'auto.components.terminal.pane.linkOpenHints.urlInvertOrcaOtherActions',
-          'Click for actions, Ctrl+click to open, or Shift+Ctrl+click to open in Orca'
+          'auto.components.terminal.pane.linkOpenHints.urlInvertWhaleOtherActions',
+          'Click for actions, Ctrl+click to open, or Shift+Ctrl+click to open in Whale'
         )
       : translate(
-          'auto.components.terminal.pane.linkOpenHints.urlInvertOrcaOther',
-          'Ctrl+click to open, or Shift+Ctrl+click to open in Orca'
+          'auto.components.terminal.pane.linkOpenHints.urlInvertWhaleOther',
+          'Ctrl+click to open, or Shift+Ctrl+click to open in Whale'
         )
   }
   if (isMacPlatform()) {
@@ -156,15 +156,15 @@ export function getTerminalUrlSystemBrowserHint(): string {
 }
 
 // Invert the hint too when plain click already opens the system browser.
-export function getTerminalUrlOrcaBrowserHint(): string {
+export function getTerminalUrlWhaleBrowserHint(): string {
   return isMacPlatform()
     ? translate(
-        'auto.components.terminal.pane.linkOpenHints.urlOrcaOnlyMac',
-        '⇧⌘+click to open in Orca'
+        'auto.components.terminal.pane.linkOpenHints.urlWhaleOnlyMac',
+        '⇧⌘+click to open in Whale'
       )
     : translate(
-        'auto.components.terminal.pane.linkOpenHints.urlOrcaOnlyOther',
-        'Shift+Ctrl+click to open in Orca'
+        'auto.components.terminal.pane.linkOpenHints.urlWhaleOnlyOther',
+        'Shift+Ctrl+click to open in Whale'
       )
 }
 

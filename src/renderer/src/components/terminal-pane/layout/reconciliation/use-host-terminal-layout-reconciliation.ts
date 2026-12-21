@@ -50,7 +50,7 @@ export function useHostTerminalLayoutReconciliation({
     if (
       hostRetiredLeafIdsRef.current.size === 0 &&
       !isHostAuthoritativeLayout({
-        isWebClient: !!(globalThis as { __ORCA_WEB_CLIENT__?: boolean }).__ORCA_WEB_CLIENT__,
+        isWebClient: !!(globalThis as { __WHALE_WEB_CLIENT__?: boolean }).__WHALE_WEB_CLIENT__,
         ptyIdsByLeafId: restoredLayout.ptyIdsByLeafId
       })
     ) {

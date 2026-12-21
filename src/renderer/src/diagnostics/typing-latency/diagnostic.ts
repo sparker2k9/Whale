@@ -1,4 +1,4 @@
-/** Run window.__orcaTypingDiagnostic.start(), type ~20s, report(), then stop() on the affected machine. Census links echo lag to rows/listeners/settings/focused agent; input instrumentation exists only between start/stop. */
+/** Run window.__whaleTypingDiagnostic.start(), type ~20s, report(), then stop() on the affected machine. Census links echo lag to rows/listeners/settings/focused agent; input instrumentation exists only between start/stop. */
 import {
   detachPaneEcho,
   discardUndispatchedKeystroke,
@@ -78,7 +78,7 @@ function cacheAppVersion(): void {
     .catch(() => undefined)
 }
 
-/** Composition-end events are synthesized by Orca, so their timestamps say nothing about queueing. */
+/** Composition-end events are synthesized by Whale, so their timestamps say nothing about queueing. */
 function readTrustedEventTime(event: Event, handledAt: number): number | null {
   const at = event.timeStamp
   return event.isTrusted && Number.isFinite(at) && at > 0 && at <= handledAt ? at : null
@@ -86,7 +86,7 @@ function readTrustedEventTime(event: Event, handledAt: number): number | null {
 
 function startProbe(): string {
   if (active) {
-    return 'Typing diagnostic already running. Type for ~20s, then run __orcaTypingDiagnostic.report().'
+    return 'Typing diagnostic already running. Type for ~20s, then run __whaleTypingDiagnostic.report().'
   }
   cacheAppVersion()
 
@@ -168,7 +168,7 @@ function startProbe(): string {
 
   active = state
   lastState = state
-  return `Typing diagnostic started on ${state.panes.length} pane(s). Click into the agent terminal, type normally for ~20 seconds, then run __orcaTypingDiagnostic.report().`
+  return `Typing diagnostic started on ${state.panes.length} pane(s). Click into the agent terminal, type normally for ~20 seconds, then run __whaleTypingDiagnostic.report().`
 }
 
 function stopProbe(): string {
@@ -187,7 +187,7 @@ function stopProbe(): string {
     state.unmatchedKeystrokes += detachPaneEcho(entry)
   }
   state.panes = []
-  return 'Typing diagnostic stopped. Run __orcaTypingDiagnostic.report() to read the last samples.'
+  return 'Typing diagnostic stopped. Run __whaleTypingDiagnostic.report() to read the last samples.'
 }
 
 function reportProbe(): TypingLatencyReport {
@@ -199,7 +199,7 @@ function reportProbe(): TypingLatencyReport {
     }
   }
   const report = buildTypingLatencyReport(active ?? lastState, active !== null, cachedAppVersion)
-  console.log('[orca] typing latency diagnostic', report)
+  console.log('[whale] typing latency diagnostic', report)
   return report
 }
 
@@ -211,17 +211,17 @@ export type TypingDiagnosticBridge = {
   settled: () => Promise<void>
 }
 
-type TypingDiagnosticWindow = Window & { __orcaTypingDiagnostic?: TypingDiagnosticBridge }
+type TypingDiagnosticWindow = Window & { __whaleTypingDiagnostic?: TypingDiagnosticBridge }
 
 export function installTypingLatencyDiagnostic(): void {
   if (typeof window === 'undefined') {
     return
   }
   const target = window as TypingDiagnosticWindow
-  if (target.__orcaTypingDiagnostic) {
+  if (target.__whaleTypingDiagnostic) {
     return
   }
-  target.__orcaTypingDiagnostic = {
+  target.__whaleTypingDiagnostic = {
     start: startProbe,
     stop: stopProbe,
     report: reportProbe,

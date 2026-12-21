@@ -98,7 +98,7 @@ it('reacquires a lost document port on the attached pane’s watchdog tick witho
   const frames: unknown[][] = []
   vi.doMock('electron', () => ({ ipcRenderer: { on() {} } }))
   vi.doMock('../../../../../../shared/backend/desktop-core-owner-switch', () => ({
-    ORCA_DESKTOP_CORE_OWNER_IS_BACKEND: true
+    WHALE_DESKTOP_CORE_OWNER_IS_BACKEND: true
   }))
   vi.doMock('../../../../../../preload/backend/acquire-backend-port', () => ({
     acquireBackendPort: async () => {

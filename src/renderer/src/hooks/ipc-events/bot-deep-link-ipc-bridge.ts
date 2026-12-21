@@ -22,7 +22,7 @@ function pullBotLink(
     .catch((error: unknown) => console.error('Failed to open the bot link:', error))
 }
 
-/** "Open in Orca" on a bot's thread: main holds the link until this window can show its tab. */
+/** "Open in Whale" on a bot's thread: main holds the link until this window can show its tab. */
 export function registerBotDeepLinkIpcBridge(unsubs: (() => void)[]): void {
   // Startup restoration replaces tabs; keep the link in main until it finishes.
   if (!useAppStore.getState().workspaceSessionReady) {

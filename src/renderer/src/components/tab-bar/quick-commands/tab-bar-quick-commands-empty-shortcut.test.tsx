@@ -8,7 +8,7 @@ import { installAppKeyboardRouter } from '@/lib/keyboard/app-keyboard-router'
 import { getShortcutPlatform } from '@/lib/keyboard/shortcut-platform'
 import { TOGGLE_QUICK_COMMANDS_MENU_EVENT } from '@/lib/terminal/quick-commands/quick-commands-menu-events'
 import { useAppStore } from '@/store/index'
-import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../shared/whale-profiles/constants'
 import { TabBarQuickCommandsButton } from './TabBarQuickCommandsButton'
 
 const REMOTE_REPO_ID = 'remote-repo-1'

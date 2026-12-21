@@ -13,7 +13,7 @@ import {
   selectCodexBulkRestartPeerCount
 } from './codex-bulk-restart-scope'
 import { revalidateFrozenCodexBulkRestart } from './codex-bulk-restart-execution'
-import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../shared/whale-profiles/constants'
 import { toRemoteRuntimePtyId } from '../../../../../shared/remote-runtime/remote-runtime-pty-id'
 import { personWorkspaceKey } from '../../../../../shared/workspace/identity/person-workspace-key'
 
@@ -143,7 +143,7 @@ describe('codex bulk restart scope and confirmation gate invariants', () => {
     const ptyWslUbuntuLocal1 = 'pty-wsl-ubuntu-1'
     const ptyWslUbuntuLocal2 = 'pty-wsl-ubuntu-2'
     const ptyWslDebianLocal = 'pty-wsl-debian'
-    const ptyWslUbuntuOrcad = toRemoteRuntimePtyId('pty-1', 'env-wsl')
+    const ptyWslUbuntuWhaled = toRemoteRuntimePtyId('pty-1', 'env-wsl')
     const ptyRemoteEnv1A = toRemoteRuntimePtyId('pty-1', 'env-prod')
     const ptyRemoteEnv1B = toRemoteRuntimePtyId('pty-2', 'env-prod')
     const ptyRemoteEnv2 = toRemoteRuntimePtyId('pty-1', 'env-staging')
@@ -173,7 +173,7 @@ describe('codex bulk restart scope and confirmation gate invariants', () => {
           makeTab('t-wsl-u2', 'folder:folder-1', ptyWslUbuntuLocal2)
         ],
         'wt-b': [
-          makeTab('t-orcad-wsl', 'wt-b', ptyWslUbuntuOrcad),
+          makeTab('t-whaled-wsl', 'wt-b', ptyWslUbuntuWhaled),
           makeTab('t-rem-1a', 'wt-b', ptyRemoteEnv1A),
           makeTab('t-rem-1b', 'wt-b', ptyRemoteEnv1B),
           makeTab('t-rem-2', 'wt-b', ptyRemoteEnv2),
@@ -193,7 +193,7 @@ describe('codex bulk restart scope and confirmation gate invariants', () => {
         't-wsl-d': [ptyWslDebianLocal],
         't-host-folder': [ptyHostFolder],
         't-wsl-u2': [ptyWslUbuntuLocal2],
-        't-orcad-wsl': [ptyWslUbuntuOrcad],
+        't-whaled-wsl': [ptyWslUbuntuWhaled],
         't-rem-1a': [ptyRemoteEnv1A],
         't-rem-1b': [ptyRemoteEnv1B],
         't-rem-2': [ptyRemoteEnv2],
@@ -273,7 +273,7 @@ describe('codex bulk restart scope and confirmation gate invariants', () => {
           nextAccountId: 'acct-work-1',
           laneKey: 'wsl:Debian'
         },
-        [ptyWslUbuntuOrcad]: {
+        [ptyWslUbuntuWhaled]: {
           previousAccountLabel: 'Personal',
           nextAccountLabel: 'Work',
           previousAccountId: 'acct-old',
@@ -345,7 +345,7 @@ describe('codex bulk restart scope and confirmation gate invariants', () => {
       collectCodexBulkRestartGroup(state, ptyHostSystemDefault)?.candidates.map((c) => c.ptyId)
     ).toEqual([ptyHostSystemDefault])
 
-    // Local WSL Ubuntu spans worktree + folder, stays isolated from local WSL Debian AND from orcad remote WSL Ubuntu!
+    // Local WSL Ubuntu spans worktree + folder, stays isolated from local WSL Debian AND from whaled remote WSL Ubuntu!
     expect(
       collectCodexBulkRestartGroup(state, ptyWslUbuntuLocal1)?.candidates.map((c) => c.ptyId)
     ).toEqual([ptyWslUbuntuLocal1, ptyWslUbuntuLocal2])
@@ -354,9 +354,9 @@ describe('codex bulk restart scope and confirmation gate invariants', () => {
       collectCodexBulkRestartGroup(state, ptyWslDebianLocal)?.candidates.map((c) => c.ptyId)
     ).toEqual([ptyWslDebianLocal])
     expect(
-      collectCodexBulkRestartGroup(state, ptyWslUbuntuOrcad)?.candidates.map((c) => c.ptyId)
-    ).toEqual([ptyWslUbuntuOrcad])
-    expect(selectCodexBulkRestartPeerCount(state, ptyWslUbuntuOrcad)).toBe(1)
+      collectCodexBulkRestartGroup(state, ptyWslUbuntuWhaled)?.candidates.map((c) => c.ptyId)
+    ).toEqual([ptyWslUbuntuWhaled])
+    expect(selectCodexBulkRestartPeerCount(state, ptyWslUbuntuWhaled)).toBe(1)
 
     // Remote environments group within their own environment ID only.
     expect(

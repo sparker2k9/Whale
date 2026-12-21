@@ -19,8 +19,8 @@ import {
 import { track } from './telemetry'
 
 const SETUP_GUIDE_TELEMETRY_COMPLETED_STEPS_STORAGE_KEY =
-  'orca.setupGuideTelemetryCompletedSteps.v1'
-const TERMINAL_PANE_SPLIT_TELEMETRY_STORAGE_KEY = 'orca.terminalPaneSplitTelemetry.v1'
+  'whale.setupGuideTelemetryCompletedSteps.v1'
+const TERMINAL_PANE_SPLIT_TELEMETRY_STORAGE_KEY = 'whale.terminalPaneSplitTelemetry.v1'
 
 type FeatureEducationTelemetryEventName = Extract<
   EventName,

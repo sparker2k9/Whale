@@ -10,19 +10,25 @@ import TabGroupSplitLayout from '../TabGroupSplitLayout'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../../shared/execution-host/execution-host'
 import { MAIN_WINDOW_KEY } from '../../../../../shared/window-ownership/window-claims'
 
-const WT = 'repo-orca::/repo/orca/acme-api'
+const WT = 'repo-whale::/repo/whale/acme-api'
 const WS_IDENTITY = workspaceIdentityForRenderer(WT, LOCAL_EXECUTION_HOST_ID)
 
 const store = {
   repos: [
-    { id: 'repo-orca', path: '/repo/orca', displayName: 'orca', badgeColor: '#737373', addedAt: 0 }
+    {
+      id: 'repo-whale',
+      path: '/repo/whale',
+      displayName: 'whale',
+      badgeColor: '#737373',
+      addedAt: 0
+    }
   ],
   worktreesByRepo: {
-    'repo-orca': [
+    'repo-whale': [
       {
         id: WT,
-        repoId: 'repo-orca',
-        path: '/repo/orca/acme-api',
+        repoId: 'repo-whale',
+        path: '/repo/whale/acme-api',
         displayName: 'acme-api',
         branch: 'acme-api',
         head: 'abc123',
@@ -42,8 +48,8 @@ const store = {
   },
   activeWorktreeId: WT,
   openFiles: ['server.ts', 'routes.ts'].map((name) => ({
-    id: `/repo/orca/acme-api/${name}`,
-    filePath: `/repo/orca/acme-api/${name}`,
+    id: `/repo/whale/acme-api/${name}`,
+    filePath: `/repo/whale/acme-api/${name}`,
     relativePath: name,
     worktreeId: WT,
     language: 'typescript',
@@ -66,11 +72,11 @@ function seedChip(tabIds: readonly string[]): void {
   }
   const state = useAppStore.getState()
   const first = state.createUnifiedTab(WT, 'editor', {
-    entityId: '/repo/orca/acme-api/server.ts',
+    entityId: '/repo/whale/acme-api/server.ts',
     label: 'server.ts'
   })
   state.createUnifiedTab(WT, 'editor', {
-    entityId: '/repo/orca/acme-api/routes.ts',
+    entityId: '/repo/whale/acme-api/routes.ts',
     label: 'routes.ts'
   })
   setWindowOwnershipSnapshot({

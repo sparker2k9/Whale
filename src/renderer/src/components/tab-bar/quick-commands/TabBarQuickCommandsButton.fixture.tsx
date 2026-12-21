@@ -1,6 +1,6 @@
 import { PanelRight, X } from 'lucide-react'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
-import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../shared/whale-profiles/constants'
 import type { TerminalQuickCommand } from '../../../../../shared/terminal/quick-commands/terminal-quick-command-types'
 import { TabGroupStripActions } from '../../tab-group/panel/TabGroupStripActions'
 import { ConfirmationDialogProvider } from '../../dismiss/confirmation/confirmation-dialog'
@@ -12,7 +12,7 @@ const GROUP_ID = 'group-fixture'
 const FIXTURE_REPO = {
   id: REPO_ID,
   path: '/tmp/repo-fixture',
-  displayName: 'orca-fixture',
+  displayName: 'whale-fixture',
   badgeColor: '#3b82f6',
   addedAt: 0,
   kind: 'git' as const
