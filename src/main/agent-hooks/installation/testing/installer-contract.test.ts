@@ -13,7 +13,7 @@ import {
 } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { runProcessSync } from '@orca/process-host'
+import { runProcessSync } from '@whale/process-host'
 import { wrapPosixHookCommand } from '../commands/posix-hook-command'
 import { wrapWindowsHookCommand } from '../commands/windows-hook-command'
 import { writeHooksJson } from '../configuration/hooks-json-write'
@@ -28,7 +28,7 @@ let tmpDir: string
 let configPath: string
 
 beforeEach(() => {
-  tmpDir = mkdtempSync(join(tmpdir(), 'orca-installer-utils-test-'))
+  tmpDir = mkdtempSync(join(tmpdir(), 'whale-installer-utils-test-'))
   configPath = join(tmpDir, 'settings.json')
 })
 
@@ -102,7 +102,7 @@ describe('writeHooksJson', () => {
   })
 })
 
-const paneEnv = { ...process.env, ORCA_PANE_KEY: 'tab-1:leaf-1' }
+const paneEnv = { ...process.env, WHALE_PANE_KEY: 'tab-1:leaf-1' }
 
 describe('wrapPosixHookCommand', () => {
   it.skipIf(process.platform === 'win32')(
@@ -128,14 +128,14 @@ describe('wrapPosixHookCommand', () => {
     () => {
       const scriptPath = join(tmpDir, 'env-hook.sh')
       const event = "UserPromptSubmit ' $HOME ;"
-      writeFileSync(scriptPath, '#!/bin/sh\nprintf "%s" "$ORCA_COPILOT_HOOK_EVENT"\n', {
+      writeFileSync(scriptPath, '#!/bin/sh\nprintf "%s" "$WHALE_COPILOT_HOOK_EVENT"\n', {
         mode: 0o755
       })
-      const command = wrapPosixHookCommand(scriptPath, { ORCA_COPILOT_HOOK_EVENT: event })
+      const command = wrapPosixHookCommand(scriptPath, { WHALE_COPILOT_HOOK_EVENT: event })
       const result = runProcessSync({
         program: '/bin/sh',
-        args: ['-c', `${command}; printf '\n%s' "$ORCA_COPILOT_HOOK_EVENT"`],
-        env: { ...paneEnv, ORCA_COPILOT_HOOK_EVENT: 'parent-value' },
+        args: ['-c', `${command}; printf '\n%s' "$WHALE_COPILOT_HOOK_EVENT"`],
+        env: { ...paneEnv, WHALE_COPILOT_HOOK_EVENT: 'parent-value' },
         timeoutMs: 5000
       })
       expect(result.code).toBe(0)
@@ -166,7 +166,7 @@ describe('wrapWindowsHookCommand', () => {
   it.skipIf(process.platform !== 'win32')(
     'executes a script path containing a cmd.exe caret literally',
     () => {
-      const scriptDir = join(tmpDir, 'home with ^ caret', '.orca', 'agent-hooks')
+      const scriptDir = join(tmpDir, 'home with ^ caret', '.whale', 'agent-hooks')
       mkdirSync(scriptDir, { recursive: true })
       const scriptPath = join(scriptDir, 'codex-hook.cmd')
       writeFileSync(scriptPath, '@echo off\r\nexit /b 7\r\n', 'utf-8')
@@ -174,7 +174,7 @@ describe('wrapWindowsHookCommand', () => {
       const result = runProcessSync({
         program: 'cmd.exe',
         args: ['/d', '/c', wrapWindowsHookCommand(scriptPath)],
-        env: { ...process.env, ORCA_WRAP_TEST: 'expanded' },
+        env: { ...process.env, WHALE_WRAP_TEST: 'expanded' },
         timeoutMs: 5000
       })
 
@@ -194,8 +194,8 @@ describe('wrapRuntimeHomeHookCommand', () => {
   it('executes the destination HOME script for the current runtime', () => {
     const sourceHome = join(tmpDir, 'source profile')
     const destinationHome = join(tmpDir, "destination $HOME ' & profile")
-    const sourceScriptDir = join(sourceHome, '.orca', 'agent-hooks')
-    const destinationScriptDir = join(destinationHome, '.orca', 'agent-hooks')
+    const sourceScriptDir = join(sourceHome, '.whale', 'agent-hooks')
+    const destinationScriptDir = join(destinationHome, '.whale', 'agent-hooks')
     mkdirSync(sourceScriptDir, { recursive: true })
     mkdirSync(destinationScriptDir, { recursive: true })
     const windowsExitCode = process.platform === 'win32' ? 7 : 9
@@ -234,7 +234,7 @@ describe('wrapRuntimeHomeHookCommand', () => {
       program: shell,
       args: [
         '-c',
-        wrapRuntimeHomeHookCommand('missing-orca-hook', { neutralJsonWhenMissing: true })
+        wrapRuntimeHomeHookCommand('missing-whale-hook', { neutralJsonWhenMissing: true })
       ],
       env: { ...process.env, HOME: tmpDir.replaceAll('\\', '/') },
       input: 'x'.repeat(1_000_000),

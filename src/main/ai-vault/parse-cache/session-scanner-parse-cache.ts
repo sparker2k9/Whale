@@ -1,4 +1,4 @@
-import { isOrcaJournalSessionPath } from '../../../shared/ai-vault/session-display/orca-journal-session-path'
+import { isWhaleJournalSessionPath } from '../../../shared/ai-vault/session-display/whale-journal-session-path'
 import {
   throwIfAiVaultScanCancelled,
   waitForAiVaultScan
@@ -40,7 +40,7 @@ import {
   requestWholeTranscriptRead,
   type TranscriptReadStats
 } from '../transcripts/session-transcript-reader'
-import { readOrcaJournalTranscript } from '../scanners/orca-journal/session-scanner-orca-journal-reader'
+import { readWhaleJournalTranscript } from '../scanners/whale-journal/session-scanner-whale-journal-reader'
 
 export type SessionParseStats = TranscriptReadStats & {
   reused: number
@@ -226,8 +226,8 @@ async function parseCachedInLane(
   }
 
   let skippedRecords: SkippedTranscriptRecord[] = []
-  const session = isOrcaJournalSessionPath(file.path)
-    ? await readOrcaJournalTranscript({
+  const session = isWhaleJournalSessionPath(file.path)
+    ? await readWhaleJournalTranscript({
         candidate,
         platform,
         allowResume: requireRead !== 'whole',
@@ -272,7 +272,7 @@ async function reuseCachedSession(
     stats.reused++
   }
   let session = entry.session
-  const isJournal = isOrcaJournalSessionPath(candidate.file.path)
+  const isJournal = isWhaleJournalSessionPath(candidate.file.path)
   // Zero-turn parents may never change again; recount late subagent transcripts outside the cached file signature.
   if (session && session.messageCount === 0 && !isJournal) {
     const subagentTranscriptCount =

@@ -73,7 +73,7 @@ function runBackfill(
 }
 
 it('advances past 4096 rows, enforces writer backpressure, retries failed writes, and handles post-complete batches', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-ag-backfill-cursor-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-ag-backfill-cursor-'))
   try {
     const cursorRoot = join(root, 'cursor-root')
     const cursorHistory = join(cursorRoot, 'history.jsonl')
@@ -83,7 +83,7 @@ it('advances past 4096 rows, enforces writer backpressure, retries failed writes
     const targetIndex = 4_550
     const candidates = makeCandidates(cursorRoot, cursorHistory, 'conv', total, 1_000)
     const rows = makeRows(candidates)
-    const cursorCache = new AntigravityWorkspaceSearchCache()
+    const cursWhaleche = new AntigravityWorkspaceSearchCache()
     const applied: [string, string][] = []
     let maxInFlightBatches = 0
     let inFlightBatches = 0
@@ -128,7 +128,7 @@ it('advances past 4096 rows, enforces writer backpressure, retries failed writes
         createResolver: createCursorResolver,
         sawTransientFailure: () => false,
         full: true,
-        cache: cursorCache,
+        cache: cursWhaleche,
         overdue: () => ++admitted > 500
       })
       outOfTime = res.outOfTime
@@ -341,7 +341,7 @@ it('advances past 4096 rows, enforces writer backpressure, retries failed writes
 })
 
 it('retains forward cursor progress across metadata churn, skips completed rows before sorting, and bounds cache roots', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-ag-backfill-churn-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-ag-backfill-churn-'))
   try {
     const churnRoot = join(root, 'churn-root')
     const churnHistory = join(churnRoot, 'history.jsonl')

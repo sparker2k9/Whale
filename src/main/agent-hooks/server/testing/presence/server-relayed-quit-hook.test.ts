@@ -20,7 +20,7 @@ describe('a relayed Claude pane’s end hook', () => {
   const relay = createHookListenerState()
 
   beforeEach(async () => {
-    userDataPath = mkdtempSync(join(tmpdir(), 'orca-relayed-quit-'))
+    userDataPath = mkdtempSync(join(tmpdir(), 'whale-relayed-quit-'))
     server = new AgentHookServer()
     await server.start({ env: 'production', userDataPath })
     retireSavedRecord.mockClear()

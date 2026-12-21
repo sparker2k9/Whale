@@ -30,9 +30,9 @@ import {
   type AutomationRunFailure
 } from '../../../shared/automations/history/automation-run-failure-copy'
 import {
-  isOrcadFencedAutomation,
-  ORCAD_FENCED_AUTOMATION
-} from '../ownership/orcad-fenced-automation'
+  isWhaledFencedAutomation,
+  WHALED_FENCED_AUTOMATION
+} from '../ownership/whaled-fenced-automation'
 import { AutomationDispatchCancelledError } from './automation-dispatch-cancelled-error'
 
 export { AutomationDispatchCancelledError }
@@ -85,7 +85,7 @@ export async function requestAutomationDispatch(
   const readRun = (): AutomationRun => {
     if (!ctx.isActive()) {
       throw new AutomationDispatchCancelledError(
-        'Orca stopped before this automation could launch.'
+        'Whale stopped before this automation could launch.'
       )
     }
     const current = ctx.store.listAutomationRuns(automation.id).find((entry) => entry.id === run.id)
@@ -95,8 +95,8 @@ export async function requestAutomationDispatch(
       )
     }
     // A refusal row would change the fenced export; restart strands the run instead.
-    if (isOrcadFencedAutomation(ctx.store, automation)) {
-      throw new AutomationDispatchCancelledError(ORCAD_FENCED_AUTOMATION)
+    if (isWhaledFencedAutomation(ctx.store, automation)) {
+      throw new AutomationDispatchCancelledError(WHALED_FENCED_AUTOMATION)
     }
     return current
   }

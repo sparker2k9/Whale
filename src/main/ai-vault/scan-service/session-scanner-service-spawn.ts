@@ -6,7 +6,7 @@ import {
   desktopAppResourcesPathEnv,
   resolveDesktopBunAotRuntimePath
 } from '../../../shared/runtime/desktop-bun-aot-runtime'
-import { buildOrcaInternalChildArgs } from '../../../shared/runtime/orcad-internal-child'
+import { buildWhaleInternalChildArgs } from '../../../shared/runtime/whaled-internal-child'
 import { startBunAotHelperHealthProbe } from '../../runtime/bun-aot-runtime-health'
 import { existsSync } from 'node:fs'
 import { totalmem } from 'node:os'
@@ -87,7 +87,7 @@ export function spawnAiVaultServiceProcess(
     : resolveDesktopBunAotRuntimePath()
   const healthProbe = startBunAotHelperHealthProbe('scanner', internalRuntimeExec !== null)
   const child = internalRuntimeExec
-    ? spawn(internalRuntimeExec, buildOrcaInternalChildArgs('session-scanner-service-entry'), {
+    ? spawn(internalRuntimeExec, buildWhaleInternalChildArgs('session-scanner-service-entry'), {
         cwd: dirname(internalRuntimeExec),
         stdio: ['ignore', 'ignore', 'pipe', 'ipc'],
         env: {

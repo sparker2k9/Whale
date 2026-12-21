@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { readTranscriptSlice } from '../../native-chat/transcript-filesystem/wsl-transcript-fs-access'
 import { isZstdTranscriptPath } from '../../native-chat/transcript-streaming/transcript-zstd-decompression'
-import { isOrcaJournalSessionPath } from '../../../shared/ai-vault/session-display/orca-journal-session-path'
+import { isWhaleJournalSessionPath } from '../../../shared/ai-vault/session-display/whale-journal-session-path'
 import { waitForAiVaultScan } from '../scan-lifecycle/ai-vault-scan-cancellation'
 import { restoreCodexSessionResumeState } from '../scanners/codex/session-scanner-codex-resume-restore'
 import type { SessionFileCandidate } from '../session-scanner-types'
@@ -27,7 +27,7 @@ export function isResumePointCandidate(candidate: SessionFileCandidate): boolean
   const { path, sizeBytes } = candidate.file
   return (
     candidate.agent === 'codex' &&
-    !isOrcaJournalSessionPath(path) &&
+    !isWhaleJournalSessionPath(path) &&
     !isZstdTranscriptPath(path) &&
     typeof sizeBytes === 'number' &&
     sizeBytes >= resumePointMinBytes

@@ -99,7 +99,7 @@ it('tracks MCP server name sets and triggers mcp-servers-changed when servers ar
     })
   ).toBe('mcp-servers-changed')
   expect(AGY_CONVERSATION_BACKEND.replacementReasonBeforeResume?.(undefined, {})).toBeUndefined()
-  // Adopted external history sessions have no Orca servers attached yet; adding current ones is additive.
+  // Adopted external history sessions have no Whale servers attached yet; adding current ones is additive.
   expect(
     AGY_CONVERSATION_BACKEND.replacementReasonBeforeResume?.(undefined, {
       adopted: true,
@@ -211,29 +211,29 @@ it('tracks MCP server name sets and triggers mcp-servers-changed when servers ar
   ).toBe('mcp-servers-changed')
 })
 
-it('hashes only Orca-delivered servers when orcaMcpServerNames excludes forwarded own servers', () => {
+it('hashes only Whale-delivered servers when whaleMcpServerNames excludes forwarded own servers', () => {
   const httpServer = (name: string) => ({
     type: 'http' as const,
     name,
     url: `https://${name}.example.com/mcp`,
     headers: []
   })
-  const orcaServer = { name: 'correspondence_11111111', command: 'node', args: [], env: [] }
+  const whaleServer = { name: 'correspondence_11111111', command: 'node', args: [], env: [] }
   const response = { models: { currentModelId: 'gemini-4-carbon', availableModels: [] } }
 
   // Adopted cursorless chats with only forwarded own servers must not be replaced.
   expect(
     AGY_CONVERSATION_BACKEND.replacementReasonBeforeResume?.(undefined, {
       mcpServers: [httpServer('figma')],
-      orcaMcpServerNames: []
+      whaleMcpServerNames: []
     })
   ).toBeUndefined()
 
-  // Recording with a forwarded own server alongside an Orca server hashes only Orca's.
+  // Recording with a forwarded own server alongside an Whale server hashes only Whale's.
   const recorded = AGY_CONVERSATION_BACKEND.record(
     {
-      mcpServers: [orcaServer, httpServer('figma')],
-      orcaMcpServerNames: [orcaServer.name]
+      mcpServers: [whaleServer, httpServer('figma')],
+      whaleMcpServerNames: [whaleServer.name]
     },
     response
   )
@@ -242,16 +242,16 @@ it('hashes only Orca-delivered servers when orcaMcpServerNames excludes forwarde
   // Removing or renaming the user's own forwarded server never triggers replacement.
   expect(
     AGY_CONVERSATION_BACKEND.replacementReasonBeforeResume?.(recorded, {
-      mcpServers: [orcaServer],
-      orcaMcpServerNames: [orcaServer.name]
+      mcpServers: [whaleServer],
+      whaleMcpServerNames: [whaleServer.name]
     })
   ).toBeUndefined()
 
-  // Removing Orca's server still triggers replacement even if own servers remain.
+  // Removing Whale's server still triggers replacement even if own servers remain.
   expect(
     AGY_CONVERSATION_BACKEND.replacementReasonBeforeResume?.(recorded, {
       mcpServers: [httpServer('figma')],
-      orcaMcpServerNames: []
+      whaleMcpServerNames: []
     })
   ).toBe('mcp-servers-changed')
 })

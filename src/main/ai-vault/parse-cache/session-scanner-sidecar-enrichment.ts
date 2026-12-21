@@ -7,7 +7,7 @@ import {
 } from '../scanners/cursor/session-scanner-cursor-chat-meta'
 import { splitOpenCodeSqliteCandidate } from '../../../shared/agent-session/lifecycle/provider-handles/opencode-sqlite-session-path'
 import { isCursorAcpSessionStorePath } from '../../../shared/ai-vault/session-display/cursor-acp-session-path'
-import { isOrcaJournalSessionPath } from '../../../shared/ai-vault/session-display/orca-journal-session-path'
+import { isWhaleJournalSessionPath } from '../../../shared/ai-vault/session-display/whale-journal-session-path'
 import { devinSessionsIndexForSidecar } from '../scanners/devin/session-scanner-devin-db'
 import { enrichDroidSessionFromSettings } from '../scanners/droid/session-scanner-droid-settings'
 import { enrichGrokAgentHostSession } from '../scanners/grok/session-scanner-grok-agent-host-metadata'
@@ -55,7 +55,7 @@ export function reuseUnchangedSidecarSession(
 }
 
 export function sidecarEnrichesWithoutReparse(candidate: SessionFileCandidate): boolean {
-  if (isOrcaJournalSessionPath(candidate.file.path)) {
+  if (isWhaleJournalSessionPath(candidate.file.path)) {
     return false
   }
   return (
@@ -73,7 +73,7 @@ export async function enrichSessionFromSidecar(
   platform: NodeJS.Platform,
   signal?: AbortSignal
 ): Promise<SidecarEnrichment> {
-  if (isOrcaJournalSessionPath(candidate.file.path)) {
+  if (isWhaleJournalSessionPath(candidate.file.path)) {
     return { session: foldSession, refused: false }
   }
   if (candidate.agent === 'devin') {

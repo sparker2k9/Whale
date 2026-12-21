@@ -16,7 +16,7 @@ afterEach(() => {
 
 describe('markAntigravityWorkspaceTrusted', () => {
   it('records trust when the settings.json starts with a UTF-8 BOM', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-antigravity-trust-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-antigravity-trust-'))
     tempDirs.push(dir)
     const workspace = join(dir, 'workspace')
     const configDir = join(dir, 'home', '.gemini', 'antigravity-cli')
@@ -24,7 +24,7 @@ describe('markAntigravityWorkspaceTrusted', () => {
     mkdirSync(workspace)
     mkdirSync(configDir, { recursive: true })
     writeFileSync(configPath, `\uFEFF${JSON.stringify({ trustedWorkspaces: [], otherKey: 1 })}`)
-    vi.stubEnv('ORCA_USER_DATA_PATH', join(dir, 'user-data'))
+    vi.stubEnv('WHALE_USER_DATA_PATH', join(dir, 'user-data'))
 
     markAntigravityWorkspaceTrusted(workspace, join(dir, 'home'))
 

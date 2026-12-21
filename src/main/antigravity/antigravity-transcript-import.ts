@@ -16,11 +16,11 @@ import { isDiscoverableSessionFile } from '../ai-vault/discovery/session-file-di
 import { isAntigravitySessionSlotTranscriptPath } from '../ai-vault/scanners/antigravity/session-scanner-antigravity-paths'
 import { ANTIGRAVITY_SESSION_SLOT_SOURCE } from '../ai-vault/scanners/antigravity/session-scanner-antigravity-sources'
 import { isTranscriptFile } from '../native-chat/transcript-discovery/transcript-file-presence'
-import { getProfileUserDataPath } from '../orca-profiles/profile-storage-paths'
+import { getProfileUserDataPath } from '../whale-profiles/profile-storage-paths'
 import {
   ANTIGRAVITY_AGY_CHAT_HOME_FOLDER,
-  antigravityOrcaHomeFolder
-} from './antigravity-agy-orca-home'
+  antigravityWhaleHomeFolder
+} from './antigravity-agy-whale-home'
 import { agyUsesApiKey, isAntigravityHostAccountHome } from './antigravity-host-acp'
 import {
   antigravitySessionSlotRoots,
@@ -39,8 +39,8 @@ const COMPACT_TRANSCRIPT = 'transcript.jsonl'
 const CONVERSATION_ID = /^[A-Za-z0-9][A-Za-z0-9-]{0,127}$/
 
 const isAgyHome = (path: string) => isAntigravityHostAccountHome({ variable: 'GEMINI_HOME', path })
-const isAgyOrcaChatHome = (path: string) =>
-  antigravityOrcaHomeFolder({ variable: 'GEMINI_HOME', path }) === ANTIGRAVITY_AGY_CHAT_HOME_FOLDER
+const isAgyWhaleChatHome = (path: string) =>
+  antigravityWhaleHomeFolder({ variable: 'GEMINI_HOME', path }) === ANTIGRAVITY_AGY_CHAT_HOME_FOLDER
 
 async function findTranscriptInStore(store: string, id: string): Promise<string | null> {
   if (!CONVERSATION_ID.test(id)) {
@@ -78,7 +78,7 @@ const directories = directoryTranscriptImport({
   conversationStore: ({ accountHomePath }) =>
     isAgyHome(accountHomePath)
       ? join(accountHomePath, AGY_CONVERSATION_FOLDER)
-      : isAgyOrcaChatHome(accountHomePath)
+      : isAgyWhaleChatHome(accountHomePath)
         ? join(accountHomePath, ANTIGRAVITY_ACP_HOME)
         : null,
   // Only the host's own agy can open them, so an adopted chat pins agy's home and runs `agy acp`;
@@ -122,10 +122,10 @@ async function admitInStoreOrSlot(store: string, transcriptPath: string): Promis
 export const ANTIGRAVITY_TRANSCRIPT_IMPORT: StructuredAgentTranscriptImport = {
   ...directories,
   // A host chat drops inherited API keys, so an agy set up for one would fail every prompt;
-  // Orca's managed antigravity-agy-chat home runs non-Google auth for slot conversations only.
+  // Whale's managed antigravity-agy-chat home runs non-Google auth for slot conversations only.
   accountHomeCandidates: async (input) => {
     const selectedPath = agentSessionAccountHomePath(input.selectedAccountHome) ?? ''
-    if (isAgyOrcaChatHome(selectedPath)) {
+    if (isAgyWhaleChatHome(selectedPath)) {
       const tp = input.transcriptPath
       if (tp && isAntigravitySessionSlotTranscriptPath(tp)) {
         return [input.selectedAccountHome]

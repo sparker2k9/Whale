@@ -86,7 +86,7 @@ describe('Antigravity AI Vault session deletion', () => {
 
   beforeEach(() => {
     resetSessionParseCacheForTests()
-    root = realpathSync(mkdtempSync(join(tmpdir(), 'orca-agy-delete-')))
+    root = realpathSync(mkdtempSync(join(tmpdir(), 'whale-agy-delete-')))
   })
 
   afterEach(() => {
@@ -139,7 +139,7 @@ describe('Antigravity AI Vault session deletion', () => {
     expect(after.sessions.map((s) => s.sessionId)).toEqual([siblingId])
   })
 
-  it('supports antigravity-ide, antigravity desktop, Orca antigravity-chat, isolated agy-sessions slots, and WSL roots', async () => {
+  it('supports antigravity-ide, antigravity desktop, Whale antigravity-chat, isolated agy-sessions slots, and WSL roots', async () => {
     const chatHome = join(root, 'userData', 'antigravity-chat', 'antigravity-acp')
     const slotsRoot = join(root, 'userData', 'agy-sessions')
     const slotHome = join(slotsRoot, '0123456789abcdef0123456789abcdef')
@@ -404,7 +404,7 @@ describe('Antigravity AI Vault session deletion', () => {
       'sh',
       '-c',
       WSL_CONTAINED_DELETE_SCRIPT,
-      'orca-wsl-delete',
+      'whale-wsl-delete',
       'batch'
     ])
     expect(cmd).toContain('witness file')

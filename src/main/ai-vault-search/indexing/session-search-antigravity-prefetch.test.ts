@@ -112,7 +112,7 @@ it('binary-searches prompt buckets, caps opening-prompt reads at 256 KiB, cohort
     '/r1/brain/b/.system_generated/logs/transcript.jsonl'
   ])
 
-  const tmpDir = await mkdtemp(join(tmpdir(), 'orca-ag-opening-prompt-'))
+  const tmpDir = await mkdtemp(join(tmpdir(), 'whale-ag-opening-prompt-'))
   const legacyTx = join(
     tmpDir,
     'legacy-root',

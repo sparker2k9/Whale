@@ -71,7 +71,7 @@ describe('resolveOpenCodeSessionRow', () => {
 
 describe('deleteHostOpenCodeSession', () => {
   it('rejects paths outside known OpenCode roots and deletes validated stores via CLI', async () => {
-    tempDir = realpathSync(mkdtempSync(join(tmpdir(), 'orca-opencode-del-')))
+    tempDir = realpathSync(mkdtempSync(join(tmpdir(), 'whale-opencode-del-')))
     process.env.XDG_DATA_HOME = tempDir
     const dataDir = join(tempDir, 'opencode')
     mkdirSync(dataDir, { recursive: true })

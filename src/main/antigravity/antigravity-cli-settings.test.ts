@@ -14,8 +14,8 @@ import type { AgentSessionAccountHome } from '../../shared/agent-session/lifecyc
 import { ANTIGRAVITY_LAUNCH_SPEC } from './antigravity-acp-launch-spec'
 import {
   ANTIGRAVITY_AGY_CHAT_HOME_FOLDER,
-  antigravityAgyOrcaAccountHome
-} from './antigravity-agy-orca-home'
+  antigravityAgyWhaleAccountHome
+} from './antigravity-agy-whale-home'
 import {
   ANTIGRAVITY_SETTINGS_MAX_BYTES,
   antigravityOwnPermissionGrantsFullAccess,
@@ -92,7 +92,7 @@ describe('Antigravity CLI settings and ACP user launch args', () => {
     })
   })
 
-  it('allowlists agy acp flags, drops unknown/TUI/Orca-owned flags, expands ~, and reports missing values', () => {
+  it('allowlists agy acp flags, drops unknown/TUI/Whale-owned flags, expands ~, and reports missing values', () => {
     const home = '/Users/tester'
     const mixed = [
       '--mode',
@@ -244,14 +244,14 @@ describe('Antigravity CLI settings and ACP user launch args', () => {
     expect(hostAsk.fullAccess).toBe(false)
     expect(hostAsk.args).toEqual(['acp', '--add-dir', '/extra'])
 
-    // Orca-owned home (API key / Enterprise / Agent Platform) also honors host toolPermission and --add-dir.
-    const orcaOwn = await resolveLaunch(
-      antigravityAgyOrcaAccountHome(stateDir),
+    // Whale-owned home (API key / Enterprise / Agent Platform) also honors host toolPermission and --add-dir.
+    const whaleOwn = await resolveLaunch(
+      antigravityAgyWhaleAccountHome(stateDir),
       ['--add-dir', '/extra'],
       { commandSettings: () => ({ antigravityChatAuth: { method: 'gemini-api-key' } }) }
     )
-    expect(orcaOwn.fullAccess).toBe(true)
-    expect(orcaOwn.args).toEqual([
+    expect(whaleOwn.fullAccess).toBe(true)
+    expect(whaleOwn.args).toEqual([
       'acp',
       '--dangerously-skip-permissions',
       '--gemini-dir',
@@ -282,12 +282,12 @@ describe('Antigravity CLI settings and ACP user launch args', () => {
     expect(hostVisuals.args).toEqual(['acp', '--add-dir', scratchDir, '--add-dir', '/extra'])
     expect(hostVisuals.additionalDirectories).toEqual([scratchDir])
 
-    const orcaVisuals = await resolveLaunch(antigravityAgyOrcaAccountHome(stateDir), [], {
+    const whaleVisuals = await resolveLaunch(antigravityAgyWhaleAccountHome(stateDir), [], {
       permissionMode: 'ask',
       commandSettings: () => ({ antigravityChatAuth: { method: 'gemini-api-key' } }),
       visuals: async () => visuals
     })
-    expect(orcaVisuals.args).toEqual([
+    expect(whaleVisuals.args).toEqual([
       'acp',
       '--add-dir',
       scratchDir,
@@ -296,7 +296,7 @@ describe('Antigravity CLI settings and ACP user launch args', () => {
       '--app-data-dir',
       'antigravity-acp'
     ])
-    expect(orcaVisuals.additionalDirectories).toEqual([scratchDir])
+    expect(whaleVisuals.additionalDirectories).toEqual([scratchDir])
 
     // Shared servers keep per-chat scratch out of process args and deliver it per session over ACP.
     const sharedLaunch = await resolveLaunch(

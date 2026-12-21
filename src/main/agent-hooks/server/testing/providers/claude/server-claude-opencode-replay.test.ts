@@ -12,9 +12,9 @@ let root: string
 let server: AgentHookServer
 
 beforeEach(async () => {
-  root = mkdtempSync(join(tmpdir(), 'orca-claude-opencode-replay-'))
+  root = mkdtempSync(join(tmpdir(), 'whale-claude-opencode-replay-'))
   server = new AgentHookServer()
-  await server.start({ env: 'production', userDataPath: join(root, 'orca') })
+  await server.start({ env: 'production', userDataPath: join(root, 'whale') })
 })
 
 afterEach(() => {
@@ -22,7 +22,7 @@ afterEach(() => {
   rmSync(root, { recursive: true, force: true })
 })
 
-// oh-my-opencode runs ~/.claude hooks, Orca's included, for OpenCode's own tool calls (#26189).
+// oh-my-opencode runs ~/.claude hooks, Whale's included, for OpenCode's own tool calls (#26189).
 it('does not mark an OpenCode session as Claude when OpenCode replays Claude hooks', async () => {
   const response = await postHookEvent(
     server,

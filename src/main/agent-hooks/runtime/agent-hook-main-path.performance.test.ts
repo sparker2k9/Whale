@@ -10,7 +10,7 @@ import { installHookStatusSessionTabsRepublish } from './hook-status-session-tab
 import type { AgentHookStatusRowMutation } from '../server/server-types'
 import { OrchestrationDb } from '../../runtime/orchestration/db/orchestration-db'
 import { WorkerAutoReleaseActivity } from '../../runtime/orchestration/terminal-authority/release/worker-auto-release-activity'
-import { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { setStructuredAgentSessionHost } from '../../native-chat/agent-session-wire/host/structured-agent-session-registry'
 import type { StructuredAgentSessionHost } from '../../native-chat/agent-session-wire/host/structured-agent-session-host'
 import { chatPaneKey } from '../../../shared/agent-session/view/structured-agent-session-projection'
@@ -40,7 +40,7 @@ describe('agent hook main-path perf contracts', () => {
     let emitMutation: ((mutation: AgentHookStatusRowMutation) => void) | undefined
     const getStatusTabListCalls: string[] = []
 
-    const runtime = new OrcaRuntimeService()
+    const runtime = new WhaleRuntimeService()
     const sessionId = 'chat-perf-1'
     const workspaceId = 'repo-1::/tmp/wt-perf-1'
     const paneKey = chatPaneKey(sessionId)

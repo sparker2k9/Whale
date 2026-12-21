@@ -8,13 +8,13 @@ import {
   compareAppVersions,
   parseCliVersion
 } from '../../../shared/app-lifecycle/identity/app-version'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import {
   agentCliMinimumVersion,
   type AgentCliMinimumVersionPolicy
 } from './agent-cli-minimum-version'
 import { isPermissionError } from '../../filesystem/permission-errors'
-import type { ProcessSpec } from '@orca/process-host/process-spec'
+import type { ProcessSpec } from '@whale/process-host/process-spec'
 import { windowsDiscovery } from '../../worker-thread-child-process/windows-discovery'
 
 function warnRefused(program: string, why: string, output = ''): void {

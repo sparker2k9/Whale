@@ -1,5 +1,5 @@
 import { EventEmitter } from 'node:events'
-import { spawnProcess } from '@orca/process-host'
+import { spawnProcess } from '@whale/process-host'
 import { waitForPromiseWithSignal } from '../../../../../shared/concurrency/abort-signal-reason'
 import type { WorkerRequestTransport } from '../../../../worker-threads/worker-thread-transport'
 import { closeWslProcessAfterEofGrace } from '../../../../wsl/execution/wsl-command-channel'

@@ -33,7 +33,7 @@ CREATE TABLE message_nodes (row_id INTEGER PRIMARY KEY, session_id TEXT, node_id
   parent_node_id INTEGER, chat_message TEXT, created_at INTEGER, UNIQUE(session_id, node_id));`
 
 test('distinguishes a Devin database access failure from a healthy empty database', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-devin-health-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-devin-health-'))
   const dbPath = join(root, 'sessions.db')
   const db = new SyncDatabase(dbPath)
   const store = new SessionSearchStore(join(root, 'search.sqlite'))
@@ -72,7 +72,7 @@ test('distinguishes a Devin database access failure from a healthy empty databas
 })
 
 test('retires a hidden Devin session only on a full listing and a deleted database on recent passes', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-devin-retirement-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-devin-retirement-'))
   const dbPath = join(root, 'sessions.db')
   const db = new SyncDatabase(dbPath)
   let dbOpen = true

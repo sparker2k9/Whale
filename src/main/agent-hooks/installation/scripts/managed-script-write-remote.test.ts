@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { localDiskSftp } from '../remote/local-disk-sftp.test-fixture'
 import { writeManagedScriptRemote } from './managed-script-write-remote'
 
-const SCRIPT = '#!/bin/sh\necho orca-managed-hook\n'
+const SCRIPT = '#!/bin/sh\necho whale-managed-hook\n'
 
 // POSIX only: the remote writer targets POSIX SSH hosts and Windows has no execute bits.
 describe.skipIf(process.platform === 'win32')('writeManagedScriptRemote', () => {
@@ -13,7 +13,7 @@ describe.skipIf(process.platform === 'win32')('writeManagedScriptRemote', () => 
   let scriptPath: string
 
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), 'orca-managed-hook-remote-'))
+    dir = mkdtempSync(join(tmpdir(), 'whale-managed-hook-remote-'))
     scriptPath = join(dir, 'claude-hook.sh')
   })
 

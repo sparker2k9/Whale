@@ -134,7 +134,7 @@ it('reads agy as signed in through a gateway without a Google login', async () =
   expect(await antigravityAgySignIn(gatewayInput({ method: 'oauth-personal' }))).toBe('signedIn')
   const withoutGateway = { ...gatewayInput({ method: 'oauth-personal' }), env: {} }
   expect(await antigravityAgySignIn(withoutGateway)).toBe('signedOut')
-  // Enterprise chats run on Orca's home, which drops the gateway, so they still need the login.
+  // Enterprise chats run on Whale's home, which drops the gateway, so they still need the login.
   const enterprise = gatewayInput({
     method: 'oauth-business',
     gcpProject: 'project',
@@ -345,13 +345,13 @@ it('does not return a stale signedOut answer when a live session or login change
   refuseAuth = true
   const withoutGateway = {
     ...gatewayInput({ method: 'oauth-personal' }),
-    env: { ORCA_TEST_LAUNCH_ENV: '1' },
+    env: { WHALE_TEST_LAUNCH_ENV: '1' },
     envToDelete: ['SSH_CONNECTION']
   }
 
   listSessionsGate = Promise.withResolvers<void>()
   const probeDuringSession = antigravityAgySignIn(withoutGateway)
-  await vi.waitFor(() => expect(lastPresenceEnv?.ORCA_TEST_LAUNCH_ENV).toBe('1'))
+  await vi.waitFor(() => expect(lastPresenceEnv?.WHALE_TEST_LAUNCH_ENV).toBe('1'))
   expect(lastPresenceEnv?.SSH_CONNECTION).toBeUndefined()
 
   ANTIGRAVITY_LAUNCH_SPEC.onAuthObserved?.(true, {
@@ -371,7 +371,7 @@ it('does not return a stale signedOut answer when a live session or login change
 })
 
 it('reads agy as signed in when settings.json uses a custom modelProvider with GEMINI_API_KEY and GOOGLE_GEMINI_BASE_URL', async () => {
-  const home = await mkdtemp(join(tmpdir(), 'orca-agy-route-home-'))
+  const home = await mkdtemp(join(tmpdir(), 'whale-agy-route-home-'))
   tempHomes.push(home)
   await mkdir(join(home, '.gemini', 'antigravity-cli'), { recursive: true })
   await writeFile(
@@ -400,7 +400,7 @@ it('reads agy as signed in when settings.json uses a custom modelProvider with G
 })
 
 it('invalidates a cached signedOut probe immediately when settings.json changes to a working provider', async () => {
-  const home = await mkdtemp(join(tmpdir(), 'orca-agy-route-edit-'))
+  const home = await mkdtemp(join(tmpdir(), 'whale-agy-route-edit-'))
   tempHomes.push(home)
   const settingsPath = join(home, '.gemini', 'antigravity-cli', 'settings.json')
   await mkdir(join(home, '.gemini', 'antigravity-cli'), { recursive: true })
@@ -418,7 +418,7 @@ it('invalidates a cached signedOut probe immediately when settings.json changes 
 })
 
 it('reads agy as signed in when ~/.gemini/config/config.json configures a gateway and invalidates live proof when disabled', async () => {
-  const home = await mkdtemp(join(tmpdir(), 'orca-agy-route-config-'))
+  const home = await mkdtemp(join(tmpdir(), 'whale-agy-route-config-'))
   tempHomes.push(home)
   const configPath = join(home, '.gemini', 'config', 'config.json')
   await mkdir(join(home, '.gemini', 'config'), { recursive: true })
@@ -470,7 +470,7 @@ it('reads agy as signed in when ~/.gemini/config/config.json configures a gatewa
 })
 
 it('reads agy as signed in through AGY_ADC_AUTH without a Google login', async () => {
-  const home = await mkdtemp(join(tmpdir(), 'orca-agy-route-adc-'))
+  const home = await mkdtemp(join(tmpdir(), 'whale-agy-route-adc-'))
   tempHomes.push(home)
   const adcInput: AcpHostBackendInput = {
     ...gatewayInput({ method: 'oauth-personal' }),

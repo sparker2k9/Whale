@@ -26,7 +26,7 @@ function dshFrame(rows: readonly Record<string, unknown>[]): Buffer {
 
 const tempDirs: string[] = []
 async function makeTempDir(): Promise<string> {
-  const dir = await mkdtemp(join(tmpdir(), 'orca-dsh-vault-'))
+  const dir = await mkdtemp(join(tmpdir(), 'whale-dsh-vault-'))
   tempDirs.push(dir)
   return dir
 }

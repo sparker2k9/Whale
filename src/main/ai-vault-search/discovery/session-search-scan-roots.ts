@@ -25,7 +25,7 @@ export type SessionSearchDiscovery = {
 }
 
 function searchDiscoveryRoots(roots: SessionSearchScanRoots): AiVaultScanOptions {
-  // Search already reads Orca-owned conversations from the journal.
+  // Search already reads Whale-owned conversations from the journal.
   const { antigravityChatBrainDir: _managedBrain, ...externalRoots } = roots
   return { ...externalRoots, includeAntigravityIdeSessions: true }
 }
@@ -83,7 +83,7 @@ function constituentRoots(
   wslHomeDirs: readonly string[],
   discovery: SessionFileDiscovery
 ): string[] {
-  if (discovery.orcaJournal) {
+  if (discovery.whaleJournal) {
     return [discovery.rootDir]
   }
   const declared = AI_VAULT_AGENT_SOURCES[discovery.agent]?.rootDirs(roots, wslHomeDirs) ?? []

@@ -1,5 +1,5 @@
 import type { Store } from '../persistence/loading-store/store'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import type { AutomationService } from './automation-service'
 import type { AutomationBotLauncher } from './launch/automation-launch'
 import { runtimeBotAutomationSessions } from '../bots/bot-automation-sessions'
@@ -12,7 +12,7 @@ import { runtimeChatHost } from '../external-conversations/external-conversation
 import { OWNER_RPC_CALLER_SCOPE } from '../runtime/rpc/callers/rpc-caller-scope'
 
 /** The scheduler's bot side: runs that open in a bot's chat, and the alert when one cannot. */
-export function botAutomationServiceOptions(runtime: OrcaRuntimeService) {
+export function botAutomationServiceOptions(runtime: WhaleRuntimeService) {
   let loadedDispatcher: AutomationBotLauncher | null = null
   let pendingDispatcher: Promise<AutomationBotLauncher> | null = null
   const loadBotDispatcher = (): Promise<AutomationBotLauncher> => {
@@ -83,7 +83,7 @@ export function botAutomationServiceOptions(runtime: OrcaRuntimeService) {
 export function bindBotAutomations(
   service: AutomationService,
   store: Store,
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
 ): void {
   service.once = runtimeBotWaits(runtime)
   runtime.inAutomationLane = (automationId, operation) =>

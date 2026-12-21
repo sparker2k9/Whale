@@ -20,7 +20,7 @@ const put = async (path: string, record: unknown): Promise<void> => {
 }
 
 it('reads the separately stored OpenCode message parts in their recorded order', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-opencode-json-parts-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-opencode-json-parts-'))
   const time = 1784109600000
   try {
     const path = join(root, 'session', 'project', 'ses_saved.json')
@@ -97,7 +97,7 @@ it('reads the separately stored OpenCode message parts in their recorded order',
 })
 
 it('reads only the newest preview parts when listing and the first prompt parts on demand', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-opencode-json-listing-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-opencode-json-listing-'))
   const time = 1784109600000
   try {
     const path = join(root, 'session', 'project', 'ses_long.json')
@@ -155,7 +155,7 @@ it('reads only the newest preview parts when listing and the first prompt parts 
 })
 
 it('counts the nested cache read and write tokens of each OpenCode message', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-opencode-json-tokens-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-opencode-json-tokens-'))
   const time = 1784109600000
   try {
     const path = join(root, 'session', 'project', 'ses_tokens.json')

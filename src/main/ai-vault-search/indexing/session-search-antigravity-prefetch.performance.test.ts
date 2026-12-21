@@ -252,7 +252,7 @@ it('bounds summary cache, batches cohorted/interleaved/sparse roots, prunes stal
   expect(cohSummaryQueries).toBe(30)
 
   // WAL-only churn skips unchanged legacy opening-prompt reads; history.jsonl edits re-enable them.
-  const tmpDir = await mkdtemp(join(tmpdir(), 'orca-ag-wal-perf-'))
+  const tmpDir = await mkdtemp(join(tmpdir(), 'whale-ag-wal-perf-'))
   try {
     const legacyRoot = join(tmpDir, 'legacy-wal-root')
     const legacyHistory = join(legacyRoot, 'history.jsonl')

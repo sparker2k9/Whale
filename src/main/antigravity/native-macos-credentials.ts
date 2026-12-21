@@ -1,7 +1,7 @@
 import { AsyncLocalStorage } from 'node:async_hooks'
 import { createHash } from 'node:crypto'
 import { runProcessSpecOnPosixWorkerStrict } from '../git/command-runner/process-capture/strict-posix-worker-run'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import {
   decodeAntigravityKeychainValue,
   encodeAntigravityKeychainValue,

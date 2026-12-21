@@ -15,7 +15,7 @@ import { managedOpenCodeAccountDataDirs } from '../../opencode/accounts/opencode
 import { antigravityChatBrainDir } from '../../antigravity/antigravity-chat-home'
 import { antigravitySessionSlotRoots } from '../../antigravity/antigravity-session-slot-lookup'
 import { journalDomainDatabasePath } from '../../native-chat/agent-session-journal/database/journal-host-database'
-import { getProfileUserDataPath } from '../../orca-profiles/profile-storage-paths'
+import { getProfileUserDataPath } from '../../whale-profiles/profile-storage-paths'
 import { defaultDevinCliDirectory } from '../scanners/devin/session-scanner-devin-sources'
 import { prepareOpenCodeWslReaders } from '../scanners/opencode/reader-transport/opencode-wsl-runtime-preparation'
 import { getAiVaultSessionSources } from './ai-vault-session-sources-registry'
@@ -38,7 +38,7 @@ type LocalAiVaultScanRoots = Required<
     | 'devinAccountCliDirs'
     | 'antigravityChatBrainDir'
     | 'antigravitySessionSlotsDirs'
-    | 'orcaJournalDbPath'
+    | 'whaleJournalDbPath'
     | 'folderWorkspacePathsById'
   >
 
@@ -96,7 +96,7 @@ export async function resolveLocalAiVaultScanRoots(options?: {
       // The chat host's state root, as structured-session-account-home resolves it.
       antigravityChatBrainDir: antigravityChatBrainDir(getProfileUserDataPath()),
       antigravitySessionSlotsDirs: antigravitySessionSlotRoots(getProfileUserDataPath()),
-      orcaJournalDbPath: journalDomainDatabasePath(getProfileUserDataPath()),
+      whaleJournalDbPath: journalDomainDatabasePath(getProfileUserDataPath()),
       ...(getAiVaultSessionSources().getFolderWorkspacePathsById
         ? { folderWorkspacePathsById: getAiVaultSessionSources().getFolderWorkspacePathsById!() }
         : {}),

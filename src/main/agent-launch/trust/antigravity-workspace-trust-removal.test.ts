@@ -4,7 +4,7 @@ import { join, resolve } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { parseJsonWithoutByteOrderMark } from '../../../shared/text/byte-order-mark'
 import { createAgentTrustOwnershipLedger } from './agent-trust-ownership-ledger'
-import { removeOrcaCreatedAntigravityTrust } from './antigravity-workspace-trust-removal'
+import { removeWhaleCreatedAntigravityTrust } from './antigravity-workspace-trust-removal'
 
 const tempDirs: string[] = []
 
@@ -14,9 +14,9 @@ afterEach(() => {
   }
 })
 
-describe('removeOrcaCreatedAntigravityTrust', () => {
+describe('removeWhaleCreatedAntigravityTrust', () => {
   it('removes the entry from a settings.json that starts with a UTF-8 BOM', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-antigravity-trust-removal-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-antigravity-trust-removal-'))
     tempDirs.push(dir)
     const settingsPath = join(dir, 'settings.json')
     const ledgerPath = join(dir, 'ledger.json')
@@ -28,7 +28,7 @@ describe('removeOrcaCreatedAntigravityTrust', () => {
       (projectPath) => resolve(projectPath)
     ).record(settingsPath, workspace, workspace)
 
-    removeOrcaCreatedAntigravityTrust(ledgerPath, workspace)
+    removeWhaleCreatedAntigravityTrust(ledgerPath, workspace)
 
     expect(parseJsonWithoutByteOrderMark(readFileSync(settingsPath, 'utf-8'))).toEqual({
       trustedWorkspaces: ['/user/kept'],

@@ -87,7 +87,7 @@ export async function cleanupAntigravityReconcileHarnesses(): Promise<void> {
 }
 
 export async function setupAntigravityReconcileHarness(sessionId: string) {
-  const root = await mkdtemp(join(tmpdir(), 'orca-agy-reconcile-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-agy-reconcile-'))
   roots.push(root)
   const geminiHome = join(root, '.gemini')
   const logsDir = join(
@@ -210,7 +210,7 @@ export async function seedCompletedNativeTurn(
   }
 ) {
   const userItem = await journal.appendItem(
-    { provider: 'orca', clientMessageId: input.clientMessageId },
+    { provider: 'whale', clientMessageId: input.clientMessageId },
     typeof input.prompt === 'string'
       ? { kind: 'message', role: 'user', blocks: [{ type: 'text', text: input.prompt }] }
       : input.prompt,
@@ -273,7 +273,7 @@ export async function seedCancelledNativeTurn(
   input: { sessionId: string; clientMessageId: string; prompt: string; turnIndex: number }
 ) {
   const userItem = await journal.appendItem(
-    { provider: 'orca', clientMessageId: input.clientMessageId },
+    { provider: 'whale', clientMessageId: input.clientMessageId },
     { kind: 'message', role: 'user', blocks: [{ type: 'text', text: input.prompt }] },
     { fence: 1, turnScope: AGENT_JOURNAL_THREAD_SCOPE }
   )

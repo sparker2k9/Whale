@@ -20,7 +20,7 @@ const TICK_MS = 60_000
 
 describe('a scheduler pass that outlasts the tick', () => {
   beforeEach(() => {
-    testState.dir = mkdtempSync(join(tmpdir(), 'orca-automations-overrun-test-'))
+    testState.dir = mkdtempSync(join(tmpdir(), 'whale-automations-overrun-test-'))
     vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout', 'setInterval'] })
   })
 

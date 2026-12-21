@@ -65,7 +65,7 @@ function summarizeConversation(items: readonly AgentJournalRenderItem[]) {
   })
 }
 
-it('folds Orca background-wakeup turns into the preceding turn for in-sync no-op, continuation, and rewind', async () => {
+it('folds Whale background-wakeup turns into the preceding turn for in-sync no-op, continuation, and rewind', async () => {
   const sessionId = 'session-sta-23485-wakeup-fold'
   const harness = await setupHarness(sessionId)
 
@@ -369,7 +369,7 @@ it('never tombstones a settled native turn on assistant-only mismatch while stil
   ])
 })
 
-it('preserves later settled native turns despite assistant drift on a mid-history unsettled turn and recognizes Orca wrappers', async () => {
+it('preserves later settled native turns despite assistant drift on a mid-history unsettled turn and recognizes Whale wrappers', async () => {
   const sessionId = 'session-sta-23485-mid-history-unsettled-and-wrappers'
   const harness = await setupHarness(sessionId)
 
@@ -409,7 +409,7 @@ it('preserves later settled native turns despite assistant drift on a mid-histor
     turnIndex: 3
   })
   const imageUser = await live.appendItem(
-    { provider: 'orca', clientMessageId: 'msg-4' },
+    { provider: 'whale', clientMessageId: 'msg-4' },
     {
       kind: 'message',
       role: 'user',
@@ -473,7 +473,7 @@ it('preserves later settled native turns despite assistant drift on a mid-histor
   await live.close()
 
   const wrappedTurn3 = [
-    '<orca_context>Bot @ci-watch summary: last build green.</orca_context>',
+    '<whale_context>Bot @ci-watch summary: last build green.</whale_context>',
     '',
     'Memory update: prefer minimal diffs.',
     '',
@@ -559,7 +559,7 @@ it('tombstones a rewound user prompt admitted while a wakeup turn was open and p
   )
   // User prompt admitted while the wakeup turn was still open carries turnScope = wakeupTurn.itemId.
   const turn2User = await live.appendItem(
-    { provider: 'orca', clientMessageId: 'msg-2' },
+    { provider: 'whale', clientMessageId: 'msg-2' },
     { kind: 'message', role: 'user', blocks: [{ type: 'text', text: 'Old follow-up' }] },
     { fence: 1, turnScope: { kind: 'turn', turnItemId: wakeupTurn.itemId } }
   )

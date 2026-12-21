@@ -155,8 +155,8 @@ test('rebuilds cross-home moved resumeCommand for a remote host using remote pla
     {
       executionHostId: 'runtime:win-box',
       cwd: 'C:\\repo\\old',
-      codexHome: 'C:\\Users\\me\\.orca\\codex-accounts\\a\\home',
-      resumeCommand: `cmd /d /s /c "cd /d \\"C:\\repo\\old\\" && set \\"CODEX_HOME=C:\\Users\\me\\.orca\\codex-accounts\\a\\home\\" && codex resume \\"${THREAD_ID}\\""`
+      codexHome: 'C:\\Users\\me\\.whale\\codex-accounts\\a\\home',
+      resumeCommand: `cmd /d /s /c "cd /d \\"C:\\repo\\old\\" && set \\"CODEX_HOME=C:\\Users\\me\\.whale\\codex-accounts\\a\\home\\" && codex resume \\"${THREAD_ID}\\""`
     }
   )
   const winNext = codexPage(
@@ -174,6 +174,6 @@ test('rebuilds cross-home moved resumeCommand for a remote host using remote pla
   const [merged] = mergeCodexPaginatedSessionRows([winNext, winRoot])
 
   expect(merged?.resumeCommand).toBe(
-    `cmd /d /s /c "cd /d ""C:\\repo\\moved"" && set ""CODEX_HOME=C:\\Users\\me\\.orca\\codex-accounts\\a\\home"" && codex resume ""${THREAD_ID}"""`
+    `cmd /d /s /c "cd /d ""C:\\repo\\moved"" && set ""CODEX_HOME=C:\\Users\\me\\.whale\\codex-accounts\\a\\home"" && codex resume ""${THREAD_ID}"""`
   )
 })

@@ -19,7 +19,7 @@ import { AcpAtRestCommandCatalog } from '../acp/discovery/acp-at-rest-commands'
 import { agentSessionRecordFixture } from '../native-chat/testing/agent-session-record-test-fixture'
 import { antigravityAgySignIn } from './antigravity-chat-route'
 import { agyDiscoveryFolder, agyDiscoveryHomeArgs } from './agy-discovery-home'
-import { antigravityAgyOrcaAccountHome } from './antigravity-agy-orca-home'
+import { antigravityAgyWhaleAccountHome } from './antigravity-agy-whale-home'
 import type { AntigravityChatAuthConfig } from '../../shared/agent-accounts/antigravity/antigravity-chat-auth-config'
 import { AGY_HOME_SKILL_FOLDERS, linkAntigravityUserSkills } from './antigravity-chat-user-skills'
 import { ANTIGRAVITY_LAUNCH_SPEC } from './antigravity-acp-launch-spec'
@@ -54,7 +54,7 @@ afterEach(() => {
 })
 
 function fakeHost() {
-  const root = mkdtempSync(join(tmpdir(), 'orca-agy-discovery-'))
+  const root = mkdtempSync(join(tmpdir(), 'whale-agy-discovery-'))
   roots.push(root)
   const home = join(root, '.gemini')
   const data = join(home, 'antigravity-cli')
@@ -200,7 +200,7 @@ it('reads a resting chat’s slash commands without recovering turns in the host
   }
 })
 
-it('lists API-key models without recovering turns in the Orca chat home', async () => {
+it('lists API-key models without recovering turns in the Whale chat home', async () => {
   const host = fakeHost()
   const home = join(host.root, 'antigravity-agy-chat')
   const store = join(home, 'antigravity-acp', 'conversations')
@@ -311,7 +311,7 @@ it('drops a settings.json model removed since the last listing from the configur
   }
 })
 
-it('reports and stamps the host settings.json model for Enterprise Orca-home listings, not API-key ones', async () => {
+it('reports and stamps the host settings.json model for Enterprise Whale-home listings, not API-key ones', async () => {
   const host = fakeHost()
   const settings = join(host.home, 'antigravity-cli', 'settings.json')
   const children: CommandDiscoveryChild[] = []
@@ -347,8 +347,8 @@ it('reports and stamps the host settings.json model for Enterprise Orca-home lis
       return child
     }
   })
-  const identity = { agent: 'antigravity', fingerprint: 'agy-orca' }
-  const home = antigravityAgyOrcaAccountHome(host.root)
+  const identity = { agent: 'antigravity', fingerprint: 'agy-whale' }
+  const home = antigravityAgyWhaleAccountHome(host.root)
 
   writeFileSync(settings, '{"model":"pro-model"}')
   const stampBefore = (await probe.resolve!(home, '')).inputStamp
@@ -382,14 +382,14 @@ it('reports and stamps the host settings.json model for Enterprise Orca-home lis
 
 it('shares only the skill directories and keeps agy config migrations in each probe', async () => {
   const host = fakeHost()
-  const orca = join(host.root, 'antigravity-agy-chat')
+  const whale = join(host.root, 'antigravity-agy-chat')
   for (const skills of ['skills', join('config', 'skills'), join('antigravity-cli', 'skills')]) {
     mkdirSync(join(host.home, skills), { recursive: true })
   }
-  await linkAntigravityUserSkills(orca, host.root, process.platform, AGY_HOME_SKILL_FOLDERS)
+  await linkAntigravityUserSkills(whale, host.root, process.platform, AGY_HOME_SKILL_FOLDERS)
   for (const [source, appData] of [
     [host.home, 'antigravity-cli'],
-    [orca, 'antigravity-acp']
+    [whale, 'antigravity-acp']
   ] as const) {
     const config = join(source, 'config')
     const privateFiles = ['hooks.json', 'mcp_config.json', '.migrated']
@@ -505,27 +505,27 @@ it('copies ~/.gemini/config/config.json into personal discovery homes only and d
     )
   ).toBe('signedOut')
 
-  // Orca-owned homes do not inherit config/config.json by default, but personal Orca-home discovery opts in.
-  const orca = join(host.root, 'antigravity-agy-chat')
-  mkdirSync(join(orca, 'config'), { recursive: true })
+  // Whale-owned homes do not inherit config/config.json by default, but personal Whale-home discovery opts in.
+  const whale = join(host.root, 'antigravity-agy-chat')
+  mkdirSync(join(whale, 'config'), { recursive: true })
   writeFileSync(
-    join(orca, 'config', 'config.json'),
+    join(whale, 'config', 'config.json'),
     JSON.stringify({ gateway: { url: 'http://127.0.0.1:4000' } })
   )
-  const folder = mkdtempSync(join(host.root, 'probe-orca-'))
-  const [, discoveryHome] = await agyDiscoveryHomeArgs(folder, orca)
+  const folder = mkdtempSync(join(host.root, 'probe-whale-'))
+  const [, discoveryHome] = await agyDiscoveryHomeArgs(folder, whale)
   expect(existsSync(join(discoveryHome!, 'config', 'config.json'))).toBe(false)
 
-  const orcaSpec = ANTIGRAVITY_LAUNCH_SPEC.hostBackend.specFor({
+  const whaleSpec = ANTIGRAVITY_LAUNCH_SPEC.hostBackend.specFor({
     variable: 'GEMINI_HOME',
-    path: orca
+    path: whale
   })!
-  expect(orcaSpec.modelDiscovery.kind).toBe('session')
-  if (orcaSpec.modelDiscovery.kind !== 'session') {
+  expect(whaleSpec.modelDiscovery.kind).toBe('session')
+  if (whaleSpec.modelDiscovery.kind !== 'session') {
     throw new Error('expected session model discovery')
   }
-  const personalFolder = mkdtempSync(join(host.root, 'probe-orca-personal-'))
-  const personalArgs = await orcaSpec.modelDiscovery.argsInSessionFolder!(
+  const personalFolder = mkdtempSync(join(host.root, 'probe-whale-personal-'))
+  const personalArgs = await whaleSpec.modelDiscovery.argsInSessionFolder!(
     personalFolder,
     ['acp'],
     host.env,
@@ -567,7 +567,7 @@ it("gives each probe the home's installation_id, seeding a missing one once", as
 
 // Permission bits don't stop Windows or root from writing.
 it.skipIf(process.platform === 'win32' || process.getuid?.() === 0)(
-  'gives probes an existing installation_id from a home Orca cannot write to',
+  'gives probes an existing installation_id from a home Whale cannot write to',
   async () => {
     const host = fakeHost()
     const data = join(host.home, 'antigravity-cli')

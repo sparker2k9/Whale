@@ -11,7 +11,7 @@ import * as transcriptCodec from './antigravity-child-transcript-codec'
 const tempDirs: string[] = []
 
 function makeTempBrain(): string {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-agy-err-'))
+  const dir = mkdtempSync(join(tmpdir(), 'whale-agy-err-'))
   tempDirs.push(dir)
   return dir
 }

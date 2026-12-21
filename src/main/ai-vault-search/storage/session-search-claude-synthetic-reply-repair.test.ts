@@ -5,7 +5,7 @@ import { expect, it } from 'vitest'
 import { openSessionSearchDatabase } from './session-search-schema'
 
 it('rereads Claude search rows indexed with the synthetic "No response requested." reply once', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-claude-synthetic-reply-repair-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-claude-synthetic-reply-repair-'))
   const path = join(root, 'search.sqlite')
   let db = openSessionSearchDatabase(path)
   try {

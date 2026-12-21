@@ -17,7 +17,7 @@ import {
 import { resetSessionParseCacheForTests } from './session-parse-cache-store'
 
 it.each([5, 50])('reports one SQLite span when a scan reuses %i persisted rows', async (rows) => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-parse-cache-trace-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-parse-cache-trace-'))
   const roots = isolatedScanRoots(root)
   const options = { ...roots, unlimited: true }
   const persistence = { filePath: join(root, 'session-parse-cache.json'), appVersion: 'test' }

@@ -29,8 +29,8 @@ afterEach(() => {
 
 describe('markCopilotFolderTrusted', () => {
   it('appends to JSONC config.json while preserving Copilot header comments and 0600 mode', () => {
-    const home = makeTempDir('orca-copilot-trust-home-')
-    const workspace = makeTempDir('orca-copilot-trust-ws-')
+    const home = makeTempDir('whale-copilot-trust-home-')
+    const workspace = makeTempDir('whale-copilot-trust-ws-')
     const configDir = join(home, '.copilot')
     const configPath = join(configDir, 'config.json')
     mkdirSync(configDir, { recursive: true })
@@ -68,9 +68,9 @@ describe('markCopilotFolderTrusted', () => {
   })
 
   it('uses absolute COPILOT_HOME, creates absent config with 0600, and leaves malformed or non-object files untouched', () => {
-    const home = makeTempDir('orca-copilot-trust-home-')
-    const copilotHome = join(makeTempDir('orca-copilot-trust-override-'), 'nested')
-    const workspace = makeTempDir('orca-copilot-trust-ws-')
+    const home = makeTempDir('whale-copilot-trust-home-')
+    const copilotHome = join(makeTempDir('whale-copilot-trust-override-'), 'nested')
+    const workspace = makeTempDir('whale-copilot-trust-ws-')
     const configPath = join(copilotHome, 'config.json')
 
     markCopilotFolderTrusted(workspace, home, { COPILOT_HOME: copilotHome })
@@ -100,8 +100,8 @@ describe('markCopilotFolderTrusted', () => {
   })
 
   it('keeps a UTF-8 BOM and minified single-line layout when appending a trusted folder', () => {
-    const home = makeTempDir('orca-copilot-trust-home-')
-    const workspace = makeTempDir('orca-copilot-trust-ws-')
+    const home = makeTempDir('whale-copilot-trust-home-')
+    const workspace = makeTempDir('whale-copilot-trust-ws-')
     const configDir = join(home, '.copilot')
     const configPath = join(configDir, 'config.json')
     mkdirSync(configDir, { recursive: true })

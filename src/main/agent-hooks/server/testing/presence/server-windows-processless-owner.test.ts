@@ -18,7 +18,7 @@ describe('a Windows pane owner recorded before its hooks proved a process', () =
   let userDataPath: string
 
   beforeEach(async () => {
-    userDataPath = mkdtempSync(join(tmpdir(), 'orca-windows-owner-'))
+    userDataPath = mkdtempSync(join(tmpdir(), 'whale-windows-owner-'))
     server = new AgentHookServer()
     await server.start({ env: 'production', userDataPath })
   })

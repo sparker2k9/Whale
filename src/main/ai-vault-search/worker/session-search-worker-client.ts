@@ -19,7 +19,7 @@ export function sessionSearchWorkerFactory(options: { reader?: boolean } = {}) {
     throw new Error(`Session search worker entry not found: ${path}`)
   }
   return spawnWorkerThread(path, {
-    name: 'orca-session-search',
+    name: 'whale-session-search',
     resourceLimits: {
       maxYoungGenerationSizeMb: 2,
       maxOldGenerationSizeMb: options.reader ? 64 : 192

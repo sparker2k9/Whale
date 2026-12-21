@@ -43,7 +43,7 @@ type Live = Awaited<ReturnType<Awaited<ReturnType<typeof setupHarness>>['openFor
 
 const userMessage = (live: Live, id: string, text: string, turnScope: AgentJournalTurnScope) =>
   live.appendItem(
-    { provider: 'orca', clientMessageId: id },
+    { provider: 'whale', clientMessageId: id },
     { kind: 'message', role: 'user', blocks: [{ type: 'text', text }] },
     { fence: 1, turnScope }
   )
@@ -249,7 +249,7 @@ async function acceptUserSubmission(
     clientMessageId,
     fence: 1,
     state: 'accepted',
-    providerIdentity: { provider: 'orca', clientMessageId },
+    providerIdentity: { provider: 'whale', clientMessageId },
     ...(options?.answeredInTurn ? { answeredInTurn: options.answeredInTurn } : {}),
     ...(options?.notAnswered ? { notAnswered: options.notAnswered } : {})
   })
@@ -320,7 +320,7 @@ it.each<[string, string, boolean?]>([
         outcome: 'success',
         startedAt: NOW + 2000,
         completedAt: NOW + 2500,
-        userItemId: 'orca:msg-2'
+        userItemId: 'whale:msg-2'
       },
       { fence: 1, turnScope: AGENT_JOURNAL_THREAD_SCOPE }
     )
@@ -371,7 +371,7 @@ it.each<[string, string, boolean?]>([
         outcome: 'success',
         startedAt: NOW + 4000,
         completedAt: NOW + 4500,
-        userItemId: 'orca:msg-4'
+        userItemId: 'whale:msg-4'
       },
       { fence: 1, turnScope: AGENT_JOURNAL_THREAD_SCOPE }
     )

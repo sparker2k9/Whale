@@ -20,7 +20,7 @@ import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { agyCredentialPresence } from './agy-credential-presence'
 import { agyDiscoveryHomeArgs } from './agy-discovery-home'
-import { copyAgyLoginIntoOrcaHome } from './agy-login-copy'
+import { copyAgyLoginIntoWhaleHome } from './agy-login-copy'
 import { credential } from './native-account-test-fixtures'
 import { CREDENTIAL_LOCK_STALE_MS } from './native-file-credential-lock'
 import { antigravityCredentialStageDir } from './native-file-credential-stage'
@@ -214,12 +214,12 @@ describe.skipIf(process.platform === 'win32')('POSIX Antigravity token-file cras
     await recoveredBackend.write(chosen, expected)
     expect(readFileSync(readHome.tokenPath, 'utf8')).toBe(chosen)
 
-    // 2) Orca-home Google chat launch login copy heals instead of returning 'pending'.
+    // 2) Whale-home Google chat launch login copy heals instead of returning 'pending'.
     const launchHome = cloneCrashedHome(snapshotDir)
     const chatHome = mkdtempSync(join(tmpdir(), 'agy-chat-home-'))
     dirs.push(chatHome)
     mkdirSync(join(chatHome, 'antigravity-acp'), { recursive: true, mode: 0o700 })
-    expect(await copyAgyLoginIntoOrcaHome(chatHome, launchHome.userHome, true)).toBe(true)
+    expect(await copyAgyLoginIntoWhaleHome(chatHome, launchHome.userHome, true)).toBe(true)
     expect(readFileSync(launchHome.tokenPath, 'utf8')).toBe(expected)
     expect(readFileSync(join(chatHome, 'antigravity-acp', 'antigravity-oauth-token'), 'utf8')).toBe(
       expected
@@ -359,7 +359,7 @@ describe.skipIf(process.platform === 'win32')('POSIX Antigravity token-file cras
     writeFileSync(join(chatHome, 'antigravity-acp', 'antigravity-oauth-token'), chosen, {
       mode: 0o600
     })
-    expect(await copyAgyLoginIntoOrcaHome(chatHome, postCommitHome, true)).toBe(true)
+    expect(await copyAgyLoginIntoWhaleHome(chatHome, postCommitHome, true)).toBe(true)
     expect(existsSync(join(chatHome, 'antigravity-acp', 'antigravity-oauth-token'))).toBe(false)
     expect(existsSync(postCommitToken)).toBe(false)
     expect(await agyCredentialPresence(postCommitHome, { env: { SSH_TTY: '1' } })).toBe('absent')
@@ -416,7 +416,7 @@ describe.skipIf(process.platform === 'win32')('POSIX Antigravity token-file cras
     await readBackend.write(STANDALONE, null)
     expect((await readBackend.read())?.contents).toBe(STANDALONE)
 
-    // 2) copyAgyLoginIntoOrcaHome() clears any stale chat copy and never resurrects `expected`.
+    // 2) copyAgyLoginIntoWhaleHome() clears any stale chat copy and never resurrects `expected`.
     const launchHome = cloneCrashedHome(postCommitSnapshot)
     const chatHome = mkdtempSync(join(tmpdir(), 'agy-post-commit-launch-chat-'))
     dirs.push(chatHome)
@@ -424,7 +424,7 @@ describe.skipIf(process.platform === 'win32')('POSIX Antigravity token-file cras
     writeFileSync(join(chatHome, 'antigravity-acp', 'antigravity-oauth-token'), chosen, {
       mode: 0o600
     })
-    expect(await copyAgyLoginIntoOrcaHome(chatHome, launchHome.userHome, true)).toBe(true)
+    expect(await copyAgyLoginIntoWhaleHome(chatHome, launchHome.userHome, true)).toBe(true)
     expect(existsSync(launchHome.tokenPath)).toBe(false)
     expect(existsSync(join(chatHome, 'antigravity-acp', 'antigravity-oauth-token'))).toBe(false)
     assertArchivedOffPath(launchHome.stageDir)

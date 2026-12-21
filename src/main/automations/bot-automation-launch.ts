@@ -23,7 +23,7 @@ import {
 } from './automation-event-prompt'
 import { captureAutomationRunMessage } from './automation-run-message-capture'
 import type { BotRunFields } from '../bots/bot-run-message-body'
-import type { AgentJournalAutomationRunNotStartedItem } from '../../shared/agent-journal-orca-card-items'
+import type { AgentJournalAutomationRunNotStartedItem } from '../../shared/agent-journal-whale-card-items'
 import { BotSessionRefusedError } from '../bots/bot-session-refused-error'
 import { watchAndDeliverBotRun } from './bot-run-watch-delivery'
 import { sliceAtCodeUnitLimit } from '../../shared/text/surrogate-safe-text-slice'
@@ -47,7 +47,7 @@ export type BotAutomationSessions = {
       actsFor: BotConversationActsFor
     }
   ): Promise<BotRunSend>
-  /** One of the agent's chats by its id from `orca bot chats`; when it is gone, the `homeIfGone` Home
+  /** One of the agent's chats by its id from `whale bot chats`; when it is gone, the `homeIfGone` Home
    *  Chat, else refused. */
   sendToBotChat(
     bot: Bot,

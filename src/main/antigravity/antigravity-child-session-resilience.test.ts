@@ -12,7 +12,7 @@ const tempDirs: string[] = []
 const lockedFiles: string[] = []
 
 function makeTempBrain(): string {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-agy-resilience-'))
+  const dir = mkdtempSync(join(tmpdir(), 'whale-agy-resilience-'))
   tempDirs.push(dir)
   return dir
 }
@@ -232,7 +232,7 @@ describe('antigravity child observer resilience and reattach invariants', () => 
           return { accepted: true as const }
         }
       },
-      sessionId: 'orca-session-attach',
+      sessionId: 'whale-session-attach',
       agent: 'antigravity',
       agentName: 'Antigravity',
       generation: 'gen-1',

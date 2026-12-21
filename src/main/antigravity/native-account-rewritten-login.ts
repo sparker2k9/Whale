@@ -82,7 +82,7 @@ export async function saveAntigravityLogin(
   const subject = current.identity?.subject ?? null
   if (!current.identity && !email && options?.keepUnidentified !== true) {
     throw new Error(
-      "Orca can't tell which Google account agy is signed in to. Run agy once, then save again."
+      "Whale can't tell which Google account agy is signed in to. Run agy once, then save again."
     )
   }
   return deps.withVaultWrite(async () => {

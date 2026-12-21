@@ -15,7 +15,7 @@ describe.runIf(modeBitsEnforced)('checkAgentCliVersion in a denied folder', () =
 
   beforeEach(async () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {})
-    root = await mkdtemp(join(tmpdir(), 'orca-cli-version-'))
+    root = await mkdtemp(join(tmpdir(), 'whale-cli-version-'))
     await mkdir(join(root, 'locked'), 0o000)
     await mkdir(join(root, 'unlistable'), 0o311)
     await writeFile(join(root, 'not-executable'), '#!/bin/sh\necho 1.0.0\n', { mode: 0o644 })
@@ -50,7 +50,7 @@ describe.runIf(process.platform !== 'win32')('readAgentCliVersion for an agent o
 
   beforeEach(async () => {
     warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
-    root = await mkdtemp(join(tmpdir(), 'orca-cli-path-'))
+    root = await mkdtemp(join(tmpdir(), 'whale-cli-path-'))
     await writeFile(join(root, 'fake-agent'), '#!/bin/sh\necho fake-agent 1.2.3\n', { mode: 0o755 })
   })
 

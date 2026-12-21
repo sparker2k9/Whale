@@ -18,7 +18,7 @@ afterEach(async () => {
 
 describe('scanAiVaultSessions — Claude root aliases', () => {
   it('reads a transcript once when profile homes link their projects to the shared folder', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'orca-ai-vault-root-alias-'))
+    const root = await mkdtemp(join(tmpdir(), 'whale-ai-vault-root-alias-'))
     tempRoots.push(root)
     const roots = isolatedScanRoots(root)
     const transcript = join(roots.claudeProjectsDir, '-Users-ada-repo', 'shared.jsonl')
@@ -67,7 +67,7 @@ describe('scanAiVaultSessions — Claude root aliases', () => {
 
 describe('discoverAiVaultSessionSources — Codex root aliases', () => {
   it('walks a rollout once, under the default home, when account homes link to it', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'orca-ai-vault-codex-alias-'))
+    const root = await mkdtemp(join(tmpdir(), 'whale-ai-vault-codex-alias-'))
     tempRoots.push(root)
     const roots = isolatedScanRoots(root)
     const defaultHome = join(root, '.codex')
@@ -80,7 +80,7 @@ describe('discoverAiVaultSessionSources — Codex root aliases', () => {
       'rollout-2026-05-01T10-00-00-0199a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a51.jsonl'
     )
     await writeJsonlFile(rollout, [{ type: 'session_meta', payload: { cwd: '/Users/ada/repo' } }])
-    // A nested Orca can inherit a managed CODEX_HOME, which then comes first.
+    // A nested Whale can inherit a managed CODEX_HOME, which then comes first.
     const accountDirs = ['a', 'b'].map((id) => join(root, 'codex-accounts', id, 'home', 'sessions'))
     for (const dir of accountDirs) {
       await mkdir(dirname(dir), { recursive: true })

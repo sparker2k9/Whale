@@ -26,7 +26,7 @@ function userTurn(content: string, extra: Record<string, unknown> = {}): string 
 }
 
 async function readTitles(lines: string[]) {
-  root = await mkdtemp(join(tmpdir(), 'orca-harness-title-'))
+  root = await mkdtemp(join(tmpdir(), 'whale-harness-title-'))
   const transcriptPath = join(root, `${SESSION_ID}.jsonl`)
   await writeFile(transcriptPath, `${lines.join('\n')}\n`)
   const result = await readAiVaultSessionTitlesFromFiles([

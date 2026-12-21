@@ -7,7 +7,7 @@ import type {
   EnrichedAgentHookEventPayload,
   StatusRowMutationListener
 } from './server-types'
-import { publishedOrcaSessionId } from '../identity/pane-agent-identities'
+import { publishedWhaleSessionId } from '../identity/pane-agent-identities'
 import { cliWriterTopology } from './cli-writer-topology'
 import { AgentHookServerListeners } from './server-listeners'
 
@@ -54,8 +54,8 @@ function semanticRowsEqual(
     (before.structuredHost || undefined) === (after.structuredHost || undefined) &&
     (before.terminalHandle || undefined) === (after.terminalHandle || undefined) &&
     Object.is(
-      publishedOrcaSessionId(before.agentIdentity),
-      publishedOrcaSessionId(after.agentIdentity)
+      publishedWhaleSessionId(before.agentIdentity),
+      publishedWhaleSessionId(after.agentIdentity)
     ) &&
     structuralValuesEqualIgnoringUndefined(before.paneSleep, after.paneSleep) &&
     structuralValuesEqualIgnoringUndefined(before.providerSession, after.providerSession) &&
@@ -81,7 +81,7 @@ export abstract class AgentHookServerRowOwnership extends AgentHookServerListene
     return taken
   }
 
-  /** Orca's own restatement of a row (an inferred settle, a timer or poll republish) carries the
+  /** Whale's own restatement of a row (an inferred settle, a timer or poll republish) carries the
    *  row's evidence; only the agent's own events may name or replace the pane's owner. */
   protected applyRestatedStatus(
     incoming: AgentHookEventPayload
@@ -168,7 +168,7 @@ export abstract class AgentHookServerRowOwnership extends AgentHookServerListene
   }
 
   /** A Codex question, or a wait over one, keeps its row identical across hooks, so their arrival renews its freshness.
-   *  Orca's own restatements, polls and replays are no evidence that the agent still runs. */
+   *  Whale's own restatements, polls and replays are no evidence that the agent still runs. */
   protected commitAppliedStatusRow(
     before: EnrichedAgentHookEventPayload | null | undefined,
     row: EnrichedAgentHookEventPayload,

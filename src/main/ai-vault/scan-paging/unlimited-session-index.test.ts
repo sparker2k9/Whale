@@ -31,7 +31,7 @@ afterEach(async () => {
 
 // More files than one fill batch, so aliases land in different batches and rows reload from the database.
 it('pages an Unlimited list identical to the whole list across batch-split aliases', async () => {
-  root = await mkdtemp(join(tmpdir(), 'orca-unlimited-paged-'))
+  root = await mkdtemp(join(tmpdir(), 'whale-unlimited-paged-'))
   const primaryHome = join(root, 'codex-home')
   const primary = join(primaryHome, 'sessions')
   const managed = join(root, 'managed', 'codex-runtime-home', 'home', 'sessions')
@@ -236,7 +236,7 @@ it('reads copies of a Codex rollout from several homes back in the same chunk', 
 
 // Copies of one rollout parsed in different batches resolve as their single candidate would.
 it('keeps the candidate choice for Codex copies that land in different batches', async () => {
-  root = await mkdtemp(join(tmpdir(), 'orca-unlimited-aliases-'))
+  root = await mkdtemp(join(tmpdir(), 'whale-unlimited-aliases-'))
   const name = 'rollout-2026-05-04T00-00-00-019f0000-4444-7222-8333-000000000001.jsonl'
   const copy = (home: string | null, overrides: Partial<AiVaultSession>): AiVaultSession => {
     const filePath = join(home ?? '/primary', 'sessions', '2026', '05', '04', name)
@@ -267,7 +267,7 @@ it('keeps the candidate choice for Codex copies that land in different batches',
 
 // A concurrent search parse can claim the bare path as OMP while Unlimited waits for the same lane as Pi.
 it('pages the Pi row when concurrent search stores the bare-path OMP row first', async () => {
-  root = await mkdtemp(join(tmpdir(), 'orca-unlimited-pi-omp-race-'))
+  root = await mkdtemp(join(tmpdir(), 'whale-unlimited-pi-omp-race-'))
   const ompRoot = join(root, 'omp')
   const piRoot = join(ompRoot, 'pi')
   const sessionId = 'dddddddd-eeee-4fff-8000-000000000001'

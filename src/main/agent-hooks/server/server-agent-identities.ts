@@ -19,7 +19,7 @@ import {
   isReverseLookupUnavailable,
   type ReverseLookupUnavailable
 } from '../identity/agent-identity-worker-protocol'
-import type { OrcaSessionId } from '../../../shared/agent-session/identity/orca-session-address'
+import type { WhaleSessionId } from '../../../shared/agent-session/identity/whale-session-address'
 
 import type { EnrichedAgentHookEventPayload } from './server-types'
 import type { AgentStatusIpcPayload } from '../../../shared/agent-status/contracts/agent-status-ipc-payload'
@@ -173,7 +173,7 @@ export abstract class AgentHookServerAgentIdentities extends AgentHookServerStat
     const places: { paneKey: string; worktreeId?: string }[] = []
     for (const place of this.agentIdentities.placesOf(id)) {
       // Canonical rows are never hydrated; a legacy row counts only once this runtime observed it,
-      // since a saved status (even Done) cannot prove its process survived Orca being closed.
+      // since a saved status (even Done) cannot prove its process survived Whale being closed.
       // A sleeping row needs no such proof: it claims only a finished agent in a placed pane.
       const subject = place.canonical
         ? this.canonicalSubjectsByPane.get(place.paneKey)?.get(place.key)
@@ -204,11 +204,11 @@ export abstract class AgentHookServerAgentIdentities extends AgentHookServerStat
     return this.agentIdentities.isTerminalIdentity(id)
   }
 
-  /** Orca ids this host linked to a provider's own session id; unavailable when this identity
+  /** Whale ids this host linked to a provider's own session id; unavailable when this identity
    *  file can't answer that by index; undefined when the store cannot answer now. */
   async terminalAgentIdsOfProviderSession(
     providerSessionId: string
-  ): Promise<OrcaSessionId[] | ReverseLookupUnavailable | undefined> {
+  ): Promise<WhaleSessionId[] | ReverseLookupUnavailable | undefined> {
     return this.agentIdentities.idsOfProviderSession(providerSessionId)
   }
 
@@ -310,7 +310,7 @@ export abstract class AgentHookServerAgentIdentities extends AgentHookServerStat
   async resolvePaneAgentId(
     paneKey: string,
     readSleeping: () => SleepingAgentSighting | undefined
-  ): Promise<OrcaSessionId | null> {
+  ): Promise<WhaleSessionId | null> {
     // Before selection, so a first click's lazy store start is not taken for its end.
     const authority = this.agentIdentities.authority()
     const selected = this.paneAgentSighting(paneKey, readSleeping)
@@ -331,7 +331,7 @@ export abstract class AgentHookServerAgentIdentities extends AgentHookServerStat
   private paneAgentSighting(
     paneKey: string,
     readSleeping: () => SleepingAgentSighting | undefined
-  ): { sighting: ProviderSessionSighting; id?: OrcaSessionId } | null {
+  ): { sighting: ProviderSessionSighting; id?: WhaleSessionId } | null {
     const resolved = this.resolvePaneKeyAlias(paneKey)
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: Main admits enriched legacy rows; the shared view declares their base event type.
     const legacy = this.state.lastStatusByPaneKey.get(resolved) as

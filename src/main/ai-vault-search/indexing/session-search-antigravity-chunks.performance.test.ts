@@ -18,7 +18,7 @@ const QUIET_TIME_MS = Date.parse('2026-05-01T10:00:00.000Z')
 const QUIET_CUTOFF_MS = Date.parse('2026-05-02T10:00:00.000Z')
 
 it('avoids full chunk readdir/stat on warm scans and resumes chunked parses incrementally', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-antigravity-chunk-perf-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-antigravity-chunk-perf-'))
   const home = join(root, 'provider-home')
   const hubBrain = join(home, '.gemini', 'antigravity', 'brain')
   const seriesDir = join(

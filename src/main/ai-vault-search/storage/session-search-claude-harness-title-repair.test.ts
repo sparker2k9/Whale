@@ -14,7 +14,7 @@ const V1_4_279_TITLE =
   '<command-name>/goal</command-name> <command-message>goal</command-message> <command-args>ship...'
 
 it('rereads a Claude search row titled with harness markup', async () => {
-  const harness = await openSessionSearchIndexerHarness('orca-claude-harness-title-repair')
+  const harness = await openSessionSearchIndexerHarness('whale-claude-harness-title-repair')
   const databasePath = join(harness.root, 'search.sqlite')
   await mkdir(harness.claudeProjectDir, { recursive: true })
   await writeFile(

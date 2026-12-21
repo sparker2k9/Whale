@@ -42,7 +42,7 @@ async function writeChunkedTranscript(
 }
 
 it('searches Antigravity Hub and IDE transcripts alongside CLI transcripts', async () => {
-  const harness = await openSessionSearchIndexerHarness('orca-antigravity-search')
+  const harness = await openSessionSearchIndexerHarness('whale-antigravity-search')
   const home = join(harness.root, 'provider-home')
   const cli = join(home, '.gemini', 'antigravity-cli', 'brain')
   const hub = join(home, '.gemini', 'antigravity', 'brain')
@@ -97,7 +97,7 @@ it('searches Antigravity Hub and IDE transcripts alongside CLI transcripts', asy
 })
 
 it('discovers, lists, searches, and updates chunk-only Antigravity transcripts without duplicating monolithic ones', async () => {
-  const harness = await openSessionSearchIndexerHarness('orca-antigravity-chunks')
+  const harness = await openSessionSearchIndexerHarness('whale-antigravity-chunks')
   const home = join(harness.root, 'provider-home')
   const cli = join(home, '.gemini', 'antigravity-cli', 'brain')
   const hub = join(home, '.gemini', 'antigravity', 'brain')
@@ -284,7 +284,7 @@ it('orders Antigravity chunk files numerically, with or without zero padding', (
 it.skipIf(process.platform === 'win32')(
   'rejects symlinked chunk series dirs and symlinked chunk files while allowing a symlinked .gemini root',
   async () => {
-    const harness = await openSessionSearchIndexerHarness('orca-antigravity-chunk-symlinks')
+    const harness = await openSessionSearchIndexerHarness('whale-antigravity-chunk-symlinks')
     const outsideDir = join(harness.root, 'outside-secret')
     const home = join(harness.root, 'provider-home')
     const cli = join(home, '.gemini', 'antigravity-cli', 'brain')
@@ -407,7 +407,7 @@ it.skipIf(process.platform === 'win32')(
 )
 
 it('keeps chunked Antigravity search index and session state accurate across tail append, chunk rotation, and sealed-chunk rewrite', async () => {
-  const harness = await openSessionSearchIndexerHarness('orca-antigravity-chunk-resume')
+  const harness = await openSessionSearchIndexerHarness('whale-antigravity-chunk-resume')
   const home = join(harness.root, 'provider-home')
   const hubBrain = join(home, '.gemini', 'antigravity', 'brain')
   const store = new SessionSearchStore(join(harness.root, 'search.sqlite'))

@@ -2,7 +2,7 @@ import type { EnrichedAgentHookEventPayload } from '../server/server-types'
 import { toAgentStatusIpcPayload } from '../server/server-status-identity'
 import type { AgentStatusState } from '../../../shared/agent-status/contracts/agent-status-types'
 import type { AgentAwakeStatus } from '../../power/agent-awake-status-lease'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import {
   ownerWindowShowsAgentPane,
   type OwnerWindowAgentStatusRuntime
@@ -10,7 +10,7 @@ import {
 
 export type AgentStatusWindowPushRuntime = Partial<
   Pick<
-    OrcaRuntimeService,
+    WhaleRuntimeService,
     | 'getLaunchStatementForPaneKey'
     | 'getAgentStatusOrchestrationContextForPaneKey'
     | 'getAgentStatusTerminalHandleForPaneKey'

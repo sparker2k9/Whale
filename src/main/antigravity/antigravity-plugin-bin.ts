@@ -5,12 +5,12 @@ import { randomUUID } from 'node:crypto'
 import * as fs from 'node:fs/promises'
 import { basename, dirname, isAbsolute, join, relative } from 'node:path'
 import { ANTIGRAVITY_ACP_HOME } from '../../shared/agent-session/lifecycle/provider-handles/antigravity-session-origin'
-import { ANTIGRAVITY_AGY_CHAT_HOME_FOLDER } from './antigravity-agy-orca-home'
+import { ANTIGRAVITY_AGY_CHAT_HOME_FOLDER } from './antigravity-agy-whale-home'
 import { ANTIGRAVITY_CHAT_HOME_FOLDER } from './antigravity-chat-home'
 import { linkAntigravityFolder } from './antigravity-chat-user-skills'
 
 export const ANTIGRAVITY_PLUGIN_BIN_DIR = 'plugin_bin'
-const ORCA_FALLBACK_PLUGIN_BIN_DIR = 'agy-plugin-bin'
+const WHALE_FALLBACK_PLUGIN_BIN_DIR = 'agy-plugin-bin'
 const SWAP_BACKUP_PREFIX = `.${ANTIGRAVITY_PLUGIN_BIN_DIR}.`
 const SWAP_BACKUP_SUFFIX = '.old'
 
@@ -29,7 +29,7 @@ function targetIsOutsideSlot(slotReal: string, targetReal: string, plat: NodeJS.
   return rel === '..' || rel.startsWith('../') || rel.startsWith('..\\') || isAbsolute(rel)
 }
 
-/** True when any shared `plugin_bin` folder (host canonical, Orca-owned homes, or Orca fallback)
+/** True when any shared `plugin_bin` folder (host canonical, Whale-owned homes, or Whale fallback)
  *  resolves to or inside `slotPluginBin`. Fails closed on unexpected realpath errors so cleanup
  *  still strips secrets and never deletes an unreadable alias. */
 export async function isCanonicalPluginBinAliasedInSlot(
@@ -48,7 +48,7 @@ export async function isCanonicalPluginBinAliasedInSlot(
   }
   if (resolvedDataDir) {
     candidates.push(
-      join(resolvedDataDir, ORCA_FALLBACK_PLUGIN_BIN_DIR),
+      join(resolvedDataDir, WHALE_FALLBACK_PLUGIN_BIN_DIR),
       join(
         resolvedDataDir,
         ANTIGRAVITY_AGY_CHAT_HOME_FOLDER,
@@ -80,7 +80,7 @@ export async function isCanonicalPluginBinAliasedInSlot(
   }
 }
 
-/** Shares canonical `plugin_bin` (or an Orca-owned fallback outside `agy-sessions` when canonical
+/** Shares canonical `plugin_bin` (or an Whale-owned fallback outside `agy-sessions` when canonical
  *  is absent) without creating a missing canonical home; swaps legacy slot copies atomically. */
 export async function linkAntigravitySlotPluginBin(input: {
   slotDir: string
@@ -92,7 +92,7 @@ export async function linkAntigravitySlotPluginBin(input: {
   const { slotDir, dataDirectory, canonicalAppDataDir, useCanonical, platform } = input
   const target = useCanonical
     ? join(canonicalAppDataDir, ANTIGRAVITY_PLUGIN_BIN_DIR)
-    : join(dataDirectory, ORCA_FALLBACK_PLUGIN_BIN_DIR)
+    : join(dataDirectory, WHALE_FALLBACK_PLUGIN_BIN_DIR)
   if (!(await statSafe(fs.lstat(target)))) {
     // Non-recursive for canonical so a vanished canonical dir is never recreated behind MCP sharing.
     await fs.mkdir(target, { recursive: !useCanonical, mode: 0o700 }).catch((e: unknown) => {

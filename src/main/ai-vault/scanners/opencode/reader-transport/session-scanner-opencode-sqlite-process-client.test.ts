@@ -2,7 +2,7 @@ import { EventEmitter } from 'node:events'
 import { PassThrough } from 'node:stream'
 import type { ChildProcessWithoutNullStreams } from 'node:child_process'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { spawnProcess } from '@orca/process-host'
+import { spawnProcess } from '@whale/process-host'
 import { WSL_CHANNEL_CLOSE_GRACE_MS } from '../../../../wsl/execution/wsl-command-channel'
 import { createOpenCodeSqliteProcessClient } from './session-scanner-opencode-sqlite-process-client'
 import {
@@ -11,7 +11,7 @@ import {
   openCodeWslClient
 } from './session-scanner-opencode-wsl-client'
 
-vi.mock('@orca/process-host', () => ({ spawnProcess: vi.fn() }))
+vi.mock('@whale/process-host', () => ({ spawnProcess: vi.fn() }))
 vi.mock('../../../../wsl/execution/wsl-executable-path', () => ({
   resolveWslExecutablePathAsync: async () => 'wsl.exe'
 }))

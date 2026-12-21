@@ -178,7 +178,7 @@ it('decides a launch is foreign before anything about saved accounts, even with 
   expect(atLaunch).not.toHaveBeenCalled()
 
   // Explicit wrapper scripts are foreign, while stock script shims and native binaries keep host authority.
-  const dir = await mkdtemp(join(tmpdir(), 'orca-agy-wrapper-'))
+  const dir = await mkdtemp(join(tmpdir(), 'whale-agy-wrapper-'))
   try {
     const wrapper = join(dir, 'custom-agy')
     await writeFile(wrapper, '#!/bin/sh\nexec /bin/agy "$@"\n')

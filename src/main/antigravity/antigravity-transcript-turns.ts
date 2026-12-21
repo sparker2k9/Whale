@@ -29,7 +29,7 @@ import * as turnOverlay from './antigravity-transcript-turn-overlay'
 const LINES_PER_YIELD = 256
 const MAX_RAW_TRANSCRIPT_BYTES = 64 * 1024 * 1024
 const MAX_RAW_TRANSCRIPT_LINES = 100_000
-const OVERSIZED_SENTINEL = '__ORCA_OVERSIZED_LINE__'
+const OVERSIZED_SENTINEL = '__WHALE_OVERSIZED_LINE__'
 
 export type ReadAntigravityTranscriptResult =
   | { ok: true; turns: AntigravityTranscriptTurn[] }

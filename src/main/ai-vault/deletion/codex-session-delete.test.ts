@@ -79,7 +79,7 @@ describe('codex delete target and routing', () => {
   })
 
   it('rejects mismatched or flag-like session IDs before invoking the CLI', async () => {
-    tempDir = mkdtempSync(join(tmpdir(), 'orca-codex-del-'))
+    tempDir = mkdtempSync(join(tmpdir(), 'whale-codex-del-'))
     const filePath = join(tempDir, ROLLOUT)
     configureAiVaultSessionSources({ getAdditionalCodexHomePaths: () => [tempDir!] })
 
@@ -105,7 +105,7 @@ describe('codex delete target and routing', () => {
   })
 
   it('returns session-in-use only when a writer lock proves the thread is still open', async () => {
-    tempDir = mkdtempSync(join(tmpdir(), 'orca-codex-lock-del-'))
+    tempDir = mkdtempSync(join(tmpdir(), 'whale-codex-lock-del-'))
     const filePath = join(tempDir, ROLLOUT)
     mkdirSync(join(tempDir, 'sessions', '2026', '11', '18'), { recursive: true })
     writeFileSync(filePath, '{}\n')

@@ -108,7 +108,7 @@ export async function runSessionSearchPass(
     const recentPassCodexRoots = args.full
       ? undefined
       : swept.discoveries.flatMap((discovery) =>
-          discovery.agent === 'codex' && !discovery.orcaJournal ? [discovery.rootDir] : []
+          discovery.agent === 'codex' && !discovery.whaleJournal ? [discovery.rootDir] : []
         )
     let activeCandidateIndex = 0
     const createAdmittedPrefetchWindow = () => {

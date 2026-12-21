@@ -26,7 +26,7 @@ afterEach(() => {
 
 async function setupFileStoreHost(existingDir?: string) {
   vi.resetModules()
-  dir = existingDir ?? mkdtempSync(join(tmpdir(), 'orca-agy-term-file-'))
+  dir = existingDir ?? mkdtempSync(join(tmpdir(), 'whale-agy-term-file-'))
   const homeDir = join(dir, 'home')
   const tokenPath = join(homeDir, '.gemini', 'antigravity-cli', 'antigravity-oauth-token')
   mkdirSync(dirname(tokenPath), { recursive: true })
@@ -111,7 +111,7 @@ async function setupFileStoreHost(existingDir?: string) {
 
 async function setupKeyringHost() {
   vi.resetModules()
-  dir = mkdtempSync(join(tmpdir(), 'orca-agy-term-win-'))
+  dir = mkdtempSync(join(tmpdir(), 'whale-agy-term-win-'))
   const homeDir = join(dir, 'home')
   vi.spyOn(process, 'platform', 'get').mockReturnValue('win32')
   for (const key of ['SSH_TTY', 'SSH_CLIENT', 'SSH_CONNECTION', 'WSL_DISTRO_NAME', 'WSL_INTEROP']) {
@@ -208,7 +208,7 @@ describe('prepareAntigravityAccountForTerminalLaunch', () => {
     h.writeNative(refreshedB)
     const restored = await h.prepareAntigravityAccountForTerminalLaunch({
       launchAgent: 'antigravity',
-      env: { ORCA_PANE_KEY: PANE_KEY }
+      env: { WHALE_PANE_KEY: PANE_KEY }
     })
     expect(restored).toEqual({ key: a, target: a })
     expect(h.antigravityTerminalAccountNotice(restored)).toBeUndefined()
@@ -222,7 +222,7 @@ describe('prepareAntigravityAccountForTerminalLaunch', () => {
     h.writeNative(credC)
     const autoSaved = await h.prepareAntigravityAccountForTerminalLaunch({
       command: 'agy',
-      env: { ORCA_PANE_KEY: PANE_KEY }
+      env: { WHALE_PANE_KEY: PANE_KEY }
     })
     expect(autoSaved).toBeDefined()
     expect(autoSaved && !('foreign' in autoSaved)).toBe(true)
@@ -239,7 +239,7 @@ describe('prepareAntigravityAccountForTerminalLaunch', () => {
     h.writeNative(null)
     const signedOut = await h.prepareAntigravityAccountForTerminalLaunch({
       launchAgent: 'antigravity',
-      env: { ORCA_PANE_KEY: PANE_KEY }
+      env: { WHALE_PANE_KEY: PANE_KEY }
     })
     expect(signedOut).toEqual({
       key: '?',
@@ -258,7 +258,7 @@ describe('prepareAntigravityAccountForTerminalLaunch', () => {
     h.writeNative(unidentified)
     const unknownLogin = await h.prepareAntigravityAccountForTerminalLaunch({
       launchAgent: 'antigravity',
-      env: { ORCA_PANE_KEY: PANE_KEY }
+      env: { WHALE_PANE_KEY: PANE_KEY }
     })
     expect(unknownLogin).toEqual({
       key: '?',
@@ -279,7 +279,7 @@ describe('prepareAntigravityAccountForTerminalLaunch', () => {
     h.writeNative(credB)
     const ambiguous = await h.prepareAntigravityAccountForTerminalLaunch({
       launchAgent: 'antigravity',
-      env: { ORCA_PANE_KEY: PANE_KEY }
+      env: { WHALE_PANE_KEY: PANE_KEY }
     })
     expect(ambiguous).toEqual({
       key: b,
@@ -302,7 +302,7 @@ describe('prepareAntigravityAccountForTerminalLaunch', () => {
     const disposeRecoveryB = h.AGY_HOST_SELECTION.track(b)
     const recovered = await h.prepareAntigravityAccountForTerminalLaunch({
       launchAgent: 'antigravity',
-      env: { ORCA_PANE_KEY: PANE_KEY }
+      env: { WHALE_PANE_KEY: PANE_KEY }
     })
     expect(recovered).toEqual({ key: a, target: a })
     expect(h.antigravityTerminalAccountNotice(recovered)).toBeUndefined()
@@ -316,7 +316,7 @@ describe('prepareAntigravityAccountForTerminalLaunch', () => {
     h.writeVault(missingSelectedVault)
     const missingSelected = await h.prepareAntigravityAccountForTerminalLaunch({
       launchAgent: 'antigravity',
-      env: { ORCA_PANE_KEY: PANE_KEY }
+      env: { WHALE_PANE_KEY: PANE_KEY }
     })
     expect(missingSelected).toEqual({
       key: '?',
@@ -331,7 +331,7 @@ describe('prepareAntigravityAccountForTerminalLaunch', () => {
     // 7. Custom HOME or deleted HOME: treated as foreign, never throws, records foreign pane authority.
     const foreignHome = await h.prepareAntigravityAccountForTerminalLaunch({
       launchAgent: 'antigravity',
-      env: { ORCA_PANE_KEY: PANE_KEY, HOME: join(h.dir, 'other-home') }
+      env: { WHALE_PANE_KEY: PANE_KEY, HOME: join(h.dir, 'other-home') }
     })
     expect(foreignHome).toEqual({ foreign: true })
     expect(h.antigravityTerminalAccountNotice(foreignHome)).toBeUndefined()
@@ -339,7 +339,7 @@ describe('prepareAntigravityAccountForTerminalLaunch', () => {
 
     const deletedHome = await h.prepareAntigravityAccountForTerminalLaunch({
       launchAgent: 'antigravity',
-      env: { ORCA_PANE_KEY: PANE_KEY },
+      env: { WHALE_PANE_KEY: PANE_KEY },
       envToDelete: ['HOME']
     })
     expect(deletedHome).toEqual({ foreign: true })
@@ -364,7 +364,7 @@ describe('prepareAntigravityAccountForTerminalLaunch', () => {
 
     const sshLaunch = await h.prepareAntigravityAccountForTerminalLaunch({
       command: 'agy.EXE',
-      env: { ORCA_PANE_KEY: PANE_KEY, SSH_CONNECTION: '10.0.0.1 22 10.0.0.2 22' }
+      env: { WHALE_PANE_KEY: PANE_KEY, SSH_CONNECTION: '10.0.0.1 22 10.0.0.2 22' }
     })
     expect(sshLaunch).toEqual({ foreign: true })
     expect(h.antigravityTerminalAccountNotice(sshLaunch)).toBeUndefined()
@@ -373,7 +373,7 @@ describe('prepareAntigravityAccountForTerminalLaunch', () => {
 
     const customHomeLaunch = await h.prepareAntigravityAccountForTerminalLaunch({
       command: 'agy.EXE',
-      env: { ORCA_PANE_KEY: PANE_KEY, UserProfile: join(h.dir, 'other-profile') }
+      env: { WHALE_PANE_KEY: PANE_KEY, UserProfile: join(h.dir, 'other-profile') }
     })
     expect(customHomeLaunch).toEqual({ foreign: true })
     expect(h.antigravityTerminalAccountNotice(customHomeLaunch)).toBeUndefined()
@@ -383,7 +383,7 @@ describe('prepareAntigravityAccountForTerminalLaunch', () => {
     // Non-foreign healthy launch still restores A and updates pane authority back to non-foreign.
     const healthyLaunch = await h.prepareAntigravityAccountForTerminalLaunch({
       command: 'agy.EXE',
-      env: { ORCA_PANE_KEY: PANE_KEY }
+      env: { WHALE_PANE_KEY: PANE_KEY }
     })
     expect(healthyLaunch).toEqual({ key: a, target: a })
     expect(h.antigravityTerminalAccountNotice(healthyLaunch)).toBeUndefined()
@@ -396,7 +396,7 @@ describe('prepareAntigravityAccountForTerminalLaunch', () => {
     h.writeNative(null)
     const signedOut = await h.prepareAntigravityAccountForTerminalLaunch({
       command: 'agy.EXE',
-      env: { ORCA_PANE_KEY: PANE_KEY }
+      env: { WHALE_PANE_KEY: PANE_KEY }
     })
     expect(signedOut).toEqual({
       key: '?',
@@ -421,7 +421,7 @@ describe('prepareAntigravityAccountForTerminalLaunch', () => {
     })
     const midFlight = await h.prepareAntigravityAccountForTerminalLaunch({
       command: 'agy.EXE',
-      env: { ORCA_PANE_KEY: PANE_KEY }
+      env: { WHALE_PANE_KEY: PANE_KEY }
     })
     expect(midFlight).toEqual({
       key: '?',
@@ -447,7 +447,7 @@ describe('prepareAntigravityAccountForTerminalLaunch', () => {
     const refreshedB = refreshedWithoutIdToken(3, 'refresh-2')
     h.writeNative(refreshedB)
     const next = await setupFileStoreHost(h.dir)
-    const launch = { launchAgent: 'antigravity', env: { ORCA_PANE_KEY: PANE_KEY } } as const
+    const launch = { launchAgent: 'antigravity', env: { WHALE_PANE_KEY: PANE_KEY } } as const
     const r1 = await next.prepareAntigravityAccountForTerminalLaunch(launch)
     await vi.waitFor(() => expect(h.readVault().driftingAccountIds).toBeUndefined())
     expect(r1).toEqual({ key: a, target: a })

@@ -41,7 +41,7 @@ function makeLinkedWorktree(
 
 describe('applyAgentWorkspaceTrust', () => {
   it('does not leak ambient process.env.CLAUDE_CONFIG_DIR when envIsComplete is set', async () => {
-    const dir = realpathSync.native(mkdtempSync(join(tmpdir(), 'orca-claude-trust-env-')))
+    const dir = realpathSync.native(mkdtempSync(join(tmpdir(), 'whale-claude-trust-env-')))
     tempDirs.push(dir)
     const ambientDir = join(dir, 'ambient')
     const childHome = join(dir, 'child-home')
@@ -72,7 +72,7 @@ describe('applyAgentWorkspaceTrust', () => {
   })
 
   it('trusts the main checkout or bare common dir for valid linked worktrees, rejecting homes and forged pointers', async () => {
-    const dir = realpathSync.native(mkdtempSync(join(tmpdir(), 'orca-claude-trust-wt-')))
+    const dir = realpathSync.native(mkdtempSync(join(tmpdir(), 'whale-claude-trust-wt-')))
     tempDirs.push(dir)
     const childHome = join(dir, 'home')
     const mainRepo = join(dir, 'main-repo')
@@ -107,7 +107,7 @@ describe('applyAgentWorkspaceTrust', () => {
     const forgedWorktreeKey = toClaudeTrustKey(forgedWorktree, keyStyle)
     const forgedWorktreesParentKey = toClaudeTrustKey(forgedWorktreesParent, keyStyle)
 
-    // Pre-seed only the worktree key (as older Orca did); mainRepo must still be added.
+    // Pre-seed only the worktree key (as older Whale did); mainRepo must still be added.
     writeFileSync(
       join(childHome, '.claude.json'),
       JSON.stringify({ projects: { [wtKey]: { hasTrustDialogAccepted: true } } }),
@@ -143,7 +143,7 @@ describe('applyAgentWorkspaceTrust', () => {
   it.skipIf(process.platform === 'win32')(
     'rejects symlinked .git files and symlinked commondir pointers',
     async () => {
-      const dir = realpathSync.native(mkdtempSync(join(tmpdir(), 'orca-claude-trust-sym-')))
+      const dir = realpathSync.native(mkdtempSync(join(tmpdir(), 'whale-claude-trust-sym-')))
       tempDirs.push(dir)
       const childHome = join(dir, 'home')
       const victimRepo = join(dir, 'victim-repo')

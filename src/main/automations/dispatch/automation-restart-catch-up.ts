@@ -6,7 +6,7 @@ import { describeStrandedAutomationRun } from '../observation/run-completion-wat
 import { missedBeyondGrace } from './dispatch-refusal'
 
 /**
- * Per automation, its newest scheduled run when Orca stopped before claiming it. Its occurrence
+ * Per automation, its newest scheduled run when Whale stopped before claiming it. Its occurrence
  * already moved the schedule on, so only this row can still give it its one Grace run. A later
  * manual or event run (Run now while it was stuck) does not hide it.
  */
@@ -120,7 +120,7 @@ export function holdRestartCatchUp(
   }
 }
 
-/** Grace gives a run Orca stopped before launching one more try, like an occurrence missed while off. */
+/** Grace gives a run Whale stopped before launching one more try, like an occurrence missed while off. */
 export async function settleRestartCatchUp(
   catchUp: RestartCatchUp | null,
   pass: {

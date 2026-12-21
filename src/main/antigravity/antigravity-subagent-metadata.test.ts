@@ -19,7 +19,7 @@ afterEach(() => {
 
 describe('Antigravity subagent kill record', () => {
   it('rereads a same-size kill rewrite that kept the mtime of the cached read until the mtime ages', async () => {
-    const brainDir = mkdtempSync(join(tmpdir(), 'orca-agy-subagent-meta-'))
+    const brainDir = mkdtempSync(join(tmpdir(), 'whale-agy-subagent-meta-'))
     tempDirs.push(brainDir)
     const rootId = '1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d'
     const childId = '9a0b1c2d-3e4f-4a5b-8c6d-7e8f9a0b1c2d'

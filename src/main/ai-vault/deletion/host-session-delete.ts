@@ -4,7 +4,7 @@ import { hasAppEnvironment } from '../../../shared/app-lifecycle/app-environment
 import { isWslUncPath } from '../../../shared/file-access/wsl-paths'
 import type { AiVaultPrepareSessionResumeArgs } from '../../../shared/ai-vault/resume/ai-vault-resume-preparation'
 import { prepareAntigravitySlotResumeForTerminal } from '../../antigravity/antigravity-session-slot-lookup'
-import { getProfileUserDataPath } from '../../orca-profiles/profile-storage-paths'
+import { getProfileUserDataPath } from '../../whale-profiles/profile-storage-paths'
 import { getAiVaultWslHomeDirs } from '../discovery/ai-vault-scan-roots'
 import { invalidateAiVaultSessionListCache } from '../listing/cached-session-list'
 import { deleteAiVaultSessionFile, type AiVaultSessionPathRemover } from './session-delete'

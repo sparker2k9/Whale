@@ -17,7 +17,7 @@ afterEach(() => {
 })
 
 async function memberState(member: Record<string, unknown>): Promise<string | undefined> {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-agy-swarm-'))
+  const dir = mkdtempSync(join(tmpdir(), 'whale-agy-swarm-'))
   tempDirs.push(dir)
   const membersPath = join(dir, 'members.json')
   writeFileSync(
@@ -40,7 +40,7 @@ describe('Swarm members.json state', () => {
   })
 
   it('rereads a same-size rewrite that kept the mtime of the cached read until the mtime ages', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-agy-swarm-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-agy-swarm-'))
     tempDirs.push(dir)
     const membersPath = join(dir, 'members.json')
     const roster = (conversationId: string): string =>
@@ -83,7 +83,7 @@ describe('Swarm members.json state', () => {
   })
 
   it('reapplies a same-tick revert after a snapshot was interrupted mid-apply', async () => {
-    const brainDir = mkdtempSync(join(tmpdir(), 'orca-agy-swarm-'))
+    const brainDir = mkdtempSync(join(tmpdir(), 'whale-agy-swarm-'))
     tempDirs.push(brainDir)
     const rootId = '5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e8f'
     const workerId = '6d7e8f9a-0b1c-4d2e-8f3a-4b5c6d7e8f9a'

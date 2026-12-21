@@ -12,7 +12,7 @@ const execFileAsync = promisify(execFile)
 
 it('applies, falls back, respects opt-out, removes cleanly, and surfaces removal write errors', async () => {
   const cmd = tui.getAntigravityTuiStatePosixCommand(
-    '/u/.orca/agent-hooks/antigravity-tui-state.sh'
+    '/u/.whale/agent-hooks/antigravity-tui-state.sh'
   )
   const apply = tui.applyManagedAntigravityTuiState
   const strip = tui.removeManagedAntigravityTuiState
@@ -32,7 +32,7 @@ it('applies, falls back, respects opt-out, removes cleanly, and surfaces removal
   expect(strip(fallback.config)).toEqual({ config: userTitle, changed: true })
   expect(strip(bothUser)).toEqual({ config: bothUser, changed: false })
 
-  const dir = fs.mkdtempSync(join(tmpdir(), 'orca-agy-tui-rm-'))
+  const dir = fs.mkdtempSync(join(tmpdir(), 'whale-agy-tui-rm-'))
   try {
     const settingsPath = join(dir, 'settings.json')
     const markerPath = join(dir, 'installed')
@@ -63,7 +63,7 @@ it('applies, falls back, respects opt-out, removes cleanly, and surfaces removal
 it.skipIf(process.platform === 'win32')(
   'POSIX callback stays silent, ignores 404 for dedupe, filters non-idle ticks, and posts /resume switches',
   async () => {
-    const dir = fs.mkdtempSync(join(tmpdir(), 'orca-agy-tui-script-'))
+    const dir = fs.mkdtempSync(join(tmpdir(), 'whale-agy-tui-script-'))
     const received: URLSearchParams[] = []
     let statusCode = 404
     const server = createServer(async (req, res) => {
@@ -80,16 +80,16 @@ it.skipIf(process.platform === 'win32')(
       const port = typeof addr === 'object' && addr ? addr.port : 0
       const endpoint = join(dir, 'endpoint.sh')
       const script = join(dir, 'antigravity-tui-state.sh')
-      fs.writeFileSync(endpoint, `ORCA_AGENT_HOOK_PORT=${port}\nORCA_AGENT_HOOK_TOKEN=tok\n`)
+      fs.writeFileSync(endpoint, `WHALE_AGENT_HOOK_PORT=${port}\nWHALE_AGENT_HOOK_TOKEN=tok\n`)
       fs.writeFileSync(script, tui.getAntigravityTuiStateScript('posix'))
       fs.chmodSync(script, 0o755)
       const env = {
         ...process.env,
-        ORCA_PANE_KEY: 'tab-1:11111111-1111-4111-8111-111111111111',
-        ORCA_AGENT_HOOK_ENV: 'production',
-        ORCA_AGENT_HOOK_VERSION: '1',
-        ORCA_AGENT_HOOK_ENDPOINT: endpoint,
-        ORCA_HOOK_AGENT_PID: String(process.pid)
+        WHALE_PANE_KEY: 'tab-1:11111111-1111-4111-8111-111111111111',
+        WHALE_AGENT_HOOK_ENV: 'production',
+        WHALE_AGENT_HOOK_VERSION: '1',
+        WHALE_AGENT_HOOK_ENDPOINT: endpoint,
+        WHALE_HOOK_AGENT_PID: String(process.pid)
       }
       const send = async (agent_state: string, conversation_id: string) => {
         const p = execFileAsync('/bin/sh', [script], { env })

@@ -11,7 +11,7 @@ const tempDirs: string[] = []
 const lockedFiles: string[] = []
 
 function makeTempBrain(): string {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-agy-swarm-kill-'))
+  const dir = mkdtempSync(join(tmpdir(), 'whale-agy-swarm-kill-'))
   tempDirs.push(dir)
   return dir
 }

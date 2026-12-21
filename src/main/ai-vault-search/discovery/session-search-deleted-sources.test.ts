@@ -7,7 +7,7 @@ import {
 } from './session-search-deleted-sources'
 import type { SessionSearchDirectoryReader } from './session-search-directory-listings'
 
-const root = join(tmpdir(), 'orca-search-case-fake')
+const root = join(tmpdir(), 'whale-search-case-fake')
 const indexed = join(root, 'session.jsonl')
 
 /** One listed directory holding `names`; exact-spelling lookups go to `entryExists`. */

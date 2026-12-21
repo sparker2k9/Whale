@@ -69,7 +69,7 @@ describe('Claude session title with tool results', () => {
   })
 
   it('reparses cached rows that tool output could have titled once on upgrade', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'orca-claude-tool-title-'))
+    const root = await mkdtemp(join(tmpdir(), 'whale-claude-tool-title-'))
     try {
       const cachePath = join(root, 'parse-cache.sqlite')
       const fallback = await sessionOf([userTurn([{ type: 'text', text: 'fix it' }])])

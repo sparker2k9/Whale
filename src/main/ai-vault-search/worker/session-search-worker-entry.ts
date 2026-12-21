@@ -14,7 +14,7 @@ import { readSessionSearchSnapshotRows } from './session-search-worker-snapshot-
 import { SqliteIdleShrinkTimer } from '../../sqlite/row-cache/sqlite-idle-shrink-timer'
 import { installWorkerSendLedger } from '../../worker-threads/worker-send-ledger'
 
-installWorkerSendLedger('orca-session-search')
+installWorkerSendLedger('whale-session-search')
 
 setActiveSink({
   push: (trace) => parentPort?.postMessage({ id: 0, trace }),

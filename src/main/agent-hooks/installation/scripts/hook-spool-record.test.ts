@@ -2,7 +2,7 @@ import { mkdtemp, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 
 import { buildPosixHookSpoolLines } from './hook-stdin-contract'
 import { getManagedScript as getClaudeManagedScript } from '../../../claude/hooks/hook-script'
@@ -12,7 +12,7 @@ describe('POSIX hook spool record', () => {
   it.skipIf(process.platform === 'win32')(
     'writes one replayable line for line breaks, quotes and non-UTF-8 bytes in values and a multi-line payload',
     async () => {
-      const dir = await mkdtemp(join(tmpdir(), 'orca-spool-record-'))
+      const dir = await mkdtemp(join(tmpdir(), 'whale-spool-record-'))
       try {
         const endpoint = join(dir, 'endpoint.env')
         await writeFile(endpoint, '')
@@ -22,7 +22,7 @@ describe('POSIX hook spool record', () => {
           [
             'payload=$(cat)',
             // Shell-set, so the value can hold a byte that is not UTF-8.
-            `ORCA_TAB_ID=$(printf 't\\377"\\\\\\tx\\r')`,
+            `WHALE_TAB_ID=$(printf 't\\377"\\\\\\tx\\r')`,
             ...buildPosixHookSpoolLines('claude'),
             'spool_hook_event'
           ].join('\n')
@@ -33,9 +33,9 @@ describe('POSIX hook spool record', () => {
           env: {
             PATH: '/usr/bin:/bin',
             LC_ALL: 'en_US.UTF-8',
-            ORCA_PANE_KEY: 'tab1:pa\nne\r',
-            ORCA_WORKTREE_ID: 'w"\\x',
-            ORCA_AGENT_HOOK_ENDPOINT: endpoint
+            WHALE_PANE_KEY: 'tab1:pa\nne\r',
+            WHALE_WORKTREE_ID: 'w"\\x',
+            WHALE_AGENT_HOOK_ENDPOINT: endpoint
           },
           input: '{\n  "hook_event_name": "Stop",\n  "msg": "a\\nb"\n}\n',
           timeoutMs: 5000
@@ -60,7 +60,7 @@ describe('POSIX hook spool record', () => {
   it.skipIf(process.platform === 'win32')(
     'spools Claude tool events up to 4 MiB only when enabled, reserves 1 MiB for Stop, and skips other sources',
     async () => {
-      const dir = await mkdtemp(join(tmpdir(), 'orca-spool-claude-tools-'))
+      const dir = await mkdtemp(join(tmpdir(), 'whale-spool-claude-tools-'))
       try {
         const endpoint = join(dir, 'endpoint.env')
         await writeFile(endpoint, '')
@@ -79,8 +79,8 @@ describe('POSIX hook spool record', () => {
             args: [scriptPath],
             env: {
               PATH: '/usr/bin:/bin',
-              ORCA_PANE_KEY: 'tab1:pane1',
-              ORCA_AGENT_HOOK_ENDPOINT: endpoint
+              WHALE_PANE_KEY: 'tab1:pane1',
+              WHALE_AGENT_HOOK_ENDPOINT: endpoint
             },
             input,
             timeoutMs: 5000
@@ -118,7 +118,7 @@ describe('POSIX hook spool record', () => {
   it.skipIf(process.platform === 'win32')(
     'local Claude hook script skips tool events while WSL Claude hook script spools them',
     async () => {
-      const dir = await mkdtemp(join(tmpdir(), 'orca-spool-local-claude-'))
+      const dir = await mkdtemp(join(tmpdir(), 'whale-spool-local-claude-'))
       try {
         const endpoint = join(dir, 'endpoint.env')
         await writeFile(endpoint, '')
@@ -129,8 +129,8 @@ describe('POSIX hook spool record', () => {
         )
         const env = {
           PATH: '/usr/bin:/bin',
-          ORCA_PANE_KEY: 'tab1:local',
-          ORCA_AGENT_HOOK_ENDPOINT: endpoint
+          WHALE_PANE_KEY: 'tab1:local',
+          WHALE_AGENT_HOOK_ENDPOINT: endpoint
         }
         for (const eventName of [
           'PreToolUse',

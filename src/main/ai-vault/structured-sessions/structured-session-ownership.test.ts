@@ -19,7 +19,7 @@ afterEach(() => setStructuredAgentSessionHost(null))
 
 it.each([
   // The line Session History copies for a real-home Codex session.
-  `cd '/repo' && env -u CODEX_HOME -u ORCA_CODEX_HOME codex 'resume' '${PROVIDER_SESSION}'`,
+  `cd '/repo' && env -u CODEX_HOME -u WHALE_CODEX_HOME codex 'resume' '${PROVIDER_SESSION}'`,
   `sudo -u dev codex resume ${PROVIDER_SESSION}`
 ])('refuses an owned resume behind launcher options: %s', async (command) => {
   installOwnership()

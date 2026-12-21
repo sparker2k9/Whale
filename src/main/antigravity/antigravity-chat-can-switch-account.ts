@@ -1,10 +1,10 @@
 // Whether picking another saved Antigravity account moves a host chat on: a pick swaps agy's one
-// Google login, so only chats running on that login follow it. Reads Orca's saved accounts only,
+// Google login, so only chats running on that login follow it. Reads Whale's saved accounts only,
 // never agy's login, whose read may raise a keychain dialog.
 
 import type { AgentSessionRecord } from '../../shared/agent-session/lifecycle/agent-session-record'
 import { isAntigravityHostAccountHome } from './antigravity-host-acp'
-import { isAntigravityAgyOrcaAccountHome } from './antigravity-agy-orca-home'
+import { isAntigravityAgyWhaleAccountHome } from './antigravity-agy-whale-home'
 import { savedChatAuthOverridesAgyHost, savedChatAuthUsesAgyLogin } from './antigravity-chat-route'
 
 export type AntigravitySavedAccounts = {
@@ -13,9 +13,9 @@ export type AntigravitySavedAccounts = {
 }
 
 export type AntigravityChatSwitchSources = {
-  /** The host's saved chat sign-in method, which an Orca-home chat's next start uses. */
+  /** The host's saved chat sign-in method, which an Whale-home chat's next start uses. */
   savedChatAuth: unknown
-  /** True while an in-app agy sign-in may hold a login Orca hasn't saved yet. */
+  /** True while an in-app agy sign-in may hold a login Whale hasn't saved yet. */
   signInRunning: () => boolean
   savedAccounts: () => Promise<AntigravitySavedAccounts>
 }
@@ -30,7 +30,7 @@ export async function antigravityChatCanSwitchAccount(
   const home = record.accountHome
   const onAgyLogin =
     (isAntigravityHostAccountHome(home) && !savedChatAuthOverridesAgyHost(sources.savedChatAuth)) ||
-    (isAntigravityAgyOrcaAccountHome(home) && savedChatAuthUsesAgyLogin(sources.savedChatAuth))
+    (isAntigravityAgyWhaleAccountHome(home) && savedChatAuthUsesAgyLogin(sources.savedChatAuth))
   if (!onAgyLogin || sources.signInRunning()) {
     return false
   }

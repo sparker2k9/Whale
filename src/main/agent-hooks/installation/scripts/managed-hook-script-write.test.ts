@@ -17,7 +17,7 @@ vi.mock('node:fs/promises', async (importOriginal) => {
 import { refreshManagedScriptIfPresent } from './managed-hook-script-refresh'
 import { writeManagedScript } from './managed-hook-script-write'
 
-const SCRIPT = '#!/bin/sh\necho orca-managed-hook\n'
+const SCRIPT = '#!/bin/sh\necho whale-managed-hook\n'
 
 // POSIX only: Windows has no execute bits and the writers never chmod there.
 describe.skipIf(process.platform === 'win32')('managed hook script write idempotence', () => {
@@ -25,7 +25,7 @@ describe.skipIf(process.platform === 'win32')('managed hook script write idempot
   let scriptPath: string
 
   beforeEach(() => {
-    dir = fs.mkdtempSync(join(tmpdir(), 'orca-managed-hook-write-'))
+    dir = fs.mkdtempSync(join(tmpdir(), 'whale-managed-hook-write-'))
     scriptPath = join(dir, 'claude-hook.sh')
   })
 

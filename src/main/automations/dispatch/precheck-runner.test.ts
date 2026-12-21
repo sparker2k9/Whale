@@ -7,7 +7,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import {
   childProcessHasExited,
   processGroupExists
-} from '@orca/process-host/process-tree-termination'
+} from '@whale/process-host/process-tree-termination'
 import { wrapRemoteCommandForPosixShell } from '../../ssh/remote-exec/ssh-posix-command-wrapper'
 import { getSshConnectionManager } from '../../ssh/targets/ssh-target-registry'
 import { runAutomationPrecheck } from './precheck-runner'
@@ -250,7 +250,7 @@ it.skipIf(process.platform === 'win32')(
   'runs an SSH precheck in its cwd, and no part of it when the cwd is missing',
   async () => {
     const command = 'false || pwd; pwd\npwd'
-    const missing = await sshPrecheckCommand("/nonexistent/orca it's gone", command)
+    const missing = await sshPrecheckCommand("/nonexistent/whale it's gone", command)
     const cwd = realpathSync(tmpdir())
     const present = await sshPrecheckCommand(cwd, command)
 

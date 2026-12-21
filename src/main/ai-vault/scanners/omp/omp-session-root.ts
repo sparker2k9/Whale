@@ -32,7 +32,7 @@ export function resolveOmpSessionsDir(
   const env = options.env ?? process.env
   const home = options.homeDir ?? homedir()
   const platform = options.platform ?? process.platform
-  // Orca's legacy override accepts a sessions root, agent root, or .omp root.
+  // Whale's legacy override accepts a sessions root, agent root, or .omp root.
   const ompCodingAgentDir = readEnvironmentVariable(env, 'OMP_CODING_AGENT_DIR', platform)
   if (ompCodingAgentDir?.trim()) {
     return safeRoot(normalizeAgentSessionsDir(ompCodingAgentDir, '.omp'))
@@ -71,7 +71,7 @@ export function resolveOmpSessionsDir(
   return safeRoot(join(agentDir, 'sessions'))
 }
 
-/** Existing session dirs of named profiles: each OMP run picks its profile from its own env, not Orca's. */
+/** Existing session dirs of named profiles: each OMP run picks its profile from its own env, not Whale's. */
 export function ompProfileSessionsDirs(
   options: {
     env?: NodeJS.ProcessEnv

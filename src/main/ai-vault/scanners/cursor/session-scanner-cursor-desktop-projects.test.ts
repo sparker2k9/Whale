@@ -19,7 +19,7 @@ async function writeWorkspaceRecord(storageDir: string, name: string, folder: st
 }
 
 it('places transcript-only Cursor sessions from an unambiguous Desktop folder on each scan', async () => {
-  const home = await mkdtemp(join(tmpdir(), 'orca-cursor-'))
+  const home = await mkdtemp(join(tmpdir(), 'whale-cursor-'))
   try {
     const folder = join(home, 'work-app')
     const roots = {

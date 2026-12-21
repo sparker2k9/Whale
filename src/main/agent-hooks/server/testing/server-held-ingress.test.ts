@@ -16,7 +16,7 @@ describe('a hook server started with its ingress held', () => {
   let server: AgentHookServer
 
   beforeEach(() => {
-    root = mkdtempSync(join(tmpdir(), 'orca-held-ingress-'))
+    root = mkdtempSync(join(tmpdir(), 'whale-held-ingress-'))
     server = new AgentHookServer()
   })
 
@@ -28,10 +28,10 @@ describe('a hook server started with its ingress held', () => {
   it('gives a live agent nowhere to report until it is opened, then takes the same hook', async () => {
     const taken = vi.fn()
     server.subscribeEnrichedStatus(taken)
-    await server.start({ env: 'production', userDataPath: join(root, 'orca'), holdIngress: true })
+    await server.start({ env: 'production', userDataPath: join(root, 'whale'), holdIngress: true })
 
     // No port and no endpoint file: a running agent's hook has no address to reach.
-    expect(server.buildPtyEnv().ORCA_AGENT_HOOK_PORT).toBeUndefined()
+    expect(server.buildPtyEnv().WHALE_AGENT_HOOK_PORT).toBeUndefined()
     expect(existsSync(server.endpointFilePath ?? '')).toBe(false)
     await expect(postHookEvent(server, WORKING)).rejects.toThrow()
     expect(taken).not.toHaveBeenCalled()
@@ -46,14 +46,14 @@ describe('a hook server started with its ingress held', () => {
   })
 
   it('leaves hooks queued while no server ran unread until it is opened', async () => {
-    const spool = join(root, 'orca', 'agent-hooks', 'spool')
+    const spool = join(root, 'whale', 'agent-hooks', 'spool')
     mkdirSync(spool, { recursive: true })
     const queued = join(spool, 'pane-queued.jsonl')
     // ast-grep-ignore: test-no-wall-clock -- the spool drops records older than a week by the real clock
     const record = `${JSON.stringify({ paneKey: 'tab:queued', source: 'codex', receivedAt: Date.now(), payload: { state: 'done' } })}\n`
     writeFileSync(queued, record)
 
-    await server.start({ env: 'production', userDataPath: join(root, 'orca'), holdIngress: true })
+    await server.start({ env: 'production', userDataPath: join(root, 'whale'), holdIngress: true })
     expect(dirname(server.endpointFilePath ?? '')).toBe(dirname(spool))
     // A held server that is then stopped must leave the queue for the build that serves next, whatever reads its state.
     await server.readRestoredAgentStatus('tab:queued')
@@ -67,7 +67,7 @@ describe('a hook server started with its ingress held', () => {
   })
 
   it('keeps the saved agent status when it is stopped while still held', async () => {
-    const userDataPath = join(root, 'orca')
+    const userDataPath = join(root, 'whale')
     await server.start({ env: 'production', userDataPath })
     expect((await postHookEvent(server, WORKING)).status).toBe(204)
     const saved = server.getStatusSnapshot()
@@ -85,13 +85,13 @@ describe('a hook server started with its ingress held', () => {
 
   it('never binds after a stop that arrived while it was held', async () => {
     const listen = vi.spyOn(Server.prototype, 'listen')
-    await server.start({ env: 'production', userDataPath: join(root, 'orca'), holdIngress: true })
+    await server.start({ env: 'production', userDataPath: join(root, 'whale'), holdIngress: true })
     // Enabling status hooks must not start listener-bound work on a held server either.
     server.setStatusHooksEnabled(true)
     server.stop()
     await server.openHeldIngress()
     expect(listen).not.toHaveBeenCalled()
-    expect(server.buildPtyEnv().ORCA_AGENT_HOOK_PORT).toBeUndefined()
+    expect(server.buildPtyEnv().WHALE_AGENT_HOOK_PORT).toBeUndefined()
     expect(existsSync(server.endpointFilePath ?? '')).toBe(false)
   })
 })

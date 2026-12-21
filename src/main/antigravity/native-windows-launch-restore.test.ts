@@ -24,7 +24,7 @@ afterEach(() => {
 
 async function setupWindowsRestoreHarness() {
   vi.resetModules()
-  dir = mkdtempSync(join(tmpdir(), 'orca-agy-win-restore-'))
+  dir = mkdtempSync(join(tmpdir(), 'whale-agy-win-restore-'))
   const homeDir = join(dir, 'home')
   vi.spyOn(process, 'platform', 'get').mockReturnValue('win32')
   for (const key of ['SSH_TTY', 'SSH_CLIENT', 'SSH_CONNECTION', 'WSL_DISTRO_NAME', 'WSL_INTEROP']) {
@@ -366,7 +366,7 @@ it('fails closed without blind writeGenericCredential when a stale addon lacks c
   expect(readNative()).toBe(a)
 })
 
-it('supports raw staged .node bindings without index.js hasNativeExport (orcad) and fails closed when CAS export is missing', async () => {
+it('supports raw staged .node bindings without index.js hasNativeExport (whaled) and fails closed when CAS export is missing', async () => {
   const {
     homeDir,
     fakeSecurity,
@@ -380,7 +380,7 @@ it('supports raw staged .node bindings without index.js hasNativeExport (orcad) 
   const b = credential('b', 2)
   writeNative(a)
 
-  // Orcad loads windows-security.node directly, which has no index.js hasNativeExport wrapper.
+  // Whaled loads windows-security.node directly, which has no index.js hasNativeExport wrapper.
   const { hasNativeExport: _omitWrapper, ...rawBinding } = fakeSecurity
   setWindowsSecurityForTests(rawBinding)
   const backend = createAntigravityWindowsCredentialBackend(homeDir, () => false)

@@ -5,7 +5,7 @@ import type * as FsPromises from 'node:fs/promises'
 import { mkdir, utimes, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { getProfileUserDataPath } from '../orca-profiles/profile-storage-paths'
+import { getProfileUserDataPath } from '../whale-profiles/profile-storage-paths'
 import { antigravitySessionSlotDir } from './antigravity-session-store'
 import {
   cleanupAntigravityReconcileHarnesses,
@@ -150,7 +150,7 @@ it('a chat closed while its transcript stat hangs ends the flight and writes not
   expect(opened.journal.cursor()).toEqual(cursor)
 })
 
-it('does not stamp duplicate continued-outside dividers across consecutive external turns, but adds one after a new Orca turn', async () => {
+it('does not stamp duplicate continued-outside dividers across consecutive external turns, but adds one after a new Whale turn', async () => {
   const sessionId = 'perf-no-dup-divider'
   const harness = await chatWithExternalTurn(sessionId)
   const opened = await harness.openAtRest()
@@ -195,14 +195,14 @@ it('does not stamp duplicate continued-outside dividers across consecutive exter
   await harness.refreshAtRest(opened)
   expect(await countDividers()).toBe(1)
 
-  // A new Orca-authored turn followed by another external turn emits a fresh divider.
+  // A new Whale-authored turn followed by another external turn emits a fresh divider.
   await opened.journal.close()
   const live = await harness.openForWrite()
   await seedCompletedNativeTurn(live, {
     sessionId,
-    clientMessageId: 'msg-orca-2',
-    prompt: 'Back in Orca',
-    reply: 'Handled in Orca.',
+    clientMessageId: 'msg-whale-2',
+    prompt: 'Back in Whale',
+    reply: 'Handled in Whale.',
     turnIndex: 2
   })
   await live.close()
@@ -221,8 +221,8 @@ it('does not stamp duplicate continued-outside dividers across consecutive exter
         20
       ),
       line(5, 'MODEL', 'PLANNER_RESPONSE', 'Second terminal reply.', 21),
-      line(6, 'USER_EXPLICIT', 'USER_INPUT', '<USER_REQUEST>Back in Orca</USER_REQUEST>', 30),
-      line(7, 'MODEL', 'PLANNER_RESPONSE', 'Handled in Orca.', 31),
+      line(6, 'USER_EXPLICIT', 'USER_INPUT', '<USER_REQUEST>Back in Whale</USER_REQUEST>', 30),
+      line(7, 'MODEL', 'PLANNER_RESPONSE', 'Handled in Whale.', 31),
       line(8, 'USER_EXPLICIT', 'USER_INPUT', '<USER_REQUEST>Third outside turn</USER_REQUEST>', 40),
       line(9, 'MODEL', 'PLANNER_RESPONSE', 'Third terminal reply.', 41)
     ].join('\n')}\n`

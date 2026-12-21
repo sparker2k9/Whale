@@ -18,7 +18,7 @@ import { discoverFiles } from '../../discovery/session-scanner-discovery'
 import type { AiVaultAgentSource } from '../../discovery/session-scanner-agent-sources'
 import type { AiVaultScanOptions, SessionFileDiscovery } from '../../session-scanner-types'
 import { scopeWalksAgentFiles } from '../../scope/session-scope-cwd'
-import type { PreparedOrcaJournalDiscovery } from '../orca-journal/session-scanner-orca-journal-sources'
+import type { PreparedWhaleJournalDiscovery } from '../whale-journal/session-scanner-whale-journal-sources'
 import { discoverAntigravitySessionSlotRoot } from './antigravity-slot-discovery'
 
 export function antigravityBrainRootDirs(
@@ -67,7 +67,7 @@ export function antigravityDiscoveries(
   wslHomeDirs: readonly string[],
   limit: number,
   issues: AiVaultScanIssue[],
-  preparedJournal?: Promise<PreparedOrcaJournalDiscovery | null>
+  preparedJournal?: Promise<PreparedWhaleJournalDiscovery | null>
 ): Promise<SessionFileDiscovery>[] {
   const keepScopeFiles = scopeWalksAgentFiles('antigravity', options.scopePaths)
   const scanBrainRoot = (rootDir: string): Promise<SessionFileDiscovery> => {

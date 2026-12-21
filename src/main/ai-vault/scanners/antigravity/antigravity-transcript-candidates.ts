@@ -4,7 +4,7 @@ import { mapWithConcurrency } from '../../../../shared/concurrency/map-with-conc
 import { wslGatedLstat } from '../../../native-chat/transcript-filesystem/wsl-transcript-fs-access'
 import { WslTranscriptFsError } from '../../../native-chat/transcript-filesystem/wsl-transcript-fs-error'
 import type { AiVaultScanIssue } from '../../../../shared/ai-vault/contracts/ai-vault-types'
-import { isOrcaJournalSessionPath } from '../../../../shared/ai-vault/session-display/orca-journal-session-path'
+import { isWhaleJournalSessionPath } from '../../../../shared/ai-vault/session-display/whale-journal-session-path'
 import type { SessionDiscoveryStatCache } from '../../discovery/session-discovery-stat-cache'
 import { recordSessionScanIssue, scanIssueTextFromError } from '../../parsing/session-scan-issues'
 import type {
@@ -33,7 +33,7 @@ function transcriptDirectory(file: FileWithMtime): string {
 }
 
 function isExternalAntigravityCandidate(candidate: SessionFileChoice): boolean {
-  return candidate.agent === 'antigravity' && !isOrcaJournalSessionPath(candidate.file.path)
+  return candidate.agent === 'antigravity' && !isWhaleJournalSessionPath(candidate.file.path)
 }
 
 /** Keep the file's own stat intact; alias recency only drives discovery/cutoff. */

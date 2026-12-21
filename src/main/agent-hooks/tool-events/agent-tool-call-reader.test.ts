@@ -20,7 +20,7 @@ function hookResponse(toolHooksWanted: '0' | '1') {
     ok: true,
     status: 204,
     headers: {
-      get: (name: string) => (name.toLowerCase() === 'x-orca-tool-hooks' ? toolHooksWanted : null)
+      get: (name: string) => (name.toLowerCase() === 'x-whale-tool-hooks' ? toolHooksWanted : null)
     }
   }
 }

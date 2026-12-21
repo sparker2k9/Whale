@@ -87,7 +87,7 @@ describe('parseJcodeSessionContent', () => {
   })
 
   it('drops only jcode parse-cache rows so reminder-counted sessions reparse', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'orca-jcode-reminder-repair-'))
+    const root = await mkdtemp(join(tmpdir(), 'whale-jcode-reminder-repair-'))
     try {
       const cachePath = join(root, 'parse-cache.sqlite')
       const session = parseMessages([{ role: 'user', content: textContent('Fix it') }])

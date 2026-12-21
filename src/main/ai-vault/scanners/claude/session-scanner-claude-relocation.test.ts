@@ -9,7 +9,7 @@ import {
 } from '../../scanner-fixtures/session-scanner-test-fixtures'
 
 it('resumes a moved Claude transcript in its new project, even if a later shell directory has the same encoding', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-claude-relocation-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-claude-relocation-'))
   try {
     const roots = isolatedScanRoots(root)
     const user = {

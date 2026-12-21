@@ -21,9 +21,9 @@ function step(record: Record<string, unknown>): string {
 }
 
 describe('Antigravity session scanner parser', () => {
-  it('strips leading Orca context blocks from user titles and previews', async () => {
+  it('strips leading Whale context blocks from user titles and previews', async () => {
     const rawOpening =
-      '<orca_context>mentioned /repo/auth.ts</orca_context>\n\nInvestigate login timeout'
+      '<whale_context>mentioned /repo/auth.ts</whale_context>\n\nInvestigate login timeout'
     const lines = [
       step({
         source: 'USER_EXPLICIT',
@@ -50,12 +50,12 @@ describe('Antigravity session scanner parser', () => {
     })
   })
 
-  it('skips pure Orca context user turns so the next real prompt seeds title and count', async () => {
+  it('skips pure Whale context user turns so the next real prompt seeds title and count', async () => {
     const lines = [
       step({
         source: 'USER_EXPLICIT',
         type: 'USER_INPUT',
-        content: '<USER_REQUEST>[Orca: workspace context updated for this session]</USER_REQUEST>',
+        content: '<USER_REQUEST>[Whale: workspace context updated for this session]</USER_REQUEST>',
         created_at: '2026-12-01T10:00:00.000Z'
       }),
       step({
@@ -104,8 +104,8 @@ describe('Antigravity session scanner parser', () => {
     expect(session?.messageCount).toBe(1)
   })
 
-  it('reparses Antigravity rows cached before Orca context stripping once on upgrade', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'orca-antigravity-context-'))
+  it('reparses Antigravity rows cached before Whale context stripping once on upgrade', async () => {
+    const root = await mkdtemp(join(tmpdir(), 'whale-antigravity-context-'))
     try {
       const cachePath = join(root, 'parse-cache.sqlite')
       const session = await parseAntigravitySessionContent(
@@ -121,7 +121,7 @@ describe('Antigravity session scanner parser', () => {
       if (!session) {
         throw new Error('expected a parsed session')
       }
-      const stale = { ...session, title: '<orca_context>mentioned /repo/auth.ts</orca_context>' }
+      const stale = { ...session, title: '<whale_context>mentioned /repo/auth.ts</whale_context>' }
       const row = (cached: AiVaultSession): PersistedSessionParseCacheEntry => ({
         mtimeMs: 1,
         sizeBytes: 1,
@@ -138,7 +138,7 @@ describe('Antigravity session scanner parser', () => {
       )
       cache.close()
       const raw = new Database(cachePath)
-      raw.prepare("DELETE FROM meta WHERE key = 'antigravity_orca_context_rows_version'").run()
+      raw.prepare("DELETE FROM meta WHERE key = 'antigravity_whale_context_rows_version'").run()
       raw.close()
 
       const repaired = new SessionParseCacheDatabase(cachePath)

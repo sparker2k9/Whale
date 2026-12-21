@@ -1,5 +1,5 @@
 import { yieldToEventLoop } from '../../../shared/concurrency/event-loop-yield'
-import { isOrcaJournalSessionPath } from '../../../shared/ai-vault/session-display/orca-journal-session-path'
+import { isWhaleJournalSessionPath } from '../../../shared/ai-vault/session-display/whale-journal-session-path'
 import type { createAiVaultScopeCwdMatcher } from '../../../shared/ai-vault/scanning/ai-vault-scope-cwd-match'
 import {
   lookupSessionScopeCwds,
@@ -49,7 +49,7 @@ export async function mayBeInScope(
     resolveSessionScopeCwd(file.path, (stamp) => stampMatchesFile(stamp, file, platform))
   let known = resolve()
   const source = AI_VAULT_SCOPE_CWD_SOURCES[candidate.agent]
-  if (known === 'read' && source.kind === 'read' && !isOrcaJournalSessionPath(file.path)) {
+  if (known === 'read' && source.kind === 'read' && !isWhaleJournalSessionPath(file.path)) {
     const read = await source.readCwd(candidate, signal)
     throwIfAiVaultScanCancelled(signal)
     if (read !== null) {

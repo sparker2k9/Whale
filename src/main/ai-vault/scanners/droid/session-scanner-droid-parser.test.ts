@@ -79,7 +79,7 @@ describe('session-scanner-droid-parser', () => {
   })
 
   it('reparses cached Droid rows once so counted user_only/llm_only messages drop', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'orca-droid-visibility-'))
+    const root = await mkdtemp(join(tmpdir(), 'whale-droid-visibility-'))
     try {
       const cachePath = join(root, 'parse-cache.sqlite')
       const state = createDroidSessionResumeState({

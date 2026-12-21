@@ -129,7 +129,7 @@ async function scanAiVaultSessionStores(
               ? new UnlimitedSessionIndex(
                   async (batch) =>
                     parseUnlimited(await sessionCandidatesFromDiscoveries(batch, options)),
-                  Boolean(options.orcaJournalDbPath)
+                  Boolean(options.whaleJournalDbPath)
                 )
               : undefined
           // The index stops pinning invalidations on any failure; a returned list disposes it after paging.

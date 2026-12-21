@@ -14,7 +14,7 @@ import { STRUCTURED_AGENT_SESSION_START_WAIT_MS } from '../native-chat/agent-ses
 import { TERMINAL_AGENT_START_LIMIT_MS } from './dispatch/automation-launch-steps'
 import { resolveWorktreeAddTimeoutMs } from '../git/worktrees/worktree-operation-options'
 import type { AutomationRun } from '../../shared/automations/history/automation-run'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import type { BotGroupRuntime } from '../bots/bot-group-runtime'
 import type { BotGroupMessage } from '../../shared/bots/bot-group'
 import {
@@ -113,7 +113,7 @@ async function reusedChatService() {
       })
     }),
     ensureStructuredAgentSessionHost: async () => {}
-  } as unknown as OrcaRuntimeService
+  } as unknown as WhaleRuntimeService
   const service = new AutomationService(store, {
     terminalLauncher: {
       launch: async () => ({ workspaceId: 'r1::wt1', terminalSessionId: 'unused' }),
@@ -224,7 +224,7 @@ function groupRoom(): BotGroupRuntime {
 
 describe('a launch counts as taken once its agent has the prompt', () => {
   beforeEach(() => {
-    testState.dir = mkdtempSync(join(tmpdir(), 'orca-automations-acceptance-test-'))
+    testState.dir = mkdtempSync(join(tmpdir(), 'whale-automations-acceptance-test-'))
     vi.useFakeTimers({
       toFake: ['Date', 'setTimeout', 'clearTimeout', 'setInterval', 'performance']
     })
@@ -399,7 +399,7 @@ describe('a launch counts as taken once its agent has the prompt', () => {
       openedAgentSessionRecordStore: () => null,
       setAutomationService: () => {},
       notifyAutomationsChanged: () => {}
-    } as unknown as OrcaRuntimeService
+    } as unknown as WhaleRuntimeService
     const service = createRuntimeAutomationService({
       store,
       runtime,

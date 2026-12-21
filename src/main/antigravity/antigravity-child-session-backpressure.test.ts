@@ -19,7 +19,7 @@ import * as swarmMembers from './antigravity-swarm-members'
 
 const tempDirs: string[] = []
 
-function makeTempBrain(prefix = 'orca-agy-bp-'): string {
+function makeTempBrain(prefix = 'whale-agy-bp-'): string {
   const dir = mkdtempSync(join(tmpdir(), prefix))
   tempDirs.push(dir)
   return dir
@@ -86,7 +86,7 @@ describe('antigravity child observer backpressure, roster, label, and timer inva
           return { accepted: true as const }
         }
       },
-      sessionId: 'orca-session-bp',
+      sessionId: 'whale-session-bp',
       agent: 'antigravity',
       agentName: 'Antigravity',
       generation: 'gen-1',
@@ -161,7 +161,7 @@ describe('antigravity child observer backpressure, roster, label, and timer inva
   it('pauses child transcript observer via sink readingControl high-watermark and resumes on drain', async () => {
     vi.useFakeTimers()
     const brainDir = makeTempBrain()
-    const stateDirectory = makeTempBrain('orca-agy-db-')
+    const stateDirectory = makeTempBrain('whale-agy-db-')
     const rootId = '11111111-bbbb-4ccc-8ddd-000000000011'
     const workerA = '22222222-bbbb-4ccc-8ddd-000000000011'
     const workerB = '33333333-bbbb-4ccc-8ddd-000000000011'
@@ -196,7 +196,7 @@ describe('antigravity child observer backpressure, roster, label, and timer inva
     const journal = await AgentSessionJournal.open({
       database,
       identity: {
-        sessionId: 'orca-session-sink-bp',
+        sessionId: 'whale-session-sink-bp',
         workspaceId: 'ws-1',
         hostId: 'local',
         agent: 'antigravity',
@@ -204,14 +204,14 @@ describe('antigravity child observer backpressure, roster, label, and timer inva
       }
     })
     const deferredSink = createDeferredStructuredAgentSessionEventSink({
-      sessionId: 'orca-session-sink-bp',
+      sessionId: 'whale-session-sink-bp',
       logger: { warn: () => {}, error: () => {} },
       watermarks: { pauseQueuedOperations: 2, lowQueuedOperations: 1 }
     })
     const timelineSink = providerTimelineSink(deferredSink.sink)!
     const lane = new AcpStructuredLane({
       sink: timelineSink,
-      sessionId: 'orca-session-sink-bp',
+      sessionId: 'whale-session-sink-bp',
       agent: 'antigravity',
       agentName: 'Antigravity',
       generation: 'gen-1',

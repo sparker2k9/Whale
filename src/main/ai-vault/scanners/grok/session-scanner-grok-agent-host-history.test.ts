@@ -21,7 +21,7 @@ vi.mock('node:os', async (importOriginal) => {
   return { ...actual, homedir: () => home.dir }
 })
 
-home.dir = await realpath(await mkdtemp(join(tmpdir(), 'orca-grok-agent-host-history-')))
+home.dir = await realpath(await mkdtemp(join(tmpdir(), 'whale-grok-agent-host-history-')))
 vi.stubEnv('GROK_HOME', '')
 const { scanAiVaultSessions } = await import('../../session-scanner')
 const { isolatedScanRoots, writeJsonlFile } =

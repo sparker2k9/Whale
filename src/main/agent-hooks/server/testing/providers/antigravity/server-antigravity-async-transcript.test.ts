@@ -90,7 +90,7 @@ let workerTranscript: string
 let server: AgentHookServer
 
 beforeEach(async () => {
-  root = mkdtempSync(join(tmpdir(), 'orca-agy-async-'))
+  root = mkdtempSync(join(tmpdir(), 'whale-agy-async-'))
   const rootTranscriptDir = join(root, 'transcripts')
   transcriptsDir = rootTranscriptDir
   rootTranscript = join(transcriptsDir, 'transcript_full.jsonl')
@@ -120,7 +120,7 @@ beforeEach(async () => {
   probe.holdNextAsyncOpen = false
   probe.heldOpens = []
   server = new AgentHookServer()
-  await server.start({ env: 'production', userDataPath: join(root, 'orca') })
+  await server.start({ env: 'production', userDataPath: join(root, 'whale') })
 })
 
 afterEach(() => {
@@ -303,7 +303,7 @@ it('handles Antigravity hooks in RelayAgentHookServer without sync fs calls on t
         headers: {
           'Content-Type': 'application/json',
           Connection: 'close',
-          'X-Orca-Agent-Hook-Token': coords.token
+          'X-Whale-Agent-Hook-Token': coords.token
         },
         body: JSON.stringify(buildBody(payload, { hookEventName, env: 'remote' }))
       })
@@ -361,7 +361,7 @@ it('preserves Antigravity Stop reply preview on RelayAgentHookServer even when a
         headers: {
           'Content-Type': 'application/json',
           Connection: 'close',
-          'X-Orca-Agent-Hook-Token': coords.token
+          'X-Whale-Agent-Hook-Token': coords.token
         },
         body: JSON.stringify(buildBody(payload, { hookEventName, env: 'remote' }))
       })
@@ -450,7 +450,7 @@ it('attaches late-flushed Antigravity Stop reply on RelayAgentHookServer even af
         headers: {
           'Content-Type': 'application/json',
           Connection: 'close',
-          'X-Orca-Agent-Hook-Token': coords.token
+          'X-Whale-Agent-Hook-Token': coords.token
         },
         body: JSON.stringify(buildBody(payload, { hookEventName, env: 'remote', agentProcess }))
       })
@@ -547,7 +547,7 @@ it('drains queued per-pane Antigravity hooks without N*timeout growth when the f
 })
 
 it('replays spooled Antigravity hooks on AgentHookServer without sync fs calls on transcript_full.jsonl', async () => {
-  const endpointFile = server.buildPtyEnv().ORCA_AGENT_HOOK_ENDPOINT
+  const endpointFile = server.buildPtyEnv().WHALE_AGENT_HOOK_ENDPOINT
   expect(endpointFile).toBeTruthy()
   const endpointDir = dirname(endpointFile!)
   server.stop()
@@ -590,7 +590,7 @@ it('replays spooled Antigravity hooks on AgentHookServer without sync fs calls o
   )
 
   probe.syncCalls.length = 0
-  await server.start({ env: 'production', userDataPath: join(root, 'orca') })
+  await server.start({ env: 'production', userDataPath: join(root, 'whale') })
 
   await vi.waitFor(() => {
     const row = server.getStatusSnapshot().find((entry) => entry.paneKey === PANE)
@@ -647,7 +647,7 @@ it('relay still ignores /btw Stop after root omits transcript path without sync 
     const post = async (hookEventName: string, payload: Record<string, unknown>) => {
       const response = await fetch(`http://127.0.0.1:${port}/hook/antigravity`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-Orca-Agent-Hook-Token': token },
+        headers: { 'Content-Type': 'application/json', 'X-Whale-Agent-Hook-Token': token },
         body: JSON.stringify(buildBody(payload, { hookEventName, env: 'remote', agentProcess }))
       })
       expect(response.status).toBe(204)

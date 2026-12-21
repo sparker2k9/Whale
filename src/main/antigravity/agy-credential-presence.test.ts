@@ -19,7 +19,7 @@ const dirs: string[] = []
 async function makeRoot(prefix: string) {
   const root = await mkdtemp(join(tmpdir(), prefix))
   dirs.push(root)
-  const [dataDir, userHome] = [join(root, 'orca-data'), join(root, 'home')]
+  const [dataDir, userHome] = [join(root, 'whale-data'), join(root, 'home')]
   const geminiDir = join(userHome, '.gemini')
   return {
     dataDir,
@@ -41,7 +41,7 @@ describe('antigravity keyring fallback window', () => {
     async () => {
       using _clock = vi.spyOn(Date, 'now').mockReturnValue(NOW)
       using _platform = vi.spyOn(process, 'platform', 'get').mockReturnValue('darwin')
-      const { dataDir, userHome, geminiDir, canonical } = await makeRoot('orca-agy-keyring-')
+      const { dataDir, userHome, geminiDir, canonical } = await makeRoot('whale-agy-keyring-')
       const old = new Date('2026-01-15T10:00:00Z')
       using presenceDetail = vi
         .spyOn(macOSCredentials, 'readAntigravityMacOSCredentialPresenceDetail')
@@ -52,7 +52,7 @@ describe('antigravity keyring fallback window', () => {
           sessionId,
           geminiDir,
           canonicalAppDataDir: canonical,
-          isOrcaOwnedHome: false,
+          isWhaleOwnedHome: false,
           userHome,
           isGoogleLogin: true,
           env: {},
@@ -118,7 +118,7 @@ describe('antigravity keyring fallback window', () => {
         sessionId: 'chat',
         geminiDir,
         canonicalAppDataDir: canonical,
-        isOrcaOwnedHome: false,
+        isWhaleOwnedHome: false,
         userHome,
         isGoogleLogin: true,
         env: { AGY_UNIFIED_LOGIN: '0' },
@@ -174,7 +174,7 @@ describe('antigravity keyring fallback window', () => {
     async () => {
       vi.useFakeTimers({ toFake: ['Date'] })
       vi.setSystemTime(NOW)
-      const { userHome, canonical } = await makeRoot('orca-agy-presence-')
+      const { userHome, canonical } = await makeRoot('whale-agy-presence-')
       await mkdir(join(canonical, 'cache'), { recursive: true })
       await writeFile(join(canonical, 'antigravity-oauth-token'), credential('file-login'), {
         mode: 0o600

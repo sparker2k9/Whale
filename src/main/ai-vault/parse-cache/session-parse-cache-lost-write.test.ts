@@ -26,7 +26,7 @@ afterEach(async () => {
 
 // No tier may claim a row the database lacks: a later reload would miss it or return an older version.
 it('drops a row from memory when its cache write fails', async () => {
-  root = await mkdtemp(join(tmpdir(), 'orca-parse-cache-lost-write-'))
+  root = await mkdtemp(join(tmpdir(), 'whale-parse-cache-lost-write-'))
   initSessionParseCachePersistence({
     filePath: join(root, 'cache', 'cache.json'),
     appVersion: 'test'

@@ -51,7 +51,7 @@ it('pairs an intent with one started fallback when matching times exceed the Dat
 
 describe('parseMuseSessionFile', () => {
   it('streams BOM/CRLF/UTF-8 records, enforces the record byte budget, and parses trailing lines without newline', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'orca-muse-stream-'))
+    const root = await mkdtemp(join(tmpdir(), 'whale-muse-stream-'))
     tempRoots.push(root)
     const sessionFile = join(root, '2026', '05', '01', 'muse-stream-1', 'session.jsonl')
     await mkdir(join(root, '2026', '05', '01', 'muse-stream-1'), { recursive: true })

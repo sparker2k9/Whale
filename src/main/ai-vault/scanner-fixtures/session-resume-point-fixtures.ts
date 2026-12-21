@@ -67,7 +67,7 @@ export type ResumeHarness = {
 export async function createResumeHarness(
   meta: Record<string, unknown> = {}
 ): Promise<ResumeHarness> {
-  const root = await mkdtemp(join(tmpdir(), 'orca-resume-point-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-resume-point-'))
   const roots = isolatedScanRoots(root)
   const transcript = join(
     roots.codexSessionsDir,

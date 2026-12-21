@@ -87,7 +87,7 @@ function writeSummariesDb(dbPath: string, rows: SummaryRow[], options?: { wal?: 
 
 describe('Antigravity conversation_summaries.db workspace resolution', () => {
   it('resolves Desktop Windows/POSIX/UNC URIs and inherited subagent cwd without history.jsonl or cache JSON', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'orca-antigravity-summaries-'))
+    const root = await mkdtemp(join(tmpdir(), 'whale-antigravity-summaries-'))
     tempRoots.push(root)
     const agHome = join(root, '.gemini', 'antigravity')
     const brainDir = join(agHome, 'brain')
@@ -144,7 +144,7 @@ describe('Antigravity conversation_summaries.db workspace resolution', () => {
   })
 
   it('keeps the folder a session ran in when a scratch or home folder is recorded beside it', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'orca-antigravity-summaries-multi-'))
+    const root = await mkdtemp(join(tmpdir(), 'whale-antigravity-summaries-multi-'))
     tempRoots.push(root)
     const project = join(homedir(), 'antigravity-project')
     const second = join(homedir(), 'antigravity-second')
@@ -212,7 +212,7 @@ describe('Antigravity conversation_summaries.db workspace resolution', () => {
   })
 
   it('prefers history.jsonl, skips DB when resolved, and preserves sessions on fallback failures', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'orca-antigravity-summaries-precedence-'))
+    const root = await mkdtemp(join(tmpdir(), 'whale-antigravity-summaries-precedence-'))
     tempRoots.push(root)
     const agHome = join(root, '.gemini', 'antigravity-cli')
     const brainDir = join(agHome, 'brain')
@@ -295,7 +295,7 @@ describe('Antigravity conversation_summaries.db workspace resolution', () => {
   })
 
   it('renames a scanned row from conversation_summaries.title even when the transcript parse is reused', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'orca-antigravity-summaries-rename-'))
+    const root = await mkdtemp(join(tmpdir(), 'whale-antigravity-summaries-rename-'))
     tempRoots.push(root)
     const agHome = join(root, '.gemini', 'antigravity-cli')
     const brainDir = join(agHome, 'brain')
@@ -343,7 +343,7 @@ describe('Antigravity conversation_summaries.db workspace resolution', () => {
   })
 
   it('resolves distant parents past 10k rows, bounds oversized URIs, and handles cycles/missing/corrupt DBs', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'orca-antigravity-summaries-edge-'))
+    const root = await mkdtemp(join(tmpdir(), 'whale-antigravity-summaries-edge-'))
     tempRoots.push(root)
 
     expect(

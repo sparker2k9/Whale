@@ -9,7 +9,7 @@ import { listDevinSqliteSessions } from './session-scanner-devin-sqlite'
 import { openDevinSessionsFixture } from './session-scanner-devin-sqlite.test-fixture'
 
 it('fingerprints session activity from a covering index without reading message bodies', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'orca-devin-activity-plan-'))
+  const root = mkdtempSync(join(tmpdir(), 'whale-devin-activity-plan-'))
   const dbPath = join(root, 'sessions.db')
   const writer = openDevinSessionsFixture(dbPath)
   const prepare = vi.spyOn(SyncDatabase.prototype, 'prepare')

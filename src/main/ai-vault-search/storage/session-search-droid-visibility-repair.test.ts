@@ -5,7 +5,7 @@ import { expect, it } from 'vitest'
 import { openSessionSearchDatabase } from './session-search-schema'
 
 it('rereads Droid search rows indexed with user_only/llm_only messages once', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-droid-search-repair-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-droid-search-repair-'))
   const path = join(root, 'search.sqlite')
   let db = openSessionSearchDatabase(path)
   try {

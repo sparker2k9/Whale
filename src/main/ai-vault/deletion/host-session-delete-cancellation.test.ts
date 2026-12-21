@@ -10,7 +10,7 @@ import {
 import { deleteHostAiVaultSessionsPermanently } from './host-session-delete'
 
 it('invalidates an already deleted transcript when the next safety check aborts', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'orca-transcript-cancel-'))
+  const root = mkdtempSync(join(tmpdir(), 'whale-transcript-cancel-'))
   vi.stubEnv('CLAUDE_CONFIG_DIR', root)
   const project = join(root, 'projects', 'example')
   mkdirSync(project, { recursive: true })

@@ -3,7 +3,7 @@ import { existsSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { createServer, type Server } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { writeEndpointFile } from '../../../../shared/agent-hook-listener/transport/endpoint-publication'
 import { removeTree } from '../../../../shared/file-write/windows-transient-lock-removal'
 import { buildCommandCodeManagedScript } from '../../../command-code/command-code-managed-script'
@@ -19,7 +19,7 @@ describe.skipIf(process.platform !== 'win32')('Windows batch hook delivery', () 
   let tokens: (string | string[] | undefined)[]
 
   beforeEach(async () => {
-    root = mkdtempSync(join(tmpdir(), 'orca-hook-batch-test-'))
+    root = mkdtempSync(join(tmpdir(), 'whale-hook-batch-test-'))
     vi.stubEnv('USERPROFILE', root)
     vi.stubEnv('HOME', root)
     vi.stubEnv('CODEX_HOME', join(root, 'codex'))
@@ -32,7 +32,7 @@ describe.skipIf(process.platform !== 'win32')('Windows batch hook delivery', () 
       request.on('data', (chunk: Buffer) => chunks.push(chunk))
       request.on('end', () => {
         requests.push(new URLSearchParams(Buffer.concat(chunks).toString()))
-        tokens.push(request.headers['x-orca-agent-hook-token'])
+        tokens.push(request.headers['x-whale-agent-hook-token'])
         response.writeHead(204).end()
       })
     })
@@ -54,7 +54,7 @@ describe.skipIf(process.platform !== 'win32')('Windows batch hook delivery', () 
     const systemRoot = process.env.SystemRoot ?? 'C:\\Windows'
     const result = await runProcess({
       program: join(systemRoot, 'System32', 'cmd.exe'),
-      args: ['/d', '/v:off', '/c', '@"%ORCA_TEST_HOOK%"'],
+      args: ['/d', '/v:off', '/c', '@"%WHALE_TEST_HOOK%"'],
       windowsVerbatimArguments: true,
       cwd: root,
       env: {
@@ -65,10 +65,10 @@ describe.skipIf(process.platform !== 'win32')('Windows batch hook delivery', () 
         CLAUDE_CONFIG_DIR: join(root, 'claude'),
         TEMP: root,
         TMP: root,
-        ORCA_TEST_HOOK: scriptPath,
-        ORCA_AGENT_HOOK_PORT: String(port),
-        ORCA_AGENT_HOOK_TOKEN: 'fixture-token',
-        ORCA_PANE_KEY: 'fixture-pane',
+        WHALE_TEST_HOOK: scriptPath,
+        WHALE_AGENT_HOOK_PORT: String(port),
+        WHALE_AGENT_HOOK_TOKEN: 'fixture-token',
+        WHALE_PANE_KEY: 'fixture-pane',
         ...overrides
       },
       input: payload,
@@ -79,8 +79,8 @@ describe.skipIf(process.platform !== 'win32')('Windows batch hook delivery', () 
   }
 
   it('recovers a scrubbed token from a literal percent path by port', async () => {
-    const appData = join(root, 'AppData %ORCA_TEST_PATH%')
-    const endpointDir = join(appData, 'orca-dev-wt', 'profile %ORCA_TEST_PATH%', 'agent-hooks')
+    const appData = join(root, 'AppData %WHALE_TEST_PATH%')
+    const endpointDir = join(appData, 'whale-dev-wt', 'profile %WHALE_TEST_PATH%', 'agent-hooks')
     expect(
       writeEndpointFile(endpointDir, join(endpointDir, 'endpoint.cmd'), {
         port,
@@ -94,8 +94,8 @@ describe.skipIf(process.platform !== 'win32')('Windows batch hook delivery', () 
 
     await launch(script, {
       APPDATA: appData,
-      ORCA_TEST_PATH: 'different folder',
-      ORCA_AGENT_HOOK_TOKEN: ''
+      WHALE_TEST_PATH: 'different folder',
+      WHALE_AGENT_HOOK_TOKEN: ''
     })
 
     expect(requests).toHaveLength(1)
@@ -104,9 +104,9 @@ describe.skipIf(process.platform !== 'win32')('Windows batch hook delivery', () 
 
   it('silently skips a disappearing endpoint and delivers once with the later token', async () => {
     const appData = join(root, 'AppData')
-    const staleDir = join(appData, 'orca-dev', 'agent-hooks')
+    const staleDir = join(appData, 'whale-dev', 'agent-hooks')
     const stalePath = join(staleDir, 'endpoint.cmd')
-    const liveDir = join(appData, 'orca', 'agent-hooks')
+    const liveDir = join(appData, 'whale', 'agent-hooks')
     const fields = { port, env: 'fixture', version: '1' }
     expect(writeEndpointFile(staleDir, stalePath, { ...fields, token: 'stale-token' })).toBe(true)
     expect(
@@ -116,7 +116,7 @@ describe.skipIf(process.platform !== 'win32')('Windows batch hook delivery', () 
     const content = buildCommandCodeManagedScript()
 
     // Delete after the real scan selects a candidate, before its open, without a timing race.
-    const selected = '  set "ORCA_COMMAND_CODE_ENDPOINT_FILE=%%~fF"'
+    const selected = '  set "WHALE_COMMAND_CODE_ENDPOINT_FILE=%%~fF"'
     expect(content).toContain(selected)
     writeFileSync(
       script,
@@ -124,15 +124,15 @@ describe.skipIf(process.platform !== 'win32')('Windows batch hook delivery', () 
         selected,
         [
           selected,
-          '  if "%%~fF"=="%ORCA_TEST_STALE_ENDPOINT%" del "%%~fF"',
-          '  if "%%~fF"=="%ORCA_TEST_STALE_ENDPOINT%" if exist "%%~fF" exit /b 42'
+          '  if "%%~fF"=="%WHALE_TEST_STALE_ENDPOINT%" del "%%~fF"',
+          '  if "%%~fF"=="%WHALE_TEST_STALE_ENDPOINT%" if exist "%%~fF" exit /b 42'
         ].join('\r\n')
       )
     )
     await launch(script, {
       APPDATA: appData,
-      ORCA_AGENT_HOOK_TOKEN: '',
-      ORCA_TEST_STALE_ENDPOINT: stalePath
+      WHALE_AGENT_HOOK_TOKEN: '',
+      WHALE_TEST_STALE_ENDPOINT: stalePath
     })
 
     expect(existsSync(stalePath)).toBe(false)
@@ -142,7 +142,7 @@ describe.skipIf(process.platform !== 'win32')('Windows batch hook delivery', () 
   })
 
   // Why (#62176): curl has no implicit loopback exemption, so HTTP_PROXY would send the post and the hook token to the proxy.
-  it('posts straight to Orca when HTTP_PROXY is set', async () => {
+  it('posts straight to Whale when HTTP_PROXY is set', async () => {
     const proxied: string[] = []
     const proxy = createServer((request, response) => {
       proxied.push(`${request.method} ${request.url}`)
@@ -172,8 +172,8 @@ describe.skipIf(process.platform !== 'win32')('Windows batch hook delivery', () 
     expect(new JcodeHookService().install().managedHooksPresent).toBe(true)
     const worktreeId = 'C:\\folder! with !marks!'
     await launch(getJcodeManagedScriptPath(), {
-      ORCA_WORKTREE_ID: worktreeId,
-      ORCA_TAB_ID: 'fixture!tab',
+      WHALE_WORKTREE_ID: worktreeId,
+      WHALE_TAB_ID: 'fixture!tab',
       JCODE_HOOK_EVENT: 'post_tool',
       JCODE_HOOK_SESSION_ID: 'fixture-session',
       JCODE_HOOK_PAYLOAD: payload

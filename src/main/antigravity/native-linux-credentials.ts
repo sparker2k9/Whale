@@ -1,4 +1,4 @@
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { secretServiceProcessEnvironment } from '../linux-secret-service/session-bus-environment'
 import {
   decodeAntigravityKeychainValue,
@@ -29,7 +29,7 @@ function requireLinux(): void {
   }
 }
 
-/** gdbus or secret-tool, which Orca reads the keyring with, isn't installed; agy talks to the
+/** gdbus or secret-tool, which Whale reads the keyring with, isn't installed; agy talks to the
  *  Secret Service itself, so this says nothing about agy's own store. */
 export class AntigravityKeyringToolMissingError extends Error {
   constructor(
@@ -144,7 +144,7 @@ async function resolveAgyCollection(signal?: AbortSignal): Promise<string | null
   }
   if (locked.value.includes('<true>')) {
     throw new Error(
-      'Your Linux keyring is locked, so Orca cannot read or switch the Antigravity account. Unlock the keyring (for example in Passwords and Keys) and try again.'
+      'Your Linux keyring is locked, so Whale cannot read or switch the Antigravity account. Unlock the keyring (for example in Passwords and Keys) and try again.'
     )
   }
   if (!locked.value.includes('<false>')) {

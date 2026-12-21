@@ -14,7 +14,7 @@ export const PRIVATE_STAGE_ERROR =
 export const RECOVERY_CONFLICT =
   'An interrupted Antigravity account switch left a recovery credential while the live token file is unreadable.'
 
-const STAGE_DIR_NAME = '.orca-credential-switch'
+const STAGE_DIR_NAME = '.whale-credential-switch'
 const ARCHIVE_DIR_NAME = 'archive'
 
 export type CredentialStagePaths = {

@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { AgentHookServer } from '../../agent-hook-server'
-import { OrcaRuntimeService } from '../../../../runtime/orca-runtime'
+import { WhaleRuntimeService } from '../../../../runtime/whale-runtime'
 import { agentHookRuntimeDeps } from '../../../runtime/agent-hook-runtime-deps'
 import { projectRuntimeMobileSessionTabs } from '../../../../runtime/session-lifecycle/projection/runtime-mobile-session-projection'
 import type { RuntimeMobileSessionTerminalTab } from '../../../../../shared/remote-runtime/session-graph/runtime-mobile-session-tab-contracts'
@@ -31,7 +31,7 @@ const TAB: RuntimeMobileSessionTerminalTab = {
 
 /** A host with one Claude pane, bound to its hook server as the host binds it, that publishes the
  *  pane to paired clients through its own frame projection. */
-class HostRuntime extends OrcaRuntimeService {
+class HostRuntime extends WhaleRuntimeService {
   constructor(server: AgentHookServer) {
     const deps = agentHookRuntimeDeps(server, { read: () => ({ kind: 'unobserved' }) }, () => ({}))
     super(null, undefined, {
@@ -77,7 +77,7 @@ describe('a host frame of a pane whose agent ended', () => {
   let userDataPath: string
 
   beforeEach(async () => {
-    userDataPath = mkdtempSync(join(tmpdir(), 'orca-user-quit-frame-'))
+    userDataPath = mkdtempSync(join(tmpdir(), 'whale-user-quit-frame-'))
     server = new AgentHookServer()
     await server.start({ env: 'production', userDataPath })
     probe.mockResolvedValue('live')

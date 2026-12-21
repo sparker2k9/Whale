@@ -25,7 +25,7 @@ import {
   antigravitySessionSlotRoots,
   isAntigravityConversationOwnedByChat
 } from '../../antigravity/antigravity-session-slot-lookup'
-import { getProfileUserDataPath } from '../../orca-profiles/profile-storage-paths'
+import { getProfileUserDataPath } from '../../whale-profiles/profile-storage-paths'
 import {
   sessionDeleteAgentSource,
   sessionRowRootDirs

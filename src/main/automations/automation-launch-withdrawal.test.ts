@@ -15,10 +15,10 @@ import { setStructuredAgentSessionHost } from '../native-chat/agent-session-wire
 import { STRUCTURED_AGENT_SESSION_START_WAIT_MS } from '../native-chat/agent-session-wire/delivery/structured-agent-session-send-settlement'
 import { TERMINAL_AGENT_START_LIMIT_MS } from './dispatch/automation-launch-steps'
 import type { AutomationRun } from '../../shared/automations/history/automation-run'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import type { RuntimeLocalWorktreeTerminalPorts } from '../runtime/workspaces/startup/runtime-local-worktree-terminal-startup'
 import { agentLaunchSurfaceFactory } from '../runtime/rpc/methods/agent-launch/agent-launch-surfaces'
-import { OrcaRuntimeWithGroupFolderSetup } from '../runtime/workspaces/creation/runtime-group-folder-setup-host'
+import { WhaleRuntimeWithGroupFolderSetup } from '../runtime/workspaces/creation/runtime-group-folder-setup-host'
 import { StructuredAgentSessionDeliveryLoop } from '../native-chat/agent-session-wire/delivery/structured-agent-session-delivery-loop'
 import { StructuredAgentSessionQueuedMessageDrain } from '../native-chat/agent-session-wire/delivery/structured-agent-session-queued-messages'
 import { OrchestrationMailboxNotificationCoordinator } from '../runtime/orchestration/mailbox/notifications/mailbox-notification-coordinator'
@@ -26,7 +26,7 @@ import { deliverStartupFollowupPrompt } from '../runtime/workspaces/startup/runt
 import { refusedOpeningMessage } from '../native-chat/agent-session-wire/acquisition/structured-agent-session-opening-withdrawal'
 import { resolveWorktreeAddTimeoutMs } from '../git/worktrees/worktree-operation-options'
 import { createStructuredAgentSessionForWorktree } from '../runtime/rpc/methods/structured-sessions/creation/structured-agent-session-create'
-import { OrcaRuntimeWithTerminalCreateDeduplication } from '../runtime/terminal/launch/terminal-create-deduplication'
+import { WhaleRuntimeWithTerminalCreateDeduplication } from '../runtime/terminal/launch/terminal-create-deduplication'
 import {
   agentIdentityDispatcher,
   bot,
@@ -78,7 +78,7 @@ vi.mock('./observation/runtime-terminal-run-observer', () => ({
 
 describe('a launch step that timed out is withdrawn', () => {
   beforeEach(() => {
-    testState.dir = mkdtempSync(join(tmpdir(), 'orca-automations-withdrawal-test-'))
+    testState.dir = mkdtempSync(join(tmpdir(), 'whale-automations-withdrawal-test-'))
     vi.useFakeTimers({
       toFake: ['Date', 'setTimeout', 'clearTimeout', 'setInterval', 'performance']
     })
@@ -191,7 +191,7 @@ describe('a launch step that timed out is withdrawn', () => {
     const runtime = {
       resolveManagedTerminalWorkspaceTarget: () => lookup.held,
       launchAgentTerminal
-    } as unknown as OrcaRuntimeService
+    } as unknown as WhaleRuntimeService
     const service = new AutomationService(store, {
       terminalLauncher: {
         launch: (request) => launchAutomationTerminalAgent(runtime, { ...request, runs: [] }),
@@ -245,7 +245,7 @@ describe('a launch step that timed out is withdrawn', () => {
     const runtime = {
       openAgentSessionRecordStore: () => opened.held,
       ensureStructuredAgentSessionHost: async () => {}
-    } as unknown as OrcaRuntimeService
+    } as unknown as WhaleRuntimeService
     const service = new AutomationService(store, {
       terminalLauncher: {
         launch: async () => ({ workspaceId: 'r1::wt1', terminalSessionId: 'unused' }),
@@ -305,7 +305,7 @@ describe('a launch step that timed out is withdrawn', () => {
       canOpenRunTerminals: () => true,
       setAutomationService: () => {},
       notifyAutomationsChanged: () => {}
-    } as unknown as OrcaRuntimeService
+    } as unknown as WhaleRuntimeService
 
     const service = createRuntimeAutomationService({
       store,
@@ -334,7 +334,7 @@ describe('a launch step that timed out is withdrawn', () => {
         signals.push(opts.signal)
         return new Promise(() => {})
       }
-    } as unknown as OrcaRuntimeService
+    } as unknown as WhaleRuntimeService
     const service = new AutomationService(store, {
       terminalLauncher: {
         launch: (request) => launchAutomationTerminalAgent(runtime, { ...request, runs: [] }),
@@ -354,9 +354,9 @@ describe('a launch step that timed out is withdrawn', () => {
     const createTerminal = vi.fn(async () => ({ handle: 'h1' }))
     const runtime = { store: { getRepos: () => [] }, createTerminal }
 
-    await OrcaRuntimeWithTerminalCreateDeduplication.prototype.launchAgentTerminal.call(
+    await WhaleRuntimeWithTerminalCreateDeduplication.prototype.launchAgentTerminal.call(
       // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: launchAgentTerminal reads only store and createTerminal here
-      runtime as unknown as OrcaRuntimeWithTerminalCreateDeduplication,
+      runtime as unknown as WhaleRuntimeWithTerminalCreateDeduplication,
       'id:wt1',
       { agent: 'claude', prompt: '', signal },
       // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the launch reads only the ids and host of the resolved target
@@ -364,7 +364,7 @@ describe('a launch step that timed out is withdrawn', () => {
         worktree: { id: 'r1::wt1', repoId: 'r1' },
         repo: { id: 'r1', path: '/repo' }
       } as unknown as Parameters<
-        OrcaRuntimeWithTerminalCreateDeduplication['launchAgentTerminal']
+        WhaleRuntimeWithTerminalCreateDeduplication['launchAgentTerminal']
       >[2]
     )
 
@@ -401,7 +401,7 @@ describe('a launch step that timed out is withdrawn', () => {
         options: {},
         location: { workspaceId: 'r1::wt1' }
       })
-    } as unknown as OrcaRuntimeService
+    } as unknown as WhaleRuntimeService
 
     type Founder = Awaited<
       ReturnType<Parameters<typeof createStructuredAgentSessionForWorktree>[0]['ensureHost']>
@@ -483,7 +483,7 @@ describe('a launch step that timed out is withdrawn', () => {
         provision: (options: Pick<ProvisionArgs, 'worktreeSelector'>) => Promise<unknown>
       }
     }
-    const setupHost = OrcaRuntimeWithGroupFolderSetup.prototype
+    const setupHost = WhaleRuntimeWithGroupFolderSetup.prototype
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the ports are protected; built here exactly as a create builds them
     const portsOf = (setupHost as unknown as TerminalPorts).localWorktreeTerminalPorts
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: a new-workspace launch reads only createManagedWorktree here
@@ -497,7 +497,7 @@ describe('a launch step that timed out is withdrawn', () => {
         await ports.provision({ worktreeSelector: 'id:r1::wt2' })
         return new Promise(() => {})
       }
-    } as unknown as OrcaRuntimeService
+    } as unknown as WhaleRuntimeService
     const service = new AutomationService(store, {
       terminalLauncher: {
         launch: (request) => launchAutomationTerminalAgent(runtime, { ...request, runs: [] }),
@@ -616,7 +616,7 @@ describe('a launch step that timed out is withdrawn', () => {
       launchAgentTerminal,
       getStructuredAgentSessionCreateSupport: () => ({ supported: false }),
       getSettings: () => ({})
-    } as unknown as OrcaRuntimeService
+    } as unknown as WhaleRuntimeService
     const service = new AutomationService(store, {
       terminalLauncher: {
         launch: (request) => launchAutomationTerminalAgent(runtime, { ...request, runs: [] }),
@@ -668,7 +668,7 @@ describe('a launch step that timed out is withdrawn', () => {
         })
       }),
       ensureStructuredAgentSessionHost: async () => {}
-    } as unknown as OrcaRuntimeService
+    } as unknown as WhaleRuntimeService
     const service = new AutomationService(store, {
       terminalLauncher: {
         launch: async () => ({ workspaceId: 'r1::wt1', terminalSessionId: 'unused' }),

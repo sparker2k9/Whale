@@ -141,7 +141,7 @@ afterEach(() => {
 })
 
 it('populates Antigravity cwd from conversation_summaries.db and history.jsonl during search and list scans', async () => {
-  const harness = await openSessionSearchIndexerHarness('orca-ag-search-cwd')
+  const harness = await openSessionSearchIndexerHarness('whale-ag-search-cwd')
   const home = join(harness.root, 'home')
   const cliRoot = join(home, '.gemini', 'antigravity-cli')
   const cliBrain = join(cliRoot, 'brain')
@@ -273,7 +273,7 @@ it('populates Antigravity cwd from conversation_summaries.db and history.jsonl d
 })
 
 it('backfills existing cwd=NULL Antigravity rows without rereading transcripts and avoids steady-state DB queries', async () => {
-  const harness = await openSessionSearchIndexerHarness('orca-ag-search-backfill')
+  const harness = await openSessionSearchIndexerHarness('whale-ag-search-backfill')
   const home = join(harness.root, 'home')
   const cliRoot = join(home, '.gemini', 'antigravity-cli')
   const cliBrain = join(cliRoot, 'brain')
@@ -422,7 +422,7 @@ it('backfills existing cwd=NULL Antigravity rows without rereading transcripts a
 })
 
 it('recovers after transient summary failures, caches unchanged metadata, isolates WSL metadata timeouts, and preserves cwd on unenriched republish', async () => {
-  const harness = await openSessionSearchIndexerHarness('orca-ag-search-invariants')
+  const harness = await openSessionSearchIndexerHarness('whale-ag-search-invariants')
   const home = join(harness.root, 'home')
   const cliRoot = join(home, '.gemini', 'antigravity-cli')
   const cliBrain = join(cliRoot, 'brain')

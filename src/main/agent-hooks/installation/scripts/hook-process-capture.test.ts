@@ -2,7 +2,7 @@ import { chmod, mkdir, mkdtemp, readFile, writeFile, rm } from 'node:fs/promises
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 
 import { buildHookProcessCapture, HOOK_PARENT_CAPTURE } from './hook-process-capture'
 import { buildPosixHookMetadataCacheLines } from './hook-post-command'
@@ -15,7 +15,7 @@ describe('Claude hook process capture cache', () => {
   it.skipIf(process.platform !== 'darwin')(
     'reuses the pane cache on tool events for the same agent and launch, and asks ps again on any other event',
     async () => {
-      const home = await mkdtemp(join(tmpdir(), 'orca-presence-cache-'))
+      const home = await mkdtemp(join(tmpdir(), 'whale-presence-cache-'))
       try {
         const scriptPath = join(home, 'claude-hook.sh')
         await writeFile(
@@ -26,7 +26,7 @@ describe('Claude hook process capture cache', () => {
             ...buildPosixClaudeDecisionModeLines(),
             ...buildPosixHookMetadataCacheLines(),
             ...buildHookProcessCapture({ reuseOnToolEvents: true }),
-            'printf "%s" "$orca_agent_process"',
+            'printf "%s" "$whale_agent_process"',
             'printf "%s" "${LC_ALL-unset}" >&2'
           ].join('\n'),
           { mode: 0o700 }
@@ -48,9 +48,9 @@ describe('Claude hook process capture cache', () => {
             env: {
               HOME: home,
               PATH: '/usr/bin:/bin',
-              ORCA_PANE_KEY: 'presence-test-pane',
-              ORCA_AGENT_LAUNCH_TOKEN: 'launch-1',
-              ORCA_AGENT_HOOK_ENDPOINT: endpoint,
+              WHALE_PANE_KEY: 'presence-test-pane',
+              WHALE_AGENT_LAUNCH_TOKEN: 'launch-1',
+              WHALE_AGENT_HOOK_ENDPOINT: endpoint,
               ...(lcAll === undefined ? {} : { LC_ALL: lcAll })
             },
             input: payload,
@@ -117,11 +117,11 @@ describe('Claude hook process capture cache', () => {
           createScriptPath,
           [
             '#!/bin/sh',
-            'orca_hook_tool_event=',
-            'case "${ORCA_ANTIGRAVITY_EVENT:-}" in PreToolUse|PostToolUse) orca_hook_tool_event=1 ;; esac',
+            'whale_hook_tool_event=',
+            'case "${WHALE_ANTIGRAVITY_EVENT:-}" in PreToolUse|PostToolUse) whale_hook_tool_event=1 ;; esac',
             ...buildPosixHookMetadataCacheLines(),
             ...buildHookProcessCapture({ reuseOnToolEvents: true, createCacheFile: true }),
-            'printf "%s" "$orca_agent_process"'
+            'printf "%s" "$whale_agent_process"'
           ].join('\n'),
           { mode: 0o700 }
         )
@@ -132,10 +132,10 @@ describe('Claude hook process capture cache', () => {
             env: {
               HOME: home,
               PATH: '/usr/bin:/bin',
-              ORCA_ANTIGRAVITY_EVENT: eventName,
-              ORCA_PANE_KEY: 'presence-test-pane',
-              ORCA_AGENT_LAUNCH_TOKEN: 'launch-1',
-              ORCA_AGENT_HOOK_ENDPOINT: endpoint
+              WHALE_ANTIGRAVITY_EVENT: eventName,
+              WHALE_PANE_KEY: 'presence-test-pane',
+              WHALE_AGENT_LAUNCH_TOKEN: 'launch-1',
+              WHALE_AGENT_HOOK_ENDPOINT: endpoint
             },
             timeoutMs: 5000
           })
@@ -167,10 +167,10 @@ describe('Claude hook process capture cache', () => {
             env: {
               HOME: home,
               PATH: '/usr/bin:/bin',
-              ORCA_PANE_KEY: 'presence-test-pane',
-              ORCA_AGENT_LAUNCH_TOKEN: 'launch-1',
-              ORCA_AGENT_HOOK_ENDPOINT: endpoint,
-              ORCA_HOOK_AGENT_PID: String(deadPid)
+              WHALE_PANE_KEY: 'presence-test-pane',
+              WHALE_AGENT_LAUNCH_TOKEN: 'launch-1',
+              WHALE_AGENT_HOOK_ENDPOINT: endpoint,
+              WHALE_HOOK_AGENT_PID: String(deadPid)
             },
             input: payload,
             timeoutMs: 5000

@@ -74,14 +74,14 @@ export async function postHookEvent(
   headers: Record<string, string> = {}
 ): Promise<Response> {
   const env = server.buildPtyEnv()
-  return fetch(`http://127.0.0.1:${env.ORCA_AGENT_HOOK_PORT}${path}`, {
+  return fetch(`http://127.0.0.1:${env.WHALE_AGENT_HOOK_PORT}${path}`, {
     method: 'POST',
     headers: {
       ...headers,
       'Content-Type': 'application/json',
       // Fake-time advances must not expire a pooled socket before the next hook.
       Connection: 'close',
-      'X-Orca-Agent-Hook-Token': env.ORCA_AGENT_HOOK_TOKEN
+      'X-Whale-Agent-Hook-Token': env.WHALE_AGENT_HOOK_TOKEN
     },
     body: JSON.stringify(body)
   })

@@ -15,7 +15,7 @@ const agy = vi.hoisted((): { spawned: unknown; queue: unknown[]; args: string[][
   queue: [],
   args: []
 }))
-vi.mock('@orca/process-host', () => ({
+vi.mock('@whale/process-host', () => ({
   spawnProcess: (spec: { args: string[] }) => {
     agy.args.push(spec.args)
     return agy.queue.shift() ?? agy.spawned

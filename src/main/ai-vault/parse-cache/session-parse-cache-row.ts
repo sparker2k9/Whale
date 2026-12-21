@@ -67,7 +67,7 @@ export function parsePersistedSessionParseCacheRow(
       })
     }
   }
-  // A previous Orca build may have replaced a repaired row with its original working directory.
+  // A previous Whale build may have replaced a repaired row with its original working directory.
   if (
     session?.agent === 'claude' &&
     contentRevision !== CLAUDE_PROJECT_CWD_REVISION &&

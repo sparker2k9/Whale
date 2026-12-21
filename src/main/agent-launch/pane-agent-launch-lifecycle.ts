@@ -21,12 +21,12 @@ import {
 } from './agent-launch-pane-attachment'
 import { resolveUnlaunchedIntent } from '../runtime/rpc/methods/agent-launch/agent-launch-intent-resolution'
 import { agentLaunchFailureCode } from '../runtime/rpc/methods/agent-launch/agent-launch-failure-code'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import type { TerminalCreateOptions } from '../runtime/terminal/launch/terminal-create-options'
 import type { Store } from '../persistence/loading-store/store'
 
 export type PaneAgentLaunch = {
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
   address: AgentLaunchPaneAddress
   paneKey: string
   running: RunningAgentLaunchPane
@@ -61,7 +61,7 @@ function closedInSession(store: SessionReader | undefined, paneKey: string): boo
  * inputs. Throws `agent_launch_request_invalid` for a request no pane launch can run.
  */
 export async function beginPaneAgentLaunch(args: {
-  runtime: OrcaRuntimeService | undefined
+  runtime: WhaleRuntimeService | undefined
   store: SessionReader | undefined
   worktreeId: string | undefined
   paneKey: string | null

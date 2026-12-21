@@ -18,7 +18,7 @@ import {
 const dirs: string[] = []
 
 async function makeTempDir(): Promise<string> {
-  const dir = await mkdtemp(join(tmpdir(), 'orca-agy-non-google-'))
+  const dir = await mkdtemp(join(tmpdir(), 'whale-agy-non-google-'))
   dirs.push(dir)
   return dir
 }

@@ -1,5 +1,5 @@
 import type { AgentKind } from '../../../shared/telemetry/schemas/telemetry-property-schemas'
-import { publishedOrcaSessionId } from '../identity/pane-agent-identities'
+import { publishedWhaleSessionId } from '../identity/pane-agent-identities'
 import { getAgentResumeArgv } from '../../../shared/agent-launch/startup/agent-resume-argv'
 import type { AgentProviderSessionMetadata } from '../../../shared/agent-session/lifecycle/agent-session-resume'
 import {
@@ -79,8 +79,8 @@ export function toAgentStatusIpcPayload(
     ...(entry.structuredHost ? { structuredHost: entry.structuredHost } : {}),
     ...(entry.terminalHandle ? { terminalHandle: entry.terminalHandle } : {}),
     ...(entry.programStatus ? { programStatus: entry.programStatus } : {}),
-    ...(publishedOrcaSessionId(entry.agentIdentity) !== undefined
-      ? { orcaSessionId: publishedOrcaSessionId(entry.agentIdentity) }
+    ...(publishedWhaleSessionId(entry.agentIdentity) !== undefined
+      ? { whaleSessionId: publishedWhaleSessionId(entry.agentIdentity) }
       : {}),
     ...entry.payload
   }

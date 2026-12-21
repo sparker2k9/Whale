@@ -23,9 +23,9 @@ let root: string
 let server: AgentHookServer
 
 beforeEach(async () => {
-  root = mkdtempSync(join(tmpdir(), 'orca-hook-path-trim-'))
+  root = mkdtempSync(join(tmpdir(), 'whale-hook-path-trim-'))
   server = new AgentHookServer()
-  await server.start({ env: 'production', userDataPath: join(root, 'orca') })
+  await server.start({ env: 'production', userDataPath: join(root, 'whale') })
 })
 
 afterEach(() => {
@@ -50,7 +50,7 @@ function stubFirstWorkDeps(onReadSettings: () => void): FirstWorkBranchRenameDep
     getAgentEnvResolvers: () => undefined,
     getGenerationRuntime: () => ({ kind: 'host' }),
     getCurrentDisplayName: () => undefined,
-    canRenameOrcaCreatedBranch: () => false,
+    canRenameWhaleCreatedBranch: () => false,
     setDisplayName: () => {},
     getTaskFolder: () => undefined,
     setTaskFolderMembers: () => {},
@@ -68,14 +68,14 @@ function postRawHookPath(target: AgentHookServer, body: Body, rawPath: string): 
     const req = httpRequest(
       {
         host: '127.0.0.1',
-        port: Number(env.ORCA_AGENT_HOOK_PORT),
+        port: Number(env.WHALE_AGENT_HOOK_PORT),
         method: 'POST',
         path: rawPath,
         headers: {
           'Content-Type': 'application/json',
           'Content-Length': Buffer.byteLength(payload),
           Connection: 'close',
-          'X-Orca-Agent-Hook-Token': env.ORCA_AGENT_HOOK_TOKEN
+          'X-Whale-Agent-Hook-Token': env.WHALE_AGENT_HOOK_TOKEN
         }
       },
       (res) => {
@@ -104,7 +104,7 @@ describe('agent hook server main-path trim', () => {
       })
     )
     expect(first.status).toBe(204)
-    expect(first.headers.get('x-orca-tool-hooks')).toBe('0')
+    expect(first.headers.get('x-whale-tool-hooks')).toBe('0')
     const countAfterFirst = mutations.length
     expect(countAfterFirst).toBeGreaterThanOrEqual(1)
 
@@ -160,7 +160,7 @@ describe('agent hook server main-path trim', () => {
       '/hook/claude?source=test&v=1'
     )
     expect(queryResponse.status).toBe(204)
-    expect(queryResponse.headers.get('x-orca-tool-hooks')).toBe('0')
+    expect(queryResponse.headers.get('x-whale-tool-hooks')).toBe('0')
     expect(server.getStatusSnapshot().find((row) => row.paneKey === PANE)?.prompt).toBe(
       'with query'
     )
@@ -184,7 +184,7 @@ describe('agent hook server main-path trim', () => {
     )
   })
 
-  it('writes 204 with x-orca-tool-hooks=0 in one writeHead response when no plugin hooks listen', async () => {
+  it('writes 204 with x-whale-tool-hooks=0 in one writeHead response when no plugin hooks listen', async () => {
     const httpServer = createServer((req, res) => {
       void respondAfterAgentToolPluginHooks(res, 'claude', {}, req.headers, {
         paneKey: PANE,
@@ -203,7 +203,7 @@ describe('agent hook server main-path trim', () => {
         headers: { Connection: 'close' }
       })
       expect(response.status).toBe(204)
-      expect(response.headers.get('x-orca-tool-hooks')).toBe('0')
+      expect(response.headers.get('x-whale-tool-hooks')).toBe('0')
     } finally {
       httpServer.close()
     }
@@ -211,7 +211,7 @@ describe('agent hook server main-path trim', () => {
 
   it('routes only live working events through the cached first-work rename handler', async () => {
     let settingsReads = 0
-    await agentHookServer.start({ env: 'production', userDataPath: join(root, 'orca-singleton') })
+    await agentHookServer.start({ env: 'production', userDataPath: join(root, 'whale-singleton') })
     const uninstall = installFirstWorkRenameHookSubscription(
       stubFirstWorkDeps(() => {
         settingsReads += 1

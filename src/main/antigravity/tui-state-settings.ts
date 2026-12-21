@@ -39,7 +39,7 @@ export const getAntigravityTuiStateScriptPath = (): string =>
   getSharedManagedScriptPath(process.platform === 'win32' ? WINDOWS_SCRIPT : POSIX_SCRIPT)
 
 export const getAntigravityTuiStatePosixCommand = (scriptPath: string): string =>
-  `/bin/sh -c ${quotePosixShell(`${HOOK_PARENT_CAPTURE}${wrapPosixHookCommand(scriptPath, {}, { stdinMayStayOpen: true, exitOutsideOrca: true })}`)}`
+  `/bin/sh -c ${quotePosixShell(`${HOOK_PARENT_CAPTURE}${wrapPosixHookCommand(scriptPath, {}, { stdinMayStayOpen: true, exitOutsideWhale: true })}`)}`
 
 export const isManagedAntigravityTuiStateCommand = (command: string): boolean =>
   createManagedCommandMatcher(POSIX_SCRIPT)(command) ||
@@ -186,7 +186,7 @@ export async function removeLocalAntigravityTuiStateSettings(
 export async function installRemoteAntigravityTuiStateSettings(sftp: SFTPWrapper, homeDir: string) {
   const home = homeDir.replace(/\/$/, '')
   const settingsPath = `${home}/.gemini/antigravity-cli/settings.json`
-  const scriptPath = `${home}/.orca/agent-hooks/${POSIX_SCRIPT}`
+  const scriptPath = `${home}/.whale/agent-hooks/${POSIX_SCRIPT}`
   const command = getAntigravityTuiStatePosixCommand(scriptPath)
   try {
     let scriptWritten = false

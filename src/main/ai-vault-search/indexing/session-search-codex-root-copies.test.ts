@@ -37,7 +37,7 @@ function homes(): { systemHome: string; systemSessions: string; runtimeSessions:
   return {
     systemHome,
     systemSessions: join(systemHome, 'sessions'),
-    runtimeSessions: join(harness.root, 'orca', 'codex-runtime-home', 'home', 'sessions')
+    runtimeSessions: join(harness.root, 'whale', 'codex-runtime-home', 'home', 'sessions')
   }
 }
 

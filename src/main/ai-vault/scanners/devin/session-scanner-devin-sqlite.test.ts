@@ -36,7 +36,7 @@ let root: string
 let dbPath: string
 
 beforeEach(() => {
-  root = mkdtempSync(join(tmpdir(), 'orca-devin-store-'))
+  root = mkdtempSync(join(tmpdir(), 'whale-devin-store-'))
   dbPath = join(root, 'sessions.db')
 })
 

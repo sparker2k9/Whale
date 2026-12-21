@@ -34,10 +34,10 @@ let transcriptPath: string
 let server: AgentHookServer
 
 beforeEach(async () => {
-  root = mkdtempSync(join(tmpdir(), 'orca-stop-reply-model-'))
+  root = mkdtempSync(join(tmpdir(), 'whale-stop-reply-model-'))
   transcriptPath = join(root, `${SESSION}.jsonl`)
   server = new AgentHookServer()
-  await server.start({ env: 'production', userDataPath: join(root, 'orca') })
+  await server.start({ env: 'production', userDataPath: join(root, 'whale') })
 })
 
 afterEach(() => {
@@ -72,12 +72,12 @@ async function hook(payload: Record<string, unknown>): Promise<void> {
 
 async function statusLine(modelId: string): Promise<void> {
   const env = server.buildPtyEnv()
-  const response = await fetch(`http://127.0.0.1:${env.ORCA_AGENT_HOOK_PORT}/statusline/claude`, {
+  const response = await fetch(`http://127.0.0.1:${env.WHALE_AGENT_HOOK_PORT}/statusline/claude`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/x-www-form-urlencoded',
       Connection: 'close',
-      'X-Orca-Agent-Hook-Token': env.ORCA_AGENT_HOOK_TOKEN
+      'X-Whale-Agent-Hook-Token': env.WHALE_AGENT_HOOK_TOKEN
     },
     body: new URLSearchParams({
       paneKey: PANE,

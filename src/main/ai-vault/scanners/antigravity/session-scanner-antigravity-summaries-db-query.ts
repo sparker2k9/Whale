@@ -25,7 +25,7 @@ export type OpenedAntigravitySummaryDb = {
   hasParent: boolean
   hasWorkspaceUris: boolean
   hasTitle: boolean
-  ancestorCache: Map<string, string | null>
+  ancestWhaleche: Map<string, string | null>
   /** Pre-normalized selector for this install's home/temp roots. */
   selectWorkspace: AntigravityWorkspaceSelector
   close: () => void
@@ -55,7 +55,7 @@ export function openAntigravitySummaryDb(dbPath: string): OpenedAntigravitySumma
       hasParent,
       hasWorkspaceUris,
       hasTitle,
-      ancestorCache: new Map(),
+      ancestWhaleche: new Map(),
       selectWorkspace: createAntigravityWorkspaceSelector(antigravityHomePathsForScanRoot(dbPath)),
       close: () => {
         try {
@@ -94,7 +94,7 @@ export function boundedConversationIds(conversationIds: readonly string[]): stri
 export function queryAntigravitySummaryWorkspaces(
   opened: Pick<
     OpenedAntigravitySummaryDb,
-    'db' | 'hasParent' | 'hasWorkspaceUris' | 'ancestorCache' | 'selectWorkspace'
+    'db' | 'hasParent' | 'hasWorkspaceUris' | 'ancestWhaleche' | 'selectWorkspace'
   >,
   conversationIds: readonly string[]
 ): [string, string][] | null {
@@ -105,15 +105,15 @@ export function queryAntigravitySummaryWorkspaces(
   if (requested.size === 0) {
     return []
   }
-  const { db, hasParent, ancestorCache } = opened
+  const { db, hasParent, ancestWhaleche } = opened
   const workspaceById = new Map<string, string>()
   const parentById = new Map<string, string>()
   const referencedParents = new Set<string>()
   const queried = new Set<string>()
   let frontier: string[] = []
   for (const id of requested) {
-    if (ancestorCache.has(id)) {
-      const cached = ancestorCache.get(id)
+    if (ancestWhaleche.has(id)) {
+      const cached = ancestWhaleche.get(id)
       if (cached) {
         workspaceById.set(id, cached)
       }
@@ -158,9 +158,9 @@ export function queryAntigravitySummaryWorkspaces(
           if (parentId && parentId.length <= MAX_ID_LENGTH && parentId !== id) {
             parentById.set(id, parentId)
             referencedParents.add(parentId)
-            if (ancestorCache.has(parentId)) {
+            if (ancestWhaleche.has(parentId)) {
               queried.add(parentId)
-              const cached = ancestorCache.get(parentId)
+              const cached = ancestWhaleche.get(parentId)
               if (cached) {
                 workspaceById.set(parentId, cached)
               }
@@ -176,7 +176,7 @@ export function queryAntigravitySummaryWorkspaces(
 
   const memo = new Map<string, string | null | undefined>()
   for (const parentId of referencedParents) {
-    if (ancestorCache.size >= MAX_CACHED_ANCESTORS) {
+    if (ancestWhaleche.size >= MAX_CACHED_ANCESTORS) {
       break
     }
     if (!queried.has(parentId)) {
@@ -188,7 +188,7 @@ export function queryAntigravitySummaryWorkspaces(
         ? resolveParentWorkspace(parentId, workspaceById, parentById, queried, memo)
         : null)
     if (resolved !== undefined) {
-      ancestorCache.set(parentId, resolved)
+      ancestWhaleche.set(parentId, resolved)
     }
   }
 
@@ -230,7 +230,7 @@ export function readAntigravitySummaryWorkspacesByIds(
           db,
           hasParent,
           hasWorkspaceUris: true,
-          ancestorCache: new Map(),
+          ancestWhaleche: new Map(),
           selectWorkspace: createAntigravityWorkspaceSelector(
             antigravityHomePathsForScanRoot(dbPath)
           )

@@ -28,12 +28,12 @@ async function writeAcpSession(configDir: string, sessionId: string, activity: D
 
 describe('Cursor ACP sessions in Session History', () => {
   it('lists the sessions native Chat owns, by meta.json under its cwd, dated by store.db', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'orca-cursor-acp-'))
+    const root = await mkdtemp(join(tmpdir(), 'whale-cursor-acp-'))
     tempRoots.push(root)
     const configDir = join(root, 'cursor-config')
     const owned = '6f1c2a54-0d4e-4c55-9a7e-2b8f0c1d3e4a'
     const storePath = await writeAcpSession(configDir, owned, new Date('2026-11-20T09:30:00.000Z'))
-    // Another ACP client's session, or a chat naming task's: no Orca chat opens it.
+    // Another ACP client's session, or a chat naming task's: no Whale chat opens it.
     await writeAcpSession(
       configDir,
       'aaaaaaaa-0000-4000-8000-000000000000',
@@ -66,7 +66,7 @@ describe('Cursor ACP sessions in Session History', () => {
   })
 
   it('lists a session once its meta.json lands after store.db', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'orca-cursor-acp-'))
+    const root = await mkdtemp(join(tmpdir(), 'whale-cursor-acp-'))
     tempRoots.push(root)
     const configDir = join(root, 'cursor-config')
     const owned = '7a2d3b65-1e5f-4d66-8b8f-3c9a1d2e4f5b'

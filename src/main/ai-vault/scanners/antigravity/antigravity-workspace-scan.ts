@@ -82,7 +82,7 @@ export function collectAntigravityCandidateIds(
 ): Map<string, Set<string>> {
   const byHistoryPath = new Map<string, Set<string>>()
   for (const discovery of discoveries) {
-    if (discovery.agent !== 'antigravity' || discovery.orcaJournal) {
+    if (discovery.agent !== 'antigravity' || discovery.whaleJournal) {
       continue
     }
     const fallbackHistoryPath = antigravityHistoryPathForBrainDir(discovery.rootDir)

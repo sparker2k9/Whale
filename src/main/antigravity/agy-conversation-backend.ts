@@ -45,11 +45,11 @@ function digestMcpNameHashes(sortedHashes: readonly string[]): string {
 }
 
 function launchMcpNameHashes(
-  launch: Pick<AcpConversationBackendLaunch, 'mcpServers' | 'orcaMcpServerNames'>
+  launch: Pick<AcpConversationBackendLaunch, 'mcpServers' | 'whaleMcpServerNames'>
 ): string[] {
   const names =
-    launch.orcaMcpServerNames !== undefined
-      ? launch.orcaMcpServerNames
+    launch.whaleMcpServerNames !== undefined
+      ? launch.whaleMcpServerNames
       : (launch.mcpServers ?? []).map((server) => server.name)
   return [...new Set(names.map(hashMcpServerName))].sort()
 }
@@ -61,7 +61,7 @@ function encodeMcpState(sortedHashes: readonly string[]): RecordedMcpState {
 }
 
 function recordedMcpForLaunch(
-  launch: Pick<AcpConversationBackendLaunch, 'mcpServers' | 'orcaMcpServerNames'>,
+  launch: Pick<AcpConversationBackendLaunch, 'mcpServers' | 'whaleMcpServerNames'>,
   recordedMcp: RecordedMcpState | undefined
 ): RecordedMcpState {
   const currentHashes = launchMcpNameHashes(launch)
@@ -196,12 +196,12 @@ function diagnoseReplacementBeforeResume(
       }
     }
     if (recorded !== undefined) {
-      // Pre-fix non-bot sessions on a host with absent MCP config cannot hold stale Orca servers.
+      // Pre-fix non-bot sessions on a host with absent MCP config cannot hold stale Whale servers.
       return launch.hostMcpConfigAbsent === true && currentHashes.length === 0
         ? undefined
         : { reason: 'mcp-servers-changed', detail: 'pre-mcp-cursor' }
     }
-    // Adopted external conversations never had Orca MCP servers attached; adding current ones is additive.
+    // Adopted external conversations never had Whale MCP servers attached; adding current ones is additive.
     if (launch.adopted === true) {
       return undefined
     }

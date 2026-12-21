@@ -61,7 +61,7 @@ it('resumes a grown Codex rollout after a scanner restart instead of re-reading 
   })
 
   // A cold cache parses the same bytes from zero; the resumed fold must match it exactly.
-  const freshCache = await mkdtemp(join(tmpdir(), 'orca-resume-point-fresh-'))
+  const freshCache = await mkdtemp(join(tmpdir(), 'whale-resume-point-fresh-'))
   try {
     await harness.restart(freshCache)
     const full = await harness.scan()

@@ -54,11 +54,11 @@ afterEach(() => {
 })
 
 function seedTuiPlugin(): { dir: string; entry: string; href: string } {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-opencode-hook-files-'))
+  const dir = mkdtempSync(join(tmpdir(), 'whale-opencode-hook-files-'))
   dirs.push(dir)
-  const entry = join(dir, 'plugins', 'orca-opencode-status-tui', 'tui.js')
-  mkdirSync(join(dir, 'plugins', 'orca-opencode-status-tui'), { recursive: true })
-  writeFileSync(entry, 'process.env.ORCA_AGENT_HOOK_PORT\n')
+  const entry = join(dir, 'plugins', 'whale-opencode-status-tui', 'tui.js')
+  mkdirSync(join(dir, 'plugins', 'whale-opencode-status-tui'), { recursive: true })
+  writeFileSync(entry, 'process.env.WHALE_AGENT_HOOK_PORT\n')
   return { dir, entry, href: pathToFileURL(entry).href }
 }
 
@@ -67,7 +67,7 @@ function seedPiExtension(agentDir: string, file: string, managed = true): string
   mkdirSync(join(agentDir, 'extensions'), { recursive: true })
   writeFileSync(
     target,
-    managed ? '// @orca-managed-pi-extension\nexport default {}\n' : 'export default {}\n'
+    managed ? '// @whale-managed-pi-extension\nexport default {}\n' : 'export default {}\n'
   )
   return target
 }
@@ -137,7 +137,7 @@ describe('removePluginHookFiles', () => {
     expect(removal.error).toBe('ENOSPC: no space left on device, write')
     expect(readFileSync(configPath, 'utf8')).toBe(original)
     expect(readdirSync(dir).sort()).toEqual(['plugins', 'tui.jsonc'])
-    expect(readFileSync(entry, 'utf8')).toBe('process.env.ORCA_AGENT_HOOK_PORT\n')
+    expect(readFileSync(entry, 'utf8')).toBe('process.env.WHALE_AGENT_HOOK_PORT\n')
   })
 
   it.skipIf(process.platform === 'win32')(
@@ -159,7 +159,7 @@ describe('removePluginHookFiles', () => {
   )
 
   it('finds and removes managed Pi, OMP, Prime Agent, and OpenCode files across env and launchSettings while preserving unmarked user files', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'orca-relocated-hook-files-'))
+    const root = mkdtempSync(join(tmpdir(), 'whale-relocated-hook-files-'))
     dirs.push(root)
     const homeDir = join(root, 'home')
     const customPiDir = join(root, 'custom-pi-agent')
@@ -168,14 +168,14 @@ describe('removePluginHookFiles', () => {
     const pinnedOmpDir = join(root, 'omp-pinned')
     const customXdg = join(root, 'xdg')
 
-    const managedPi = seedPiExtension(customPiDir, 'orca-agent-status.ts', true)
-    const userPi = seedPiExtension(customPiDir, 'orca-titlebar-spinner.ts', false)
-    const managedPrime = seedPiExtension(customPrimeDir, 'orca-agent-status.ts', true)
-    const managedOmp = seedPiExtension(customOmpDir, 'orca-agent-status.ts', true)
-    const pinnedOmp = seedPiExtension(pinnedOmpDir, 'orca-agent-status.ts', true)
-    const openCodePlugin = join(customXdg, 'opencode', 'plugins', 'orca-opencode-status.js')
+    const managedPi = seedPiExtension(customPiDir, 'whale-agent-status.ts', true)
+    const userPi = seedPiExtension(customPiDir, 'whale-titlebar-spinner.ts', false)
+    const managedPrime = seedPiExtension(customPrimeDir, 'whale-agent-status.ts', true)
+    const managedOmp = seedPiExtension(customOmpDir, 'whale-agent-status.ts', true)
+    const pinnedOmp = seedPiExtension(pinnedOmpDir, 'whale-agent-status.ts', true)
+    const openCodePlugin = join(customXdg, 'opencode', 'plugins', 'whale-opencode-status.js')
     mkdirSync(join(customXdg, 'opencode', 'plugins'), { recursive: true })
-    writeFileSync(openCodePlugin, 'process.env.ORCA_AGENT_HOOK_PORT\n')
+    writeFileSync(openCodePlugin, 'process.env.WHALE_AGENT_HOOK_PORT\n')
 
     const env = {
       PI_CODING_AGENT_DIR: customPiDir,
@@ -213,7 +213,7 @@ describe('removePluginHookFiles', () => {
   it.skipIf(process.platform === 'win32')(
     'discovers and removes relocated extensions exported only in shell startup files',
     async () => {
-      const root = mkdtempSync(join(tmpdir(), 'orca-rc-hook-files-'))
+      const root = mkdtempSync(join(tmpdir(), 'whale-rc-hook-files-'))
       dirs.push(root)
       const homeDir = join(root, 'home')
       mkdirSync(homeDir, { recursive: true })
@@ -231,12 +231,12 @@ describe('removePluginHookFiles', () => {
         ].join('\n')}\n`
       )
 
-      const piFile = seedPiExtension(rcPiDir, 'orca-agent-status.ts', true)
-      const primeFile = seedPiExtension(rcPrimeDir, 'orca-agent-status.ts', true)
-      const ompFile = seedPiExtension(rcOmpDir, 'orca-agent-status.ts', true)
-      const openCodeFile = join(rcXdgDir, 'opencode', 'plugins', 'orca-opencode-status.js')
+      const piFile = seedPiExtension(rcPiDir, 'whale-agent-status.ts', true)
+      const primeFile = seedPiExtension(rcPrimeDir, 'whale-agent-status.ts', true)
+      const ompFile = seedPiExtension(rcOmpDir, 'whale-agent-status.ts', true)
+      const openCodeFile = join(rcXdgDir, 'opencode', 'plugins', 'whale-opencode-status.js')
       mkdirSync(join(rcXdgDir, 'opencode', 'plugins'), { recursive: true })
-      writeFileSync(openCodeFile, 'process.env.ORCA_AGENT_HOOK_PORT\n')
+      writeFileSync(openCodeFile, 'process.env.WHALE_AGENT_HOOK_PORT\n')
 
       const env = { HOME: homeDir, SHELL: '/bin/zsh' }
       expect(await findPluginHookFiles({ homeDir, env })).toEqual([
@@ -260,9 +260,9 @@ describe('removePluginHookFiles', () => {
       // readShellStartupEnvVar installs are orphaned, and PI_CONFIG_DIR='.' resolves to ~/agent.
       const profileBashPi = join(homeDir, 'bash-profile-pi')
       const dotProfileBashPi = join(homeDir, 'dot-profile-pi')
-      const profileBashFile = seedPiExtension(profileBashPi, 'orca-agent-status.ts', true)
-      const dotProfileBashFile = seedPiExtension(dotProfileBashPi, 'orca-agent-status.ts', true)
-      const dotOmpFile = seedPiExtension(join(homeDir, 'agent'), 'orca-agent-status.ts', true)
+      const profileBashFile = seedPiExtension(profileBashPi, 'whale-agent-status.ts', true)
+      const dotProfileBashFile = seedPiExtension(dotProfileBashPi, 'whale-agent-status.ts', true)
+      const dotOmpFile = seedPiExtension(join(homeDir, 'agent'), 'whale-agent-status.ts', true)
       writeFileSync(
         join(homeDir, '.bash_profile'),
         'export PI_CODING_AGENT_DIR="$HOME/bash-profile-pi"\nexport PI_CONFIG_DIR="."\n'
@@ -285,11 +285,11 @@ describe('removePluginHookFiles', () => {
   )
 
   it('deduplicates overlapping env dirs and shared relocated targets so removal never double-unlinks', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'orca-dedupe-hook-files-'))
+    const root = mkdtempSync(join(tmpdir(), 'whale-dedupe-hook-files-'))
     dirs.push(root)
     const homeDir = join(root, 'home')
     const defaultOmpDir = join(homeDir, '.omp', 'agent')
-    const ompFile = seedPiExtension(defaultOmpDir, 'orca-agent-status.ts', true)
+    const ompFile = seedPiExtension(defaultOmpDir, 'whale-agent-status.ts', true)
 
     const envDefaultOverlap = { PI_CODING_AGENT_DIR: defaultOmpDir }
     expect(
@@ -301,7 +301,7 @@ describe('removePluginHookFiles', () => {
     expect(existsSync(ompFile)).toBe(false)
 
     const sharedRelocated = join(root, 'shared-agent')
-    const sharedFile = seedPiExtension(sharedRelocated, 'orca-agent-status.ts', true)
+    const sharedFile = seedPiExtension(sharedRelocated, 'whale-agent-status.ts', true)
     const envShared = {
       PI_CODING_AGENT_DIR: sharedRelocated,
       PRIME_AGENT_CODING_AGENT_DIR: sharedRelocated
@@ -318,11 +318,11 @@ describe('removePluginHookFiles', () => {
   it.skipIf(process.platform === 'win32')(
     'deduplicates symlinked agent dirs so removal does not fail with ENOENT',
     async () => {
-      const root = mkdtempSync(join(tmpdir(), 'orca-symlink-hook-files-'))
+      const root = mkdtempSync(join(tmpdir(), 'whale-symlink-hook-files-'))
       dirs.push(root)
       const homeDir = join(root, 'home')
       const defaultPiDir = join(homeDir, '.pi', 'agent')
-      const managedFile = seedPiExtension(defaultPiDir, 'orca-agent-status.ts', true)
+      const managedFile = seedPiExtension(defaultPiDir, 'whale-agent-status.ts', true)
       const aliasDir = join(root, 'pi-alias')
       symlinkSync(defaultPiDir, aliasDir)
 
@@ -337,11 +337,11 @@ describe('removePluginHookFiles', () => {
 
       // Symlinked OpenCode config dir: tui.json registered under the alias href is still unregistered.
       const realXdg = join(root, 'dotfiles-config')
-      const realTui = join(realXdg, 'opencode', 'plugins', 'orca-opencode-status-tui', 'tui.js')
-      mkdirSync(join(realXdg, 'opencode', 'plugins', 'orca-opencode-status-tui'), {
+      const realTui = join(realXdg, 'opencode', 'plugins', 'whale-opencode-status-tui', 'tui.js')
+      mkdirSync(join(realXdg, 'opencode', 'plugins', 'whale-opencode-status-tui'), {
         recursive: true
       })
-      writeFileSync(realTui, 'process.env.ORCA_AGENT_HOOK_PORT\n')
+      writeFileSync(realTui, 'process.env.WHALE_AGENT_HOOK_PORT\n')
       symlinkSync(realXdg, join(homeDir, '.config'))
       const tuiConfig = join(realXdg, 'opencode', 'tui.json')
       writeFileSync(tuiConfig, `{\n  "plugin": ["x", "${pathToFileURL(realTui).href}"]\n}\n`)
@@ -354,7 +354,7 @@ describe('removePluginHookFiles', () => {
         {
           agent: 'opencode',
           paths: [
-            join(homeDir, '.config', 'opencode', 'plugins', 'orca-opencode-status-tui', 'tui.js')
+            join(homeDir, '.config', 'opencode', 'plugins', 'whale-opencode-status-tui', 'tui.js')
           ],
           error: null
         }
@@ -364,13 +364,13 @@ describe('removePluginHookFiles', () => {
   )
 
   it('rejects relative, NUL-byte, and traversal env overrides without touching files there', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'orca-invalid-env-hook-files-'))
+    const root = mkdtempSync(join(tmpdir(), 'whale-invalid-env-hook-files-'))
     dirs.push(root)
     const homeDir = join(root, 'home')
-    const defaultPiFile = seedPiExtension(join(homeDir, '.pi', 'agent'), 'orca-agent-status.ts')
+    const defaultPiFile = seedPiExtension(join(homeDir, '.pi', 'agent'), 'whale-agent-status.ts')
     const relativeTargetDir = join(root, 'relative-pi-target')
-    const relativeTargetFile = seedPiExtension(relativeTargetDir, 'orca-agent-status.ts')
-    const escapedFile = seedPiExtension(join(root, 'outside', 'agent'), 'orca-agent-status.ts')
+    const relativeTargetFile = seedPiExtension(relativeTargetDir, 'whale-agent-status.ts')
+    const escapedFile = seedPiExtension(join(root, 'outside', 'agent'), 'whale-agent-status.ts')
     const relativeOverride = relative(process.cwd(), relativeTargetDir)
     const env = {
       // Cross-drive Windows runners (D: cwd vs C: tmpdir) return an absolute path from relative().

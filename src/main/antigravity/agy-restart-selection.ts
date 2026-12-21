@@ -1,6 +1,6 @@
 import { AGY_HOST_SELECTION } from './agy-account-selection'
 import {
-  antigravityAgyOrcaHomeRevision,
+  antigravityAgyWhaleHomeRevision,
   onAntigravityChatAuthChanged
 } from './antigravity-chat-auth-method'
 import {
@@ -42,7 +42,7 @@ export type RestartAccountSnapshot = ((
 
 export function captureRestartAccount(): RestartAccountSnapshot {
   const auth = authRevision
-  const key = antigravityAgyOrcaHomeRevision()
+  const key = antigravityAgyWhaleHomeRevision()
   const selected = AGY_HOST_SELECTION.current()
   const choice = AGY_HOST_SELECTION.choiceRevision
   const writes = uncertainWrites
@@ -63,7 +63,7 @@ export function captureRestartAccount(): RestartAccountSnapshot {
     }
     // A launch without a host login uses another credential authority.
     if (account === undefined) {
-      return !apiKey || key === antigravityAgyOrcaHomeRevision()
+      return !apiKey || key === antigravityAgyWhaleHomeRevision()
     }
     const admitted = selected ?? AGY_HOST_SELECTION.current()
     const matches =
@@ -74,7 +74,7 @@ export function captureRestartAccount(): RestartAccountSnapshot {
   return Object.assign(check, {
     unchanged: () =>
       auth === authRevision &&
-      key === antigravityAgyOrcaHomeRevision() &&
+      key === antigravityAgyWhaleHomeRevision() &&
       hostCurrent() &&
       directCurrent()
   })

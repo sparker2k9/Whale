@@ -5,7 +5,7 @@ import { expect, it } from 'vitest'
 import { openSessionSearchDatabase } from './session-search-schema'
 
 it('rereads old OpenCode JSON search rows once while retaining SQLite cursors', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-opencode-search-repair-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-opencode-search-repair-'))
   const path = join(root, 'search.sqlite')
   let db = openSessionSearchDatabase(path)
   try {

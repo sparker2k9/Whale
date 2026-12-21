@@ -196,7 +196,7 @@ async function walkInventory(
   const seenPaths = new Set<string>()
   let index = 0
   for (const discovery of args.discoveries) {
-    if (!discovery.orcaJournal && !scopeWalksAgentFiles(discovery.agent, scopePaths)) {
+    if (!discovery.whaleJournal && !scopeWalksAgentFiles(discovery.agent, scopePaths)) {
       continue
     }
     const files: FileWithMtime[] = []
@@ -275,7 +275,7 @@ export async function prepareScopeScan(
       source.layout,
       {
         rootDirs: args.discoveries
-          .filter((discovery) => discovery.agent === source.layout.agent && !discovery.orcaJournal)
+          .filter((discovery) => discovery.agent === source.layout.agent && !discovery.whaleJournal)
           .map((discovery) => discovery.rootDir),
         scopePaths,
         limit: args.limit,

@@ -13,7 +13,7 @@ afterEach(async () => {
 })
 
 it('retries an unreadable transcript instead of caching an empty session, and lists a missing one', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-grok-read-error-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-grok-read-error-'))
   roots.push(root)
   const summaryPath = join(root, 'summary.json')
   const transcriptPath = join(root, 'chat_history.jsonl')

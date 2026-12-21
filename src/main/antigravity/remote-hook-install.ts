@@ -29,7 +29,7 @@ export async function installAntigravityHooksRemote(
 ): Promise<AgentHookInstallStatus> {
   const home = remoteHome.replace(/\/$/, '')
   const remoteConfigPath = `${home}/.gemini/config/hooks.json`
-  const remoteScriptPath = `${home}/.orca/agent-hooks/antigravity-hook.sh`
+  const remoteScriptPath = `${home}/.whale/agent-hooks/antigravity-hook.sh`
   try {
     const isManagedCommand = createAntigravityManagedCommandMatcher()
     for (let attempt = 0; attempt < MAX_REMOTE_INSTALL_CAS_ATTEMPTS; attempt++) {
@@ -63,7 +63,7 @@ export async function installAntigravityHooksRemote(
     }
     return remoteErrorStatus(
       remoteConfigPath,
-      `${remoteConfigPath} kept changing while Orca updated it`
+      `${remoteConfigPath} kept changing while Whale updated it`
     )
   } catch (err) {
     return remoteErrorStatus(remoteConfigPath, err instanceof Error ? err.message : String(err))

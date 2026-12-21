@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { AgentHookServer } from '../../agent-hook-server'
 import { refusesPaneResume } from '../../pane-agent-identity'
-import { OrcaRuntimeService } from '../../../../runtime/orca-runtime'
+import { WhaleRuntimeService } from '../../../../runtime/whale-runtime'
 import { agentHookRuntimeDeps } from '../../../runtime/agent-hook-runtime-deps'
 import type { AgentProcessPresence } from '../../../../../shared/agent-status/process/agent-process-presence'
 import { buildBody, PANE, postHookEvent } from '../server.test-fixtures'
@@ -31,7 +31,7 @@ vi.mock('../../../../crash-reporting/process-exits/expected-teardown-state', () 
 
 /** The pane's PTY, bound to the hook server as the host binds it; its shell's command mark
  *  retires the agent's launch, as a launched agent's does. */
-class PaneRuntime extends OrcaRuntimeService {
+class PaneRuntime extends WhaleRuntimeService {
   constructor(server: AgentHookServer) {
     const deps = agentHookRuntimeDeps(server, { read: () => ({ kind: 'unobserved' }) }, () => ({}))
     super(null, undefined, {
@@ -69,7 +69,7 @@ describe('an agent a signal ends', () => {
   })
 
   beforeEach(async () => {
-    userDataPath = mkdtempSync(join(tmpdir(), 'orca-signal-exit-'))
+    userDataPath = mkdtempSync(join(tmpdir(), 'whale-signal-exit-'))
     server = new AgentHookServer()
     await server.start({ env: 'production', userDataPath })
     exits = []
@@ -182,7 +182,7 @@ describe('an agent its user quits', () => {
   const retireSavedRecord = vi.fn(() => undefined)
 
   beforeEach(async () => {
-    userDataPath = mkdtempSync(join(tmpdir(), 'orca-user-exit-'))
+    userDataPath = mkdtempSync(join(tmpdir(), 'whale-user-exit-'))
     server = new AgentHookServer()
     await server.start({ env: 'production', userDataPath })
     retireSavedRecord.mockClear()
@@ -290,7 +290,7 @@ describe('an agent ending during host or OS shutdown', () => {
   beforeEach(async () => {
     shutdownState.hostShuttingDown = false
     shutdownState.systemSessionEnding = false
-    userDataPath = mkdtempSync(join(tmpdir(), 'orca-shutdown-exit-'))
+    userDataPath = mkdtempSync(join(tmpdir(), 'whale-shutdown-exit-'))
     server = new AgentHookServer()
     await server.start({ env: 'production', userDataPath })
     retireSavedRecord.mockClear()

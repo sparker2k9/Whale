@@ -27,7 +27,7 @@ afterEach(async () => {
 describe('in-process session search writer and service invariants', () => {
   it('indexes directly in-process, tracks O(1) message counts, and avoids resurrecting fenced writes as failed', async () => {
     const harness: SessionSearchIndexerHarness =
-      await openSessionSearchIndexerHarness('orca-direct-search')
+      await openSessionSearchIndexerHarness('whale-direct-search')
     cleanups.push(() => harness.cleanup())
 
     const transcriptPath = join(harness.claudeProjectDir, 'direct-session.jsonl')
@@ -92,7 +92,7 @@ describe('in-process session search writer and service invariants', () => {
 
   it('awaits cold-start apply before running searchSessions so cold wakes never return not-ready', async () => {
     const harness: SessionSearchIndexerHarness =
-      await openSessionSearchIndexerHarness('orca-cold-wake')
+      await openSessionSearchIndexerHarness('whale-cold-wake')
     cleanups.push(() => harness.cleanup())
 
     const transcriptPath = join(harness.claudeProjectDir, 'cold-session.jsonl')
@@ -232,7 +232,7 @@ describe('in-process session search writer and service invariants', () => {
 
   it('commits oversized anonymous reads in deferred slices without duplicating rows under concurrent staging pressure', async () => {
     const harness: SessionSearchIndexerHarness =
-      await openSessionSearchIndexerHarness('orca-deferred-commit')
+      await openSessionSearchIndexerHarness('whale-deferred-commit')
     cleanups.push(() => harness.cleanup())
 
     const store = new SessionSearchDirectStore(harness.databasePath, (error) => {

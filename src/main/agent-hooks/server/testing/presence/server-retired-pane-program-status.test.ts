@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { AgentHookServer } from '../../agent-hook-server'
 import { agentHookRuntimeDeps } from '../../../runtime/agent-hook-runtime-deps'
-import { OrcaRuntimeService } from '../../../../runtime/orca-runtime'
+import { WhaleRuntimeService } from '../../../../runtime/whale-runtime'
 import { partialRuntimeStore } from '../../../../runtime/construction/test-context/runtime-store-partial-fixture'
 import { registerBoundPty } from '../../../../runtime/terminal/layout/bind-first-pane.test-fixture'
 import {
@@ -37,10 +37,10 @@ afterEach(() => {
 })
 
 // A launched agent's finish mark retires its pane. An agent started there afterwards whose hooks
-// never reach Orca has only OSC 7501 to say it runs; the ended run's own reports must stay out.
+// never reach Whale has only OSC 7501 to say it runs; the ended run's own reports must stay out.
 it('revives a retired pane only on a running program report written after the finish mark', async () => {
   const deps = agentHookRuntimeDeps(server, { read: () => ({ kind: 'unobserved' }) }, () => ({}))
-  const runtime = new OrcaRuntimeService(partialRuntimeStore({}), undefined, deps)
+  const runtime = new WhaleRuntimeService(partialRuntimeStore({}), undefined, deps)
   const ptyId = 'pty-osc-retire'
   // A Windows SSH worktree has no foreground probe, so the finish mark retires inside onPtyData.
   const launch = (launchToken: string) =>
@@ -142,7 +142,7 @@ it('gives a running program its own row where an agent ended, and keeps that age
   expect(shown()).toEqual([{ agent: 'dsh', state: 'done', since: START + 60_000, ...own }])
   expect(server.paneAgentIdentity(PANE)?.ended).toBe(false)
 
-  // A resume Orca types into a retired pane names its conversation first: that row is the run's
+  // A resume Whale types into a retired pane names its conversation first: that row is the run's
   // own, even when seeded in the millisecond the last program's exit was recorded.
   server.reconcileEndedProcessForPaneKeys([PANE], { endedPresence: { agent: 'dsh', ended: true } })
   server.retireProcessAuthority(PANE, { confirmedExit: true })

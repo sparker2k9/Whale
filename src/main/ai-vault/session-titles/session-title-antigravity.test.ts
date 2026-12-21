@@ -55,7 +55,7 @@ afterEach(async () => {
 
 describe('Antigravity session title resolution and persistence', () => {
   it('resolves named title from conversation_metadata.json and falls back to transcript prompt', async () => {
-    root = await mkdtemp(join(tmpdir(), 'orca-agy-title-'))
+    root = await mkdtemp(join(tmpdir(), 'whale-agy-title-'))
     const agyHome = join(root, '.gemini', 'antigravity-cli')
     const logsDir = join(agyHome, 'brain', SESSION_ID, '.system_generated', 'logs')
     await mkdir(logsDir, { recursive: true })

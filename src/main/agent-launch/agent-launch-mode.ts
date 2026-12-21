@@ -217,7 +217,7 @@ export function downgradeAgentLaunchModeForHost(
     return downgraded(BLOCKER_REASON['runtime-capability-unknown'], vocabulary, preference)
   }
   if (support.chatToolIdentityGap) {
-    const reason = 'chat_cannot_run_orca_commands'
+    const reason = 'chat_cannot_run_whale_commands'
     const detail = `${support.chatToolIdentityGap}, so ${DOWNGRADE_DETAIL[reason]}`
     return unavailableLaunchMode(reason, vocabulary, preference, context, true, detail)
   }

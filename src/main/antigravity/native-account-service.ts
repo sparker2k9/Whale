@@ -30,7 +30,7 @@ export class AntigravityAccountService {
   /** Sets or clears a saved account's display name atomically without prompting or waiting on a keychain dialog. */
   readonly renameAccount = (id: string, displayName: string | null) =>
     this.withVaultWrite(() => renameAntigravityVaultAccount(this.store, id, displayName))
-  /** agy rewrote its login itself, as Orca's sign-in has it do. */
+  /** agy rewrote its login itself, as Whale's sign-in has it do. */
   readonly forgetLogin = () => this.logins.forget()
 
   constructor(
@@ -83,7 +83,7 @@ export class AntigravityAccountService {
         }, false)
   }
 
-  /** Reads only Orca's saved accounts, never agy's login, and waits on no other account work. */
+  /** Reads only Whale's saved accounts, never agy's login, and waits on no other account work. */
   readonly readSelection = () =>
     stateHelpers.readAntigravityVaultSelection(this.store, this.accountSwitchingEnabled)
 

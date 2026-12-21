@@ -5,7 +5,7 @@ import { expect, it } from 'vitest'
 import { SessionSearchDirectoryListings } from './session-search-directory-listings'
 
 it('matches listed spellings ignoring case', async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'orca-search-listing-'))
+  const directory = await mkdtemp(join(tmpdir(), 'whale-search-listing-'))
   try {
     await writeFile(join(directory, 'Session.jsonl'), '{}\n')
     const listings = new SessionSearchDirectoryListings()

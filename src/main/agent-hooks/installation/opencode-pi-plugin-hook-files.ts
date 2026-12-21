@@ -21,31 +21,31 @@ import {
   findActiveJsonNode,
   removeJsonNode
 } from '../../mcp-servers/agent-configs/json-property-removal'
-import { ORCA_OPENCODE_PLUGIN_FILE } from '../../opencode/status-hooks/overlay-dir-names'
-import { ORCA_PI_AGENT_STATUS_EXTENSION_FILE } from '../../pi/managed-extensions/agent-status/agent-status-extension-source'
-import { ORCA_PI_PREFILL_EXTENSION_FILE } from '../../pi/managed-extensions/prefill-extension-source'
-import { ORCA_PI_EXTENSION_FILE } from '../../pi/managed-extensions/titlebar-extension-source'
+import { WHALE_OPENCODE_PLUGIN_FILE } from '../../opencode/status-hooks/overlay-dir-names'
+import { WHALE_PI_AGENT_STATUS_EXTENSION_FILE } from '../../pi/managed-extensions/agent-status/agent-status-extension-source'
+import { WHALE_PI_PREFILL_EXTENSION_FILE } from '../../pi/managed-extensions/prefill-extension-source'
+import { WHALE_PI_EXTENSION_FILE } from '../../pi/managed-extensions/titlebar-extension-source'
 import {
   resolvePluginHookDirectories,
   type PluginHookAgent,
   type PluginHookLocations
 } from './plugin-hook-directories'
 
-/** OpenCode and Pi load Orca's status code as plugin files, outside the hook registry. */
+/** OpenCode and Pi load Whale's status code as plugin files, outside the hook registry. */
 export type { PluginHookAgent }
 
 export type PluginHookFiles = { agent: PluginHookAgent; paths: string[] }
 
 export type PluginHookRemoval = PluginHookFiles & { error: string | null }
 
-// Every generated OpenCode plugin reads Orca's hook endpoint variables.
-const OPENCODE_MARKER = 'ORCA_AGENT_HOOK_'
-const PI_MARKER = '@orca-managed-pi-extension'
-const OPENCODE_PLUGIN_FILES = [ORCA_OPENCODE_PLUGIN_FILE, 'orca-opencode2-status.js']
+// Every generated OpenCode plugin reads Whale's hook endpoint variables.
+const OPENCODE_MARKER = 'WHALE_AGENT_HOOK_'
+const PI_MARKER = '@whale-managed-pi-extension'
+const OPENCODE_PLUGIN_FILES = [WHALE_OPENCODE_PLUGIN_FILE, 'whale-opencode2-status.js']
 const PI_EXTENSION_FILES = [
-  ORCA_PI_EXTENSION_FILE,
-  ORCA_PI_PREFILL_EXTENSION_FILE,
-  ORCA_PI_AGENT_STATUS_EXTENSION_FILE
+  WHALE_PI_EXTENSION_FILE,
+  WHALE_PI_PREFILL_EXTENSION_FILE,
+  WHALE_PI_AGENT_STATUS_EXTENSION_FILE
 ]
 
 async function hasMarker(path: string, marker: string): Promise<boolean> {
@@ -69,7 +69,7 @@ function openCodeCandidates(configDir: string): string[] {
   ])
 }
 
-/** Only files carrying Orca's marker; a user's file with the same name is never listed. */
+/** Only files carrying Whale's marker; a user's file with the same name is never listed. */
 export async function findPluginHookFiles(
   locations: PluginHookLocations = {}
 ): Promise<PluginHookFiles[]> {
