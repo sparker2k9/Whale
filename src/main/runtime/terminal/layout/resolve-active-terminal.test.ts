@@ -4,7 +4,7 @@ import {
   setupLayoutOwnerRuntime,
   setupTerminals,
   WORKTREE_ID
-} from './orca-runtime-layout-owner-start-fixture'
+} from './whale-runtime-layout-owner-start-fixture'
 
 const worktree = `id:${WORKTREE_ID}`
 
@@ -13,7 +13,7 @@ it('resolves the terminal tab the desktop shows when --terminal is omitted, not 
   const second = terminals[1]
   await showInWindow(second!.tabId!)
 
-  // `orca terminal send --text ...` run from this worktree's directory, without --terminal.
+  // `whale terminal send --text ...` run from this worktree's directory, without --terminal.
   const handle = await runtime.resolveActiveTerminal(worktree)
 
   expect(handle).toBe(second!.handle)

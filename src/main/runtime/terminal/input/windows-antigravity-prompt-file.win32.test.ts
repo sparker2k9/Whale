@@ -52,7 +52,7 @@ describeOnWindows('Windows Antigravity prompt file real NTFS ACL boundary', () =
     }
     addon = loaded.addon
     sid = loaded.userSid
-    root = mkdtempSync(join(tmpdir(), 'orca-win-agy-acl-'))
+    root = mkdtempSync(join(tmpdir(), 'whale-win-agy-acl-'))
     // Inherit a broad foreign rule into children so hardening must strip it on real NTFS.
     addon.grantAccess(root, 'S-1-1-0', 0x1200a9, { inheritable: true, replace: false })
   })

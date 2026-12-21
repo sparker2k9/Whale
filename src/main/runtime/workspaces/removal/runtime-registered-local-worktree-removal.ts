@@ -116,7 +116,7 @@ async function acceptRuntimeRegisteredLocalWorktreeRemoval(args: {
   let archiveHookSkipped: ArchiveHookSkipped | undefined
   if (hooks?.scripts.archive) {
     if (!args.runHooks) {
-      warning = `orca.yaml archive hook skipped for ${canonicalPath}; pass --run-hooks to run it.`
+      warning = `whale.yaml archive hook skipped for ${canonicalPath}; pass --run-hooks to run it.`
       console.warn(`[hooks] ${warning}`)
       archiveHookSkipped = { reason: 'skipped' }
     } else if (

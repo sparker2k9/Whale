@@ -1,10 +1,10 @@
-import type { OrcaRuntimeService } from '../orca-runtime'
+import type { WhaleRuntimeService } from '../whale-runtime'
 
 const resumes = new WeakMap<WeakKey, PromiseWithResolvers<void>>()
 
 /** One signal per runtime and freeze, including installer staging before Electron starts quitting. */
 export function pendingWindowOwnershipResume(
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
 ): Promise<void> | undefined {
   if (!runtime.windowOwnership?.isFrozenForQuit()) {
     return undefined

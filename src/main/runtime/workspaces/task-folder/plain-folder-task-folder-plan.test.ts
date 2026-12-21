@@ -15,7 +15,7 @@ function setPlatform(platform: NodeJS.Platform): void {
 }
 
 async function createWorkspaceDir(): Promise<string> {
-  const workspaceDir = await fs.mkdtemp(path.join(os.tmpdir(), 'orca-plain-plan-'))
+  const workspaceDir = await fs.mkdtemp(path.join(os.tmpdir(), 'whale-plain-plan-'))
   tempDirs.push(workspaceDir)
   return workspaceDir
 }

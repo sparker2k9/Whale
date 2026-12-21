@@ -4,15 +4,15 @@ import { SkillCloudService } from './skill-cloud-package-service'
 
 const sharing = { enabled: true }
 
-vi.mock('../../orca-profiles/profile-index-store', () => ({
-  ensureActiveOrcaProfile: () => ({ profile: { id: 'p', cloud: { userId: 'u' } } })
+vi.mock('../../whale-profiles/profile-index-store', () => ({
+  ensureActiveWhaleProfile: () => ({ profile: { id: 'p', cloud: { userId: 'u' } } })
 }))
-vi.mock('../../orca-profiles/cloud-auth/profile-cloud-auth-config', () => ({
-  getOrcaCloudAuthConfig: () => ({ configured: true, config: {} })
+vi.mock('../../whale-profiles/cloud-auth/profile-cloud-auth-config', () => ({
+  getWhaleCloudAuthConfig: () => ({ configured: true, config: {} })
 }))
 // The refresh is where a slow token exchange lets the switch change before the write.
-vi.mock('../../orca-profiles/cloud-session/profile-cloud-session-refresh', () => ({
-  runWithFreshOrcaCloudSession: async (
+vi.mock('../../whale-profiles/cloud-session/profile-cloud-session-refresh', () => ({
+  runWithFreshWhaleCloudSession: async (
     _config: unknown,
     _active: unknown,
     _userDataPath: string,

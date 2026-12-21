@@ -133,7 +133,7 @@ describe('replyBeforeCallerStop', () => {
   })
 
   it('stops owned terminals and reports archiveHookSkipped when purging a missing unregistered checkout', async () => {
-    const root = await realpath(await mkdtemp(join(tmpdir(), 'orca-missing-unregistered-')))
+    const root = await realpath(await mkdtemp(join(tmpdir(), 'whale-missing-unregistered-')))
     tempDirs.push(root)
     const missingPath = join(root, 'gone-wt')
     const worktreeId = `repo-1::${missingPath}`
@@ -194,7 +194,7 @@ describe('replyBeforeCallerStop', () => {
   })
 
   it('includes archiveHookSkipped on early replies for requireMissingCheckout stale registrations', async () => {
-    const root = await realpath(await mkdtemp(join(tmpdir(), 'orca-missing-stale-')))
+    const root = await realpath(await mkdtemp(join(tmpdir(), 'whale-missing-stale-')))
     tempDirs.push(root)
     const repoPath = join(root, 'repo')
     const wtPath = join(root, 'wt')

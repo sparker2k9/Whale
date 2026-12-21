@@ -5,12 +5,12 @@ import {
   QUIET_BOT_CHAT_SWEEP_INTERVAL_MS
 } from '../../../bots/bot-finished-chat-sweeps'
 import type { RuntimeStructuredAgentSessionHostBootstrapContext } from '../../agent-session/installation/runtime-structured-agent-session-bootstrap'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 
 /** The chat host's start pass and daily quiet sweep that close finished bot chats; the start pass
  *  first puts Default bots' Home chats on the Settings default, then wakes the bot chats a restart held. */
 export function structuredHostBotChatSweeps(
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
 ): Pick<
   RuntimeStructuredAgentSessionHostBootstrapContext,
   'closeFinishedBotChatsOnStart' | 'onIdleSweepTick'

@@ -88,7 +88,7 @@ describe('a main-held pane’s start', () => {
       return tab?.terminal?.panes.find((pane) => pane.leafId === LEAF)?.status
     }
     // Simulate a pre-daemon placement pass marking the bound pane sleeping before the surviving PTY connects.
-    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: notePaneSleeping is declared on OrcaRuntimeWithFailedStartPanes in the runtime inheritance chain.
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: notePaneSleeping is declared on WhaleRuntimeWithFailedStartPanes in the runtime inheritance chain.
     const internals = runtime as unknown as {
       notePaneSleeping: (key: string) => void
     }
@@ -154,7 +154,7 @@ describe('a main-held pane’s start', () => {
       kill: () => true,
       getForegroundProcess: async () => null
     })
-    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: notePaneSleeping is declared on OrcaRuntimeWithFailedStartPanes.
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: notePaneSleeping is declared on WhaleRuntimeWithFailedStartPanes.
     const internals = runtime as unknown as { notePaneSleeping: (key: string) => void }
     internals.notePaneSleeping(paneKey)
     expect(publishedStatus()).toBe('sleeping')

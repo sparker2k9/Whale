@@ -14,7 +14,7 @@ import { resolveDraftPasteReadyTimeoutMs } from '../../../../shared/agent-launch
 import { TUI_AGENT_CONFIG } from '../../../../shared/agent-launch/catalog/tui-agent-config'
 import { draftPasteReadySignalHasMarker } from '../../../../shared/agent-launch/startup/readiness/draft-paste-ready-scanner'
 import { nameOnlyIdleNeedsCorroboration } from './tui-idle-evidence'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 import {
   failOnLaunchedAgentExit,
   launchedAgentExitMessage,
@@ -27,7 +27,7 @@ import {
   waitForLaunchTuiIdle,
   type AntigravityAnnouncementDismissRuntime
 } from './antigravity-announcement-dismiss'
-import { waitForCarriedWorkerReady } from './carried-worker-prompt-readiness'
+import { waitFWhalerriedWorkerReady } from './carried-worker-prompt-readiness'
 
 export type LaunchedAgentReadinessLane = 'composer-marker' | 'tui-idle'
 
@@ -36,12 +36,12 @@ export function getLaunchedAgentReadinessLane(agent: TuiAgent): LaunchedAgentRea
 }
 
 export type LaunchedAgentReadinessRuntime = Pick<
-  OrcaRuntimeService,
+  WhaleRuntimeService,
   'waitForTerminal' | 'waitForFreshWorkerComposer'
 > &
   Partial<
     Pick<
-      OrcaRuntimeService,
+      WhaleRuntimeService,
       'getPtyLivenessVerdict' | 'readExitedLaunchOutput' | 'wakeSleptAgentHandle'
     > &
       LaunchedAgentExitRuntime &
@@ -220,7 +220,7 @@ export async function waitForWorkerAgentReady(
     reusesTerminal: boolean
     timeoutMs: number
     creation?: TerminalReadinessCreation
-    carriedPrompt?: Parameters<typeof waitForCarriedWorkerReady>[2]
+    carriedPrompt?: Parameters<typeof waitFWhalerriedWorkerReady>[2]
     signal?: AbortSignal
   }
 ): Promise<RuntimeTerminalWait> {
@@ -236,7 +236,7 @@ export async function waitForWorkerAgentReady(
     const result = await (agent && !args.reusesTerminal
       ? waitWatchingForAgentExit(runtime, handle, agent, args.creation, args.signal, (signal) =>
           carriedPrompt
-            ? waitForCarriedWorkerReady(runtime, handle, carriedPrompt, args.timeoutMs, signal)
+            ? waitFWhalerriedWorkerReady(runtime, handle, carriedPrompt, args.timeoutMs, signal)
             : waitForWorkerStartComposer(runtime, handle, agent, args.timeoutMs, signal)
         )
       : // A reused pane's agent queues or steers a task sent mid-turn, as it does mail.

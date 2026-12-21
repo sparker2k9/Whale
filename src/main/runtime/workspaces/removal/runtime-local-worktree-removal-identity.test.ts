@@ -112,7 +112,7 @@ async function initRepo(path: string): Promise<void> {
 }
 
 beforeEach(async () => {
-  scratchDir = await realpath(await mkdtemp(join(tmpdir(), 'orca-removal-identity-')))
+  scratchDir = await realpath(await mkdtemp(join(tmpdir(), 'whale-removal-identity-')))
 })
 
 afterEach(async () => {
@@ -351,7 +351,7 @@ it('preserves a folder restored at the original path when retrying a trashed wor
   await writeFile(join(worktreePath, 'old.txt'), 'old\n')
 
   const trashPath = await renameDirectoryToWorktreeTrash(worktreePath)
-  expect(trashPath).toMatch(/[/\\]\.orca-trash-[0-9a-f-]{36}$/i)
+  expect(trashPath).toMatch(/[/\\]\.whale-trash-[0-9a-f-]{36}$/i)
   expect(existsSync(worktreePath)).toBe(false)
 
   // Restore a completely different folder at the original path before the retry runs.
@@ -419,10 +419,10 @@ it('preserves a folder restored at the original path when retrying a trashed wor
   expect(existsSync(join(worktreePath, 'restored.txt'))).toBe(true)
 })
 
-it('preserves unrecorded sibling .orca-trash-* folders during startup sweep', async () => {
+it('preserves unrecorded sibling .whale-trash-* folders during startup sweep', async () => {
   const workspaceRoot = join(scratchDir, 'workspaces')
   const liveWorktree = join(workspaceRoot, 'live-wt')
-  const unrecordedTrash = join(workspaceRoot, '.orca-trash-11111111-2222-3333-4444-555555555555')
+  const unrecordedTrash = join(workspaceRoot, '.whale-trash-11111111-2222-3333-4444-555555555555')
   await mkdir(liveWorktree, { recursive: true })
   await writeFile(join(liveWorktree, 'keep.txt'), 'live\n')
   await mkdir(join(unrecordedTrash, 'nested'), { recursive: true })
@@ -435,14 +435,14 @@ it('preserves unrecorded sibling .orca-trash-* folders during startup sweep', as
   expect(existsSync(join(liveWorktree, 'keep.txt'))).toBe(true)
 })
 
-it('preserves a folder renamed to .orca-trash-* before its removal record is persisted', async () => {
+it('preserves a folder renamed to .whale-trash-* before its removal record is persisted', async () => {
   const workspaceRoot = join(scratchDir, 'workspaces')
   const worktreePath = join(workspaceRoot, 'checkout')
   await mkdir(worktreePath, { recursive: true })
   await writeFile(join(worktreePath, 'inflight.txt'), 'keep\n')
 
   const trashPath = await renameDirectoryToWorktreeTrash(worktreePath)
-  expect(trashPath).toMatch(/[/\\]\.orca-trash-[0-9a-f-]{36}$/i)
+  expect(trashPath).toMatch(/[/\\]\.whale-trash-[0-9a-f-]{36}$/i)
 
   const result = await sweepStaleWorktreeTrash([workspaceRoot])
 
@@ -456,7 +456,7 @@ it('deletes a recorded pending trashPath only via startup recovery after restart
   const worktreePath = join(workspaceRoot, 'checkout')
   const recordsDir = join(scratchDir, 'records')
   await initRepo(repoPath)
-  const trashPath = join(workspaceRoot, '.orca-trash-22222222-3333-4444-8555-666666666666')
+  const trashPath = join(workspaceRoot, '.whale-trash-22222222-3333-4444-8555-666666666666')
   await mkdir(trashPath, { recursive: true })
   await writeFile(join(trashPath, 'old.txt'), 'old\n')
 
@@ -511,7 +511,7 @@ it('deletes a recorded pending trashPath only via startup recovery after restart
   expect(await readWorktreeRemovalRecords(recordsDir)).toEqual([])
 })
 
-it('keeps a failed rollback and rescue .orca-trash-* folder intact across restart and sweep with no trashPath persisted', async () => {
+it('keeps a failed rollback and rescue .whale-trash-* folder intact across restart and sweep with no trashPath persisted', async () => {
   const repoPath = join(scratchDir, 'repo')
   const workspaceRoot = join(scratchDir, 'workspaces')
   const worktreePath = join(workspaceRoot, 'checkout')
@@ -560,7 +560,7 @@ it('keeps a failed rollback and rescue .orca-trash-* folder intact across restar
     onRenameHook = undefined
   }
 
-  expect(trappedTrashPath).toMatch(/[/\\]\.orca-trash-[0-9a-f-]{36}$/i)
+  expect(trappedTrashPath).toMatch(/[/\\]\.whale-trash-[0-9a-f-]{36}$/i)
   expect(existsSync(join(trappedTrashPath!, 'replacement.txt'))).toBe(true)
   expect((await readWorktreeRemovalRecords(recordsDir))[0]?.trashPath).toBeUndefined()
 
@@ -610,7 +610,7 @@ it('never has both startup sweep and recovery delete the same recorded trashPath
   const worktreePath = join(workspaceRoot, 'checkout')
   const recordsDir = join(scratchDir, 'records')
   await initRepo(repoPath)
-  const trashPath = join(workspaceRoot, '.orca-trash-33333333-4444-4555-8666-777777777777')
+  const trashPath = join(workspaceRoot, '.whale-trash-33333333-4444-4555-8666-777777777777')
   await mkdir(trashPath, { recursive: true })
   await writeFile(join(trashPath, 'old.txt'), 'old\n')
 
@@ -673,14 +673,14 @@ it('never has both startup sweep and recovery delete the same recorded trashPath
   }
 })
 
-it('rescues a replacement folder out of .orca-trash-* if post-rename verification fails and rollback cannot restore the original path', async () => {
+it('rescues a replacement folder out of .whale-trash-* if post-rename verification fails and rollback cannot restore the original path', async () => {
   const workspaceRoot = join(scratchDir, 'workspaces')
   const worktreePath = join(workspaceRoot, 'checkout')
   await mkdir(worktreePath, { recursive: true })
   await writeFile(join(worktreePath, 'replacement.txt'), 'keep me\n')
 
   // Wrong expectedMarker triggers post-rename mismatch; a non-empty original path cannot happen in single-thread without racing,
-  // so verify that even on rollback, nothing matching .orca-trash-* remains and replacement.txt survives a sweep.
+  // so verify that even on rollback, nothing matching .whale-trash-* remains and replacement.txt survives a sweep.
   await expect(
     renameDirectoryToWorktreeTrash(worktreePath, { expectedMarker: 'nonexistent#999' })
   ).rejects.toThrow('A different checkout is now at')
@@ -695,7 +695,7 @@ it('does not purge metadata or emit removed when a live checkout occupies the or
   const worktreePath = join(scratchDir, 'checkout')
   await initRepo(repoPath)
   await git(['worktree', 'add', '-q', worktreePath, '-b', 'replacement'], repoPath)
-  const trashPath = join(scratchDir, '.orca-trash-aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee')
+  const trashPath = join(scratchDir, '.whale-trash-aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee')
   await mkdir(trashPath, { recursive: true })
   await writeFile(join(trashPath, 'old.txt'), 'old\n')
 

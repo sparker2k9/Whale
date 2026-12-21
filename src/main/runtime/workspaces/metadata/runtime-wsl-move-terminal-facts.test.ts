@@ -2,8 +2,8 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { OrcaRuntimeService } from '../../orca-runtime'
-import { getDefaultWorkspaceSession } from '../../../../shared/orca-profiles/constants'
+import { WhaleRuntimeService } from '../../whale-runtime'
+import { getDefaultWorkspaceSession } from '../../../../shared/whale-profiles/constants'
 import type { WorkspaceSessionState } from '../../../../shared/workspace-session/workspace-session-state-types'
 import {
   partialRuntimeStore,
@@ -27,7 +27,7 @@ afterEach(() => {
 function relaunchedRuntime(
   listProcesses: () => Promise<{ id: string; cwd: string; title: string }[]>
 ) {
-  folder = mkdtempSync(join(tmpdir(), 'orca-wsl-move-census-'))
+  folder = mkdtempSync(join(tmpdir(), 'whale-wsl-move-census-'))
   const session: WorkspaceSessionState = {
     ...getDefaultWorkspaceSession(),
     tabsByWorktree: {
@@ -54,7 +54,7 @@ function relaunchedRuntime(
     }
   }
   const workspace = storeFolderWorkspace({ id: 'ws', projectGroupId: 'group', folderPath: folder })
-  const runtime = new OrcaRuntimeService(
+  const runtime = new WhaleRuntimeService(
     withDurableRuntimeStore(
       partialRuntimeStore({
         getFolderWorkspaces: () => [workspace],
@@ -74,7 +74,7 @@ function relaunchedRuntime(
   return runtime
 }
 
-const livePtyIds = (runtime: OrcaRuntimeService): string[] =>
+const livePtyIds = (runtime: WhaleRuntimeService): string[] =>
   runtime.listWslMoveLiveTerminals([WORKSPACE]).map((terminal) => terminal.ptyId)
 
 describe("a WSL move's terminal census", () => {

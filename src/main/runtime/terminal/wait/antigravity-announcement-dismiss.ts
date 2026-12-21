@@ -1,6 +1,6 @@
 import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
 import type { RuntimeTerminalWait } from '../../../../shared/terminal/runtime/runtime-terminal-contracts'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 import { hasAntigravityAnnouncementBanner } from './antigravity-readiness-screen'
 import type { LaunchedAgentForeground } from './launched-agent-foreground'
 
@@ -10,10 +10,10 @@ const POST_ESC_OUTPUT_WAIT_MS = 750
 const POST_ESC_REPAINT_SETTLE_MS = 150
 
 export type AntigravityAnnouncementDismissRuntime = Pick<
-  OrcaRuntimeService,
+  WhaleRuntimeService,
   'readTerminal' | 'sendTerminal'
 > &
-  Partial<Pick<OrcaRuntimeService, 'subscribeToTerminalData' | 'getTerminalPtyIdForHandle'>> & {
+  Partial<Pick<WhaleRuntimeService, 'subscribeToTerminalData' | 'getTerminalPtyIdForHandle'>> & {
     readLaunchedAgentForeground?: (
       ptyId: string,
       agent: 'antigravity'
@@ -28,7 +28,7 @@ function canDismissAntigravityAnnouncement(
 
 /** Wait for fresh worker TUI readiness; if Antigravity stops on a dismissible startup announcement card, dismiss it with Esc and re-verify readiness. */
 export async function waitForLaunchTuiIdle(
-  runtime: Pick<OrcaRuntimeService, 'waitForTerminal'> &
+  runtime: Pick<WhaleRuntimeService, 'waitForTerminal'> &
     Partial<AntigravityAnnouncementDismissRuntime>,
   handle: string,
   agent: TuiAgent,
@@ -120,7 +120,7 @@ export async function dismissAntigravityAnnouncementBanners(args: {
 }
 
 function waitForOutputOrDelay(
-  runtime: Partial<Pick<OrcaRuntimeService, 'subscribeToTerminalData'>>,
+  runtime: Partial<Pick<WhaleRuntimeService, 'subscribeToTerminalData'>>,
   ptyId: string | null,
   maxWaitMs: number,
   signal?: AbortSignal

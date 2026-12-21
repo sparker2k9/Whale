@@ -29,7 +29,7 @@ const bridgeRepo: Repo = {
 let directory: string
 
 beforeEach(async () => {
-  directory = await mkdtemp(join(tmpdir(), 'orca-skill-wsl-gate-'))
+  directory = await mkdtemp(join(tmpdir(), 'whale-skill-wsl-gate-'))
   gate.checked = []
 })
 

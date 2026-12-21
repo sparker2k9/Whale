@@ -9,8 +9,8 @@ import {
   type WorkspaceIdentityHostHint
 } from '../../window-ownership/workspace-identity-resolution'
 import * as surfaceWorkspaceLookup from '../../window-ownership/runtime-surface-workspace-lookup'
-import type { OrcaRuntimeWithTouchMobileSessionTabsForWorktree as TouchMobileSessionTabsForWorktreeMethods } from '../../session-tabs/restoration/mobile-session-membership'
-import { OrcaRuntimeWithSyncWindowGraph } from '../../session-graph/session-window-graph'
+import type { WhaleRuntimeWithTouchMobileSessionTabsForWorktree as TouchMobileSessionTabsForWorktreeMethods } from '../../session-tabs/restoration/mobile-session-membership'
+import { WhaleRuntimeWithSyncWindowGraph } from '../../session-graph/session-window-graph'
 import {
   collectRuntimeBrowserPageIds,
   emptyMobileSessionTabsSnapshot,
@@ -29,7 +29,7 @@ import {
 } from '../../../../shared/remote-runtime/session-graph/runtime-session-contracts'
 import type { PaneStartStatuses } from './pane-start-statuses'
 import { isHeadlessBuiltPublication } from '../../session-tabs/publication/mobile-session-snapshot-equality'
-import type { OrcaRuntimeWithStoredMobileSnapshotHasStalePreservedTab as PublicationPreservationMethods } from '../../session-tabs/restoration/mobile-session-publication-preservation'
+import type { WhaleRuntimeWithStoredMobileSnapshotHasStalePreservedTab as PublicationPreservationMethods } from '../../session-tabs/restoration/mobile-session-publication-preservation'
 import type { BrowserTabLiveRowFields } from '../../../browser/guest-lifecycle/manager/browser-tab-live-row-fields'
 import { getRuntimeBrowserPageRegistry } from '../../browser/client-pages/runtime-browser-page-registry'
 import { runtimeBrowserEngineSessionTabs } from '../../browser/installation/runtime-browser-commands-factory'
@@ -45,7 +45,7 @@ const NO_LIVE_PAGE: BrowserTabLiveRowFields = { certificateFailure: null }
 
 const MAIN_REPUBLISH = { includeAgentSenders: false, republishedByMain: true } as const
 
-export abstract class OrcaRuntimeWithMainSurfaces extends OrcaRuntimeWithSyncWindowGraph {
+export abstract class WhaleRuntimeWithMainSurfaces extends WhaleRuntimeWithSyncWindowGraph {
   abstract get workspaceLayoutReads(): WorkspaceLayoutReads
   declare protected readonly paneStartStatuses: PaneStartStatuses
 

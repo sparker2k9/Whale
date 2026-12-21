@@ -28,7 +28,7 @@ import {
   startsPanes
 } from '../recovery/layout-command-pane-starts'
 import { allocateTerminalPaneIdentity } from '../identity/runtime-terminal-pane-identity'
-import { OrcaRuntimeWithCreateTerminal } from './terminal-create'
+import { WhaleRuntimeWithCreateTerminal } from './terminal-create'
 import { mainOwnsTabLayout } from './main-owned-tab-layout'
 import { isLaunchStarting } from './launch-evidence'
 import { isHoldingForNewerProtocolDaemon } from '../../../daemon/providers/routing/daemon-newer-protocol-hold'
@@ -40,7 +40,7 @@ import {
   writeWindowTab,
   type WindowTabStartInputs
 } from './window-tab-start-inputs'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 import type { RuntimePtyWorktreeRecord } from '../records/runtime-terminal-state-records'
 import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
 import { isHostShuttingDown } from '../../../startup/quit/host-shutdown-state'
@@ -64,7 +64,7 @@ export async function startKeepingFailedPane<T>(
   }
 }
 
-export abstract class OrcaRuntimeWithFailedStartPanes extends OrcaRuntimeWithCreateTerminal {
+export abstract class WhaleRuntimeWithFailedStartPanes extends WhaleRuntimeWithCreateTerminal {
   /** `ref` is the terminal whose title changed or the pane key whose start facts did. */
   protected abstract markPaneLiveTitlesDirty(ref: string): void
   abstract applyLayoutCommand(command: WindowLayoutCommand): Promise<LayoutApplyReply>
@@ -223,7 +223,7 @@ export abstract class OrcaRuntimeWithFailedStartPanes extends OrcaRuntimeWithCre
   /** Start the window's saved first pane under its ids; host_not_owned preserves window starts when the switch is off or main does not own the tab. */
   startWindowTabTerminal(
     // The launch lifecycle runs as main's agent launches do, against the whole service.
-    this: OrcaRuntimeService,
+    this: WhaleRuntimeService,
     worktreeId: string,
     pane: { tabId: string; leafId: string },
     opts: WindowTabCreateOptions & WindowTabStartInputs

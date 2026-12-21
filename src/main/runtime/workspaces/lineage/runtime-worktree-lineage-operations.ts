@@ -1,4 +1,4 @@
-import { OrcaRuntimeWithResolveBrowserNetworkExecutionHostForWorktree } from '../../terminal/launch/terminal-workspace-scope'
+import { WhaleRuntimeWithResolveBrowserNetworkExecutionHostForWorktree } from '../../terminal/launch/terminal-workspace-scope'
 import { getRepoExecutionHostId } from '../../../../shared/execution-host/execution-host'
 import type {
   WorktreeLineageInput,
@@ -14,7 +14,7 @@ import type {
 } from '../../../../shared/worktree/lineage-types'
 import type { WorkspaceKey } from '../../../../shared/workspace/identity/workspace-scope'
 import type { Repo } from '../../../../shared/repository/repo-types'
-export abstract class RuntimeWorktreeLineageOperations extends OrcaRuntimeWithResolveBrowserNetworkExecutionHostForWorktree {
+export abstract class RuntimeWorktreeLineageOperations extends WhaleRuntimeWithResolveBrowserNetworkExecutionHostForWorktree {
   /** `childRepo` scopes the parent to the new worktree's execution host (#12757). */
   resolveLineageForWorktreeCreate(
     input?: WorktreeLineageInput,

@@ -48,7 +48,7 @@ async function readStatusToken(root: string) {
 }
 
 it('refuses a stale commit before touching the index and stages only reviewed literal paths', async () => {
-  const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'orca-reviewed-')))
+  const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'whale-reviewed-')))
   tempDirs.push(root)
   git(root, 'init', '-q', '-b', 'main')
   git(root, 'config', 'user.name', 'Test')
@@ -79,7 +79,7 @@ function diffHeaders(diff: string): string[] {
 }
 
 it('diffs a bracketed path literally instead of as a glob', async () => {
-  const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'orca-companion-diff-')))
+  const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'whale-companion-diff-')))
   tempDirs.push(root)
   const pagesDir = path.join(root, 'pages')
   await fs.mkdir(pagesDir)
@@ -118,7 +118,7 @@ it.skipIf(process.platform === 'win32')(
   'previews an untracked symlink without reading its target',
   async () => {
     const parent = await fs.realpath(
-      await fs.mkdtemp(path.join(os.tmpdir(), 'orca-companion-link-'))
+      await fs.mkdtemp(path.join(os.tmpdir(), 'whale-companion-link-'))
     )
     tempDirs.push(parent)
     const root = path.join(parent, 'repo')
@@ -141,7 +141,9 @@ it.skipIf(process.platform === 'win32')(
 it.skipIf(process.platform === 'win32')(
   'diffs a POSIX file name containing a literal backslash',
   async () => {
-    const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'orca-companion-diff-')))
+    const root = await fs.realpath(
+      await fs.mkdtemp(path.join(os.tmpdir(), 'whale-companion-diff-'))
+    )
     tempDirs.push(root)
     git(root, 'init', '-q', '-b', 'main')
     const literalName = 'docs\\guide.ts'
@@ -165,7 +167,9 @@ it.each([
   // `rev-parse --abbrev-ref HEAD` prints `heads/release` here.
   { name: 'a branch a tag shares its name with', tag: 'release' }
 ])('pushes $name to the remote branch of the same name', async ({ tag }) => {
-  const parent = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'orca-companion-push-')))
+  const parent = await fs.realpath(
+    await fs.mkdtemp(path.join(os.tmpdir(), 'whale-companion-push-'))
+  )
   tempDirs.push(parent)
   const remote = path.join(parent, 'remote.git')
   const root = path.join(parent, 'web')
@@ -222,7 +226,9 @@ it.each([
     expected: 'https://dev.azure.com/contoso/Fabrikam/_git/web/pullrequestcreate?sourceRef=release'
   }
 ])('opens the create-PR page for $name', async ({ remoteUrl, expected }) => {
-  const parent = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'orca-companion-push-')))
+  const parent = await fs.realpath(
+    await fs.mkdtemp(path.join(os.tmpdir(), 'whale-companion-push-'))
+  )
   tempDirs.push(parent)
   const remote = path.join(parent, 'remote.git')
   const root = path.join(parent, 'web')

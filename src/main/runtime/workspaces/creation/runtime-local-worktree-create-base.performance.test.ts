@@ -21,7 +21,7 @@ async function git(cwd: string, ...argv: string[]): Promise<string> {
 }
 
 async function createRepo(): Promise<{ root: string; repoPath: string; topicOid: string }> {
-  const root = await realpath(await mkdtemp(join(tmpdir(), 'orca-local-base-probes-')))
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'whale-local-base-probes-')))
   roots.push(root)
   const repoPath = join(root, 'repo')
   await git(root, 'init', '--quiet', repoPath)

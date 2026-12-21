@@ -1,23 +1,23 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { OrcaRuntimeService } from '../../orca-runtime'
-import { waitForCarriedWorkerReady } from './carried-worker-prompt-readiness'
+import { WhaleRuntimeService } from '../../whale-runtime'
+import { waitFWhalerriedWorkerReady } from './carried-worker-prompt-readiness'
 
 const FIXED_TEST_TIME_MS = 1_767_225_600_000
 
-describe('waitForCarriedWorkerReady', () => {
+describe('waitFWhalerriedWorkerReady', () => {
   afterEach(() => {
     vi.useRealTimers()
     vi.restoreAllMocks()
   })
 
   it('honors an already-aborted signal before returning a stored brief fetch', async () => {
-    const runtime = new OrcaRuntimeService(null)
+    const runtime = new WhaleRuntimeService(null)
     const onBriefWon = vi.fn()
     const controller = new AbortController()
     controller.abort()
 
     await expect(
-      waitForCarriedWorkerReady(
+      waitFWhalerriedWorkerReady(
         runtime,
         'term_worker',
         {
@@ -37,7 +37,7 @@ describe('waitForCarriedWorkerReady', () => {
     vi.useFakeTimers()
     vi.setSystemTime(FIXED_TEST_TIME_MS)
 
-    const runtime = new OrcaRuntimeService(null)
+    const runtime = new WhaleRuntimeService(null)
     let waitCalls = 0
     vi.spyOn(runtime, 'waitForTerminal').mockImplementation((_handle, opts) => {
       waitCalls += 1
@@ -73,7 +73,7 @@ describe('waitForCarriedWorkerReady', () => {
 
     let briefListener: (() => void) | undefined
     let fetched = false
-    const waitPromise = waitForCarriedWorkerReady(
+    const waitPromise = waitFWhalerriedWorkerReady(
       runtime,
       'term_worker',
       {
@@ -112,7 +112,7 @@ describe('waitForCarriedWorkerReady', () => {
       exitCode: null,
       blockedReason: 'agent-sign-in-prompt'
     })
-    const blocked = await waitForCarriedWorkerReady(
+    const blocked = await waitFWhalerriedWorkerReady(
       runtime,
       'term_worker',
       {

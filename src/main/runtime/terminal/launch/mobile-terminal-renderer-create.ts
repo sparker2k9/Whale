@@ -2,7 +2,7 @@ import { applyRemoteViewerLaunchEnv } from './remote-viewer-launch-env'
 import type { MobileTerminalCommandOptions, MobileTerminalCommand } from './mobile-terminal-startup'
 import type { RuntimePtyWorktreeRecord } from '../records/runtime-terminal-state-records'
 import type { TerminalWorkspaceLaunchScope } from '../../orchestration/terminal-authority/structured-sessions/runtime-legacy-worker-terminal-recovery-types'
-import { OrcaRuntimeWithMobileChatForkCreate } from './mobile-terminal-chat-fork-create'
+import { WhaleRuntimeWithMobileChatForkCreate } from './mobile-terminal-chat-fork-create'
 import type { RuntimeMobileSessionCreateTerminalResult } from '../../../../shared/remote-runtime/session-graph/runtime-session-contracts'
 import { getRuntimeDesktopSurface } from '../../construction/runtime-desktop-surface'
 import {
@@ -20,7 +20,7 @@ import type { MobileTerminalCreateOptions } from './mobile-terminal-create'
 import { windowOwns } from '../../session-tabs/person/person-workspace-target'
 import { noteCallerOpenedTerminal } from '../../rpc/server/pairing/paired-terminal-creators'
 
-export abstract class OrcaRuntimeWithRunCreateMobileSessionTerminal extends OrcaRuntimeWithMobileChatForkCreate {
+export abstract class WhaleRuntimeWithRunCreateMobileSessionTerminal extends WhaleRuntimeWithMobileChatForkCreate {
   protected abstract resolveMobileSessionTerminalCommand(
     workspace: TerminalWorkspaceLaunchScope,
     opts: MobileTerminalCommandOptions

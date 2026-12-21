@@ -1,4 +1,4 @@
-import { OrcaRuntimeWithRunCreateMobileSessionTerminal } from './mobile-terminal-renderer-create'
+import { WhaleRuntimeWithRunCreateMobileSessionTerminal } from './mobile-terminal-renderer-create'
 import type { TerminalWorkspaceLaunchScope } from '../../orchestration/terminal-authority/structured-sessions/runtime-legacy-worker-terminal-recovery-types'
 import type { WorktreeStartupLaunch } from '../../../../shared/worktree/creation/launch-types'
 import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
@@ -71,7 +71,7 @@ function normalizeOriginConnectionId(connectionId: string | null | undefined): s
   return connectionId?.trim() || null
 }
 
-export abstract class OrcaRuntimeWithResolveMobileSessionTerminalCommand extends OrcaRuntimeWithRunCreateMobileSessionTerminal {
+export abstract class WhaleRuntimeWithResolveMobileSessionTerminalCommand extends WhaleRuntimeWithRunCreateMobileSessionTerminal {
   /** The `--resume` launch for a pane's recorded agent session, as the host window's cold restore builds it. */
   protected resolveMobileSessionResumeCommand(
     workspace: TerminalWorkspaceLaunchScope,
@@ -169,7 +169,7 @@ export abstract class OrcaRuntimeWithResolveMobileSessionTerminalCommand extends
           // Quote for the execution host, even when the mobile client runs another OS.
           platform: launchRuntime.platform,
           shell: agentLaunchQuotingShell(launchRuntime),
-          // SSH uses relay-shim orca, never the local Linux orca-ide rename.
+          // SSH uses relay-shim whale, never the local Linux whale-ide rename.
           isRemote: Boolean(workspace.connectionId)
         })
       ),

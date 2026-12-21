@@ -14,7 +14,7 @@ import { AgentLaunchTabClosedError } from '../../../../shared/agent-launch/contr
 import { agentLaunchFailureCode } from '../../rpc/methods/agent-launch/agent-launch-failure-code'
 import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
 import type { RuntimeTerminalCreate } from '../../../../shared/terminal/runtime/runtime-terminal-create-contract'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 import type { Store } from '../../../persistence/loading-store/store'
 import type { TerminalCreateOptions } from './terminal-create-options'
 import type {
@@ -156,7 +156,7 @@ export type WindowTabCreateOptions = Omit<
 type Create = (opts: WindowTabCreateOptions) => Promise<RuntimeTerminalCreate>
 
 export type WindowTabStartHost = {
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
   store: { getWorkspaceSession?: Store['getWorkspaceSession'] } | null | undefined
   pasteDraft: (handle: string, draft: { agent: TuiAgent; content: string }) => void
   /** Main will not paste this draft, and the window armed no paste of its own. */

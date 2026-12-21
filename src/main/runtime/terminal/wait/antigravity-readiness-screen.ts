@@ -7,7 +7,7 @@ import { hasAntigravityInteractiveDialog } from './antigravity-permission-prompt
 import type { RuledScreen } from './screen-input-veto'
 
 const COMPOSER_CARET_RE = /^>(?:$|\s)/
-// Why String.raw: the orcad bundle must stay ASCII, and oxfmt unescapes \uXXXX in regex literals.
+// Why String.raw: the whaled bundle must stay ASCII, and oxfmt unescapes \uXXXX in regex literals.
 const BRAILLE_SPINNER_RE = new RegExp(String.raw`^[\u2800-\u28ff]`)
 const SIGNING_IN_LINE_RE = new RegExp(String.raw`^(?:[\u2800-\u28ff]\s*)?signing in\.\.\.$`, 'i')
 // agy 1.4.x-1.5.x renders announcement cards with a left bar (`┃ esc to dismiss`); also match light/double/ASCII variants.

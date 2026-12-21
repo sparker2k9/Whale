@@ -6,7 +6,7 @@ import { LAYOUT_CACHE_ORACLE_ENV } from '../../../../shared/workspace-layout/lay
 import {
   getDefaultSettings,
   getDefaultWorkspaceSession
-} from '../../../../shared/orca-profiles/constants'
+} from '../../../../shared/whale-profiles/constants'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 import type { WorkspaceSessionState } from '../../../../shared/workspace-session/workspace-session-state-types'
 import { createCodexSessionResumeLaunchPreparation } from '../../../codex/history/resume/codex-session-resume-launch-preparation'
@@ -21,7 +21,7 @@ import { ptySpawnPaneFromIds } from '../../../ipc/pty/host-env/spawn-pane-env'
 import { prepareRuntimePtySpawn } from '../../../ipc/pty/runtime/spawn-preflight'
 import { makeRuntimePtySpawnTestDeps } from '../../../ipc/pty/runtime/spawn-preflight-test-deps-fixture'
 import { createRuntimePtySpawnState } from '../../../ipc/pty/runtime/spawn-state'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 import {
   withDurableRuntimeStore,
   withRuntimePaneAdmission
@@ -45,7 +45,7 @@ vi.mock(
 )
 
 /** Main's side of a layout command, as the layout writer runs it. */
-class LayoutCommandRunProbe extends OrcaRuntimeService {
+class LayoutCommandRunProbe extends WhaleRuntimeService {
   commandRun(command: WindowLayoutCommand): LayoutCommandRunOptions | undefined {
     return this.layoutCommandRun(command)
   }
@@ -59,8 +59,8 @@ let dataDir = ''
 
 beforeEach(async () => {
   vi.stubEnv(LAYOUT_CACHE_ORACLE_ENV, '1')
-  dataDir = await mkdtemp(join(tmpdir(), 'orca-restart-pane-codex-'))
-  vi.stubEnv('ORCA_USER_DATA_PATH', dataDir)
+  dataDir = await mkdtemp(join(tmpdir(), 'whale-restart-pane-codex-'))
+  vi.stubEnv('WHALE_USER_DATA_PATH', dataDir)
   // The system Codex home (~/.codex) is trusted for resume: keep it inside the temp dir.
   vi.stubEnv('HOME', join(dataDir, 'home'))
   vi.stubEnv('USERPROFILE', join(dataDir, 'home'))

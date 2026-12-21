@@ -10,7 +10,7 @@ import {
   LOCAL_EXECUTION_HOST_ID,
   type ExecutionHostId
 } from '../../../../shared/execution-host/execution-host'
-import { getDefaultWorkspaceSession } from '../../../../shared/orca-profiles/constants'
+import { getDefaultWorkspaceSession } from '../../../../shared/whale-profiles/constants'
 import type * as LoadModule from '../../../../shared/workspace-layout/persistence/workspace-layout-load'
 import type * as ReportModule from '../../../../shared/workspace-layout/persistence/workspace-layout-load-report'
 import type { Tab } from '../../../../shared/workspace-layout/tab-groups/tab-types'

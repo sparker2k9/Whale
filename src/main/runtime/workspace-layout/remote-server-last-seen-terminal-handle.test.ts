@@ -29,7 +29,7 @@ function diffLayout(a: PublishedWorkspaceLayout, b: PublishedWorkspaceLayout) {
 describe('offline last-seen saved terminalHandle retention', () => {
   const tempDirs: string[] = []
   const makeTempDir = (): string => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-last-seen-handle-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-last-seen-handle-'))
     tempDirs.push(dir)
     return dir
   }

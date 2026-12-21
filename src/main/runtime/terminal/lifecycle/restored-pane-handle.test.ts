@@ -3,7 +3,7 @@ import { withBoundPane } from '../layout/bind-first-pane.test-fixture'
 import {
   setupLayoutOwnerRuntime,
   WORKTREE_ID
-} from '../layout/orca-runtime-layout-owner-start-fixture'
+} from '../layout/whale-runtime-layout-owner-start-fixture'
 
 it('keeps the replacement pane handle when inventory replays the previous process handle', async () => {
   const worktreeId = WORKTREE_ID

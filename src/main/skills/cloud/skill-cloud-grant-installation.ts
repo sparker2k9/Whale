@@ -15,7 +15,7 @@ import type {
 } from '../../../shared/skills/installation/skill-install-contract'
 import type { SkillCloudDownloadGrant } from '../../../shared/skills/sharing/skill-cloud-contract'
 import { getRuntimeEnvironmentStatus } from '../../ipc/runtime-environments/status/runtime-environment-status-probe'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { skillInstallFailureFromError } from '../install/skill-install-operation-error'
 import { recordSkillCapabilityAbsence } from '../observability/skill-operation-observability'
 import {
@@ -64,14 +64,14 @@ function bundleFailureResult(
         digest: skill.digest,
         status: failure.category === 'cancelled' ? ('cancelled' as const) : ('failed' as const),
         placements: [],
-        errorCategory: failure.code,
+        errWhaletegory: failure.code,
         failure
       }))
   }
 }
 
 export async function installSkillBundleCloudGrant(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   grant: SkillCloudDownloadGrant,
   input: SkillBundleCloudGrantInstallInput,
   signal?: AbortSignal,
@@ -142,7 +142,7 @@ export async function installSkillBundleCloudGrant(
 }
 
 export async function installSkillCloudGrant(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   grant: SkillCloudDownloadGrant,
   input: SkillCloudGrantInstallInput,
   signal?: AbortSignal
@@ -210,7 +210,7 @@ export async function installSkillCloudGrant(
         name: grant.version.name,
         packageDigest: request.package.packageDigest,
         placements: [],
-        errorCategory: failure.code,
+        errWhaletegory: failure.code,
         failure
       }
     }

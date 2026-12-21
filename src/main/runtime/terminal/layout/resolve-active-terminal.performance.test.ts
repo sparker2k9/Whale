@@ -1,5 +1,5 @@
 import { expect, it, vi } from 'vitest'
-import { setupTerminals, WORKTREE_ID } from './orca-runtime-layout-owner-start-fixture'
+import { setupTerminals, WORKTREE_ID } from './whale-runtime-layout-owner-start-fixture'
 
 // #70308 projected every pane's agent status for each implicit terminal command.
 it('resolves the shown terminal without reading provider status for the worktree', async ({

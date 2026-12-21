@@ -1,4 +1,4 @@
-import { OrcaRuntimeWithMaybeHydrateHeadlessFromRenderer } from './headless-terminal-hydration'
+import { WhaleRuntimeWithMaybeHydrateHeadlessFromRenderer } from './headless-terminal-hydration'
 import type { RuntimeHeadlessTerminal } from '../records/runtime-terminal-state-records'
 import { getLoadedHeadlessEmulator } from '../../../daemon/emulation/headless-emulator-loader'
 import { shouldForwardHeadlessTerminalQueryReply } from './headless-terminal-query-reply-policy'
@@ -15,7 +15,7 @@ import {
 } from '../../../../shared/terminal/pty/native-process/xterm-conpty-options'
 import { getRegisteredSshState } from '../../../ssh/targets/ssh-target-registry'
 
-export abstract class OrcaRuntimeWithCreatePtyHeadlessTerminalState extends OrcaRuntimeWithMaybeHydrateHeadlessFromRenderer {
+export abstract class WhaleRuntimeWithCreatePtyHeadlessTerminalState extends WhaleRuntimeWithMaybeHydrateHeadlessFromRenderer {
   /** SSH and paired-runtime panes run on their host's PTY, so the ConPTY model follows that machine. */
   private windowsPtyForHeadlessPty(ptyId: string): XtermConptyOptions | undefined {
     // Why the id too: main's copy starts on the first byte, before a restored relay PTY has a record.

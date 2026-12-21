@@ -12,8 +12,8 @@ const execFileAsync = promisify(execFile)
 async function initGitRepo(dir: string, branch: string, file: string): Promise<void> {
   await fs.mkdir(dir, { recursive: true })
   await execFileAsync('git', ['init', '-b', branch], { cwd: dir })
-  await execFileAsync('git', ['config', 'user.email', 'test@orca.local'], { cwd: dir })
-  await execFileAsync('git', ['config', 'user.name', 'Orca Test'], { cwd: dir })
+  await execFileAsync('git', ['config', 'user.email', 'test@whale.local'], { cwd: dir })
+  await execFileAsync('git', ['config', 'user.name', 'Whale Test'], { cwd: dir })
   await fs.writeFile(path.join(dir, file), 'initial\n', 'utf8')
   await execFileAsync('git', ['add', '.'], { cwd: dir })
   await execFileAsync('git', ['commit', '-m', 'init'], { cwd: dir })
@@ -29,7 +29,7 @@ describe('multi-repo Source Control & nested .git discovery', () => {
   })
 
   it('invalidates a reviewed gitlink when an already modified nested HEAD advances', async () => {
-    const root = await fs.mkdtemp(path.join(os.tmpdir(), 'orca-task-gitlink-'))
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), 'whale-task-gitlink-'))
     tempDirs.push(root)
     const parent = path.join(root, 'repo')
     const child = path.join(parent, 'child')
@@ -53,7 +53,7 @@ describe('multi-repo Source Control & nested .git discovery', () => {
   })
 
   it('retains both rename paths without consuming the following porcelain record', async () => {
-    const root = await fs.mkdtemp(path.join(os.tmpdir(), 'orca-task-rename-'))
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), 'whale-task-rename-'))
     tempDirs.push(root)
     const member = path.join(root, 'member')
     await initGitRepo(member, 'main', 'old name.txt')
@@ -68,7 +68,7 @@ describe('multi-repo Source Control & nested .git discovery', () => {
   })
 
   it('discovers nested repos + linked worktrees, skips node_modules & ignored paths, and aggregates status', async () => {
-    const root = await fs.mkdtemp(path.join(os.tmpdir(), 'orca-multirepo-sc-'))
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), 'whale-multirepo-sc-'))
     tempDirs.push(root)
 
     // Root folder itself is a git repo containing two nested independent repos + ignored repo + node_modules repo.
@@ -91,7 +91,7 @@ describe('multi-repo Source Control & nested .git discovery', () => {
     await initGitRepo(nmRepoDir, 'main', 'pkg.json')
 
     // Create a linked worktree inside the workspace to verify `.git` file detection.
-    const externalOrigin = await fs.mkdtemp(path.join(os.tmpdir(), 'orca-wt-origin-'))
+    const externalOrigin = await fs.mkdtemp(path.join(os.tmpdir(), 'whale-wt-origin-'))
     tempDirs.push(externalOrigin)
     await initGitRepo(externalOrigin, 'main', 'lib.ts')
     const linkedWtDir = path.join(root, 'linked-lib')

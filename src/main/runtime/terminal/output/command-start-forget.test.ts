@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 
-class CommandStartRuntime extends OrcaRuntimeService {
+class CommandStartRuntime extends WhaleRuntimeService {
   get trackedCommandStarts(): number {
     return this.commandStartedAtByPtyId.size
   }

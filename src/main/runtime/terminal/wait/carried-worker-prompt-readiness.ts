@@ -1,7 +1,7 @@
 import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
 import type { RuntimeTerminalWait } from '../../../../shared/terminal/runtime/runtime-terminal-contracts'
 import type { RuntimeTerminalPromptDelivery } from '../../../../shared/terminal/runtime/runtime-terminal-send-contract'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 import {
   waitForLaunchTuiIdle,
   type AntigravityAnnouncementDismissRuntime
@@ -19,7 +19,7 @@ export type CarriedWorkerPromptReadiness = {
   onObservedPrompt?: (prompt: RuntimeTerminalPromptDelivery) => void
 }
 
-export type CarriedWorkerReadinessRuntime = Pick<OrcaRuntimeService, 'waitForTerminal'> &
+export type CarriedWorkerReadinessRuntime = Pick<WhaleRuntimeService, 'waitForTerminal'> &
   Partial<AntigravityAnnouncementDismissRuntime>
 
 /**
@@ -27,7 +27,7 @@ export type CarriedWorkerReadinessRuntime = Pick<OrcaRuntimeService, 'waitForTer
  * existing turn-start observation — never composer idle. Blocked screens and exits still surface
  * immediately; timeout hands off to the awaiting-agent background path and its 10-minute report.
  */
-export function waitForCarriedWorkerReady(
+export function waitFWhalerriedWorkerReady(
   runtime: CarriedWorkerReadinessRuntime,
   handle: string,
   carried: CarriedWorkerPromptReadiness,

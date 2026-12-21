@@ -88,7 +88,7 @@ function failingListing(): Promise<{ stdout: Buffer }> {
 }
 
 beforeEach(async () => {
-  scratchDir = await realpath(await mkdtemp(join(tmpdir(), 'orca-removal-unconfirmed-')))
+  scratchDir = await realpath(await mkdtemp(join(tmpdir(), 'whale-removal-unconfirmed-')))
 })
 
 afterEach(async () => {
@@ -111,7 +111,7 @@ async function interruptedTrashedRemoval(): Promise<{
   const workspaceRoot = join(scratchDir, 'workspaces')
   const recordsDir = join(scratchDir, 'records')
   await initRepo(repoPath)
-  const trashPath = join(workspaceRoot, '.orca-trash-22222222-3333-4444-8555-666666666666')
+  const trashPath = join(workspaceRoot, '.whale-trash-22222222-3333-4444-8555-666666666666')
   await mkdir(trashPath, { recursive: true })
   await writeFile(join(trashPath, 'old.txt'), 'old\n')
   const record: WorktreeRemovalRecord = {
@@ -189,7 +189,7 @@ it('keeps records unconfirmed when Git cannot be read after a runtime orphan cle
   await initRepo(repoPath)
   await git(['worktree', 'add', '-q', worktreePath, '-b', 'feature'], repoPath)
   const savedGitFile = await readFile(join(worktreePath, '.git'), 'utf8')
-  // Git no longer lists the checkout, but its folder and marker remain, so Orca trashes it as an orphan.
+  // Git no longer lists the checkout, but its folder and marker remain, so Whale trashes it as an orphan.
   await git(['worktree', 'remove', '--force', worktreePath], repoPath)
   await mkdir(worktreePath, { recursive: true })
   await writeFile(join(worktreePath, '.git'), savedGitFile)

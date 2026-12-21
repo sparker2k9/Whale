@@ -13,14 +13,14 @@ describe('skillCloudRequest', () => {
 
     await expect(
       skillCloudRequest({
-        apiUrl: 'https://share.onorca.dev',
+        apiUrl: 'https://share.onwhale.dev',
         path: '/v1/skill-packages',
         authToken: 'token-1',
         signal: undefined
       })
     ).resolves.toEqual({ packages: [] })
     expect(String(sessionFetch.mock.calls[0]?.[0])).toBe(
-      'https://share.onorca.dev/v1/skill-packages'
+      'https://share.onwhale.dev/v1/skill-packages'
     )
     expect(sessionFetch.mock.calls[0]?.[1]).toMatchObject({
       method: 'GET',

@@ -24,7 +24,7 @@ describe('DSH skill discovery', () => {
   })
 
   it('offers DSH-only home skills to the DSH picker and not to other agents', async () => {
-    const home = await mkdtemp(join(tmpdir(), 'orca-dsh-skills-'))
+    const home = await mkdtemp(join(tmpdir(), 'whale-dsh-skills-'))
     try {
       vi.stubEnv('HOME', home)
       vi.stubEnv('USERPROFILE', home)
@@ -48,7 +48,7 @@ describe('DSH skill discovery', () => {
   })
 
   it("offers a repo's .dsh/skills to the DSH picker and not to other agents", async () => {
-    const repo = await mkdtemp(join(tmpdir(), 'orca-dsh-project-skills-'))
+    const repo = await mkdtemp(join(tmpdir(), 'whale-dsh-project-skills-'))
     try {
       const dir = join(repo, '.dsh', 'skills', 'dsh-project')
       await mkdir(dir, { recursive: true })

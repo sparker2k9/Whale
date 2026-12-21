@@ -3,7 +3,7 @@ import type { CrewRuntimeReaders } from '../../orchestration/crew/crew-runtime-w
 import { existsSync } from 'node:fs'
 import type { OrchestrationDb } from '../../orchestration/db/orchestration-db'
 import { CrewChanges } from '../../orchestration/crew/crew-changes'
-import { OrcaRuntimeWithWebhookOperations } from './webhook-operations'
+import { WhaleRuntimeWithWebhookOperations } from './webhook-operations'
 import type { RuntimeStore } from '../../construction/runtime-store-contract'
 import type { RuntimeClientEvent } from '../../../../shared/remote-runtime/session-graph/runtime-client-events'
 import { getStructuredAgentSessionHost } from '../../../native-chat/agent-session-wire/host/structured-agent-session-registry'
@@ -23,7 +23,7 @@ export type RuntimeCrewReadModelHost = {
   onClientEvent: (listener: (event: RuntimeClientEvent) => void) => () => void
 }
 
-export abstract class OrcaRuntimeWithCrewOperations extends OrcaRuntimeWithWebhookOperations {
+export abstract class WhaleRuntimeWithCrewOperations extends WhaleRuntimeWithWebhookOperations {
   abstract readonly agentTransitions: Pick<AgentTransitionDetector, 'subscribe'>
 
   private unwatchCrewDb: (() => void) | undefined

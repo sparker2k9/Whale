@@ -1,7 +1,7 @@
 import type { TerminalIdentityReadContext } from '../query/terminal-identity-read-context'
 import type { WorkspaceSessionPartitionId } from '../../../../shared/workspace-session/teammate-homes-session-partition'
 import { sleepingRecordsEquivalentIgnoringCaptureTime } from '../../../../shared/agent-session/lifecycle/resume/agent-resume-record-equivalence'
-import { OrcaRuntimeWithStopTerminalsForWorktree } from './worktree-terminal-stop'
+import { WhaleRuntimeWithStopTerminalsForWorktree } from './worktree-terminal-stop'
 import { launchStatement } from '../launch/launch-evidence'
 import type { RuntimePtyWorktreeRecord } from '../records/runtime-terminal-state-records'
 import {
@@ -31,7 +31,7 @@ import { parseExecutionHostId } from '../../../../shared/execution-host/executio
 import { parsePaneKey } from '../../../../shared/workspace-layout/stable-pane-id'
 import type { WorkspaceSessionState } from '../../../../shared/workspace-session/workspace-session-state-types'
 
-export abstract class OrcaRuntimeWithWorktreeSleepResumeRecording extends OrcaRuntimeWithStopTerminalsForWorktree {
+export abstract class WhaleRuntimeWithWorktreeSleepResumeRecording extends WhaleRuntimeWithStopTerminalsForWorktree {
   /** Capture after earlier status writes so their saved copy participates in exact cleanup. */
   readSavedResumeSource(
     worktreeId: string,
@@ -166,7 +166,7 @@ export abstract class OrcaRuntimeWithWorktreeSleepResumeRecording extends OrcaRu
     context?: TerminalIdentityReadContext
   ): RuntimePtyWorktreeRecord | null
 
-  /** Main's word on the Orca launch running in this pane now; the one check every saved note passes. */
+  /** Main's word on the Whale launch running in this pane now; the one check every saved note passes. */
   getLaunchStatementForPaneKey: PaneLaunchConfigOf = (paneKey, agent) =>
     launchStatement(this.getPtyRecordForPaneKey(paneKey), agent)
 

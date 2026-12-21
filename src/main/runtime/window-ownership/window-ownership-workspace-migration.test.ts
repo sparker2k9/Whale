@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../shared/execution-host/execution-host'
-import { getDefaultWorkspaceSession } from '../../../shared/orca-profiles/constants'
+import { getDefaultWorkspaceSession } from '../../../shared/whale-profiles/constants'
 import {
   MAIN_WINDOW_KEY,
   WINDOW_OWNERSHIP_PAYLOAD_VERSION,
@@ -221,7 +221,7 @@ function createUpgradableStore(
     writeSerializedState: () => {}
   }
   const store = new Store({
-    dataFile: join(dir, 'orca-state.json'),
+    dataFile: join(dir, 'whale-state.json'),
     profileStateAuthority: authority,
     skipLayoutOwnerLoadRepairs: true
   })
@@ -451,7 +451,7 @@ describe('multi-repo project upgrade window ownership migration', () => {
   })
 
   it('keeps popped-out workspace and tab windows showing their content live, isolates host twins, and reopens both on restart', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-upgrade-ownership-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-upgrade-ownership-'))
     dirs.push(dir)
     const { store, notesPath } = createUpgradableStore(dir)
     stores.push(store)
@@ -687,7 +687,7 @@ describe('multi-repo project upgrade window ownership migration', () => {
   })
 
   it('heals already-persisted stale local claims on restore via priorWorktreeIds without remapping paired-host twins', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-upgrade-heal-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-upgrade-heal-'))
     dirs.push(dir)
     const { store } = createUpgradableStore(dir)
     stores.push(store)
@@ -788,7 +788,7 @@ describe('multi-repo project upgrade window ownership migration', () => {
   })
 
   it('delivers migratedLocalWorktreeIds on the synchronous ownership broadcast while profile flush is held with a second claimed workspace', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-upgrade-held-flush-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-upgrade-held-flush-'))
     dirs.push(dir)
     const siblingFolderId = '22222222-3333-4444-8555-666666666666'
     const siblingFolderKey = folderWorkspaceKey(siblingFolderId)

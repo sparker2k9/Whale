@@ -1,5 +1,5 @@
 import {
-  OrcaRuntimeWithResolveExitWaiters,
+  WhaleRuntimeWithResolveExitWaiters,
   type DeliveryRefusal
 } from '../wait/terminal-wait-settlements'
 import {
@@ -33,7 +33,7 @@ type ArmedTurnStop = {
   lease: TerminalTurnStopLease
 }
 
-export abstract class OrcaRuntimeWithTerminalTurnStops extends OrcaRuntimeWithResolveExitWaiters {
+export abstract class WhaleRuntimeWithTerminalTurnStops extends WhaleRuntimeWithResolveExitWaiters {
   protected readonly terminalTurnStops = new TerminalTurnStops({
     observeTurn: (target) => this.observeTerminalTurn(target),
     redeliver: (target) => this.redeliverAfterTurnStop(target),
@@ -66,7 +66,7 @@ export abstract class OrcaRuntimeWithTerminalTurnStops extends OrcaRuntimeWithRe
   }
 
   protected override deliveryRefusal(ptyId: string, deliveryTakesOver = false): DeliveryRefusal {
-    // Why first: Orca pressed this agent's Stop key, and its own typing waits for that turn to end.
+    // Why first: Whale pressed this agent's Stop key, and its own typing waits for that turn to end.
     return this.ptysById.has(ptyId) &&
       this.terminalTurnStops.holds(ptyId, deliveryTakesOver && this.ptysById.get(ptyId)?.connected)
       ? { kind: 'stopping' }

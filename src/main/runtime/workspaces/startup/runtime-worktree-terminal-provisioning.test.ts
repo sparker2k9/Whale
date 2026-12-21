@@ -18,7 +18,7 @@ import {
 it.skipIf(process.platform === 'win32')(
   'a wait-for-setup wrapped setup records its completion token and prints it when it ends',
   async () => {
-    const directory = mkdtempSync(join(tmpdir(), 'orca-wrapped-setup-'))
+    const directory = mkdtempSync(join(tmpdir(), 'whale-wrapped-setup-'))
     try {
       const runnerScriptPath = join(directory, 'setup.sh')
       writeFileSync(runnerScriptPath, 'echo installing\nexit 3\n')
@@ -75,7 +75,7 @@ it.skipIf(process.platform === 'win32')(
 it.skipIf(process.platform === 'win32')(
   'tracked setup and its gated agent keep the terminal PATH',
   () => {
-    const directory = mkdtempSync(join(tmpdir(), 'orca-tracked-setup-path-'))
+    const directory = mkdtempSync(join(tmpdir(), 'whale-tracked-setup-path-'))
     try {
       for (const source of ['terminal', 'profile']) {
         mkdirSync(join(directory, source))

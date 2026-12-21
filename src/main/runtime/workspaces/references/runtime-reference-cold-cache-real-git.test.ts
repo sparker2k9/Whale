@@ -6,7 +6,7 @@ import { removeTempDirs } from '../../../../shared/testing/remove-temp-dirs.test
 import type { WorktreeMeta } from '../../../../shared/worktree/meta-types'
 import { gitExecFileAsync } from '../../../git/command-runner/git-exec-file'
 import { partialRuntimeStore } from '../../construction/test-context/runtime-store-partial-fixture'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 
 function meta(instanceId: string): WorktreeMeta {
   return {
@@ -26,7 +26,7 @@ function meta(instanceId: string): WorktreeMeta {
 }
 
 it('reports the real branch and workspace name from a cold worktree cache', async () => {
-  const root = await realpath(await mkdtemp(join(tmpdir(), 'orca-reference-cold-')))
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'whale-reference-cold-')))
   onTestFinished(() => removeTempDirs([root]))
   const main = join(root, 'repo')
   const linked = join(root, 'b2')
@@ -66,7 +66,7 @@ it('reports the real branch and workspace name from a cold worktree cache', asyn
     }
   }
   const coldRuntime = () =>
-    new OrcaRuntimeService(
+    new WhaleRuntimeService(
       partialRuntimeStore({
         getRepos: () => [repo],
         getRepo: (id) => (id === repo.id ? repo : undefined),

@@ -1,4 +1,4 @@
-// Main/orcad gate and loud failure reporting for the test-only layout cache oracle.
+// Main/whaled gate and loud failure reporting for the test-only layout cache oracle.
 
 import { appendFile } from 'node:fs/promises'
 import {

@@ -1,4 +1,4 @@
-import { OrcaRuntimeWithForegroundInspection } from './workspace-foreground-inspection'
+import { WhaleRuntimeWithForegroundInspection } from './workspace-foreground-inspection'
 import {
   type RuntimeNavigationTarget,
   navigationTargetsClients,
@@ -45,7 +45,7 @@ import type { RpcCallerScope } from '../../rpc/callers/rpc-caller-scope'
 
 type HostWindowOutcome = 'requested' | 'none' | 'unavailable'
 
-export abstract class OrcaRuntimeWithActivateManagedWorktree extends OrcaRuntimeWithForegroundInspection {
+export abstract class WhaleRuntimeWithActivateManagedWorktree extends WhaleRuntimeWithForegroundInspection {
   protected abstract toAgentSessionOptions(
     preferences: AgentLaunchPreferences | undefined
   ): Record<string, string> | undefined

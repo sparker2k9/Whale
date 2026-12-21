@@ -188,7 +188,7 @@ export async function materializePlainFolderTaskFolder(args: {
         branch: branchName,
         ...(gitdirPath ? { gitdirPath } : {}),
         ...(gitMarkerInode ? { gitMarkerInode, gitMarkerIdentityOrigin: 'creation' as const } : {}),
-        branchCreatedByOrca: true
+        branchCreatedByWhale: true
       })
     }
 
@@ -211,7 +211,7 @@ export async function materializePlainFolderTaskFolder(args: {
       updatedAt: now
     }
     await fs.writeFile(
-      path.join(taskRootPath, '.orca-task-folder.json'),
+      path.join(taskRootPath, '.whale-task-folder.json'),
       `${JSON.stringify(record, null, 2)}\n`,
       { encoding: 'utf8', flag: 'wx' }
     )

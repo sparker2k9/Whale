@@ -5,7 +5,7 @@ import type {
   RuntimePtyTitleTrackerEntry
 } from '../records/runtime-terminal-state-records'
 import type { RuntimeSyncedLeaf } from '../../../../shared/remote-runtime/session-graph/runtime-session-contracts'
-import { OrcaRuntimeWithPreparePtyExecutionContext } from '../launch/terminal-execution-context'
+import { WhaleRuntimeWithPreparePtyExecutionContext } from '../launch/terminal-execution-context'
 import { advertisedUrlWatcher } from '../../../ports/advertised-url-watcher'
 import { appendNormalizedToTailBuffer } from './tail/terminal-tail-buffer'
 import { normalizeTerminalChunk } from './terminal-ansi-normalization'
@@ -28,7 +28,7 @@ import {
 } from './pty-chunk-osc-title-prescan'
 import { recordPtyExplicitAgentStatus } from './pty-explicit-agent-status'
 
-export abstract class OrcaRuntimeWithOnPtyData extends OrcaRuntimeWithPreparePtyExecutionContext {
+export abstract class WhaleRuntimeWithOnPtyData extends WhaleRuntimeWithPreparePtyExecutionContext {
   protected abstract recordOsc7MetadataForPty(
     ptyId: string,
     data: string

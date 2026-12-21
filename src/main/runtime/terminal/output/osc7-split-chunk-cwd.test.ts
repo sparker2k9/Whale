@@ -1,8 +1,8 @@
 import { expect, it } from 'vitest'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 import { TerminalOscCwdTitleScanner } from '../../../daemon/emulation/terminal-osc-cwd-title-scanner'
 
-class CwdProbeRuntime extends OrcaRuntimeService {
+class CwdProbeRuntime extends WhaleRuntimeService {
   trackedCwd(ptyId: string): string | undefined {
     return this.terminalCwdByPtyId.get(ptyId)
   }

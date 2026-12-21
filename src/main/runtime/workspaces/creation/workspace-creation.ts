@@ -5,7 +5,7 @@ import {
 } from '../lineage/runtime-worktree-lineage-resolution'
 import { RuntimeLineageError, LINEAGE_PARENT_AMBIGUOUS } from '../lineage/runtime-lineage-error'
 import type { Repo } from '../../../../shared/repository/repo-types'
-import { OrcaRuntimeWithGroupFolderSetup } from './runtime-group-folder-setup-host'
+import { WhaleRuntimeWithGroupFolderSetup } from './runtime-group-folder-setup-host'
 import type { RuntimeManagedWorktreeCreateArgs } from './runtime-managed-worktree-create-types'
 import type { CreateWorktreeResult } from '../../../../shared/worktree/create-types'
 import type { Worktree } from '../../../../shared/worktree/types'
@@ -20,16 +20,16 @@ import type { WorkspaceCreationHandle } from '../lifecycle/workspace-lifecycle-c
 import { workspaceLifecycleKey } from '../lifecycle/workspace-lifecycle-commands'
 import { getRepoExecutionHostId } from '../../../../shared/execution-host/execution-host'
 import { withProjectWorktreeCreate } from '../../../workspaces/creation/worktree-create-in-flight'
-import { extendOrcaWorktreeSettle } from '../../../ipc/worktrees/listing/orca-worktree-mutation-echo'
+import { extendWhaleWorktreeSettle } from '../../../ipc/worktrees/listing/whale-worktree-mutation-echo'
 import { createdWorktreeLifecycleIdentity } from '../lifecycle/worktree-lifecycle-event'
 
-export abstract class OrcaRuntimeWithCreateManagedWorktree extends OrcaRuntimeWithGroupFolderSetup {
+export abstract class WhaleRuntimeWithCreateManagedWorktree extends WhaleRuntimeWithGroupFolderSetup {
   abstract resolveLineageForWorktreeCreate(
     input?: WorktreeLineageInput,
     childRepo?: Repo
   ): Promise<WorktreeLineageResolution>
 
-  /** Overridden by OrcaRuntimeWithWindowOwnership to place newly created/re-created worktrees before terminals bind. */
+  /** Overridden by WhaleRuntimeWithWindowOwnership to place newly created/re-created worktrees before terminals bind. */
   protected async noteWorkspaceCreated(_worktree: Worktree): Promise<void> {}
 
   async createManagedWorktree(
@@ -236,7 +236,7 @@ export abstract class OrcaRuntimeWithCreateManagedWorktree extends OrcaRuntimeWi
     // Invalidate this repo's authorized-root cache so CLI creates work; global invalidation needlessly rescans every repo.
     invalidateAuthorizedRootsCacheForRepo(store, repo)
 
-    extendOrcaWorktreeSettle(repo.id)
+    extendWhaleWorktreeSettle(repo.id)
     notifyLineageRepos(this.notifyWorktreesChanged.bind(this), repo.id, lineage?.parentWorktreeId)
     const terminalResult = await startRuntimeLocalWorktreeTerminals({
       request: args,

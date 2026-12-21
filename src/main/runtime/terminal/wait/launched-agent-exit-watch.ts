@@ -3,7 +3,7 @@ import { createOsc133CommandFinishedScanner } from '../../../../shared/terminal/
 import { terminalSafe } from '../../../../shared/terminal/output/terminal-safe-text'
 import { sliceTailAtCodeUnitLimit } from '../../../../shared/text/surrogate-safe-text-slice'
 import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 import { applyTerminalLineControls } from '../output/tail/terminal-tail-line-controls'
 
 const COMMAND_STARTED_MARK = '\x1b]133;C'
@@ -20,7 +20,7 @@ const SHELL_RETURN_READ_DELAYS_MS = [
 ]
 
 export type LaunchedAgentExitRuntime = Pick<
-  OrcaRuntimeService,
+  WhaleRuntimeService,
   'readLaunchedAgentForeground' | 'subscribeToTerminalData' | 'readRecentTerminalOutput'
 >
 

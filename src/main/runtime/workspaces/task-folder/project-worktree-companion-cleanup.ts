@@ -151,7 +151,7 @@ export async function cleanupCompanionMembersForWorktree(args: {
 }): Promise<void> {
   const rootIdentity = await assertRealTaskFolderRoot(args.taskFolderRoot)
   const normalizedAnchor = args.anchorCheckoutPath ? path.resolve(args.anchorCheckoutPath) : null
-  const manifestPath = path.join(args.taskFolderRoot, '.orca-task-folder.json')
+  const manifestPath = path.join(args.taskFolderRoot, '.whale-task-folder.json')
   // On retry after partial failure, only revisit members still pending in the manifest.
   const manifestState = rootIdentity ? await readPendingManifestState(manifestPath) : null
   const targetMembers = (
@@ -239,12 +239,12 @@ export async function cleanupCompanionMembersForWorktree(args: {
             }
           })
         }
-        // Only delete branches Orca created AND that were still checked out in this companion worktree.
+        // Only delete branches Whale created AND that were still checked out in this companion worktree.
         if (
           args.deleteBranch &&
           member.branch &&
           !member.branch.startsWith('-') &&
-          member.branchCreatedByOrca === true &&
+          member.branchCreatedByWhale === true &&
           checkedOutBranch === member.branch
         ) {
           const wslDistro = parseWslUncPath(member.sourcePath)?.distro

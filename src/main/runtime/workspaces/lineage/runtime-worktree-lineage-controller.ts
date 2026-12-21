@@ -23,7 +23,7 @@ import type { OrchestrationDb } from '../../orchestration/db/orchestration-db'
 import type { RuntimeStore } from '../../construction/runtime-store-contract'
 import type { ResolvedWorktree } from '../catalog/runtime-worktree-path-identity'
 import type {
-  WorkspaceSelectorCandidate,
+  WorkspaceSelectWhalendidate,
   WorkspaceSelectorOptions
 } from '../catalog/workspace-selector-candidates'
 import { readStoreInstallationId } from '../../hosts/platform-probe/host-descriptor'
@@ -50,7 +50,7 @@ type RuntimeWorktreeLineageDependencies = {
   resolveWorkspace(
     selector: string,
     options?: WorkspaceSelectorOptions
-  ): Promise<WorkspaceSelectorCandidate>
+  ): Promise<WorkspaceSelectWhalendidate>
   showTerminal(handle: string): Promise<{ worktreeId: string }>
   readBotWorkspacePlace?: (
     workspaceId: string,
@@ -164,7 +164,7 @@ export class RuntimeWorktreeLineageController {
       return {
         reason: conflict
           ? "this terminal's contexts name different workspaces."
-          : "Orca couldn't find this terminal's workspace."
+          : "Whale couldn't find this terminal's workspace."
       }
     }
     const { parent, capture } = resolution
@@ -173,10 +173,10 @@ export class RuntimeWorktreeLineageController {
       parent.type === 'folder' ? { id: parent.workspaceKey } : parent.worktree
     )
     if (!ref) {
-      return { reason: "Orca couldn't confirm this workspace's identity." }
+      return { reason: "Whale couldn't confirm this workspace's identity." }
     }
     if (!isCrossStoreInferredSource(capture.source)) {
-      return { reason: "Orca couldn't tell which workspace this command runs in." }
+      return { reason: "Whale couldn't tell which workspace this command runs in." }
     }
     const parentWorkspaceId = parent.type === 'folder' ? parent.workspaceKey : parent.worktree.id
     const parentHostId =

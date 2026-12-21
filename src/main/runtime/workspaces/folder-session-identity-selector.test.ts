@@ -1,7 +1,7 @@
-// `orca reference add` writes through the identity `reference.list` reports (#53244).
+// `whale reference add` writes through the identity `reference.list` reports (#53244).
 import { expect, it } from 'vitest'
 import { partialRuntimeStore } from '../construction/test-context/runtime-store-partial-fixture'
-import { OrcaRuntimeService } from '../orca-runtime'
+import { WhaleRuntimeService } from '../whale-runtime'
 import { OWNER_RPC_CALLER_SCOPE } from '../rpc/callers/rpc-caller-scope'
 import type { WorktreeMeta } from '../../../shared/worktree/meta-types'
 
@@ -37,7 +37,7 @@ it('resolves the identity selector reference.list reports for a folder-project s
     'repo::/proj': meta('root'),
     [SESSION_ID]: meta('uuid-1')
   }
-  const runtime = new OrcaRuntimeService(
+  const runtime = new WhaleRuntimeService(
     partialRuntimeStore({
       getRepos: () => [REPO],
       getRepo: (id) => (id === REPO.id ? REPO : undefined),

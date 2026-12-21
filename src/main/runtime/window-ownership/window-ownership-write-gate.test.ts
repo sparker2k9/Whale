@@ -36,7 +36,7 @@ import { setActiveSink } from '../../observability/tracer'
 import { runWithWindowWriteAttribution } from '../../observability/window-write-attribution'
 import { closeTestStores, createStore, testState } from '../../persistence/persistence-test-harness'
 import type { Store } from '../../persistence/loading-store/store'
-import type { OrcaRuntimeService } from '../orca-runtime'
+import type { WhaleRuntimeService } from '../whale-runtime'
 import {
   registerAppWindow,
   resetAppWindowRegistryForTests,
@@ -169,7 +169,7 @@ describe('multi-window ownership write gates and writer attribution', () => {
   let traceRecords: TraceRecord[]
 
   beforeEach(() => {
-    tempDir = mkdtempSync(join(tmpdir(), 'orca-window-write-gate-'))
+    tempDir = mkdtempSync(join(tmpdir(), 'whale-window-write-gate-'))
     testState.dir = tempDir
     ipcHandlers.clear()
     resetAppWindowRegistryForTests()
@@ -290,8 +290,8 @@ describe('multi-window ownership write gates and writer attribution', () => {
           : workspaceIdentityOf(LOCAL_EXECUTION_HOST_ID, key),
       closeTerminalSurfaceFromRenderer: closeSurfaceMock
     }
-    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: test double supplies only the OrcaRuntimeService fields read by registerSessionHandlers.
-    registerSessionHandlers(store, runtime as unknown as OrcaRuntimeService)
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: test double supplies only the WhaleRuntimeService fields read by registerSessionHandlers.
+    registerSessionHandlers(store, runtime as unknown as WhaleRuntimeService)
 
     // 1. Regression guard: current owner (main) closes 3 browser tabs while a secondary bot window is open.
     const ownerCloseResult = await invokeIpc(

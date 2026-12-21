@@ -18,7 +18,7 @@ describe('RuntimeTerminalPathResolver', () => {
   let missingFile: string
 
   beforeEach(async () => {
-    rootDir = await realpath(await mkdtemp(join(tmpdir(), 'orca-terminal-path-resolver-')))
+    rootDir = await realpath(await mkdtemp(join(tmpdir(), 'whale-terminal-path-resolver-')))
     workspaceDir = join(rootDir, 'workspace')
     outsideDir = join(rootDir, 'outside')
     outsideFile = join(outsideDir, 'report.html')
@@ -194,10 +194,10 @@ describe('RuntimeTerminalPathResolver taskFolderRoot fallback', () => {
 
   beforeEach(() => {
     invalidateAuthorizedRootsCache()
-    rootDir = realpathSync(mkdtempSync(join(tmpdir(), 'orca-terminal-path-resolver-')))
-    installFakeAppEnvironment({ getPath: (name) => join(rootDir, '.orca-app', name) })
+    rootDir = realpathSync(mkdtempSync(join(tmpdir(), 'whale-terminal-path-resolver-')))
+    installFakeAppEnvironment({ getPath: (name) => join(rootDir, '.whale-app', name) })
     taskRoot = join(rootDir, 'improve-mobile-chat-ui')
-    repoDir = join(taskRoot, 'orca')
+    repoDir = join(taskRoot, 'whale')
     mkdirSync(join(taskRoot, 'mobile-chat-review'), { recursive: true })
     mkdirSync(join(repoDir, 'src'), { recursive: true })
     writeFileSync(join(taskRoot, 'mobile-chat-review', 'grouping.html'), '<html></html>')
@@ -258,7 +258,7 @@ describe('RuntimeTerminalPathResolver taskFolderRoot fallback', () => {
         {
           id: 'repo-1',
           path: repoDir,
-          displayName: 'orca',
+          displayName: 'whale',
           badgeColor: '#000000',
           addedAt: 0
         }

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { getDefaultWorkspaceSession } from '../../../../shared/orca-profiles/constants'
+import { getDefaultWorkspaceSession } from '../../../../shared/whale-profiles/constants'
 import type { AgentStatusIpcPayload } from '../../../../shared/agent-status/contracts/agent-status-ipc-payload'
 import { hookStatusResumeCommand, resumeStatusFromHookRow } from './hook-status-resume-records'
 

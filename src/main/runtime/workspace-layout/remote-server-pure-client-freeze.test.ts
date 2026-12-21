@@ -13,7 +13,7 @@ import {
   toRuntimeExecutionHostId,
   type ExecutionHostId
 } from '../../../shared/execution-host/execution-host'
-import { getDefaultWorkspaceSession } from '../../../shared/orca-profiles/constants'
+import { getDefaultWorkspaceSession } from '../../../shared/whale-profiles/constants'
 import {
   LAYOUT_INTENTS_RUNTIME_CAPABILITY,
   LAYOUT_REMOTE_CLIENT_CAPABILITY
@@ -222,7 +222,7 @@ function makeSessionWithTerminal(
 describe('PR 4: pure-client runtime:* freeze, cache exclusion, and display-only last-seen store', () => {
   const tempDirs: string[] = []
   const makeTempDir = (): string => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-pr4-last-seen-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-pr4-last-seen-'))
     tempDirs.push(dir)
     return dir
   }

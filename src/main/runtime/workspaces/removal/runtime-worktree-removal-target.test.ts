@@ -2,12 +2,12 @@ import { mkdir, mkdtemp, open, readFile, realpath, writeFile } from 'node:fs/pro
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it, vi } from 'vitest'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { removeTree } from '../../../../shared/file-write/windows-transient-lock-removal'
 import { installRealWorkerThreadChildProcesses } from '../../../worker-thread-child-process/worker-thread-child-process-real.test-fixtures'
 import { listWorktreesStrict } from '../../../git/worktrees/catalog/worktree-listing'
 import { partialRuntimeStore } from '../../construction/test-context/runtime-store-partial-fixture'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 import { mergeWorktreeMetaForWrite } from '../../../persistence/loading-store/worktree-metadata/worktree-meta-write-normalization'
 import type { IPtyProvider } from '../../../providers/pty/provider-contract'
 import {
@@ -30,7 +30,7 @@ import {
 installRealWorkerThreadChildProcesses()
 
 async function initReplacementFixture() {
-  const scratch = await realpath(await mkdtemp(join(tmpdir(), 'orca-scoped-removal-')))
+  const scratch = await realpath(await mkdtemp(join(tmpdir(), 'whale-scoped-removal-')))
   const repoPath = join(scratch, 'repo')
   const path = join(scratch, 'checkout')
   const git = async (args: string[]) => {
@@ -41,7 +41,7 @@ async function initReplacementFixture() {
   await git(['init', '-q', '-b', 'main'])
   await git([
     '-c',
-    'user.name=Orca',
+    'user.name=Whale',
     '-c',
     'user.email=test@example.invalid',
     'commit',
@@ -58,7 +58,7 @@ async function initReplacementFixture() {
 it('refuses a replacement at the same path, branch and Git admin directory', async () => {
   const { scratch, path, canonicalPath, repo, git } = await initReplacementFixture()
   try {
-    const runtime = new OrcaRuntimeService(partialRuntimeStore({ getRepos: () => [repo] }))
+    const runtime = new WhaleRuntimeService(partialRuntimeStore({ getRepos: () => [repo] }))
     const target = await runtime.resolveWorktreeRemovalTarget(`path:${canonicalPath}`)
     const marker = join(path, '.git')
     // Holding the old inode prevents the filesystem from reusing it for the replacement marker.
@@ -95,7 +95,7 @@ it.each([
         getRepos: () => [repo],
         getRepo: (id) => (id === repo.id ? repo : undefined)
       })
-      const runtime = new OrcaRuntimeService(store)
+      const runtime = new WhaleRuntimeService(store)
       const queue = new WorkspaceLifecycleQueue()
       Object.defineProperty(runtime, 'workspaceLifecycle', { value: queue })
       const rpc = new RpcDispatcher({
@@ -169,7 +169,7 @@ it('refuses a nested child replaced with the same branch and HEAD after approval
     const listed = await listWorktreesStrict(repoPath)
     const parentInfo = listed.find((item) => item.path === canonicalPath)!
     const childInfo = listed.find((item) => item.path.endsWith('nested'))!
-    const runtime = new OrcaRuntimeService(partialRuntimeStore({ getRepos: () => [repo] }))
+    const runtime = new WhaleRuntimeService(partialRuntimeStore({ getRepos: () => [repo] }))
     const childMarker = join(childInfo.path, '.git')
     const originalChild = await open(childMarker)
     const lockEntered = Promise.withResolvers<void>()
@@ -229,7 +229,7 @@ it('refuses deletion when the project registration changes after target resoluti
       getRepoForHost: (id, hostId) =>
         id === registeredRepo.id && hostId === 'local' ? registeredRepo : undefined
     })
-    const runtime = new OrcaRuntimeService(store)
+    const runtime = new WhaleRuntimeService(store)
     const target = await runtime.resolveWorktreeRemovalTarget(`path:${canonicalPath}`)
     registeredRepo = { ...repo, path: join(scratch, 'other-repo') }
     await expect(
@@ -252,7 +252,7 @@ it('reports branchDeleted and branchDeleteOutcome through worktree.rm RPC', asyn
       getRepo: (id) => (id === repo.id ? repo : undefined),
       removeWorktreeMeta: () => {}
     })
-    const runtime = new OrcaRuntimeService(store)
+    const runtime = new WhaleRuntimeService(store)
     vi.spyOn(runtime, 'stopPtysForDestructiveWorktreeRemoval').mockResolvedValue(undefined)
     const rpc = new RpcDispatcher({ runtime, methods: [...WORKTREE_METHODS] })
 
@@ -310,7 +310,7 @@ it('reports branchDeleted and branchDeleteOutcome through worktree.rm RPC', asyn
     await gitInUnmerged(['add', 'work.txt'])
     await gitInUnmerged([
       '-c',
-      'user.name=Orca',
+      'user.name=Whale',
       '-c',
       'user.email=test@example.invalid',
       'commit',
@@ -366,7 +366,7 @@ it('asks beforePtyStop last, right before PTY teardown, and keeps the checkout w
       removeWorktreeMeta: () => {},
       setWorktreeMeta: (_target, meta) => mergeWorktreeMetaForWrite(undefined, meta)
     })
-    const runtime = new OrcaRuntimeService(store)
+    const runtime = new WhaleRuntimeService(store)
     // No PTY controller here to prove terminal liveness; this worktree has no terminals.
     vi.spyOn(runtime, 'listTerminals').mockResolvedValue({
       terminals: [],
@@ -444,7 +444,7 @@ it('finishes a stale-registered missing checkout without asking beforePtyStop, s
       getRepo: (id) => (id === repo.id ? repo : undefined),
       removeWorktreeMeta: (target) => removedMeta.push(target.id)
     })
-    const runtime = new OrcaRuntimeService(store)
+    const runtime = new WhaleRuntimeService(store)
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: teardown of a worktree with no sessions only lists the provider's processes.
     const provider = { listProcesses: async () => [] } as unknown as IPtyProvider
     vi.spyOn(runtime, 'getLocalProvider').mockReturnValue(provider)
@@ -485,7 +485,7 @@ it("keeps an unregistered missing checkout, since cleanup's hold finds no worktr
       getWorktreeMeta: (id) => (id === worktreeId ? meta : undefined),
       removeWorktreeMeta: (target) => removedMeta.push(target.id)
     })
-    const runtime = new OrcaRuntimeService(store)
+    const runtime = new WhaleRuntimeService(store)
     const target = await runtime.resolveWorktreeRemovalTarget(`path:${canonicalPath}`)
     // No terminals, so only the missing row can keep it.
     vi.spyOn(runtime, 'listTerminals').mockResolvedValue({

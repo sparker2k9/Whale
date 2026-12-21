@@ -7,12 +7,12 @@ import {
 import { WorkspaceLayoutStream } from './workspace-layout-stream'
 import { TerminalSurfaceIndex } from './terminal-surface-index'
 import type { WorkspaceSessionState } from '../../../../shared/workspace-session/workspace-session-state-types'
-import { getDefaultWorkspaceSession } from '../../../../shared/orca-profiles/constants'
+import { getDefaultWorkspaceSession } from '../../../../shared/whale-profiles/constants'
 import { rowShareRef } from '../../../../shared/workspace-layout/persistence/workspace-layout-load-slice'
 import {
   setupLayoutOwnerRuntime,
   WORKTREE_ID
-} from '../layout/orca-runtime-layout-owner-start-fixture'
+} from '../layout/whale-runtime-layout-owner-start-fixture'
 import {
   bindPaneFirst,
   closeTabFirst,
@@ -121,7 +121,7 @@ describe('switch-on graph installs and title authority', () => {
       internal.captureSessionTitleAuthority().get(RENDERER_WT)?.has(`${TAB_R}::${LEAF_R}`)
     ).toBe(true)
 
-    const prevOracle = process.env.ORCA_LAYOUT_CACHE_ORACLE
+    const prevOracle = process.env.WHALE_LAYOUT_CACHE_ORACLE
     // Without the oracle forcing a full recompute for verification, steady syncs must stay scoped.
     const captureSpy = vi.spyOn(internal, 'captureSessionTitleAuthority')
 
@@ -157,7 +157,7 @@ describe('switch-on graph installs and title authority', () => {
     )
 
     // Ownership flip and non-main retirement under the full-recompute oracle.
-    process.env.ORCA_LAYOUT_CACHE_ORACLE = '1'
+    process.env.WHALE_LAYOUT_CACHE_ORACLE = '1'
     try {
       // Close the last main-owned tab so WORKTREE_ID leaves ownedWorkspaces, then add a new one.
       closeTabFirst(runtime, { worktreeId: WORKTREE_ID, tabId: TAB_A })
@@ -200,9 +200,9 @@ describe('switch-on graph installs and title authority', () => {
       expect(runtime.mobileSessionTabsByWorktree.has(WORKTREE_ID)).toBe(true)
     } finally {
       if (prevOracle === undefined) {
-        delete process.env.ORCA_LAYOUT_CACHE_ORACLE
+        delete process.env.WHALE_LAYOUT_CACHE_ORACLE
       } else {
-        process.env.ORCA_LAYOUT_CACHE_ORACLE = prevOracle
+        process.env.WHALE_LAYOUT_CACHE_ORACLE = prevOracle
       }
     }
   })

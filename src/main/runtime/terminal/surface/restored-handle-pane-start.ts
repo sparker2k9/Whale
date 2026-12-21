@@ -1,11 +1,11 @@
 // Send/wait/read on an unstarted restored pane shares main's starter, then acts on its terminal; a send wakes a slept agent first.
-import { OrcaRuntimeWithGetTerminalInteractiveWait } from '../wait/terminal-interactive-wait'
+import { WhaleRuntimeWithGetTerminalInteractiveWait } from '../wait/terminal-interactive-wait'
 import { startedMainTerminalSurfaces } from './main-terminal-surfaces'
 import { MOBILE_TERMINAL_SURFACE_TIMEOUT_MS } from '../view/terminal-surface-deadlines'
 import type { RestoredPane } from '../recovery/restored-pane-start'
 import { AGENT_LAUNCH_PANE_REFUSED_CODE } from '../../../../shared/agent-launch/contracts/agent-launch-pane-verdict'
 
-export abstract class OrcaRuntimeWithRestoredHandlePaneStart extends OrcaRuntimeWithGetTerminalInteractiveWait {
+export abstract class WhaleRuntimeWithRestoredHandlePaneStart extends WhaleRuntimeWithGetTerminalInteractiveWait {
   /** Resume an Agent-slept pane in place; null when the handle names no slept agent. */
   abstract wakeSleptAgentHandle(
     handle: string,
@@ -63,7 +63,7 @@ export abstract class OrcaRuntimeWithRestoredHandlePaneStart extends OrcaRuntime
 function describeLaunchPaneRefusal(error: unknown): unknown {
   return error instanceof Error && error.message === AGENT_LAUNCH_PANE_REFUSED_CODE
     ? new Error(
-        "This pane's agent launch failed, so it has no terminal. Restart the pane in Orca to start it."
+        "This pane's agent launch failed, so it has no terminal. Restart the pane in Whale to start it."
       )
     : error
 }

@@ -4,7 +4,7 @@ import type { TerminalWorkspaceCreationEvidence } from './terminal-workspace-sco
 import type { FolderWorkspace } from '../../../../shared/folder-workspaces/folder-workspace-types'
 import type { Repo } from '../../../../shared/repository/repo-types'
 
-import { OrcaRuntimeWithCreateAgentSession } from '../../session-construction/agent-session/orca-runtime-create-agent-session'
+import { WhaleRuntimeWithCreateAgentSession } from '../../session-construction/agent-session/whale-runtime-create-agent-session'
 import type { RuntimeTerminalCreate } from '../../../../shared/terminal/runtime/runtime-terminal-create-contract'
 import type { WorktreeCreateDedupeOptions } from '../../workspaces/creation/worktree-create-idempotency'
 import { deriveRemoteRuntimeTerminalCreateHandle } from '../identity/remote-runtime-terminal-create-identity'
@@ -27,7 +27,7 @@ import type { TerminalWorkspaceLaunchScope } from '../../orchestration/terminal-
 import type { TerminalCreateOptions } from './terminal-create-options'
 import { physicalWorkspaceOf } from '../../../../shared/workspace/identity/person-workspace-key'
 
-export abstract class OrcaRuntimeWithTerminalCreateDeduplication extends OrcaRuntimeWithCreateAgentSession {
+export abstract class WhaleRuntimeWithTerminalCreateDeduplication extends WhaleRuntimeWithCreateAgentSession {
   /** A create's scope: its `wslUserAct` lets the folder check start a stopped WSL distro (E9). */
   protected resolveTerminalCreateLaunchScope(
     selector: string,

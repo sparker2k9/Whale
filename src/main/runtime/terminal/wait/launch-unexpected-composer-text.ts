@@ -5,7 +5,7 @@ import { isAntigravityComposerRule } from '../../../../shared/terminal/input/ant
 const ANTIGRAVITY_CARET_RE = /^>(?:\s|$)/
 const ANTIGRAVITY_CARET_TEXT_RE = /^>\s+\S/
 const ANTIGRAVITY_MODE_HINT_RE = /^>\s+[a-z][a-z-]*\s+mode:\s/i
-// Why String.raw: the orcad bundle must stay ASCII, and oxfmt unescapes \uXXXX in regex literals.
+// Why String.raw: the whaled bundle must stay ASCII, and oxfmt unescapes \uXXXX in regex literals.
 const BRAILLE_SPINNER_RE = new RegExp(String.raw`^[\u2800-\u28ff]`)
 const ANTIGRAVITY_NON_IDLE_FOOTER_RE = new RegExp(
   String.raw`esc to cancel|\u2191\/\u2193|enter\s+(?:select|confirm)|tab\s+complete`,

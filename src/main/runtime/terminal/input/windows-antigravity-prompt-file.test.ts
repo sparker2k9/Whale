@@ -22,7 +22,7 @@ import {
   createFakeWindowsSecurity,
   FAKE_USER_SID
 } from '../../../../shared/secure-storage/windows-security-addon.test-fixture'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 import { buildDispatchPreamble } from '../../orchestration/workers/launch/worker-dispatch-preamble'
 import {
   prepareWindowsAntigravityPromptWrite,
@@ -61,7 +61,7 @@ afterEach(async () => {
 })
 
 async function makeTempDir(): Promise<string> {
-  const dir = await mkdtemp(join(tmpdir(), 'orca-win-agy-prompt-'))
+  const dir = await mkdtemp(join(tmpdir(), 'whale-win-agy-prompt-'))
   tempDirs.push(dir)
   return dir
 }
@@ -110,7 +110,7 @@ function makeUnicodeBrief(targetUtf16Units: number): string {
   return lastCode >= 0xd800 && lastCode <= 0xdbff ? `${sliced.slice(0, -1)}x` : sliced
 }
 
-class PlatformPinnedRuntime extends OrcaRuntimeService {
+class PlatformPinnedRuntime extends WhaleRuntimeService {
   constructor(private readonly hostPlatform: NodeJS.Platform) {
     super()
   }
@@ -309,7 +309,7 @@ describe('windows antigravity prompt file offload', () => {
     expect((await readdir(dir)).sort()).toEqual(['notes.txt', 'prompt-fresh.md'])
   })
 
-  it('routes long Windows Antigravity briefs through a pointer file in OrcaRuntimeService and keeps macOS inline', async () => {
+  it('routes long Windows Antigravity briefs through a pointer file in WhaleRuntimeService and keeps macOS inline', async () => {
     const longBrief = makeUnicodeBrief(6_000)
 
     const winRuntime = new PlatformPinnedRuntime('win32')

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { TerminalWorkspaceLaunchScope } from '../../orchestration/terminal-authority/structured-sessions/runtime-legacy-worker-terminal-recovery-types'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 
 const WORKSPACE: TerminalWorkspaceLaunchScope = {
   id: 'folder',
@@ -11,7 +11,7 @@ const WORKSPACE: TerminalWorkspaceLaunchScope = {
 }
 
 /** A local Windows pane with no project runtime, so its own shell setting decides where it runs. */
-class LocalWindowsPaneRuntime extends OrcaRuntimeService {
+class LocalWindowsPaneRuntime extends WhaleRuntimeService {
   constructor(private readonly paneShell: string) {
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: resume reads only getSettings().
     super({ getSettings: () => ({ agentCmdOverrides: {} }) } as never)

@@ -2,7 +2,7 @@
 // display-only WorkspaceSessionState matching offline relaunch without triggering handover write-backs.
 
 import { toRuntimeExecutionHostId } from '../../../shared/execution-host/execution-host'
-import { getDefaultWorkspaceSession } from '../../../shared/orca-profiles/constants'
+import { getDefaultWorkspaceSession } from '../../../shared/whale-profiles/constants'
 import {
   FACT_SESSION_FIELDS,
   VIEW_SESSION_FIELDS,

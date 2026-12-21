@@ -1,7 +1,7 @@
 // #30861: a pane dragged out before its terminal started kept the source tab's folder, not its own.
 import { expect, it } from 'vitest'
 import { makePaneKey } from '../../../../shared/workspace-layout/stable-pane-id'
-import { setupLayoutOwnerRuntime, WORKTREE_ID } from './orca-runtime-layout-owner-start-fixture'
+import { setupLayoutOwnerRuntime, WORKTREE_ID } from './whale-runtime-layout-owner-start-fixture'
 
 const SPLIT_LEAF_ID = '33333333-3333-4333-8333-333333333333'
 const PANE_FOLDER = '/workspace/packages/app'

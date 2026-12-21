@@ -8,7 +8,7 @@ import { readRepoWorktreeAdminFingerprint } from './repo-worktree-admin-fingerpr
 let tempDir = ''
 
 function makeTempDir(): string {
-  tempDir = mkdtempSync(path.join(tmpdir(), 'orca-admin-fp-'))
+  tempDir = mkdtempSync(path.join(tmpdir(), 'whale-admin-fp-'))
   return tempDir
 }
 
@@ -25,7 +25,7 @@ function git(cwd: string, ...args: string[]): void {
 
 // Reftable needs git >= 2.45; older CI images skip rather than fail.
 const supportsReftable = (() => {
-  const probeDir = mkdtempSync(path.join(tmpdir(), 'orca-reftable-probe-'))
+  const probeDir = mkdtempSync(path.join(tmpdir(), 'whale-reftable-probe-'))
   try {
     git(probeDir, 'init', '-q', '--ref-format=reftable')
     return true

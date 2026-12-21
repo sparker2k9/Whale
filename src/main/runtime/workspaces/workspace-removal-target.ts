@@ -30,7 +30,7 @@ import {
   type ExecutionHostId
 } from '../../../shared/execution-host/execution-host'
 import { invalidateAuthorizedRootsCacheForRepo } from '../../ipc/worktrees/removal/registered-worktree-roots-scoped-invalidation'
-import { dropOrcaCreatedAgentTrustForRemovedWorktree } from './removal/worktree-removal-agent-trust-cleanup'
+import { dropWhaleCreatedAgentTrustForRemovedWorktree } from './removal/worktree-removal-agent-trust-cleanup'
 import {
   resumeInterruptedWorktreeRemovals,
   retryFailedWorktreeRemoval,
@@ -46,7 +46,7 @@ import {
 import { RuntimeAgentLaunchPreparation } from '../terminal/launch/runtime-agent-launch-preparation'
 import { worktreeHostIdentity } from '../../persistence/worktree-meta-host-identity'
 
-export abstract class OrcaRuntimeWithResolveWorktreeRemovalTarget extends RuntimeAgentLaunchPreparation {
+export abstract class WhaleRuntimeWithResolveWorktreeRemovalTarget extends RuntimeAgentLaunchPreparation {
   protected abstract repoWorktreeRowDeps(): RepoWorktreeRowDeps
   protected abstract matchWorktreeSelector(
     selector: string,
@@ -91,7 +91,7 @@ export abstract class OrcaRuntimeWithResolveWorktreeRemovalTarget extends Runtim
     resumeInterruptedWorktreeRemovals((record) =>
       interruptedLocalWorktreeRemovalJob(record, this.localRemovalJobHost(store), 'startup')
     )
-    // A teammate's own workspace whose share went while Orca was off ends now, as its removal would.
+    // A teammate's own workspace whose share went while Whale was off ends now, as its removal would.
     void this.endUnsharedTeammateWorkspaces({ inventory: true }).catch((error: unknown) => {
       console.warn("[team-share] could not end a removed teammate's workspaces", error)
     })
@@ -224,7 +224,7 @@ export abstract class OrcaRuntimeWithResolveWorktreeRemovalTarget extends Runtim
     // Trust is keyed by this path in local files, so another host's repo copy doesn't keep it.
     const pretrustDrop =
       options.dropAgentTrust && !worktreeOwnedByOtherHost
-        ? dropOrcaCreatedAgentTrustForRemovedWorktree(worktreeId)
+        ? dropWhaleCreatedAgentTrustForRemovedWorktree(worktreeId)
         : undefined
     if (!preservesSameIdOwner) {
       // Do not rescue surviving paired PTYs into a recreated occupant of the same path-derived id.

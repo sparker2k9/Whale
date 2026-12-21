@@ -1,4 +1,4 @@
-import { OrcaRuntimeWithCaptureProviderTerminalBuffer } from './provider-buffer-capture'
+import { WhaleRuntimeWithCaptureProviderTerminalBuffer } from './provider-buffer-capture'
 import { TERMINAL_INTERACTIVE_WAIT_PROBE_TIMEOUT_MS } from '../wait/terminal-interactive-probe-budget'
 import type { RuntimeTerminalProjection } from '../../../../shared/terminal/runtime/runtime-terminal-contracts'
 import { buildPreview } from './tail/terminal-tail-state'
@@ -23,7 +23,7 @@ import { projectAnsiSnapshot } from './terminal-snapshot-projection'
 import { withTimeout } from '../../../../shared/concurrency/promise-timeout-fallback'
 import type { PtyProviderBufferSnapshot } from '../../../providers/pty/provider-contract'
 
-export abstract class OrcaRuntimeWithVisibleSnapshotPreview extends OrcaRuntimeWithCaptureProviderTerminalBuffer {
+export abstract class WhaleRuntimeWithVisibleSnapshotPreview extends WhaleRuntimeWithCaptureProviderTerminalBuffer {
   protected async visibleSnapshotPreview(ptyId: string, preview: string): Promise<string> {
     const knownAlternateScreen = this.isTerminalAlternateScreen(ptyId)
     const providerModeUnknown =

@@ -304,7 +304,7 @@ export async function cleanupLinkedRootEntriesAndEmptyParents(
   }
 }
 
-/** Remove the manifest, Orca's setup runners and empty directories only. Users can store their own files in .orca. */
+/** Remove the manifest, Whale's setup runners and empty directories only. Users can store their own files in .whale. */
 export async function finalizeTaskFolderRootRemoval(
   identity: TaskFolderRootIdentity | null,
   taskFolderRoot: string,
@@ -313,11 +313,11 @@ export async function finalizeTaskFolderRootRemoval(
   if (!identity || !(await verifyTaskFolderRootIdentity(identity))) {
     return
   }
-  const orcaDir = path.join(taskFolderRoot, '.orca')
-  const orcaDirStat = await fs.lstat(orcaDir).catch(() => null)
-  if (orcaDirStat && !orcaDirStat.isSymbolicLink() && orcaDirStat.isDirectory()) {
-    await removeTaskFolderSetupRunners(orcaDir)
-    await fs.rmdir(orcaDir).catch(() => undefined)
+  const whaledir = path.join(taskFolderRoot, '.whale')
+  const whaledirStat = await fs.lstat(whaledir).catch(() => null)
+  if (whaledirStat && !whaledirStat.isSymbolicLink() && whaledirStat.isDirectory()) {
+    await removeTaskFolderSetupRunners(whaledir)
+    await fs.rmdir(whaledir).catch(() => undefined)
   }
   const manifestStat = await fs.lstat(manifestPath).catch(() => null)
   if (manifestStat && !manifestStat.isSymbolicLink() && manifestStat.isFile()) {

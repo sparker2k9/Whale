@@ -1,5 +1,5 @@
 import { physicalWorkspaceOf } from '../../../../shared/workspace/identity/person-workspace-key'
-import { OrcaRuntimeWithSplitTerminal } from './terminal-split'
+import { WhaleRuntimeWithSplitTerminal } from './terminal-split'
 import type { RuntimePtyWorktreeRecord } from '../records/runtime-terminal-state-records'
 import type { TerminalPaneSplitSource } from '../../../../shared/feature-education/feature-education-telemetry'
 import type { RuntimeTerminalSplit } from '../../../../shared/terminal/runtime/runtime-terminal-contracts'
@@ -35,7 +35,7 @@ export type TerminalSplitOptions = Pick<TerminalCreateOptions, 'terminalImageVie
   preAllocatedHandle?: string
 }
 
-export abstract class OrcaRuntimeWithSplitPtyBackedTerminal extends OrcaRuntimeWithSplitTerminal {
+export abstract class WhaleRuntimeWithSplitPtyBackedTerminal extends WhaleRuntimeWithSplitTerminal {
   protected async splitPtyBackedTerminal(
     pty: RuntimePtyWorktreeRecord,
     opts: TerminalSplitOptions = {},

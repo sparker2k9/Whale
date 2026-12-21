@@ -10,7 +10,7 @@ import type {
 import type { CrewRuntimeReaders } from '../../orchestration/crew/crew-runtime-watch'
 import { createCrewNotifiedTerminalIdentity } from '../identity/terminal-identity-crew-notice'
 import type { WaitBlockedCheckState } from '../wait/wait-blocked-check-state'
-import { OrcaRuntimeWithStopRequestedPtyIds } from '../../construction/runtime-service-state'
+import { WhaleRuntimeWithStopRequestedPtyIds } from '../../construction/runtime-service-state'
 import { RuntimeSubscriptionRegistry } from '../../client/runtime-subscription-registry'
 import { RuntimeMobileNotificationController } from '../../push/notifications/runtime-mobile-notification-controller'
 import type {
@@ -37,7 +37,7 @@ import {
 } from '../../../../shared/terminal/protocol/escape/terminal-partial-escape-tail'
 import type { PreScannedEscapeBoundary } from '../../../ipc/pty/delivery/pty-escape-boundary'
 
-export abstract class OrcaRuntimeWithFitOverrideListeners extends OrcaRuntimeWithStopRequestedPtyIds {
+export abstract class WhaleRuntimeWithFitOverrideListeners extends WhaleRuntimeWithStopRequestedPtyIds {
   protected readonly terminalIdentity = createCrewNotifiedTerminalIdentity(this.crewChanges)
   hasLocalAgentPty(agent: string): boolean {
     for (const pty of this.ptysById.values()) {

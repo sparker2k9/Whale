@@ -87,7 +87,7 @@ describe('startPane on a hibernated pane whose terminal printed nothing yet', ()
     expect(await startSleptPane('main-resume')).toBe('pty-resumed')
   })
 
-  it('replaces a bare shell no Orca launch holds', async () => {
+  it('replaces a bare shell no Whale launch holds', async () => {
     expect(await startSleptPane('bare-shell')).toBe('pty-replacement')
   })
 })

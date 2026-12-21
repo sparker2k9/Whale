@@ -9,7 +9,7 @@ import {
 import { revealCreatedTerminal } from './terminal-create-reveal'
 import { inCallerTabGroup } from './caller-pane-placement'
 import type { PaneSpawnOperation } from '../../../ipc/pty/pane/pane-spawn-operation'
-import { OrcaRuntimeWithTerminalCreateDeduplication } from './terminal-create-deduplication'
+import { WhaleRuntimeWithTerminalCreateDeduplication } from './terminal-create-deduplication'
 import { type PaneStartArgsOf, spawnInAdmittedPane } from './runtime-pane-admission'
 import type { TerminalCreateOptions } from './terminal-create-options'
 import type { RuntimeTerminalCreate } from '../../../../shared/terminal/runtime/runtime-terminal-create-contract'
@@ -27,7 +27,7 @@ import type { RuntimePtyController } from '../lifecycle/runtime-pty-controller-c
 import { SETUP_AGENT_SEQUENCE_STARTUP_COMMAND_ENV } from '../../../../shared/agent-launch/startup/setup-agent-sequencing'
 import { mergeTerminalEnvDeletionKeys } from './runtime-agent-launch-resolution'
 import { terminalSpawnOptions } from './terminal-spawn-options'
-import { createDesktopTerminal } from './orca-runtime-create-terminal-desktop'
+import { createDesktopTerminal } from './whale-runtime-create-terminal-desktop'
 import { terminalCreateTeamAllocation } from './terminal-create-team-allocation'
 import { createIdempotentCallback } from './pty-spawn-commit-callback'
 import { recordPtySurface } from '../surface/pty-recorded-surface-topology'
@@ -36,7 +36,7 @@ import { seedPtyLaunchTitle } from './pty-launch-title'
 import { migratedPaneRestoreHint } from '../recovery/migrated-pane-restore-cwd'
 import * as dependenciesOwner1 from '../../../../shared/workspace-layout/stable-pane-id'
 
-export abstract class OrcaRuntimeWithCreateTerminal extends OrcaRuntimeWithTerminalCreateDeduplication {
+export abstract class WhaleRuntimeWithCreateTerminal extends WhaleRuntimeWithTerminalCreateDeduplication {
   protected abstract paneStartStatusArgs: PaneStartArgsOf
 
   async createTerminal(

@@ -112,7 +112,7 @@ describe('Antigravity narrow-pane wrapped mode-hint rules, banners, and drafts',
         '(shift+tab to cycle)',
         '─'.repeat(24),
         '? for shortcuts',
-        '📁 orca · main'
+        '📁 whale · main'
       ])
     ).toMatchObject({ state: 'idle', ruleId: 'composer_ready_wrapped_mode_hint' })
 
@@ -162,7 +162,7 @@ describe('Antigravity narrow-pane wrapped mode-hint rules, banners, and drafts',
         '> Dark mode: update the colors of the settings screen and',
         'check the contrast',
         rule60,
-        '📁 orca · main'
+        '📁 whale · main'
       ],
       [
         rule60,
@@ -178,7 +178,7 @@ describe('Antigravity narrow-pane wrapped mode-hint rules, banners, and drafts',
         '> Auto mode: edits & safe commands auto-approved (shift+tab',
         'to cycle)',
         rule60,
-        '📁 orca · main'
+        '📁 whale · main'
       ],
       [
         rule60,
@@ -251,7 +251,7 @@ describe('Antigravity narrow-pane wrapped mode-hint rules, banners, and drafts',
     expect(await readDraft(20, PLAN_MODE_HINT, '? for shortcuts', 3)).toBe(false)
     expect(await readDraft(20, REQUEST_REVIEW_MODE_HINT, '? for shortcuts', 3)).toBe(false)
     expect(await readDraft(20, BEST_OF_N_MODE_HINT, '? for shortcuts', 3)).toBe(false)
-    expect(await readDraft(60, WRAPPED_DRAFT, '📁 orca · main', 12)).toBe(true)
+    expect(await readDraft(60, WRAPPED_DRAFT, '📁 whale · main', 12)).toBe(true)
     expect(await readDraft(60, WRAPPED_DRAFT, 'auto · Gemini 4 Neon · high', 3)).toBe(true)
     expect(await readDraft(20, CYCLE_NAMED_DRAFT, '? for shortcuts', 3)).toBe(true)
     expect(await readDraft(20, LISTED_MODE_CYCLE_DRAFT, '? for shortcuts', 3)).toBe(true)

@@ -37,7 +37,7 @@ export const NEW_SOURCE: BundledSkillSource = {
 }
 export const NPX_LOCK = JSON.stringify({
   version: 3,
-  skills: { [NAME]: { source: 'stablyai/orca', skillFolderHash: 'b59f2737' } }
+  skills: { [NAME]: { source: 'sparker2k9/Whale', skillFolderHash: 'b59f2737' } }
 })
 
 export type SkillHome = {
@@ -53,7 +53,7 @@ export type SkillHome = {
 const directories: string[] = []
 
 export async function makeSkillHome(): Promise<SkillHome> {
-  const root = await realpath(await mkdtemp(join(tmpdir(), 'orca-bundled-skill-')))
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'whale-bundled-skill-')))
   directories.push(root)
   const home = join(root, 'home')
   await mkdir(home, { recursive: true })
@@ -144,7 +144,7 @@ export async function snapshot(path: string): Promise<string> {
 export async function leftoverSiblings(path: string): Promise<string[]> {
   const parent = join(path, '..')
   return (await readdir(parent).catch(() => [])).filter((name) =>
-    /\.orca-(?:stage|old)-/u.test(name)
+    /\.whale-(?:stage|old)-/u.test(name)
   )
 }
 

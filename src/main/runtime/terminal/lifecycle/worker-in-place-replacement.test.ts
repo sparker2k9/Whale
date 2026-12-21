@@ -13,7 +13,7 @@ import {
   TERMINAL_HANDLE,
   WORKTREE_ID
 } from '../../orchestration/mailbox/terminal-pointer/orchestration-mailbox-notification-test-harness'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 import { registerBoundPty } from '../layout/bind-first-pane.test-fixture'
 import { AGENT_SESSION_RESTART_CONTINUATION_MESSAGE } from '../../../../shared/agent-session/lifecycle/stopping/agent-session-restart-continuation'
 
@@ -75,7 +75,7 @@ function seedReadyWorker(
 }
 
 async function replacePaneWithNewProcess(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   nextPtyId: string,
   nextIncarnationId: string
 ): Promise<void> {
@@ -137,7 +137,7 @@ function mainRestartRun(runtime: Awaited<ReturnType<typeof createRuntime>>['runt
   })
 }
 
-function takeOverPaneHandle(runtime: OrcaRuntimeService): void {
+function takeOverPaneHandle(runtime: WhaleRuntimeService): void {
   runtime.registerPreAllocatedHandleForPty('pty-restarted', TERMINAL_HANDLE)
   registerBoundPty(runtime, 'pty-restarted', WORKTREE_ID, null, {
     tabId: TAB_ID,

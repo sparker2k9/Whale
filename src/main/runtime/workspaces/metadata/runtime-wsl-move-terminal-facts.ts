@@ -1,9 +1,9 @@
-import { OrcaRuntimeWithClientTerminalScrollback } from '../../terminal/output/runtime-client-scrollback'
+import { WhaleRuntimeWithClientTerminalScrollback } from '../../terminal/output/runtime-client-scrollback'
 import type { WslMoveLiveTerminal } from '../../../persistence/moving-wsl-projects/quiescence/wsl-move-gate-facts'
 
 import { PTY_CONTROLLER_LIST_TIMEOUT_MS } from '../../terminal/lifecycle/pty-controller-inventory-budget'
 
-export abstract class OrcaRuntimeWithWslMoveTerminalFacts extends OrcaRuntimeWithClientTerminalScrollback {
+export abstract class WhaleRuntimeWithWslMoveTerminalFacts extends WhaleRuntimeWithClientTerminalScrollback {
   /** The pane a live terminal shows, including one the window has not reopened since a relaunch. */
   wslMovePaneKeyForPty(ptyId: string): string | null {
     const pty = this.ptysById.get(ptyId)

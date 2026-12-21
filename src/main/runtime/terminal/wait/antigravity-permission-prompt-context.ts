@@ -12,7 +12,7 @@ const LEAD_IN_LINE_RE =
   /^(?:Requesting permission for:|Requested Permission(?:\s*\(Editable\))?:)$/i
 const OPENING_BODY_LINE_RE =
   /^(?:Requesting permission for:|Requested Permission(?:\s*\(Editable\))?:|(?:Edit|New file):\s+\S)/i
-// Why String.raw: the orcad bundle must stay ASCII, and oxfmt unescapes \uXXXX in regex literals.
+// Why String.raw: the whaled bundle must stay ASCII, and oxfmt unescapes \uXXXX in regex literals.
 const TOOL_HEADER_SKIP_RE = new RegExp(String.raw`^[\u25CF\u25CB\u2514\u23BF>\u276F]`)
 
 const MAX_SCAN_LINES = 40

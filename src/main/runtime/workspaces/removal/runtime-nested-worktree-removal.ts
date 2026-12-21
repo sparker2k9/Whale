@@ -27,7 +27,7 @@ import {
   captureCheckoutGuardForRemovalTarget,
   worktreeRemovalTargetFromKnownCheckout
 } from './runtime-worktree-removal-target'
-import { OrcaRuntimeWithRemoveManagedWorktree } from './workspace-removal'
+import { WhaleRuntimeWithRemoveManagedWorktree } from './workspace-removal'
 
 async function listRuntimeRemovalWorktrees(
   store: RuntimeStore,
@@ -181,7 +181,7 @@ async function removeRuntimeApprovedNestedWorktrees(args: {
   }
 }
 
-export abstract class RuntimeNestedWorktreeRemoval extends OrcaRuntimeWithRemoveManagedWorktree {
+export abstract class RuntimeNestedWorktreeRemoval extends WhaleRuntimeWithRemoveManagedWorktree {
   assertNoLiveChildWorker(targetIds: string | readonly string[], hostId?: ExecutionHostId): void {
     assertNoLiveChildWorkerForRuntime(
       this.store,

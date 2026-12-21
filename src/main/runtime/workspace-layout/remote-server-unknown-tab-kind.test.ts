@@ -106,7 +106,7 @@ function makePublishedWorkspace(
 describe('unknown server tab kinds (forward compatibility)', () => {
   const tempDirs: string[] = []
   const makeTempDir = (): string => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-unknown-tab-kind-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-unknown-tab-kind-'))
     tempDirs.push(dir)
     return dir
   }

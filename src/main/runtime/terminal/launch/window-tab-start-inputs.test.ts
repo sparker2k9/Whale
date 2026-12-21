@@ -3,7 +3,7 @@ import { markAgentLaunchesClosedByUser } from '../../../agent-launch/agent-launc
 import { AGENT_LAUNCH_PANE_REFUSED_CODE } from '../../../../shared/agent-launch/contracts/agent-launch-pane-verdict'
 import type { AgentLaunchPaneVerdict } from '../../../../shared/agent-launch/contracts/agent-launch-pane-verdict'
 import type { RuntimeTerminalCreate } from '../../../../shared/terminal/runtime/runtime-terminal-create-contract'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 import { startWindowTabWithInputs, type WindowTabCreateOptions } from './window-tab-start-inputs'
 
 vi.mock('../../rpc/methods/agent-launch/agent-launch-intent-resolution', () => ({
@@ -36,7 +36,7 @@ async function failWindowTabStart(step: Step): Promise<{
       verdicts.push(verdict)
     },
     getTerminalHandleForPaneKey: () => null
-  } as unknown as OrcaRuntimeService
+  } as unknown as WhaleRuntimeService
   const create = async (opts: WindowTabCreateOptions): Promise<RuntimeTerminalCreate> => {
     let error: unknown = opts.startFailure ?? new Error('spawn ENOENT')
     try {

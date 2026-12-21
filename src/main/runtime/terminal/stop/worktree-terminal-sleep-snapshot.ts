@@ -3,9 +3,9 @@ import type { HostWorktreeTarget } from '../../../../shared/worktree/host-qualif
 import { WORKTREE_TERMINALS_SLEEPING_ERROR } from '../../../../shared/workspace/lifecycle/workspace-sleep'
 import type { PtyList } from '../records/runtime-terminal-state-records'
 import { hostSleepKey, listSleepWorkspaceId } from './worktree-terminal-sleep-key'
-import { OrcaRuntimeWithSleepResolvedWorktreeTerminals } from './worktree-terminal-sleep'
+import { WhaleRuntimeWithSleepResolvedWorktreeTerminals } from './worktree-terminal-sleep'
 
-export abstract class OrcaRuntimeWithTerminalSleepSnapshot extends OrcaRuntimeWithSleepResolvedWorktreeTerminals {
+export abstract class WhaleRuntimeWithTerminalSleepSnapshot extends WhaleRuntimeWithSleepResolvedWorktreeTerminals {
   getTerminalSleepClientEventSnapshot(): RuntimeClientEvent[] {
     const events: RuntimeClientEvent[] = []
     const sleepStates = [...this.terminalSleepStateByHostWorktree.values()].sort((a, b) =>

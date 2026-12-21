@@ -5,8 +5,8 @@ import type { WorkspaceHookOwner } from '../../../../shared/workspace-setup/hook
 import type { SetupDecision, SetupTrustMismatch } from '../../../../shared/worktree/create-types'
 import type { ApprovedSetupHashes } from '../../../../shared/worktree/creation/approved-setup-hashes'
 import { resolveHookCommandSourcePolicy } from '../../../../shared/workspace-setup/hooks/hook-command-source-policy'
-import { parseOrcaYaml } from '../../../../shared/workspace-setup/orca-yaml'
-import { hashOrcaHookTrustContent } from '../../../workspace-hooks/created-worktree-setup-trust'
+import { parseWhaleYaml } from '../../../../shared/workspace-setup/whale-yaml'
+import { hashWhaleHookTrustContent } from '../../../workspace-hooks/created-worktree-setup-trust'
 
 export type CompanionSetupStep = {
   memberId: string
@@ -39,15 +39,15 @@ function windowsCmdQuote(value: string): string {
 
 async function readCompanionSetupScript(checkoutPath: string): Promise<string | null> {
   try {
-    const raw = await fs.readFile(path.join(checkoutPath, 'orca.yaml'), 'utf8')
-    const script = parseOrcaYaml(raw)?.scripts?.setup?.trim()
+    const raw = await fs.readFile(path.join(checkoutPath, 'whale.yaml'), 'utf8')
+    const script = parseWhaleYaml(raw)?.scripts?.setup?.trim()
     return script || null
   } catch {
     return null
   }
 }
 
-/** Collect trust-checked `orca.yaml` setup scripts for companion primary git members. */
+/** Collect trust-checked `whale.yaml` setup scripts for companion primary git members. */
 export async function resolveTrustedCompanionSetupSteps(args: {
   anchorRepo: WorkspaceHookOwner
   anchorCheckoutPath: string
@@ -93,13 +93,13 @@ export async function resolveTrustedCompanionSetupSteps(args: {
       continue
     }
 
-    const contentHash = hashOrcaHookTrustContent(script)
+    const contentHash = hashWhaleHookTrustContent(script)
     const approved =
       hasApprovalFilter &&
       (contentHash === args.approved.approvedSetupHash ||
         args.approved.approvedSetupHashes?.includes(contentHash) === true)
     if (!approved) {
-      // Always fail closed: companion orca.yaml scripts require explicit hash approval.
+      // Always fail closed: companion whale.yaml scripts require explicit hash approval.
       return { steps: [], untrustedMismatch: { contentHash, scriptContent: script } }
     }
 
@@ -138,8 +138,8 @@ export function buildChainedTaskFolderSetupScript(args: {
           `echo ==^> [${escapeWindowsCmdEchoText(step.displayName)}] Running setup script`,
           'setlocal',
           `pushd ${windowsCmdQuote(step.checkoutPath)} || exit /b 1`,
-          `set "ORCA_ROOT_PATH=${sanitizeWindowsCmdEnvValue(step.sourcePath)}"`,
-          `set "ORCA_WORKTREE_PATH=${sanitizeWindowsCmdEnvValue(step.checkoutPath)}"`,
+          `set "WHALE_ROOT_PATH=${sanitizeWindowsCmdEnvValue(step.sourcePath)}"`,
+          `set "WHALE_WORKTREE_PATH=${sanitizeWindowsCmdEnvValue(step.checkoutPath)}"`,
           step.script,
           'popd',
           'endlocal'
@@ -151,8 +151,8 @@ export function buildChainedTaskFolderSetupScript(args: {
           `printf '\\n==> [%s] Running setup script\\n' ${shellSingleQuote(step.displayName)}`,
           '(',
           `  cd ${shellSingleQuote(step.checkoutPath)} || exit 1`,
-          `  export ORCA_ROOT_PATH=${shellSingleQuote(step.sourcePath)}`,
-          `  export ORCA_WORKTREE_PATH=${shellSingleQuote(step.checkoutPath)}`,
+          `  export WHALE_ROOT_PATH=${shellSingleQuote(step.sourcePath)}`,
+          `  export WHALE_WORKTREE_PATH=${shellSingleQuote(step.checkoutPath)}`,
           step.script,
           ')'
         ].join('\n')

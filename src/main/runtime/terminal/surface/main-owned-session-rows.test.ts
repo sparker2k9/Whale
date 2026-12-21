@@ -3,7 +3,7 @@ import { LAYOUT_CACHE_ORACLE_ENV } from '../../../../shared/workspace-layout/lay
 import {
   setupLayoutOwnerRuntime,
   WORKTREE_ID
-} from '../layout/orca-runtime-layout-owner-start-fixture'
+} from '../layout/whale-runtime-layout-owner-start-fixture'
 import {
   bindPaneFirst,
   closeTabFirst,

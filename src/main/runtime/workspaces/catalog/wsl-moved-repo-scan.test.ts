@@ -28,7 +28,7 @@ import { wslMoveCutoverFixture } from '../../../persistence/__fixtures__/wsl-mov
 import { seedWslMoveCutover } from '../../../persistence/__fixtures__/wsl-mover/wsl-move-journal-seeding'
 import { loadWslMoveFence } from '../../../persistence/moving-wsl-projects/quiescence/wsl-move-scope-guard'
 import { partialRuntimeStore } from '../../construction/test-context/runtime-store-partial-fixture'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 
 const movedRepo: Repo = {
   id: 'repo-1',
@@ -61,7 +61,7 @@ describe("a moved project's retained local row", () => {
   })
 
   it('is never scanned with Git, while a project that did not move still is', async () => {
-    const runtime = new OrcaRuntimeService(
+    const runtime = new WhaleRuntimeService(
       partialRuntimeStore({
         getRepos: () => [movedRepo, otherRepo],
         getRepo: (id) => [movedRepo, otherRepo].find((repo) => repo.id === id)

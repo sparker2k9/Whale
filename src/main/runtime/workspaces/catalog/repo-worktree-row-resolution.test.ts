@@ -15,9 +15,9 @@ import { resolveScopedWorktreeIdRow } from './scoped-worktree-row-resolution'
 import { holdInFlightWorktreeCreate } from '../../../workspaces/creation/worktree-create-in-flight'
 
 const repo: Repo = {
-  id: 'repo-orca',
-  path: '/work/orca',
-  displayName: 'orca',
+  id: 'repo-whale',
+  path: '/work/whale',
+  displayName: 'whale',
   badgeColor: '#737373',
   addedAt: 1,
   kind: 'git'
@@ -67,7 +67,7 @@ function createHarness(options: {
       return row
     },
     getAllWorktreeLineage: () => ({
-      [`${repo.id}::/work/orca/wt-a`]: { parentWorktreeId: `${repo.id}::/work/orca` }
+      [`${repo.id}::/work/whale/wt-a`]: { parentWorktreeId: `${repo.id}::/work/whale` }
     }),
     getAllWorkspaceLineage: () => ({}),
     removeWorktreeLineage
@@ -87,8 +87,8 @@ function createHarness(options: {
 describe('scanRepoWorktreeRows transient failure fallback', () => {
   it('restores last-known cached rows on transient failure without pruning lineage', async () => {
     const cachedWorktrees = [
-      checkout('/work/orca', 'refs/heads/main', true),
-      checkout('/work/orca/wt-a', 'refs/heads/feat-a')
+      checkout('/work/whale', 'refs/heads/main', true),
+      checkout('/work/whale/wt-a', 'refs/heads/feat-a')
     ]
     const { deps, removeWorktreeLineage } = createHarness({
       scanRepo: async () => ({ ok: false, worktrees: [] }),
@@ -97,12 +97,12 @@ describe('scanRepoWorktreeRows transient failure fallback', () => {
 
     const scan = await scanRepoWorktreeRows(deps, repo, new Map())
     expect(scan.ok).toBe(false)
-    expect(scan.worktrees.map((w) => w.path)).toEqual(['/work/orca', '/work/orca/wt-a'])
+    expect(scan.worktrees.map((w) => w.path)).toEqual(['/work/whale', '/work/whale/wt-a'])
     expect(removeWorktreeLineage).not.toHaveBeenCalled()
 
-    const resolved = await resolveScopedWorktreeIdRow(deps, `${repo.id}::/work/orca/wt-a`)
-    expect(resolved?.id).toBe(`${repo.id}::/work/orca/wt-a`)
-    expect(resolved?.path).toBe('/work/orca/wt-a')
+    const resolved = await resolveScopedWorktreeIdRow(deps, `${repo.id}::/work/whale/wt-a`)
+    expect(resolved?.id).toBe(`${repo.id}::/work/whale/wt-a`)
+    expect(resolved?.path).toBe('/work/whale/wt-a')
   })
 
   it('falls back to non-archived stored metadata when no cached scan exists and never resurrects archived or deleted rows', async () => {
@@ -110,18 +110,18 @@ describe('scanRepoWorktreeRows transient failure fallback', () => {
     const { deps } = createHarness({
       scanRepo: async () => nextResult,
       initialMeta: {
-        [`${repo.id}::/work/orca`]: {},
-        [`${repo.id}::/work/orca/wt-live`]: {},
-        [`${repo.id}::/work/orca/wt-archived`]: {
+        [`${repo.id}::/work/whale`]: {},
+        [`${repo.id}::/work/whale/wt-live`]: {},
+        [`${repo.id}::/work/whale/wt-archived`]: {
           archivedCheckout: { branch: 'feat-archived', archivedAt: 1 }
         }
       }
     })
 
     // Transient failure preserves live stored worktrees and omits archived ones.
-    const live = await resolveScopedWorktreeIdRow(deps, `${repo.id}::/work/orca/wt-live`)
-    expect(live?.path).toBe('/work/orca/wt-live')
-    const archived = await resolveScopedWorktreeIdRow(deps, `${repo.id}::/work/orca/wt-archived`)
+    const live = await resolveScopedWorktreeIdRow(deps, `${repo.id}::/work/whale/wt-live`)
+    expect(live?.path).toBe('/work/whale/wt-live')
+    const archived = await resolveScopedWorktreeIdRow(deps, `${repo.id}::/work/whale/wt-archived`)
     expect(archived).toBeNull()
 
     // Confirmed true-empty repo stays empty and does not resurrect stored rows.
@@ -129,21 +129,21 @@ describe('scanRepoWorktreeRows transient failure fallback', () => {
     const emptyScan = await scanRepoWorktreeRows(deps, repo, new Map())
     expect(emptyScan.ok).toBe(false)
     expect(emptyScan.worktrees).toEqual([])
-    expect(await resolveScopedWorktreeIdRow(deps, `${repo.id}::/work/orca/wt-live`)).toBeNull()
+    expect(await resolveScopedWorktreeIdRow(deps, `${repo.id}::/work/whale/wt-live`)).toBeNull()
 
     // Authoritative scan confirming wt-live was removed drops it.
-    nextResult = { ok: true, worktrees: [checkout('/work/orca', 'refs/heads/main', true)] }
-    expect(await resolveScopedWorktreeIdRow(deps, `${repo.id}::/work/orca/wt-live`)).toBeNull()
-    expect((await resolveScopedWorktreeIdRow(deps, `${repo.id}::/work/orca`))?.path).toBe(
-      '/work/orca'
+    nextResult = { ok: true, worktrees: [checkout('/work/whale', 'refs/heads/main', true)] }
+    expect(await resolveScopedWorktreeIdRow(deps, `${repo.id}::/work/whale/wt-live`)).toBeNull()
+    expect((await resolveScopedWorktreeIdRow(deps, `${repo.id}::/work/whale`))?.path).toBe(
+      '/work/whale'
     )
   })
 })
 
 describe('scanRepoWorktreeRows while a checkout is being created', () => {
   const rows = [
-    checkout('/work/orca', 'refs/heads/main', true),
-    checkout('/work/orca/wt-new', 'refs/heads/feat-new')
+    checkout('/work/whale', 'refs/heads/main', true),
+    checkout('/work/whale/wt-new', 'refs/heads/feat-new')
   ]
 
   it.each([
@@ -159,12 +159,12 @@ describe('scanRepoWorktreeRows while a checkout is being created', () => {
       }
     ]
   ])('hides it from the %s', async (_, options) => {
-    const release = await holdInFlightWorktreeCreate(repo.id, '/work/orca/wt-new')
+    const release = await holdInFlightWorktreeCreate(repo.id, '/work/whale/wt-new')
     try {
       const { deps } = createHarness(options)
       const scan = await scanRepoWorktreeRows(deps, repo, new Map())
-      expect(scan.worktrees.map((w) => w.path)).toEqual(['/work/orca'])
-      expect(await resolveScopedWorktreeIdRow(deps, `${repo.id}::/work/orca/wt-new`)).toBeNull()
+      expect(scan.worktrees.map((w) => w.path)).toEqual(['/work/whale'])
+      expect(await resolveScopedWorktreeIdRow(deps, `${repo.id}::/work/whale/wt-new`)).toBeNull()
     } finally {
       release()
     }

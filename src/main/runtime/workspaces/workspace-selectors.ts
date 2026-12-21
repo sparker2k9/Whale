@@ -38,7 +38,7 @@ import {
   resolveKeyedFolderWorkspace,
   selectSingleWorktreeCandidate,
   selectWorkspaceCandidate,
-  type WorkspaceSelectorCandidate,
+  type WorkspaceSelectWhalendidate,
   type WorkspaceSelectorOptions
 } from './catalog/workspace-selector-candidates'
 export abstract class RuntimeWorkspaceSelectors extends RuntimeProjectLaunchContext {
@@ -196,7 +196,7 @@ export abstract class RuntimeWorkspaceSelectors extends RuntimeProjectLaunchCont
   protected async resolveWorkspaceCandidate(
     selector: string,
     options: WorkspaceSelectorOptions = {}
-  ): Promise<WorkspaceSelectorCandidate> {
+  ): Promise<WorkspaceSelectWhalendidate> {
     const folderId = folderIdOfSelector(selector)
     const { requiredHostId } = options
     if (folderId === undefined && !options.matchFolders) {

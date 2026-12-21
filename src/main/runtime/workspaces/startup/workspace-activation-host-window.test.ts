@@ -3,7 +3,7 @@ import { afterEach, expect, it } from 'vitest'
 import { setRuntimeDesktopSurface } from '../../construction/runtime-desktop-surface'
 import { partialRuntimeStore } from '../../construction/test-context/runtime-store-partial-fixture'
 import type { RuntimeNotifier } from '../../client/events/runtime-notifier-contract'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 
 const REPO = { id: 'repo', path: '/repo', displayName: 'repo', badgeColor: 'blue', addedAt: 1 }
 const WORKTREE_ID = 'repo::/scan'
@@ -17,7 +17,7 @@ function runtimeWith(sent: boolean | undefined | 'no-notifier', windowOpen: bool
     sendToWindow: () => windowOpen,
     requestRenderer: () => Promise.reject(new Error('unexpected renderer request'))
   })
-  const runtime = new OrcaRuntimeService(
+  const runtime = new WhaleRuntimeService(
     partialRuntimeStore({
       getRepos: () => [REPO],
       getRepo: (id) => (id === REPO.id ? REPO : undefined)

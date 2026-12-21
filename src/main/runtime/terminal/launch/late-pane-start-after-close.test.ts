@@ -60,7 +60,7 @@ describe('late pane start racing rapid split/equalize/close', () => {
   it('does not write a synthetic pty: parentTabId or crash notify when closePane lands before create finishes', async () => {
     const fixture = await setupMainOwnedWorkspace({ split: true })
     const { runtime } = fixture
-    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: tests exercise internal notification and snapshot state on OrcaRuntimeService.
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: tests exercise internal notification and snapshot state on WhaleRuntimeService.
     const internals = runtime as unknown as RuntimeInternals
     const killed: string[] = []
     const delivered: RuntimeMobileSessionTabsResult[] = []
@@ -160,7 +160,7 @@ describe('late pane start racing rapid split/equalize/close', () => {
   it('does not kill a newer incarnation reusing the same PTY ID when closing a stale leaf', async () => {
     const fixture = await setupMainOwnedWorkspace({ split: true })
     const { runtime } = fixture
-    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: tests exercise internal store/command hooks on OrcaRuntimeService.
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: tests exercise internal store/command hooks on WhaleRuntimeService.
     const internals = runtime as unknown as RuntimeInternals
     const killed: string[] = []
     runtime.setPtyController({
@@ -197,7 +197,7 @@ describe('late pane start racing rapid split/equalize/close', () => {
   it('does not kill a newer same-ID incarnation registered while a late start is finishing', async () => {
     const fixture = await setupMainOwnedWorkspace({ split: true })
     const { runtime } = fixture
-    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: tests exercise internal store/command hooks on OrcaRuntimeService.
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: tests exercise internal store/command hooks on WhaleRuntimeService.
     const internals = runtime as unknown as RuntimeInternals
     const killed: string[] = []
 
@@ -281,7 +281,7 @@ describe('late pane start racing rapid split/equalize/close', () => {
   it('does not kill a same-ID replacement registered during reveal', async () => {
     const fixture = await setupMainOwnedWorkspace({ split: true })
     const { runtime } = fixture
-    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: tests exercise internal store/command hooks on OrcaRuntimeService.
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: tests exercise internal store/command hooks on WhaleRuntimeService.
     const internals = runtime as unknown as RuntimeInternals
     const killed: string[] = []
     let seenIncarnation: string | undefined
@@ -375,7 +375,7 @@ describe('late pane start racing rapid split/equalize/close', () => {
   it('does not kill an unstamped inventory survivor on retry reconciliation before pane restore', async () => {
     const fixture = await setupMainOwnedWorkspace({ split: true })
     const { runtime } = fixture
-    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: tests exercise internal runtime methods on OrcaRuntimeService.
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: tests exercise internal runtime methods on WhaleRuntimeService.
     const internals = runtime as unknown as RuntimeInternals
     const killed: string[] = []
     const spawn = vi.fn()
@@ -428,7 +428,7 @@ describe('late pane start racing rapid split/equalize/close', () => {
   it('retries orphan stop on late completion when closePane kill dispatch fails', async () => {
     const fixture = await setupMainOwnedWorkspace({ split: true })
     const { runtime } = fixture
-    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: tests exercise internal store/command hooks on OrcaRuntimeService.
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: tests exercise internal store/command hooks on WhaleRuntimeService.
     const internals = runtime as unknown as RuntimeInternals
     let killAttempts = 0
     const killed: string[] = []
@@ -506,7 +506,7 @@ describe('late pane start racing rapid split/equalize/close', () => {
   it('skips and logs invalid terminal rows in projection, notify, and status members without crashing main', async () => {
     const fixture = await setupMainOwnedWorkspace({ split: true })
     const { runtime } = fixture
-    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: tests exercise internal notification and snapshot state on OrcaRuntimeService.
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: tests exercise internal notification and snapshot state on WhaleRuntimeService.
     const internals = runtime as unknown as RuntimeInternals
     runtime.registerPty(ORPHAN_PTY_ID, WORKTREE_ID, null)
 

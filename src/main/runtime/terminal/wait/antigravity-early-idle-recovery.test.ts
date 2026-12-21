@@ -4,7 +4,7 @@ import {
   AGENT_PROMPT_BRACKETED_PASTE_START,
   isHeldAgentPromptDraft
 } from '../../../../shared/agent-launch/startup/agent-prompt-injection'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 import type { RuntimePtyWorktreeRecord } from '../records/runtime-terminal-state-records'
 import { waitForWorkerStartComposer } from './launched-agent-composer-readiness'
 import { evaluateTuiIdle } from './tui-idle-evidence'
@@ -36,7 +36,7 @@ const HEADER_CURSOR_UP_REDRAW =
 
 describe('Antigravity full-screen composer readiness (#67170)', () => {
   it('dispatches once to an idle full-screen Antigravity composer while keeping startup and input holds', async () => {
-    const runtime = new OrcaRuntimeService()
+    const runtime = new WhaleRuntimeService()
     const ptyId = 'pty-agy-full-screen'
     const writes: string[] = []
     const prompt = 'Read the test brief.'
@@ -135,7 +135,7 @@ describe('Antigravity full-screen composer readiness (#67170)', () => {
 
 describe('Antigravity early OSC 7501 idle and dropped-paste recovery (#63212)', () => {
   it('holds tui-idle when OSC 7501 state=idle arrives during alt-screen Signing in... after spinner CR redraws, across caught-up, lagging, and tail-only paths', async () => {
-    const runtime = new OrcaRuntimeService()
+    const runtime = new WhaleRuntimeService()
     runtime.setPtyController({
       write: () => true,
       kill: () => true,
@@ -239,7 +239,7 @@ describe('Antigravity early OSC 7501 idle and dropped-paste recovery (#63212)', 
     expect(isHeldAgentPromptDraft('[Pasted text #1 1500 chars]', 'x'.repeat(1500), 0)).toBe(true)
     expect(isHeldAgentPromptDraft('[Pasted text #1 900 chars]', 'x'.repeat(1500), 0)).toBe(false)
 
-    const runtime = new OrcaRuntimeService()
+    const runtime = new WhaleRuntimeService()
     const writes: string[] = []
     let pasteWrites = 0
     let seq = 1
@@ -274,7 +274,7 @@ describe('Antigravity early OSC 7501 idle and dropped-paste recovery (#63212)', 
     }
     internals.registerPty('pty-agy-repaste', 'wt-63212')
     const pty = internals.ptysById.get('pty-agy-repaste')!
-    // Match `orca terminal create --command "agy ..."` (no launchAgent, only launchCommandAgent).
+    // Match `whale terminal create --command "agy ..."` (no launchAgent, only launchCommandAgent).
     pty.launchCommandAgent = 'antigravity'
     const handle = internals.issuePtyHandle(pty)
     let slowTimer: NodeJS.Timeout | undefined

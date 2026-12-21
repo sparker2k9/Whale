@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { toRuntimeExecutionHostId } from '../../../shared/execution-host/execution-host'
-import { getDefaultWorkspaceSession } from '../../../shared/orca-profiles/constants'
+import { getDefaultWorkspaceSession } from '../../../shared/whale-profiles/constants'
 import { MAIN_WINDOW_KEY } from '../../../shared/window-ownership/window-claims'
 import {
   LAYOUT_INTENTS_RUNTIME_CAPABILITY,
@@ -149,7 +149,7 @@ async function seedSavedFiles(dir: string, withUnknownTab = false): Promise<void
 describe('startup downgrade before partitions.ready()', () => {
   const tempDirs: string[] = []
   const makeTempDir = (): string => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-startup-downgrade-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-startup-downgrade-'))
     tempDirs.push(dir)
     return dir
   }

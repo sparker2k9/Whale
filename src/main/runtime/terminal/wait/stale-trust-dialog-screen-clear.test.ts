@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 import { AGENT_PROMPT_BRACKETED_PASTE_END } from '../../../../shared/agent-launch/startup/agent-prompt-injection'
 import { HeadlessEmulator } from '../../../daemon/emulation/headless-emulator'
 import { visibleNonBlankTerminalLines } from '../output/tail/terminal-tail-read'
@@ -37,8 +37,8 @@ const PASTE_ECHO =
 const TURN_START_ECHO = '\x1b[2J\x1b[H\x1b]0;Antigravity working\x07\x1b[?25lGenerating...\r\n'
 const HEADER_REDRAW = '\x1b[6A\t\t   Gemini 3.8 Flash (High)\x1b[K\r\n'
 
-function createAntigravityRuntime(onWrite?: (runtime: OrcaRuntimeService, data: string) => void) {
-  const runtime = new OrcaRuntimeService()
+function createAntigravityRuntime(onWrite?: (runtime: WhaleRuntimeService, data: string) => void) {
+  const runtime = new WhaleRuntimeService()
   const writes: string[] = []
   runtime.setPtyController({
     write: (_ptyId: string, data: string) => {

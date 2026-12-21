@@ -23,7 +23,7 @@ import {
 } from '../../../shared/window-ownership/window-claims'
 import type { BrowserWorkspace } from '../../../shared/browser/workspaces/browser-workspace-types'
 import type { Tab, TabGroup } from '../../../shared/workspace-layout/tab-groups/tab-types'
-import { getDefaultWorkspaceSession } from '../../../shared/orca-profiles/constants'
+import { getDefaultWorkspaceSession } from '../../../shared/whale-profiles/constants'
 import type {
   PersistedBrowserPage,
   WorkspaceSessionState
@@ -34,7 +34,7 @@ import { registerSessionHandlers } from '../../ipc/session'
 import { setActiveSink } from '../../observability/tracer'
 import { closeTestStores, createStore, testState } from '../../persistence/persistence-test-harness'
 import type { Store } from '../../persistence/loading-store/store'
-import type { OrcaRuntimeService } from '../orca-runtime'
+import type { WhaleRuntimeService } from '../whale-runtime'
 import {
   registerAppWindow,
   resetAppWindowRegistryForTests,
@@ -180,7 +180,7 @@ describe('runtime partition ownership move-back rehydration barrier (item 769)',
   let traceRecords: TraceRecord[]
 
   beforeEach(() => {
-    tempDir = mkdtempSync(join(tmpdir(), 'orca-move-back-rehydrate-'))
+    tempDir = mkdtempSync(join(tmpdir(), 'whale-move-back-rehydrate-'))
     testState.dir = tempDir
     ipcHandlers.clear()
     resetAppWindowRegistryForTests()
@@ -315,8 +315,8 @@ describe('runtime partition ownership move-back rehydration barrier (item 769)',
           : workspaceIdentityOf(LOCAL_EXECUTION_HOST_ID, key),
       closeTerminalSurfaceFromRenderer: vi.fn(async () => {})
     }
-    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: test double supplies only the OrcaRuntimeService fields read by registerSessionHandlers.
-    registerSessionHandlers(store, runtime as unknown as OrcaRuntimeService)
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: test double supplies only the WhaleRuntimeService fields read by registerSessionHandlers.
+    registerSessionHandlers(store, runtime as unknown as WhaleRuntimeService)
 
     // 1. Pop out the shared-bot folder workspace into a bot window.
     const claimed = await ownership.claim(
@@ -546,8 +546,8 @@ describe('runtime partition ownership move-back rehydration barrier (item 769)',
       resolveWorkspaceIdentity: (key: string) => workspaceIdentityOf(SHARED_BOT_HOST, key),
       closeTerminalSurfaceFromRenderer: vi.fn(async () => {})
     }
-    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: test double supplies only the OrcaRuntimeService fields read by registerSessionHandlers.
-    registerSessionHandlers(store, runtime as unknown as OrcaRuntimeService)
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: test double supplies only the WhaleRuntimeService fields read by registerSessionHandlers.
+    registerSessionHandlers(store, runtime as unknown as WhaleRuntimeService)
 
     barrier.noteOwnershipChanges([
       { workspace: sharedBotIdentity, fromWindowKey: 'win-bot', toWindowKey: MAIN_WINDOW_KEY }

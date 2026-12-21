@@ -8,7 +8,7 @@ it.each<[ClaudeResumeFolder, string]>([
     { kind: 'config-dir', configDir: "/opt/a's claude" },
     `CLAUDE_CONFIG_DIR='/opt/a'"'"'s claude' `
   ],
-  [{ kind: 'system-default' }, 'ORCA_CLAUDE_PROFILE_POINTER=/dev/null ']
+  [{ kind: 'system-default' }, 'WHALE_CLAUDE_PROFILE_POINTER=/dev/null ']
 ])('keeps Agent Teams on a resume run in %j', async (folder, prefix) => {
   const resume = buildAgentResumeStartupPlan({
     agent: 'claude',

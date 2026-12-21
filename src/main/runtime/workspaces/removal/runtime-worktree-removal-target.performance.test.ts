@@ -11,7 +11,7 @@ import { translateWslOutputPath } from '../../../git/command-runner/host-routing
 import { settleWslAutomountRoot } from '../../../wsl/filesystem/wsl-automount-root'
 import * as Owners from '../../../workspaces/removal/worktree-removal-repo-owner'
 import { partialRuntimeStore } from '../../construction/test-context/runtime-store-partial-fixture'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 
 const repo: Repo = {
   id: 'owner',
@@ -32,7 +32,7 @@ function checkout(path: string): GitWorktreeInfo {
   }
 }
 
-class RemovalRuntime extends OrcaRuntimeService {
+class RemovalRuntime extends WhaleRuntimeService {
   fleetProjections = 0
 
   constructor(
@@ -129,7 +129,7 @@ it.each([750, 7_500])(
 )
 
 it('retains selector spelling rules and returns the listed checkout path', async () => {
-  const distro = 'OrcaScopedRemovalTest'
+  const distro = 'WhaleScopedRemovalTest'
   await settleWslAutomountRoot(distro, { read: async () => '/custom-drives/' })
   const mounted = translateWslOutputPath('/custom-drives/c/dev/Topic', 'C:\\dev\\project', {
     wslDistro: distro

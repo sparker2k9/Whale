@@ -1,10 +1,10 @@
-import { OrcaRuntimeWithApplyLayout } from './terminal-layout-application'
+import { WhaleRuntimeWithApplyLayout } from './terminal-layout-application'
 
 export type MobileSubscribeOptions = {
   intent?: 'user'
 }
 
-export abstract class OrcaRuntimeWithHandleMobileSubscribe extends OrcaRuntimeWithApplyLayout {
+export abstract class WhaleRuntimeWithHandleMobileSubscribe extends WhaleRuntimeWithApplyLayout {
   protected abstract handleMobileSubscribeInternal(
     ptyId: string,
     clientId: string,

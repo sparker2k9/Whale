@@ -63,7 +63,7 @@ function makeGitRepoFixture(
   commonDir: string
   worktreeDir: string
 } {
-  const root = mkdtempSync(path.join(tmpdir(), `orca-watch-ceiling-${name}-`))
+  const root = mkdtempSync(path.join(tmpdir(), `whale-watch-ceiling-${name}-`))
   tempDirs.push(root)
   const repoDir = path.join(root, 'repo')
   const commonDir = path.join(repoDir, '.git')

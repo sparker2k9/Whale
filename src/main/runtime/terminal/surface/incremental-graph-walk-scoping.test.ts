@@ -6,7 +6,7 @@ import {
 import {
   getDefaultSettings,
   getDefaultWorkspaceSession
-} from '../../../../shared/orca-profiles/constants'
+} from '../../../../shared/whale-profiles/constants'
 import type { RuntimeMobileSessionTabsSnapshot } from '../../../../shared/remote-runtime/session-graph/runtime-session-contracts'
 import {
   LAYOUT_CACHE_ORACLE_ENV,
@@ -15,7 +15,7 @@ import {
 import type { WorkspaceSessionState } from '../../../../shared/workspace-session/workspace-session-state-types'
 import * as incrementalWindowGraphLeaves from '../../session-graph/incremental-window-graph-leaves'
 import * as incrementalWindowGraphOracle from '../../session-graph/incremental-window-graph-oracle'
-import { setupLayoutOwnerRuntime } from '../layout/orca-runtime-layout-owner-start-fixture'
+import { setupLayoutOwnerRuntime } from '../layout/whale-runtime-layout-owner-start-fixture'
 import { composedGraphDeltaOf } from './incremental-main-surface-composer'
 import { MainSurfacePublisher } from './main-terminal-surface-publisher'
 import type { BoundTerminal } from './terminal-surface-index'
@@ -300,7 +300,7 @@ describe('incremental graph compose and install walk scoping', () => {
     expect(h.getReadCounts()).toEqual({ exitReads: 0, registeredReads: 0 })
   })
 
-  it('matches full recompute under ORCA_LAYOUT_CACHE_ORACLE across unchanged, title, multi-share, registration, exit, and remount updates', async () => {
+  it('matches full recompute under WHALE_LAYOUT_CACHE_ORACLE across unchanged, title, multi-share, registration, exit, and remount updates', async () => {
     vi.stubEnv(LAYOUT_CACHE_ORACLE_ENV, '1')
     const h = createPublisherHarness(32)
     for (let i = 0; i < 10; i++) {
@@ -345,7 +345,7 @@ describe('incremental graph compose and install walk scoping', () => {
     await new Promise((resolve) => setTimeout(resolve, 0))
   })
 
-  it('keeps incremental window-graph install identical to a full walk under ORCA_LAYOUT_CACHE_ORACLE across exit, remount, registration, and authority switch', async () => {
+  it('keeps incremental window-graph install identical to a full walk under WHALE_LAYOUT_CACHE_ORACLE across exit, remount, registration, and authority switch', async () => {
     vi.stubEnv(LAYOUT_CACHE_ORACLE_ENV, '1')
     const COUNT = 32
     const { session, worktreeOf, tabOf, leafOf, ptyOf } = seedBoundSession(COUNT)

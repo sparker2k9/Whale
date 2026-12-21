@@ -22,9 +22,9 @@ export async function planFormerSkillPlacements(
   installed: boolean
   previous: NonNullable<BundledSkillOp['previous']>
   leaves: BundledSkillOp[]
-  orcaTextBesideFiles: Set<string>
+  whaleTextBesideFiles: Set<string>
 }> {
-  const orcaTextBesideFiles = new Set<string>()
+  const whaleTextBesideFiles = new Set<string>()
   const previous: NonNullable<BundledSkillOp['previous']>[number][] = []
   const leaves: BundledSkillOp[] = []
   let installed = false
@@ -83,7 +83,7 @@ export async function planFormerSkillPlacements(
         observed.skillDigest !== null &&
         (observed.skillDigest === digest || source.releasedDigests.includes(observed.skillDigest))
       ) {
-        orcaTextBesideFiles.add(path)
+        whaleTextBesideFiles.add(path)
       }
       leaves.push({
         path,
@@ -153,22 +153,22 @@ export async function planFormerSkillPlacements(
       })
     }
   }
-  return { installed, previous, leaves, orcaTextBesideFiles }
+  return { installed, previous, leaves, whaleTextBesideFiles }
 }
 
 /**
  * Beside a kept copy, a former-name folder that is not this skill is the user's own, not a blocker.
  * A stale former copy stays listed so the user decides on it when it sits beside a copy holding an
- * agent's files, or itself holds Orca's text (no cloud receipt) beside other files: that is this
+ * agent's files, or itself holds Whale's text (no cloud receipt) beside other files: that is this
  * skill's old copy with the user's files in it, not the user's own skill.
  */
 export function formerLeavesBesideKeep(
-  former: { leaves: BundledSkillOp[]; orcaTextBesideFiles: ReadonlySet<string> },
+  former: { leaves: BundledSkillOp[]; whaleTextBesideFiles: ReadonlySet<string> },
   besideAgentFiles: boolean
 ): BundledSkillOp[] {
   return former.leaves.filter(
     (stale) =>
       stale.reason !== 'other' &&
-      (besideAgentFiles || stale.reason !== 'edited' || former.orcaTextBesideFiles.has(stale.path))
+      (besideAgentFiles || stale.reason !== 'edited' || former.whaleTextBesideFiles.has(stale.path))
   )
 }

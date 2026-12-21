@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 import { partialRuntimeStore } from '../../construction/test-context/runtime-store-partial-fixture'
 import { registerBoundPty } from '../layout/bind-first-pane.test-fixture'
 import type { RuntimeTerminalAgentStatusEvent } from './terminal-agent-status-events'
@@ -11,7 +11,7 @@ afterEach(() => {
 it('marks the done a lease tick settles from an unrefreshed child hold as a lapse', async () => {
   vi.useFakeTimers()
   const events: RuntimeTerminalAgentStatusEvent[] = []
-  const runtime = new OrcaRuntimeService(partialRuntimeStore({}), undefined, {
+  const runtime = new WhaleRuntimeService(partialRuntimeStore({}), undefined, {
     onTerminalAgentStatus: (event) => events.push(event)
   })
   runtime.setPtyController({

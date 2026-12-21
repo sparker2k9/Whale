@@ -15,20 +15,20 @@ afterEach(async () => {
 })
 
 async function taskRootWithSetupRunner(): Promise<{ root: string; manifest: string }> {
-  const parent = await fs.mkdtemp(path.join(os.tmpdir(), 'orca-task-root-removal-'))
+  const parent = await fs.mkdtemp(path.join(os.tmpdir(), 'whale-task-root-removal-'))
   tempDirs.push(parent)
   const root = path.join(parent, 'feat-runner')
   const runner = newFolderSetupRunnerPath(root, 'repo-1::/projects/acme::workspace:abc-123', 'sh')
   await fs.mkdir(path.dirname(runner), { recursive: true })
   await ignoreFolderSetupRunners(path.dirname(path.dirname(runner)))
   await fs.writeFile(runner, '#!/bin/sh\n')
-  const manifest = path.join(root, '.orca-task-folder.json')
+  const manifest = path.join(root, '.whale-task-folder.json')
   await fs.writeFile(manifest, '{}')
   return { root, manifest }
 }
 
 describe('finalizeTaskFolderRootRemoval', () => {
-  it('removes a root whose .orca/ holds only the setup runners Orca wrote', async () => {
+  it('removes a root whose .whale/ holds only the setup runners Whale wrote', async () => {
     const { root, manifest } = await taskRootWithSetupRunner()
 
     await finalizeTaskFolderRootRemoval(await assertRealTaskFolderRoot(root), root, manifest)
@@ -36,28 +36,28 @@ describe('finalizeTaskFolderRootRemoval', () => {
     await expect(fs.lstat(root)).rejects.toMatchObject({ code: 'ENOENT' })
   })
 
-  it('keeps files in .orca/ that Orca did not write, and never follows a linked runner dir', async () => {
+  it('keeps files in .whale/ that Whale did not write, and never follows a linked runner dir', async () => {
     const { root, manifest } = await taskRootWithSetupRunner()
-    const orcaDir = path.join(root, '.orca')
-    const outside = await fs.mkdtemp(path.join(os.tmpdir(), 'orca-task-root-outside-'))
+    const whaledir = path.join(root, '.whale')
+    const outside = await fs.mkdtemp(path.join(os.tmpdir(), 'whale-task-root-outside-'))
     tempDirs.push(outside)
     await fs.writeFile(path.join(outside, 'keep.txt'), 'outside')
     const linkType = process.platform === 'win32' ? 'junction' : 'dir'
-    await fs.symlink(outside, path.join(orcaDir, 'setup-runner-linked'), linkType)
-    await fs.writeFile(path.join(orcaDir, 'notes.md'), 'mine')
-    await fs.mkdir(path.join(orcaDir, 'setup-runner-x'))
-    await fs.writeFile(path.join(orcaDir, 'setup-runner-x', 'keep.txt'), 'mine')
-    await fs.appendFile(path.join(orcaDir, '.gitignore'), 'notes.md\n')
+    await fs.symlink(outside, path.join(whaledir, 'setup-runner-linked'), linkType)
+    await fs.writeFile(path.join(whaledir, 'notes.md'), 'mine')
+    await fs.mkdir(path.join(whaledir, 'setup-runner-x'))
+    await fs.writeFile(path.join(whaledir, 'setup-runner-x', 'keep.txt'), 'mine')
+    await fs.appendFile(path.join(whaledir, '.gitignore'), 'notes.md\n')
 
     await finalizeTaskFolderRootRemoval(await assertRealTaskFolderRoot(root), root, manifest)
 
-    expect((await fs.readdir(orcaDir)).sort()).toEqual([
+    expect((await fs.readdir(whaledir)).sort()).toEqual([
       '.gitignore',
       'notes.md',
       'setup-runner-linked',
       'setup-runner-x'
     ])
-    expect(await fs.readFile(path.join(orcaDir, 'setup-runner-x', 'keep.txt'), 'utf-8')).toBe(
+    expect(await fs.readFile(path.join(whaledir, 'setup-runner-x', 'keep.txt'), 'utf-8')).toBe(
       'mine'
     )
     expect(await fs.readFile(path.join(outside, 'keep.txt'), 'utf-8')).toBe('outside')

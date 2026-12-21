@@ -1,13 +1,13 @@
 import type { WebhookHostService } from '../../../webhooks/webhook-host-service'
-import { OrcaRuntimeWithOrchestrationDatabaseBinding } from './orchestration-database-binding'
-import { orcaSignInServer } from '../../../bots/orca-sign-in-server'
+import { WhaleRuntimeWithOrchestrationDatabaseBinding } from './orchestration-database-binding'
+import { whaleSignInServer } from '../../../bots/whale-sign-in-server'
 
-export abstract class OrcaRuntimeWithWebhookOperations extends OrcaRuntimeWithOrchestrationDatabaseBinding {
+export abstract class WhaleRuntimeWithWebhookOperations extends WhaleRuntimeWithOrchestrationDatabaseBinding {
   private webhooks: WebhookHostService | null = null
-  /** A serve or orcad host (session-window-graph.ts), whose signed-out copy names it. */
+  /** A serve or whaled host (session-window-graph.ts), whose signed-out copy names it. */
   abstract servesWithoutWindow: () => boolean
 
-  /** This host's webhooks; null in `orca serve` and in builds without cloud auth. */
+  /** This host's webhooks; null in `whale serve` and in builds without cloud auth. */
   getWebhooks(): WebhookHostService | null {
     return this.webhooks
   }
@@ -16,6 +16,6 @@ export abstract class OrcaRuntimeWithWebhookOperations extends OrcaRuntimeWithOr
     this.webhooks = webhooks
     this.automation.webhooks.set(webhooks)
     // A headless server's signed-out save refusal names it and how it signs in.
-    this.automation.webhooks.signInServer = () => orcaSignInServer(this)
+    this.automation.webhooks.signInServer = () => whaleSignInServer(this)
   }
 }

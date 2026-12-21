@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { expect, it, vi } from 'vitest'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 import { waitForWorkerAgentReady } from './launched-agent-composer-readiness'
 
 // oxlint-disable-next-line no-control-regex -- OSC title sequences start with ESC and end with BEL or ST.
@@ -17,7 +17,7 @@ const claudeIdleCapture = readFileSync(
 it(
   'accepts a reused Claude composer painted before dispatch under a shell wrapper title',
   async () => {
-    const runtime = new OrcaRuntimeService()
+    const runtime = new WhaleRuntimeService()
     const ptyId = 'pty-worker'
     const handle = 'term_worker'
     runtime.setPtyController({
@@ -63,7 +63,7 @@ function qoderPostTurnScreen(hint: string, composer: string): string {
 it(
   'accepts a reused Qoder composer whose prompt suggestion replaced the placeholder (#53789)',
   async () => {
-    const runtime = new OrcaRuntimeService()
+    const runtime = new WhaleRuntimeService()
     const ptyId = 'pty-qoder'
     const handle = 'term_qoder'
     runtime.setPtyController({
@@ -113,13 +113,13 @@ function antigravityPostTurnScreen(args: {
 it('accepts reused Antigravity composers on narrow wrapped and dim screens while rejecting drafts, busy tips, pickers, stale reflows, and mid-sync frames', async () => {
   vi.useFakeTimers()
   vi.setSystemTime(1_700_000_000_000)
-  const runtime = new OrcaRuntimeService()
+  const runtime = new WhaleRuntimeService()
   const ptyId = 'pty-agy-reuse'
   const handle = 'term_agy_reuse'
   let cols = 60
   let rows = 24
   const idleHint = '? for shortcuts'
-  const customFooter = '📁 orca · main'
+  const customFooter = '📁 whale · main'
   const wrappedModeHint = '> Auto mode: edits & safe commands auto-approved (shift+tab to cycle)'
   const wrappedDraft =
     '> Dark mode: update the colors of the settings screen and check the contrast'

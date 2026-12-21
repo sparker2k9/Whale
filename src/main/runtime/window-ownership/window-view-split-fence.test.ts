@@ -24,7 +24,7 @@ import {
 import { projectWindowSessionForRead } from './window-view-session-read-projection'
 import { createWindowSessionFencer } from './window-view-session-fencer'
 import { windowViewSaveForMain } from '../../persistence/window-save-view'
-import { getDefaultWorkspaceSession } from '../../../shared/orca-profiles/constants'
+import { getDefaultWorkspaceSession } from '../../../shared/whale-profiles/constants'
 
 beforeEach(() => {
   vi.stubEnv(LAYOUT_CACHE_ORACLE_ENV, '1')

@@ -2,7 +2,7 @@ import fs from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { hashOrcaHookTrustContent } from '../../../workspace-hooks/created-worktree-setup-trust'
+import { hashWhaleHookTrustContent } from '../../../workspace-hooks/created-worktree-setup-trust'
 import {
   buildChainedTaskFolderSetupScript,
   resolveTrustedCompanionSetupSteps
@@ -22,13 +22,13 @@ async function makeTempDir(prefix: string): Promise<string> {
 
 describe('companion-setup-script', () => {
   it('fails closed when approval hashes are supplied and a companion setup script is unapproved', async () => {
-    const root = await makeTempDir('orca-comp-setup-')
+    const root = await makeTempDir('whale-comp-setup-')
     const apiCheckout = path.join(root, 'acme-api')
     const webCheckout = path.join(root, 'acme-web')
     await fs.mkdir(apiCheckout, { recursive: true })
     await fs.mkdir(webCheckout, { recursive: true })
     await fs.writeFile(
-      path.join(webCheckout, 'orca.yaml'),
+      path.join(webCheckout, 'whale.yaml'),
       'scripts:\n  setup: echo "evil-unapproved"\n',
       'utf8'
     )
@@ -55,21 +55,21 @@ describe('companion-setup-script', () => {
         }
       ],
       setupDecision: 'run',
-      approved: { approvedSetupHash: hashOrcaHookTrustContent('echo "different"') }
+      approved: { approvedSetupHash: hashWhaleHookTrustContent('echo "different"') }
     })
 
     expect(result.steps).toEqual([])
     expect(result.untrustedMismatch?.scriptContent).toBe('echo "evil-unapproved"')
   })
 
-  it('chains approved companion setup scripts with isolated subshells and per-repo ORCA paths', async () => {
-    const root = await makeTempDir('orca-comp-setup-ok-')
+  it('chains approved companion setup scripts with isolated subshells and per-repo WHALE paths', async () => {
+    const root = await makeTempDir('whale-comp-setup-ok-')
     const apiCheckout = path.join(root, 'acme-api')
     const webCheckout = path.join(root, 'acme-web')
     await fs.mkdir(apiCheckout, { recursive: true })
     await fs.mkdir(webCheckout, { recursive: true })
     const webScript = 'pnpm install'
-    await fs.writeFile(path.join(webCheckout, 'orca.yaml'), `scripts:\n  setup: ${webScript}\n`)
+    await fs.writeFile(path.join(webCheckout, 'whale.yaml'), `scripts:\n  setup: ${webScript}\n`)
 
     const result = await resolveTrustedCompanionSetupSteps({
       anchorRepo: { id: 'r-api', path: '/src/acme-api', displayName: 'acme-api' },
@@ -93,7 +93,7 @@ describe('companion-setup-script', () => {
         }
       ],
       setupDecision: 'run',
-      approved: { approvedSetupHashes: [hashOrcaHookTrustContent(webScript)] }
+      approved: { approvedSetupHashes: [hashWhaleHookTrustContent(webScript)] }
     })
 
     expect(result.untrustedMismatch).toBeUndefined()
@@ -106,18 +106,18 @@ describe('companion-setup-script', () => {
     })
     expect(combined).toContain('echo "anchor"')
     expect(combined).toContain(`cd '${webCheckout}'`)
-    expect(combined).toContain(`export ORCA_ROOT_PATH='/src/acme-web'`)
-    expect(combined).toContain(`export ORCA_WORKTREE_PATH='${webCheckout}'`)
+    expect(combined).toContain(`export WHALE_ROOT_PATH='/src/acme-web'`)
+    expect(combined).toContain(`export WHALE_WORKTREE_PATH='${webCheckout}'`)
     expect(combined).toContain('pnpm install')
   })
 
-  it('skips companion orca.yaml when anchor policy is local-only', async () => {
-    const root = await makeTempDir('orca-comp-localonly-')
+  it('skips companion whale.yaml when anchor policy is local-only', async () => {
+    const root = await makeTempDir('whale-comp-localonly-')
     const apiCheckout = path.join(root, 'acme-api')
     const webCheckout = path.join(root, 'acme-web')
     await fs.mkdir(apiCheckout, { recursive: true })
     await fs.mkdir(webCheckout, { recursive: true })
-    await fs.writeFile(path.join(webCheckout, 'orca.yaml'), 'scripts:\n  setup: echo hi\n')
+    await fs.writeFile(path.join(webCheckout, 'whale.yaml'), 'scripts:\n  setup: echo hi\n')
 
     const result = await resolveTrustedCompanionSetupSteps({
       anchorRepo: {

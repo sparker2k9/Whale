@@ -1,4 +1,4 @@
-import { OrcaRuntimeWithOnPtyData } from '../output/pty-output-ingestion'
+import { WhaleRuntimeWithOnPtyData } from '../output/pty-output-ingestion'
 
 import {
   appendWaitBlockedCarry,
@@ -17,29 +17,29 @@ import type { ProcessedAgentStatusChunk } from '../../../../shared/agent-status/
 import { createTerminalAgentStatusProcessor } from '../../../../shared/program-status/terminal-agent-status-processor'
 import type { RuntimePtyTitleTrackerEntry } from '../records/runtime-terminal-state-records'
 
-import type { OrcaRuntimeWithRecordAgentPromptLifecycleState } from '../output/terminal-output-generation'
-import type { OrcaRuntimeWithEmitDaemonPtyTransientFact } from '../output/terminal-transient-facts'
-import type { OrcaRuntimeWithGetUnpersistedTrackedTitleForPty } from '../output/terminal-title-tracker'
+import type { WhaleRuntimeWithRecordAgentPromptLifecycleState } from '../output/terminal-output-generation'
+import type { WhaleRuntimeWithEmitDaemonPtyTransientFact } from '../output/terminal-transient-facts'
+import type { WhaleRuntimeWithGetUnpersistedTrackedTitleForPty } from '../output/terminal-title-tracker'
 const WAIT_BLOCKED_CHECK_MIN_INTERVAL_MS = 50
 
-export abstract class OrcaRuntimeWithScheduleWaitBlockedCheck extends OrcaRuntimeWithOnPtyData {
+export abstract class WhaleRuntimeWithScheduleWaitBlockedCheck extends WhaleRuntimeWithOnPtyData {
   protected abstract recordAgentPromptPermissionObservation(
     ...args: Parameters<
-      OrcaRuntimeWithRecordAgentPromptLifecycleState['recordAgentPromptPermissionObservation']
+      WhaleRuntimeWithRecordAgentPromptLifecycleState['recordAgentPromptPermissionObservation']
     >
   ): ReturnType<
-    OrcaRuntimeWithRecordAgentPromptLifecycleState['recordAgentPromptPermissionObservation']
+    WhaleRuntimeWithRecordAgentPromptLifecycleState['recordAgentPromptPermissionObservation']
   >
 
   protected abstract emitTerminalSideEffectBatch(
-    ...args: Parameters<OrcaRuntimeWithEmitDaemonPtyTransientFact['emitTerminalSideEffectBatch']>
-  ): ReturnType<OrcaRuntimeWithEmitDaemonPtyTransientFact['emitTerminalSideEffectBatch']>
+    ...args: Parameters<WhaleRuntimeWithEmitDaemonPtyTransientFact['emitTerminalSideEffectBatch']>
+  ): ReturnType<WhaleRuntimeWithEmitDaemonPtyTransientFact['emitTerminalSideEffectBatch']>
 
   protected abstract getOrCreatePtyTitleTrackerEntry(
     ...args: Parameters<
-      OrcaRuntimeWithGetUnpersistedTrackedTitleForPty['getOrCreatePtyTitleTrackerEntry']
+      WhaleRuntimeWithGetUnpersistedTrackedTitleForPty['getOrCreatePtyTitleTrackerEntry']
     >
-  ): ReturnType<OrcaRuntimeWithGetUnpersistedTrackedTitleForPty['getOrCreatePtyTitleTrackerEntry']>
+  ): ReturnType<WhaleRuntimeWithGetUnpersistedTrackedTitleForPty['getOrCreatePtyTitleTrackerEntry']>
 
   protected scheduleWaitBlockedCheck(ptyId: string, appendedText: string, at: number): void {
     let state = this.waitBlockedCheckStateByPtyId.get(ptyId)

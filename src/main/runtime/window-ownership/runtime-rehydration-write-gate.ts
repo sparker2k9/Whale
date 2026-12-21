@@ -9,7 +9,7 @@ import {
 } from './window-view-record-fence'
 import type { WorkspaceShareLookup } from './window-view-split-fence'
 
-const UNHYDRATED_DROP_SENTINEL = '__orca_unhydrated_workspace__'
+const UNHYDRATED_DROP_SENTINEL = '__whale_unhydrated_workspace__'
 
 /** Build workspace/tab predicates that only allow dropping stored entries for hydrated workspaces. */
 export function buildCanDropHelpers(params: {
@@ -62,7 +62,7 @@ export type RuntimeRehydrationReader = Pick<
 > &
   Partial<Pick<RuntimeRehydrationBarrier, 'isWorkspaceUnhydrated' | 'hasUnhydratedWorkspaces'>>
 
-const PENDING_REHYDRATION_OWNER_SENTINEL = '__orca_pending_rehydration__'
+const PENDING_REHYDRATION_OWNER_SENTINEL = '__whale_pending_rehydration__'
 
 /**
  * Resolve the effective ownership lookup, split share, secondary-claims flag, and unhydrated-omission

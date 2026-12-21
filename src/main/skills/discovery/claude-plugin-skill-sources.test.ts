@@ -7,7 +7,7 @@ import { discoverSkills } from './skill-native-discovery'
 let directory: string
 
 beforeEach(async () => {
-  directory = await mkdtemp(join(tmpdir(), 'orca-claude-plugins-'))
+  directory = await mkdtemp(join(tmpdir(), 'whale-claude-plugins-'))
   vi.stubEnv('CLAUDE_CONFIG_DIR', '')
 })
 

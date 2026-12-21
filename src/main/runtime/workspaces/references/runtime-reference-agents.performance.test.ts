@@ -75,7 +75,7 @@ it('batches party reads while retaining the ordered rows and mailbox verdicts fo
     expect(
       [...index.values()].flat().map(({ sessionId, mailbox }) => [sessionId, mailbox])
     ).toEqual([
-      ['chat-open', 'orca_session_id:chat-open'],
+      ['chat-open', 'whale_session_id:chat-open'],
       ['clear-next', undefined]
     ])
     expect(statements).toHaveBeenCalledTimes(1)

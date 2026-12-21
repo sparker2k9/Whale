@@ -1,6 +1,6 @@
 import { EventEmitter } from 'node:events'
 import { PassThrough } from 'node:stream'
-import type * as processHost from '@orca/process-host'
+import type * as processHost from '@whale/process-host'
 import { expect, it, vi } from 'vitest'
 import type {
   AntigravityAccountUsage,
@@ -27,7 +27,7 @@ import {
 } from './terminal-limit-eligibility'
 
 const processFixture = vi.hoisted((): { child?: unknown } => ({}))
-vi.mock('@orca/process-host', async (original) => ({
+vi.mock('@whale/process-host', async (original) => ({
   ...(await original<typeof processHost>()),
   spawnProcess: () => processFixture.child
 }))

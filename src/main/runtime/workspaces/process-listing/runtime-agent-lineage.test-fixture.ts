@@ -8,7 +8,7 @@ import { RuntimeAgentOrchestrationProjection } from '../../orchestration/crew/ru
 import { attachRuntimeWorktreeAgentRows } from './runtime-worktree-agent-rows'
 import type { RuntimeWorktreePsSummary } from '../../../../shared/worktree/catalog/runtime-worktree-contracts'
 import type { RuntimeWorktreeAgentSource } from './runtime-worktree-agent-source'
-import { testOrcaSessionId } from '../../../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { testWhaleSessionId } from '../../../../shared/agent-session/identity/whale-session-address-test-fixture'
 import { chatPaneKey } from '../../../../shared/agent-session/view/structured-agent-session-projection'
 import {
   mintStructuredWorkerHandle,
@@ -16,8 +16,8 @@ import {
   structuredWorkerProcessIncarnation
 } from '../../orchestration/terminal-authority/structured-sessions/structured-worker-identity'
 
-export const LINEAGE_PARENT = testOrcaSessionId('ca1f6c2e-8b3d-4e7a-9c15-0d2b6e8f1a37')
-export const LINEAGE_CHILD = testOrcaSessionId('ce3b9d15-2c4a-4f86-a0b1-5c9e2d7f3b64')
+export const LINEAGE_PARENT = testWhaleSessionId('ca1f6c2e-8b3d-4e7a-9c15-0d2b6e8f1a37')
+export const LINEAGE_CHILD = testWhaleSessionId('ce3b9d15-2c4a-4f86-a0b1-5c9e2d7f3b64')
 export const canonicalChatRow = (id: string): string => chatPaneKey(id)
 
 /** Production assignment projection and host row attachment; no preassembled agent output. */
@@ -29,7 +29,7 @@ export function publicLineageFixture(worktreeId = 'repo::/workspace') {
     objective: 'lineage',
     coordinatorHandle: null,
     coordinatorPaneKey: null,
-    coordinatorOrcaSessionId: LINEAGE_PARENT
+    coordinatorWhaleSessionId: LINEAGE_PARENT
   })
   db.createDispatchContext({
     taskId: db.createTask({ runId: run.id, spec: 'Build the worker result' }).id,

@@ -97,7 +97,7 @@ describe('Antigravity composer with a context usage label on its bottom divider'
       ['accept-edits · Gemini Neon · high · ▄ 41%(4d) · 1 task(s) · /tasks'],
       ['Gemini 3.8 Flash · low · 2 task(s) · /tasks'],
       ['auto · Gemini Neon · high · 1 needs you'],
-      ['auto · Gemini Neon · high · ▄ 41%(4d)', '📁 orca · main']
+      ['auto · Gemini Neon · high · ▄ 41%(4d)', '📁 whale · main']
     ]
     for (const footerRows of builtInFooters) {
       const screen = [...SPLASH, WIDE.top, '>', WIDE.bottom, ...footerRows]
@@ -108,7 +108,7 @@ describe('Antigravity composer with a context usage label on its bottom divider'
     }
 
     const customStatusRows = [
-      '📁 orca · main',
+      '📁 whale · main',
       'repo · main · none',
       'Gemini Neon · high · branch: main',
       'Gemini Neon · high · 42% context'

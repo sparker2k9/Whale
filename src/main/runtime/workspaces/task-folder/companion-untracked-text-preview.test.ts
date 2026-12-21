@@ -13,7 +13,7 @@ afterEach(async () => {
 })
 
 async function writeTempFile(content: string | Uint8Array): Promise<string> {
-  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'orca-untracked-preview-'))
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'whale-untracked-preview-'))
   tempDirs.push(dir)
   const filePath = path.join(dir, 'notes.txt')
   await fs.writeFile(filePath, content)

@@ -17,7 +17,7 @@ import {
   classifyBundledSkillPath,
   bundledSkillFreshnessClass,
   keptBesideAgentFiles,
-  ORCA_COPY_CLASSES
+  WHALE_COPY_CLASSES
 } from './bundled-skill-classification'
 import type { BundledSkillFilesystem } from './bundled-skill-filesystem'
 import { recoverySiblings } from './bundled-skill-swap-recovery'
@@ -39,7 +39,7 @@ export type BundledSkillPlanInput = BundledSkillTargetRequest & {
   names?: readonly string[]
   /** Target paths the user chose to Replace; `all` is `--force`, every replaceable one. */
   force?: readonly string[] | 'all'
-  /** Update existing locations only; never spread the skill to another agent. Skip skills with no Orca copy. */
+  /** Update existing locations only; never spread the skill to another agent. Skip skills with no Whale copy. */
   installedOnly?: boolean
   /** `<userData>/skill-installs`, where cloud installs keep receipts and journals. */
   stateDirectory: string
@@ -61,7 +61,7 @@ type SkillContext = {
   sharedRoot?: BundledSkillTargetRoot
 }
 
-// `otherBuild`: the shared folder holds another Orca build's copy, so links to it are already right.
+// `otherBuild`: the shared folder holds another Whale build's copy, so links to it are already right.
 // `besideAgentFiles`: it was kept although an agent's files sit beside its SKILL.md.
 type SharedTarget = {
   path: string
@@ -77,7 +77,7 @@ type PlannedTarget = {
   op: BundledSkillOp
   /** An agent link into the shared slot, which it relies on. */
   linksShared: boolean
-  holdsOrcaCopy: boolean
+  holdsWhaleCopy: boolean
   formerInstalled: boolean
   leaves: BundledSkillOp[]
 }
@@ -197,16 +197,16 @@ async function planTarget(
       : files('replace')
   }
 
-  const holdsOrcaCopy =
-    former.installed || Boolean(restoreFrom) || ORCA_COPY_CLASSES.has(folderClass)
+  const holdsWhaleCopy =
+    former.installed || Boolean(restoreFrom) || WHALE_COPY_CLASSES.has(folderClass)
   const decision = await decide()
-  // Only a folder holding just Orca's SKILL.md; a swap would move an agent's files to backups.
+  // Only a folder holding just Whale's SKILL.md; a swap would move an agent's files to backups.
   const decided =
     decision.kind === 'keep' && classified.folderClass === 'current' && retiresFormer
       ? files('update')
       : decision
   const keepsFormer = decided.kind === 'keep' && former.previous.every((entry) => entry.retain)
-  // Another manager's link: Orca never writes through it or retires what it resolves into.
+  // Another manager's link: Whale never writes through it or retires what it resolves into.
   const external = decided.kind === 'keep' && linked !== null && !linksShared
   const retiring = [...(keepsFormer ? [] : former.previous), ...formerRoots]
   const previous = external ? await retirableBesideLink(filesystem, linked, retiring) : retiring
@@ -218,7 +218,7 @@ async function planTarget(
     op.kind === 'keep'
       ? formerLeavesBesideKeep(former, keptBesideAgentFiles(op, shared?.besideAgentFiles))
       : former.leaves
-  const result = { holdsOrcaCopy, linksShared, formerInstalled: former.installed, leaves }
+  const result = { holdsWhaleCopy, linksShared, formerInstalled: former.installed, leaves }
   const writes = op.kind !== 'keep' && op.kind !== 'leave'
   if (!writes && op.cleanup.length === 0 && !op.previous?.length) {
     return { op, ...result }
@@ -279,7 +279,7 @@ async function planSkill(
       ops: targets.flatMap((target) => [target.op, ...target.leaves])
     }
   }
-  if (!targets.some((target) => target.holdsOrcaCopy)) {
+  if (!targets.some((target) => target.holdsWhaleCopy)) {
     return null
   }
   // Only repair an existing agent link into an empty shared slot; other updates must not create a new shared copy.

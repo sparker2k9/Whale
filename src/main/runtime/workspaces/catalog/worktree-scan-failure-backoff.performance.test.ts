@@ -27,7 +27,7 @@ import { mergeWorktreeMetaForWrite } from '../../../persistence/loading-store/wo
 import { _resetWorktreeScanCacheForTests } from '../../../git/worktrees/catalog/worktree-scan-cache'
 import { setWorktreeCatalogRouteResolver } from '../../../workspaces/catalog/repo-worktree-catalog-route'
 import { partialRuntimeStore } from '../../construction/test-context/runtime-store-partial-fixture'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 
 let nextRepoId = 0
 function makeRepo(): Repo {
@@ -63,7 +63,7 @@ describe('runtime worktree scan failure backoff performance contract', () => {
       getRepo: (id) => (id === repo.id ? repo : undefined),
       setWorktreeMeta: (_target, patch) => mergeWorktreeMetaForWrite(undefined, patch)
     })
-    const runtime = new OrcaRuntimeService(store)
+    const runtime = new WhaleRuntimeService(store)
     const enoent = Object.assign(new Error(`ENOENT: ${repo.path}`), { code: 'ENOENT' })
     readTranslatedWorktreeGraph.mockRejectedValue(enoent)
 
@@ -98,7 +98,7 @@ describe('runtime worktree scan failure backoff performance contract', () => {
       getRepo: (id) => (id === repo.id ? repo : undefined),
       setWorktreeMeta: (_target, patch) => mergeWorktreeMetaForWrite(undefined, patch)
     })
-    const runtime = new OrcaRuntimeService(store)
+    const runtime = new WhaleRuntimeService(store)
     readTranslatedWorktreeGraph.mockImplementation(async () => {
       vi.setSystemTime(Date.now() + 30_000)
       throw new GitCommandTimeoutError(30_000)

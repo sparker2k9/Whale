@@ -6,7 +6,7 @@ import {
   setupLayoutOwnerRuntime,
   setupTerminals,
   WORKTREE_ID
-} from '../layout/orca-runtime-layout-owner-start-fixture'
+} from '../layout/whale-runtime-layout-owner-start-fixture'
 import { registerBoundPty, withBoundPane } from '../layout/bind-first-pane.test-fixture'
 import { storeOf } from '../layout/profile-session-store.test-fixture'
 

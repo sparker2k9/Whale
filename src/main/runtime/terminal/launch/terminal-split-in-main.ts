@@ -1,5 +1,5 @@
 // Main writes and starts its owned splits under the proposed pane id; every view attaches to that terminal.
-import { OrcaRuntimeWithSplitPtyBackedTerminal } from './terminal-split-surface'
+import { WhaleRuntimeWithSplitPtyBackedTerminal } from './terminal-split-surface'
 import type { RuntimeTerminalSplit } from '../../../../shared/terminal/runtime/runtime-terminal-contracts'
 import { mainOwnsTabLayout } from './main-owned-tab-layout'
 import { recordPtySurface } from '../surface/pty-recorded-surface-topology'
@@ -45,7 +45,7 @@ export type SplitPaneInMainOptions = Pick<TerminalCreateOptions, 'terminalImageV
   preAllocatedHandle?: string
 }
 
-export abstract class OrcaRuntimeWithSplitPaneInMain extends OrcaRuntimeWithSplitPtyBackedTerminal {
+export abstract class WhaleRuntimeWithSplitPaneInMain extends WhaleRuntimeWithSplitPtyBackedTerminal {
   /** Whether main's layout holds the tab, so main writes and starts its splits. */
   protected ownsTabLayout(worktreeId: string, tabId: string): boolean {
     return mainOwnsTabLayout(this.getWorkspaceSessionHostIdsForTab(worktreeId, tabId))

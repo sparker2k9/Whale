@@ -7,7 +7,7 @@ import {
   type ExecutionHostId
 } from '../../../../shared/execution-host/execution-host'
 import { executionHostOfPartition } from '../../../../shared/workspace-session/teammate-homes-session-partition'
-import { getDefaultWorkspaceSession } from '../../../../shared/orca-profiles/constants'
+import { getDefaultWorkspaceSession } from '../../../../shared/whale-profiles/constants'
 import {
   diffJsonValues,
   diffStringOrder,
@@ -782,7 +782,7 @@ describe('consolidated single saved-partition cache + thin runtime overlay', () 
     ).toEqual([])
   })
 
-  it('catches overlay drift with ORCA_LAYOUT_CACHE_ORACLE=1 on watched WorkspaceLayoutProjection', async () => {
+  it('catches overlay drift with WHALE_LAYOUT_CACHE_ORACLE=1 on watched WorkspaceLayoutProjection', async () => {
     vi.resetModules()
     process.env[LAYOUT_CACHE_ORACLE_ENV] = '1'
     const { WorkspaceLayoutProjection: OracleProjection } =

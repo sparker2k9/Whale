@@ -66,7 +66,7 @@ export function fenceWindowSessionEntriesPatch(
   const ownsWorkspace = (ws: string): boolean =>
     isOwnedBySender(ownerOf, senderWindowKey, partition, ws)
   const canDropOwnerOf: WorkspaceOwnerLookup | undefined = canDropStoredWorkspace
-    ? (ws) => (canDropStoredWorkspace(ws) ? ownerOf(ws) : '__orca_unhydrated_workspace__')
+    ? (ws) => (canDropStoredWorkspace(ws) ? ownerOf(ws) : '__whale_unhydrated_workspace__')
     : undefined
   const canDropWorkspace: ((ws: string) => boolean) | undefined = canDropOwnerOf
     ? (ws) => isOwnedBySender(canDropOwnerOf, senderWindowKey, partition, ws)

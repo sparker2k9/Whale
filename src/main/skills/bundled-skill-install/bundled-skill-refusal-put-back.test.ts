@@ -34,7 +34,7 @@ describe('cross-drive refusal put-back', () => {
           : join(dirname(home.claude), alias)
       await writeCopy(home.shared, OLD_TEXT)
       await writeCopy(former, OLD_TEXT)
-      const backups = join(home.home, '.agents', '.orca-skill-backups')
+      const backups = join(home.home, '.agents', '.whale-skill-backups')
       const late = lateEditingFilesystem(backups, former)
       const input = {
         ...serviceInput(home, { agents: ['claude'] }),
@@ -64,7 +64,7 @@ describe('cross-drive refusal put-back', () => {
       for (const later of [input, { ...input, installedOnly: true }]) {
         const next = await previewBundledSkillInstall(later)
         expect(next.skills[0].ops.some((op) => op.kind === 'restore')).toBe(false)
-        // No later plan lists the put-back copy, so "Orca won't remind you" stays true.
+        // No later plan lists the put-back copy, so "Whale won't remind you" stays true.
         expect(JSON.stringify(next.skills[0])).not.toContain(former)
         await installBundledSkills(later, next.planDigest)
         expect(await snapshot(former)).toBe(edited)
@@ -79,7 +79,7 @@ describe('cross-drive refusal put-back', () => {
     const former = join(home.home, '.gemini', 'skills', NAME)
     await writeCopy(home.shared, OLD_TEXT)
     await writeCopy(former, OLD_TEXT)
-    const backups = join(home.home, '.agents', '.orca-skill-backups')
+    const backups = join(home.home, '.agents', '.whale-skill-backups')
     const late = lateEditingFilesystem(backups, former, () => writeCopy(former, 'someone else\n'))
     const input = serviceInput(home, { agents: ['claude'] })
     const plan = await previewBundledSkillInstall(input)
@@ -103,7 +103,7 @@ describe('cross-drive refusal put-back', () => {
     const former = join(home.home, '.gemini', 'skills', NAME)
     await writeCopy(home.shared, OLD_TEXT)
     await writeCopy(former, OLD_TEXT)
-    const backups = join(home.home, '.agents', '.orca-skill-backups')
+    const backups = join(home.home, '.agents', '.whale-skill-backups')
     // An empty directory is one a native rename could silently replace.
     const late = lateEditingFilesystem(backups, former, () => mkdir(former))
     let renamesOntoFormer = 0
@@ -136,7 +136,7 @@ describe('cross-drive refusal put-back', () => {
     const former = join(dirname(home.claude), alias)
     await writeCopy(home.shared, OLD_TEXT)
     await writeCopy(former, OLD_TEXT)
-    const backups = join(home.home, '.agents', '.orca-skill-backups')
+    const backups = join(home.home, '.agents', '.whale-skill-backups')
     const late = lateEditingFilesystem(backups, former)
     let putBackAttempts = 0
     const filesystem: BundledSkillFilesystem = {

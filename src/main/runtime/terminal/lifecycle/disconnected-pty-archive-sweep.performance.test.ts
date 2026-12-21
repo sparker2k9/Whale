@@ -27,7 +27,7 @@ afterEach(() => {
 it('keeps the 128 ordinary archive cap when a graph drops a sleeper without a PTY exit', async () => {
   vi.useFakeTimers({ toFake: ['Date'] })
   vi.setSystemTime(1)
-  const db = createDatabase('orca-archive-sweep-')
+  const db = createDatabase('whale-archive-sweep-')
   try {
     const rows: AgentStatusIpcPayload[] = []
     const { runtime } = await createRuntime(db, { getAgentStatusSnapshotForPane: () => rows })

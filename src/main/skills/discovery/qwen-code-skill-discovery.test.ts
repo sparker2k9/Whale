@@ -48,7 +48,7 @@ describe('Qwen Code skill discovery', () => {
   })
 
   it('offers Qwen Code home and project .qwen/skills only to qwen-code and defers once live commands arrive', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-qwen-skills-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-qwen-skills-'))
     const home = join(dir, 'home')
     const repo = join(dir, 'repo')
     try {

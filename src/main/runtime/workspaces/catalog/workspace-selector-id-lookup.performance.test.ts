@@ -16,7 +16,7 @@ import { setRuntimeBrowserCommandsFactory } from '../../browser/installation/run
 import { invalidateWorktreeCatalogForRepo } from '../../../workspaces/catalog/repo-worktree-catalog-owner'
 import { setWorktreeCatalogRouteResolver } from '../../../workspaces/catalog/repo-worktree-catalog-route'
 import { partialRuntimeStore } from '../../construction/test-context/runtime-store-partial-fixture'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 import { RuntimeResolvedWorktreeCache } from './runtime-resolved-worktree-cache'
 import type { ResolvedWorktree } from './runtime-worktree-path-identity'
 
@@ -100,7 +100,7 @@ describe('warm-catalog explicit id selector performance contract', () => {
         ok: true,
         worktrees: makeCheckouts(count)
       })
-      const runtime = new OrcaRuntimeService(
+      const runtime = new WhaleRuntimeService(
         partialRuntimeStore({
           getRepos: () => [REPO],
           getRepo: (id) => (id === REPO.id ? REPO : undefined),
@@ -239,7 +239,7 @@ describe('warm-catalog explicit id selector performance contract', () => {
       ]
     })
 
-    const runtime = new OrcaRuntimeService(
+    const runtime = new WhaleRuntimeService(
       partialRuntimeStore({
         getRepos: () => [localRepo, sshRepo],
         getRepo: (id) => (id === REPO.id ? localRepo : undefined),
@@ -266,7 +266,7 @@ describe('warm-catalog explicit id selector performance contract', () => {
       ).rejects.toThrow('selector_not_found')
 
       // Offline SSH worktree absent from live catalog still resolves via SSH metadata fallback.
-      const onlySshRuntime = new OrcaRuntimeService(
+      const onlySshRuntime = new WhaleRuntimeService(
         partialRuntimeStore({
           getRepos: () => [sshRepo],
           getRepo: (id) => (id === REPO.id ? sshRepo : undefined),

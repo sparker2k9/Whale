@@ -18,7 +18,7 @@ import { legacyWorkspaceAttachments } from '../../../../shared/workspace-attachm
 import { getWorkspaceReferenceIdentity } from '../../../../shared/workspace-attachments/workspace-reference-identity'
 import { isPathInsideOrEqual } from '../../../../shared/file-access/cross-platform-path'
 import {
-  isWslUncPathForCallerLinuxPath,
+  isWslUncPathFWhalellerLinuxPath,
   isWslUncPathForLinuxMountedPath
 } from '../../../../shared/file-access/wsl-path-aliases'
 import { parseWslUncPath } from '../../../../shared/file-access/wsl-paths'
@@ -209,7 +209,7 @@ export function selectReferenceWorkspace(
           linuxPath &&
           row.hostId === 'local' &&
           (isWslUncPathForLinuxMountedPath(row.path, path) ||
-            (distro && isWslUncPathForCallerLinuxPath(row.path, path, distro))))
+            (distro && isWslUncPathFWhalellerLinuxPath(row.path, path, distro))))
     )
   } else if (selector.startsWith('branch:')) {
     matches = workspaces.filter(

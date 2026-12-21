@@ -15,7 +15,7 @@ import { TerminalListHostScope } from '../../terminal/query/terminal-list-host-s
 import type { RuntimeWorkspaceSelectors } from '../workspace-selectors'
 import { twinRepoRouteListingToken } from './twin-repo-session-host'
 
-export abstract class OrcaRuntimeWithGetRuntimeId extends TerminalListHostScope {
+export abstract class WhaleRuntimeWithGetRuntimeId extends TerminalListHostScope {
   protected abstract buildResolvedWorktreeForHost(
     ...args: Parameters<RuntimeWorkspaceSelectors['buildResolvedWorktreeForHost']>
   ): ReturnType<RuntimeWorkspaceSelectors['buildResolvedWorktreeForHost']>
