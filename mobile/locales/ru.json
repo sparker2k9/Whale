@@ -1,0 +1,9 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "Разрешите Whale использовать камеру для сканирования QR-кодов.",
+    "NSLocalNetworkUsageDescription": "Whale подключается к настольному приложению в вашей локальной сети.",
+    "NSMicrophoneUsageDescription": "Разрешите Whale использовать микрофон для голосовой диктовки. Речь распознаётся на этом телефоне или на связанном компьютере.",
+    "NSPhotoLibraryAddUsageDescription": "Разрешите Whale сохранять изображения из ваших сессий в Фото.",
+    "NSPhotoLibraryUsageDescription": "Разрешите Whale прикреплять фотографии из медиатеки к сессии терминала на связанном компьютере."
+  }
+}

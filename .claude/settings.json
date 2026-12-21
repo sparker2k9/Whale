@@ -1,0 +1,11 @@
+{
+  "extraKnownMarketplaces": {
+    "whale-agent-plugins": {
+      "source": { "source": "directory", "path": "./config/agent-plugins" }
+    }
+  },
+  "enabledPlugins": {
+    "whale-typescript@whale-agent-plugins": true,
+    "typescript-lsp@claude-plugins-official": false
+  }
+}

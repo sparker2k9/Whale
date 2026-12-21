@@ -1,0 +1,132 @@
+---
+title: Whale CLI overview
+description: Use the Whale CLI to script Whale from a terminal, manage worktrees, control agent terminals, automate the built-in browser, and install agent skills.
+keywords:
+  - whale cli
+  - Whale CLI
+  - whale command line
+  - Whale skills
+  - npx skills add
+  - agent CLI
+---
+
+import { Callout, ImagePlaceholder } from '@/components/docs/prose'
+
+The Whale CLI is the `whale` command-line interface for scripting a running Whale editor from any shell. Use it to create and inspect worktrees, drive agent terminals, open files and diffs, automate the built-in browser, run scheduled automations, share HTML/Markdown artifacts, and control Whale-native tools from scripts or AI agents.
+
+It ships with the desktop app; register it under [Settings → General → Whale CLI](/docs/settings). On Linux the command is `whale-ide`, because GNOME Whale's screen reader already owns `/usr/bin/whale` — see [Install → Linux](/docs/install#linux). Whale keeps its own `whale` command first on a terminal's `PATH` even when a shell startup file adds an older global install, so scripts and agents call the CLI that matches the running app.
+
+Agents can install the matching Whale CLI skill with:
+
+```bash
+npx skills add https://github.com/sparker2k9/Whale --skill whale-cli
+# headless / no Settings UI:
+whale skills install --skill whale-cli
+```
+
+See [Skills registry & MCP](/docs/cli/skills) for every installable Whale skill, including `whale skills install` / `whale skills update`.
+
+<ImagePlaceholder
+  src="/docs/videos/whale-cli-demo.mp4"
+  caption="Whale CLI — drive worktrees, terminals, and the built-in browser from any shell"
+/>
+
+## Install & verify
+
+```
+command -v whale
+whale status --json
+```
+
+## Worktree commands
+
+```
+whale worktree ps --json
+whale worktree create --repo id:<repoId> --name my-task --issue 123 --json
+whale worktree create --repo id:<repoId> --name review-pr-123 --pr 123 --json
+whale worktree current --json
+whale worktree set --worktree active --comment "reproduced bug" --json
+whale worktree set --worktree active --gitlab-issue 42 --gitlab-mr 77 --json
+whale worktree set --worktree active --pr null --json
+whale worktree rm --worktree id:<id> --force --json
+```
+
+For selectors, setup flags, parent/child worktrees, and the broader command map, see [Whale CLI reference](/docs/cli/reference).
+
+## Terminal commands
+
+```
+whale terminal list --json
+whale terminal read --json
+whale terminal send --text "npm test" --enter --json
+whale terminal wait --for tui-idle --timeout-ms 30000 --json
+whale terminal create --worktree path:/projects/app --command "npm test" --json
+whale terminal split --direction vertical --command "npm run dev" --json
+```
+
+`terminal send` is for shells, dev servers and REPLs. To message another agent, use `whale orchestration send`; for tracked multi-agent work, use [Orchestration](/docs/cli/orchestration).
+
+## File commands
+
+Open files and diffs as tabs in their Whale worktree from a shell. They open without changing what you are looking at; add `--focus` to be brought to the file:
+
+```
+whale file open src/App.tsx
+whale file diff src/App.tsx --staged
+whale file open-changed --mode both
+```
+
+Use `--worktree <selector>` when the shell's current directory is not inside the target worktree.
+
+## Browser profiles
+
+Browser profiles isolate tab session state, so a script or agent can test with different cookies, local storage, and logged-in identities. The CLI exposes profile commands under `whale tab profile`; start with `whale tab profile list --json`, then use `create`, `set`, `clone`, or `use-default` as needed.
+
+## Scheduled automations
+
+Use `whale automations` to create, inspect, run, and remove scheduled Whale tasks from a shell. Start with [Scheduled automations](/docs/cli/automations) when you want a recurring prompt to run against a repo or an existing worktree.
+
+## Artifacts
+
+Share HTML or Markdown as public view links through the signed-in Whale account (`whale artifacts share|update|list|delete`). Publishing follows **Settings → Artifacts → Allow publishing public artifact links**: on by default for new profiles, while profiles created before this default keep their previous setting. Command details: [CLI reference → Artifacts](/docs/cli/reference#artifacts).
+
+## Browser automation
+
+The CLI also drives the built-in browser with a snapshot-interact-re-snapshot loop:
+
+```
+whale goto --url https://example.com --json
+whale snapshot --json     # returns refs like @e1, @e3
+whale click --element @e3 --json
+whale fill --element @e1 --value "user@example.com" --json
+whale screenshot --json
+```
+
+For responsive browser checks, switch the active tab to a named device profile:
+
+```
+whale set device --name "iPhone 12" --json
+whale screenshot --json
+```
+
+## Mobile emulator
+
+The CLI can also drive an iOS Simulator through Whale's mobile emulator bridge. It is scoped to the active worktree, so agents and scripts can attach a simulator, list the worktree's attached devices with `whale emulator list`, tap normalized coordinates, type text, send gestures, rotate the device, and shut it down without leaving Whale.
+
+```
+whale emulator list --json
+whale emulator attach "<device-name-or-udid>" --json
+whale emulator tap 0.5 0.7 --json
+whale emulator type "hello" --json
+whale emulator gesture '[{"type":"begin","x":0.5,"y":0.8},{"type":"move","x":0.5,"y":0.4},{"type":"end","x":0.5,"y":0.2}]' --json
+whale emulator rotate landscape_left --json
+whale emulator kill --json
+```
+
+Use `--worktree <selector>`, `--device <udid-or-name>`, or `--emulator <id>` when a script needs an explicit target.
+
+<Callout>
+  For the full command surface including tabs, waits, cookies, and frames, see [Whale CLI
+  reference](/docs/cli/reference), then install the Whale CLI skill (see [Skills
+  registry](/docs/cli/skills)) and point your agent at it.
+</Callout>

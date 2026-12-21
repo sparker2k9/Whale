@@ -1,0 +1,32 @@
+{
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "es2022",
+    "moduleResolution": "bundler",
+    "lib": [
+      "es2022"
+    ],
+    "types": [
+      "@cloudflare/workers-types",
+      "@types/node"
+    ],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": false,
+    "paths": {
+      "@whale-cloud/relay-contract": [
+        "../../packages/relay-contract/src/index.ts"
+      ],
+      "@whale-cloud/relay-contract/*": [
+        "../../packages/relay-contract/src/*.ts"
+      ],
+      "@whale-cloud/postgres-schema": [
+        "../../packages/postgres-schema/src/index.ts"
+      ]
+    }
+  },
+  "include": [
+    "src"
+  ]
+}

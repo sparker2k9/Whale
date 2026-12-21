@@ -1,0 +1,12 @@
+{
+  "name": "whale-agent-plugins",
+  "owner": { "name": "Whale" },
+  "description": "Repository-local plugins for coding agents working in Whale",
+  "plugins": [
+    {
+      "name": "whale-typescript",
+      "source": "./whale-typescript",
+      "description": "TypeScript 7 diagnostics and code navigation from the repo's own compiler"
+    }
+  ]
+}

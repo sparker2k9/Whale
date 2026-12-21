@@ -1,0 +1,14 @@
+{
+  "title": "The Whale Model",
+  "defaultOpen": true,
+  "pages": [
+    "worktrees",
+    "multi-repo-projects",
+    "whale-yaml",
+    "secrets-and-environment",
+    "tabs-panes-splits",
+    "agents-sessions",
+    "session-restore",
+    "quick-open"
+  ]
+}

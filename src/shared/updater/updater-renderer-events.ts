@@ -1,0 +1,5 @@
+export const WHALE_UPDATER_QUIT_AND_INSTALL_STARTED_EVENT = 'whale:updater-quit-and-install-started'
+export const WHALE_UPDATER_QUIT_AND_INSTALL_ABORTED_EVENT = 'whale:updater-quit-and-install-aborted'
+export const WHALE_AUTOMATIC_UPDATE_PREPARE_EVENT = 'whale:automatic-update-prepare'
+export const WHALE_APP_RESTART_STARTED_EVENT = 'whale:app-restart-started'
+export const WHALE_APP_RESTART_ABORTED_EVENT = 'whale:app-restart-aborted'
