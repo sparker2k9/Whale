@@ -3,7 +3,7 @@ import { BOT_ITEM_MAIL_SENDER } from '../../../../shared/bots/bot-item-mail-send
 import {
   BOT_SIDE_CHAT_NOTICE_SENDER,
   callerMailProvenance
-} from '../db/messages/message-orca-provenance'
+} from '../db/messages/message-whale-provenance'
 import type { OrchestrationDb } from '../db/orchestration-db'
 import { OrchestrationError } from '../orchestration-error'
 

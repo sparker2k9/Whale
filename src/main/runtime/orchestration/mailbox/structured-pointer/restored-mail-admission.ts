@@ -100,7 +100,7 @@ async function botChatMayLiftRestartHold(
       (reason) => reason !== 'restarted',
       () => true
     )) &&
-    (await journal.reads.orcaStopCut().then(
+    (await journal.reads.whaleStopCut().then(
       (cut) => cut === null,
       () => false
     ))

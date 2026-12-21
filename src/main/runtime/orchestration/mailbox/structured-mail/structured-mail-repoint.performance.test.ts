@@ -5,7 +5,7 @@ import { OrchestrationDb } from '../../db/orchestration-db'
 import '../../db/contract-constants'
 import { StructuredMailAuthority } from './structured-mail-custody'
 
-const MAILBOX = 'orca_session_id:00000000-0000-4000-8000-000000000001'
+const MAILBOX = 'whale_session_id:00000000-0000-4000-8000-000000000001'
 
 describe('in-doubt pointer memory performance contract', () => {
   const dbs: OrchestrationDb[] = []
@@ -22,7 +22,7 @@ describe('in-doubt pointer memory performance contract', () => {
       const ids = Array.from(
         { length: count },
         (_, at) =>
-          db.insertMessage({ from: 'orca_session_id:peer', to: MAILBOX, subject: `m${at}` }).id
+          db.insertMessage({ from: 'whale_session_id:peer', to: MAILBOX, subject: `m${at}` }).id
       )
       const authority = new StructuredMailAuthority({ getDb: () => db, resolve: () => null })
       const prepare = vi.spyOn(db.db, 'prepare')

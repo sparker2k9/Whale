@@ -2,8 +2,8 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { formatOrcaSessionAddress } from '../../../../../shared/agent-session/identity/orca-session-address'
-import { testOrcaSessionId } from '../../../../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { formatWhaleSessionAddress } from '../../../../../shared/agent-session/identity/whale-session-address'
+import { testWhaleSessionId } from '../../../../../shared/agent-session/identity/whale-session-address-test-fixture'
 import { refuseUnclassified } from '../../../../../shared/agent-session/failures/agent-session-wire-refusals'
 import { orchestrationMailNotice } from '../../../../../shared/agent-session/journal/agent-session-message-source'
 import { setStructuredAgentSessionHost } from '../../../../native-chat/agent-session-wire/host/structured-agent-session-registry'
@@ -19,7 +19,7 @@ import {
   type QueuedMessageTestRig
 } from '../../../../native-chat/agent-session-wire/host/testing/structured-agent-session-queued-message-rig.test-fixture'
 import { AGENT_SESSION_NOT_ATTACHED } from '../../../../native-chat/agent-session-wire/operations/structured-agent-session-mutation-refusals'
-import { OrcaRuntimeService } from '../../../orca-runtime'
+import { WhaleRuntimeService } from '../../../whale-runtime'
 import { OrchestrationDb } from '../../db/orchestration-db'
 import type { DispatchContextRow } from '../../db/orchestration-records'
 import { handOverCoordinatorChatRuns } from '../../db/runs/run-coordinator-handover'
@@ -36,14 +36,14 @@ import {
 import { observeWorker } from '../../workers/turn-stops/worker-presence-report'
 import { sendWorkerReport, stopReportId } from '../../workers/turn-stops/worker-turn-stop-report'
 
-const WORKER = testOrcaSessionId('a5adbf3e-1505-4230-9cf7-453cde2d626a')
-const WORKER_ADDRESS = formatOrcaSessionAddress(WORKER)
-const UNOWNED_WORKER_ADDRESS = formatOrcaSessionAddress(
-  testOrcaSessionId('c7cfde50-3727-6452-be19-675ef04f848c')
+const WORKER = testWhaleSessionId('a5adbf3e-1505-4230-9cf7-453cde2d626a')
+const WORKER_ADDRESS = formatWhaleSessionAddress(WORKER)
+const UNOWNED_WORKER_ADDRESS = formatWhaleSessionAddress(
+  testWhaleSessionId('c7cfde50-3727-6452-be19-675ef04f848c')
 )
-const SECOND_COORDINATOR = testOrcaSessionId('b6becf4f-2616-5341-ad08-564def3e737b')
+const SECOND_COORDINATOR = testWhaleSessionId('b6becf4f-2616-5341-ad08-564def3e737b')
 
-class Runtime extends OrcaRuntimeService {
+class Runtime extends WhaleRuntimeService {
   protected override orchestrationDbPath(): string {
     return join(directory, 'orchestration.sqlite')
   }
@@ -139,7 +139,7 @@ let mailbox: string
 
 beforeEach(async () => {
   vi.spyOn(Date, 'now').mockReturnValue(HOST_TEST_NOW)
-  directory = await mkdtemp(join(tmpdir(), 'orca-escalation-redrive-'))
+  directory = await mkdtemp(join(tmpdir(), 'whale-escalation-redrive-'))
   db = new OrchestrationDb(join(directory, 'orchestration.sqlite'))
   rig = await createQueuedMessageTestRig({ restartable: true })
   setStructuredAgentSessionHost(rig.host)
@@ -150,16 +150,16 @@ beforeEach(async () => {
     objective: 'Coordinate an idle chat',
     coordinatorHandle: null,
     coordinatorPaneKey: null,
-    coordinatorOrcaSessionId: testOrcaSessionId(HOST_TEST_SESSION)
+    coordinatorWhaleSessionId: testWhaleSessionId(HOST_TEST_SESSION)
   })
-  const coordinator = testOrcaSessionId(HOST_TEST_SESSION)
+  const coordinator = testWhaleSessionId(HOST_TEST_SESSION)
   const lead = db.createTask({ spec: 'Coordinate the worker', runId: run.id })
-  const creator = createRootDispatch(db, lead.id, formatOrcaSessionAddress(coordinator))
+  const creator = createRootDispatch(db, lead.id, formatWhaleSessionAddress(coordinator))
   const task = db.createTask({ spec: 'Check worker exit', runId: run.id })
   dispatch = db.createDispatchContext({
     taskId: task.id,
     assigneeHandle: WORKER_ADDRESS,
-    creator: { kind: 'session', orcaSessionId: coordinator },
+    creator: { kind: 'session', whaleSessionId: coordinator },
     maxDepth: 10
   })
   mailbox = `dispatch:${creator.id}`
@@ -229,9 +229,9 @@ it('ends a refused escalation retry after the Run loses its coordinator', async 
     expect(send).toHaveBeenCalledTimes(1)
     expect(runtime.pendingRetries()).toBe(2)
   })
-  const coordinator = testOrcaSessionId(HOST_TEST_SESSION)
+  const coordinator = testWhaleSessionId(HOST_TEST_SESSION)
   db.unbindOtherRunsForCoordinator(
-    { orcaSessionId: coordinator, terminalHandle: null, paneKey: null },
+    { whaleSessionId: coordinator, terminalHandle: null, paneKey: null },
     ''
   )
   await vi.waitFor(() => expect(runtime.pendingRetries()).toBe(0), { timeout: 3_000 })
@@ -259,7 +259,7 @@ it('keeps retrying a refused escalation addressed to an active creator when the 
   runtime.report(db, dispatch)
   await vi.waitFor(() => expect(runtime.pendingRetries()).toBe(1))
   db.unbindOtherRunsForCoordinator(
-    { orcaSessionId: testOrcaSessionId(HOST_TEST_SESSION), terminalHandle: null, paneKey: null },
+    { whaleSessionId: testWhaleSessionId(HOST_TEST_SESSION), terminalHandle: null, paneKey: null },
     ''
   )
   await expectOneWake()
@@ -287,7 +287,7 @@ it('wakes a coordinator that attaches after a worker exited with no coordinator'
     objective: 'Run without coordinator yet',
     coordinatorHandle: null,
     coordinatorPaneKey: null,
-    coordinatorOrcaSessionId: null
+    coordinatorWhaleSessionId: null
   })
   const task = db.createTask({ spec: 'Exit while unowned', runId: run.id })
   const unownedDispatch = db.createDispatchContext({
@@ -305,7 +305,7 @@ it('wakes a coordinator that attaches after a worker exited with no coordinator'
     runId: run.id,
     coordinatorHandle: null,
     coordinatorPaneKey: null,
-    coordinatorOrcaSessionId: testOrcaSessionId(HOST_TEST_SESSION)
+    coordinatorWhaleSessionId: testWhaleSessionId(HOST_TEST_SESSION)
   })
   await expectOneWake()
 })
@@ -315,7 +315,7 @@ it('redrives a retained undecided gone presence row when a coordinator attaches'
     objective: 'Run with retained gone presence',
     coordinatorHandle: null,
     coordinatorPaneKey: null,
-    coordinatorOrcaSessionId: null
+    coordinatorWhaleSessionId: null
   })
   const task = db.createTask({ spec: 'Retained gone worker', runId: run.id })
   const unownedDispatch = db.createDispatchContext({
@@ -343,7 +343,7 @@ it('redrives a retained undecided gone presence row when a coordinator attaches'
     runId: run.id,
     coordinatorHandle: null,
     coordinatorPaneKey: null,
-    coordinatorOrcaSessionId: testOrcaSessionId(HOST_TEST_SESSION)
+    coordinatorWhaleSessionId: testWhaleSessionId(HOST_TEST_SESSION)
   })
   await expectOneWake()
 })
@@ -472,7 +472,7 @@ it('offers a failed escalation to the replacement coordinator on takeover after 
   runtime.report(db, { ...dispatch, creator_dispatch_id: null })
   await vi.waitFor(() => expect(send).toHaveBeenCalledTimes(1))
   db.unbindOtherRunsForCoordinator(
-    { orcaSessionId: testOrcaSessionId(HOST_TEST_SESSION), terminalHandle: null, paneKey: null },
+    { whaleSessionId: testWhaleSessionId(HOST_TEST_SESSION), terminalHandle: null, paneKey: null },
     ''
   )
   await vi.waitFor(() => expect(runtime.pendingRetries()).toBe(0), { timeout: 3_000 })
@@ -482,7 +482,7 @@ it('offers a failed escalation to the replacement coordinator on takeover after 
     runId: dispatch.run_id,
     coordinatorHandle: null,
     coordinatorPaneKey: null,
-    coordinatorOrcaSessionId: SECOND_COORDINATOR
+    coordinatorWhaleSessionId: SECOND_COORDINATOR
   })
   await expectOneWake()
   expect(rig.dispatch.mock.calls[0]?.[0].sessionId).toBe(SECOND_COORDINATOR)
@@ -503,7 +503,7 @@ it('offers a failed escalation to the new coordinator on chat handover', async (
   expect(rig.dispatch.mock.calls).toHaveLength(0)
 
   expect(
-    handOverCoordinatorChatRuns(db, testOrcaSessionId(HOST_TEST_SESSION), SECOND_COORDINATOR)
+    handOverCoordinatorChatRuns(db, testWhaleSessionId(HOST_TEST_SESSION), SECOND_COORDINATOR)
   ).toBe(true)
   await expectOneWake()
   expect(rig.dispatch.mock.calls[0]?.[0].sessionId).toBe(SECOND_COORDINATOR)
@@ -535,7 +535,7 @@ it('delivers a failed escalation to a terminal coordinator that takes over the R
     runId: dispatch.run_id,
     coordinatorHandle: 'term_takeover',
     coordinatorPaneKey: 'tab_takeover:11111111-2222-3333-4444-555555555555',
-    coordinatorOrcaSessionId: null
+    coordinatorWhaleSessionId: null
   })
   await vi.waitFor(() => {
     expect(deliveredCount).toBe(1)

@@ -1,4 +1,4 @@
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 import { captureStructuredAgentCliSource } from '../../../native-chat/conversation-adoption/structured-agent-cli-source'
 import type { OrchestrationEntryCaller } from '../../orchestration/addressing/orchestration-caller-identity'
 import { isRegistrationFencedUnsubscribe, type RpcContext, type RpcRequest } from '../core'
@@ -45,7 +45,7 @@ export type RpcDispatchStreamingOptions = Pick<
 }
 
 export function rpcContextFromTransport(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   request: RpcRequest,
   options: RpcDispatchStreamingOptions | undefined,
   orchestrationCaller: OrchestrationEntryCaller | undefined,

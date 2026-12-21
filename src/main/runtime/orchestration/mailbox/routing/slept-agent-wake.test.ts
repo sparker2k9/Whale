@@ -187,7 +187,7 @@ describe('Agent-slept window pane wake', () => {
       await runtime.syncWindowGraph(1, graph(null))
 
       // Orchestration finds a worker by the process it launched, which is the first, stopped one.
-      // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: both members are declared on OrcaRuntimeService's inheritance chain.
+      // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: both members are declared on WhaleRuntimeService's inheritance chain.
       const internals = runtime as unknown as {
         issuePtyHandle: (pty: unknown) => string
         ptysById: Map<string, unknown>
@@ -203,7 +203,7 @@ describe('Agent-slept window pane wake', () => {
   it("keeps a woken agent's handle when its first, stopped process is evicted", async () => {
     const slept = await sleptPane()
     const { runtime, handle } = slept
-    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: declared on OrcaRuntimeService's inheritance chain.
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: declared on WhaleRuntimeService's inheritance chain.
     const internals = runtime as unknown as {
       dropDisconnectedPtyRecord: (ptyId: string) => void
       terminalIdentity: {
@@ -213,7 +213,7 @@ describe('Agent-slept window pane wake', () => {
         ) => void
       }
     }
-    // A handle Orca minted for the pane's first process retains that process's incarnation.
+    // A handle Whale minted for the pane's first process retains that process's incarnation.
     internals.terminalIdentity.setIncarnation(PTY_ID, {
       handle,
       incarnationId: 'mailbox-incarnation',
@@ -417,7 +417,7 @@ describe('Agent-slept window pane wake', () => {
   })
 
   it('keeps an agent that slept while its tab was unmounted reachable by its handle', async () => {
-    const db = createDatabase('orca-slept-wake-')
+    const db = createDatabase('whale-slept-wake-')
     const slept: { db: typeof db; rows: AgentStatusIpcPayload[] } = { db, rows: [] }
     const { runtime } = await createRuntime(db, { getAgentStatusSnapshotForPane: () => slept.rows })
     await driveToLiveIdle(runtime)
@@ -436,7 +436,7 @@ describe('Agent-slept window pane wake', () => {
   })
 
   it("waits on through Agent Sleep's stop when the exit wait began while the agent was awake", async () => {
-    const db = createDatabase('orca-slept-wake-')
+    const db = createDatabase('whale-slept-wake-')
     const rows: AgentStatusIpcPayload[] = []
     const { runtime } = await createRuntime(db, { getAgentStatusSnapshotForPane: () => rows })
     await driveToLiveIdle(runtime)
@@ -501,7 +501,7 @@ describe('Agent-slept window pane wake', () => {
 
 /** An idle agent pane that Agent Sleep stopped: main marked the exact process, and the pane has none. */
 async function sleptPane(outputBeforeSleep?: string) {
-  const db = createDatabase('orca-slept-wake-')
+  const db = createDatabase('whale-slept-wake-')
   const slept: { db: typeof db; rows: AgentStatusIpcPayload[] } = { db, rows: [] }
   const { runtime } = await createRuntime(db, { getAgentStatusSnapshotForPane: () => slept.rows })
   await driveToLiveIdle(runtime)

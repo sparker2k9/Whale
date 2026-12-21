@@ -36,7 +36,7 @@ import { resolveTerminalIdentityFromProbes } from '../../../terminal/identity/te
 import { observeChatWorkerWorking } from '../../workers/turn-stops/chat-worker-turn-stops'
 import { physicalWorkspaceOf } from '../../../../../shared/workspace/identity/person-workspace-key'
 
-export abstract class OrcaRuntimeWithGetPtyRecordForPaneKey extends RuntimeSleptAgentWakes {
+export abstract class WhaleRuntimeWithGetPtyRecordForPaneKey extends RuntimeSleptAgentWakes {
   protected terminalIdentitySources = () => ({
     handles: this.handles,
     sshTerminals: this.orchestrationCompatibilitySshTerminals,

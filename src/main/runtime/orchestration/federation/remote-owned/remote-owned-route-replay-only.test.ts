@@ -5,7 +5,7 @@ import {
 } from '../../../../../shared/orchestration/orchestration-runtime-capabilities'
 import { RemoteRuntimeClientError } from '../../../../../shared/remote-runtime/remote-runtime-client-error'
 import type { RpcContext, RpcMethod, RpcRequest } from '../../../rpc/core'
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../whale-runtime'
 
 const { callRemoteOwnedServerMock } = vi.hoisted(() => ({
   callRemoteOwnedServerMock: vi.fn(async () => ({ ok: true }))
@@ -66,7 +66,7 @@ function route(contractVersion: number) {
     orchestrationRequestId: 'mutation_1'
   }
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the route reads only the database handle, which the mocked lookups ignore.
-  const runtime = { getOrchestrationDb: () => ({}) } as unknown as OrcaRuntimeService
+  const runtime = { getOrchestrationDb: () => ({}) } as unknown as WhaleRuntimeService
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the route reads only orchestrationAccess from the method.
   const method = SEND_METHOD as unknown as RpcMethod
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: a local caller; access checks are mocked.

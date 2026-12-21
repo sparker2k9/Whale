@@ -255,7 +255,7 @@ async function agentSleptPane(
   fields: Partial<SleepingAgentSessionRecord> = {},
   { keepSleepRow = false } = {}
 ) {
-  const db = createDatabase('orca-slept-main-wake-')
+  const db = createDatabase('whale-slept-main-wake-')
   const rows: AgentStatusIpcPayload[] = []
   const { runtime } = await createRuntime(db, { getAgentStatusSnapshotForPane: () => rows })
   await driveToLiveIdle(runtime)

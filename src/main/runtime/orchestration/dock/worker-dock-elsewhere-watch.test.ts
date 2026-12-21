@@ -5,9 +5,9 @@ import {
   agentSessionLeaseFixture,
   agentSessionRecordFixture
 } from '../../../../shared/agent-session/lifecycle/records/agent-session-record.test-fixture'
-import { formatOrcaSessionAddress } from '../../../../shared/agent-session/identity/orca-session-address'
-import { testOrcaSessionId } from '../../../../shared/agent-session/identity/orca-session-address-test-fixture'
-import type { OrcaSessionId } from '../../../../shared/agent-session/identity/orca-session-address'
+import { formatWhaleSessionAddress } from '../../../../shared/agent-session/identity/whale-session-address'
+import { testWhaleSessionId } from '../../../../shared/agent-session/identity/whale-session-address-test-fixture'
+import type { WhaleSessionId } from '../../../../shared/agent-session/identity/whale-session-address'
 import type { WorkerDockSnapshot } from '../../../../shared/orchestration/dock/worker-dock'
 import type { FleetSessionObservation } from '../../../../shared/orchestration/fleet/orchestration-fleet-projection'
 import type * as SessionWorkerLiveness from '../workers/lifecycle/session-worker-liveness'
@@ -41,10 +41,10 @@ const { refreshWorkerDockElsewhereActivity, workerDockElsewhereActivitySource } 
   await import('./worker-dock-elsewhere-activity')
 
 // A hands work to B by mail; B starts the workers. A's island shows them as an Other chats row.
-const A = testOrcaSessionId('1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d')
-const A_LIVE = testOrcaSessionId('2b3c4d5e-6f7a-4b8c-9dae-1f2a3b4c5d6e')
-const B = testOrcaSessionId('3c4d5e6f-7a8b-4c9d-aebf-2a3b4c5d6e7f')
-const C = testOrcaSessionId('4d5e6f7a-8b9c-4dae-bfca-3b4c5d6e7f8a')
+const A = testWhaleSessionId('1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d')
+const A_LIVE = testWhaleSessionId('2b3c4d5e-6f7a-4b8c-9dae-1f2a3b4c5d6e')
+const B = testWhaleSessionId('3c4d5e6f-7a8b-4c9d-aebf-2a3b4c5d6e7f')
+const C = testWhaleSessionId('4d5e6f7a-8b9c-4dae-bfca-3b4c5d6e7f8a')
 const DAY = 24 * 60 * 60_000
 
 function record(sessionId: string, name?: string, clearedInto?: string): AgentSessionRecord {
@@ -103,17 +103,17 @@ afterEach(() => {
   vi.useRealTimers()
 })
 
-const address = formatOrcaSessionAddress
+const address = formatWhaleSessionAddress
 const microtasks = async () => {
   for (let i = 0; i < 5; i++) {
     await Promise.resolve()
   }
 }
 
-function workerBy(creator: OrcaSessionId, createdAgo = 0): string {
+function workerBy(creator: WhaleSessionId, createdAgo = 0): string {
   const task = db.createTask({ runId: 'run_legacy_local', spec: 'Scan' })
   const id = db.createStartingWorkerDispatch({
-    creator: { kind: 'session', orcaSessionId: creator },
+    creator: { kind: 'session', whaleSessionId: creator },
     maxDepth: 10,
     taskId: task.id,
     startOptions: { agent: 'codex' }
@@ -183,7 +183,7 @@ function liveSession(paneKey: string): FleetSessionObservation {
 
 /** A ready structured worker of `creator` in `pane`, its session's verdict set by the test. */
 function readyWorker(
-  creator: OrcaSessionId,
+  creator: WhaleSessionId,
   handle: string,
   createdAgo: number,
   changedAgo: number

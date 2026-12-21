@@ -68,7 +68,7 @@ async function queueMailWithSubagentInView() {
     action: 'observe',
     view: { agentId: 'a9de070bc47af3cd6', revision: 1 }
   })
-  const db = createDatabase('orca-claude-open-subagent-hold-')
+  const db = createDatabase('whale-claude-open-subagent-hold-')
   const { runtime, write } = await createRuntime(db, {
     launchAgent: 'claude',
     foregroundProcess: 'claude',

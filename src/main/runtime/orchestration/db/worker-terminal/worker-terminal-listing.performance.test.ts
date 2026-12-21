@@ -30,7 +30,7 @@ let db: OrchestrationDb
 const tempDirs: string[] = []
 
 function makeTempDbPath(): string {
-  const dir = mkdtempSync(path.join(tmpdir(), 'orca-wt-list-perf-'))
+  const dir = mkdtempSync(path.join(tmpdir(), 'whale-wt-list-perf-'))
   tempDirs.push(dir)
   return path.join(dir, 'orchestration.db')
 }

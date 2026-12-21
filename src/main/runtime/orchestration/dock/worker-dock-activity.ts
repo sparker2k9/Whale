@@ -1,4 +1,4 @@
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 import type { OrchestrationDb } from '../db/orchestration-db'
 import { workerDockSession } from './worker-dock-source'
 import {
@@ -58,7 +58,7 @@ export function workerDockActivityRevision(db: OrchestrationDb): number {
 }
 
 export type ActivityRuntime = Pick<
-  OrcaRuntimeService,
+  WhaleRuntimeService,
   | 'readAgentStatusOfPanes'
   | 'readObservedAgentStatusPaneIdentityFn'
   | 'getAgentStatusTerminalHandleForPaneKey'
@@ -102,7 +102,7 @@ export function paneSignature(rows: readonly AgentStatusIpcPayload[], now: numbe
 export function workerDockActivitySource(
   db: OrchestrationDb,
   party: string,
-  runtime: ActivityRuntime & Pick<OrcaRuntimeService, 'subscribeAgentStatusRowChanges'>
+  runtime: ActivityRuntime & Pick<WhaleRuntimeService, 'subscribeAgentStatusRowChanges'>
 ): { refresh: () => number | null; subscribe: (wake: () => void) => () => void } {
   const panes = new Set<string>()
   const seen = new Map<string, string>()
@@ -213,7 +213,7 @@ export function deriveActivity(
         expiresAt = Math.min(expiresAt ?? deadline, deadline)
       }
     }
-    // A session the host proved exited (e.g. Orca quit mid-turn) stopped; it is not unavailable.
+    // A session the host proved exited (e.g. Whale quit mid-turn) stopped; it is not unavailable.
     const badge = fresh
       ? sessionWorkerActivityBadge({
           state: 'working',

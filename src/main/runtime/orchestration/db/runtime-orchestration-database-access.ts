@@ -16,7 +16,7 @@ import type { IncrementalConversion } from './maintenance/orchestration-db-incre
 import { structuredWorkerSession } from '../terminal-authority/structured-sessions/structured-worker-authority'
 import { structuredWorkerIdentityFromRow } from '../terminal-authority/structured-sessions/structured-worker-identity'
 import { isStructuredWorkerHandle } from '../../../../shared/orchestration/workers/structured-worker-handle'
-import { ORCA_SESSION_ADDRESS_PREFIX } from '../../../../shared/agent-session/identity/orca-session-address-prefix'
+import { WHALE_SESSION_ADDRESS_PREFIX } from '../../../../shared/agent-session/identity/whale-session-address-prefix'
 import { committedHandBackTypes, type MailHandBack } from './messages/helper-mailbox-hand-back'
 import { RunCoordinatorBindRedrive } from '../mailbox/notifications/run-coordinator-bind-redrive'
 import { existsSync } from 'node:fs'
@@ -26,9 +26,9 @@ import { closeOrphanedTerminalApprovals } from '../workers/approvals/terminal-ap
 import { isHostShuttingDown } from '../../../startup/quit/host-shutdown-state'
 import { createRuntimeRestoredMailRedrive } from '../mailbox/notifications/restored-mail-redrive'
 import { ChatWorkerModelWait } from '../workers/turn-stops/chat-worker-model-wait'
-import { OrcaRuntimeWithAutomationApiOperations } from '../../workspaces/persisted-surfaces/automation-api-operations'
+import { WhaleRuntimeWithAutomationApiOperations } from '../../workspaces/persisted-surfaces/automation-api-operations'
 
-export abstract class RuntimeOrchestrationDatabaseAccess extends OrcaRuntimeWithAutomationApiOperations {
+export abstract class RuntimeOrchestrationDatabaseAccess extends WhaleRuntimeWithAutomationApiOperations {
   protected readonly chatWorkerModelWait = new ChatWorkerModelWait({
     ...this.workerTurnStopReportDeps,
     getDb: () => this.getExistingOrchestrationDb(),
@@ -193,7 +193,7 @@ export abstract class RuntimeOrchestrationDatabaseAccess extends OrcaRuntimeWith
           (handle) =>
             (handle.startsWith('dispatch:') ||
               handle.startsWith('run:') ||
-              handle.startsWith(ORCA_SESSION_ADDRESS_PREFIX) ||
+              handle.startsWith(WHALE_SESSION_ADDRESS_PREFIX) ||
               isStructuredWorkerHandle(handle)) &&
             (!onlyChat || onlyChat(this.resolveStructuredMailboxTarget(handle)?.sessionId))
         )

@@ -50,7 +50,7 @@ function surveyFrame(): string {
 describe('Antigravity feedback survey hold (#46285)', () => {
   it('holds mail while agy shows its feedback survey after agy reports done, then delivers once it closes', async () => {
     vi.useFakeTimers()
-    const db = createDatabase('orca-agy-feedback-survey-')
+    const db = createDatabase('whale-agy-feedback-survey-')
     const { runtime, write } = await createRuntime(db, {
       launchAgent: 'antigravity',
       foregroundProcess: 'agy',

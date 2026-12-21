@@ -36,7 +36,7 @@ function isOwnerSettled(row: OwnerStateRow): boolean {
 
 /**
  * IDs of unreleased `external` terminal rows whose owner dispatch is proven settled.
- * Orca never closes an external terminal, so such a row never becomes `released`; once its
+ * Whale never closes an external terminal, so such a row never becomes `released`; once its
  * owner settles it must stop holding cleanup. Unsettled or orphan owners keep the hold.
  */
 export function findUnheldExternalWorkerTerminalIds(

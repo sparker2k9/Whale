@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest'
-import { testOrcaSessionId } from '../../../../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { testWhaleSessionId } from '../../../../../shared/agent-session/identity/whale-session-address-test-fixture'
 import { OPENCODE_ACP_DIALECT } from '../../../../acp/acp-dialects/opencode-dialect'
 import { AcpStructuredLane } from '../../../../acp/journal/acp-structured-lane'
 import { providerTimelineSink } from '../../../../native-chat/agent-session-timeline/provider-timeline-plan'
@@ -27,8 +27,8 @@ import { createStructuredMailboxPointerHost } from '../../mailbox/structured-poi
 
 // Issue 63100: a bot chat holding other agents' mail when the app quit gets it after the restart,
 // unless its owner stopped or closed it, its workspace sleeps, or the quit cut its turn.
-const SESSION = testOrcaSessionId('6a7b8c9d-1e2f-4a3b-8c4d-5e6f7a8b9c0d')
-const MAILBOX = `orca_session_id:${SESSION}`
+const SESSION = testWhaleSessionId('6a7b8c9d-1e2f-4a3b-8c4d-5e6f7a8b9c0d')
+const MAILBOX = `whale_session_id:${SESSION}`
 
 let db: OrchestrationDb | undefined
 let rig: QueuedMessageTestRig | undefined
@@ -99,7 +99,7 @@ async function botChatHoldingMail(quit: Quit = 'idle') {
       getMessageWaiters: () => undefined,
       resolveStructuredTarget: (handle) =>
         handle === MAILBOX ? { sessionId: SESSION, dispatchId: null } : null,
-      getCliCommand: () => 'orca',
+      getCliCommand: () => 'whale',
       senderSnapshot: () => ({ name: 'Other bot', agent: null }),
       host: createStructuredMailboxPointerHost()
     })

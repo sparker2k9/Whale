@@ -9,6 +9,6 @@ export function pairedServerSendRefusal(
 ): string {
   // Paired servers cannot continue a finished worker yet; steering a running one still works.
   return state && ['succeeded', 'failed', 'stopped', 'abandoned'].includes(state)
-    ? `Dispatch ${dispatchId} finished on ${server}, which cannot take follow-ups for finished workers yet. Start a new worker there with \`orca orchestration worker-start --on ${quotePosixDoubleQuotedUnlessPlain(server)}\`.`
-    : `Dispatch ${dispatchId} on ${server} is not confirmed running (${state ?? 'unknown'}), so this message was not sent. Check it with \`orca orchestration worker-show --dispatch ${dispatchId}\` before starting another worker.`
+    ? `Dispatch ${dispatchId} finished on ${server}, which cannot take follow-ups for finished workers yet. Start a new worker there with \`whale orchestration worker-start --on ${quotePosixDoubleQuotedUnlessPlain(server)}\`.`
+    : `Dispatch ${dispatchId} on ${server} is not confirmed running (${state ?? 'unknown'}), so this message was not sent. Check it with \`whale orchestration worker-show --dispatch ${dispatchId}\` before starting another worker.`
 }

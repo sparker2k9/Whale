@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { AgentJournalHarnessSwitchSchema } from '../../../../shared/agent-session/journal/agent-session-status-row-schemas'
 import * as ps from '../../../../shared/agent-session/lifecycle/provider-switch/agent-session-provider-switch'
 import { agentSessionGoalCheckDisplay } from '../../../../shared/agent-session/thread-goals/agent-session-goal-check-display'
-import { latestNativeChatOrcaStopCut } from '../../../../shared/native-chat/transcript/continuation/native-chat-orca-stop-cut'
+import { latestNativeChatWhaleStopCut } from '../../../../shared/native-chat/transcript/continuation/native-chat-whale-stop-cut'
 import * as core from '../../../../shared/rpc-contract/structured-agent-session/structured-agent-session-core-params'
 import { folderWorkspaceKey } from '../../../../shared/workspace/identity/workspace-scope'
 import { makeTestBot } from '../../../bots/bot.test-fixture'
@@ -142,8 +142,8 @@ describe('host provenance extraction, strict schemas, and boundary invariants', 
     const goal = { objective: 'Keep', status: 'active' as const, updatedAt: 1 }
     const gRow = mk(1, { kind: 'status', text: '', threadGoal: { state: 'set', goal } })
     const tBd = { kind: 'turn', turnId: 't1', state: 'interrupted', outcome: 'interruption' }
-    const sRow = mk(2, { kind: 'status', text: 'S', orcaStop: { cause: 'crash' } }, 'turn-1')
+    const sRow = mk(2, { kind: 'status', text: 'S', whaleStop: { cause: 'crash' } }, 'turn-1')
     expect(agentSessionGoalCheckDisplay(null, [gRow, ...same])).toEqual(goal)
-    expect(latestNativeChatOrcaStopCut([mk(1, tBd), sRow, ...same], [])?.cause).toBe('crash')
+    expect(latestNativeChatWhaleStopCut([mk(1, tBd), sRow, ...same], [])?.cause).toBe('crash')
   })
 })

@@ -1,12 +1,12 @@
 import { homedir } from 'node:os'
 import { isAbsolute, join } from 'node:path'
 import type { GlobalSettings } from '../../../shared/settings/global-settings-types'
-import { getDefaultWorkspaceDir } from '../../../shared/orca-profiles/constants'
+import { getDefaultWorkspaceDir } from '../../../shared/whale-profiles/constants'
 import { normalizeRuntimePathForComparison } from '../../../shared/file-access/cross-platform-path'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../shared/execution-host/execution-host'
 import { getEffectiveHostSetting } from '../../../shared/execution-host/host-setting-overrides'
 
-/** Where Create project suggests new projects on this host. Ignores the seeded workspaceDir (treating it as user intent nests projects inside the worktree root) and repo-relative ones like .orca/worktrees, which name no folder until there is a repo. */
+/** Where Create project suggests new projects on this host. Ignores the seeded workspaceDir (treating it as user intent nests projects inside the worktree root) and repo-relative ones like .whale/worktrees, which name no folder until there is a repo. */
 export function getDefaultCreateProjectParent(
   settings: Pick<GlobalSettings, 'hostSettingOverrides'> & { workspaceDir?: string }
 ): string {
@@ -27,5 +27,5 @@ export function getDefaultCreateProjectParent(
 }
 
 export function defaultProjectsDirectory(home: string): string {
-  return join(home, 'orca', 'projects')
+  return join(home, 'whale', 'projects')
 }

@@ -1,7 +1,7 @@
 // The share guard, run once per call after its params parse: a teammate's call may name only the shared
 // agent and its chats, whoever they are for. Anything else answers not found, so another agent's chat never shows.
 import { getAgentSessionAttachmentStore } from '../../../native-chat/agent-session-attachments/agent-session-attachment-store-registry'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 import type { RpcMethodShare } from '../../../../shared/bots/bot-share-rpc-methods'
 import type { BotShareCallerScope } from '../callers/rpc-caller-scope'
 import { botShareReachesSession } from '../../../bots/team-share/bot-share-chats'
@@ -17,7 +17,7 @@ export type BotShareRefusal =
   | 'path_not_found'
 
 export async function refuseBotShareCall(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   scope: BotShareCallerScope,
   share: RpcMethodShare,
   params: unknown
@@ -61,7 +61,7 @@ export async function refuseBotShareCall(
 /** The guard's answer: a refusal, or the params the call runs with. A folder read runs confined: on
  *  the path admission resolved, with symlinks off, whatever the caller sent or the host's setting. */
 export async function admitBotShareCall(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   scope: BotShareCallerScope,
   share: RpcMethodShare,
   params: unknown

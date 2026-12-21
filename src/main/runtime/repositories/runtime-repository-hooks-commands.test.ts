@@ -13,7 +13,7 @@ afterEach(async () => {
 
 describe('RuntimeRepositoryHooksCommands.inspectRepoSetupScriptImports', () => {
   it('detects pnpm install when pnpm-lock.yaml exceeds the 256 KiB read cap', async () => {
-    const repoDir = await mkdtemp(join(tmpdir(), 'orca-setup-imports-'))
+    const repoDir = await mkdtemp(join(tmpdir(), 'whale-setup-imports-'))
     tempDirs.push(repoDir)
 
     await writeFile(join(repoDir, 'package.json'), JSON.stringify({ name: 'demo' }), 'utf-8')

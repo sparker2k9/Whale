@@ -105,7 +105,7 @@ export function reserveRemotePlacement(
       .prepare(
         `INSERT INTO remote_placements (
            task_id, run_id, environment_id, conversation_id, state, request_key, prior_task_status,
-           dispatch_id, send_attempt, creator_orca_session_id, creator_pane_key, creator_handle,
+           dispatch_id, send_attempt, creator_whale_session_id, creator_pane_key, creator_handle,
            creator_turn_source
          ) VALUES (?, ?, ?, ?, 'reserved', ?, ?, ?, 1, ?, ?, ?, ?)
          ON CONFLICT(task_id) DO UPDATE SET
@@ -113,7 +113,7 @@ export function reserveRemotePlacement(
            conversation_id = excluded.conversation_id, state = 'reserved',
            request_key = excluded.request_key, prior_task_status = excluded.prior_task_status,
            dispatch_id = excluded.dispatch_id, never_sent_at = NULL, send_attempt = 1,
-           creator_orca_session_id = excluded.creator_orca_session_id,
+           creator_whale_session_id = excluded.creator_whale_session_id,
            creator_pane_key = excluded.creator_pane_key, creator_handle = excluded.creator_handle,
            creator_turn_source = excluded.creator_turn_source, asker_unproven = 0`
       )
@@ -126,7 +126,7 @@ export function reserveRemotePlacement(
         task.status,
         // An attempt that ran here is not the server's, so a refusal there leaves no placement.
         retriesAttemptHere ? null : (retryOf ?? null),
-        creator.creatorOrcaSessionId,
+        creator.creatorWhaleSessionId,
         creator.creatorPaneKey,
         creator.creatorHandle,
         creator.creatorTurnSource
@@ -217,7 +217,7 @@ export function recordRemoteStart(
       placement?.conversation_id === params.conversationId &&
       (placement.request_key === params.requestKey || placement.dispatch_id === params.dispatchId)
     const adopted = link && ours ? adoptRemoteAttempt(db, link, params) : undefined
-    // This Orca's own receipt of the start it sent: its asker is the attempt's, as a local creator.
+    // This Whale's own receipt of the start it sent: its asker is the attempt's, as a local creator.
     if (adopted && placement?.request_key === params.requestKey && !placement.asker_unproven) {
       markRemoteAskerProven(db, adopted.dispatch_id, placement)
     }
@@ -255,7 +255,7 @@ export function adoptRemoteAttempt(
     return record
   }
   if (known) {
-    // A Dispatch this Orca already knew predates the placement's attempt or reservation; only a new one is its answer.
+    // A Dispatch this Whale already knew predates the placement's attempt or reservation; only a new one is its answer.
     return record
   }
   db.db

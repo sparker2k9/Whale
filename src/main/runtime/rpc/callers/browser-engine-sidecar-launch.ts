@@ -1,11 +1,11 @@
-// An orcad's browser engine is an Orca app it starts without pairing; orcad is the caller on its socket.
+// An whaled's browser engine is an Whale app it starts without pairing; whaled is the caller on its socket.
 let launchedAsBrowserEngineSidecar = false
 
 export function markBrowserEngineSidecarLaunch(): void {
   launchedAsBrowserEngineSidecar = true
 }
 
-/** True in an orcad's browser engine, whose runtime calls come from that orcad, not from agents. */
+/** True in an whaled's browser engine, whose runtime calls come from that whaled, not from agents. */
 export function isBrowserEngineSidecarLaunch(): boolean {
   return launchedAsBrowserEngineSidecar
 }

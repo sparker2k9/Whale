@@ -26,9 +26,9 @@ export type ReportFact =
   | { kind: 'invalid' }
   | { kind: 'valid'; dispatchId: string }
 
-/** The Dispatch whose start outcome this is when Orca itself wrote it: only the runtime mints that
+/** The Dispatch whose start outcome this is when Whale itself wrote it: only the runtime mints that
  *  id, and the Dispatch is the one recorded when the mail was filed, not one the mail claims. */
-export function orcaStartOutcome(
+export function whaleStartOutcome(
   message: MailSourceMessage,
   recorded: WorkerIdentity | null
 ): string | undefined {
@@ -81,7 +81,7 @@ export function reportFact(message: MailSourceMessage): ReportFact {
   return { kind: 'invalid' }
 }
 
-/** One message entry on a mail notice, preserving Orca's host-authored owner-source stamp. */
+/** One message entry on a mail notice, preserving Whale's host-authored owner-source stamp. */
 export function mailNoticeMessage(message: MailSourceMessage): OrchestrationMailMessage {
   return {
     messageId: message.id,

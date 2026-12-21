@@ -8,7 +8,7 @@ import { runCoordinatorKey } from '../../addressing/orchestration-caller-identit
 function readerless(run: RunRow, retiredChat?: string): boolean {
   const key = runCoordinatorKey(run)
   if (key.terminalHandle === null && key.paneKey === null) {
-    return key.orcaSessionId === null || key.orcaSessionId === retiredChat
+    return key.whaleSessionId === null || key.whaleSessionId === retiredChat
   }
   return false
 }

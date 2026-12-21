@@ -4,9 +4,9 @@ import {
 } from '../../../../../shared/workspace/lifecycle/sleeping-mail-change'
 import { expect, it, vi } from 'vitest'
 import { OrchestrationDb } from '../../db/orchestration-db'
-import { OrcaRuntimeService } from '../../../orca-runtime'
+import { WhaleRuntimeService } from '../../../whale-runtime'
 import { partialRuntimeStore } from '../../../construction/test-context/runtime-store-partial-fixture'
-import { getDefaultWorkspaceSession } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultWorkspaceSession } from '../../../../../shared/whale-profiles/constants'
 import {
   parseExecutionHostId,
   type ExecutionHostId
@@ -68,7 +68,7 @@ function fixture(
     sleepingMailChanged: bell,
     resumeSleepingAgents: vi.fn(async () => resumes)
   }
-  const runtime = new OrcaRuntimeService(
+  const runtime = new WhaleRuntimeService(
     partialRuntimeStore({
       getWorkspaceSession: (host) =>
         sessions.get(parseExecutionHostId(host)?.id ?? 'local') ?? getDefaultWorkspaceSession(),
@@ -184,7 +184,7 @@ it('keeps same-sequence success through record replacement/removal and releases 
     observe({ [pane]: structuredClone(automatic) })
     await settled()
     expect(wake).toHaveBeenCalledTimes(1)
-    db.markAsRead([message.id], { kind: 'orca' })
+    db.markAsRead([message.id], { kind: 'whale' })
     reconcileSleepingMail(delivery, index.records.keys(), () => [])
     expect(delivery.heldWorktrees()).toEqual([])
     expect(delivery.hasTrackedMail).toBe(false)
@@ -202,7 +202,7 @@ it('keeps same-sequence success through record replacement/removal and releases 
     delivery.request(`run:${run.id}`)
     await settled()
     expect(wake).toHaveBeenCalledTimes(2)
-    db.markAsRead([next.id], { kind: 'orca' })
+    db.markAsRead([next.id], { kind: 'whale' })
     reconcileSleepingMail(delivery, index.records.keys(), () => [])
     observe({})
     expect(delivery.heldWorktrees()).toEqual([])

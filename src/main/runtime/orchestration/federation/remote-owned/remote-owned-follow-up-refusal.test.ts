@@ -1,6 +1,6 @@
 import { afterEach, expect, it } from 'vitest'
 import { OrchestrationDb } from '../../db/orchestration-db'
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../whale-runtime'
 import { eraseRpcMethods, isStreamingMethod, type RpcContext } from '../../../rpc/core'
 import { ORCHESTRATION_METHODS } from '../../../rpc/methods/orchestration/orchestration'
 import type { OrchestrationWorkerServer } from '../environment-transport'
@@ -55,7 +55,7 @@ it('names the paired server when it refuses a follow-up for an agent it lacks', 
         { effectsApplied: false, agent: 'codex', reason: 'not_installed' }
       )
     }
-  } as unknown as OrcaRuntimeService
+  } as unknown as WhaleRuntimeService
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: a local CLI caller.
   const ctx = { runtime } as unknown as RpcContext
   const method = eraseRpcMethods(ORCHESTRATION_METHODS).find(

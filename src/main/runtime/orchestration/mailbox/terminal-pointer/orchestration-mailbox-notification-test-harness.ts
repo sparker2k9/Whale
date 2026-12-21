@@ -6,7 +6,7 @@ import { vi } from 'vitest'
 import type { AgentStatusIpcPayload } from '../../../../../shared/agent-status/contracts/agent-status-ipc-payload'
 import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
 import type Database from '../../../../sqlite/sync-database'
-import { OrcaRuntimeService } from '../../../orca-runtime'
+import { WhaleRuntimeService } from '../../../whale-runtime'
 import type { RuntimeWorktreeScanResult } from '../../../workspaces/catalog/repo-worktree-resolution-scan'
 import type { SleptPaneResume } from '../routing/slept-pane-resume'
 import type {
@@ -83,7 +83,7 @@ export function insertDirectRunMessage(db: OrchestrationDb, runId: string, subje
   return db.getMessageById(message.id)!
 }
 
-class MailboxRuntime extends OrcaRuntimeService {
+class MailboxRuntime extends WhaleRuntimeService {
   /** Stands in for the process main spawns into a restored pane: resolves to the started terminal. */
   startRestoredPane:
     | ((pane: RestoredPane, trigger: RestoredPaneTrigger) => Promise<string>)
@@ -118,7 +118,7 @@ class MailboxRuntime extends OrcaRuntimeService {
   }
 
   protected override async startRestoredPaneTerminal(
-    ...args: Parameters<OrcaRuntimeService['startRestoredPaneTerminal']>
+    ...args: Parameters<WhaleRuntimeService['startRestoredPaneTerminal']>
   ): Promise<StartedPty> {
     const start = this.startRestoredPane
     return start ? { id: await start(args[0], args[2]) } : super.startRestoredPaneTerminal(...args)
@@ -232,7 +232,7 @@ export async function createRuntime(
 }
 
 export async function registerSecondPane(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   leafId = SECOND_LEAF_ID,
   includeFirstPane = true
 ): Promise<void> {
@@ -291,7 +291,7 @@ export async function registerSecondPane(
   })
 }
 
-export async function driveToLiveIdle(runtime: OrcaRuntimeService): Promise<void> {
+export async function driveToLiveIdle(runtime: WhaleRuntimeService): Promise<void> {
   await runtime.listTerminals()
   runtime.onPtyData(PTY_ID, '\x1b]0;Codex done\x07', 1)
   // Await the model's write chain so the chunk is parsed.

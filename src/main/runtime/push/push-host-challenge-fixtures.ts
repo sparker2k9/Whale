@@ -5,8 +5,8 @@ import type { E2EEKeypair } from '../rpc/server/pairing/e2ee-keypair'
 import type { PushHostChallenge, PushHostProofContext } from './push-host-proof'
 
 const encoder = new TextEncoder()
-export const PUSH_PROOF_DOMAIN = 'orca-push-host-proof/v1'
-export const PUSH_CHALLENGE_DOMAIN = 'orca-push-host-challenge/v1'
+export const PUSH_PROOF_DOMAIN = 'whale-push-host-proof/v1'
+export const PUSH_CHALLENGE_DOMAIN = 'whale-push-host-challenge/v1'
 
 function concat(parts: readonly Uint8Array[]): Uint8Array {
   const output = new Uint8Array(parts.reduce((total, part) => total + part.byteLength, 0))

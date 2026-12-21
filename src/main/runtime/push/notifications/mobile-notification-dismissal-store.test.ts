@@ -15,7 +15,7 @@ describe('MobileNotificationDismissalStore.reconcile', () => {
   })
 
   it('reconciles both raw and redacted notification ids against dismissed deliveries', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-dismissal-store-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-dismissal-store-'))
     dirs.push(dir)
     const store = new MobileNotificationDismissalStore(dir)
     const rawId = 'agent:repo-1%3A%3A%2FUsers%2Falice%2Fsecret-repo:pane-1:1767225600000'

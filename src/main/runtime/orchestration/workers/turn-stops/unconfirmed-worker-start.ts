@@ -1,9 +1,9 @@
 import type { OrchestrationDb } from '../../db/orchestration-db'
 import {
-  formatOrcaSessionAddress,
-  isOrcaSessionId
-} from '../../../../../shared/agent-session/identity/orca-session-address'
-import { canonicalOrcaSessionId } from '../../addressing/session-lineage/canonical-orca-session-id'
+  formatWhaleSessionAddress,
+  isWhaleSessionId
+} from '../../../../../shared/agent-session/identity/whale-session-address'
+import { canonicalWhaleSessionId } from '../../addressing/session-lineage/canonical-whale-session-id'
 import { readWorkerPresence } from '../../db/worker-presence/worker-presence-store'
 import { observeWorker } from './worker-presence-report'
 import { START_BLOCKED_FENCE } from './awaiting-worker-start-report'
@@ -45,7 +45,7 @@ export type UnconfirmedWorkerStart =
     }
   | { surface: 'chat' }
 
-/** A start Orca could not see begin is told to its coordinator once; a turn seen later supersedes it. */
+/** A start Whale could not see begin is told to its coordinator once; a turn seen later supersedes it. */
 export function observeUnconfirmedWorkerStart(
   db: OrchestrationDb,
   dispatchId: string,
@@ -54,10 +54,10 @@ export function observeUnconfirmedWorkerStart(
 ): void {
   const dispatch = db.getDispatchContextById(dispatchId)
   const worker = db.getWorkerDispatch(dispatchId)
-  const chat = dispatch?.assignee_orca_session_id
+  const chat = dispatch?.assignee_whale_session_id
   const from =
-    chat && isOrcaSessionId(chat)
-      ? formatOrcaSessionAddress(canonicalOrcaSessionId(chat))
+    chat && isWhaleSessionId(chat)
+      ? formatWhaleSessionAddress(canonicalWhaleSessionId(chat))
       : dispatch?.assignee_handle
   // An older binary could have handed over a chat brief without recording dispatch_input.
   const attachedChat =
@@ -102,7 +102,7 @@ export function observeUnconfirmedWorkerStart(
   )
 }
 
-/** A resumed terminal worker whose continue prompt Orca left unsent is told to its coordinator
+/** A resumed terminal worker whose continue prompt Whale left unsent is told to its coordinator
  *  once, with the same advice as a start's; a turn seen later supersedes it. */
 export function observeWithheldRestartContinue(
   db: OrchestrationDb,
@@ -140,7 +140,7 @@ export function observeWithheldRestartContinue(
 }
 
 /** A terminal worker, local or a paired server's, whose mailbox notice stayed in its prompt after
- *  Orca's Enters is told to its coordinator once per notice; a turn seen later supersedes it. */
+ *  Whale's Enters is told to its coordinator once per notice; a turn seen later supersedes it. */
 export function observeHeldMailNotice(
   db: OrchestrationDb,
   target: WorkerTurnStopDispatch,

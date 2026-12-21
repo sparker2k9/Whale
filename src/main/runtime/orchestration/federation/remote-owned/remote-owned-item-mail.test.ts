@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ORCHESTRATION_CONTRACT_VERSION } from '../../../../../shared/orchestration/orchestration-runtime-capabilities'
-import { OrcaRuntimeService } from '../../../orca-runtime'
+import { WhaleRuntimeService } from '../../../whale-runtime'
 import { RpcDispatcher } from '../../../rpc/dispatcher'
 import { ORCHESTRATION_METHODS } from '../../../rpc/methods/orchestration/orchestration'
 import { OrchestrationDb } from '../../db/orchestration-db'
@@ -31,7 +31,7 @@ const LOCAL_CHAT = 'b1f0c2d4-0000-4000-8000-000000000001'
 describe('send about a worker or question an asleep paired server owns', () => {
   let dir: string
   let db: OrchestrationDb
-  let runtime: OrcaRuntimeService
+  let runtime: WhaleRuntimeService
   let conversationId: string
 
   const send = (params: Record<string, unknown>) =>
@@ -46,9 +46,9 @@ describe('send about a worker or question an asleep paired server owns', () => {
     })
 
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), 'orca-remote-item-mail-'))
+    dir = mkdtempSync(join(tmpdir(), 'whale-remote-item-mail-'))
     db = new OrchestrationDb(join(dir, 'home.db'))
-    runtime = new OrcaRuntimeService(null, undefined, {
+    runtime = new WhaleRuntimeService(null, undefined, {
       orchestrationEnvironmentTransport: {
         resolve: () => SERVER,
         list: async () => [{ environmentId: SERVER.environmentId, name: SERVER.name }],

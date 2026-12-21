@@ -4,7 +4,7 @@ import type { RuntimeTerminalCreate } from '../../../../shared/terminal/runtime/
 import type { AgentLaunchPreferences } from '../../../../shared/agent-session/lifecycle/operations/agent-session-host-authority'
 import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
 import { executeAgentLaunch } from '../../../agent-launch/agent-launch-executor'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 import type { OrchestrationDb } from '../db/orchestration-db'
 import {
   formatUnattendedSetupSkipWarning,
@@ -27,7 +27,7 @@ import { repoWorktreeHostScope } from '../terminal-authority/release/terminal-le
 const TERMINAL_ONLY_MESSAGE = 'A federated worker starts a terminal agent only.'
 
 export async function launchFederatedWorkerAgent(args: {
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
   db: OrchestrationDb
   params: FederationAttachStartInput
   agent: TuiAgent | undefined

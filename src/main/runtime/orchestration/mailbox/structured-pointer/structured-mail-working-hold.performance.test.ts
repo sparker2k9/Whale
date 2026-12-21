@@ -5,12 +5,12 @@ import { OrchestrationDb } from '../../db/orchestration-db'
 import '../../db/contract-constants'
 import '../../db/messages/mailbox-routing-page'
 import '../../db/dispatch-row-writer'
-import { testOrcaSessionId } from '../../../../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { testWhaleSessionId } from '../../../../../shared/agent-session/identity/whale-session-address-test-fixture'
 import { BOT_ITEM_MAIL_SENDER } from '../../../../../shared/bots/bot-item-mail-sender'
 import { OrchestrationStructuredMailboxPointerDelivery } from './structured-mailbox-pointer-delivery'
 
-const SESSION = testOrcaSessionId('00000000-0000-4000-8000-000000000001')
-const MAILBOX = `orca_session_id:${SESSION}`
+const SESSION = testWhaleSessionId('00000000-0000-4000-8000-000000000001')
+const MAILBOX = `whale_session_id:${SESSION}`
 
 describe('working-chat mail hold performance contract', () => {
   let db: OrchestrationDb
@@ -36,7 +36,7 @@ describe('working-chat mail hold performance contract', () => {
         handle === MAILBOX ? { sessionId: SESSION, dispatchId: null } : null,
       mailboxEnded: () => false,
       unresolvedCustody: () => 'elsewhere',
-      getCliCommand: () => 'orca',
+      getCliCommand: () => 'whale',
       senderSnapshot: () => ({ name: 'peer', agent: null }),
       reportItem: async (_db, message) => {
         const turns = slowReads ? reads.size : 0
@@ -79,7 +79,7 @@ describe('working-chat mail hold performance contract', () => {
   })
 
   const send = (subject: string, body = subject) =>
-    db.insertMessage({ from: 'orca_session_id:peer', to: MAILBOX, subject, body }).id
+    db.insertMessage({ from: 'whale_session_id:peer', to: MAILBOX, subject, body }).id
   const drain = async () => {
     for (let turn = 0; turn < 10; turn++) {
       await new Promise<void>((resolve) => setImmediate(resolve))
@@ -143,7 +143,7 @@ describe('working-chat mail hold performance contract', () => {
       from: BOT_ITEM_MAIL_SENDER,
       to: MAILBOX,
       subject: 'item changed',
-      orcaAuthored: 'item-mail'
+      whaleAuthored: 'item-mail'
     }).id
     const later = [send('a'), send('b'), send('c')]
     delivery.deliverForHandle(MAILBOX)

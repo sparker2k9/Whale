@@ -34,7 +34,7 @@ import { TERMINAL_APPROVAL_ID_PREFIX } from './worker-approval-report'
 import { TerminalWorkerApprovalBook } from './terminal-worker-approval-book'
 import {
   findHelperHold,
-  orcaMayHoldHelper,
+  whaleMayHoldHelper,
   promptTranscriptPath,
   readClaudePromptSummary,
   reportHelperPrompt
@@ -73,7 +73,7 @@ export class TerminalWorkerApprovalHolds
         this.close(other, TERMINAL_ONLY)
         return false
       }
-    } else if (!orcaMayHoldHelper(this.deps, worker)) {
+    } else if (!whaleMayHoldHelper(this.deps, worker)) {
       return false
     }
     const { summary, wrapped } = readClaudePromptSummary(event)
@@ -165,7 +165,7 @@ export class TerminalWorkerApprovalHolds
     }
   }
 
-  /** Whether Orca still holds this prompt's hook, answering or not. */
+  /** Whether Whale still holds this prompt's hook, answering or not. */
   isHeld(approvalId: string): boolean {
     return this.byApprovalId.has(approvalId)
   }
@@ -221,7 +221,7 @@ export class TerminalWorkerApprovalHolds
     if (!hold || hold.dispatch.id !== input.dispatchId || !this.stillBound(hold)) {
       return notOpen
     }
-    // A helper's dialog is never drawn while Orca holds its hook: only a lead's screen is read first.
+    // A helper's dialog is never drawn while Whale holds its hook: only a lead's screen is read first.
     const before =
       hold.helper === undefined
         ? await firstWithin(this.deps.setTimer, () => this.deps.readScreen(hold.paneKey))
@@ -298,7 +298,7 @@ export class TerminalWorkerApprovalHolds
         }
         return
       }
-      // Unanswered in Orca: Claude now shows it in the worker's terminal, unless its record already closed it.
+      // Unanswered in Whale: Claude now shows it in the worker's terminal, unless its record already closed it.
       const record = await this.toolRecord(hold)
       if (hold.state === 'open') {
         this.close(hold, claudeToolCloseHow(record?.result ?? null) ?? TERMINAL_ONLY)
@@ -333,7 +333,7 @@ export class TerminalWorkerApprovalHolds
       // Stopped, exited or handed on: no terminal is left to answer it in.
       this.close(hold, { by: 'worker-ended', decision: null })
     } else if (hold.helper === undefined && (!lines || showsClaudeDialog(lines))) {
-      // The dialog is up but Orca can no longer answer it: a person must, in the terminal, and its
+      // The dialog is up but Whale can no longer answer it: a person must, in the terminal, and its
       // result then names how they did.
       this.closeAwaitingEvidence(hold, TERMINAL_ONLY)
     } else {

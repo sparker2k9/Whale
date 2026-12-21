@@ -1,5 +1,5 @@
 import type { AgentJournalTypedBy } from '../../../../shared/agent-session/journal/agent-journal-typed-by'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 import type { ConnectorCloud } from '../../../connector-cloud/connector-cloud'
 import type { DeviceSelfRpcContext, RpcContext } from '../core'
 import { isAgentRpcCaller, type RpcCallerIdentity } from './rpc-caller-identity'
@@ -14,8 +14,8 @@ export function typedByOf(context: {
   caller?: RpcCallerIdentity | undefined
   callerScope?: RpcCallerScope | undefined
   clientKind?: RpcContext['clientKind']
-  deviceSelf?: Pick<DeviceSelfRpcContext, 'orcaAccount'> | undefined
-  runtime: Partial<Pick<OrcaRuntimeService, 'pairedDeviceAccount'>> & {
+  deviceSelf?: Pick<DeviceSelfRpcContext, 'whaleAccount'> | undefined
+  runtime: Partial<Pick<WhaleRuntimeService, 'pairedDeviceAccount'>> & {
     getConnectorCloud?: () => Pick<ConnectorCloud, 'signedInAccount'> | null
   }
 }): AgentJournalTypedBy | undefined {
@@ -31,9 +31,9 @@ export function typedByOf(context: {
     return undefined
   }
   const connectionClaim =
-    context.clientKind === 'mobile' ? undefined : (context.deviceSelf?.orcaAccount() ?? null)
+    context.clientKind === 'mobile' ? undefined : (context.deviceSelf?.whaleAccount() ?? null)
   const claim = context.runtime.pairedDeviceAccount?.(caller.deviceId, connectionClaim)
-  // Null when signed out, and in `orca serve`: nothing to compare with, so no message is another's.
+  // Null when signed out, and in `whale serve`: nothing to compare with, so no message is another's.
   const hostAccountId = claim
     ? (context.runtime.getConnectorCloud?.()?.signedInAccount() ?? null)
     : null

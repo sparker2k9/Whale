@@ -2,7 +2,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { allowBotChatRestartWake, wakeStructuredMailQueue } from './restored-mail-admission'
 
 const SESSION = 'bot-chat'
-const MAILBOX = `orca_session_id:${SESSION}`
+const MAILBOX = `whale_session_id:${SESSION}`
 
 afterEach(() => allowBotChatRestartWake(null))
 
@@ -26,7 +26,7 @@ function botChat(
       pauses: async () => pauses.map((reason) => ({ reason })),
       list: async () => cards
     },
-    reads: { pendingSubmissions: async () => pending, orcaStopCut: async () => cut },
+    reads: { pendingSubmissions: async () => pending, whaleStopCut: async () => cut },
     write: async (operation: unknown) => {
       steps.push('lift')
       writes.push(operation)
@@ -80,7 +80,7 @@ it.each([
     'a pending agent send its cut may have rolled back',
     { pending: [{ origin: 'host', source: { kind: 'agent' } }] }
   ],
-  ['an Orca stop cut', { cut: { turnItemId: 'cut-turn' } }],
+  ['an Whale stop cut', { cut: { turnItemId: 'cut-turn' } }],
   ['a person Stop', { pauses: ['stopped', 'restarted'] }],
   ['a /clear', { pauses: ['cleared', 'restarted'] }],
   ['a failed turn', { pauses: ['failed', 'restarted'] }],

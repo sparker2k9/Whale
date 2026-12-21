@@ -2,14 +2,14 @@ import type { SleptMailboxWake } from './slept-mailbox-wake'
 import { mailWakeObligation, type SleptMailRecord } from './mail-wake-obligation'
 import { TUI_AGENT_DISPLAY_NAMES } from '../../../../../shared/agent-launch/catalog/tui-agent-display-names'
 import type { MailboxDeliveryHold } from '../delivery-hold/mailbox-delivery-hold'
-import { OrcaRuntimeWithPruneMobileSessionTabGroupLayout } from '../../../session-lifecycle/projection/prune-mobile-session-tab-group-layout'
+import { WhaleRuntimeWithPruneMobileSessionTabGroupLayout } from '../../../session-lifecycle/projection/prune-mobile-session-tab-group-layout'
 import type { RuntimePtyWorktreeRecord } from '../../../terminal/records/runtime-terminal-state-records'
 import type { MailWakeInvocations } from './mail-wake-invocations'
 import type { MailWakeAttempts } from './mail-wake-attempts'
 import type { SleepingMailRecordIndex } from './sleeping-mail-record-index'
 import { normalizeExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 
-export abstract class RuntimeMailWakeAdmission extends OrcaRuntimeWithPruneMobileSessionTabGroupLayout {
+export abstract class RuntimeMailWakeAdmission extends WhaleRuntimeWithPruneMobileSessionTabGroupLayout {
   protected abstract readonly mailWakeInvocations: MailWakeInvocations
   protected abstract readonly mailWakeAttempts: MailWakeAttempts
   protected abstract settleMailWakeAttempt(record: SleptMailRecord): void

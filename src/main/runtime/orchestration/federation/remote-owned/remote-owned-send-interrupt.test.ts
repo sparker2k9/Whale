@@ -12,7 +12,7 @@ import type {
 } from '../environment-transport'
 import { sendOnVerifiedFederationRuntime } from '../federation-send-interrupt-capability'
 import { RuntimeOrchestrationFederation } from '../runtime-orchestration-federation'
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../whale-runtime'
 import { eraseRpcMethods, type RpcContext } from '../../../rpc/core'
 import { ORCHESTRATION_SEND_METHODS } from '../../../rpc/methods/orchestration/messaging/send-methods'
 import { routeRemoteOwnedCall } from './remote-owned-route'
@@ -21,7 +21,7 @@ describe('remote-owned orchestration.send --interrupt', () => {
   let db: OrchestrationDb
   const resolveServer = vi.fn()
   const callServer = vi.fn()
-  let runtime: OrcaRuntimeService
+  let runtime: WhaleRuntimeService
   let ctx: RpcContext
 
   const SERVER: OrchestrationWorkerServer = {
@@ -59,7 +59,7 @@ describe('remote-owned orchestration.send --interrupt', () => {
       readMachineName: () => 'Mac',
       getRuntimeId: () => 'rt_local',
       notifyMessageArrived: () => {}
-    } as unknown as OrcaRuntimeService
+    } as unknown as WhaleRuntimeService
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: local coordinator context for routeRemoteOwnedCall.
     ctx = { runtime } as unknown as RpcContext
   })

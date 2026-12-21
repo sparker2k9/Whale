@@ -1,5 +1,5 @@
 import { loadOrchestrationDbClass } from '../../db/orchestration-db-class'
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../whale-runtime'
 import type { OrchestrationEnvironmentTransport } from '../environment-transport'
 import type { PeerMailRelay, PeerServerAnswerStatus } from './peer-mail-relay'
 
@@ -10,7 +10,7 @@ export class LazyPeerMailRelay {
   private generation = 0
 
   constructor(
-    private readonly runtime: OrcaRuntimeService,
+    private readonly runtime: WhaleRuntimeService,
     private readonly getTransport: () => OrchestrationEnvironmentTransport | null
   ) {}
 

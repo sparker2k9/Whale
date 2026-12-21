@@ -25,7 +25,7 @@ afterEach(async () => {
 
 describe('Antigravity 404 auto-continue zero hot-path performance contract', () => {
   it('adds zero journal tables, indexes, or triggers and zero hot-path overhead on ordinary sends and nonmatching errors', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-404-perf-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-404-perf-'))
     tempDirs.push(dir)
     const { db } = openJournalDomainDatabase(join(dir, 'journal.sqlite'))
     try {
@@ -58,7 +58,7 @@ describe('Antigravity 404 auto-continue zero hot-path performance contract', () 
   })
 
   it('keeps latest-failed-turn and stop-state checks O(1) on older profiles without additive partial indexes', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-404-fallback-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-404-fallback-'))
     tempDirs.push(dir)
     const { db } = openJournalDomainDatabase(join(dir, 'journal.sqlite'))
     try {

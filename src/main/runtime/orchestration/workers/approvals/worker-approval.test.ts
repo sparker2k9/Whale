@@ -24,7 +24,7 @@ import {
   workerApprovalPayload
 } from './worker-approval'
 
-const WORKER = { handle: 'orca_session_id:worker', dispatchId: 'ctx_1', taskId: 'task_1' }
+const WORKER = { handle: 'whale_session_id:worker', dispatchId: 'ctx_1', taskId: 'task_1' }
 const PENDING = {
   state: 'pending',
   selectedOptionId: null,

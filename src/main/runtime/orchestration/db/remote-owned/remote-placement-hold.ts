@@ -27,7 +27,7 @@ export type RemotePlacementRow = {
 
 /** Who started a server's attempt, as a local Dispatch records its creator. */
 export type RemoteCreatorColumns = {
-  creator_orca_session_id: string | null
+  creator_whale_session_id: string | null
   creator_pane_key: string | null
   creator_handle: string | null
   creator_turn_source: 'connector' | null
@@ -45,7 +45,7 @@ const REMOTE_PLACEMENT_COLUMNS = everyColumnOf<RemotePlacementRow>()([
   'created_at',
   'never_sent_at',
   'send_attempt',
-  'creator_orca_session_id',
+  'creator_whale_session_id',
   'creator_pane_key',
   'creator_handle',
   'creator_turn_source',
@@ -83,7 +83,7 @@ export function getProvenRemoteDispatchCreator(
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: SELECT names exactly these three creator columns.
   return db.db
     .prepare(
-      `SELECT creator_handle, creator_orca_session_id, creator_turn_source
+      `SELECT creator_handle, creator_whale_session_id, creator_turn_source
        FROM remote_dispatches
        WHERE dispatch_id = ? AND run_id = ? AND asker_proven = 1`
     )
@@ -98,7 +98,7 @@ function getLocalDispatchCreator(
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: SELECT names exactly these three creator columns.
   return db.db
     .prepare(
-      `SELECT creator_handle, creator_orca_session_id, creator_turn_source
+      `SELECT creator_handle, creator_whale_session_id, creator_turn_source
        FROM dispatch_contexts
        WHERE id = ? AND run_id = ?`
     )
@@ -126,7 +126,7 @@ export function resolveRemotePlacementCreator(
 }
 
 /** A same-key retry sends again. The server may already hold, or have forgotten, an earlier send
- *  under the key, even one this Orca marked never sent: its next answer proves the recorded asker
+ *  under the key, even one this Whale marked never sent: its next answer proves the recorded asker
  *  only if they ask again. */
 export function resendRemoteReservation(
   db: OrchestrationDb,
@@ -140,7 +140,7 @@ export function resendRemoteReservation(
     retriesAttemptHere: retry?.retriesAttemptHere
   })
   if (
-    asker.creatorOrcaSessionId !== existing.creator_orca_session_id ||
+    asker.creatorWhaleSessionId !== existing.creator_whale_session_id ||
     asker.creatorHandle !== existing.creator_handle ||
     asker.creatorTurnSource !== existing.creator_turn_source
   ) {
@@ -178,7 +178,7 @@ export function retireRemotePlacement(db: OrchestrationDb, taskId: string): void
 }
 
 /**
- * Every send under the reservation's key failed before leaving this Orca. It stays reserved, so a
+ * Every send under the reservation's key failed before leaving this Whale. It stays reserved, so a
  * same-key retry resends, but a cancel of the Task may now retire it.
  */
 export function markRemotePlacementNeverSent(
@@ -197,7 +197,7 @@ export function markRemotePlacementNeverSent(
 
 /**
  * A cancel of the Task retires its reservation when no start for it can have reached the server:
- * no attempt there, and every send failed before leaving this Orca. Any other reservation may
+ * no attempt there, and every send failed before leaving this Whale. Any other reservation may
  * stand for a Dispatch the server created, so it keeps holding the Task.
  */
 export function retireNeverSentReservation(db: OrchestrationDb, taskId: string): void {

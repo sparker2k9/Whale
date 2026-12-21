@@ -1,8 +1,8 @@
 import type { MessagePriority, MessageType } from '../db/orchestration-records'
 import type { OrchestrationDb } from '../db/orchestration-db'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 import { OrchestrationError } from '../orchestration-error'
-import { callerMailProvenance } from '../db/messages/message-orca-provenance'
+import { callerMailProvenance } from '../db/messages/message-whale-provenance'
 import { pairedServerSendRefusal } from '../paired-server-follow-up-refusal'
 import { encodeFederatedControlMessage } from '../legacy-remote/federation-control-message'
 import { ORCHESTRATION_FEDERATION_CONTROL_MAIL_PROTOCOL_VERSION } from '../../../../shared/orchestration/orchestration-runtime-capabilities'
@@ -18,7 +18,7 @@ type SendReceipt = <T extends object>(receipt: T) => T & { warnings?: SendRecipi
 /** Delivers coordinator control mail to a federated worker when `to` names its exact Dispatch. */
 export function sendFederatedControlMail(args: {
   params: SendParamsInput
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
   db: OrchestrationDb
   from: string
   to: string
@@ -61,7 +61,7 @@ export function sendFederatedControlMail(args: {
   if (params.interrupt) {
     throw new OrchestrationError(
       'unsupported_capability',
-      `Federated Dispatch ${dispatchId} does not support --interrupt; start a fresh worker after updating its Orca server.`
+      `Federated Dispatch ${dispatchId} does not support --interrupt; start a fresh worker after updating its Whale server.`
     )
   }
   if (params.delivery === 'immediate') {
@@ -78,7 +78,7 @@ export function sendFederatedControlMail(args: {
     )
   }
   revalidateLegacyCoordinator?.()
-  // Refused here, not on the paired Orca's import, where a refusal would stall its relay.
+  // Refused here, not on the paired Whale's import, where a refusal would stall its relay.
   const callerPayload = callerMailProvenance({ from, payload: params.payload })
   const relay = db.enqueueFederationRelay({
     dispatchId,
@@ -123,7 +123,7 @@ export function federatedControlMailRefusal(
   if (protocolVersion < ORCHESTRATION_FEDERATION_CONTROL_MAIL_PROTOCOL_VERSION) {
     return {
       code: 'capability_unsupported',
-      message: `Federated Dispatch ${dispatchId} does not support coordinator control mail; start a fresh worker after updating its Orca server.`
+      message: `Federated Dispatch ${dispatchId} does not support coordinator control mail; start a fresh worker after updating its Whale server.`
     }
   }
   if (workerState() !== 'ready') {

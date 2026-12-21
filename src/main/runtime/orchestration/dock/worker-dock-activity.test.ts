@@ -20,7 +20,7 @@ vi.mock('../workers/lifecycle/session-worker-liveness', async (importOriginal) =
 })
 
 const source = '11111111-1111-4111-8111-111111111111'
-const party = `orca_session_id:${source}`
+const party = `whale_session_id:${source}`
 let db: OrchestrationDb
 beforeEach(() => {
   db = new OrchestrationDb(':memory:')
@@ -40,7 +40,7 @@ function readyStructuredWorker(handle: string, sessionId: string): string {
     startOptions: { agent: 'claude' }
   })
   db.db
-    .prepare('UPDATE dispatch_contexts SET creator_orca_session_id = ? WHERE id = ?')
+    .prepare('UPDATE dispatch_contexts SET creator_whale_session_id = ? WHERE id = ?')
     .run(source, dispatch.id)
   db.db
     .prepare("UPDATE worker_dispatches SET state = 'ready' WHERE dispatch_id = ?")
@@ -53,7 +53,7 @@ function readyStructuredWorker(handle: string, sessionId: string): string {
   return dispatch.id
 }
 
-// After Orca quits mid-turn, a structured worker's chat has no provider child and no status row.
+// After Whale quits mid-turn, a structured worker's chat has no provider child and no status row.
 const runtime: Parameters<typeof refreshWorkerDockActivity>[2] = {
   readAgentStatusOfPanes: () => [],
   readObservedAgentStatusPaneIdentityFn: () => ({ kind: 'unobserved' }),
@@ -80,7 +80,7 @@ describe('worker dock activity verdict', () => {
       stoppable: true,
       settlement: null
     })
-    // Only a session Orca cannot observe stays unavailable.
+    // Only a session Whale cannot observe stays unavailable.
     expect(rows.find((row) => row.dispatchId === unknown)?.state).toBe('unavailable')
   })
 

@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { OrcaRuntimeService } from '../../../orca-runtime'
+import { WhaleRuntimeService } from '../../../whale-runtime'
 import { OrchestrationDb } from '../orchestration-db'
 import {
   forgetServerRoute,
@@ -22,7 +22,7 @@ describe('migrating per-agent allowances from an older build to per-computer swi
   let path: string
 
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), 'orca-paired-server-access-'))
+    dir = mkdtempSync(join(tmpdir(), 'whale-paired-server-access-'))
     path = join(dir, 'orchestration.db')
   })
 
@@ -78,8 +78,8 @@ describe('migrating per-agent allowances from an older build to per-computer swi
     wire: { session: `s_${serverKey}`, installationId: 'install_a', name: 'Mac' }
   })
 
-  function makeRuntime(db: OrchestrationDb): OrcaRuntimeService {
-    const runtime = new OrcaRuntimeService(null)
+  function makeRuntime(db: OrchestrationDb): WhaleRuntimeService {
+    const runtime = new WhaleRuntimeService(null)
     vi.spyOn(runtime, 'readMachineName').mockReturnValue('Mac')
     vi.spyOn(runtime.bots, 'enabled').mockReturnValue(true)
     vi.spyOn(runtime.bots, 'list').mockReturnValue([
@@ -91,7 +91,7 @@ describe('migrating per-agent allowances from an older build to per-computer swi
   }
 
   async function importFirstMessage(
-    runtime: OrcaRuntimeService,
+    runtime: WhaleRuntimeService,
     db: OrchestrationDb,
     serverKey: string,
     environmentId: string,
@@ -107,7 +107,7 @@ describe('migrating per-agent allowances from an older build to per-computer swi
         senderLabel: 'Ranger',
         subject: 'Hello',
         type: 'question',
-        rootSession: 'orca_session_id:ranger'
+        rootSession: 'whale_session_id:ranger'
       })
     })
   }
@@ -180,7 +180,7 @@ describe('migrating per-agent allowances from an older build to per-computer swi
         INSERT INTO paired_server_allowances (server_key, bot_id, environment_id, always, created_at)
           VALUES ('S_removed', 'a', 'env_removed', 0, '2026-01-01 00:00:00');
         INSERT INTO paired_server_introductions (server_key, root_session, bot_id, environment_id)
-          VALUES ('S_intro', 'orca_session_id:chat', 'a', 'env_intro');
+          VALUES ('S_intro', 'whale_session_id:chat', 'a', 'env_intro');
       `)
       db.enqueueFederationRelay({
         dispatchId: 'peerconv_000000000101',
@@ -259,7 +259,7 @@ describe('migrating per-agent allowances from an older build to per-computer swi
         VALUES ('S_allowed', 'a', 'env_allowed', 1, '2026-01-01 00:00:00'),
                ('S_removed', 'a', 'env_removed', 0, '2026-01-01 00:00:00');
       INSERT INTO paired_server_introductions (server_key, root_session, bot_id, environment_id)
-        VALUES ('S_intro', 'orca_session_id:chat', 'a', 'env_intro');
+        VALUES ('S_intro', 'whale_session_id:chat', 'a', 'env_intro');
     `)
 
     await open((db) => {
@@ -293,7 +293,7 @@ describe('migrating per-agent allowances from an older build to per-computer swi
           .prepare(
             'SELECT 1 FROM paired_server_introductions WHERE server_key = ? AND root_session = ? AND bot_id = ?'
           )
-          .get('S_intro', 'orca_session_id:chat', 'a')
+          .get('S_intro', 'whale_session_id:chat', 'a')
       ).toBeDefined()
     })
   })

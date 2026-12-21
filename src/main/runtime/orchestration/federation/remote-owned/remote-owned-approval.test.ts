@@ -14,8 +14,8 @@ import type {
   OrchestrationWorkerApprovalEntry,
   OrchestrationWorkerApprovalsFrame
 } from '../../../../../shared/orchestration/orchestration-crew'
-import { OrcaRuntimeService } from '../../../orca-runtime'
-import { OrcaRuntimeRpcServer } from '../../../rpc/server/runtime-rpc'
+import { WhaleRuntimeService } from '../../../whale-runtime'
+import { WhaleRuntimeRpcServer } from '../../../rpc/server/runtime-rpc'
 import { RpcDispatcher } from '../../../rpc/dispatcher'
 import { STATUS_METHODS } from '../../../rpc/methods/host-management/status'
 import { ORCHESTRATION_METHODS } from '../../../rpc/methods/orchestration/orchestration'
@@ -24,9 +24,9 @@ import { OrchestrationDb } from '../../db/orchestration-db'
 import { openRemoteRunLink } from '../../db/remote-owned/remote-run-links'
 import { recordRemoteStart, reserveRemotePlacement } from '../../db/remote-owned/remote-placements'
 import {
-  createOrcaSessionId,
-  formatOrcaSessionAddress
-} from '../../../../../shared/agent-session/identity/orca-session-address'
+  createWhaleSessionId,
+  formatWhaleSessionAddress
+} from '../../../../../shared/agent-session/identity/whale-session-address'
 import type { ClaudePermissionVerdict } from '../../../../agent-hooks/server/claude-permission-hook-hold'
 import { readCrewAssignmentIds } from '../../crew/crew-query'
 import { subscribeOrchestrationWorkerApprovals } from '../../crew/runtime-crew-read-model'
@@ -39,8 +39,8 @@ import {
   type OrchestrationEnvironmentTransport
 } from '../environment-transport'
 
-const CHAT_SESSION_ID = createOrcaSessionId(() => '11111111-1111-4111-8111-111111111111')
-const CHAT_PARTY = formatOrcaSessionAddress(CHAT_SESSION_ID)
+const CHAT_SESSION_ID = createWhaleSessionId(() => '11111111-1111-4111-8111-111111111111')
+const CHAT_PARTY = formatWhaleSessionAddress(CHAT_SESSION_ID)
 const REMOTE_ENV_ID = 'env_remote_pair_1'
 const REMOTE_SERVER_NAME = 'Remote Studio'
 const WORKER_HANDLE = 'term_stub_worker_1'
@@ -60,14 +60,14 @@ afterEach(async () => {
 })
 
 async function createPairedApprovalRig() {
-  const root = mkdtempSync(join(tmpdir(), 'orca-remote-approval-'))
+  const root = mkdtempSync(join(tmpdir(), 'whale-remote-approval-'))
   const remoteDir = join(root, 'remote')
   mkdirSync(remoteDir, { recursive: true })
   const localDb = new OrchestrationDb(join(root, 'local.db'))
   const remoteDb = new OrchestrationDb(join(root, 'remote.db'))
 
   let currentScreen: readonly string[] = DIALOG_SCREEN
-  const remoteRuntime = new OrcaRuntimeService()
+  const remoteRuntime = new WhaleRuntimeService()
   remoteRuntime.setOrchestrationDb(remoteDb)
   vi.spyOn(remoteRuntime, 'readMachineName').mockReturnValue(REMOTE_SERVER_NAME)
   vi.spyOn(remoteRuntime, 'getTerminalHandleForPaneKey').mockImplementation((paneKey) =>
@@ -83,14 +83,14 @@ async function createPairedApprovalRig() {
           ptyId: WORKER_PTY_ID,
           connectionId: null,
           isWsl: false
-        } as unknown as NonNullable<ReturnType<OrcaRuntimeService['getPtyRecordForPaneKey']>>)
+        } as unknown as NonNullable<ReturnType<WhaleRuntimeService['getPtyRecordForPaneKey']>>)
       : null
   )
   vi.spyOn(remoteRuntime, 'readCurrentTrustedScreen').mockImplementation((ptyId) =>
     ptyId === WORKER_PTY_ID ? { lines: currentScreen } : null
   )
 
-  const remoteServer = new OrcaRuntimeRpcServer({
+  const remoteServer = new WhaleRuntimeRpcServer({
     runtime: remoteRuntime,
     userDataPath: remoteDir,
     enableWebSocket: true,
@@ -157,7 +157,7 @@ async function createPairedApprovalRig() {
     }
   }
 
-  const localRuntime = new OrcaRuntimeService(null, undefined, {
+  const localRuntime = new WhaleRuntimeService(null, undefined, {
     orchestrationEnvironmentTransport: transport
   })
   localRuntime.setOrchestrationDb(localDb)
@@ -181,7 +181,7 @@ async function createPairedApprovalRig() {
   let cards: OrchestrationWorkerApprovalEntry[] = []
   let pending: OrchestrationWorkerApprovalEntry[] | undefined
   const waiters = new Set<() => void>()
-  const waitForCard = (
+  const waitFWhalerd = (
     match: (card: OrchestrationWorkerApprovalEntry) => boolean
   ): Promise<OrchestrationWorkerApprovalEntry> => {
     const existing = cards.find(match)
@@ -223,7 +223,7 @@ async function createPairedApprovalRig() {
     objective: 'Paired worker approval proof',
     coordinatorHandle: null,
     coordinatorPaneKey: null,
-    coordinatorOrcaSessionId: CHAT_SESSION_ID
+    coordinatorWhaleSessionId: CHAT_SESSION_ID
   })
   const server = await localRuntime.resolveOrchestrationWorkerServer(REMOTE_ENV_ID)
   const link = openRemoteRunLink(localDb, localRun.id, server)
@@ -253,7 +253,7 @@ async function createPairedApprovalRig() {
     taskId: remoteTask.id,
     requestKey: 'req_start_1',
     create: { spec: 'Run verification script on remote computer' },
-    creator: { kind: 'session', orcaSessionId: CHAT_SESSION_ID }
+    creator: { kind: 'session', whaleSessionId: CHAT_SESSION_ID }
   })
   recordRemoteStart(localDb, {
     conversationId: link.conversation_id,
@@ -367,7 +367,7 @@ async function createPairedApprovalRig() {
     remoteDispatch,
     sentApprovalEnvelopes,
     getCards: () => cards,
-    waitForCard,
+    waitFWhalerd,
     triggerRemoteApproval
   }
 }
@@ -379,7 +379,7 @@ describe('remote-owned worker approval cards across real E2EE pairing', () => {
 
     // 1. Remote worker stops for approval -> card shows in the already-open local chat.
     const first = await rig.triggerRemoteApproval('toolu_allow_1', 'pnpm test')
-    const openFirst = await rig.waitForCard(
+    const openFirst = await rig.waitFWhalerd(
       (c) => c.approval.approvalId === first.approvalId && c.approval.state === 'open'
     )
     expect(openFirst.worker.hostLabel).toBe(REMOTE_SERVER_NAME)
@@ -404,14 +404,14 @@ describe('remote-owned worker approval cards across real E2EE pairing', () => {
     expect(allowRes).toMatchObject({ ok: true })
     expect(await first.answered).toEqual({ behavior: 'allow' })
 
-    const closedFirst = await rig.waitForCard(
+    const closedFirst = await rig.waitFWhalerd(
       (c) => c.approval.approvalId === first.approvalId && c.approval.state === 'answered'
     )
     expect(closedFirst.approval.outcome).toMatchObject({ by: 'person', decision: 'allow' })
 
     // 3. Second prompt -> person clicks Deny -> remote worker gets denied and card closes as person.
     const second = await rig.triggerRemoteApproval('toolu_deny_1', 'rm -rf dist')
-    await rig.waitForCard(
+    await rig.waitFWhalerd(
       (c) => c.approval.approvalId === second.approvalId && c.approval.state === 'open'
     )
     const denyRes = await rig.localDispatcher.dispatch(
@@ -432,14 +432,14 @@ describe('remote-owned worker approval cards across real E2EE pairing', () => {
     expect(denyRes).toMatchObject({ ok: true })
     expect(await second.answered).toEqual({ behavior: 'deny', message: 'Denied by the owner.' })
 
-    const closedSecond = await rig.waitForCard(
+    const closedSecond = await rig.waitFWhalerd(
       (c) => c.approval.approvalId === second.approvalId && c.approval.state === 'answered'
     )
     expect(closedSecond.approval.outcome).toMatchObject({ by: 'person', decision: 'deny' })
 
     // 4. Local CLI agent is still refused on Allow, and its Deny still carries orchestrationPeerRun.
     const third = await rig.triggerRemoteApproval('toolu_cli_1', 'git push')
-    await rig.waitForCard(
+    await rig.waitFWhalerd(
       (c) => c.approval.approvalId === third.approvalId && c.approval.state === 'open'
     )
     const cliAllow = await rig.localDispatcher.dispatch(
@@ -479,7 +479,7 @@ describe('remote-owned worker approval cards across real E2EE pairing', () => {
     expect(cliDeny).toMatchObject({ ok: true })
     expect(await third.answered).toEqual({ behavior: 'deny', message: 'Do not push yet' })
 
-    const closedThird = await rig.waitForCard(
+    const closedThird = await rig.waitFWhalerd(
       (c) => c.approval.approvalId === third.approvalId && c.approval.state === 'answered'
     )
     expect(closedThird.approval.outcome).toMatchObject({ by: 'coordinator', decision: 'deny' })
@@ -496,14 +496,14 @@ describe('remote-owned worker approval cards across real E2EE pairing', () => {
     const rig = await createPairedApprovalRig()
     const pending = await rig.triggerRemoteApproval('toolu_ended_1', 'npm publish')
 
-    await rig.waitForCard(
+    await rig.waitFWhalerd(
       (c) => c.approval.approvalId === pending.approvalId && c.approval.state === 'open'
     )
 
     // Worker fails on remote host without sending a closing approval report; state relay closes the card.
     rig.remoteDb.failDispatch(rig.remoteDispatch.id, 'worker exited')
 
-    const closed = await rig.waitForCard(
+    const closed = await rig.waitFWhalerd(
       (c) => c.approval.approvalId === pending.approvalId && c.approval.state === 'answered'
     )
     expect(closed.approval.outcome).toMatchObject({ by: 'worker-ended', decision: null })
@@ -521,7 +521,7 @@ describe('remote-owned worker approval cards across real E2EE pairing', () => {
     localSwitch.mockReturnValue(true)
     remoteSwitch.mockReturnValue(false)
     const first = await rig.triggerRemoteApproval('toolu_coord_allow_1', 'pnpm check')
-    await rig.waitForCard(
+    await rig.waitFWhalerd(
       (c) => c.approval.approvalId === first.approvalId && c.approval.state === 'open'
     )
     const coordAllow = await rig.localDispatcher.dispatch(
@@ -544,7 +544,7 @@ describe('remote-owned worker approval cards across real E2EE pairing', () => {
       result: { decision: 'allow', reasonMessageId: expect.any(String) }
     })
     expect(await first.answered).toEqual({ behavior: 'allow' })
-    const closedFirst = await rig.waitForCard(
+    const closedFirst = await rig.waitFWhalerd(
       (c) => c.approval.approvalId === first.approvalId && c.approval.state === 'answered'
     )
     expect(closedFirst.approval.outcome).toMatchObject({
@@ -570,7 +570,7 @@ describe('remote-owned worker approval cards across real E2EE pairing', () => {
     localSwitch.mockReturnValue(false)
     remoteSwitch.mockReturnValue(false)
     const second = await rig.triggerRemoteApproval('toolu_both_off_1', 'pnpm build')
-    await rig.waitForCard(
+    await rig.waitFWhalerd(
       (c) => c.approval.approvalId === second.approvalId && c.approval.state === 'open'
     )
     const refused = await rig.localDispatcher.dispatch(
@@ -608,14 +608,14 @@ describe('remote-owned worker approval cards across real E2EE pairing', () => {
     )
     expect(personAllow).toMatchObject({ ok: true })
     expect(await second.answered).toEqual({ behavior: 'allow' })
-    const closedSecond = await rig.waitForCard(
+    const closedSecond = await rig.waitFWhalerd(
       (c) => c.approval.approvalId === second.approvalId && c.approval.state === 'answered'
     )
     expect(closedSecond.approval.outcome).toMatchObject({ by: 'person', decision: 'allow' })
 
     // 3. Old A sends no coordinatorApprovalsEnabled flag -> new B falls back to B's own switch.
     const third = await rig.triggerRemoteApproval('toolu_old_a_1', 'pnpm lint')
-    await rig.waitForCard(
+    await rig.waitFWhalerd(
       (c) => c.approval.approvalId === third.approvalId && c.approval.state === 'open'
     )
     const oldPeerRun = {

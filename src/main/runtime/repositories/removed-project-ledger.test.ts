@@ -26,7 +26,7 @@ const drainMicrotasks = (): Promise<void> => new Promise((resolve) => setImmedia
 
 describe('removed-project ledger', () => {
   beforeAll(async () => {
-    sandbox = await realpath(await mkdtemp(join(tmpdir(), 'orca-removed-ledger-')))
+    sandbox = await realpath(await mkdtemp(join(tmpdir(), 'whale-removed-ledger-')))
   })
   afterAll(async () => {
     await rm(sandbox, { recursive: true, force: true, maxRetries: 3 })

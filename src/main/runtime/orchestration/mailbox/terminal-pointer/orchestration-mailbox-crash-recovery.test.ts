@@ -38,7 +38,7 @@ async function reattachedIdleClaude() {
   const harness = await createRuntime(db, { launchAgent: 'claude', foregroundProcess: 'claude' })
   const { runtime } = harness
   await runtime.listTerminals()
-  // A restart reattached this idle process: its composer was drawn before Orca started, and its
+  // A restart reattached this idle process: its composer was drawn before Whale started, and its
   // status comes back from its last hook report.
   vi.spyOn(agentHookServer, 'readRestoredAgentStatus').mockResolvedValue({ state: 'done' })
   runtime.startReattachedOutputClock(PTY_ID)
@@ -59,7 +59,7 @@ describe('orchestration mailbox crash recovery', () => {
 
   it('does not replay Enter when Enter was accepted before settlement', async () => {
     vi.useFakeTimers()
-    const directory = mkdtempSync(join(tmpdir(), 'orca-mailbox-enter-crash-'))
+    const directory = mkdtempSync(join(tmpdir(), 'whale-mailbox-enter-crash-'))
     temporaryDirectories.push(directory)
     const dbPath = join(directory, 'orchestration.db')
     const firstDb = new OrchestrationDb(dbPath)

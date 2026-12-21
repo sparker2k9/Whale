@@ -67,7 +67,7 @@ describe('WSL host Windows-drive guard exemption', () => {
   let store: ReturnType<typeof fakeStore>
   let restore: () => void
   beforeEach(async () => {
-    drive.root = await realpath(await mkdtemp(join(tmpdir(), 'orca-mnt-c-')))
+    drive.root = await realpath(await mkdtemp(join(tmpdir(), 'whale-mnt-c-')))
     restore = simulateWslHostDrive(drive.root)
     store = fakeStore()
   })

@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, expect, it, vi } from 'vitest'
-import { testOrcaSessionId } from '../../../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { testWhaleSessionId } from '../../../../shared/agent-session/identity/whale-session-address-test-fixture'
 import type {
   AgentSendResult,
   AgentWaitResult
@@ -24,8 +24,8 @@ import {
 } from './maintenance/orchestration-checkpoint-thread'
 import type { OrchestrationDb } from './orchestration-db'
 
-const CHAT = testOrcaSessionId('6f1c2d3e-4a5b-4c6d-8e7f-9a0b1c2d3e4f')
-const ADDRESS = `orca_session_id:${CHAT}`
+const CHAT = testWhaleSessionId('6f1c2d3e-4a5b-4c6d-8e7f-9a0b1c2d3e4f')
+const ADDRESS = `whale_session_id:${CHAT}`
 const REQUEST_A = '11111111-1111-4111-8111-111111111111'
 const h = createOrchestrationRpcHarness()
 let rig: QueuedMessageTestRig | undefined
@@ -67,7 +67,7 @@ afterEach(async () => {
 })
 
 it('keeps OrchestrationDbMaintenance stopped across cold agent.send, chat callbacks, and agent.wait while preserving off-main WAL backstop', async () => {
-  directory = mkdtempSync(join(tmpdir(), 'orca-receipt-db-'))
+  directory = mkdtempSync(join(tmpdir(), 'whale-receipt-db-'))
   const dbPath = join(directory, 'orchestration.sqlite')
   const current = await createQueuedMessageTestRig({ sessionId: CHAT })
   rig = current

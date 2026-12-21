@@ -16,12 +16,12 @@ export function isFyi(message: CoalesceFields): boolean {
     message.priority === 'normal' &&
     !message.thread_id &&
     !message.reply_to &&
-    !message.from_handle.startsWith('orca:')
+    !message.from_handle.startsWith('whale:')
   )
 }
 
 /** Whether this mail may wait a moment before it starts an idle chat: only agent FYIs to a
- *  coordinator or bot. Anything that needs action (questions, reports, blockers, answers, Orca's own
+ *  coordinator or bot. Anything that needs action (questions, reports, blockers, answers, Whale's own
  *  notices, a coordinator's steering of its worker) starts the chat at once. */
 export function coalescesBeforeIdleStart(
   mailboxHandle: string,
@@ -47,7 +47,7 @@ function scanUnread(
     .prepare(
       `SELECT MAX(sequence) AS through,
               MAX(NOT (type = 'status' AND priority = 'normal' AND thread_id IS NULL
-                AND reply_to IS NULL AND from_handle NOT LIKE 'orca:%')) AS action
+                AND reply_to IS NULL AND from_handle NOT LIKE 'whale:%')) AS action
          FROM messages
         WHERE to_handle = ? AND read = 0 AND sequence > ? AND delivered_at IS NULL`
     )

@@ -28,7 +28,7 @@ const DISPATCH_FIELDS = [
   'task_settled_here',
   'created_at',
   'updated_at',
-  'creator_orca_session_id',
+  'creator_whale_session_id',
   'creator_pane_key',
   'creator_handle',
   'creator_turn_source',

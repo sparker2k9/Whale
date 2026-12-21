@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { testOrcaSessionId } from '../../../../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { testWhaleSessionId } from '../../../../../shared/agent-session/identity/whale-session-address-test-fixture'
 import { OrchestrationDb } from '../orchestration-db'
 import { createRootDispatch } from '../root-dispatch-test-fixture'
 import type { OrchestrationWorkerServer } from '../../federation/environment-transport'
@@ -20,7 +20,7 @@ const SERVER: OrchestrationWorkerServer = {
   homePeerFingerprint: 'fp_home',
   pairingRevision: 1
 }
-const CHAT = testOrcaSessionId('starting-chat')
+const CHAT = testWhaleSessionId('starting-chat')
 const TASK = 'task_0123456789ab'
 
 // Every way a server's Dispatch becomes known here stamps the chat that started its work.
@@ -45,7 +45,7 @@ describe('the creator of a worker a paired server runs', () => {
       taskId: TASK,
       requestKey: 'key',
       create: { spec: 'work' },
-      creator: { kind: 'session', orcaSessionId: CHAT }
+      creator: { kind: 'session', whaleSessionId: CHAT }
     })
     peerRunId = server.admitPeerRun({
       peerFingerprint: 'fp_home',
@@ -105,10 +105,10 @@ describe('the creator of a worker a paired server runs', () => {
 
   const stamp = (dispatchId: string) => {
     const row = getRemoteDispatch(home, dispatchId)
-    return { creator: row?.creator_orca_session_id, worktree: row?.worktree_id }
+    return { creator: row?.creator_whale_session_id, worktree: row?.worktree_id }
   }
 
-  it('a start this Orca never heard answered (restart) keeps its workspace from the queue', () => {
+  it('a start this Whale never heard answered (restart) keeps its workspace from the queue', () => {
     const first = startOnServer(TASK, 'repo::/first')
     importQueue()
     expect(stamp(first)).toEqual({ creator: CHAT, worktree: 'repo::/first' })

@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../whale-runtime'
 import { OrchestrationDb } from '../../db/orchestration-db'
 import { queuePeerMailReply } from '../peer-mail/peer-mail-delivery'
 import type { PairedServerAsks } from './paired-server-asks-pull'
@@ -22,7 +22,7 @@ describe('flushPairedServerReturns', () => {
   let db: OrchestrationDb
 
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), 'orca-paired-server-ask-returns-'))
+    dir = mkdtempSync(join(tmpdir(), 'whale-paired-server-ask-returns-'))
     db = new OrchestrationDb(join(dir, 'orchestration.db'))
   })
 
@@ -75,7 +75,7 @@ describe('flushPairedServerReturns', () => {
     const runtime = {
       getOrchestrationDb: () => db,
       callOrchestrationWorkerServer
-    } as unknown as OrcaRuntimeService
+    } as unknown as WhaleRuntimeService
 
     const asks: PairedServerAsks = {
       environmentId: 'env_a',

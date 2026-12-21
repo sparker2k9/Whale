@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, it, onTestFinished, vi } from 'vitest'
 import type { AgentJournalItemBody } from '../../../../../shared/agent-session/journal/agent-session-journal-types'
-import { formatOrcaSessionAddress } from '../../../../../shared/agent-session/identity/orca-session-address'
-import { testOrcaSessionId } from '../../../../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { formatWhaleSessionAddress } from '../../../../../shared/agent-session/identity/whale-session-address'
+import { testWhaleSessionId } from '../../../../../shared/agent-session/identity/whale-session-address-test-fixture'
 import { OrchestrationDb } from '../../db/orchestration-db'
 import '../../db/contract-constants'
 import '../../db/messages/mailbox-routing-page'
@@ -10,7 +10,7 @@ import '../../db/attempt-outcome-projection'
 import { createRootDispatch } from '../../db/root-dispatch-test-fixture'
 import { ChatWorkerModelWait, type ChatModelWaitJournal } from './chat-worker-model-wait'
 
-const SESSION = testOrcaSessionId('7a1c3e55-2b8d-4f90-9c16-3d5e8f0a7b42')
+const SESSION = testWhaleSessionId('7a1c3e55-2b8d-4f90-9c16-3d5e8f0a7b42')
 const MINUTE = 60_000
 
 beforeEach(() => {
@@ -32,7 +32,7 @@ it('does not look up Dispatch ownership for each streaming tool commit', async (
   createRootDispatch(
     db,
     db.createTask({ spec: 'work', runId: run.id }).id,
-    formatOrcaSessionAddress(SESSION)
+    formatWhaleSessionAddress(SESSION)
   )
   let body: AgentJournalItemBody = {
     kind: 'tool-call',
@@ -89,7 +89,7 @@ it.each(['stopping', 'stop_unknown'])('parks a quiet tool while its owner is %s'
   const dispatch = createRootDispatch(
     db,
     db.createTask({ spec: 'work', runId: run.id }).id,
-    formatOrcaSessionAddress(SESSION)
+    formatWhaleSessionAddress(SESSION)
   )
   db.db
     .prepare("INSERT INTO worker_dispatches (dispatch_id, state) VALUES (?, 'ready')")

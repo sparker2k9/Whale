@@ -109,7 +109,7 @@ describe('Antigravity mail wake permission hold (#56897)', () => {
       ['standing-only', STANDING_ONLY_PROMPT_ROWS]
     ] as const) {
       vi.useFakeTimers()
-      const db = createDatabase(`orca-agy-perm-prewrite-${label}-`)
+      const db = createDatabase(`whale-agy-perm-prewrite-${label}-`)
       const { runtime, write } = await createRuntime(db, {
         launchAgent: 'antigravity',
         foregroundProcess: 'agy',
@@ -149,7 +149,7 @@ describe('Antigravity mail wake permission hold (#56897)', () => {
 
   it('catches up lagging writes before Enter, defers without pressing Enter into a prompt, and resumes via recheck on a title-silent agy pane', async () => {
     vi.useFakeTimers()
-    const db = createDatabase('orca-agy-perm-preenter-liveness-')
+    const db = createDatabase('whale-agy-perm-preenter-liveness-')
     const { runtime, write } = await createRuntime(db, {
       launchAgent: 'antigravity',
       foregroundProcess: 'agy',
@@ -204,7 +204,7 @@ describe('Antigravity mail wake permission hold (#56897)', () => {
 
   it('fails closed pre-write when the agy headless screen lags behind outputSequence, then recovers once caught up', async () => {
     vi.useFakeTimers()
-    const db = createDatabase('orca-agy-perm-lag-')
+    const db = createDatabase('whale-agy-perm-lag-')
     const { runtime, write } = await createRuntime(db, {
       launchAgent: 'antigravity',
       foregroundProcess: 'agy',
@@ -248,7 +248,7 @@ describe('Antigravity mail wake permission hold (#56897)', () => {
 
   it('fails closed pre-write and pre-Enter on a reattached primary-screen provider-preferred agy pane without a cached frame, then recovers when a provider frame lands', async () => {
     vi.useFakeTimers()
-    const db = createDatabase('orca-agy-provider-primary-')
+    const db = createDatabase('whale-agy-provider-primary-')
     const { runtime, write } = await createRuntime(db, {
       launchAgent: 'antigravity',
       foregroundProcess: 'agy',
@@ -368,7 +368,7 @@ describe('Antigravity mail wake permission hold (#56897)', () => {
 
   it('blocks mail delivery in O(1) while terminalWorkerApprovals holds an open approval on the pane, then delivers once closed', async () => {
     vi.useFakeTimers()
-    const db = createDatabase('orca-agy-approval-hold-')
+    const db = createDatabase('whale-agy-approval-hold-')
     const { runtime, write } = await createRuntime(db, {
       launchAgent: 'antigravity',
       foregroundProcess: 'agy',
@@ -524,7 +524,7 @@ describe('Antigravity mail wake permission hold (#56897)', () => {
 
   it('holds a deferred Enter across an idle title edge while the user is actively typing, then submits once typing settles', async () => {
     vi.useFakeTimers()
-    const db = createDatabase('orca-agy-deferred-idle-typing-')
+    const db = createDatabase('whale-agy-deferred-idle-typing-')
     const { runtime, write } = await createRuntime(db, {
       launchAgent: 'antigravity',
       foregroundProcess: 'agy',
@@ -585,7 +585,7 @@ describe('Antigravity mail wake permission hold (#56897)', () => {
 
   it('keeps delivery recheck armed while a parked Enter sees neutral status, and submits once the pane takes input again', async () => {
     vi.useFakeTimers()
-    const db = createDatabase('orca-deferred-neutral-recheck-')
+    const db = createDatabase('whale-deferred-neutral-recheck-')
     const { runtime, write } = await createRuntime(db, {
       launchAgent: 'claude',
       foregroundProcess: 'claude',
@@ -641,7 +641,7 @@ describe('Antigravity mail wake permission hold (#56897)', () => {
 
   it('releases a blocked owner deferred Enter on mailbox handover without clearing the new owner watermark', async () => {
     vi.useFakeTimers()
-    const db = createDatabase('orca-deferred-handover-unblock-')
+    const db = createDatabase('whale-deferred-handover-unblock-')
     const { runtime, write } = await createRuntime(db, {
       launchAgent: 'antigravity',
       foregroundProcess: 'agy',
@@ -725,7 +725,7 @@ describe('Antigravity mail wake permission hold (#56897)', () => {
 
   it('redrives a handed-over mailbox when the old owner recheck runs while not taking input', async () => {
     vi.useFakeTimers()
-    const db = createDatabase('orca-deferred-handover-recheck-')
+    const db = createDatabase('whale-deferred-handover-recheck-')
     const { runtime, write } = await createRuntime(db, {
       launchAgent: 'claude',
       foregroundProcess: 'claude',

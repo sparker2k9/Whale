@@ -123,7 +123,7 @@ export function captureWorkerOutputReference(args: {
   }
 }
 
-/** Where a worker whose process is gone left its output, from what Orca saved while it ran. */
+/** Where a worker whose process is gone left its output, from what Whale saved while it ran. */
 export function deriveWorkerOutputReferenceFromSavedState(args: {
   resource: Pick<WorkerTerminalResourceRow, 'resume_session' | 'host_scope'>
   structuredWorker?: StructuredWorkerIdentity | null
@@ -293,7 +293,7 @@ export function releaseCommitFieldsForStoredArchive(
 }
 
 /** Archive fields a release commit publishes for a freshly recorded reference. */
-export function releaseCommitFieldsForCapturedArchive(captured: WorkerOutputArchiveCapture) {
+export function releaseCommitFieldsFWhalepturedArchive(captured: WorkerOutputArchiveCapture) {
   return {
     kind: captured.kind,
     content: JSON.stringify({ ...captured.content, ...olderReaderFields(captured.kind) }),
@@ -303,9 +303,9 @@ export function releaseCommitFieldsForCapturedArchive(captured: WorkerOutputArch
 }
 
 const OLDER_READER_NOTE =
-  'This version of Orca reads released output from the saved copy only. Read it with a newer Orca, or see its report (worker_done) or task result.'
+  'This version of Whale reads released output from the saved copy only. Read it with a newer Whale, or see its report (worker_done) or task result.'
 
-/** Empty copy fields, so a downgraded Orca shows a note instead of failing on a reference row. */
+/** Empty copy fields, so a downgraded Whale shows a note instead of failing on a reference row. */
 function olderReaderFields(kind: WorkerTerminalArchiveKind) {
   return kind === 'terminal_tail'
     ? { lines: [], truncated: false, terminalStatus: 'exited', warnings: [OLDER_READER_NOTE] }

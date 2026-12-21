@@ -11,7 +11,7 @@ import type { WorkerTurnStopReportDeps } from '../turn-stops/worker-turn-stop-re
 import { isStructuredWorkerHandle } from '../../../../../shared/orchestration/workers/structured-worker-handle'
 import {
   deriveWorkerOutputReferenceFromSavedState,
-  releaseCommitFieldsForCapturedArchive
+  releaseCommitFieldsFWhalepturedArchive
 } from '../archives/worker-output-archive'
 import { bounceUnreadWorkerMail } from '../reports/unread-worker-mail-bounce'
 
@@ -93,7 +93,7 @@ function releaseExitedStoppedOrAbandonedWorkerTerminal(
     processIncarnation,
     expected: resource,
     output: (current) =>
-      releaseCommitFieldsForCapturedArchive(
+      releaseCommitFieldsFWhalepturedArchive(
         deriveWorkerOutputReferenceFromSavedState({ resource: current })
       )
   })

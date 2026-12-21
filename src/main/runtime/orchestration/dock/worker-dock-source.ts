@@ -1,8 +1,8 @@
 import {
-  isOrcaSessionId,
-  parseOrcaSessionAddress
-} from '../../../../shared/agent-session/identity/orca-session-address'
-import { canonicalOrcaSessionId } from '../addressing/session-lineage/canonical-orca-session-id'
+  isWhaleSessionId,
+  parseWhaleSessionAddress
+} from '../../../../shared/agent-session/identity/whale-session-address'
+import { canonicalWhaleSessionId } from '../addressing/session-lineage/canonical-whale-session-id'
 import {
   clearedInto,
   readAgentSessionRecordStore,
@@ -18,14 +18,14 @@ export function workerDockSourceOfSession(
   sessionId: string,
   store: LineageStore | null = readAgentSessionRecordStore()
 ): string {
-  return isOrcaSessionId(sessionId) ? canonicalOrcaSessionId(sessionId, store) : sessionId
+  return isWhaleSessionId(sessionId) ? canonicalWhaleSessionId(sessionId, store) : sessionId
 }
 
 export function workerDockSession(
   party: string,
   store: LineageStore | null = readAgentSessionRecordStore()
 ): string {
-  const session = parseOrcaSessionAddress(party)
+  const session = parseWhaleSessionAddress(party)
   if (!session) {
     throw new OrchestrationError('invalid_argument', 'A worker dock needs a source session.')
   }

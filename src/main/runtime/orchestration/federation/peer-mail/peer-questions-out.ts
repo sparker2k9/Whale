@@ -1,6 +1,6 @@
-// The questions this Orca's agents asked agents on paired computers, kept until an answer or notice
+// The questions this Whale's agents asked agents on paired computers, kept until an answer or notice
 // for each comes back, so an unpair or re-pair tells the askers still waiting that none will come.
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../whale-runtime'
 import type { OrchestrationDb } from '../../db/orchestration-db'
 import { runLifecycleWriteTransaction } from '../../db/lifecycle-write-transaction-runner'
 import { resolveBareOrchestrationRecipient } from '../../../rpc/methods/orchestration/messaging/recipient-routing'
@@ -41,7 +41,7 @@ export function forgetPeerQuestionOut(db: OrchestrationDb, messageId: string): v
 }
 
 /** A reply came back on this conversation: the question it names, by its answer, notice or reply,
- *  is settled, and no other. An older paired Orca names none, so its reply settles the oldest
+ *  is settled, and no other. An older paired Whale names none, so its reply settles the oldest
  *  question still open in its thread. Call it once per stored reply, so a replay settles nothing. */
 export function settlePeerQuestionsOut(
   db: OrchestrationDb,
@@ -75,7 +75,7 @@ const THREAD_SETTLED_UNNAMED_SQL = `SELECT 1 FROM peer_questions_out
 /** Tells each asker still waiting on that computer that no answer will come: it was removed (no
  *  `server`), or re-paired, so questions sent under an older pairing are lost with it. */
 export function tellUnpairedPeerQuestions(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   db: OrchestrationDb,
   params: { environmentId: string } &
     // `currentPairing` keeps the questions sent under it, as a re-paired server's pairing does.

@@ -1,6 +1,6 @@
 import { OrchestrationError } from '../../orchestration-error'
 import type { OrchestrationDb } from '../orchestration-db'
-import { dispatchAssigneeOrcaSessionId } from '../../addressing/session-lineage/dispatch-assignee-orca-session-id'
+import { dispatchAssigneeWhaleSessionId } from '../../addressing/session-lineage/dispatch-assignee-whale-session-id'
 import type { RETAINED_CHAT_BEFORE_BRIEF_STAGE } from './restart-cut-worker-start'
 import { isObservedWorkerProcessCurrent } from './worker-observed-process'
 
@@ -9,7 +9,7 @@ export function prepareStartingWorkerAuthority(
   params: {
     dispatchId: string
     handle: string
-    /** Both null for a chat, which its Orca session ID identifies instead. */
+    /** Both null for a chat, which its Whale session ID identifies instead. */
     paneKey: string | null
     processIncarnation: string | null
     launchTokenHash?: string
@@ -71,7 +71,7 @@ export function prepareStartingWorkerAuthority(
     const contextUpdate = this.db
       .prepare(
         `UPDATE dispatch_contexts
-         SET assignee_handle = ?, assignee_pane_key = ?, assignee_orca_session_id = ?,
+         SET assignee_handle = ?, assignee_pane_key = ?, assignee_whale_session_id = ?,
              process_incarnation = ?, host_scope = ?,
              launch_token_hash = COALESCE(launch_token_hash, ?),
              capability_revoked_at = NULL,
@@ -81,7 +81,7 @@ export function prepareStartingWorkerAuthority(
       .run(
         params.handle,
         params.paneKey,
-        dispatchAssigneeOrcaSessionId({
+        dispatchAssigneeWhaleSessionId({
           handle: params.handle,
           processIncarnation: params.processIncarnation
         }),

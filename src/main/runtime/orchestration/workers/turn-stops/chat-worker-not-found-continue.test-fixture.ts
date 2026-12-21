@@ -1,9 +1,9 @@
 import { expect } from 'vitest'
 import {
-  formatOrcaSessionAddress,
-  type OrcaSessionId
-} from '../../../../../shared/agent-session/identity/orca-session-address'
-import { testOrcaSessionId } from '../../../../../shared/agent-session/identity/orca-session-address-test-fixture'
+  formatWhaleSessionAddress,
+  type WhaleSessionId
+} from '../../../../../shared/agent-session/identity/whale-session-address'
+import { testWhaleSessionId } from '../../../../../shared/agent-session/identity/whale-session-address-test-fixture'
 import { AGENT_JOURNAL_THREAD_SCOPE } from '../../../../../shared/agent-session/journal/agent-session-journal-types'
 import { agentJournalItemKey } from '../../../../../shared/agent-session/journal/agent-session-journal-item-key'
 import { acpLaunchSpecFor } from '../../../../acp/launch/acp-launch-registry'
@@ -26,8 +26,8 @@ import '../../db/contract-constants'
 import '../../db/messages/mailbox-routing-page'
 import '../../db/dispatch-row-writer'
 
-export const COORDINATOR = testOrcaSessionId('8d2e4f60-1a3b-4c5d-9e7f-0a1b2c3d4e5f')
-export const WORKER = testOrcaSessionId('3c1f7a2e-9b4d-4e6a-8f20-6d5b1c9e7a41')
+export const COORDINATOR = testWhaleSessionId('8d2e4f60-1a3b-4c5d-9e7f-0a1b2c3d4e5f')
+export const WORKER = testWhaleSessionId('3c1f7a2e-9b4d-4e6a-8f20-6d5b1c9e7a41')
 export const EXACT_404_WARNING = '\u26a0 NOT_FOUND (code 404): Requested entity was not found.'
 
 const disposals: (() => Promise<void>)[] = []
@@ -67,7 +67,7 @@ export function translateAntigravityTurn(chunks: string[], promptId = 'prompt-1'
 export async function createSupervisedHarness(options?: {
   agent?: 'antigravity' | 'claude'
   supervised?: boolean
-  sessionId?: OrcaSessionId
+  sessionId?: WhaleSessionId
   queuedAgentMessageOwed?: NonNullable<
     NonNullable<Parameters<typeof createQueuedMessageTestRig>[0]>['hostDeps']
   >['queuedAgentMessageOwed']
@@ -127,14 +127,14 @@ export async function createSupervisedHarness(options?: {
     objective: 'finish task',
     coordinatorHandle: null,
     coordinatorPaneKey: null,
-    coordinatorOrcaSessionId: COORDINATOR
+    coordinatorWhaleSessionId: COORDINATOR
   })
   const task = db.createTask({ runId: run.id, spec: 'complete work' })
   const dispatch = supervised
     ? db.createDispatchContext({
         taskId: task.id,
-        assigneeHandle: formatOrcaSessionAddress(sessionId),
-        creator: { kind: 'session', orcaSessionId: COORDINATOR },
+        assigneeHandle: formatWhaleSessionAddress(sessionId),
+        creator: { kind: 'session', whaleSessionId: COORDINATOR },
         maxDepth: Number.MAX_SAFE_INTEGER
       })
     : null
@@ -149,7 +149,7 @@ export async function createSupervisedHarness(options?: {
     detail?: string
   ): Promise<{ turnItemId: string; failure: StructuredAgentSessionRequestFailure }> {
     const currentFence = fence()
-    const turnKey = { provider: 'orca' as const, clientMessageId: turnId }
+    const turnKey = { provider: 'whale' as const, clientMessageId: turnId }
     const turnItemId = agentJournalItemKey(turnKey)
     await journal.appendItem(
       turnKey,
@@ -165,7 +165,7 @@ export async function createSupervisedHarness(options?: {
       { fence: currentFence, turnScope: AGENT_JOURNAL_THREAD_SCOPE }
     )
     await journal.appendItem(
-      { provider: 'orca', clientMessageId: `${turnId}-status` },
+      { provider: 'whale', clientMessageId: `${turnId}-status` },
       {
         kind: 'status',
         tone: 'error',
@@ -190,7 +190,7 @@ export async function createSupervisedHarness(options?: {
   }
 
   async function appendCompletedTurn(turnId: string): Promise<string> {
-    const turnKey = { provider: 'orca' as const, clientMessageId: turnId }
+    const turnKey = { provider: 'whale' as const, clientMessageId: turnId }
     const turnItemId = agentJournalItemKey(turnKey)
     await journal.appendItem(
       turnKey,
@@ -210,7 +210,7 @@ export async function createSupervisedHarness(options?: {
   }
 
   async function appendRunningTurn(turnId: string): Promise<string> {
-    const turnKey = { provider: 'orca' as const, clientMessageId: turnId }
+    const turnKey = { provider: 'whale' as const, clientMessageId: turnId }
     const turnItemId = agentJournalItemKey(turnKey)
     await journal.appendItem(
       turnKey,
@@ -241,14 +241,14 @@ export async function createSupervisedHarness(options?: {
         message: 'mail-notice' as const,
         mailbox: `dispatch:${dispatch!.id}`,
         dispatchId: dispatch!.id,
-        messages: [{ messageId: 'm1', runId: run.id, from: formatOrcaSessionAddress(COORDINATOR) }]
+        messages: [{ messageId: 'm1', runId: run.id, from: formatWhaleSessionAddress(COORDINATOR) }]
       }
     }
   }
 
   async function enqueueQueuedCoordinatorMail(text: string, turnId = 'turn-1') {
     await journal.appendItem(
-      { provider: 'orca', clientMessageId: turnId },
+      { provider: 'whale', clientMessageId: turnId },
       { kind: 'turn', turnId, providerTurnId: turnId, state: 'running', startedAt: clock },
       { fence: fence(), turnScope: AGENT_JOURNAL_THREAD_SCOPE }
     )

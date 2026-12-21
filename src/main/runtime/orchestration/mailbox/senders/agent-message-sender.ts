@@ -12,7 +12,7 @@ import {
   workerIdentityName,
   type WorkerIdentity
 } from '../../workers/identity/worker-identity'
-import { parseOrcaSessionAddress } from '../../../../../shared/agent-session/identity/orca-session-address'
+import { parseWhaleSessionAddress } from '../../../../../shared/agent-session/identity/whale-session-address'
 import {
   agentMessageSenderName,
   type AgentMessageSender
@@ -96,7 +96,7 @@ export function agentMessageSender(
   }
 }
 
-/** Who an address speaks as, as delivery reads it; Orca's start-outcome report reads it the same way. */
+/** Who an address speaks as, as delivery reads it; Whale's start-outcome report reads it the same way. */
 export function senderParty(
   address: string,
   db: OrchestrationDb | null,
@@ -107,9 +107,9 @@ export function senderParty(
     return {
       address,
       terminalHandle: null,
-      orcaSessionId: db?.getFederatedDispatch(id)
+      whaleSessionId: db?.getFederatedDispatch(id)
         ? null
-        : (db?.getDispatchContextById(id)?.assignee_orca_session_id ?? null)
+        : (db?.getDispatchContextById(id)?.assignee_whale_session_id ?? null)
     }
   }
   if (address.startsWith('run:')) {
@@ -120,7 +120,7 @@ export function senderParty(
     return {
       address,
       terminalHandle: coordinator?.terminalHandle ?? null,
-      orcaSessionId: coordinator?.orcaSessionId ?? null
+      whaleSessionId: coordinator?.whaleSessionId ?? null
     }
   }
   try {
@@ -128,7 +128,7 @@ export function senderParty(
     return party
   } catch {
     // If worker identity is lost, retain only what its address proves.
-    return { address, terminalHandle: null, orcaSessionId: parseOrcaSessionAddress(address) }
+    return { address, terminalHandle: null, whaleSessionId: parseWhaleSessionAddress(address) }
   }
 }
 

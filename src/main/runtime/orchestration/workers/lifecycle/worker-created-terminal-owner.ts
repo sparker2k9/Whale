@@ -1,6 +1,6 @@
 import type { OrchestrationDb } from '../../db/orchestration-db'
 import type { WorkerTerminalResourceRow } from '../../terminal-authority/release/worker-terminal-ownership'
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../whale-runtime'
 import type { OrchestrationCompatibilityEvidence } from '../../../../../shared/orchestration/orchestration-compatibility-evidence'
 import type { RpcCallerIdentity } from '../../../rpc/callers/rpc-caller-identity'
 import {
@@ -12,12 +12,12 @@ import { bindWorkerTerminal } from '../../db/worker-terminal/worker-bound-termin
 import { WORKER_TERMINAL_RESOURCE_COLUMN_LIST } from '../../db/row-column-lists'
 import { resolveStructuredWorkerIdentityForSession } from '../../terminal-authority/structured-sessions/structured-worker-authority'
 
-/** `orca terminal create` run by a worker's own agent binds the new terminal to that worker, so it closes
+/** `whale terminal create` run by a worker's own agent binds the new terminal to that worker, so it closes
  *  with it. People's windows and phones send no caller, and any other agent's terminal or chat names no
  *  worker, so their terminals get no owner; nor does one created with --keep-open. */
 export function bindTerminalToCallingWorker(
   runtime: Pick<
-    OrcaRuntimeService,
+    WhaleRuntimeService,
     'getExistingOrchestrationDb' | 'getTerminalPaneKey' | 'getTerminalHandleForPaneKey'
   >,
   caller: {
@@ -38,7 +38,7 @@ export function bindTerminalToCallingWorker(
   const workerHandle = evidence.agentSessionId
     ? resolveStructuredWorkerIdentityForSession(evidence.agentSessionId, db)?.handle
     : evidence.terminalHandle
-  // A shell that outlived an Orca restart keeps its old handle; its pane still names the worker.
+  // A shell that outlived an Whale restart keeps its old handle; its pane still names the worker.
   const resource =
     (workerHandle ? db.getWorkerTerminalResourceByHandle(workerHandle) : undefined) ??
     (evidence.agentSessionId || !evidence.paneKey

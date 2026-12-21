@@ -5,12 +5,12 @@ import {
 import type { ExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import type { WorkspaceSessionState } from '../../../../../shared/workspace-session/workspace-session-state-types'
 import { ORCHESTRATION_REPLY_METHOD } from '../../../rpc/methods/orchestration/messaging/reply-method'
-import { OrcaRuntimeService } from '../../../orca-runtime'
+import { WhaleRuntimeService } from '../../../whale-runtime'
 import {
   partialRuntimeStore,
   storeFolderWorkspace
 } from '../../../construction/test-context/runtime-store-partial-fixture'
-import { getDefaultWorkspaceSession } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultWorkspaceSession } from '../../../../../shared/whale-profiles/constants'
 import type { RuntimeNotifier } from '../../../client/events/runtime-notifier-contract'
 import { sendDeliveryHoldWarning } from '../../../rpc/methods/orchestration/messaging/send-delivery-hold'
 import { expect, it, vi } from 'vitest'
@@ -121,7 +121,7 @@ it('wakes only the automatic sleeper owed deliverable mail, coalesces it, and re
     await settled()
     expect(wake).toHaveBeenCalledTimes(3)
     db.markAsRead([first.id, beyondBatch.id, ...burst.map((message) => message.id)], {
-      kind: 'orca'
+      kind: 'whale'
     })
     const second = db.insertMessage({ runId: run.id, from: 'worker', to: mailbox, subject: 'more' })
     sleeping = { ...record, restoreOnTabOpenOnly: true }
@@ -152,7 +152,7 @@ it('wakes only the automatic sleeper owed deliverable mail, coalesces it, and re
     await settled()
     expect(wake).toHaveBeenCalledTimes(5)
 
-    db.markAsRead([second.id], { kind: 'orca' })
+    db.markAsRead([second.id], { kind: 'whale' })
     const third = db.insertMessage({
       runId: run.id,
       from: 'worker',
@@ -163,7 +163,7 @@ it('wakes only the automatic sleeper owed deliverable mail, coalesces it, and re
       releaseSleep = resolve
     })
     delivery.request(mailbox)
-    db.markAsRead([third.id], { kind: 'orca' })
+    db.markAsRead([third.id], { kind: 'whale' })
     releaseSleep()
     await settled()
     expect(wake).toHaveBeenCalledTimes(5)
@@ -179,7 +179,7 @@ it('holds manual Sleep through the sender receipt and keeps its bell until mail 
     ...getDefaultWorkspaceSession(),
     sleepingAgentSessionsByPaneKey: { [paneKey]: manual }
   }
-  const runtime = new OrcaRuntimeService(
+  const runtime = new WhaleRuntimeService(
     partialRuntimeStore({
       getWorkspaceSession: () => session,
       getWorkspaceSessionHostIds: () => ['local']
@@ -216,7 +216,7 @@ it('holds manual Sleep through the sender receipt and keeps its bell until mail 
       recipient: mailbox
     })
     expect(heldWorkspaces(bell)).toEqual(['folder:workspace'])
-    db.markAsRead([message.id], { kind: 'orca' })
+    db.markAsRead([message.id], { kind: 'whale' })
     runtime.withdrawStaleChatMail([mailbox])
     await settled()
     expect(heldWorkspaces(bell)).toEqual([])
@@ -266,7 +266,7 @@ it('suppresses a definitively confirmed late wake only for its obligation and re
     delivery.request(mailbox)
     await settled()
     expect(wake).toHaveBeenCalledTimes(1)
-    db.markAsRead([message.id], { kind: 'orca' })
+    db.markAsRead([message.id], { kind: 'whale' })
     delivery.refresh(mailbox)
     expect(delivery.failedToWake(retained)).toBe(false)
     expect(delivery.heldWorktrees()).toEqual([])
@@ -288,7 +288,7 @@ it('suppresses a definitively confirmed late wake only for its obligation and re
       })
       delivery.request(handle)
       await settled()
-      db.markAsRead([row.id], { kind: 'orca' })
+      db.markAsRead([row.id], { kind: 'whale' })
       delivery.refresh(handle)
     }
     expect(wake).toHaveBeenCalledTimes(21)
@@ -317,7 +317,7 @@ it('releases a restart-orphaned launch or an unlaunched claim and wakes the pane
       ...getDefaultWorkspaceSession(),
       sleepingAgentSessionsByPaneKey: { [paneKey]: slept }
     }
-    const runtime = new OrcaRuntimeService(
+    const runtime = new WhaleRuntimeService(
       partialRuntimeStore({
         getWorkspaceSession: () => session,
         getWorkspaceSessionHostIds: () => ['local'],
@@ -372,7 +372,7 @@ it('clears the original workspace hold and custody when another terminal replies
     launchToken: 'token'
   })
   let written: (host: ExecutionHostId | null) => void = () => {}
-  const runtime = new OrcaRuntimeService(
+  const runtime = new WhaleRuntimeService(
     partialRuntimeStore({
       getFolderWorkspace: () =>
         storeFolderWorkspace({
@@ -429,7 +429,7 @@ it('clears the original workspace hold and custody when another terminal replies
     })
     expect(heldWorkspaces(bell)).toEqual(['folder:workspace'])
     db.db.exec('BEGIN IMMEDIATE')
-    db.markAsRead([original.id], { kind: 'orca' })
+    db.markAsRead([original.id], { kind: 'whale' })
     db.db.exec('ROLLBACK')
     await settled()
     expect(await runtime.readSleepingMailHold(mailbox)).not.toBeNull()
@@ -462,7 +462,7 @@ it('wakes a Run coordinator that slept after its pane moved to another tab', asy
     ...getDefaultWorkspaceSession(),
     sleepingAgentSessionsByPaneKey: { [paneKey]: moved }
   }
-  const runtime = new OrcaRuntimeService(
+  const runtime = new WhaleRuntimeService(
     partialRuntimeStore({
       getWorkspaceSession: () => session,
       getWorkspaceSessionHostIds: () => ['local'],
@@ -499,7 +499,7 @@ it('listens to crew changes only while an agent sleeps', async () => {
   const db = new OrchestrationDb(':memory:')
   let session: WorkspaceSessionState = getDefaultWorkspaceSession()
   let sessionWritten: (hostId: ExecutionHostId | null) => void = () => {}
-  const runtime = new OrcaRuntimeService(
+  const runtime = new WhaleRuntimeService(
     partialRuntimeStore({
       getWorkspaceSession: () => session,
       getWorkspaceSessionHostIds: () => ['local'],
@@ -537,7 +537,7 @@ it("wakes a Run coordinator whose sleep reached main only after its Run's mail a
   const db = new OrchestrationDb(':memory:')
   let session: WorkspaceSessionState = getDefaultWorkspaceSession()
   let sessionWritten: (hostId: ExecutionHostId | null) => void = () => {}
-  const runtime = new OrcaRuntimeService(
+  const runtime = new WhaleRuntimeService(
     partialRuntimeStore({
       getWorkspaceSession: () => session,
       getWorkspaceSessionHostIds: () => ['local'],

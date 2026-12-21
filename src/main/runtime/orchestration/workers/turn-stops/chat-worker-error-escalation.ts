@@ -1,11 +1,11 @@
 import {
-  formatOrcaSessionAddress,
-  isOrcaSessionId
-} from '../../../../../shared/agent-session/identity/orca-session-address'
+  formatWhaleSessionAddress,
+  isWhaleSessionId
+} from '../../../../../shared/agent-session/identity/whale-session-address'
 import type { StructuredAgentSessionRequestFailure } from '../../../../native-chat/agent-session-wire/observations/structured-agent-session-request-failures'
 import { AgentSessionJournalError } from '../../../../native-chat/agent-session-journal/writing/journal-write-guards'
 import { resolveStructuredWorkerIdentityForSession } from '../../terminal-authority/structured-sessions/structured-worker-authority'
-import { canonicalOrcaSessionId } from '../../addressing/session-lineage/canonical-orca-session-id'
+import { canonicalWhaleSessionId } from '../../addressing/session-lineage/canonical-whale-session-id'
 import {
   buildChatWorkerRequestError,
   chatWorkerErrorEscalationId,
@@ -47,9 +47,9 @@ type ChatWorkerDispatch = { dispatch: DispatchContextRow; from: string }
 /** The open Dispatch this session works, as a chat assignee or as a structured worker. */
 export function chatWorkerDispatches(sessionId: string, db: OrchestrationDb): ChatWorkerDispatch[] {
   const found: ChatWorkerDispatch[] = []
-  if (isOrcaSessionId(sessionId)) {
+  if (isWhaleSessionId(sessionId)) {
     // A `/clear` successor keeps its root's address, so the Dispatch names the root.
-    const address = formatOrcaSessionAddress(canonicalOrcaSessionId(sessionId))
+    const address = formatWhaleSessionAddress(canonicalWhaleSessionId(sessionId))
     const dispatch = db.getActiveDispatchForTerminal(address)
     if (dispatch) {
       found.push({ dispatch, from: address })
@@ -170,9 +170,9 @@ export async function escalateChatWorkerError(
       }
       return
     }
-    // A worker an earlier Orca started that can't come back after the restart: nothing runs it, and each
+    // A worker an earlier Whale started that can't come back after the restart: nothing runs it, and each
     // mail would only fail the same restart again, so the Dispatch fails once and its Task can start
-    // again. Unknown liveness is no proof, and a worker of this Orca, or a chat assigned a Task directly
+    // again. Unknown liveness is no proof, and a worker of this Whale, or a chat assigned a Task directly
     // (it has no worker row to say who started it), reports a rest as before.
     const startedEarlier = (dispatchId: string): boolean => {
       const worker = db.getWorkerDispatch(dispatchId)

@@ -16,7 +16,7 @@ describe('v56 worker terminal boot ids', () => {
   // A v56 stamp without the column is a build skew: it must resume at v55, not trust the stamp.
   for (const stamp of [55, 56]) {
     it(`adds process_boot_id to a v${stamp}-stamped database lacking it, keeping its rows unstamped`, () => {
-      const directory = mkdtempSync(join(tmpdir(), 'orca-v56-'))
+      const directory = mkdtempSync(join(tmpdir(), 'whale-v56-'))
       directories.push(directory)
       const path = join(directory, 'orchestration.db')
       new OrchestrationDb(path).close()

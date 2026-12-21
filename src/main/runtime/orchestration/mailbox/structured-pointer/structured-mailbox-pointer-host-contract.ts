@@ -66,7 +66,7 @@ export type StructuredMailboxPointerHost = {
   mailHeld?: StructuredMailOwner['mailHeld']
   /** The chat's agent is running, not still starting. */
   agentReady?: (sessionId: string) => boolean
-  /** No agent runs in this chat and Orca removed its workspace: mail can never start it. */
+  /** No agent runs in this chat and Whale removed its workspace: mail can never start it. */
   chatGone?: (sessionId: string) => boolean
 }
 
@@ -94,7 +94,7 @@ export type StructuredMailReportItem = (
   message: MessageRow
 ) => Promise<BotItemReportFact | null>
 
-/** The owning bot of an Orca-authored item-mail message, read synchronously from persisted payload metadata; null when absent. */
+/** The owning bot of an Whale-authored item-mail message, read synchronously from persisted payload metadata; null when absent. */
 export type StructuredMailItemOwner = (message: MessageRow) => BotItemOwner | null
 
 export type StructuredPointerDeliveryDependencies<TWaiter extends OrchestrationMessageWaiter> = {
@@ -119,11 +119,11 @@ export type StructuredPointerDeliveryDependencies<TWaiter extends OrchestrationM
   replyFollowUp?: StructuredMailFollowUp
   /** The item a finished worker's report names, read at each delivery. */
   reportItem?: StructuredMailReportItem
-  /** The owning bot of Orca-authored item mail, read at each delivery. */
+  /** The owning bot of Whale-authored item mail, read at each delivery. */
   itemOwner?: StructuredMailItemOwner
   /** The chat's bound conversation and whether its answer to this mail lands there; null if unbound. */
   conversationPlace?: (sessionId: string, from: AgentMessageSource) => ChatMailPlace | null
-  /** What Orca calls a sender now, snapshotted onto the message; null when it has no name. */
+  /** What Whale calls a sender now, snapshotted onto the message; null when it has no name. */
   senderSnapshotReader?: () => SenderSnapshotResolver
   senderSnapshot: SenderSnapshotResolver
   /** Backoff schedule for retrying transient start/admission failures; defaults to exponential backoff. */

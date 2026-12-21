@@ -3,7 +3,7 @@ import {
   agentSessionFailureFact,
   type AgentSessionFailureKind
 } from '../../../../../shared/agent-session/failures/agent-session-failure'
-import { testOrcaSessionId } from '../../../../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { testWhaleSessionId } from '../../../../../shared/agent-session/identity/whale-session-address-test-fixture'
 import { BACKGROUND_WAKE_SENDER } from '../../../../../shared/orchestration/mailbox/background-wake-sender'
 import type { StructuredAgentSessionRequestFailure } from '../../../../native-chat/agent-session-wire/observations/structured-agent-session-request-failures'
 import { OrchestrationDb } from '../../db/orchestration-db'
@@ -16,7 +16,7 @@ import {
 } from '../../terminal-authority/structured-sessions/structured-worker-identity'
 import { escalateChatWorkerError } from './chat-worker-error-escalation'
 
-const SESSION = testOrcaSessionId('4d2a8c61-9b3e-4f17-a5c0-7e1f3b9d2a46')
+const SESSION = testWhaleSessionId('4d2a8c61-9b3e-4f17-a5c0-7e1f3b9d2a46')
 const HANDLE = mintStructuredWorkerHandle()
 let db: OrchestrationDb | undefined
 
@@ -26,10 +26,10 @@ afterEach(() => {
   db = undefined
 })
 
-const EARLIER_ORCA = 'runtime-before-restart'
-const THIS_ORCA = 'runtime-under-test'
+const EARLIER_WHALE = 'runtime-before-restart'
+const THIS_WHALE = 'runtime-under-test'
 
-function readyWorker(startedBy = EARLIER_ORCA) {
+function readyWorker(startedBy = EARLIER_WHALE) {
   const database = new OrchestrationDb(':memory:')
   db = database
   const run = database.createRun({
@@ -101,7 +101,7 @@ const deps = (database: OrchestrationDb) => ({
 it('fails a proven-exited worker once on repeated restart failures, so its Task can be retried at once', async () => {
   const { database, taskId, dispatchId } = readyWorker()
   const restart = {
-    runtimeId: THIS_ORCA,
+    runtimeId: THIS_WHALE,
     settledRun: () => 1,
     idleNow: () => true,
     runLiveness: async () => 'exited' as const
@@ -126,7 +126,7 @@ it('fails a proven-exited worker once on repeated restart failures, so its Task 
 it('never settles a worker whose agent may still be running', async () => {
   const { database, dispatchId } = readyWorker()
   const restart = {
-    runtimeId: THIS_ORCA,
+    runtimeId: THIS_WHALE,
     settledRun: () => 1,
     idleNow: () => true,
     runLiveness: async () => 'unverifiable' as const
@@ -138,10 +138,10 @@ it('never settles a worker whose agent may still be running', async () => {
   expect(mailCount(database)).toBe(1)
 })
 
-it('leaves a worker this Orca started to its coordinator, since its restart can be retried', async () => {
-  const { database, dispatchId } = readyWorker(THIS_ORCA)
+it('leaves a worker this Whale started to its coordinator, since its restart can be retried', async () => {
+  const { database, dispatchId } = readyWorker(THIS_WHALE)
   const restart = {
-    runtimeId: THIS_ORCA,
+    runtimeId: THIS_WHALE,
     settledRun: () => 1,
     idleNow: () => true,
     runLiveness: async () => 'exited' as const
@@ -155,7 +155,7 @@ it('leaves a worker this Orca started to its coordinator, since its restart can 
 it('never settles on a refusal that came while the lease was unreconciled', async () => {
   const { database, dispatchId } = readyWorker()
   const restart = {
-    runtimeId: THIS_ORCA,
+    runtimeId: THIS_WHALE,
     settledRun: () => null,
     idleNow: () => true,
     runLiveness: async () => 'exited' as const
@@ -169,7 +169,7 @@ it('never settles on a refusal that came while the lease was unreconciled', asyn
 it('keeps the Dispatch of a worker whose agent started again while its exit was read', async () => {
   const { database, dispatchId } = readyWorker()
   const restart = {
-    runtimeId: THIS_ORCA,
+    runtimeId: THIS_WHALE,
     settledRun: () => 1,
     idleNow: () => false,
     runLiveness: async () => 'exited' as const
@@ -184,7 +184,7 @@ it('keeps the Dispatch when a newer run began while the failed one was proven ex
   const { database, dispatchId } = readyWorker()
   let run = 1
   const restart = {
-    runtimeId: THIS_ORCA,
+    runtimeId: THIS_WHALE,
     settledRun: () => run,
     idleNow: () => true,
     runLiveness: async () => {
@@ -199,7 +199,7 @@ it('keeps the Dispatch when a newer run began while the failed one was proven ex
 })
 
 it('alerts once on repeated start failures of the same kind while no new mail reached the worker', async () => {
-  const { database, runId, dispatchId } = readyWorker(THIS_ORCA)
+  const { database, runId, dispatchId } = readyWorker(THIS_WHALE)
 
   for (const id of ['req-1', 'req-2', 'req-3']) {
     await escalateChatWorkerError(failedRequest(id, 'providerStartFailed'), deps(database))
@@ -215,7 +215,7 @@ it('alerts once on repeated start failures of the same kind while no new mail re
 })
 
 it('re-arms one start-failure alert after new mail to the worker, and ignores background wakes', async () => {
-  const { database, runId, dispatchId } = readyWorker(THIS_ORCA)
+  const { database, runId, dispatchId } = readyWorker(THIS_WHALE)
 
   await escalateChatWorkerError(failedRequest('req-1', 'startFailed'), deps(database))
   await escalateChatWorkerError(failedRequest('req-2', 'startFailed'), deps(database))
@@ -246,7 +246,7 @@ it('re-arms one start-failure alert after new mail to the worker, and ignores ba
 })
 
 it('still alerts when a different failure kind follows a repeated start failure', async () => {
-  const { database, runId } = readyWorker(THIS_ORCA)
+  const { database, runId } = readyWorker(THIS_WHALE)
 
   await escalateChatWorkerError(failedRequest('req-1', 'restartFailed'), deps(database))
   await escalateChatWorkerError(failedRequest('req-2', 'restartFailed'), deps(database))

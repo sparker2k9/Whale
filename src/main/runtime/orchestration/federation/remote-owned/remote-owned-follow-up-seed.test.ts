@@ -1,7 +1,7 @@
 import { afterEach, expect, it } from 'vitest'
-import { testOrcaSessionId } from '../../../../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { testWhaleSessionId } from '../../../../../shared/agent-session/identity/whale-session-address-test-fixture'
 import { OrchestrationDb } from '../../db/orchestration-db'
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../whale-runtime'
 import { eraseRpcMethods, isStreamingMethod, type RpcContext } from '../../../rpc/core'
 import { ORCHESTRATION_METHODS } from '../../../rpc/methods/orchestration/orchestration'
 import type { OrchestrationWorkerServer } from '../environment-transport'
@@ -21,7 +21,7 @@ const SERVER: OrchestrationWorkerServer = {
   homePeerFingerprint: 'fp_home',
   pairingRevision: 1
 }
-const CHAT = testOrcaSessionId('starting-chat')
+const CHAT = testWhaleSessionId('starting-chat')
 const db = new OrchestrationDb(':memory:')
 afterEach(() => db.close())
 
@@ -37,7 +37,7 @@ it("fills in a follow-up the queue recorded first from the send's answer", async
     taskId: 'task_0123456789ab',
     requestKey: 'k',
     create: { spec: 'w' },
-    creator: { kind: 'session', orcaSessionId: CHAT }
+    creator: { kind: 'session', whaleSessionId: CHAT }
   })
   recordRemoteStart(db, {
     conversationId: link.conversation_id,
@@ -60,7 +60,7 @@ it("fills in a follow-up the queue recorded first from the send's answer", async
       taskId: 'task_followup0001',
       effects: [{ kind: 'worktree', action: 'reused', id: 'repo::/first' }]
     })
-  } as unknown as OrcaRuntimeService
+  } as unknown as WhaleRuntimeService
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: a local CLI caller.
   const ctx = { runtime } as unknown as RpcContext
   const method = eraseRpcMethods(ORCHESTRATION_METHODS).find(
@@ -84,7 +84,7 @@ it("fills in a follow-up the queue recorded first from the send's answer", async
     ctx
   )
   expect(getRemoteDispatch(db, 'ctx_followup00001')).toMatchObject({
-    creator_orca_session_id: CHAT,
+    creator_whale_session_id: CHAT,
     worktree_id: 'repo::/first'
   })
 })

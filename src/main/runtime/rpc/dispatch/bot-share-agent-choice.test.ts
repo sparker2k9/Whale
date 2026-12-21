@@ -1,7 +1,7 @@
 // A teammate starts a shared agent's chat on the agents its owner's + menu offers, and learns no more
 // of the owner's computer than that list.
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 import type { BotShareCallerScope } from '../callers/rpc-caller-scope'
 import { RpcDispatcher } from '../dispatcher'
 import { BOT_METHODS } from '../methods/bots'
@@ -23,7 +23,7 @@ const SCOPE: BotShareCallerScope = {
 let dispatcher: RpcDispatcher
 
 beforeEach(() => {
-  const runtime = new OrcaRuntimeService()
+  const runtime = new WhaleRuntimeService()
   vi.spyOn(runtime.bots, 'list').mockReturnValue([
     makeTestBot({ id: 'bot-shared', agent: 'claude' })
   ])

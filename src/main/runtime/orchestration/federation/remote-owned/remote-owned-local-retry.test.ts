@@ -4,7 +4,7 @@ import {
   ORCHESTRATION_REMOTE_OWNED_WORKERS_RUNTIME_CAPABILITY
 } from '../../../../../shared/orchestration/orchestration-runtime-capabilities'
 import { WorkerStartParams } from '../../../../../shared/rpc-contract/orchestration/orchestration-worker-start-params'
-import { peerCoordinatorCaller } from '../../addressing/orchestration-caller-identity'
+import { peerCoordinatWhaleller } from '../../addressing/orchestration-caller-identity'
 import { startWorker } from '../../../rpc/methods/orchestration/worker/worker-start-method'
 import {
   createWorkerReleaseFixture,
@@ -50,7 +50,7 @@ type PairedServer = {
   /** Imports the server's queue in order, as the relay does, stopping before the first item
    *  `holdBack` names, as a page that ends there would. */
   deliver: (conversationId: string, holdBack?: (item: QueuedState) => boolean) => void
-  /** Runs once the server has answered the next start, before that answer reaches this Orca. */
+  /** Runs once the server has answered the next start, before that answer reaches this Whale. */
   beforeAnswer: (hook: (conversationId: string) => void) => void
   /** Answers the next start with this instead of starting anything on the server. */
   forgeNextAnswer: (answer: (sent: { adoptTaskId: string }) => unknown) => void
@@ -89,7 +89,7 @@ async function withPairedServer(test: (paired: PairedServer) => Promise<void>): 
           forged = undefined
           return answer
         }
-        const caller = peerCoordinatorCaller(
+        const caller = peerCoordinatWhaleller(
           server.db.admitPeerRun({
             peerFingerprint: 'fp_home',
             peerRun: meta!.orchestrationPeerRun!

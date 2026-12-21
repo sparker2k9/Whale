@@ -1,4 +1,4 @@
-import { ORCA_SESSION_ADDRESS_PREFIX } from '../../../../../shared/agent-session/identity/orca-session-address-prefix'
+import { WHALE_SESSION_ADDRESS_PREFIX } from '../../../../../shared/agent-session/identity/whale-session-address-prefix'
 import { z } from 'zod'
 import type { OrchestrationMethodAccessDeclaration } from '../../../rpc/methods/orchestration/access/orchestration-method-access'
 import { lazyZodSchema } from '../../../../../shared/schema/lazy-zod-schema'
@@ -63,7 +63,7 @@ export function failedStartOutcome(
   }
 }
 
-/** This Orca's caller, Run, server and local question fields mean nothing there: the server names the caller itself. */
+/** This Whale's caller, Run, server and local question fields mean nothing there: the server names the caller itself. */
 export function paramsForServer(
   access: OrchestrationMethodAccessDeclaration,
   values: Record<string, unknown>
@@ -105,7 +105,7 @@ const BEFORE_AUTHENTICATED: ReadonlySet<RemoteRuntimePairingStage> = new Set([
   'access-grant'
 ])
 
-/** Only the handshake leaves before the server authenticates this Orca, so a call that failed sooner never reached it. */
+/** Only the handshake leaves before the server authenticates this Whale, so a call that failed sooner never reached it. */
 export function failedBeforeSending(error: unknown): boolean {
   return (
     error instanceof UnsentRequestError ||
@@ -123,11 +123,11 @@ export function errorData(error: unknown): Record<string, unknown> | undefined {
     : undefined
 }
 
-/** What the server's answer says that this Orca says otherwise. */
+/** What the server's answer says that this Whale says otherwise. */
 export type ServerTerms = {
   server: string
   forward?: RemoteForwardKey
-  /** The link the call went under: the server's Run for it is this Orca's Run here. */
+  /** The link the call went under: the server's Run for it is this Whale's Run here. */
   link?: { peer_run_id: string | null; run_id: string }
 }
 
@@ -174,7 +174,7 @@ export function inServerTerms<T>(value: T, { server, forward, link }: ServerTerm
 }
 
 export function isSessionAddress(value: unknown): boolean {
-  return typeof value === 'string' && value.startsWith(ORCA_SESSION_ADDRESS_PREFIX)
+  return typeof value === 'string' && value.startsWith(WHALE_SESSION_ADDRESS_PREFIX)
 }
 
 export function stringField(values: Record<string, unknown>, field: string): string | undefined {

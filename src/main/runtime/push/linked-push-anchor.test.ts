@@ -17,7 +17,7 @@ let dir: string
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] })
   vi.setSystemTime(NOW)
-  dir = mkdtempSync(join(tmpdir(), 'orca-linked-push-anchor-'))
+  dir = mkdtempSync(join(tmpdir(), 'whale-linked-push-anchor-'))
 })
 
 afterEach(() => {

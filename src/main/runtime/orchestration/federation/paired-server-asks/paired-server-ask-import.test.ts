@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { OrcaRuntimeService } from '../../../orca-runtime'
+import { WhaleRuntimeService } from '../../../whale-runtime'
 import { OrchestrationDb } from '../../db/orchestration-db'
 import { importPairedServerItem } from './paired-server-ask-import'
 import { flushPairedServerReturns } from './paired-server-ask-returns'
@@ -22,9 +22,9 @@ describe('importPairedServerItem', () => {
   })
 
   it('drops pulled items with non-peerconv conversation IDs so worker dispatches are never exposed', async () => {
-    dir = mkdtempSync(join(tmpdir(), 'orca-paired-server-ask-import-'))
+    dir = mkdtempSync(join(tmpdir(), 'whale-paired-server-ask-import-'))
     db = new OrchestrationDb(join(dir, 'computer.db'))
-    const runtime = new OrcaRuntimeService(null)
+    const runtime = new WhaleRuntimeService(null)
     vi.spyOn(runtime, 'readMachineName').mockReturnValue("Alice's Mac")
     vi.spyOn(runtime.bots, 'list').mockReturnValue([])
     const callServer = vi.spyOn(runtime, 'callOrchestrationWorkerServer').mockResolvedValue({
@@ -63,7 +63,7 @@ describe('importPairedServerItem', () => {
         senderLabel: 'Ranger',
         subject: 'Probe',
         type: 'question',
-        rootSession: 'orca_session_id:ranger'
+        rootSession: 'whale_session_id:ranger'
       })
     })
     await flushPairedServerReturns(runtime, asks)

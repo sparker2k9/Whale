@@ -6,7 +6,7 @@ import '../../db/messages/mailbox-routing-page'
 import '../../db/dispatch-row-writer'
 import type { AgentJournalMessageItem } from '../../../../../shared/agent-session/journal/agent-session-journal-types'
 import { orchestrationMailNotice } from '../../../../../shared/agent-session/journal/agent-session-message-source'
-import { testOrcaSessionId } from '../../../../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { testWhaleSessionId } from '../../../../../shared/agent-session/identity/whale-session-address-test-fixture'
 import { BOT_ITEM_MAIL_SENDER } from '../../../../../shared/bots/bot-item-mail-sender'
 import {
   botItemMailOwner,
@@ -17,8 +17,8 @@ import { setAgentSessionAttachmentStore } from '../../../../native-chat/agent-se
 import type { StructuredMailboxPointerHost } from './structured-mailbox-pointer-host-contract'
 import { OrchestrationStructuredMailboxPointerDelivery } from './structured-mailbox-pointer-delivery'
 
-const SESSION = testOrcaSessionId('00000000-0000-4000-8000-000000000010')
-const MAILBOX = `orca_session_id:${SESSION}`
+const SESSION = testWhaleSessionId('00000000-0000-4000-8000-000000000010')
+const MAILBOX = `whale_session_id:${SESSION}`
 
 async function drain(): Promise<void> {
   await vi.advanceTimersByTimeAsync(0)
@@ -28,7 +28,7 @@ async function drain(): Promise<void> {
   }
 }
 
-describe('structured mail: non-image ORCA:ITEMS folding', () => {
+describe('structured mail: non-image WHALE:ITEMS folding', () => {
   let db: OrchestrationDb
   let cards: AgentJournalMessageItem[]
 
@@ -59,7 +59,7 @@ describe('structured mail: non-image ORCA:ITEMS folding', () => {
         handle === MAILBOX ? { sessionId: SESSION, dispatchId: null } : null,
       mailboxEnded: () => false,
       unresolvedCustody: () => 'elsewhere',
-      getCliCommand: () => 'orca',
+      getCliCommand: () => 'whale',
       senderSnapshot: () => ({ name: 'peer', agent: null }),
       itemOwner: (message) => parseBotItemMailOwner(message.payload),
       host
@@ -72,7 +72,7 @@ describe('structured mail: non-image ORCA:ITEMS folding', () => {
       to: MAILBOX,
       subject,
       ...(payload ? { payload: JSON.stringify(payload) } : {}),
-      orcaAuthored: 'item-mail'
+      whaleAuthored: 'item-mail'
     }).id
 
   const cardIds = () =>
@@ -90,7 +90,7 @@ describe('structured mail: non-image ORCA:ITEMS folding', () => {
     vi.useRealTimers()
   })
 
-  it('folds non-image ORCA:ITEMS mail queued while busy into one card with itemOwner intact', async () => {
+  it('folds non-image WHALE:ITEMS mail queued while busy into one card with itemOwner intact', async () => {
     const delivery = makeDelivery()
     const owner = { botId: 'bot-1', name: 'Ops Bot' }
     const ids = [
@@ -109,8 +109,8 @@ describe('structured mail: non-image ORCA:ITEMS folding', () => {
     })
   })
 
-  it('keeps image-bearing ORCA:ITEMS mail solo with attachments while folding non-image item mail', async () => {
-    const rootDir = '/tmp/orca-test-item-mail-attachments'
+  it('keeps image-bearing WHALE:ITEMS mail solo with attachments while folding non-image item mail', async () => {
+    const rootDir = '/tmp/whale-test-item-mail-attachments'
     const imagePath = join(rootDir, '11111111-1111-4111-8111-111111111111', 'shot.png')
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: botItemMailImageBlocks only reads rootDir.
     setAgentSessionAttachmentStore({ rootDir } as never)
@@ -125,7 +125,7 @@ describe('structured mail: non-image ORCA:ITEMS folding', () => {
     expect(cards[1]!.blocks).toContainEqual({ type: 'image-ref', path: imagePath })
   })
 
-  it('does not fold ORCA:ITEMS mail across different or missing itemOwner values', async () => {
+  it('does not fold WHALE:ITEMS mail across different or missing itemOwner values', async () => {
     const delivery = makeDelivery()
     const botA = { botId: 'bot-a', name: 'Bot A' }
     const botB = { botId: 'bot-b', name: 'Bot B' }

@@ -1,14 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { OrchestrationDb } from '../../db/orchestration-db'
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../whale-runtime'
 import {
   recordPeerQuestionOut,
   settlePeerQuestionsOut,
   tellUnpairedPeerQuestions
 } from './peer-questions-out'
 
-// #49521: an older Orca's reply, and each question at unpair, read one index seek, never every
-// question this Orca ever asked.
+// #49521: an older Whale's reply, and each question at unpair, read one index seek, never every
+// question this Whale ever asked.
 describe('paired-question lookups by thread', () => {
   let db: OrchestrationDb
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: these paths read only the stubbed members.
@@ -17,7 +17,7 @@ describe('paired-question lookups by thread', () => {
     getTerminalHandleForPaneKey: () => null,
     notifyMessageArrived: () => {},
     notifyPeerMailReturned: () => {}
-  } as unknown as OrcaRuntimeService
+  } as unknown as WhaleRuntimeService
 
   beforeEach(() => {
     db = new OrchestrationDb(':memory:')

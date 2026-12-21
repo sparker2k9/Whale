@@ -8,7 +8,7 @@ import { windowsFsPath } from '../../wsl/filesystem/wsl-unc-drive-fs-path'
 import { readFile, stat } from 'node:fs/promises'
 import type { WorkspaceHookOwner } from '../../../shared/workspace-setup/hooks/workspace-hook-owner'
 import type { Repo } from '../../../shared/repository/repo-types'
-import type { OrcaHooks } from '../../../shared/workspace-setup/orca-yaml-hook-types'
+import type { WhaleHooks } from '../../../shared/workspace-setup/whale-yaml-hook-types'
 import { readHooksFileAsync } from '../../workspace-hooks/hooks'
 import { inspectWorkspaceHooks } from '../../workspace-hooks/workspace-hook-inspection'
 import {
@@ -19,13 +19,13 @@ import { resolveHookCommandSourcePolicy } from '../../../shared/workspace-setup/
 import {
   getSetupConfig,
   getSetupTrustContent
-} from '../../../shared/workspace-setup/hooks/orca-hook-setup-config'
+} from '../../../shared/workspace-setup/hooks/whale-hook-setup-config'
 import { isENOENT } from '../../filesystem/local-file-io/filesystem-path-containment'
 import { isFolderRepo } from '../../../shared/repository/repo-kind'
 import { inspectSetupScriptImportCandidates } from '../../../shared/workspace-setup/setup-script-imports'
 import { joinWorktreeRelativePath } from '../files/paths/runtime-relative-paths'
 import { blockedWslDistroForPath } from '../../wsl/filesystem/wsl-unc-access-gate'
-import { hashOrcaHookTrustContent } from '../../workspace-hooks/created-worktree-setup-trust'
+import { hashWhaleHookTrustContent } from '../../workspace-hooks/created-worktree-setup-trust'
 import type { SetupHooksCreateSource } from '../../../shared/worktree/setup-hooks-create-source'
 
 type RuntimeRepositoryHooksCommandsDeps<TRepo extends WorkspaceHookOwner> = {
@@ -34,7 +34,7 @@ type RuntimeRepositoryHooksCommandsDeps<TRepo extends WorkspaceHookOwner> = {
   readCreateSourceHooks: (
     repo: TRepo,
     source: SetupHooksCreateSource
-  ) => Promise<{ hooks: OrcaHooks | null } | undefined>
+  ) => Promise<{ hooks: WhaleHooks | null } | undefined>
 }
 
 export class RuntimeRepositoryHooksCommands<TRepo extends WorkspaceHookOwner = Repo> {
@@ -71,7 +71,7 @@ export class RuntimeRepositoryHooksCommands<TRepo extends WorkspaceHookOwner = R
     options: { createSource?: SetupHooksCreateSource },
     readCreateSourceHooks?: (
       source: SetupHooksCreateSource
-    ) => Promise<{ hooks: OrcaHooks | null } | undefined>
+    ) => Promise<{ hooks: WhaleHooks | null } | undefined>
   ) {
     const connectionId = getRepoDialableSshTargetId(repo)
     // Why: an `ssh:` repo is not served here, nor a folder another host owns; neither reports hooks.
@@ -85,7 +85,7 @@ export class RuntimeRepositoryHooksCommands<TRepo extends WorkspaceHookOwner = R
     }
     const { exists: hasFile, hooks: rawYamlHooks } = await readHooksFileAsync(repo.path)
     const hooks = getEffectiveHooksFromConfig(repo, rawYamlHooks)
-    // A create's setup prompt shows the orca.yaml of the ref it checks out; unreadable falls back to the checkout.
+    // A create's setup prompt shows the whale.yaml of the ref it checks out; unreadable falls back to the checkout.
     const created =
       readCreateSourceHooks && options.createSource
         ? await readCreateSourceHooks(options.createSource)
@@ -96,15 +96,15 @@ export class RuntimeRepositoryHooksCommands<TRepo extends WorkspaceHookOwner = R
       hasHooksFile: hasFile,
       hooks,
       setupRunPolicy: getEffectiveSetupRunPolicy(repo),
-      source: hasFile ? ('orca.yaml' as const) : hooks ? ('legacy' as const) : null,
+      source: hasFile ? ('whale.yaml' as const) : hooks ? ('legacy' as const) : null,
       // Why: `hooks` drops defaultTabs, so clients gate the setup choice on this instead.
       setupConfig,
-      // Local-only setup runs the user's own script, which needs no orca.yaml trust.
+      // Local-only setup runs the user's own script, which needs no whale.yaml trust.
       setupTrust:
         setupConfig && setupConfig.source !== 'local'
           ? hookTrust(getSetupTrustContent(sharedHooks))
           : undefined,
-      // As desktop's archive prompt: only a shared orca.yaml script needs trust. null tells clients none is needed; older hosts omit it.
+      // As desktop's archive prompt: only a shared whale.yaml script needs trust. null tells clients none is needed; older hosts omit it.
       archiveTrust: archiveTrust(repo, sharedHooks)
     }
   }
@@ -176,12 +176,12 @@ export class RuntimeRepositoryHooksCommands<TRepo extends WorkspaceHookOwner = R
 }
 
 function hookTrust(scriptContent: string): { contentHash: string; scriptContent: string } {
-  return { contentHash: hashOrcaHookTrustContent(scriptContent), scriptContent }
+  return { contentHash: hashWhaleHookTrustContent(scriptContent), scriptContent }
 }
 
 function archiveTrust(
   repo: WorkspaceHookOwner,
-  sharedHooks: OrcaHooks | null
+  sharedHooks: WhaleHooks | null
 ): { contentHash: string; scriptContent: string; sharedFolder?: string } | null {
   const localArchive = repo.hookSettings?.scripts.archive?.trim()
   const policy = resolveHookCommandSourcePolicy(repo.hookSettings?.commandSourcePolicy, {

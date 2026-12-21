@@ -1,7 +1,7 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { agentSessionFailureFact } from '../../../../../shared/agent-session/failures/agent-session-failure'
 import { agentSessionFailureWords } from '../../../../../shared/agent-session/failures/agent-session-failure-words'
-import { testOrcaSessionId } from '../../../../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { testWhaleSessionId } from '../../../../../shared/agent-session/identity/whale-session-address-test-fixture'
 import {
   WORKER_DOCK_UNVERIFIED_READY_MS,
   workerDockNeedsAttention
@@ -47,7 +47,7 @@ import {
 } from '../../terminal-authority/structured-sessions/structured-worker-identity'
 import { createSessionWorkerLivenessReader } from '../lifecycle/session-worker-liveness'
 
-const SESSION = testOrcaSessionId('3a4b5c6d-1e2f-4a3b-8c4d-5e6f7a8b9c0d')
+const SESSION = testWhaleSessionId('3a4b5c6d-1e2f-4a3b-8c4d-5e6f7a8b9c0d')
 const COORDINATOR_SESSION = '22222222-2222-4222-8222-222222222222'
 const HANDLE = mintStructuredWorkerHandle()
 
@@ -104,7 +104,7 @@ async function startWorker(options?: { asleep?: boolean }) {
   })
   database.markWorkerDispatchReady(dispatch.id)
   database.db
-    .prepare('UPDATE dispatch_contexts SET creator_orca_session_id = ? WHERE id = ?')
+    .prepare('UPDATE dispatch_contexts SET creator_whale_session_id = ? WHERE id = ?')
     .run(COORDINATOR_SESSION, dispatch.id)
 
   const current = await createQueuedMessageTestRig({
@@ -175,7 +175,7 @@ async function startWorker(options?: { asleep?: boolean }) {
   }
 
   const readDock = () => {
-    const party = `orca_session_id:${COORDINATOR_SESSION}`
+    const party = `whale_session_id:${COORDINATOR_SESSION}`
     refreshWorkerDockActivity(database, party, {
       readAgentStatusOfPanes: () => [],
       readObservedAgentStatusPaneIdentityFn: () => ({ kind: 'unobserved' }),
@@ -233,7 +233,7 @@ async function startWorker(options?: { asleep?: boolean }) {
               dispatchId: handle.startsWith('dispatch:') ? dispatch.id : null
             }
           : null,
-      getCliCommand: () => 'orca',
+      getCliCommand: () => 'whale',
       senderSnapshot: () => ({ name: 'Coordinator', agent: null }),
       host: createStructuredMailboxPointerHost()
     })
@@ -301,7 +301,7 @@ it('shows a clean idle worker evicted on quit as Idle across dock, fleet, and ac
   await worker.current.host.flushAllStreamedEvents({ trigger: 'quit' })
 
   expect(worker.record().lease.deathEvidence?.evictedIdle).toBe(true)
-  // Simulate an Orca restart where the in-memory structured worker registry starts empty.
+  // Simulate an Whale restart where the in-memory structured worker registry starts empty.
   structuredWorkerIdentities.forget(HANDLE)
 
   const dock = worker.readDock()
@@ -516,12 +516,12 @@ it('keeps personal, user-stopped, closed, mid-turn, crashed, failed, asleep, and
     expect(worker.current.starts.mock.calls.length).toBe(startsBefore)
   }
 
-  // Idle-evicted personal chats (orca_session_id: mailboxes) stay stopped at launch.
+  // Idle-evicted personal chats (whale_session_id: mailboxes) stay stopped at launch.
   const personal = await startWorker()
   await personal.finishTurn('success')
   await personal.current.host.flushAllStreamedEvents({ trigger: 'quit' })
   expect(personal.record().lease.deathEvidence?.evictedIdle).toBe(true)
-  await assertRefusedAtLaunch(personal, `orca_session_id:${SESSION}`)
+  await assertRefusedAtLaunch(personal, `whale_session_id:${SESSION}`)
 
   // Stopped on purpose with waiting mail stays stopped (worker and coordinator).
   const userStopped = await startWorker()

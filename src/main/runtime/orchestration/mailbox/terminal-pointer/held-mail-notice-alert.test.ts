@@ -32,7 +32,7 @@ const HELD_SUBJECT = "Worker's mailbox notice may not have been submitted"
 /** A terminal Codex worker whose composer keeps every notice: its Enters never take. */
 async function heldNoticeWorker(options: { closeDispatchDuringScreenRead: boolean }) {
   vi.useFakeTimers()
-  const db = createDatabase('orca-held-notice-alert-')
+  const db = createDatabase('whale-held-notice-alert-')
   const { runtime, write } = await createRuntime(db)
   const run = db.createRun({
     objective: 'work',
@@ -61,7 +61,7 @@ async function heldNoticeWorker(options: { closeDispatchDuringScreenRead: boolea
   const readTerminal = runtime.readTerminal.bind(runtime)
   vi.spyOn(runtime, 'readTerminal').mockImplementation(async (...args) => {
     if (options.closeDispatchDuringScreenRead) {
-      // The worker reported done while Orca read its screen for the alert.
+      // The worker reported done while Whale read its screen for the alert.
       db.db
         .prepare("UPDATE dispatch_contexts SET status = 'completed' WHERE id = ?")
         .run(dispatch.id)

@@ -1,6 +1,6 @@
 // When a person removes a server pairing, or deletes an agent, what waits for them goes too, and
 // each asker is told it was declined while that can still reach the server.
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../whale-runtime'
 import {
   forgetServerRoute,
   listPairedServerAsks
@@ -14,7 +14,7 @@ import { notifyPairedServerCardsChanged } from './paired-server-card-notices'
 
 /** A deleted agent's waiting and admitted asks are declined. A failure is
  *  logged, never thrown: the deletion goes ahead. */
-export function forgetPairedServerAsksOf(runtime: OrcaRuntimeService, botId: string): void {
+export function forgetPairedServerAsksOf(runtime: WhaleRuntimeService, botId: string): void {
   try {
     forgetAsksOf(runtime, botId)
   } catch (error) {
@@ -22,7 +22,7 @@ export function forgetPairedServerAsksOf(runtime: OrcaRuntimeService, botId: str
   }
 }
 
-function forgetAsksOf(runtime: OrcaRuntimeService, botId: string): void {
+function forgetAsksOf(runtime: WhaleRuntimeService, botId: string): void {
   const db = runtime.getOrchestrationDb()
   for (const state of ['card', 'admit'] as const) {
     for (const row of listPairedServerAsks(db, { state }).filter((ask) => ask.bot_id === botId)) {
@@ -35,7 +35,7 @@ function forgetAsksOf(runtime: OrcaRuntimeService, botId: string): void {
 
 /** Asks an agent here took and hasn't answered: each asker hears the pairing is gone, by the
  *  conversation it asked on; an unread one is taken, so it isn't worked on for nobody. */
-function tellUnansweredAskers(runtime: OrcaRuntimeService, environmentId: string): void {
+function tellUnansweredAskers(runtime: WhaleRuntimeService, environmentId: string): void {
   const db = runtime.getOrchestrationDb()
   const unanswered = db.db
     .prepare(
@@ -57,7 +57,7 @@ function tellUnansweredAskers(runtime: OrcaRuntimeService, environmentId: string
 }
 
 /** Held asks get an unpair notice and askers of admitted asks are told. */
-function settleHeldAsks(runtime: OrcaRuntimeService, environmentId: string): void {
+function settleHeldAsks(runtime: WhaleRuntimeService, environmentId: string): void {
   const db = runtime.getOrchestrationDb()
   for (const state of ['card', 'admit'] as const) {
     for (const row of listPairedServerAsks(db, { state, environmentId })) {
@@ -70,7 +70,7 @@ function settleHeldAsks(runtime: OrcaRuntimeService, environmentId: string): voi
 /** Every way a paired server goes away ends here, once the pairing store no longer holds it: what
  *  waits on it is settled and its switch goes, so a switch write still on its way finds it unpaired. */
 export function settleRemovedPairedServerAsks(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   environmentId: string
 ): void {
   settleHeldAsks(runtime, environmentId)
@@ -81,7 +81,7 @@ export function settleRemovedPairedServerAsks(
  *  owed goes back and the server hears this computer left. A server that can't be reached now tells
  *  its askers when this computer pairs again or is removed there. */
 export async function settlePairedServerAsksOnRemoval(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   environmentId: string
 ): Promise<void> {
   const db = runtime.getOrchestrationDb()
@@ -98,7 +98,7 @@ export async function settlePairedServerAsksOnRemoval(
 }
 
 /** The removed pairing's rows go, never to another pairing. */
-function retirePairedServerRoute(runtime: OrcaRuntimeService, environmentId: string): void {
+function retirePairedServerRoute(runtime: WhaleRuntimeService, environmentId: string): void {
   const db = runtime.getOrchestrationDb()
   forgetServerRoute(db, environmentId)
   notifyPairedServerCardsChanged(runtime)

@@ -6,17 +6,17 @@ import { listFolderWorkspaces } from '../../ipc/worktrees/listing/folder-workspa
 import { rollbackUnclaimedRegistration } from '../../workspaces/catalog/imported-folder-project-link'
 import { Store } from '../../persistence/loading-store/store'
 import { closeTestStores, createSqliteTestStore } from '../../persistence/persistence-test-harness'
-import { OrcaRuntimeService } from '../orca-runtime'
+import { WhaleRuntimeService } from '../whale-runtime'
 import { listRuntimeFolderWorkspaces } from '../workspaces/catalog/runtime-worktree-filesystem'
 import { addLocalRepoFromPath } from '../../ipc/repos/local-repo-registration'
 import { isFolderRepoGitUpgradeCandidate } from '../../ipc/worktrees/listing/lazy-folder-repo-git-upgrade'
 
 it('retains folder ownership through linking and reload', async () => {
-  const path = await mkdtemp(join(tmpdir(), 'orca-folder-link-'))
+  const path = await mkdtemp(join(tmpdir(), 'whale-folder-link-'))
   try {
     const dataFile = join(path, 'profile', 'data.json')
     const store = createSqliteTestStore(Store, { dataFile })
-    const runtime = new OrcaRuntimeService(store)
+    const runtime = new WhaleRuntimeService(store)
     const added = await addLocalRepoFromPath(store, path, 'folder')
     if ('error' in added) {
       throw new Error(added.error)
@@ -53,11 +53,11 @@ it('retains folder ownership through linking and reload', async () => {
 })
 
 it('keeps a source folder bound after a Git conversion and refuses to reassign it', async () => {
-  const path = await mkdtemp(join(tmpdir(), 'orca-folder-source-'))
+  const path = await mkdtemp(join(tmpdir(), 'whale-folder-source-'))
   try {
     const dataFile = join(path, 'profile', 'data.json')
     const store = createSqliteTestStore(Store, { dataFile })
-    const runtime = new OrcaRuntimeService(store)
+    const runtime = new WhaleRuntimeService(store)
     const added = await addLocalRepoFromPath(store, path, 'folder')
     if ('error' in added) {
       throw new Error(added.error)

@@ -46,7 +46,7 @@ it.skipIf(process.platform === 'win32').each([
   'checks the foreground before mailing a manually started agent: %s',
   async (_case, title, reportStatus, foregroundProcess, remoteLegacy) => {
     vi.useFakeTimers()
-    const db = createDatabase('orca-agy-manual-ready-')
+    const db = createDatabase('whale-agy-manual-ready-')
     const { runtime } = await createRuntime(db, {
       launchAgent: null,
       ...(remoteLegacy ? { connectionId: 'ssh-test' } : {}),

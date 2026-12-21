@@ -1,5 +1,5 @@
 import type { RuntimeTerminalCreate } from '../../../../shared/terminal/runtime/runtime-terminal-create-contract'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 import type { OrchestrationDb } from '../db/orchestration-db'
 import {
   applyWaitForSetupOutcome,
@@ -31,7 +31,7 @@ function recordStage(args: FederationSetupStageArgs, stage: string): void {
 }
 
 export function beginFederatedReadinessStage(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   args: FederationSetupStageArgs,
   created: boolean
 ): boolean {
@@ -70,7 +70,7 @@ export function persistFederatedSetupWaitOutcome(
 }
 
 export function monitorFederatedSetup(
-  args: FederationSetupStageArgs & { runtime: OrcaRuntimeService }
+  args: FederationSetupStageArgs & { runtime: WhaleRuntimeService }
 ): void {
   const setupTerminal = args.effects.find(
     (effect) => effect.kind === 'terminal' && effect.role === 'setup' && effect.id

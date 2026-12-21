@@ -20,7 +20,7 @@ afterEach(() => {
 
 it('holds mail while Agent Sleep stops the agent, and delivers it once the stop fails', async () => {
   vi.useFakeTimers()
-  const db = createDatabase('orca-sleep-stop-hold-')
+  const db = createDatabase('whale-sleep-stop-hold-')
   const { runtime } = await createRuntime(db)
   const write = vi.fn((_ptyId: string, _data: string) => true)
   runtime.setPtyController({

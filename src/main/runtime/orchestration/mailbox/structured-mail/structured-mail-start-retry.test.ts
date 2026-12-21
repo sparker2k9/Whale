@@ -1,8 +1,8 @@
 import { afterEach, expect, it, vi } from 'vitest'
-import { testOrcaSessionId } from '../../../../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { testWhaleSessionId } from '../../../../../shared/agent-session/identity/whale-session-address-test-fixture'
 import { StructuredMailStartRetry } from './structured-mail-start-retry'
 
-const SESSION = testOrcaSessionId('7b0c4c55-1f7e-4c55-9d43-1b1a8c3c0a21')
+const SESSION = testWhaleSessionId('7b0c4c55-1f7e-4c55-9d43-1b1a8c3c0a21')
 const row = { mailbox_handle: 'm', message_id: 'x', session_id: SESSION, minted_at_ms: 0 }
 
 afterEach(() => {

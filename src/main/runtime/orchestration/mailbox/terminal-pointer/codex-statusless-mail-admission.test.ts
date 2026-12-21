@@ -42,7 +42,7 @@ it.each([
   'admits a statusless Codex ready screen only for Codex (%s pane, launched as %s)',
   async (agent, launchAgent) => {
     vi.useFakeTimers()
-    const db = createDatabase('orca-codex-mail-admission-')
+    const db = createDatabase('whale-codex-mail-admission-')
     const { runtime, write } = await createRuntime(db, {
       launchAgent,
       foregroundProcess: agent,
@@ -92,7 +92,7 @@ it.each(Object.entries(CODEX_HELD_SCREENS))(
   'holds statusless Codex mail behind a %s screen until ready',
   async (hold, screen) => {
     vi.useFakeTimers()
-    const db = createDatabase('orca-codex-mail-hold-')
+    const db = createDatabase('whale-codex-mail-hold-')
     const { runtime, write } = await createRuntime(db, {
       launchAgent: 'codex',
       foregroundProcess: 'codex',
@@ -127,7 +127,7 @@ it.each(Object.entries(CODEX_HELD_SCREENS))(
 
 it('delivers to a reattached idle Codex once it repaints, without a restored status', async () => {
   vi.useFakeTimers()
-  const db = createDatabase('orca-codex-mail-reattach-')
+  const db = createDatabase('whale-codex-mail-reattach-')
   const { runtime, write, requestRepaint } = await createRuntime(db, {
     launchAgent: 'codex',
     foregroundProcess: 'codex',

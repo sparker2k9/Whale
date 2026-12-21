@@ -68,7 +68,7 @@ describe('Claude question box mail hold', () => {
         receivedAt: askedAt,
         stateStartedAt: askedAt
       }
-      const db = createDatabase('orca-claude-question-hold-')
+      const db = createDatabase('whale-claude-question-hold-')
       const { runtime, write } = await createRuntime(db, {
         launchAgent: 'claude',
         foregroundProcess: 'claude',
@@ -185,7 +185,7 @@ describe('Claude question box mail hold', () => {
 /** A headless Claude pane with no hook rows whose composer echoes the staged wake and clears on Enter. */
 async function createUnhookedClaudePane() {
   vi.useFakeTimers()
-  const db = createDatabase('orca-claude-question-unhooked-')
+  const db = createDatabase('whale-claude-question-unhooked-')
   const { runtime, write } = await createRuntime(db, {
     headless: true,
     launchAgent: 'claude',

@@ -4,7 +4,7 @@ import type { IpcMainInvokeEvent } from 'electron'
 import { describe, expect, it, vi } from 'vitest'
 
 vi.mock('electron', () => ({
-  app: { getPath: () => '/tmp/orca-test-user-data', getVersion: () => '0.0.0' },
+  app: { getPath: () => '/tmp/whale-test-user-data', getVersion: () => '0.0.0' },
   ipcMain: { handle: vi.fn() }
 }))
 

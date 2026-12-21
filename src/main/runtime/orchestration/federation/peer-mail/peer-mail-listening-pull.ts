@@ -1,7 +1,7 @@
 // A paired server's pull loop that runs only to listen for its agents' asks: its pulls go on a ready
 // connection alone, so an idle server (a WSL distro) may stop and none is woken or dialed for them;
 // with no connection the loop ends, and the server's next verified status starts it again.
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../whale-runtime'
 import type { OrchestrationDb } from '../../db/orchestration-db'
 import { OrchestrationError } from '../../orchestration-error'
 import { listensForPairedServerAsks } from '../paired-server-asks/paired-server-ask-listening'
@@ -16,7 +16,7 @@ type ListeningLoop = PairedServerAsksHolder & {
 /** Whether the loop pulls again: to announce, for work it has there, or to listen for asks from a
  *  server that can send them while an agent here can take one. */
 export function peerMailLoopWants(
-  runtime: Pick<OrcaRuntimeService, 'bots'>,
+  runtime: Pick<WhaleRuntimeService, 'bots'>,
   loop: ListeningLoop,
   environmentId: string
 ): boolean {

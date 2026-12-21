@@ -22,7 +22,7 @@ export type BotShareCallerScope = {
   kind: 'bot-share'
   botId: string
   accountId: string
-  /** Their Orca works in the agent's workspaces (`bots.share-workspaces.v1`): every method as
+  /** Their Whale works in the agent's workspaces (`bots.share-workspaces.v1`): every method as
    *  teammate-method-classes.json classifies it, each list kept to the agent's workspaces. */
   workspaceTier?: true
   /** A view of this teammate's workspace (teammate-view-caller.ts): calls land in their list, but
@@ -53,7 +53,7 @@ const RELAY_CREDENTIAL_SELF_METHODS: ReadonlySet<string> = new Set([
 ])
 
 /** Mobile checks unknown methods by name because older phones interpret forbidden as unsupported; other callers retain method_not_found. */
-export function denyRpcMethodForCaller(
+export function denyRpcMethodFWhaleller(
   scope: RpcCallerScope,
   methodName: string,
   permission: RpcMethodPermission | undefined,

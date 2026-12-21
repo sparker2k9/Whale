@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { AgentJournalItemBody } from '../../../../../shared/agent-session/journal/agent-session-journal-types'
 import type { AgentSessionFailureSentence } from '../../../../../shared/agent-session/failures/agent-session-failure-words'
-import { formatOrcaSessionAddress } from '../../../../../shared/agent-session/identity/orca-session-address'
-import { testOrcaSessionId } from '../../../../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { formatWhaleSessionAddress } from '../../../../../shared/agent-session/identity/whale-session-address'
+import { testWhaleSessionId } from '../../../../../shared/agent-session/identity/whale-session-address-test-fixture'
 import { OrchestrationDb } from '../../db/orchestration-db'
 import '../../db/contract-constants'
 import '../../db/messages/mailbox-routing-page'
@@ -12,7 +12,7 @@ import { createRootDispatch } from '../../db/root-dispatch-test-fixture'
 import { ChatWorkerModelWait, type ChatModelWaitJournal } from './chat-worker-model-wait'
 import { modelWaitLastSeenLine } from './worker-model-wait-report'
 
-const SESSION = testOrcaSessionId('5d2b8c41-7e6a-4f13-9b0d-2c4e6a8f1b37')
+const SESSION = testWhaleSessionId('5d2b8c41-7e6a-4f13-9b0d-2c4e6a8f1b37')
 const MINUTE = 60_000
 // Synthetic only.
 const CAPABILITY = `dcap_${'a1B2'.repeat(8)}`
@@ -49,7 +49,7 @@ afterEach(() => {
 
 describe('the model-wait notice', () => {
   it('never copies a capability or credential from the worker screen into coordinator mail', () => {
-    const line = modelWaitLastSeenLine(`  export ORCA_DISPATCH=${CAPABILITY}\n  KEY=${KEY}  `)
+    const line = modelWaitLastSeenLine(`  export WHALE_DISPATCH=${CAPABILITY}\n  KEY=${KEY}  `)
     expect(line).not.toContain(CAPABILITY)
     expect(line).not.toContain(KEY)
     expect(line).not.toContain('\n')
@@ -62,7 +62,7 @@ describe('the model-wait notice', () => {
       coordinatorHandle: 'term_coordinator',
       coordinatorPaneKey: 'tab_coordinator:11111111-1111-4111-8111-111111111111'
     })
-    const handle = formatOrcaSessionAddress(SESSION)
+    const handle = formatWhaleSessionAddress(SESSION)
     const taskId = db.createTask({ spec: 'work', runId: run.id }).id
     const dispatchId = createRootDispatch(db, taskId, handle).id
     // Credentials and repeated whitespace early; one sentinel just inside the 300-character line

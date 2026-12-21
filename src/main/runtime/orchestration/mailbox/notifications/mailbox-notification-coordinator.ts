@@ -1,5 +1,5 @@
 import type { OrchestrationDb } from '../../db/orchestration-db'
-import { currentRunCoordinatorOrcaSessionId } from '../../db/runs/run-coordinator-orca-session'
+import { currentRunCoordinatorWhaleSessionId } from '../../db/runs/run-coordinator-whale-session'
 import { structuredMailboxCustody } from '../routing/structured-session-mail-target'
 import type {
   EscalationRetryConditions,
@@ -190,7 +190,7 @@ export class OrchestrationMailboxNotificationCoordinator<
         (!mailbox.startsWith('dispatch:') &&
           !run.coordinator_handle &&
           !run.coordinator_pane_key &&
-          !currentRunCoordinatorOrcaSessionId(run))
+          !currentRunCoordinatorWhaleSessionId(run))
       ) {
         return false
       }

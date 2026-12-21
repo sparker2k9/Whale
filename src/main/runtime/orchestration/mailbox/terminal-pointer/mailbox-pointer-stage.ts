@@ -25,7 +25,7 @@ import {
 const DEFAULT_POINTER_ENTER_DELAY_MS = 500
 
 function pointerEnterDelayMs(hostDelayMs: number | null): number {
-  const configured = Number(process.env.ORCA_E2E_ORCHESTRATION_POINTER_ENTER_DELAY_MS)
+  const configured = Number(process.env.WHALE_E2E_ORCHESTRATION_POINTER_ENTER_DELAY_MS)
   return Number.isFinite(configured) && configured >= 1 && configured <= 60_000
     ? configured
     : (hostDelayMs ?? DEFAULT_POINTER_ENTER_DELAY_MS)

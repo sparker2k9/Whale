@@ -8,14 +8,14 @@ import {
   type MessageFormattingOptions
 } from './message-formatting'
 
-const PAIRED_LABEL = 'orca_session_id:f2d72b85-0000-4000-8000-000000000000 on MacBook Pro (7)'
+const PAIRED_LABEL = 'whale_session_id:f2d72b85-0000-4000-8000-000000000000 on MacBook Pro (7)'
 
 function message(overrides: Partial<MessageRow> = {}): MessageRow {
   return {
     id: 'msg_1',
     run_id: 'run_1',
     from_handle: 'term_abc',
-    to_handle: 'orca_session_id:11111111-1111-4111-8111-111111111111',
+    to_handle: 'whale_session_id:11111111-1111-4111-8111-111111111111',
     subject: 'Review the sidebar change',
     body: 'Please look at the diff.',
     type: 'handoff',
@@ -36,21 +36,21 @@ const header = (row: MessageRow, options: MessageFormattingOptions = {}) =>
   formatMessageBanner(row, options).split('\n')[0]
 
 describe('mail reply guidance', () => {
-  const orcaItemMail = message({
+  const whaleItemMail = message({
     id: 'msg_item_reply_fixture',
     delivery_contract: 'current_delivery',
     type: 'status',
-    from_handle: 'orca:items'
+    from_handle: 'whale:items'
   })
   const botItemMail = {
-    ...orcaItemMail,
-    from_handle: 'orca_session_id:22222222-2222-4222-8222-222222222222'
+    ...whaleItemMail,
+    from_handle: 'whale_session_id:22222222-2222-4222-8222-222222222222'
   }
   const replyAction = /^\[Reply:\s+\S+\s+orchestration reply --id msg_item_reply_fixture\b/m
 
-  it('omits the banner reply action for Orca item mail only', () => {
+  it('omits the banner reply action for Whale item mail only', () => {
     expect(formatMessageBanner(botItemMail)).toMatch(replyAction)
-    expect(formatMessageBanner(orcaItemMail)).not.toMatch(replyAction)
+    expect(formatMessageBanner(whaleItemMail)).not.toMatch(replyAction)
   })
 })
 
@@ -62,7 +62,7 @@ const linkedPeer = (row: MessageRow): MessageFormattingOptions => ({
 })
 
 describe('the mail header', () => {
-  it("names this Orca's own sender by its handle, as before", () => {
+  it("names this Whale's own sender by its handle, as before", () => {
     expect(header(message())).toBe('──── From: TERM_ABC (term_abc) (handoff) ────')
   })
 
@@ -90,7 +90,7 @@ describe('the mail header', () => {
     )
   })
 
-  it('names an older paired Orca that sent no sender by the computer its label gives', () => {
+  it('names an older paired Whale that sent no sender by the computer its label gives', () => {
     const older = message({ from_handle: PAIRED_LABEL })
     expect(header(older, linkedPeer(older))).toBe(
       '──── From: an agent on MacBook Pro (7) (handoff) ────'

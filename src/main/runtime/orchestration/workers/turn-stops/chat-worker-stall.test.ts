@@ -6,8 +6,8 @@ import type {
   AgentJournalToolCallItem
 } from '../../../../../shared/agent-session/journal/agent-session-journal-types'
 import { AGENT_JOURNAL_THREAD_SCOPE } from '../../../../../shared/agent-session/journal/agent-session-journal-types'
-import { formatOrcaSessionAddress } from '../../../../../shared/agent-session/identity/orca-session-address'
-import { testOrcaSessionId } from '../../../../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { formatWhaleSessionAddress } from '../../../../../shared/agent-session/identity/whale-session-address'
+import { testWhaleSessionId } from '../../../../../shared/agent-session/identity/whale-session-address-test-fixture'
 import { OrchestrationDb } from '../../db/orchestration-db'
 import '../../db/contract-constants'
 import '../../db/messages/mailbox-routing-page'
@@ -17,7 +17,7 @@ import { createRootDispatch } from '../../db/root-dispatch-test-fixture'
 import { ChatWorkerModelWait, type ChatModelWaitJournal } from './chat-worker-model-wait'
 import { stopReportId } from './worker-turn-stop-report'
 import { readWorkerModelWaitStall, workerModelWaitStallCount } from './worker-model-wait-stalls'
-import { OrcaRuntimeService } from '../../../orca-runtime'
+import { WhaleRuntimeService } from '../../../whale-runtime'
 import { RuntimeMessageWaiters } from '../../mailbox/runtime-message-waiters'
 import {
   deliverQuestionAnswer,
@@ -29,7 +29,7 @@ import { setStructuredAgentSessionHost } from '../../../../native-chat/agent-ses
 import { codexCollabAgentToolCallBody } from '../../../../codex/structured/items/codex-collab-agent-item-translation'
 import { createOrchestrationRpcHarness } from '../../../rpc/methods/orchestration/rpc-test-harness'
 
-const SESSION = testOrcaSessionId('3e9a6c21-4b7d-4f58-8a02-6d1c9e4b7f13')
+const SESSION = testWhaleSessionId('3e9a6c21-4b7d-4f58-8a02-6d1c9e4b7f13')
 const MINUTE = 60_000
 
 beforeEach(() => {
@@ -111,7 +111,7 @@ function chatWorker(useHostJournal = false) {
 
 function openDispatch(db: OrchestrationDb, runId: string): string {
   const taskId = db.createTask({ spec: 'work', runId }).id
-  return createRootDispatch(db, taskId, formatOrcaSessionAddress(SESSION)).id
+  return createRootDispatch(db, taskId, formatWhaleSessionAddress(SESSION)).id
 }
 
 const toolCall = (state: 'running' | 'completed'): AgentJournalToolCallItem => ({
@@ -198,7 +198,7 @@ it('suppresses a quiet tool while ask waits on its question and resumes after th
     db.createQuestion({
       runId: run.id,
       dispatchId,
-      askerHandle: formatOrcaSessionAddress(SESSION),
+      askerHandle: formatWhaleSessionAddress(SESSION),
       question: 'Continue?'
     }).question
   const passive = ask()
@@ -211,7 +211,7 @@ it('suppresses a quiet tool while ask waits on its question and resumes after th
   }
   worker.write('tool', {
     ...toolCall('running'),
-    input: { command: 'orca orchestration ask --wait' }
+    input: { command: 'whale orchestration ask --wait' }
   })
   const answer = waitForQuestionAnswer({
     runtime,
@@ -608,7 +608,7 @@ it('sends one 2-hour silence follow-up per running root turn through real runtim
   })
   const runId = activeRunId!
   const dispatchId = openDispatch(db, runId)
-  const handle = formatOrcaSessionAddress(SESSION)
+  const handle = formatWhaleSessionAddress(SESSION)
   const { journal } = rig.host.collaboratorsForTests().sessions.get(SESSION)!
   const fence = (await rig.store.getRecord(SESSION))!.lease.runtimeFence
   const append = (
@@ -681,7 +681,7 @@ it('sends one 2-hour silence follow-up per running root turn through real runtim
     type: 'escalation',
     priority: 'high',
     subject: 'Worker has shown no new activity for 2 hours',
-    body: `Worker ${handle} has shown no new activity for 2 hours. Check its latest output with orca orchestration worker-read --dispatch ${dispatchId} and decide whether to intervene. The worker is still running. This is the last reminder for this turn.`
+    body: `Worker ${handle} has shown no new activity for 2 hours. Check its latest output with whale orchestration worker-read --dispatch ${dispatchId} and decide whether to intervene. The worker is still running. This is the last reminder for this turn.`
   })
   expect(firstFollowup?.id).not.toBe(mail()[0]?.id)
   expect(notifySpy).toHaveBeenLastCalledWith(`run:${runId}`, 'escalation', expectedFollowupId)
@@ -731,7 +731,7 @@ it('starts a fresh 2-hour clock on restart before the follow-up and suppresses d
   const rig = await createQueuedMessageTestRig({ sessionId: SESSION, restartable: true })
   const harness = createOrchestrationRpcHarness()
   const { db, runtime, activeRunId } = harness.setup()
-  const extraRuntimes: OrcaRuntimeService[] = []
+  const extraRuntimes: WhaleRuntimeService[] = []
   onTestFinished(async () => {
     runtime.disposeChatWorkerModelWaits()
     for (const extra of extraRuntimes) {
@@ -752,7 +752,7 @@ it('starts a fresh 2-hour clock on restart before the follow-up and suppresses d
   )
   setStructuredAgentSessionHost(rig.host)
 
-  const seed = async (target: OrcaRuntimeService) => {
+  const seed = async (target: WhaleRuntimeService) => {
     const turning = vi.spyOn(journal.reads, 'runningTurn')
     const visits = vi.spyOn(journal.reads, 'visitItems')
     target.onStructuredSessionStatusForMail({ sessionId: SESSION, status: 'working' })
@@ -773,7 +773,7 @@ it('starts a fresh 2-hour clock on restart before the follow-up and suppresses d
 
   // Restart just before 2 hours: clock starts fresh and fires once at 2 hours from reseed.
   runtime.disposeChatWorkerModelWaits()
-  const restartedBefore = new OrcaRuntimeService(null)
+  const restartedBefore = new WhaleRuntimeService(null)
   extraRuntimes.push(restartedBefore)
   restartedBefore.setOrchestrationDb(db)
   await seed(restartedBefore)
@@ -787,7 +787,7 @@ it('starts a fresh 2-hour clock on restart before the follow-up and suppresses d
 
   // Restart after the follow-up: the persisted per-turn ID suppresses any second follow-up.
   restartedBefore.disposeChatWorkerModelWaits()
-  const restartedAfter = new OrcaRuntimeService(null)
+  const restartedAfter = new WhaleRuntimeService(null)
   extraRuntimes.push(restartedAfter)
   restartedAfter.setOrchestrationDb(db)
   await seed(restartedAfter)
@@ -816,7 +816,7 @@ it('skips the 2-hour follow-up without a running root turn and pauses it during 
   const { message_id: questionId } = db.createQuestion({
     runId: run.id,
     dispatchId,
-    askerHandle: formatOrcaSessionAddress(SESSION),
+    askerHandle: formatWhaleSessionAddress(SESSION),
     question: 'Proceed?'
   }).question
   const runtime = {

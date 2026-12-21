@@ -81,7 +81,7 @@ export function importFederatedRelayItem(
           dispatchId: params.dispatchId,
           note
         })
-        this.markAsRead([message.id], { kind: 'orca' })
+        this.markAsRead([message.id], { kind: 'whale' })
         message = { ...message, read: 1 }
       }
     } else if (

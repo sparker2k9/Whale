@@ -4,7 +4,7 @@ import { ORCHESTRATION_FEDERATION_CONTROL_METHODS } from './federation-control'
 import { stopRemoteAttachment } from './federated-worker-stop-host'
 import { releaseFederatedWorker } from '../legacy-remote-home/federated-worker-release'
 import { ORCHESTRATION_FEDERATION_RELEASE_ARCHIVE_RUNTIME_CAPABILITY } from '../../../../shared/orchestration/orchestration-runtime-capabilities'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 import type { WorkerTerminalReleaseRuntime } from '../terminal-authority/release/worker-terminal-release-runtime'
 import type { RpcContext } from '../../rpc/core'
 
@@ -24,7 +24,7 @@ function makeHostRuntime(
   db: OrchestrationDb,
   runtimeEpoch: string,
   liveness: 'exited' | 'live' | 'unverifiable' = 'exited'
-): OrcaRuntimeService {
+): WhaleRuntimeService {
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: federated stop/release reads only these runtime hooks.
   return {
     getOrchestrationDb: () => db,
@@ -43,7 +43,7 @@ function makeHostRuntime(
     closeBoundTerminalsForDispatch: async () => {},
     notifyMessageArrived: () => {},
     listTerminals: async () => []
-  } as unknown as OrcaRuntimeService
+  } as unknown as WhaleRuntimeService
 }
 
 function makeHomeRuntime(
@@ -146,7 +146,7 @@ function seedPair(opts: {
   return { homeDb, execDb, dispatchId }
 }
 
-async function callExec(execRuntime: OrcaRuntimeService, method: string, params: unknown) {
+async function callExec(execRuntime: WhaleRuntimeService, method: string, params: unknown) {
   if (method === 'status.get') {
     return {
       runtimeId: execRuntime.getRuntimeId(),
@@ -350,7 +350,7 @@ describe('federated worker stop and release reconciliation after paired host res
       getTerminalProcessIncarnation: () => MINTED_INC,
       getTerminalLivenessVerdict: () => ({ status: 'live' }),
       checkTerminalAgentPresence: async () => 'exited'
-    } as unknown as OrcaRuntimeService
+    } as unknown as WhaleRuntimeService
     const liveShellHome = makeHomeRuntime(liveShell.homeDb, (m, p) =>
       callExec(liveShellRuntime, m, p)
     )

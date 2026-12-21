@@ -119,7 +119,7 @@ const SUMMARY_DETAIL_MAX_CHARS = 2_000
 
 /** The one option a decision may pick: allow once, allow for the session when the provider marks a
  *  session-scoped option, or reject once. Never a standing rule, a stop, or a guess by position;
- *  none, or more than one, means Orca cannot answer it. */
+ *  none, or more than one, means Whale cannot answer it. */
 export function workerApprovalOption(
   options: readonly AgentJournalPromptOption[],
   decision: WorkerApprovalAnswerDecision

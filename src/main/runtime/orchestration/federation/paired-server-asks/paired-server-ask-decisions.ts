@@ -2,7 +2,7 @@
 // unchanged; Always allow (or turning the switch on) admits every waiting ask and all future ones;
 // Not now (or an older client's deny) declines that one ask and leaves the switch unchanged so
 // later asks prompt again. Turning the switch off in Settings switches back to asking each time.
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../whale-runtime'
 import { runLifecycleWriteTransaction } from '../../db/lifecycle-write-transaction-runner'
 import {
   admitPairedServerCard,
@@ -23,14 +23,14 @@ export type PairedServerDecision = 'allow' | 'not_now' | 'once' | 'always' | 'de
 
 export type PairedServerRoute = { serverKey: string; environmentId: string }
 
-function writeDecision<T>(runtime: OrcaRuntimeService, fn: () => T): T {
+function writeDecision<T>(runtime: WhaleRuntimeService, fn: () => T): T {
   return runLifecycleWriteTransaction(runtime.getOrchestrationDb().db, 'paired_server_decision', fn)
 }
 
 /** Writes the switch choice and updates waiting asks in one write; `stillWaiting` refuses it when
  *  another answer settled the prompt first. Turning the switch off returns undelivered asks to cards. */
 function applyAccess(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   route: PairedServerRoute,
   allowed: boolean,
   stillWaiting?: () => boolean
@@ -68,7 +68,7 @@ function applyAccess(
 
 /** The server's switch in Settings › Bots; false when the pairing was removed first. */
 export async function setPairedServerAgentAccess(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   route: PairedServerRoute,
   allowed: boolean
 ): Promise<boolean> {
@@ -82,7 +82,7 @@ export async function setPairedServerAgentAccess(
 
 /** A person's answer to a server's prompt; false when another answer got there first. */
 export async function decidePairedServerAsk(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   messageId: string,
   decision: PairedServerDecision
 ): Promise<boolean> {

@@ -2,8 +2,8 @@
 // sender's island can show the work running in the chat it handed work to. Written in the mail's own
 // savepoint; bot handoffs from before this existed are backfilled once, in bounded pages.
 import type { OrchestrationDb } from '../db/orchestration-db'
-import { parseOrcaSessionAddress } from '../../../../shared/agent-session/identity/orca-session-address'
-import { currentRunCoordinatorOrcaSessionId } from '../db/runs/run-coordinator-orca-session'
+import { parseWhaleSessionAddress } from '../../../../shared/agent-session/identity/whale-session-address'
+import { currentRunCoordinatorWhaleSessionId } from '../db/runs/run-coordinator-whale-session'
 import { workerSeatGrabSql } from '../db/runs/run-coordinator-mail-routing'
 import { runLifecycleWriteTransaction } from '../db/lifecycle-write-transaction-runner'
 import { exposeUtcTimestamp } from '../db/utc-timestamp'
@@ -49,7 +49,7 @@ export function handoffMailbox(
   recipient: { to: string; runId: string | undefined },
   address: string
 ): { to: string; runId: string | undefined; addressedSession?: string } {
-  const addressedSession = parseOrcaSessionAddress(address)
+  const addressedSession = parseWhaleSessionAddress(address)
   return {
     to: recipient.to,
     runId: recipient.runId,
@@ -63,7 +63,7 @@ function root(sessionId: string | null | undefined): string | null {
 
 /** The chat a stored recipient names: a session, a Dispatch's assignee, or a local Run's coordinator. */
 function storedRecipient(db: OrchestrationDb, to: string): string | null {
-  const session = parseOrcaSessionAddress(to)
+  const session = parseWhaleSessionAddress(to)
   if (session) {
     return session
   }
@@ -71,7 +71,7 @@ function storedRecipient(db: OrchestrationDb, to: string): string | null {
     const id = to.slice('dispatch:'.length)
     return db.getFederatedDispatch(id)
       ? null
-      : (db.getDispatchContextById(id)?.assignee_orca_session_id ?? null)
+      : (db.getDispatchContextById(id)?.assignee_whale_session_id ?? null)
   }
   if (!to.startsWith('run:')) {
     return null
@@ -81,7 +81,7 @@ function storedRecipient(db: OrchestrationDb, to: string): string | null {
     return null
   }
   // Resolved as the mail is stored, so the current coordinator is the one the mail reached.
-  const current = currentRunCoordinatorOrcaSessionId(run)
+  const current = currentRunCoordinatorWhaleSessionId(run)
   if (current) {
     return current
   }
@@ -92,10 +92,10 @@ function storedRecipient(db: OrchestrationDb, to: string): string | null {
   const aliases = db.db
     .prepare(
       `SELECT rc.terminal_handle FROM run_coordinator_handles rc
-       WHERE rc.run_id = ? AND rc.terminal_handle LIKE 'orca_session_id:%' AND NOT ${workerSeatGrabSql('rc')}`
+       WHERE rc.run_id = ? AND rc.terminal_handle LIKE 'whale_session_id:%' AND NOT ${workerSeatGrabSql('rc')}`
     )
     .all(run.id)
-    .flatMap((row) => parseOrcaSessionAddress(String(row.terminal_handle)) ?? [])
+    .flatMap((row) => parseWhaleSessionAddress(String(row.terminal_handle)) ?? [])
   const roots = new Set(aliases.map((alias) => workerDockSourceOfSession(alias)))
   // Several chats once coordinated it: never guess which one the mail meant.
   return roots.size === 1 ? aliases[0]! : null
@@ -150,7 +150,7 @@ export function recordWorkerDockDelegation(
   if (mail.type !== 'handoff' || mail.delegation === false) {
     return null
   }
-  const source = root(parseOrcaSessionAddress(mail.from))
+  const source = root(parseWhaleSessionAddress(mail.from))
   const target = root(mail.addressedSession ?? storedRecipient(db, mail.to))
   if (!source || !target || source === target) {
     return null
@@ -249,7 +249,7 @@ export function backfillWorkerDockDelegations(
       if (row.purpose !== 'handoff' || row.type !== 'handoff' || to.startsWith('run:')) {
         continue
       }
-      const source = root(parseOrcaSessionAddress(String(row.from_handle)))
+      const source = root(parseWhaleSessionAddress(String(row.from_handle)))
       const target = root(storedRecipient(db, to))
       const at = Date.parse(exposeUtcTimestamp(String(row.created_at)) ?? '')
       if (

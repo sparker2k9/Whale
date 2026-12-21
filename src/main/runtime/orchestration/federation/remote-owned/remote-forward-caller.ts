@@ -1,18 +1,18 @@
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../whale-runtime'
 import type { RpcContext } from '../../../rpc/core'
 import { remoteForwardRequestId } from './remote-owned-calls'
 
 /**
  * Who is asking, as a retry of the same request must find it again: the caller's session, else
- * its terminal's pane, which survives a restart, else the person at this Orca outside any terminal.
+ * its terminal's pane, which survives a restart, else the person at this Whale outside any terminal.
  * Never one shared identity for every terminal, so two callers reusing an ID never collide.
  */
 export function remoteForwardCallerNamespace(
-  runtime: Pick<OrcaRuntimeService, 'getOrchestrationDb' | 'getTerminalPaneKey'>,
+  runtime: Pick<WhaleRuntimeService, 'getOrchestrationDb' | 'getTerminalPaneKey'>,
   ctx: Pick<RpcContext, 'orchestrationCaller' | 'orchestrationCompatibilityEvidence'>,
   callerHandle: string | undefined
 ): string {
-  const session = ctx.orchestrationCaller?.orcaSessionId
+  const session = ctx.orchestrationCaller?.whaleSessionId
   if (session) {
     return `session:${session}`
   }
@@ -29,7 +29,7 @@ export function remoteForwardCallerNamespace(
 export type RemoteForwardKey = { key: string; requestId: string }
 
 export function remoteForwardKey(
-  runtime: Pick<OrcaRuntimeService, 'getOrchestrationDb' | 'getTerminalPaneKey'>,
+  runtime: Pick<WhaleRuntimeService, 'getOrchestrationDb' | 'getTerminalPaneKey'>,
   ctx: Pick<RpcContext, 'orchestrationCaller' | 'orchestrationCompatibilityEvidence'>,
   callerHandle: string | undefined,
   requestId: string | undefined

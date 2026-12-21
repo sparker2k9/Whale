@@ -3,7 +3,7 @@ import { deriveRelayHostId } from '../mobile-cloud-relay/director/relay-http-cli
 import { buildPushChallengeFixture, createPushHostKeypair } from './push-host-challenge-fixtures'
 import { PushGatewaySession } from './push-gateway-session'
 
-const ORIGIN = 'https://push.onorca.dev'
+const ORIGIN = 'https://push.onwhale.dev'
 
 it('retries sign-in after proxy authentication fails but caches a gateway refusal', async () => {
   const fetchImpl = vi

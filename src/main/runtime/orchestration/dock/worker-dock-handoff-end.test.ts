@@ -4,9 +4,9 @@ import {
   agentSessionLeaseFixture,
   agentSessionRecordFixture
 } from '../../../../shared/agent-session/lifecycle/records/agent-session-record.test-fixture'
-import { formatOrcaSessionAddress } from '../../../../shared/agent-session/identity/orca-session-address'
-import { testOrcaSessionId } from '../../../../shared/agent-session/identity/orca-session-address-test-fixture'
-import type { OrcaSessionId } from '../../../../shared/agent-session/identity/orca-session-address'
+import { formatWhaleSessionAddress } from '../../../../shared/agent-session/identity/whale-session-address'
+import { testWhaleSessionId } from '../../../../shared/agent-session/identity/whale-session-address-test-fixture'
+import type { WhaleSessionId } from '../../../../shared/agent-session/identity/whale-session-address'
 
 // A handoff's work ended (bot_request_outcomes.ended_at): the sender's Other chats row stops
 // counting workers its target starts after that, and the cutoff never moves a counted worker.
@@ -23,12 +23,12 @@ const { workerDockRelationWorkersSql } = await import('./worker-dock-delegations
 const { WORKER_DOCK_ELSEWHERE_CANDIDATES_SQL, workerDockElsewhereSignature } =
   await import('./worker-dock-elsewhere')
 
-const A = testOrcaSessionId('1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d')
-const B = testOrcaSessionId('3c4d5e6f-7a8b-4c9d-aebf-2a3b4c5d6e7f')
-const C = testOrcaSessionId('4d5e6f7a-8b9c-4dae-bfca-3b4c5d6e7f8a')
+const A = testWhaleSessionId('1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d')
+const B = testWhaleSessionId('3c4d5e6f-7a8b-4c9d-aebf-2a3b4c5d6e7f')
+const C = testWhaleSessionId('4d5e6f7a-8b9c-4dae-bfca-3b4c5d6e7f8a')
 const HOUR = 60 * 60_000
 const DAY = 24 * HOUR
-const address = formatOrcaSessionAddress
+const address = formatWhaleSessionAddress
 
 let db: InstanceType<typeof OrchestrationDb>
 beforeEach(() => {
@@ -63,16 +63,16 @@ afterEach(() => {
 /** Whole seconds, as SQLite's datetime('now') stamps them. */
 const at = (ago: number) => Math.floor((Date.now() - ago) / 1000)
 
-function startWorker(creator: OrcaSessionId): string {
+function startWorker(creator: WhaleSessionId): string {
   const task = db.createTask({ runId: 'run_legacy_local', spec: 'Scan' })
   return db.createStartingWorkerDispatch({
-    creator: { kind: 'session', orcaSessionId: creator },
+    creator: { kind: 'session', whaleSessionId: creator },
     maxDepth: 10,
     taskId: task.id,
     startOptions: { agent: 'codex' }
   }).dispatch.id
 }
-function workerBy(creator: OrcaSessionId, createdAgo: number): string {
+function workerBy(creator: WhaleSessionId, createdAgo: number): string {
   const id = startWorker(creator)
   db.db
     .prepare(
@@ -83,7 +83,7 @@ function workerBy(creator: OrcaSessionId, createdAgo: number): string {
 }
 /** A worker created a second after the handoff's stored end: SQLite's real clock stamped that end,
  *  not the frozen Date, so a slow setup can't move the worker before it. */
-function workerAfterEnd(creator: OrcaSessionId, messageId: string): string {
+function workerAfterEnd(creator: WhaleSessionId, messageId: string): string {
   const id = startWorker(creator)
   db.db
     .prepare(
@@ -97,7 +97,7 @@ function workerAfterEnd(creator: OrcaSessionId, messageId: string): string {
 const succeed = (id: string) =>
   db.db.prepare("UPDATE worker_dispatches SET state = 'succeeded' WHERE dispatch_id = ?").run(id)
 /** A's handoff to `to`, mailed `ago` before now; its id. */
-function handoff(to: OrcaSessionId, ago: number): string {
+function handoff(to: WhaleSessionId, ago: number): string {
   const id = db.insertMessage({
     from: address(A),
     to: address(to),
@@ -219,7 +219,7 @@ it('prunes a month-old relation whose only running worker started after its hand
   workerBy(C, 31 * DAY - 60_000)
   // The hourly prune runs on the next handoff from A.
   vi.setSystemTime(Date.now() + 2 * HOUR)
-  handoff(testOrcaSessionId('6f7a8b9c-adbe-4fca-9b0c-5d6e7f8a9b0c'), 0)
+  handoff(testWhaleSessionId('6f7a8b9c-adbe-4fca-9b0c-5d6e7f8a9b0c'), 0)
   const targets = db.db
     .prepare('SELECT target FROM worker_dock_delegations')
     .all()

@@ -8,7 +8,7 @@ import {
 import { isMintedPtyIncarnation } from '../terminal-authority/release/worker-terminal-process-liveness'
 import {
   deriveWorkerOutputReferenceFromSavedState,
-  releaseCommitFieldsForCapturedArchive
+  releaseCommitFieldsFWhalepturedArchive
 } from '../workers/archives/worker-output-archive'
 import { readWorkerTerminalReleaseAttempt } from '../db/worker-terminal/worker-terminal-release-attempt'
 import { observeRemoteAttachmentLiveness } from './federation-attachment-observation'
@@ -57,7 +57,7 @@ export async function settleProvenExitedRemoteAttachmentRelease(args: {
           ? resource
           : { ...resource, releaseAttempt: args.expectedAttempt },
       output: (current) =>
-        releaseCommitFieldsForCapturedArchive(
+        releaseCommitFieldsFWhalepturedArchive(
           deriveWorkerOutputReferenceFromSavedState({ resource: current })
         )
     })

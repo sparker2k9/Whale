@@ -36,8 +36,8 @@ function boundedId(value: string | null | undefined): string | undefined {
   return trimmed && trimmed.length <= MAX_STRUCTURED_ID_LENGTH ? trimmed : undefined
 }
 
-/** The card's sender for mail from a paired Orca, kept on the message: its label is the party, named by
- *  what that Orca sent. Display only; the sender's fields grant nothing here. */
+/** The card's sender for mail from a paired Whale, kept on the message: its label is the party, named by
+ *  what that Whale sent. Display only; the sender's fields grant nothing here. */
 export function peerMailSenderSnapshot(
   label: string,
   sender: PeerMailSenderSnapshotInput | undefined,
@@ -60,7 +60,7 @@ export function peerMailSenderSnapshot(
   return JSON.stringify({
     version: 1,
     sender: {
-      party: { address: label, terminalHandle: null, orcaSessionId: null },
+      party: { address: label, terminalHandle: null, whaleSessionId: null },
       name: agentMessageSenderName(sender.bot?.name ?? sender.name ?? label),
       ...(sender.agent ? { agent: sender.agent } : {}),
       ...(sender.bot ? { bot: true } : {}),

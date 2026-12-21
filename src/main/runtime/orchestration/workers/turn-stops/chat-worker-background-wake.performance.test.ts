@@ -29,7 +29,7 @@ describe('wakeChatWorkerAfterBackgroundExit unread existence check', () => {
     const task = db.createTask({ spec: 'watch', runId: run.id })
     const dispatch = db.createDispatchContext({
       taskId: task.id,
-      assigneeHandle: 'orca_session_id:22222222-2222-4222-8222-222222222222',
+      assigneeHandle: 'whale_session_id:22222222-2222-4222-8222-222222222222',
       creator: { kind: 'system' },
       maxDepth: Number.MAX_SAFE_INTEGER
     })

@@ -3,8 +3,8 @@
 // item mail carrying the owner's answer to a question the chat asked during such a turn.
 import type { OrchestrationDb } from '../../db/orchestration-db'
 import type { MessageRow } from '../../db/orchestration-records'
-import { canonicalOrcaSessionId } from '../../addressing/session-lineage/canonical-orca-session-id'
-import { isOrcaSessionId } from '../../../../../shared/agent-session/identity/orca-session-address'
+import { canonicalWhaleSessionId } from '../../addressing/session-lineage/canonical-whale-session-id'
+import { isWhaleSessionId } from '../../../../../shared/agent-session/identity/whale-session-address'
 import { BOT_ITEM_MAIL_SENDER } from '../../../../../shared/bots/bot-item-mail-sender'
 
 /** The request a reply answers: its answer payload names it, else its thread is it. */
@@ -32,11 +32,11 @@ function answeredRequestId(
 
 const sameSession = (a: string, b: string): boolean =>
   a === b ||
-  (isOrcaSessionId(a) &&
-    isOrcaSessionId(b) &&
-    canonicalOrcaSessionId(a) === canonicalOrcaSessionId(b))
+  (isWhaleSessionId(a) &&
+    isWhaleSessionId(b) &&
+    canonicalWhaleSessionId(a) === canonicalWhaleSessionId(b))
 
-/** Whether Orca's item mail carries the owner's answer to a question the reading chat asked; item
+/** Whether Whale's item mail carries the owner's answer to a question the reading chat asked; item
  *  mail answers no request, so this is its whole check. */
 function answersItemAsk(payloadText: string | null, readerSessionId: string): boolean {
   if (!payloadText) {

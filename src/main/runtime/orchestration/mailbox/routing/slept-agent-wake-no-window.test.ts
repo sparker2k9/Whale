@@ -30,7 +30,7 @@ afterEach(() => {
 })
 
 it('wakes a slept agent addressed by its handle when no window is attached', async () => {
-  const db = createDatabase('orca-slept-wake-no-window-')
+  const db = createDatabase('whale-slept-wake-no-window-')
   openDatabases.push(db)
   const rows: AgentStatusIpcPayload[] = []
   const { runtime } = await createRuntime(db, { getAgentStatusSnapshotForPane: () => rows })

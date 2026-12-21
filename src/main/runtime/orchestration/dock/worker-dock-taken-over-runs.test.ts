@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import {
-  formatOrcaSessionAddress,
-  type OrcaSessionId
-} from '../../../../shared/agent-session/identity/orca-session-address'
-import { testOrcaSessionId } from '../../../../shared/agent-session/identity/orca-session-address-test-fixture'
+  formatWhaleSessionAddress,
+  type WhaleSessionId
+} from '../../../../shared/agent-session/identity/whale-session-address'
+import { testWhaleSessionId } from '../../../../shared/agent-session/identity/whale-session-address-test-fixture'
 import type { WorkerDockSnapshot } from '../../../../shared/orchestration/dock/worker-dock'
 import { OrchestrationDb } from '../db/orchestration-db'
 import { handOverCoordinatorChatRuns } from '../db/runs/run-coordinator-handover'
@@ -16,9 +16,9 @@ import { readWorkerDock } from './worker-dock-read'
 import { subscribeWorkerDock } from './worker-dock-stream'
 
 // OLD was a Home Chat whose worker still runs; NEW replaced it and took its Run over.
-const OLD = testOrcaSessionId('6f7a8b9c-adbe-4cf0-8a1b-5d6e7f8a9b0c')
-const NEW = testOrcaSessionId('7a8b9cad-becf-4d01-9b2c-6e7f8a9b0c1d')
-const OTHER = testOrcaSessionId('8b9cadbe-cfd0-4e12-8c3d-7f8a9b0c1d2e')
+const OLD = testWhaleSessionId('6f7a8b9c-adbe-4cf0-8a1b-5d6e7f8a9b0c')
+const NEW = testWhaleSessionId('7a8b9cad-becf-4d01-9b2c-6e7f8a9b0c1d')
+const OTHER = testWhaleSessionId('8b9cadbe-cfd0-4e12-8c3d-7f8a9b0c1d2e')
 
 let db: OrchestrationDb
 beforeEach(() => {
@@ -26,10 +26,10 @@ beforeEach(() => {
 })
 afterEach(() => db.close())
 
-function workerOn(runId: string, creator: OrcaSessionId): string {
+function workerOn(runId: string, creator: WhaleSessionId): string {
   const task = db.createTask({ runId, spec: 'Scan' })
   return db.createStartingWorkerDispatch({
-    creator: { kind: 'session', orcaSessionId: creator },
+    creator: { kind: 'session', whaleSessionId: creator },
     maxDepth: 10,
     taskId: task.id,
     startOptions: { agent: 'codex' }
@@ -40,26 +40,26 @@ function takenOverWorker(): { id: string; runId: string } {
     objective: 'Scan',
     coordinatorHandle: null,
     coordinatorPaneKey: null,
-    coordinatorOrcaSessionId: OLD
+    coordinatorWhaleSessionId: OLD
   })
   return { id: workerOn(run.id, OLD), runId: run.id }
 }
 function settle(id: string, state: string) {
   db.db.prepare('UPDATE worker_dispatches SET state = ? WHERE dispatch_id = ?').run(state, id)
 }
-const read = (session: OrcaSessionId) =>
+const read = (session: WhaleSessionId) =>
   readWorkerDock(db, {
-    party: formatOrcaSessionAddress(session),
+    party: formatWhaleSessionAddress(session),
     direction: 'around',
     currentOnly: true
   })
-const own = (session: OrcaSessionId) => read(session).identities.map((row) => row.dispatchId)
+const own = (session: WhaleSessionId) => read(session).identities.map((row) => row.dispatchId)
 const elsewhere = (snapshot: WorkerDockSnapshot | undefined) =>
   (snapshot?.elsewhere ?? []).map((row) => [row.source, row.running])
-const open = (session: OrcaSessionId, seen: WorkerDockSnapshot[]) =>
+const open = (session: WhaleSessionId, seen: WorkerDockSnapshot[]) =>
   subscribeWorkerDock(
     db,
-    formatOrcaSessionAddress(session),
+    formatWhaleSessionAddress(session),
     (value) => seen.push(value),
     undefined,
     true,
@@ -105,7 +105,7 @@ describe('workers on Runs a chat took over', () => {
       .all(NEW)
       .map((row) => String(row.detail))
     expect(plan.slice(plan.indexOf('UNION ALL') + 1)).toEqual([
-      'SEARCH r USING INDEX idx_runs_coordinator_orca_session_id (coordinator_orca_session_id=?)',
+      'SEARCH r USING INDEX idx_runs_coordinator_whale_session_id (coordinator_whale_session_id=?)',
       'SEARCH c USING INDEX idx_dispatch_run_status (run_id=? AND status=?)',
       'SEARCH f USING INDEX sqlite_autoindex_worker_dock_facts_1 (dispatch_id=?)',
       'SEARCH w USING INDEX sqlite_autoindex_worker_dispatches_1 (dispatch_id=?)'
@@ -124,8 +124,8 @@ describe('workers on Runs a chat took over', () => {
     expect(elsewhere(read(NEW))).toEqual([[OLD, 1]])
     // NEW also handed OLD work by mail, so both arms reach OLD's ready worker.
     db.insertMessage({
-      from: formatOrcaSessionAddress(NEW),
-      to: formatOrcaSessionAddress(OLD),
+      from: formatWhaleSessionAddress(NEW),
+      to: formatWhaleSessionAddress(OLD),
       subject: 'Run the scan',
       type: 'handoff'
     })
@@ -140,7 +140,7 @@ describe('workers on Runs a chat took over', () => {
     const idleRead = () =>
       readWorkerDock(
         db,
-        { party: formatOrcaSessionAddress(NEW), direction: 'around', currentOnly: true },
+        { party: formatWhaleSessionAddress(NEW), direction: 'around', currentOnly: true },
         {
           refreshElsewhere: (ready) => {
             refreshWorkerDockElsewhereActivity(db, NEW, ready, runtime)
@@ -214,7 +214,7 @@ describe('workers on Runs a chat took over', () => {
         runId,
         coordinatorHandle: null,
         coordinatorPaneKey: null,
-        coordinatorOrcaSessionId: OTHER
+        coordinatorWhaleSessionId: OTHER
       })
       await microtasks()
       expect(elsewhere(fromOther.at(-1))).toEqual([[OLD, 1]])
@@ -234,7 +234,7 @@ describe('workers on Runs a chat took over', () => {
       objective: 'Fix',
       coordinatorHandle: null,
       coordinatorPaneKey: null,
-      coordinatorOrcaSessionId: NEW
+      coordinatorWhaleSessionId: NEW
     })
     const seen: WorkerDockSnapshot[] = []
     const stop = open(NEW, seen)
@@ -244,7 +244,7 @@ describe('workers on Runs a chat took over', () => {
         runId: ownRun.id,
         coordinatorHandle: null,
         coordinatorPaneKey: null,
-        coordinatorOrcaSessionId: NEW
+        coordinatorWhaleSessionId: NEW
       })
       await microtasks()
       expect(elsewhere(seen.at(-1))).toEqual([])

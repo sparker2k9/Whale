@@ -5,11 +5,11 @@ import '../../db/messages/mailbox-routing-page'
 import '../../db/dispatch-row-writer'
 import { callerMailTaker, getQuestionTaker } from '../../db/messages/mail-taker'
 import { sessionPartyFromWorkerIdentity } from '../../addressing/orchestration-party'
-import { testOrcaSessionId } from '../../../../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { testWhaleSessionId } from '../../../../../shared/agent-session/identity/whale-session-address-test-fixture'
 import { reconcileQuestions } from './question-reconcile'
 import { readQuestionPartyFacts, type QuestionPartyReads } from './question-party-facts'
 
-const LEAD = testOrcaSessionId('00000000-0000-4000-8000-0000000000a1')
+const LEAD = testWhaleSessionId('00000000-0000-4000-8000-0000000000a1')
 
 describe('a question a chat-mode worker takes by checking mail', () => {
   let db: OrchestrationDb
@@ -32,7 +32,7 @@ describe('a question a chat-mode worker takes by checking mail', () => {
       objective: 'lead',
       coordinatorHandle: null,
       coordinatorPaneKey: null,
-      coordinatorOrcaSessionId: null
+      coordinatorWhaleSessionId: null
     }).id
     const task = db.createTask({ spec: 'child', runId })
     const child = db.createStartingWorkerDispatch({

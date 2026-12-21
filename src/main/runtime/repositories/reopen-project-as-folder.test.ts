@@ -5,7 +5,7 @@ import { afterEach, beforeEach, expect, it } from 'vitest'
 import { hostWorktreeTarget } from '../../../shared/worktree/host-qualified-identity'
 import { gitExecFileAsync } from '../../git/command-runner/git-exec-file'
 import { addLocalRepoFromPath } from '../../ipc/repos/local-repo-registration'
-import { listDetectedWorktreesForCapturedRepo } from '../../ipc/worktrees/listing/detected-provider-listing'
+import { listDetectedWorktreesFWhalepturedRepo } from '../../ipc/worktrees/listing/detected-provider-listing'
 import { Store } from '../../persistence/loading-store/store'
 import {
   closeTestStores,
@@ -13,7 +13,7 @@ import {
   readPersistedState
 } from '../../persistence/persistence-test-harness'
 import { dropWorkspacesTheListingInvalidates } from '../../persistence/restoring-sessions/invalid-workspace-layout-purge'
-import { OrcaRuntimeService } from '../orca-runtime'
+import { WhaleRuntimeService } from '../whale-runtime'
 import { committingSpawn } from '../terminal/layout/bind-first-pane.test-fixture'
 import type { RpcRequest } from '../rpc/core'
 import { RpcDispatcher } from '../rpc/dispatcher'
@@ -25,7 +25,7 @@ import { WORKTREE_CATALOG_METHODS } from '../rpc/methods/workspaces/worktree-cat
 let sandbox: string
 
 beforeEach(async () => {
-  sandbox = await realpath(await mkdtemp(join(tmpdir(), 'orca-reopen-folder-')))
+  sandbox = await realpath(await mkdtemp(join(tmpdir(), 'whale-reopen-folder-')))
 })
 
 afterEach(async () => {
@@ -47,7 +47,7 @@ it.each(['desktop', 'runtime'])(
 
     const dataFile = join(sandbox, 'profile', 'data.json')
     const store = createSqliteTestStore(Store, { dataFile })
-    const runtime = new OrcaRuntimeService(store)
+    const runtime = new WhaleRuntimeService(store)
     const dispatcher = new RpcDispatcher({
       runtime,
       methods: [...REPO_METHODS, ...FILE_METHODS, ...TERMINAL_METHODS, ...WORKTREE_CATALOG_METHODS]
@@ -112,7 +112,7 @@ it.each(['desktop', 'runtime'])(
       dirtyDraftContent: 'Unsaved linked checkout notes'
     }
     store.patchWorkspaceSession({ openFilesByWorktree: { [linkedWorktreeId]: [linkedFile] } })
-    const desktopCatalog = await listDetectedWorktreesForCapturedRepo(store, folder, () => true)
+    const desktopCatalog = await listDetectedWorktreesFWhalepturedRepo(store, folder, () => true)
     expect(desktopCatalog).toMatchObject({ repoKind: 'folder', authoritative: true })
     dropWorkspacesTheListingInvalidates(store, desktopCatalog)
     expect(store.getWorkspaceSession().openFilesByWorktree?.[linkedWorktreeId]).toEqual([

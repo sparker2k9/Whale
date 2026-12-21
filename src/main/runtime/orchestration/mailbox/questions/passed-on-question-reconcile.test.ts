@@ -8,7 +8,7 @@ import '../../db/messages/mailbox-routing-page'
 import '../../db/dispatch-row-writer'
 import '../../db/attempt-outcome-projection'
 import { sessionMailTaker } from '../../db/messages/mail-taker'
-import { testOrcaSessionId } from '../../../../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { testWhaleSessionId } from '../../../../../shared/agent-session/identity/whale-session-address-test-fixture'
 import { QuestionReconciler } from './question-reconciler'
 import type { QuestionPartyReads } from './question-party-facts'
 import { botQuestionNotices } from '../../../rpc/methods/orchestration/messaging/bot-question-notices'
@@ -17,11 +17,11 @@ import { botAnswerPayload } from '../../../rpc/methods/orchestration/messaging/b
 import { botRequestPayload, type BotRequestRecord } from '../../../../bots/bot-request-view'
 import { formatMessageBanner } from '../formatting/message-formatting'
 
-const ASKER_SESSION = testOrcaSessionId('00000000-0000-4000-8000-000000000201')
-const HOME_SESSION = testOrcaSessionId('00000000-0000-4000-8000-000000000202')
-const OTHER_SESSION = testOrcaSessionId('00000000-0000-4000-8000-000000000203')
-const HOME_MAILBOX = `orca_session_id:${HOME_SESSION}`
-const OTHER_MAILBOX = `orca_session_id:${OTHER_SESSION}`
+const ASKER_SESSION = testWhaleSessionId('00000000-0000-4000-8000-000000000201')
+const HOME_SESSION = testWhaleSessionId('00000000-0000-4000-8000-000000000202')
+const OTHER_SESSION = testWhaleSessionId('00000000-0000-4000-8000-000000000203')
+const HOME_MAILBOX = `whale_session_id:${HOME_SESSION}`
+const OTHER_MAILBOX = `whale_session_id:${OTHER_SESSION}`
 
 class Harness {
   dir = mkdtempSync(path.join(tmpdir(), 'passed-on-question-'))
@@ -39,13 +39,13 @@ class Harness {
       objective: 'ask',
       coordinatorHandle: null,
       coordinatorPaneKey: null,
-      coordinatorOrcaSessionId: ASKER_SESSION
+      coordinatorWhaleSessionId: ASKER_SESSION
     }).id
     this.homeRunId = this.db.createRun({
       objective: 'home',
       coordinatorHandle: null,
       coordinatorPaneKey: null,
-      coordinatorOrcaSessionId: HOME_SESSION
+      coordinatorWhaleSessionId: HOME_SESSION
     }).id
     this.startReconciler()
   }
@@ -74,8 +74,8 @@ class Harness {
       liveSession: (root) => root,
       chatRunning: async (sessionId) => this.running.has(sessionId),
       chatReceiving: (mailbox) => {
-        const sessionId = mailbox.startsWith('orca_session_id:')
-          ? mailbox.slice('orca_session_id:'.length)
+        const sessionId = mailbox.startsWith('whale_session_id:')
+          ? mailbox.slice('whale_session_id:'.length)
           : null
         return sessionId && this.receiving.has(sessionId) ? sessionId : null
       },
@@ -200,7 +200,7 @@ class Harness {
         type: purpose,
         ...(from === this.homeRunMailbox ? { runId: this.homeRunId } : {}),
         payload: botRequestPayload(record, forwardId, from),
-        orcaAuthored: 'bot-request' as const
+        whaleAuthored: 'bot-request' as const
       }
     })
     if (admitted.kind !== 'sent') {
@@ -261,9 +261,9 @@ describe('question passed to another chat of the same agent', () => {
     const forward = harness.db.getMessageById(forwardId)!
     const banner = formatMessageBanner(forward, { peerMail: harness.db })
     expect(banner).toContain(
-      `[Reply: orca orchestration reply --id ${forwardId} --from ${OTHER_MAILBOX} --body '...']`
+      `[Reply: whale orchestration reply --id ${forwardId} --from ${OTHER_MAILBOX} --body '...']`
     )
-    expect(forward.payload).toContain(`orca orchestration reply --id ${forwardId}`)
+    expect(forward.payload).toContain(`whale orchestration reply --id ${forwardId}`)
   })
 
   it('keeps the reply hint on the forwarded mail for side questions and original handoffs', async () => {

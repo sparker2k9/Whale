@@ -304,7 +304,7 @@ it('batches multi-pane cold starts, external-writer rebuilds, and mid-chain inva
   }
 
   // External connection: unrelated writes do zero work; watched writes rebuild in constant queries.
-  const dir = mkdtempSync(join(tmpdir(), 'orca-worker-history-ext-'))
+  const dir = mkdtempSync(join(tmpdir(), 'whale-worker-history-ext-'))
   let conn1: OrchestrationDb | undefined
   let conn2: OrchestrationDb | undefined
   try {

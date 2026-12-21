@@ -4,19 +4,19 @@ import type { RpcDispatchStreamingOptions } from '../dispatch/dispatcher-stream-
 import { CLI_AGENT_CALLER_CLIENT_CAPABILITY } from '../../../../shared/remote-runtime/cli-agent-caller-capability'
 
 export type RpcCallerIdentity =
-  /** The `orca` CLI over the runtime socket, and the in-process bridges that relay it. */
+  /** The `whale` CLI over the runtime socket, and the in-process bridges that relay it. */
   | { kind: 'local-cli' }
   /** All local IPC windows share identity across reload and app restart. */
   | { kind: 'desktop' }
   /** A paired phone or remote desktop, by its device subject, which survives credential rotation.
-   *  `agent`: the orca CLI calling with that device's pairing (`--environment`), not the person using it. */
+   *  `agent`: the whale CLI calling with that device's pairing (`--environment`), not the person using it. */
   | { kind: 'paired-device'; deviceId: string; agent?: true }
 
 export const DESKTOP_RPC_CALLER: RpcCallerIdentity = { kind: 'desktop' }
-/** Stamped by the owner-token runtime socket, which only the local `orca` CLI holds. */
+/** Stamped by the owner-token runtime socket, which only the local `whale` CLI holds. */
 export const LOCAL_CLI_RPC_CALLER: RpcCallerIdentity = { kind: 'local-cli' }
 
-/** The orca CLI agents run, on this host or over a device's pairing; people's windows and phones are not. */
+/** The whale CLI agents run, on this host or over a device's pairing; people's windows and phones are not. */
 export function isAgentRpcCaller(caller: RpcCallerIdentity | undefined): boolean {
   return caller?.kind === 'local-cli' || (caller?.kind === 'paired-device' && caller.agent === true)
 }

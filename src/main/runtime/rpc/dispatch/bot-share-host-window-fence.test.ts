@@ -2,7 +2,7 @@
 // their own computer, and nothing they call reaches the host's window.
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { installFakeAppEnvironment } from '../../../../../config/scripts/test-runtime/environment/vitest-host-ports-setup'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 import { z } from 'zod'
 import { RpcDispatcher } from '../dispatcher'
 import { defineMethod, type RpcAnyMethodDeclaration } from '../core'
@@ -11,7 +11,7 @@ import { callerScopeOf } from '../server/pairing/device-principal'
 import { reachesHostWindow } from '../../../bots/team-share/teammate-rules'
 import { getRuntimeBrowserPageRegistry } from '../../browser/client-pages/runtime-browser-page-registry'
 
-const callerOf = (runtime: OrcaRuntimeService) => ({
+const callerOf = (runtime: WhaleRuntimeService) => ({
   pageDeviceOf: (page: string) => {
     const registered = getRuntimeBrowserPageRegistry(runtime).getPage(page)
     return registered ? (registered.pairedDeviceId ?? null) : undefined
@@ -39,8 +39,8 @@ const clientPage = (browserPageId: string, pairedDeviceId: string) => ({
 })
 
 beforeEach(() => {
-  vi.stubEnv('ORCA_TEST_PAIRED_DEVICE_AS_TEAMMATE', '1')
-  const runtime = new OrcaRuntimeService()
+  vi.stubEnv('WHALE_TEST_PAIRED_DEVICE_AS_TEAMMATE', '1')
+  const runtime = new WhaleRuntimeService()
   getRuntimeBrowserPageRegistry(runtime).publishClientPage(clientPage('own-page', 'desk-b'))
   getRuntimeBrowserPageRegistry(runtime).publishClientPage(clientPage('owners-page', 'desk-owner'))
   // Orchestration methods keep their own access check; none of these cases needs one.
@@ -141,7 +141,7 @@ it('opens a page on the teammate’s own computer, never on the host’s window'
 })
 
 it('streams and drives a named host page, mounted or unmounted, and refuses other devices or pageless calls', () => {
-  const runtime = new OrcaRuntimeService()
+  const runtime = new WhaleRuntimeService()
   getRuntimeBrowserPageRegistry(runtime).publishClientPage(clientPage('own-page', 'desk-b'))
   getRuntimeBrowserPageRegistry(runtime).publishClientPage(clientPage('owners-page', 'desk-owner'))
   const caller = {
@@ -170,7 +170,7 @@ it('streams and drives a named host page, mounted or unmounted, and refuses othe
 })
 
 it('opens a file in a shared list beside the owner’s tabs, moving no screen but the caller’s', () => {
-  const caller = callerOf(new OrcaRuntimeService())
+  const caller = callerOf(new WhaleRuntimeService())
   expect(reachesHostWindow('files.open', { worktree: 'id:wt', relativePath: 'a.ts' }, caller)).toBe(
     false
   )
@@ -213,7 +213,7 @@ it('leaves the tier’s refusals of the host’s own screen in place', async () 
   }
   expect(ran).toEqual([])
   // The host-window check refuses an unclassified method on its own too, for either tier.
-  expect(reachesHostWindow('test.unclassified', {}, callerOf(new OrcaRuntimeService()))).toBe(true)
+  expect(reachesHostWindow('test.unclassified', {}, callerOf(new WhaleRuntimeService()))).toBe(true)
 })
 
 it('admits a teammate’s emulator attach, which streams to their own tab and opens nothing on the host', async () => {
@@ -227,7 +227,7 @@ it('admits a teammate’s emulator attach, which streams to their own tab and op
     reachesHostWindow(
       'emulator.attach',
       { worktree: 'id:wt', navigation: 'host' },
-      callerOf(new OrcaRuntimeService())
+      callerOf(new WhaleRuntimeService())
     )
   ).toBe(true)
 })
@@ -238,7 +238,7 @@ it('is never a teammate in a shipped build, whatever the switch says', () => {
 })
 
 it('reads each param on its own, and matches no page to a caller without a device', () => {
-  const runtime = new OrcaRuntimeService()
+  const runtime = new WhaleRuntimeService()
   // A same-named key of another shape (agent.launch's placement) must not hide `navigation`.
   expect(
     reachesHostWindow(

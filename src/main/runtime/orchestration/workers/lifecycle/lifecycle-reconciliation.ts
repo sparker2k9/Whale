@@ -77,7 +77,7 @@ const noopLog: LogFn = () => {}
 function getPersistedLifecycleRejection(
   payload: Record<string, unknown>
 ): LifecycleRejectionResult | undefined {
-  const rejection = payload._orcaLifecycleRejection
+  const rejection = payload._whaleLifecycleRejection
   if (
     !rejection ||
     typeof rejection !== 'object' ||

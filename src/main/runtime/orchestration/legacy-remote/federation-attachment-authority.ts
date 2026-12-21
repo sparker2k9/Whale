@@ -1,5 +1,5 @@
 import type { RuntimeTerminalCreate } from '../../../../shared/terminal/runtime/runtime-terminal-create-contract'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 import type { OrchestrationDb } from '../db/orchestration-db'
 import { OrchestrationError } from '../orchestration-error'
 import type { FederationEffect } from './federation-effects'
@@ -10,7 +10,7 @@ import {
 
 /** Record created PTY custody before readiness wait so observation and handover pin the exact process. */
 export function recordCreatedFederatedTerminalCustody(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   stage: {
     db: OrchestrationDb
     dispatchId: string
@@ -45,7 +45,7 @@ export function recordCreatedFederatedTerminalCustody(
 }
 
 export function prepareFederatedAttachmentAuthority(args: {
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
   db: OrchestrationDb
   dispatchId: string
   terminalHandle: string

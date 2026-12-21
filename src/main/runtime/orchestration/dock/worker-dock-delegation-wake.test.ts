@@ -5,9 +5,9 @@ import {
   agentSessionLeaseFixture,
   agentSessionRecordFixture
 } from '../../../../shared/agent-session/lifecycle/records/agent-session-record.test-fixture'
-import { formatOrcaSessionAddress } from '../../../../shared/agent-session/identity/orca-session-address'
-import { testOrcaSessionId } from '../../../../shared/agent-session/identity/orca-session-address-test-fixture'
-import type { OrcaSessionId } from '../../../../shared/agent-session/identity/orca-session-address'
+import { formatWhaleSessionAddress } from '../../../../shared/agent-session/identity/whale-session-address'
+import { testWhaleSessionId } from '../../../../shared/agent-session/identity/whale-session-address-test-fixture'
+import type { WhaleSessionId } from '../../../../shared/agent-session/identity/whale-session-address'
 import type { WorkerDockSnapshot } from '../../../../shared/orchestration/dock/worker-dock'
 
 const hostRef: { current: unknown } = { current: null }
@@ -24,9 +24,9 @@ const { workerDockDelegationsBackfilled, WORKER_DOCK_BACKFILL_PAGE } =
   await import('./worker-dock-delegations')
 const { workerDockDelegationWake } = await import('./worker-dock-delegation-wake')
 
-const A = testOrcaSessionId('1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d')
-const B = testOrcaSessionId('3c4d5e6f-7a8b-4c9d-aebf-2a3b4c5d6e7f')
-const C = testOrcaSessionId('4d5e6f7a-8b9c-4dae-bfca-3b4c5d6e7f8a')
+const A = testWhaleSessionId('1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d')
+const B = testWhaleSessionId('3c4d5e6f-7a8b-4c9d-aebf-2a3b4c5d6e7f')
+const C = testWhaleSessionId('4d5e6f7a-8b9c-4dae-bfca-3b4c5d6e7f8a')
 
 function record(sessionId: string, name?: string): AgentSessionRecord {
   return {
@@ -64,17 +64,17 @@ afterEach(() => {
   vi.useRealTimers()
 })
 
-const address = formatOrcaSessionAddress
+const address = formatWhaleSessionAddress
 const microtasks = async () => {
   for (let i = 0; i < 5; i++) {
     await Promise.resolve()
   }
 }
 
-function workerBy(creator: OrcaSessionId): string {
+function workerBy(creator: WhaleSessionId): string {
   const task = db.createTask({ runId: 'run_legacy_local', spec: 'Scan' })
   return db.createStartingWorkerDispatch({
-    creator: { kind: 'session', orcaSessionId: creator },
+    creator: { kind: 'session', whaleSessionId: creator },
     maxDepth: 10,
     taskId: task.id,
     startOptions: { agent: 'codex' }

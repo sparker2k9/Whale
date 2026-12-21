@@ -202,7 +202,7 @@ export function canReleaseWorkerWithoutOwnedTerminal(
   if (
     dispatch.assignee_handle !== null ||
     dispatch.assignee_pane_key !== null ||
-    dispatch.assignee_orca_session_id !== null ||
+    dispatch.assignee_whale_session_id !== null ||
     dispatch.process_incarnation !== null
   ) {
     return false

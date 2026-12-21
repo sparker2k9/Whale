@@ -20,7 +20,7 @@ import type { BotItemOwner } from '../../../../../shared/bots/bot-item-owner'
 import {
   createRunSenderCache,
   mailNoticeMessage,
-  orcaStartOutcome,
+  whaleStartOutcome,
   recordedWorker,
   reportFact,
   type MailSourceMessage,
@@ -38,7 +38,7 @@ export type StructuredMailSourceInput = {
   senderSnapshot: SenderSnapshotResolver
   /** The chat reading it, so an answer to a thread ask it passed on goes back to that thread. */
   sessionId?: string
-  /** Owning bot of Orca-authored item mail, read synchronously from persisted payload metadata. */
+  /** Owning bot of Whale-authored item mail, read synchronously from persisted payload metadata. */
   itemOwner?: BotItemOwner | null
   /** Invocation-scoped cache of immutable sender-dispatch provenance across split retries. */
   provenanceCache?: StructuredMailProvenanceCache
@@ -85,7 +85,7 @@ export function structuredMailBatchSource(input: StructuredMailSourceInput): {
     const accepted = saved?.party.address === address ? saved : undefined
     const reported = group.find(({ report }) => report.kind === 'valid')?.report
     const groupReportedId = reported?.kind === 'valid' ? reported.dispatchId : undefined
-    // Orca's record of the sending Dispatch proves lineage whatever that Dispatch's state at delivery.
+    // Whale's record of the sending Dispatch proves lineage whatever that Dispatch's state at delivery.
     const recordedDispatchId = group[0]!.recorded?.dispatchId
     const oldestCreatedAt = group.map(({ message }) => message.created_at).toSorted()[0]
     const runCache = createRunSenderCache({
@@ -111,12 +111,12 @@ export function structuredMailBatchSource(input: StructuredMailSourceInput): {
       party: AgentMessageSender['party'],
       { message, report, recorded }: GroupEntry
     ): Lineage | undefined => {
-      const startOutcome = orcaStartOutcome(message, recorded)
+      const startOutcome = whaleStartOutcome(message, recorded)
       // Every varying evidence field is keyed so repeated members reuse the first lookup.
       const key = JSON.stringify([
         party.address,
         party.terminalHandle,
-        party.orcaSessionId,
+        party.whaleSessionId,
         input.mailboxHandle,
         input.dispatchId,
         message.run_id,
@@ -182,7 +182,7 @@ export function structuredMailBatchSource(input: StructuredMailSourceInput): {
       runCache.isRunAddress &&
       !accepted &&
       !guardedAnswer &&
-      (sender.party.terminalHandle !== null || sender.party.orcaSessionId !== null)
+      (sender.party.terminalHandle !== null || sender.party.whaleSessionId !== null)
     const afterRunBinding = (createdAt: string | undefined): boolean =>
       runCache.afterRunBinding(createdAt, oldestBoundCoordinator, oldestUtc)
     const memberSenders = new Map<string, AgentMessageSender>()

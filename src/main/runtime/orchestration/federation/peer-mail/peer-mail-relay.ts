@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../whale-runtime'
 import { PeerMailItem } from '../../../../../shared/rpc-contract/orchestration/orchestration-peer-mail-params'
 import type { OrchestrationDb } from '../../db/orchestration-db'
 import type { MessageRow } from '../../db/orchestration-records'
@@ -27,7 +27,7 @@ const PULL_TIMEOUT_MS = PULL_WAIT_MS + 15_000
 
 const PulledPeerMail = lazyZodSchema(() => z.object({ items: z.array(PeerMailItem) }))
 
-/** What this Orca's pull loop last heard from a paired server; nothing until its first pull settles. */
+/** What this Whale's pull loop last heard from a paired server; nothing until its first pull settles. */
 export type PeerServerAnswerStatus = {
   /** When the server last answered a pull (an idle pull answers after its wait). */
   answeredAt?: number
@@ -44,9 +44,9 @@ type Loop = asksLoop.PairedServerAsksHolder & {
   restart?: boolean
 }
 
-/** One pull loop per paired server this Orca opened conversations with or coordinates Runs on. The
+/** One pull loop per paired server this Whale opened conversations with or coordinates Runs on. The
  *  server never dials back: each pull waits there for queued items, imports them, then acknowledges
- *  them. Stops and cancels this Orca owes the server go out on the same loop. */
+ *  them. Stops and cancels this Whale owes the server go out on the same loop. */
 export class PeerMailRelay {
   private readonly loops = new Map<string, Loop>()
   private readonly answers = new Map<string, PeerServerAnswerStatus>()
@@ -55,7 +55,7 @@ export class PeerMailRelay {
   private generation = 0
 
   constructor(
-    private readonly runtime: OrcaRuntimeService,
+    private readonly runtime: WhaleRuntimeService,
     private readonly transport: () => OrchestrationEnvironmentTransport | null
   ) {}
 
@@ -147,7 +147,7 @@ export class PeerMailRelay {
         asksLoop.afterPairedServerPull(this.runtime, loop.asks)
         retryRemoteAskNotices(environmentId)
         if (failures > 0) {
-          // The server answers again: what this Orca owes it goes out now, not after its backoff.
+          // The server answers again: what this Whale owes it goes out now, not after its backoff.
           remoteRunLinks.dueRemoteResendsNow(loop.db, environmentId)
           this.resendOwed(environmentId, loop)
           loop.asksStale = true
@@ -324,7 +324,7 @@ export class PeerMailRelay {
       })
   }
 
-  /** A Run this Orca coordinates there owns its conversation's items; any other is a peer-mail reply. */
+  /** A Run this Whale coordinates there owns its conversation's items; any other is a peer-mail reply. */
   private async importItem(
     db: OrchestrationDb,
     environmentId: string,

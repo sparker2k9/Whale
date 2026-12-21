@@ -1,6 +1,6 @@
 /** A helper agent's permission prompt inside a Claude terminal worker. Claude draws its dialog only
- *  once every PermissionRequest hook returns (probe 2026-11-19, 2.1.326), so while Orca holds it the
- *  worker's terminal shows nothing: Orca holds it only where someone in Orca can answer or see it, and
+ *  once every PermissionRequest hook returns (probe 2026-11-19, 2.1.326), so while Whale holds it the
+ *  worker's terminal shows nothing: Whale holds it only where someone in Whale can answer or see it, and
  *  sends its card at once, since no stop of the lead's names it. */
 import type { AgentHookEventPayload } from '../../../../../shared/agent-hook-listener/listener-event'
 import { claudeSubagentTranscriptPath } from '../../../../../shared/agent-hook-listener/providers/claude/transcripts/claude-subagent-transcript-path'
@@ -29,7 +29,7 @@ export function promptTranscriptPath(event: AgentHookEventPayload): string | nul
 }
 
 /** Holding hides a helper's dialog from the terminal, so only a coordinator that can answer or show it may. */
-export function orcaMayHoldHelper(
+export function whaleMayHoldHelper(
   deps: Pick<TerminalWorkerApprovalHoldsDeps, 'coordinatorApprovals' | 'isChatMailbox'>,
   worker: { db: OrchestrationDb; dispatch: DispatchContextRow }
 ): boolean {

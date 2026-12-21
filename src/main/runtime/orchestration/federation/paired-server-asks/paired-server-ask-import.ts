@@ -3,7 +3,7 @@
 // admitted after the acknowledgment; one from any other server (unset or switch off) waits behind
 // that server's prompt; one for no active agent is declined.
 import { z } from 'zod'
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../whale-runtime'
 import { isGeneratedId } from '../../db/generated-id'
 import type { OrchestrationDb } from '../../db/orchestration-db'
 import {
@@ -77,7 +77,7 @@ function declineBody(machine: string, to: string, reason: PairedServerDeclineRea
 /** Its asker hears it was declined or unpaired by the reply route, so a question settles by its id.
  *  The notice's id follows the ask's, so a replayed import queues no second one. */
 export function declinePairedServerAsk(
-  runtime: Pick<OrcaRuntimeService, 'readMachineName'>,
+  runtime: Pick<WhaleRuntimeService, 'readMachineName'>,
   db: OrchestrationDb,
   ask: { conversationId: string; messageId: string; to: string; subject: string },
   reason: PairedServerDeclineReason = { kind: 'declined' }
@@ -102,7 +102,7 @@ export function declinePairedServerAsk(
 
 /** A held ask is declined once: its row goes, and its asker is told, even when it can't be read. */
 export function declineHeldPairedServerAsk(
-  runtime: Pick<OrcaRuntimeService, 'readMachineName' | 'getOrchestrationDb'>,
+  runtime: Pick<WhaleRuntimeService, 'readMachineName' | 'getOrchestrationDb'>,
   row: PairedServerAskRow,
   reason?: PairedServerDeclineReason
 ): void {
@@ -188,7 +188,7 @@ function openReversedConversation(
 }
 
 function decideAsk(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   db: OrchestrationDb,
   asks: PairedServerAsks,
   item: PulledItem,
@@ -236,7 +236,7 @@ function decideAsk(
 
 /** Imports one item; a replay changes nothing. Returns whether a card now waits for a person. */
 export async function importPairedServerItem(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   db: OrchestrationDb,
   asks: PairedServerAsks,
   item: PulledItem

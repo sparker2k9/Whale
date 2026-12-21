@@ -53,9 +53,9 @@ export function createTables(this: OrchestrationDb): void {
     )
   }
   for (const [table, column] of [
-    ['remote_placements', 'creator_orca_session_id'],
+    ['remote_placements', 'creator_whale_session_id'],
     ['remote_placements', 'creator_pane_key'],
-    ['remote_dispatches', 'creator_orca_session_id'],
+    ['remote_dispatches', 'creator_whale_session_id'],
     ['remote_dispatches', 'creator_pane_key'],
     ['remote_placements', 'creator_handle'],
     ['remote_placements', 'creator_turn_source'],
@@ -80,7 +80,7 @@ export function createTables(this: OrchestrationDb): void {
   // After the columns exist: a chat's tree finds its remote Dispatches as it finds its local ones.
   this.db.exec(`
     CREATE INDEX IF NOT EXISTS idx_remote_dispatches_creator_session
-      ON remote_dispatches(creator_orca_session_id);
+      ON remote_dispatches(creator_whale_session_id);
     CREATE INDEX IF NOT EXISTS idx_remote_dispatches_creator_pane
       ON remote_dispatches(creator_pane_key);
   `)

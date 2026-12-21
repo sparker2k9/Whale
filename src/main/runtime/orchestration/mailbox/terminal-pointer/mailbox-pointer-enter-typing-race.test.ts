@@ -76,7 +76,7 @@ describe('Mailbox pointer initial-Enter typing race', () => {
   it('skips Enter at 500 ms when the user starts typing at 150 ms and delivers once the composer clears across all supported agents', async () => {
     for (const agent of ['claude', 'codex', 'antigravity', 'opencode', 'pi'] as const) {
       vi.useFakeTimers()
-      const db = createDatabase(`orca-pointer-typing-race-${agent}-`)
+      const db = createDatabase(`whale-pointer-typing-race-${agent}-`)
       const { runtime, write } = await createRuntime(db, {
         launchAgent: agent,
         foregroundProcess: foregroundProcessFor(agent),
@@ -148,7 +148,7 @@ describe('Mailbox pointer initial-Enter typing race', () => {
 
   it('keeps instant 500 ms Enter when nobody types (including mouse pointer reports)', async () => {
     vi.useFakeTimers()
-    const db = createDatabase('orca-pointer-no-typing-fast-path-')
+    const db = createDatabase('whale-pointer-no-typing-fast-path-')
     const { runtime, write } = await createRuntime(db, {
       launchAgent: 'claude',
       foregroundProcess: 'claude',
@@ -189,7 +189,7 @@ describe('Mailbox pointer initial-Enter typing race', () => {
   it('skips Enter on Windows even when the longer Codex Enter delay outlasts the 1.5 s active-typing window', async () => {
     host.platform = 'win32'
     vi.useFakeTimers()
-    const db = createDatabase('orca-pointer-windows-long-delay-race-')
+    const db = createDatabase('whale-pointer-windows-long-delay-race-')
     const { runtime, write } = await createRuntime(db, {
       launchAgent: 'codex',
       foregroundProcess: 'codex',

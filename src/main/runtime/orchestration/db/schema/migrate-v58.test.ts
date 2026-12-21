@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import Database from '../../../../sqlite/sync-database'
-import { testOrcaSessionId } from '../../../../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { testWhaleSessionId } from '../../../../../shared/agent-session/identity/whale-session-address-test-fixture'
 import { OrchestrationDb } from '../orchestration-db'
 
 describe('v58 dispatch creator answer delivery ids', () => {
@@ -15,16 +15,16 @@ describe('v58 dispatch creator answer delivery ids', () => {
   })
 
   function seedWithoutColumn(stamp: number) {
-    const directory = mkdtempSync(join(tmpdir(), 'orca-v58-'))
+    const directory = mkdtempSync(join(tmpdir(), 'whale-v58-'))
     directories.push(directory)
     const path = join(directory, 'orchestration.db')
-    const coordinatorSessionId = testOrcaSessionId('00000001')
+    const coordinatorSessionId = testWhaleSessionId('00000001')
     const seeded = new OrchestrationDb(path)
     const run = seeded.createRun({
       objective: 'existing run',
       coordinatorHandle: null,
       coordinatorPaneKey: null,
-      coordinatorOrcaSessionId: coordinatorSessionId
+      coordinatorWhaleSessionId: coordinatorSessionId
     })
     const task = seeded.createTask({ runId: run.id, spec: 'existing task' })
     const dispatch = seeded.createDispatchContext({
@@ -32,7 +32,7 @@ describe('v58 dispatch creator answer delivery ids', () => {
       assigneeHandle: 'worker_00000001',
       creator: {
         kind: 'session',
-        orcaSessionId: coordinatorSessionId,
+        whaleSessionId: coordinatorSessionId,
         turnSource: 'connector',
         answerDeliveryId: 'delivery-before-drop'
       },

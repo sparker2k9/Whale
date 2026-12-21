@@ -1,8 +1,8 @@
 import { expect, it, vi } from 'vitest'
 import { OrchestrationDb } from '../../db/orchestration-db'
-import { OrcaRuntimeService } from '../../../orca-runtime'
+import { WhaleRuntimeService } from '../../../whale-runtime'
 import { partialRuntimeStore } from '../../../construction/test-context/runtime-store-partial-fixture'
-import { getDefaultWorkspaceSession } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultWorkspaceSession } from '../../../../../shared/whale-profiles/constants'
 import type { RuntimeNotifier } from '../../../client/events/runtime-notifier-contract'
 import type { SleepingAgentSessionRecord } from '../../../../../shared/agent-session/lifecycle/agent-session-resume'
 import type { RuntimeResolvedWorktreeCache } from '../../../workspaces/catalog/runtime-resolved-worktree-cache'
@@ -31,7 +31,7 @@ it.each([100, 1_000])(
       ...getDefaultWorkspaceSession(),
       sleepingAgentSessionsByPaneKey: { [paneKey]: record }
     }
-    const runtime = new OrcaRuntimeService(
+    const runtime = new WhaleRuntimeService(
       partialRuntimeStore({
         getWorkspaceSession: () => session,
         getWorkspaceSessionHostIds: () => ['local']

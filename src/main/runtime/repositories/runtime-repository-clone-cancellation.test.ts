@@ -70,7 +70,7 @@ function createCloneController(parent: string) {
 }
 
 it('stops the owning device’s stalled Git clone before releasing its destination', async () => {
-  const parent = await mkdtemp(join(tmpdir(), 'orca-cancel-clone-'))
+  const parent = await mkdtemp(join(tmpdir(), 'whale-cancel-clone-'))
   const target = join(parent, 'incoming')
   const sibling = join(parent, 'existing')
   const { controller, repos } = createCloneController(parent)
@@ -108,14 +108,14 @@ it('stops the owning device’s stalled Git clone before releasing its destinati
     ])
     await expect(controller.cancelForDevice('phone-b', 'clone-a')).resolves.toBe(false)
     expect(
-      (await readdir(parent)).filter((entry) => entry.startsWith('.orca-clone-'))
+      (await readdir(parent)).filter((entry) => entry.startsWith('.whale-clone-'))
     ).toHaveLength(1)
 
     await expect(controller.cancelForDevice('phone-a', 'clone-a')).resolves.toBe(true)
     expect(await cloneOutcome).toBeInstanceOf(RepositoryCloneCancelled)
     await stopped
     await expect(stat(target)).rejects.toMatchObject({ code: 'ENOENT' })
-    expect((await readdir(parent)).filter((entry) => entry.startsWith('.orca-clone-'))).toEqual([])
+    expect((await readdir(parent)).filter((entry) => entry.startsWith('.whale-clone-'))).toEqual([])
     await expect(readFile(join(sibling, 'keep'), 'utf8')).resolves.toBe('existing data')
     expect(repos).toEqual([])
 
@@ -163,8 +163,8 @@ it('keeps a path reserved after cancelling a waiter behind the active clone', as
 })
 
 it('reports a Git failure when cancel arrives during failed clone cleanup', async () => {
-  const parent = await mkdtemp(join(tmpdir(), 'orca-failed-clone-'))
-  const stagingPrefix = join(parent, '.orca-clone-')
+  const parent = await mkdtemp(join(tmpdir(), 'whale-failed-clone-'))
+  const stagingPrefix = join(parent, '.whale-clone-')
   const { controller } = createCloneController(parent)
   const startedCleanup = Promise.withResolvers<void>()
   const finishCleanup = Promise.withResolvers<void>()
@@ -199,7 +199,7 @@ it('reports a Git failure when cancel arrives during failed clone cleanup', asyn
 })
 
 it('refuses to delete a pre-existing directory when a cancellable clone races with it', async () => {
-  const parent = await mkdtemp(join(tmpdir(), 'orca-existing-dir-'))
+  const parent = await mkdtemp(join(tmpdir(), 'whale-existing-dir-'))
   const existing = join(parent, 'incoming')
   const { controller, repos } = createCloneController(parent)
   try {
@@ -216,8 +216,8 @@ it('refuses to delete a pre-existing directory when a cancellable clone races wi
 })
 
 it('waits for verified Git termination before cleaning up a cancelled clone', async () => {
-  const parent = await mkdtemp(join(tmpdir(), 'orca-term-wait-'))
-  const stagingPrefix = join(parent, '.orca-clone-')
+  const parent = await mkdtemp(join(tmpdir(), 'whale-term-wait-'))
+  const stagingPrefix = join(parent, '.whale-clone-')
   const { controller } = createCloneController(parent)
   const startedGit = Promise.withResolvers<void>()
   const childTerminated = Promise.withResolvers<void>()
@@ -250,7 +250,7 @@ it('waits for verified Git termination before cleaning up a cancelled clone', as
     await Promise.resolve()
     await Promise.resolve()
     expect(
-      (await readdir(parent)).filter((entry) => entry.startsWith('.orca-clone-'))
+      (await readdir(parent)).filter((entry) => entry.startsWith('.whale-clone-'))
     ).toHaveLength(1)
 
     terminatedYet = true
@@ -259,7 +259,7 @@ it('waits for verified Git termination before cleaning up a cancelled clone', as
     await expect(cancel).resolves.toBe(true)
     expect(cleanedBeforeTermination).toBe(false)
     expect(await cloneOutcome).toBeInstanceOf(RepositoryCloneCancelled)
-    expect((await readdir(parent)).filter((entry) => entry.startsWith('.orca-clone-'))).toEqual([])
+    expect((await readdir(parent)).filter((entry) => entry.startsWith('.whale-clone-'))).toEqual([])
   } finally {
     childTerminated.resolve()
     vi.mocked(gitExecFileAsync).mockImplementation(realGitExecFileAsync)
@@ -271,7 +271,7 @@ it('waits for verified Git termination before cleaning up a cancelled clone', as
 it.skipIf(process.platform === 'win32')(
   'serializes desktop IPC clone path lock with runtime clones across symlink aliases',
   async () => {
-    const parent = await mkdtemp(join(tmpdir(), 'orca-shared-lock-'))
+    const parent = await mkdtemp(join(tmpdir(), 'whale-shared-lock-'))
     const realDest = join(parent, 'real')
     const aliasDest = join(parent, 'alias')
     await mkdir(realDest)
@@ -326,9 +326,9 @@ it.skipIf(process.platform === 'win32')(
 )
 
 it('preserves independent files placed at destination during active clone cancellation and allows retry after failed staging cleanup', async () => {
-  const parent = await mkdtemp(join(tmpdir(), 'orca-isolated-staging-'))
+  const parent = await mkdtemp(join(tmpdir(), 'whale-isolated-staging-'))
   const target = join(parent, 'incoming')
-  const stagingPrefix = join(parent, '.orca-clone-')
+  const stagingPrefix = join(parent, '.whale-clone-')
   const { controller, repos } = createCloneController(parent)
   const started = Promise.withResolvers<void>()
 
@@ -434,7 +434,7 @@ it('accepts exit-0 commands exceeding maxBuffer when allowTruncatedOutput is ena
 })
 
 it('defers staging cleanup on non-cancel failure until tree termination is proven', async () => {
-  const parent = await mkdtemp(join(tmpdir(), 'orca-noncancel-tree-'))
+  const parent = await mkdtemp(join(tmpdir(), 'whale-noncancel-tree-'))
   const { controller } = createCloneController(parent)
   const treeVerified = Promise.withResolvers<void>()
   const cleanupDone = Promise.withResolvers<void>()
@@ -444,7 +444,7 @@ it('defers staging cleanup on non-cancel failure until tree termination is prove
   })
   vi.mocked(rm).mockImplementation(async (path, options) => {
     const result = await realRm(path, options)
-    if (typeof path === 'string' && path.startsWith(join(parent, '.orca-clone-'))) {
+    if (typeof path === 'string' && path.startsWith(join(parent, '.whale-clone-'))) {
       cleanupDone.resolve()
     }
     return result
@@ -454,13 +454,13 @@ it('defers staging cleanup on non-cancel failure until tree termination is prove
       controller.clone('https://example.invalid/repo.git', parent, undefined, 'incoming')
     ).rejects.toThrow(/Clone failed:/)
     expect(
-      (await readdir(parent)).filter((entry) => entry.startsWith('.orca-clone-'))
+      (await readdir(parent)).filter((entry) => entry.startsWith('.whale-clone-'))
     ).toHaveLength(1)
 
     treeVerified.resolve()
     await cleanupDone.promise
     await vi.waitFor(async () => {
-      expect((await readdir(parent)).filter((entry) => entry.startsWith('.orca-clone-'))).toEqual(
+      expect((await readdir(parent)).filter((entry) => entry.startsWith('.whale-clone-'))).toEqual(
         []
       )
     })
@@ -475,7 +475,7 @@ it('defers staging cleanup on non-cancel failure until tree termination is prove
 it.skipIf(process.platform === 'win32')(
   're-acquires the path lock when an ancestor symlink flips targets while queued',
   async () => {
-    const parent = await mkdtemp(join(tmpdir(), 'orca-retarget-lock-'))
+    const parent = await mkdtemp(join(tmpdir(), 'whale-retarget-lock-'))
     const dirA = join(parent, 'a')
     const dirB = join(parent, 'b')
     const alias = join(parent, 'alias')

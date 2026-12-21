@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { agentSessionFailureFact } from '../../../../../shared/agent-session/failures/agent-session-failure'
 import { agentSessionFailureWords } from '../../../../../shared/agent-session/failures/agent-session-failure-words'
-import { testOrcaSessionId } from '../../../../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { testWhaleSessionId } from '../../../../../shared/agent-session/identity/whale-session-address-test-fixture'
 import { OPENCODE_ACP_DIALECT } from '../../../../acp/acp-dialects/opencode-dialect'
 import { AcpStructuredLane } from '../../../../acp/journal/acp-structured-lane'
 import { deferred } from '../../../../acp/process/testing/acp-scripted-agent.test-support'
@@ -38,7 +38,7 @@ import {
   turnFailureReportId
 } from './worker-turn-failure-settlement'
 
-const SESSION = testOrcaSessionId('7e3b9d15-2c4a-4f86-a0b1-5c9e2d7f3b64')
+const SESSION = testWhaleSessionId('7e3b9d15-2c4a-4f86-a0b1-5c9e2d7f3b64')
 const HANDLE = mintStructuredWorkerHandle()
 const PANE = mintStructuredWorkerPaneKey(SESSION)
 const HOST = { kind: 'local', hostId: 'local' } as const
@@ -306,7 +306,7 @@ describe('settleFailedWorkerTurn', () => {
     await w.failTurn('usageLimitReached', 'work', resetsAt)
     await w.mail()
     expect(escalations()).toHaveLength(1)
-    expect(escalations()[0]?.payload).toContain('orcaContinues')
+    expect(escalations()[0]?.payload).toContain('whaleContinues')
 
     for (const [index, nextReset] of [
       resetsAt,
@@ -343,7 +343,7 @@ describe('settleFailedWorkerTurn', () => {
       await w.mail()
       expect(escalations()).toHaveLength(index + 1)
     }
-    expect(escalations().at(-1)?.payload).not.toContain('orcaContinues')
+    expect(escalations().at(-1)?.payload).not.toContain('whaleContinues')
   })
 
   it('queues one remote quota escalation before output drains, including after a rolled-back enqueue', async () => {

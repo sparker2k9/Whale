@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { gitExecFileAsync } from '../../git/command-runner/git-exec-file'
 import { Store } from '../../persistence/loading-store/store'
 import { closeTestStores, createSqliteTestStore } from '../../persistence/persistence-test-harness'
-import { OrcaRuntimeService } from '../orca-runtime'
+import { WhaleRuntimeService } from '../whale-runtime'
 import type { RpcRequest } from '../rpc/core'
 import { RpcDispatcher } from '../rpc/dispatcher'
 import { REPO_METHODS } from '../rpc/methods/projects/repo'
@@ -31,7 +31,7 @@ describe('agents-only Windows-drive folder over RPC', () => {
   let store: Store
 
   beforeEach(async () => {
-    sandbox = await realpath(await mkdtemp(join(tmpdir(), 'orca-wsl-drive-rpc-')))
+    sandbox = await realpath(await mkdtemp(join(tmpdir(), 'whale-wsl-drive-rpc-')))
     drive = join(sandbox, 'mnt-c')
     const project = join(drive, 'app')
     await mkdir(project, { recursive: true })
@@ -40,7 +40,7 @@ describe('agents-only Windows-drive folder over RPC', () => {
     restore = simulateWslHostDrive(drive)
     store = createSqliteTestStore(Store, { dataFile: join(sandbox, 'profile', 'data.json') })
     const dispatcher = new RpcDispatcher({
-      runtime: new OrcaRuntimeService(store),
+      runtime: new WhaleRuntimeService(store),
       methods: REPO_METHODS
     })
     call = (method, params) =>

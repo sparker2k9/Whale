@@ -1,8 +1,8 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { OrchestrationDb } from '../../db/orchestration-db'
-import { OrcaRuntimeService } from '../../../orca-runtime'
+import { WhaleRuntimeService } from '../../../whale-runtime'
 import { partialRuntimeStore } from '../../../construction/test-context/runtime-store-partial-fixture'
-import { getDefaultWorkspaceSession } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultWorkspaceSession } from '../../../../../shared/whale-profiles/constants'
 import type { RuntimeNotifier } from '../../../client/events/runtime-notifier-contract'
 import type { SleepingAgentSessionRecord } from '../../../../../shared/agent-session/lifecycle/agent-session-resume'
 import {
@@ -96,7 +96,7 @@ function mount(count: number, manual: boolean, owed = 0) {
       return [record.paneKey, record]
     })
   )
-  const runtime = new OrcaRuntimeService(
+  const runtime = new WhaleRuntimeService(
     partialRuntimeStore({
       getWorkspaceSession: () => ({
         ...getDefaultWorkspaceSession(),
@@ -374,7 +374,7 @@ it.each([100, 1_000])(
       bell.mockClear()
 
       const mail = db.getUndeliveredUnreadMessages(owed[0]).map((row) => row.id)
-      db.markAsRead(mail, { kind: 'orca' })
+      db.markAsRead(mail, { kind: 'whale' })
       await flush()
       expect(bell.mock.calls.map(([change]) => change)).toEqual([
         { held: [], released: [records[held].worktreeId] }
@@ -385,7 +385,7 @@ it.each([100, 1_000])(
       const consume = async (mailbox: string) => {
         db.markAsRead(
           db.getUndeliveredUnreadMessages(mailbox).map((row) => row.id),
-          { kind: 'orca' }
+          { kind: 'whale' }
         )
         await flush()
       }

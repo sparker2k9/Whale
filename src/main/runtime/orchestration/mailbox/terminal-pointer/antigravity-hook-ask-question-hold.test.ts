@@ -83,7 +83,7 @@ function agyHookRow(
 describe('Antigravity turn-end hook and interactive picker mail gate (#61854)', () => {
   it('holds mid-turn mail pre-write while PreToolUse ask_question hook is waiting, delivers on PostToolUse clear, and falls back to picker screen without stale-incarnation wedge', async () => {
     vi.useFakeTimers()
-    const db = createDatabase('orca-agy-hook-ask-question-hold-')
+    const db = createDatabase('whale-agy-hook-ask-question-hold-')
     let hookRows: AgentStatusIpcPayload[] = []
     const { runtime, write } = await createRuntime(db, {
       launchAgent: 'antigravity',
@@ -146,7 +146,7 @@ describe('Antigravity turn-end hook and interactive picker mail gate (#61854)', 
 
   it('defers pre-Enter when Antigravity PreToolUse ask_question hook arrives after pointer staging', async () => {
     vi.useFakeTimers()
-    const db = createDatabase('orca-agy-hook-preenter-hold-')
+    const db = createDatabase('whale-agy-hook-preenter-hold-')
     let hookRows: AgentStatusIpcPayload[] = []
     const { runtime, write } = await createRuntime(db, {
       launchAgent: 'antigravity',

@@ -1,6 +1,6 @@
 // Other chats' candidate workers' activity, refreshed by the chats whose Other chats rows count them
 // and kept apart from those chats' own activity, so their own islands and versions are untouched.
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 import type { OrchestrationDb } from '../db/orchestration-db'
 import {
   activityStore,
@@ -99,7 +99,7 @@ export type WorkerDockElsewhereActivitySource = {
 export function workerDockElsewhereActivitySource(
   db: OrchestrationDb,
   reader: string,
-  runtime: ActivityRuntime & Pick<OrcaRuntimeService, 'subscribeAgentStatusRowChanges'>
+  runtime: ActivityRuntime & Pick<WhaleRuntimeService, 'subscribeAgentStatusRowChanges'>
 ): WorkerDockElsewhereActivitySource {
   const panes = new Set<string>()
   const seen = new Map<string, string>()
