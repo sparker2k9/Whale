@@ -16,7 +16,7 @@ import {
 import { projectStructuredAgentSessionMessages as project } from '../../../shared/agent-session/view/structured-agent-session-message-projection'
 import { createStructuredAgentSessionMessageProjection } from '../../../shared/agent-session/view/structured-agent-session-message-stream'
 import { createStructuredQuestionProjection } from '../../../shared/native-chat/transcript/messages/structured-agent-question-projection'
-import { projectStructuredOrcaCardItem } from '../../../shared/structured-automation-saved-projection'
+import { projectStructuredWhaleCardItem } from '../../../shared/structured-automation-saved-projection'
 import { buildAgentSessionHandoffContext } from '../../../shared/native-chat/transcript/agent-session-handoff-context'
 import { projectNativeChatTranscriptMessages } from '../../../shared/native-chat/transcript/native-chat-transcript-projection'
 import { projectSavedChatContextItems } from '../conversation-context/agent-session-saved-prompt-text'
@@ -24,9 +24,9 @@ import { restartContinuationEnvelope } from '../agent-session-wire/recovery/stru
 
 it('keeps restart attribution through replay without changing agent bytes or hiding a human copy', () => {
   const prompt =
-    "Orca restarted, so your previous reply was cut off partway through. Before continuing, check whether your most recent action completed — don't repeat it if it did. Then carry on."
+    "Whale restarted, so your previous reply was cut off partway through. Before continuing, check whether your most recent action completed — don't repeat it if it did. Then carry on."
   const success =
-    'Orca asked this agent to continue after a restart. Your own prompt was not re-sent.'
+    'Whale asked this agent to continue after a restart. Your own prompt was not re-sent.'
   const { body, envelope } = restartContinuationEnvelope('s', 1, {}, 'resume')
   const untagged: AgentJournalMessageItem = {
     kind: 'message',
@@ -40,8 +40,8 @@ it('keeps restart attribution through replay without changing agent bytes or hid
     itemId: string,
     body: AgentJournalRenderItem['body']
   ): AgentJournalRenderItem => ({ itemId, sequence, revision: 1, observedAt: sequence, body })
-  const resume = item(2, 'orca:resume', body)
-  const note = item(3, 'orca:restart-continuation%3As%3A3', { kind: 'status', text: success })
+  const resume = item(2, 'whale:resume', body)
+  const note = item(3, 'whale:restart-continuation%3As%3A3', { kind: 'status', text: success })
   const cursor = { epoch: 'e', sequence: 2 }
   const page = {
     sessionId: 's',
@@ -81,10 +81,10 @@ it('keeps restart attribution through replay without changing agent bytes or hid
     wire({
       type: 'older-page',
       requestedCursor: cursor,
-      page: { ...page, direction: 'before', items: [item(1, 'orca:older', body)] }
+      page: { ...page, direction: 'before', items: [item(1, 'whale:older', body)] }
     })
   )
-  expect(older.items.map((row) => row.itemId)).toEqual(['orca:older', 'orca:resume', note.itemId])
+  expect(older.items.map((row) => row.itemId)).toEqual(['whale:older', 'whale:resume', note.itemId])
   const retained = reduce(
     older,
     wire({
@@ -101,8 +101,8 @@ it('keeps restart attribution through replay without changing agent bytes or hid
       }
     })
   )
-  expect(retained.items.map((row) => row.itemId)).toEqual(['orca:older', 'orca:resume'])
-  const desktop = createStructuredQuestionProjection(projectStructuredOrcaCardItem)
+  expect(retained.items.map((row) => row.itemId)).toEqual(['whale:older', 'whale:resume'])
+  const desktop = createStructuredQuestionProjection(projectStructuredWhaleCardItem)
   const stream = createStructuredAgentSessionMessageProjection(desktop.messages)
   for (const state of [snapshot, delta, older, retained]) {
     const rows = stream(state.items, [], [])
@@ -124,7 +124,7 @@ it('keeps restart attribution through replay without changing agent bytes or hid
       )
     ).toBe(`[user] ${prompt}`)
   }
-  const human = item(4, 'orca:copy', { ...untagged, typedBy: { by: 'host' } })
+  const human = item(4, 'whale:copy', { ...untagged, typedBy: { by: 'host' } })
   for (const dispatchState of ['accepted', 'pending', 'unknown', 'rejected'] as const) {
     const submission: AgentJournalSubmission = {
       clientMessageId: 'copy',

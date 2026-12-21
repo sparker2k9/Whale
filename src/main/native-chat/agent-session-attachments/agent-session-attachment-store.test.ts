@@ -1,4 +1,4 @@
-// @orca-isolated-worker -- Suite hooks own the temporary SQL worker bundle.
+// @whale-isolated-worker -- Suite hooks own the temporary SQL worker bundle.
 import { access, chmod, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { basename, dirname, join } from 'node:path'
@@ -95,7 +95,7 @@ afterEach(async () => {
 })
 
 it('keeps a legacy-claimed image when a write fails and its folder cannot be read', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-attachment-store-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-attachment-store-'))
   roots.push(root)
   const store = new AgentSessionAttachmentStore(agentSessionAttachmentStoreRoot(root), {
     hasSession: () => true
@@ -145,7 +145,7 @@ const exists = (path: string) =>
   )
 
 async function storeIn() {
-  const parent = await mkdtemp(join(tmpdir(), 'orca-attachment-store-'))
+  const parent = await mkdtemp(join(tmpdir(), 'whale-attachment-store-'))
   roots.push(parent)
   // Not created yet: the first upload or write makes it.
   const root = join(parent, 'attachments')

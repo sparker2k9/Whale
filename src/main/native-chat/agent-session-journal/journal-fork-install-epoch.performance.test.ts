@@ -86,7 +86,7 @@ const textMessage = (text: string) => ({
 // Guards PR #68957: fork install commits carry the installed physical epoch, so SqlAgentSessionJournal
 // must not issue an extra database.sessionEpoch lookup on plain or first-message fork install.
 it('skips database.sessionEpoch on fork install and retains it for ordinary epoch-replace', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-fork-epoch-perf-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-fork-epoch-perf-'))
   roots.push(root)
   const store = await openTestAgentSessionRecordStore(root)
   const database = await openTestAgentSessionDatabase(root)

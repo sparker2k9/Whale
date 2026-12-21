@@ -2,7 +2,7 @@ import type Database from '../../sqlite/sync-database'
 import type { AgentJournalCursor } from '../../../shared/agent-session/journal/agent-session-journal-identity'
 import type { AgentJournalRenderItem } from '../../../shared/agent-session/journal/agent-session-journal-types'
 import { latestStructuredAgentSessionPrompt } from '../../../shared/agent-session/requests/structured-agent-session-latest-request'
-import { antigravityUserDisplayText } from '../../../shared/agent-session/view/messages/antigravity-orca-context-prefix'
+import { antigravityUserDisplayText } from '../../../shared/agent-session/view/messages/antigravity-whale-context-prefix'
 import {
   readAgentJournalTurn,
   readAgentJournalTurnOutcome

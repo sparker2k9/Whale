@@ -34,7 +34,7 @@ afterEach(async () => {
 // PR #53353 (M2): Native chat streaming commits must stay at <= 2 reader requests and 1 write per commit
 // when no queued cards are waiting (caching latestStop and gating empty-queue drain claims).
 it('keeps reader requests <= 2 and writes at 1 per streaming commit when queue is empty', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-m2-io-budget-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-m2-io-budget-'))
   roots.push(root)
   let clock = BASE_TIME
 
@@ -187,7 +187,7 @@ it('keeps reader requests <= 2 and writes at 1 per streaming commit when queue i
   })
   const turn = await journal.appendItem(
     { provider: 'claude', sessionId: SESSION_ID, uuid: 'turn-1' },
-    { kind: 'turn', turnId: 'turn-1', state: 'running', userItemId: 'orca:msg-1' },
+    { kind: 'turn', turnId: 'turn-1', state: 'running', userItemId: 'whale:msg-1' },
     { fence, ownerFence: fence, turnScope: AGENT_JOURNAL_THREAD_SCOPE }
   )
   // Warm initial status observation once before measuring steady-state streaming commits.

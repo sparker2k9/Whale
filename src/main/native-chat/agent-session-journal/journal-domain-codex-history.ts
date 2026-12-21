@@ -116,7 +116,7 @@ export function readJournalDomainCodexHistory(
     if (row.outside === 1) {
       outsidePos = newer(outsidePos, position)
     }
-    if (row.message_role === 'user' && parseAgentJournalItemKey(itemId)?.provider === 'orca') {
+    if (row.message_role === 'user' && parseAgentJournalItemKey(itemId)?.provider === 'whale') {
       nativePromptKeys.add(itemId)
       nativePos = newer(nativePos, position)
     }

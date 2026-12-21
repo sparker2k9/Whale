@@ -34,7 +34,7 @@ import type { JournalItemEcho } from './projection/journal-item-echo'
 import type { JournalInputRead, JournalInputReadResult } from './journal-input-reads'
 import type { HostUsageLimitCut } from '../agent-session-wire/recovery/structured-agent-session-usage-limit-chain'
 import type { JournalStatusState } from './journal-status-state'
-import type { NativeChatOrcaStopCut } from '../../../shared/native-chat/transcript/continuation/native-chat-orca-stop-cut'
+import type { NativeChatWhaleStopCut } from '../../../shared/native-chat/transcript/continuation/native-chat-whale-stop-cut'
 import type {
   JournalStatusIndicatorRead,
   JournalStatusIndicators
@@ -97,7 +97,7 @@ export type JournalSqlPointRead = {
     | { kind: 'usage-limit-cut' }
     | { kind: 'usage-limit-sweep-cut' }
     | { kind: 'usage-limit-cut-bounded'; maxRows: number }
-    | { kind: 'orca-stop-cut' }
+    | { kind: 'whale-stop-cut' }
     | { kind: 'input-read'; operation: JournalInputRead }
     | { kind: 'metadata' }
     | { kind: 'item'; itemId: string }
@@ -155,7 +155,7 @@ export type JournalSqlPointReadResult =
   | { kind: 'usage-limit-cut'; cut: HostUsageLimitCut | null }
   | { kind: 'usage-limit-sweep-cut'; cut: HostUsageLimitCut | null }
   | { kind: 'usage-limit-cut-bounded'; bounded: boolean; cut: HostUsageLimitCut | null }
-  | { kind: 'orca-stop-cut'; cut: NativeChatOrcaStopCut | null }
+  | { kind: 'whale-stop-cut'; cut: NativeChatWhaleStopCut | null }
   | { kind: 'input-read'; result: JournalInputReadResult }
   | {
       kind: 'metadata'

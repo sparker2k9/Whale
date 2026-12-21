@@ -21,7 +21,7 @@ import {
 } from '../../../shared/agent-session/failures/agent-session-failure'
 import { agentJournalSubmissionKey } from '../../../shared/agent-session/journal/agent-session-journal-item-key'
 import { codexBrowserCompletionTitle } from '../../../shared/agent-session/journal/codex-browser-completion'
-import { antigravityUserDisplayText } from '../../../shared/agent-session/view/messages/antigravity-orca-context-prefix'
+import { antigravityUserDisplayText } from '../../../shared/agent-session/view/messages/antigravity-whale-context-prefix'
 import type { JournalSqlStatusContext } from './journal-sql-status-context'
 import { compareJournalStatusPositions, type JournalStatusItem } from './journal-status-items'
 import { resolveQuietSqlAssistant } from './journal-sql-quiet-answer'

@@ -1,4 +1,4 @@
-// @orca-isolated-worker -- Suite hooks own the temporary SQL worker bundle.
+// @whale-isolated-worker -- Suite hooks own the temporary SQL worker bundle.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { journalSqlWorkerPath } from './journal-sql-worker-bundle.test-fixture'

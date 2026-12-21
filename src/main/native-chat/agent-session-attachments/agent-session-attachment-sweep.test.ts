@@ -1,4 +1,4 @@
-// @orca-isolated-worker -- Suite hooks own the temporary SQL worker bundle.
+// @whale-isolated-worker -- Suite hooks own the temporary SQL worker bundle.
 import { mkdir, mkdtemp, readFile, readdir, rm, utimes, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -27,7 +27,7 @@ const ORPHAN = '7c2d9e10-3f4a-4b5c-8d6e-2f1a0b9c8d02'
 async function withSweep(
   run: (database: JournalSqlDatabase, store: AgentSessionAttachmentStore) => Promise<void>
 ) {
-  const root = await mkdtemp(join(tmpdir(), 'orca-attachment-sweep-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-attachment-sweep-'))
   const database = await JournalSqlDatabase.open(root, {
     writerPath: journalSqlWorkerPath(),
     readerPath: journalSqlReaderPath(),

@@ -23,7 +23,7 @@ import { SqliteIdleShrinkTimer } from '../../sqlite/row-cache/sqlite-idle-shrink
 import { setJournalStoredOutputWrites, settleJournalLazyOutputs } from './journal-stored-output'
 import { setJournalTextTailWrites } from './journal-text-tail-writes'
 
-installWorkerSendLedger('orca-journal-sql-writer')
+installWorkerSendLedger('whale-journal-sql-writer')
 
 if (
   !parentPort ||

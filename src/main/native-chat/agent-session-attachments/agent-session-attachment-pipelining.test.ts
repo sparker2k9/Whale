@@ -44,7 +44,7 @@ afterEach(async () => {
 })
 
 async function createStore(byteLength: number) {
-  const root = await mkdtemp(join(tmpdir(), 'orca-attachment-pipeline-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-attachment-pipeline-'))
   roots.push(root)
   const store = new AgentSessionAttachmentStore(join(root, 'attachments'), {
     hasSession: () => true

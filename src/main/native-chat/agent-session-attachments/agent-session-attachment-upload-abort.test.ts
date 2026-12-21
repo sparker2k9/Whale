@@ -68,7 +68,7 @@ function hold(path: string): () => void {
 }
 
 async function storeIn() {
-  const parent = await mkdtemp(join(tmpdir(), 'orca-attachment-abort-'))
+  const parent = await mkdtemp(join(tmpdir(), 'whale-attachment-abort-'))
   roots.push(parent)
   const root = join(parent, 'attachments')
   const store = new AgentSessionAttachmentStore(root, { hasSession: () => true })

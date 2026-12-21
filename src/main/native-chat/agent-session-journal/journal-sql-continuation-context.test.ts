@@ -700,7 +700,7 @@ it('includes active thread goal in provider handoff text and omits it after cont
     runJournalTransaction(db, () => {
       writeJournalDomainCurrentItem(db, target, {
         item: {
-          itemId: 'orca:clear-1',
+          itemId: 'whale:clear-1',
           sequence: 3,
           revision: 1,
           observedAt: 3,
@@ -738,7 +738,7 @@ it('projects Codex turn/plan/updated status frame into handoff state while keepi
       ]
     }),
     {
-      itemId: 'orca:unrelated-status',
+      itemId: 'whale:unrelated-status',
       sequence: 3,
       revision: 1,
       observedAt: 3,

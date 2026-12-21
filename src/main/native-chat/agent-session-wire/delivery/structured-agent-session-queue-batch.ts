@@ -21,7 +21,7 @@ import {
   unbindLiveBatchTurn
 } from '../providers/structured-agent-session-dispatch-input'
 import { openForWrite } from '../operations/structured-agent-session-send-preparation'
-import { refusingNewerOrcaJournal } from '../../agent-session-journal/replay/journal-open-failure'
+import { refusingNewerWhaleJournal } from '../../agent-session-journal/replay/journal-open-failure'
 import {
   mutateStructuredAgentSession,
   type StructuredAgentSessionMutationContext
@@ -174,7 +174,7 @@ export function sendAllQueuedStructuredAgentMessages(
     context,
     caller,
     envelope,
-    { ...plan, run: (ctx) => refusingNewerOrcaJournal(plan.run(ctx)) },
+    { ...plan, run: (ctx) => refusingNewerWhaleJournal(plan.run(ctx)) },
     async (decision) => {
       if (
         decision === 'admit' &&

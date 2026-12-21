@@ -21,8 +21,8 @@ export function journalLegacySourcePending(
   )
 }
 
-/** Chats an older Orca saved that a later launch may still absorb into this store. */
-export async function readOlderOrcaChatsPending(
+/** Chats an older Whale saved that a later launch may still absorb into this store. */
+export async function readOlderWhaleChatsPending(
   database: Pick<JournalSqlDatabase, 'readers' | 'stateDirectory'>
 ): Promise<boolean> {
   const [saved, current] = await Promise.all([

@@ -33,7 +33,7 @@ import {
 const tempDirs: string[] = []
 
 function createTempDir(): string {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-structured-cmd-'))
+  const dir = mkdtempSync(join(tmpdir(), 'whale-structured-cmd-'))
   tempDirs.push(dir)
   return dir
 }

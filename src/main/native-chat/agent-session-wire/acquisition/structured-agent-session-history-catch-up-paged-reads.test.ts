@@ -63,7 +63,7 @@ afterEach(async () => {
 })
 
 async function openJournal() {
-  const root = await mkdtemp(join(tmpdir(), 'orca-paged-catch-up-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-paged-catch-up-'))
   const journal = await journals.open({
     identity: {
       sessionId: SESSION,
@@ -226,7 +226,7 @@ async function catchUpClaude(
   sink: StructuredAgentSessionEventSink,
   logger?: StructuredAgentSessionLogger
 ) {
-  const root = await mkdtemp(join(tmpdir(), 'orca-paged-claude-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-paged-claude-'))
   cleanups.push(() => rm(root, { recursive: true, force: true }))
   await mkdir(join(root, 'projects'), { recursive: true })
   const transcriptPath = join(root, 'projects', `${CLAUDE_PROVIDER}.jsonl`)

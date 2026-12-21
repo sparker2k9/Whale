@@ -74,7 +74,7 @@ async function createEnv() {
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] })
   let clock = NOW + 10_000
   let inSer = 0
-  const root = await mkdtemp(join(tmpdir(), 'orca-a2-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-a2-'))
   roots.push(root)
   const db = await testDb.openTestAgentSessionDatabase(join(root, 'state'))
   const { logger } = recordingStructuredAgentSessionLogger()
@@ -271,7 +271,7 @@ describe('foreground gone-run pending repair in host memory (Proof #3)', () => {
     const env = await createEnv()
     const home = join(env.root, 'codex')
     vi.stubEnv('CODEX_SQLITE_HOME', '')
-    vi.spyOn(codexHomes, 'resolveOrcaManagedCodexHomePath').mockReturnValue(join(env.root, 'm'))
+    vi.spyOn(codexHomes, 'resolveWhaleManagedCodexHomePath').mockReturnValue(join(env.root, 'm'))
     vi.spyOn(codexHomes, 'getSystemCodexHomePath').mockReturnValue(join(env.root, 's'))
     const v = codexView('chat-cx', home)
     env.store.setView(v)

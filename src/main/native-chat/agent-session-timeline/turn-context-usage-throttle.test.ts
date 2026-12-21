@@ -174,7 +174,7 @@ describe('mid-turn contextUsage throttling', () => {
       {
         turnId: 'turn-1',
         sessionId: 'claude-sess',
-        userItemId: 'orca:u1',
+        userItemId: 'whale:u1',
         startedAt: 1_000
       },
       1_000
@@ -423,7 +423,7 @@ describe('mid-turn contextUsage throttling', () => {
     facts = new ClaudeContextFacts(turn, tap.sink)
     facts.modelWritten('claude-opus-5-5[1m]')
     turn.open(
-      { turnId: 'turn-1', sessionId: 'claude-sess', userItemId: 'orca:u1', startedAt: 1_000 },
+      { turnId: 'turn-1', sessionId: 'claude-sess', userItemId: 'whale:u1', startedAt: 1_000 },
       1_000
     )
     const msg = (inputTokens: number, outputTokens: number) => ({

@@ -52,7 +52,7 @@ function answerWith(stateDirectory: string, uploadId: string): JournalWriterComm
 
 // Without the claim, the sweep deletes an upload only an answer names while the agent still reads it.
 it("claims an answer's uploaded file for its chat, and refuses one no longer stored", () => {
-  const stateDirectory = mkdtempSync(join(tmpdir(), 'orca-answer-claims-'))
+  const stateDirectory = mkdtempSync(join(tmpdir(), 'whale-answer-claims-'))
   roots.push(stateDirectory)
   const upload = join(agentSessionAttachmentStoreRoot(stateDirectory), STORED)
   mkdirSync(upload, { recursive: true })

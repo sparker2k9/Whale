@@ -46,7 +46,7 @@ afterEach(() => {
 const key = (identity: AgentJournalItemIdentity) => agentJournalItemKey(identity)
 const codexKey = (threadId: string, turnId: string, ordinal: number) =>
   key({ provider: 'codex', threadId, turnId, ordinal })
-const orcaKey = (clientMessageId: string) => key({ provider: 'orca', clientMessageId })
+const whaleKey = (clientMessageId: string) => key({ provider: 'whale', clientMessageId })
 const commandTurnItem = structuredAgentSessionCommandTurn('cmd-1').itemId
 
 let sequence = 0
@@ -104,38 +104,38 @@ function adversarialJournal(): Database.Database {
   databases.push(db)
   sequence = 0
   const text: NativeChatBlock[] = [{ type: 'text', text: BIG }]
-  row(db, orcaKey('send-1'), { kind: 'message', role: 'user', blocks: text })
+  row(db, whaleKey('send-1'), { kind: 'message', role: 'user', blocks: text })
   row(
     db,
     codexKey(THREAD, 'turn-a', 1),
     { kind: 'message', role: 'assistant', blocks: text },
-    { turnScope: { kind: 'turn', turnItemId: orcaKey('turn:a') } }
+    { turnScope: { kind: 'turn', turnItemId: whaleKey('turn:a') } }
   )
   row(
     db,
-    orcaKey('turn:a'),
+    whaleKey('turn:a'),
     {
       kind: 'turn',
-      turnId: 'orca-turn-a',
+      turnId: 'whale-turn-a',
       state: 'completed',
       providerTurnId: 'turn-a',
-      userItemId: orcaKey('send-1')
+      userItemId: whaleKey('send-1')
     },
     {},
     'future'
   )
   row(
     db,
-    orcaKey('turn:b'),
-    { kind: 'turn', turnId: 'orca-turn-b', state: 'running', providerTurnId: 'turn-b' },
+    whaleKey('turn:b'),
+    { kind: 'turn', turnId: 'whale-turn-b', state: 'running', providerTurnId: 'turn-b' },
     {},
     'future'
   )
   row(
     db,
-    orcaKey('codex-item:thread-1:item-1'),
+    whaleKey('codex-item:thread-1:item-1'),
     { kind: 'tool-call', name: 'shell', input: { command: BIG }, state: 'running' },
-    { turnScope: { kind: 'turn', turnItemId: orcaKey('turn:b') } }
+    { turnScope: { kind: 'turn', turnItemId: whaleKey('turn:b') } }
   )
   row(
     db,
@@ -147,7 +147,7 @@ function adversarialJournal(): Database.Database {
     }),
     { kind: 'status', text: BIG, turnLifecycle: { turnId: 'turn-c', state: 'completed' } }
   )
-  row(db, orcaKey('cards'), {
+  row(db, whaleKey('cards'), {
     kind: 'message',
     role: 'assistant',
     blocks: [
@@ -195,7 +195,7 @@ function adversarialJournal(): Database.Database {
   )
   row(
     db,
-    orcaKey('turn:child'),
+    whaleKey('turn:child'),
     { kind: 'turn', turnId: 'child-turn', state: 'completed' },
     { agentId: 'child-2' },
     'future'
@@ -210,7 +210,7 @@ function adversarialJournal(): Database.Database {
   })
   row(
     db,
-    orcaKey('background-1'),
+    whaleKey('background-1'),
     {
       kind: 'message',
       role: 'assistant',
@@ -266,7 +266,7 @@ it('gives every preview visitor the same answer from previews as from whole item
   const sections = await messageSections(reads)
   expect(shortened).toBeGreaterThan(5)
   expect(await messageSections(wholeItemReads(reads))).toEqual(sections)
-  expect(sections.get(orcaKey('background-1'))).toBe(HELPER)
+  expect(sections.get(whaleKey('background-1'))).toBe(HELPER)
 
   // Each visitor found what the rows hold, so equal answers are not empty ones.
   expect([...previews.codex.known].sort()).toEqual(['turn-a', 'turn-b', 'turn-c'])
@@ -279,14 +279,14 @@ it('gives every preview visitor the same answer from previews as from whole item
   expect([...previews.pi.accounted]).toEqual(['rec-1'])
   expect(previews.claudeTurns).toBe(2)
   expect(previews.claudeNewest).toBeUndefined()
-  db.prepare('UPDATE journal_items SET hidden=1 WHERE item_id=?').run(orcaKey('turn:b'))
+  db.prepare('UPDATE journal_items SET hidden=1 WHERE item_id=?').run(whaleKey('turn:b'))
   const signal = new AbortController().signal
   expect(await reads.claudeHistoryHead('claude-session', signal)).toEqual({
     turns: 1,
     newest: 'u2'
   })
   expect(await reads.claudeHistoryHead('missing', signal)).toEqual({ turns: 1 })
-  db.prepare('UPDATE journal_items SET hidden=1 WHERE item_id=?').run(orcaKey('turn:a'))
+  db.prepare('UPDATE journal_items SET hidden=1 WHERE item_id=?').run(whaleKey('turn:a'))
   expect(await reads.claudeHistoryHead('claude-session', signal)).toEqual({ turns: 0 })
   expect(previews.commandStopped).toBe(true)
 })
@@ -294,7 +294,7 @@ it('gives every preview visitor the same answer from previews as from whole item
 it('keeps a kept chat finding a running command by its whole input', async () => {
   const db = adversarialJournal()
   const saved = await savedRunningCodexRows(previewJournalReads(db), THREAD)
-  expect(saved.commands).toEqual([[THREAD, 'item-1', orcaKey('codex-item:thread-1:item-1')]])
+  expect(saved.commands).toEqual([[THREAD, 'item-1', whaleKey('codex-item:thread-1:item-1')]])
 })
 
 const legacy = (recordId: string) =>
@@ -308,7 +308,7 @@ function antigravityRewindJournal(): Database.Database {
   const provider = 'agy-conv-1'
   for (const [index, send] of ['send-1', 'send-2'].entries()) {
     const turnId = legacy(`turn-lifecycle:p:${provider}:prompt:${send}`)
-    row(db, orcaKey(send), {
+    row(db, whaleKey(send), {
       kind: 'message',
       role: 'user',
       blocks: [{ type: 'text', text: `prompt ${index}` }]
@@ -318,7 +318,7 @@ function antigravityRewindJournal(): Database.Database {
       turnId: `p:${provider}:prompt:${send}`,
       state: 'completed',
       outcome: 'success',
-      userItemId: orcaKey(send)
+      userItemId: whaleKey(send)
     })
     row(
       db,
@@ -415,7 +415,7 @@ it('plans an Antigravity rewind from previews exactly as from whole items', asyn
     [legacy('item:p:agy-conv-1:stream:notes'), 2],
     [legacy('item:p:agy-conv-1:reply:send-2'), 1],
     [legacy('turn-lifecycle:p:agy-conv-1:prompt:send-2'), 1],
-    [orcaKey('send-2'), 1]
+    [whaleKey('send-2'), 1]
   ])
 })
 
@@ -424,8 +424,8 @@ it('retains receipt progress, queued prompts, nested cards and first-agent/last-
   databases.push(db)
   sequence = 0
   const message: AgentJournalItemBody = { kind: 'message', role: 'user', blocks: [] }
-  row(db, orcaKey('accepted'), message)
-  row(db, orcaKey('turn'), {
+  row(db, whaleKey('accepted'), message)
+  row(db, whaleKey('turn'), {
     kind: 'turn',
     state: 'completed',
     turnId: 'local',
@@ -457,7 +457,7 @@ it('retains receipt progress, queued prompts, nested cards and first-agent/last-
       { agentId, producerKind: 'agent', providerParentRef, attempt }
     )
   }
-  row(db, orcaKey('queued'), message, { sequence: 12 })
+  row(db, whaleKey('queued'), message, { sequence: 12 })
   row(
     db,
     key({ provider: 'legacy', agent: 'pi', sessionId: 'pi:id', recordId: 'rec:1' }),
@@ -465,9 +465,9 @@ it('retains receipt progress, queued prompts, nested cards and first-agent/last-
     { sequence: 13 }
   )
   db.exec(`INSERT INTO journal_submission_attempts(session_id,epoch,message_id,attempt_sequence,attempt_index,current,item_id,ordinal,submitted_at,accepted_sequence,fingerprint,dispatch_state,queued,codex_thread_id,codex_turn_id,payload_json) VALUES
- ('chat','epoch','accepted',1,0,1,'orca:accepted',1,1,4,'fp','accepted',0,'thread-1','receipt','{"clientMessageId":"accepted","providerItemId":"codex:thread-1:receipt:0","dispatchState":"accepted"}'),
- ('chat','epoch','queued',2,0,1,'orca:queued',2,1,12,'fp','pending',1,NULL,NULL,'{"clientMessageId":"queued","handoverRecorded":true,"dispatchState":"pending"}'),
- ('chat','epoch','missing',3,0,1,'orca:missing',3,1,NULL,'fp','unknown',0,NULL,NULL,'{"clientMessageId":"missing","dispatchState":"unknown"}');
+ ('chat','epoch','accepted',1,0,1,'whale:accepted',1,1,4,'fp','accepted',0,'thread-1','receipt','{"clientMessageId":"accepted","providerItemId":"codex:thread-1:receipt:0","dispatchState":"accepted"}'),
+ ('chat','epoch','queued',2,0,1,'whale:queued',2,1,12,'fp','pending',1,NULL,NULL,'{"clientMessageId":"queued","handoverRecorded":true,"dispatchState":"pending"}'),
+ ('chat','epoch','missing',3,0,1,'whale:missing',3,1,NULL,'fp','unknown',0,NULL,NULL,'{"clientMessageId":"missing","dispatchState":"unknown"}');
  INSERT INTO journal_send_receipts VALUES ('chat','epoch','accepted',8,'{}')`)
   const reads = previewJournalReads(db)
   const journal = previewHistoryJournal(reads)
@@ -475,7 +475,9 @@ it('retains receipt progress, queued prompts, nested cards and first-agent/last-
   const codex = await readCodexHistoryJournalView(journal, THREAD, signal, false, true)
   expect([...codex.known]).toEqual(['remote', 'receipt'])
   expect(codex.workingHelpers).toEqual(new Map([['nested', 'a']]))
-  expect(codex.nativePromptKeys).toEqual(new Set(['orca:accepted', 'orca:queued', 'orca:missing']))
+  expect(codex.nativePromptKeys).toEqual(
+    new Set(['whale:accepted', 'whale:queued', 'whale:missing'])
+  )
   expect([...(codex.unresolvedIds ?? [])]).toEqual(['queued', 'missing'])
   row(
     db,
@@ -508,7 +510,7 @@ it('retains receipt progress, queued prompts, nested cards and first-agent/last-
     })
   }
   expect(await reads.claudeHistoryHead('s:id', signal)).toEqual({ turns: 1, newest: 'first' })
-  row(db, orcaKey('own'), message, { sequence: 14 })
+  row(db, whaleKey('own'), message, { sequence: 14 })
   expect((await readPiHistoryJournalView(journal, lineage)).ownWorkSequence).toBe(14)
 })
 
@@ -518,7 +520,7 @@ it('re-selects settled turns with pre-upgrade dynamicToolCall status diagnostics
   sequence = 0
   const threadId = THREAD
   const turnId = 'turn-1'
-  const turnKey = orcaKey('codex-turn:sess-1:turn-1')
+  const turnKey = whaleKey('codex-turn:sess-1:turn-1')
   row(db, turnKey, {
     kind: 'turn',
     turnId,

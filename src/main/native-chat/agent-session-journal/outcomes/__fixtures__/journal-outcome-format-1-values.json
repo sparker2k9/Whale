@@ -106,7 +106,7 @@
                 "timeoutMs": 30000
               }
             },
-            "orcaStop": {
+            "whaleStop": {
               "cause": "user",
               "turnItemId": "turn-item"
             },
@@ -217,7 +217,7 @@
               "party": {
                 "address": "term_worker",
                 "terminalHandle": "term_worker",
-                "orcaSessionId": null
+                "whaleSessionId": null
               },
               "name": "Worker",
               "relation": "worker"
@@ -268,7 +268,7 @@
           "party": {
             "address": "term_worker",
             "terminalHandle": "term_worker",
-            "orcaSessionId": null
+            "whaleSessionId": null
           },
           "name": "Worker",
           "relation": "worker"
@@ -521,7 +521,7 @@
           "turnId": "turn-1",
           "state": "completed",
           "outcome": "success",
-          "userItemId": "orca:send-1",
+          "userItemId": "whale:send-1",
           "startedAt": 2,
           "requestedAt": 1,
           "completedAt": 3,
@@ -649,7 +649,7 @@
             "timeoutMs": 30000
           }
         },
-        "orcaStop": {
+        "whaleStop": {
           "cause": "user"
         }
       },
@@ -681,7 +681,7 @@
         "turnId": "turn-1",
         "state": "completed",
         "outcome": "success",
-        "userItemId": "orca:send-1",
+        "userItemId": "whale:send-1",
         "startedAt": 2,
         "requestedAt": 1,
         "completedAt": 3,
@@ -952,7 +952,7 @@
                   "timeoutMs": 30000
                 }
               },
-              "orcaStop": {
+              "whaleStop": {
                 "cause": "user",
                 "turnItemId": "turn-item"
               },
@@ -1063,7 +1063,7 @@
                 "party": {
                   "address": "term_worker",
                   "terminalHandle": "term_worker",
-                  "orcaSessionId": null
+                  "whaleSessionId": null
                 },
                 "name": "Worker",
                 "relation": "worker"

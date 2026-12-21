@@ -18,7 +18,7 @@ const RESTART_MAX_DELAY_MS = 5 * 60_000
 
 export function spawnJournalCheckpointWorker(filename: string): WorkerRequestTransport {
   return spawnWorkerThread(journalCheckpointWorkerSource, {
-    name: 'orca-journal-checkpoint',
+    name: 'whale-journal-checkpoint',
     eval: true,
     workerData: {
       filename,

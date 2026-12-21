@@ -133,7 +133,7 @@ export function restoreRetainedJournalInputs(
   for (const [provider, native] of memoryJournalMap(state.aliases)) {
     const identity = parseAgentJournalItemKey(native)
     const receipt =
-      identity?.provider === 'orca' ? state.receipts.get(identity.clientMessageId) : undefined
+      identity?.provider === 'whale' ? state.receipts.get(identity.clientMessageId) : undefined
     if (!receipt || state.itemEchoes.has(provider)) {
       continue
     }
@@ -142,7 +142,9 @@ export function restoreRetainedJournalInputs(
       continue
     }
     const admission =
-      identity?.provider === 'orca' ? state.inputs.sources.get(identity.clientMessageId) : undefined
+      identity?.provider === 'whale'
+        ? state.inputs.sources.get(identity.clientMessageId)
+        : undefined
     const sequence = journalInputSourceSequence(admission)
     const item = state.items.get(native)
     if (sequence === undefined || !item) {

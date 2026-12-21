@@ -9,7 +9,7 @@ import {
 } from './agent-model-catalog-input-stamp'
 
 it('invalidates the catalog stamp when the runnable CLI behind a same-named directory changes', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-catalog-path-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-catalog-path-'))
   try {
     const command = 'fixture-agent'
     const windows = process.platform === 'win32'
@@ -53,7 +53,7 @@ it('invalidates the catalog stamp when the runnable CLI behind a same-named dire
 })
 
 it('resolves relative configFiles and credentialFiles against input.cwd', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-catalog-rel-files-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-catalog-rel-files-'))
   try {
     const command = join(root, process.platform === 'win32' ? 'agent.cmd' : 'agent')
     const workspace = join(root, 'workspace')
@@ -106,7 +106,7 @@ it('resolves relative configFiles and credentialFiles against input.cwd', async 
 })
 
 it('preserves the persisted 6-field stamp format by default and when installPackage inspection finds nothing', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-catalog-legacy-stamp-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-catalog-legacy-stamp-'))
   try {
     const plain = join(root, 'plain-cli')
     await writeFile(plain, Buffer.alloc(8192, 0), { mode: 0o755 })
@@ -171,7 +171,7 @@ it('preserves the persisted 6-field stamp format by default and when installPack
 })
 
 it('invalidates the stamp when a wrapped binary, JS stub runtime, or owning package.json changes', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-catalog-wrapper-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-catalog-wrapper-'))
   try {
     // 1. POSIX shell wrapper pointing to a separate packaged binary + package.json
     const libDir = join(root, 'usr', 'lib', 'pi-coding-agent')

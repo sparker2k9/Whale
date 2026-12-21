@@ -16,7 +16,7 @@ import { createProviderTimelineAssembler } from '../agent-session-timeline/provi
 import type { ProviderTimelineSink } from '../agent-session-timeline/provider-timeline-plan'
 import type { JournalWriterStep } from './writing/journal-writer-step'
 
-const ITEM = 'orca:assistant'
+const ITEM = 'whale:assistant'
 const dirs: string[] = []
 afterEach(() => {
   setJournalTextTailWrites(true)
@@ -137,7 +137,7 @@ it('saves only appended text, reads it whole, and folds at the size bound, a rew
   expect(
     db
       .prepare(`SELECT json_extract(payload_json,'$.body.blocks[0].text') AS text FROM journal_items
-        WHERE item_id='orca:turn-reply'`)
+        WHERE item_id='whale:turn-reply'`)
       .get()!.text
   ).toBe(replyText)
   expect(readText(db).detail).toEqual([{ type: 'text', text }])

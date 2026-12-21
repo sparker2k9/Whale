@@ -2,7 +2,7 @@ import { captureJournalLegacySourceReceipt } from './database/journal-legacy-sou
 import { existsSync, mkdtempSync, rmSync, writeFileSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { spawnProcess } from '@orca/process-host'
+import { spawnProcess } from '@whale/process-host'
 import { afterEach, expect, it } from 'vitest'
 import {
   acquireJournalLegacyFileLock,
@@ -19,11 +19,11 @@ afterEach(async () => {
   }
 })
 
-it.skipIf(process.env.ORCA_JOURNAL_NATIVE_LOCK_TEST !== '1')(
+it.skipIf(process.env.WHALE_JOURNAL_NATIVE_LOCK_TEST !== '1')(
   'excludes a real SQLite process without altering source bytes, then releases on EOF',
   async () => {
     expect(existsSync(await journalLegacyFileLockPath())).toBe(true)
-    const root = mkdtempSync(join(tmpdir(), 'orca-journal-file-lock-'))
+    const root = mkdtempSync(join(tmpdir(), 'whale-journal-file-lock-'))
     cleanups.push(() => rmSync(root, { recursive: true, force: true }))
     const filename = join(root, 'source.db')
     const { db } = openJournalDatabase(filename)
@@ -103,10 +103,10 @@ it.skipIf(process.env.ORCA_JOURNAL_NATIVE_LOCK_TEST !== '1')(
   }
 )
 
-it.skipIf(process.env.ORCA_JOURNAL_NATIVE_LOCK_TEST !== '1')(
+it.skipIf(process.env.WHALE_JOURNAL_NATIVE_LOCK_TEST !== '1')(
   'reports the native open error when the original disappears before lock acquisition',
   async () => {
-    const root = mkdtempSync(join(tmpdir(), 'orca-journal-file-lock-missing-'))
+    const root = mkdtempSync(join(tmpdir(), 'whale-journal-file-lock-missing-'))
     cleanups.push(() => rmSync(root, { recursive: true, force: true }))
     const failed = await acquireJournalLegacyFileLock(
       join(root, 'missing.db'),

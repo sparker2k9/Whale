@@ -57,7 +57,7 @@ function mutate(input: Omit<JournalPromptMutationInput, 'itemId' | 'options'>): 
 }
 
 beforeEach(() => {
-  directory = mkdtempSync(join(tmpdir(), 'orca-prompt-mutation-'))
+  directory = mkdtempSync(join(tmpdir(), 'whale-prompt-mutation-'))
   db = new Database(join(directory, 'journal.sqlite'))
   migrateJournalDomainSchema(db)
   db.prepare(`INSERT INTO journal_chat_state(session_id,workspace_id,epoch,last_sequence,highest_fence)

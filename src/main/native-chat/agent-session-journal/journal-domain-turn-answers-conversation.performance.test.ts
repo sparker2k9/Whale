@@ -43,7 +43,7 @@ function seedTurn({
   steers: number
   matchingSteerIndex?: number
 }) {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-turn-answers-'))
+  const dir = mkdtempSync(join(tmpdir(), 'whale-turn-answers-'))
   dirs.push(dir)
   const db = new Database(join(dir, 'journal.sqlite'))
   dbs.push(db)

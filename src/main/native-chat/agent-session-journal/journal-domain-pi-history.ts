@@ -48,7 +48,7 @@ export function readJournalDomainPiHistory(
   const prompt = db
     .prepare(`SELECT MAX(i.sequence) AS sequence FROM journal_items i
     WHERE i.session_id=? AND i.epoch=? AND i.hidden=0 AND i.kind='message'
-    AND i.item_id>='orca:' AND i.item_id<'orca;' AND i.sequence>?
+    AND i.item_id>='whale:' AND i.item_id<'whale;' AND i.sequence>?
     AND NOT EXISTS (SELECT 1 FROM journal_submission_attempts a
     WHERE a.session_id=i.session_id AND a.epoch=i.epoch AND a.current=1 AND a.item_id=i.item_id
     AND a.accepted_sequence IS NOT NULL AND a.queued=1)`)

@@ -36,7 +36,7 @@ const models = (ids: readonly string[], withEfforts = false): AgentModelCatalogS
   }))
 
 function createTempStateDir(): Promise<string> {
-  return mkdtemp(join(tmpdir(), 'orca-catalog-ttl-')).then((dir) => {
+  return mkdtemp(join(tmpdir(), 'whale-catalog-ttl-')).then((dir) => {
     onTestFinished(() => rm(dir, { recursive: true, force: true }))
     return dir
   })

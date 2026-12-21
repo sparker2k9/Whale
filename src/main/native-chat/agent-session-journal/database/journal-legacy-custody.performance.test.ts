@@ -1,4 +1,4 @@
-// @orca-isolated-worker -- Suite hooks own the temporary SQL worker bundle.
+// @whale-isolated-worker -- Suite hooks own the temporary SQL worker bundle.
 import {
   existsSync,
   mkdirSync,
@@ -46,7 +46,7 @@ afterEach(() => {
 })
 
 function profile(count: number) {
-  const root = mkdtempSync(join(tmpdir(), 'orca-legacy-custody-perf-'))
+  const root = mkdtempSync(join(tmpdir(), 'whale-legacy-custody-perf-'))
   roots.push(root)
   const source = journalDatabasePath(root)
   const legacy = openJournalDatabase(source).db
@@ -169,7 +169,7 @@ it('closes the source on stop during an item read and takes a fresh anchor on re
     const sent = journal.holdSending()
     try {
       await journal.appendItem(
-        { provider: 'orca', clientMessageId: 'urgent' },
+        { provider: 'whale', clientMessageId: 'urgent' },
         { kind: 'message', role: 'user', blocks: [{ type: 'text', text: 'during the sweep' }] },
         { fence: 1, turnScope: { kind: 'thread' } }
       )
@@ -226,7 +226,7 @@ it('closes the source on stop during an item read and takes a fresh anchor on re
 it.each([10, 100])(
   'skips item-mail retention reads for %i already-claimed aged uploads',
   async (count) => {
-    const root = mkdtempSync(join(tmpdir(), 'orca-custody-preflight-'))
+    const root = mkdtempSync(join(tmpdir(), 'whale-custody-preflight-'))
     roots.push(root)
     const store = new AgentSessionAttachmentStore(agentSessionAttachmentStoreRoot(root), {
       hasSession: () => true
@@ -337,7 +337,7 @@ function countDestinationClaimSql(db: ReturnType<typeof openJournalDomainDatabas
 it.each([100, 1_000])(
   'retains %i changed-source claims once without duplicate inserts or claim-only transactions',
   (count) => {
-    const root = mkdtempSync(join(tmpdir(), 'orca-reconcile-claims-perf-'))
+    const root = mkdtempSync(join(tmpdir(), 'whale-reconcile-claims-perf-'))
     roots.push(root)
     const source = journalDatabasePath(root)
     const legacy = openJournalDatabase(source).db
@@ -389,7 +389,7 @@ it.each([100, 1_000])(
 
 // Guards PR #51545: failed bulk retention still retries per chat and previously refused claims stay isolated without duplicating newly retained claims.
 it('retries unretained claims on bulk refusal and skips duplicate inserts for mixed refused passes', () => {
-  const root = mkdtempSync(join(tmpdir(), 'orca-reconcile-claims-control-'))
+  const root = mkdtempSync(join(tmpdir(), 'whale-reconcile-claims-control-'))
   roots.push(root)
   const source = journalDatabasePath(root)
   const legacy = openJournalDatabase(source).db
@@ -465,7 +465,7 @@ it('retries unretained claims on bulk refusal and skips duplicate inserts for mi
 
 // Guards PR #51545: noncanonical upload-only source index returns unknown without scanning source pairs or pruning protected claims.
 it('rejects a noncanonical upload-only source index without scanning pairs or pruning claims', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'orca-upload-only-custody-perf-'))
+  const root = mkdtempSync(join(tmpdir(), 'whale-upload-only-custody-perf-'))
   roots.push(root)
   const source = journalDatabasePath(root)
   const legacy = openJournalDatabase(source).db
@@ -539,7 +539,7 @@ it('rejects a noncanonical upload-only source index without scanning pairs or pr
 it.each([10, 100])(
   'skips legacy custody I/O for %i locally protected aged uploads and preserves unclaimed and source-protected controls',
   async (count) => {
-    const root = mkdtempSync(join(tmpdir(), 'orca-local-protected-custody-perf-'))
+    const root = mkdtempSync(join(tmpdir(), 'whale-local-protected-custody-perf-'))
     roots.push(root)
     const source = journalDatabasePath(root)
     const legacy = openJournalDatabase(source).db
@@ -647,7 +647,7 @@ it.each([10, 100])(
 it.each([10, 100])(
   'runs one preflight, one retention inventory, and %i final marks for aged unclaimed uploads',
   async (count) => {
-    const root = mkdtempSync(join(tmpdir(), 'orca-preflight-cache-perf-'))
+    const root = mkdtempSync(join(tmpdir(), 'whale-preflight-cache-perf-'))
     roots.push(root)
     const store = new AgentSessionAttachmentStore(agentSessionAttachmentStoreRoot(root), {
       hasSession: () => true

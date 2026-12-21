@@ -104,7 +104,7 @@ it('uses reverse position evidence before paging an overflowing turn', () => {
 })
 
 it('pages only visible rows of the target turn inside one read-only WAL snapshot', () => {
-  const path = mkdtempSync(join(tmpdir(), 'orca-usage-overflow-'))
+  const path = mkdtempSync(join(tmpdir(), 'whale-usage-overflow-'))
   try {
     const filename = join(path, 'journal.sqlite')
     using writer = disposableDb(filename)

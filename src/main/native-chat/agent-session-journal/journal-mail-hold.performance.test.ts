@@ -15,7 +15,7 @@ it.each([128, 1_280])('reads one usage-limit candidate among %i status rows', (c
   const db = new Database(':memory:')
   const target = { sessionId: 'chat', epoch: 'epoch' }
   const now = 1_800_000_000_000
-  const turn = { provider: 'orca' as const, clientMessageId: 'failed-turn' }
+  const turn = { provider: 'whale' as const, clientMessageId: 'failed-turn' }
   const turnScope = { kind: 'turn' as const, turnItemId: agentJournalItemKey(turn) }
   const append = (item: JournalDomainItemWrite) => applyJournalDomainItem(db, target, item, now)
   const mailHold = () =>
@@ -38,14 +38,14 @@ it.each([128, 1_280])('reads one usage-limit candidate among %i status rows', (c
     for (let index = 0; index < count; index++) {
       append({
         kind: 'item',
-        identity: { provider: 'orca', clientMessageId: `status-${index}` },
+        identity: { provider: 'whale', clientMessageId: `status-${index}` },
         body: { kind: 'status', tone: 'info', text: `Working ${index}` },
         options: { fence: 1, turnScope }
       })
     }
     append({
       kind: 'item',
-      identity: { provider: 'orca', clientMessageId: 'usage-limit' },
+      identity: { provider: 'whale', clientMessageId: 'usage-limit' },
       body: {
         kind: 'status',
         ...agentSessionFailureWords(

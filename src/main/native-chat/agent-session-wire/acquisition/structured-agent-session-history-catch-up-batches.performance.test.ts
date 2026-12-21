@@ -25,7 +25,7 @@ afterEach(async () => {
 })
 
 async function importRows(count: number) {
-  const root = await mkdtemp(join(tmpdir(), 'orca-catch-up-batches-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-catch-up-batches-'))
   const journal = await journals.open({
     identity: {
       sessionId: SESSION,

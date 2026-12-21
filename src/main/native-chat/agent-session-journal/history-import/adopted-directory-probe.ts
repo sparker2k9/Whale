@@ -1,5 +1,5 @@
 import { dirname } from 'node:path'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { nodeModeEnv } from '../../../../shared/runtime/install-sibling-require'
 import {
   pickAllowedEnv,

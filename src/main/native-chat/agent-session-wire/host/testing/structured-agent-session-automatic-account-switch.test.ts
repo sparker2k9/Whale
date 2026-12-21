@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it } from 'vitest'
-import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../shared/whale-profiles/constants'
 import {
   automaticAccountSwitchAfter,
   dismissAutomaticAccountSwitchCuts
@@ -24,7 +24,7 @@ import { acpStructuredAgentDefinition } from '../../../../acp/session/acp-struct
 import { structuredAgentsDeclaringNothing } from '../../providers/testing/structured-agent-session-adapter-router.test-fixture'
 import { readTestJournalSnapshot } from '../../../agent-session-journal/journal-observation.test-support'
 import { readSavedUsageLimitCut } from '../../recovery/structured-agent-session-usage-limit-chain'
-import { createAutomaticSwitchNoteWriter } from '../../structured-agent-session-orca-note'
+import { createAutomaticSwitchNoteWriter } from '../../structured-agent-session-whale-note'
 import {
   HOST_TEST_NOW as NOW,
   HOST_TEST_SESSION as SESSION
@@ -36,7 +36,7 @@ import { appendUsageLimitedTurn } from './structured-agent-session-usage-limited
 const RESET = NOW + 60 * 60_000
 
 it('switches immediately on a chain-0 cut with unknown destination, never re-fires after restart or Stop, and rolls back on lost race', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-auto-switch-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-auto-switch-'))
   let settings = getDefaultSettings(root)
   const ids = ['current', 'later', 'next']
   settings.claudeManagedAccounts = ids.map((id) => ({
@@ -255,7 +255,7 @@ it('switches immediately on a chain-0 cut with unknown destination, never re-fir
 })
 
 it('switches on the first live-session sweep across concurrent lease renewal and unrelated settings writes, while superseding on relevant settings changes without pinning a 5-minute skip', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-auto-switch-race-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-auto-switch-race-'))
   let settings = getDefaultSettings(root)
   const ids = ['current', 'next']
   settings.claudeManagedAccounts = ids.map((id) => ({
@@ -538,8 +538,8 @@ it('picks up a provider added only through automaticSwitchAdapters without core 
   }
 })
 
-it('writes one in-place Orca reason notice per skip reason, revises in place when state changes or a switch succeeds, and writes no note for agents without a switch adapter', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-auto-switch-reasons-'))
+it('writes one in-place Whale reason notice per skip reason, revises in place when state changes or a switch succeeds, and writes no note for agents without a switch adapter', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'whale-auto-switch-reasons-'))
   let settings = getDefaultSettings(root)
   const makeAccount = (id: string) => ({
     id,
@@ -690,7 +690,7 @@ it('writes one in-place Orca reason notice per skip reason, revises in place whe
         () => {
           settings = { ...settings, pausedAccounts: {} }
         },
-        'Claude is out of usage. Your other accounts need signing in again before Orca can switch.'
+        'Claude is out of usage. Your other accounts need signing in again before Whale can switch.'
       ],
       [
         async () => {

@@ -383,7 +383,7 @@ it.skipIf(process.platform === 'win32')(
   }
 )
 
-it('logs KeptProviderRelayUnreachableError reason codes in trace errorCause without duplicating standalone codes', async () => {
+it('logs KeptProviderRelayUnreachableError reason codes in trace errWhaleuse without duplicating standalone codes', async () => {
   vi.resetModules()
   const { createStructuredAgentSessionLogger } = await import('../structured-agent-session-logger')
   const { setActiveSink } = await import('../../../../observability/tracer')
@@ -392,7 +392,7 @@ it('logs KeptProviderRelayUnreachableError reason codes in trace errorCause with
   const { AgentSessionAcquisitionExitProvenError } =
     await import('../../acquisition/structured-agent-session-acquisition-errors')
 
-  const errorCauses: unknown[] = []
+  const errWhaleuses: unknown[] = []
   const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
   setActiveSink({
     push(record) {
@@ -400,8 +400,8 @@ it('logs KeptProviderRelayUnreachableError reason codes in trace errorCause with
         return
       }
       const { attributes } = record
-      if (typeof attributes === 'object' && attributes !== null && 'errorCause' in attributes) {
-        errorCauses.push(attributes.errorCause)
+      if (typeof attributes === 'object' && attributes !== null && 'errWhaleuse' in attributes) {
+        errWhaleuses.push(attributes.errWhaleuse)
       }
     },
     flush() {},
@@ -434,7 +434,7 @@ it('logs KeptProviderRelayUnreachableError reason codes in trace errorCause with
     warnSpy.mockRestore()
   }
 
-  expect(errorCauses).toEqual([
+  expect(errWhaleuses).toEqual([
     ['KeptProviderRelayUnreachableError: agent_kept_running_unreachable [unreachable]'],
     ['KeptProviderRelayUnreachableError: agent_kept_running_unreachable [held-by-other]'],
     ['Error: ENOENT: no such file']

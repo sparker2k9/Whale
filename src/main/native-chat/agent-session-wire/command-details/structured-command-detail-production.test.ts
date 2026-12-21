@@ -23,7 +23,7 @@ import type { AgentSessionStoreState } from '../../../runtime/agent-session/reco
 import { botGroupSessionMembershipCurrent } from '../../../bots/bot-group-session-access'
 import { runtimeBotGroups } from '../../../bots/bot-group-runtime'
 import { OrchestrationDb } from '../../../runtime/orchestration/db/orchestration-db'
-import type { OrcaRuntimeService } from '../../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../../runtime/whale-runtime'
 import type { BotGroup } from '../../../../shared/bots/bot-group'
 import {
   emitSubscriberFrame,
@@ -286,7 +286,7 @@ describe('exact command and the real group membership store', () => {
     const orchestration = new OrchestrationDb(':memory:')
     databases.push(orchestration)
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: membership reads only the orchestration database
-    const runtime = { getOrchestrationDb: () => orchestration } as unknown as OrcaRuntimeService
+    const runtime = { getOrchestrationDb: () => orchestration } as unknown as WhaleRuntimeService
     const group = (members: BotGroup['members']): BotGroup => ({
       id: 'group-1',
       name: 'Fixture crew',
@@ -333,7 +333,7 @@ describe('a quiet, already-credited reader and a real membership writer', () => 
     const orchestration = new OrchestrationDb(':memory:')
     databases.push(orchestration)
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: membership reads only the orchestration database
-    const runtime = { getOrchestrationDb: () => orchestration } as unknown as OrcaRuntimeService
+    const runtime = { getOrchestrationDb: () => orchestration } as unknown as WhaleRuntimeService
     const store = runtimeBotGroups(runtime).store
     store.put({
       id: 'group-2',

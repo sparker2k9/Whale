@@ -2,11 +2,11 @@ import {
   JournalLegacyIneligibleError,
   legacyProofFailureOutcome
 } from './journal-legacy-retention-error'
-import { ownsOrcadProfileDirectory } from '../../orcad/instance-lock/orcad-instance-lock-hold'
+import { ownsWhaledProfileDirectory } from '../../whaled/instance-lock/whaled-instance-lock-hold'
 import {
   journalDatabasePath,
   journalDomainDatabasePath,
-  journalRunningOrcaVersion
+  journalRunningWhaleVersion
 } from './database/journal-host-database'
 import {
   legacyDestinationIdentity,
@@ -35,10 +35,10 @@ type DeleteAttempt = { step: NonNullable<LegacyJournalRetirementOutcome['delete_
 
 /**
  * Deletes the original journal once this store provably holds all of it, read from content: on a
- * later Orca version than the one that copied the profile, after the older-Orca reconcile absorbed
+ * later Whale version than the one that copied the profile, after the older-Whale reconcile absorbed
  * the original as it is now, with every chat held here (converted, or deleted here) and its
  * uploads claimed. Where a chat's record or waiting text differ on the two sides, the original's
- * version is kept here verbatim first. Tabs an older Orca opened or closed are not adopted by
+ * version is kept here verbatim first. Tabs an older Whale opened or closed are not adopted by
  * design. Every failed check keeps the file and retries later.
  */
 export class JournalLegacyRetirement {
@@ -75,11 +75,11 @@ export class JournalLegacyRetirement {
     boundary: () => Promise<boolean>,
     private readonly report: (error: unknown) => void,
     private readonly ownsProfile = () =>
-      ownsOrcadProfileDirectory(directory, journalRetirementDesktop()),
+      ownsWhaledProfileDirectory(directory, journalRetirementDesktop()),
     private readonly lock = acquireJournalLegacyFileLock,
     rest: (started: number) => Promise<void> = async () => {},
     private readonly eligibility = createJournalLegacyFileEligibility(),
-    private readonly version = journalRunningOrcaVersion(),
+    private readonly version = journalRunningWhaleVersion(),
     deletes: boolean | (() => boolean) = () => legacyJournalRetirementDeletes(directory)
   ) {
     this.filename = journalDatabasePath(directory)

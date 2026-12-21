@@ -19,7 +19,7 @@ let dir: string
 let db: Database
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'orca-reopen-cause-'))
+  dir = mkdtempSync(join(tmpdir(), 'whale-reopen-cause-'))
   db = new Database(join(dir, 'journal.db'))
   migrateJournalDomainSchema(db)
   db.prepare(

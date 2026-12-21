@@ -25,7 +25,7 @@ const FENCE = 1
 const ROOM = 1_000_000
 
 export function openStopJournal(options: { deferred?: boolean; transitions?: boolean } = {}) {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-stop-writer-'))
+  const dir = mkdtempSync(join(tmpdir(), 'whale-stop-writer-'))
   const db = new Database(join(dir, 'journal.db'))
   migrateJournalDomainSchema(db)
   ensureAgentSessionAttachmentClaimTables(db)

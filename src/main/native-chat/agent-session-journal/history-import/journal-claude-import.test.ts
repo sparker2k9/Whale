@@ -29,7 +29,7 @@ const boundary = (uuid: string, isSidechain: boolean) =>
   })
 
 it('imports a Claude compaction divider between the turns it separates', async () => {
-  dir = await mkdtemp(join(tmpdir(), 'orca-claude-import-'))
+  dir = await mkdtemp(join(tmpdir(), 'whale-claude-import-'))
   const filePath = join(dir, `${SESSION}.jsonl`)
   const rows = [
     row('u1', { type: 'user', message: { role: 'user', content: 'before' } }),

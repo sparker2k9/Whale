@@ -98,7 +98,7 @@ async function exitRows(current: QueuedMessageTestRig) {
     return (
       item.body.kind === 'status' &&
       item.body.tone === 'error' &&
-      key?.provider === 'orca' &&
+      key?.provider === 'whale' &&
       key.clientMessageId.startsWith(PROVIDER_EXIT_ROW_PREFIX)
     )
   })

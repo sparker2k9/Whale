@@ -88,7 +88,7 @@ export const createMobileCommandMenuHostFixture: MobileCommandMenuHostFixtureMod
       await import('../../options/at-rest-command-context')
     const { recordingStructuredAgentSessionLogger } =
       await import('./structured-agent-session-logger.test-fixture')
-    const root = await mkdtemp(join(tmpdir(), 'orca-35069-phone-'))
+    const root = await mkdtemp(join(tmpdir(), 'whale-35069-phone-'))
     const cwd = join(root, 'workspace')
     await mkdir(cwd)
     const { clientRequestsCommands } =

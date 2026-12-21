@@ -12,7 +12,7 @@ import { legacyJournalRetirementSchema } from '../../../shared/telemetry/schemas
 import { observeRemoteLegacyJournalRetirement } from '../../ipc/runtime-environments/subscriptions/remote-legacy-journal-retirement'
 import { decodeRuntimeEnvironmentSubscriptionEvents } from '../../ipc/runtime-environments/subscriptions/runtime-environment-subscription-events'
 import type { Store } from '../../persistence/loading-store/store'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { RpcDispatcher } from '../../runtime/rpc/dispatcher'
 import { CLIENT_EVENT_METHODS } from '../../runtime/rpc/methods/client-events/client-events'
 import { consumeBurstToken } from '../../telemetry/burst-cap'
@@ -30,8 +30,8 @@ import {
 } from './journal-legacy-retirement-relay'
 
 const capture = vi.hoisted(() => {
-  vi.stubGlobal('ORCA_BUILD_IDENTITY', 'stable')
-  vi.stubGlobal('ORCA_POSTHOG_WRITE_KEY', 'test-only')
+  vi.stubGlobal('WHALE_BUILD_IDENTITY', 'stable')
+  vi.stubGlobal('WHALE_POSTHOG_WRITE_KEY', 'test-only')
   return vi.fn<(event: { event: string; properties: Record<string, unknown> }) => void>()
 })
 
@@ -51,7 +51,7 @@ vi.mock('posthog-node', () => ({
 }))
 
 function initTestTelemetry(optedIn: boolean) {
-  for (const variable of ['CI', 'GITHUB_ACTIONS', 'ORCA_TELEMETRY_DISABLED', 'DO_NOT_TRACK']) {
+  for (const variable of ['CI', 'GITHUB_ACTIONS', 'WHALE_TELEMETRY_DISABLED', 'DO_NOT_TRACK']) {
     vi.stubEnv(variable, '')
   }
   setAppEnvironment({
@@ -91,7 +91,7 @@ it('relays a headless outcome through paired client events only with consent, on
   }
   const dispatcher = new RpcDispatcher({
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the client-events dispatcher uses only the runtime identity, settings and subscription callbacks here.
-    runtime: runtime as unknown as OrcaRuntimeService,
+    runtime: runtime as unknown as WhaleRuntimeService,
     methods: CLIENT_EVENT_METHODS
   })
   const stops: (() => void)[] = []
@@ -307,7 +307,7 @@ it.each([true, false])(
     try {
       const dispatcher = new RpcDispatcher({
         // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the claim uses only the runtime identity.
-        runtime: { getRuntimeId: () => 'host' } as unknown as OrcaRuntimeService,
+        runtime: { getRuntimeId: () => 'host' } as unknown as WhaleRuntimeService,
         methods: CLIENT_EVENT_METHODS
       })
       const reporter = new LegacyJournalRetirementReporter(
@@ -485,7 +485,7 @@ it('does not offer legacy-journal retirement to a bot-share teammate desktop', a
   }
   const dispatcher = new RpcDispatcher({
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: client-events subscribe only reads runtime identity, settings, workspace set, bots list, and cleanup hooks here.
-    runtime: runtime as unknown as OrcaRuntimeService,
+    runtime: runtime as unknown as WhaleRuntimeService,
     methods: CLIENT_EVENT_METHODS
   })
   const stopRelay = installLegacyJournalRetirementRelay()
@@ -594,7 +594,7 @@ it('tags local outcomes as local and remote outcomes with remote runtime and hos
     stopRelay = installLegacyJournalRetirementRelay()
     const dispatcher = new RpcDispatcher({
       // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the claim uses only the runtime identity.
-      runtime: { getRuntimeId: () => 'host' } as unknown as OrcaRuntimeService,
+      runtime: { getRuntimeId: () => 'host' } as unknown as WhaleRuntimeService,
       methods: CLIENT_EVENT_METHODS
     })
     const remoteReporter = new LegacyJournalRetirementReporter(
@@ -756,10 +756,10 @@ it('tags local outcomes as local and remote outcomes with remote runtime and hos
   }
 })
 
-it.each(['DO_NOT_TRACK', 'ORCA_TELEMETRY_DISABLED'])(
+it.each(['DO_NOT_TRACK', 'WHALE_TELEMETRY_DISABLED'])(
   'does not forward or settle remote outcomes when %s is set on the host',
   async (envVar) => {
-    for (const variable of ['DO_NOT_TRACK', 'ORCA_TELEMETRY_DISABLED']) {
+    for (const variable of ['DO_NOT_TRACK', 'WHALE_TELEMETRY_DISABLED']) {
       vi.stubEnv(variable, '')
     }
     const stop = installLegacyJournalRetirementRelay()

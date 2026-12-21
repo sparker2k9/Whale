@@ -41,7 +41,7 @@ afterEach(() => {
 
 async function seedWarmIdleClaudeChat(size: number, io: ReturnType<typeof countIo>) {
   resetHostTestOperationIds()
-  const root = fs.realpathSync.native(fs.mkdtempSync(join(tmpdir(), 'orca-focus-chat-io-')))
+  const root = fs.realpathSync.native(fs.mkdtempSync(join(tmpdir(), 'whale-focus-chat-io-')))
   const stateDir = join(root, 'state')
   const claudeConfigDir = join(root, 'claude-config')
   fs.mkdirSync(stateDir, { recursive: true })
@@ -124,7 +124,7 @@ async function seedWarmIdleClaudeChat(size: number, io: ReturnType<typeof countI
   const seeded = await journal.appendSteps(
     Array.from({ length: size }, (_, index) => {
       const i = index + 1
-      const identity = { provider: 'orca' as const, clientMessageId: `turn-${i}` }
+      const identity = { provider: 'whale' as const, clientMessageId: `turn-${i}` }
       const body = {
         kind: 'turn' as const,
         turnId: `turn-${i}`,

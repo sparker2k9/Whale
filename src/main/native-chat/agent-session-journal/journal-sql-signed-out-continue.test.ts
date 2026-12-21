@@ -53,7 +53,7 @@ let dir = ''
 let db: Database
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'orca-signed-out-continue-'))
+  dir = mkdtempSync(join(tmpdir(), 'whale-signed-out-continue-'))
   db = new Database(join(dir, 'journal.db'))
   migrateJournalDomainSchema(db)
   ensureAgentSessionAttachmentClaimTables(db)

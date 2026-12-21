@@ -30,7 +30,7 @@ const NOT_REPORTS: ReadonlySet<string> = new Set([
 ])
 
 /** The turn a root failure row reports for, unless it is a command's own verdict: one of the kinds
- * above, or anything Orca wrote on a command's result identity (its refusals). */
+ * above, or anything Whale wrote on a command's result identity (its refusals). */
 export function reportedTurnItemId(item: AgentJournalRenderItem): string | null {
   const { body, turnScope } = item
   if (
@@ -42,7 +42,7 @@ export function reportedTurnItemId(item: AgentJournalRenderItem): string | null 
     return null
   }
   const identity = parseAgentJournalItemKey(item.itemId)
-  if (identity?.provider === 'orca' && identity.clientMessageId.startsWith('command-result:')) {
+  if (identity?.provider === 'whale' && identity.clientMessageId.startsWith('command-result:')) {
     return null
   }
   return turnScope.turnItemId

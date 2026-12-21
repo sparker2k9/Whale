@@ -12,7 +12,7 @@ let dir: string
 let db: Database
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'orca-queue-hold-columns-'))
+  dir = mkdtempSync(join(tmpdir(), 'whale-queue-hold-columns-'))
   db = new Database(join(dir, 'journal.db'))
 })
 

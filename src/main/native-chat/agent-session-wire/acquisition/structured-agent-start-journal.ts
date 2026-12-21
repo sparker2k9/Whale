@@ -1,4 +1,4 @@
-import type { AgentJournalOrcaCardItem } from '../../../../shared/agent-journal-orca-card-items'
+import type { AgentJournalWhaleCardItem } from '../../../../shared/agent-journal-whale-card-items'
 import {
   AGENT_JOURNAL_THREAD_SCOPE,
   type AgentJournalPlainStatusItem
@@ -12,11 +12,11 @@ import type {
   StructuredAgentSessionHostSession
 } from '../host/structured-agent-session-host-types'
 
-/** A status line Orca writes into a chat, named so a retry writes it once. */
-export type OrcaStatusLine = { body: AgentJournalPlainStatusItem; messageId: string }
+/** A status line Whale writes into a chat, named so a retry writes it once. */
+export type WhaleStatusLine = { body: AgentJournalPlainStatusItem; messageId: string }
 
 // One card per started worker or agent launch, per saved version of an automation, and per added tool.
-function orcaCardMessageId(entry: AgentJournalOrcaCardItem | OrcaStatusLine): string {
+function whaleCardMessageId(entry: AgentJournalWhaleCardItem | WhaleStatusLine): string {
   if ('messageId' in entry) {
     return entry.messageId
   }
@@ -38,7 +38,7 @@ function orcaCardMessageId(entry: AgentJournalOrcaCardItem | OrcaStatusLine): st
   }
 }
 
-function isBotOwnItemNote(entry: AgentJournalOrcaCardItem | OrcaStatusLine): boolean {
+function isBotOwnItemNote(entry: AgentJournalWhaleCardItem | WhaleStatusLine): boolean {
   return !('messageId' in entry) && entry.kind === 'bot-item-note' && entry.by === 'bot'
 }
 
@@ -83,7 +83,7 @@ export function structuredAgentStartJournal(
 
   const appendAgentStart = async (
     destination: AgentStartDestination,
-    entry: AgentJournalOrcaCardItem | OrcaStatusLine,
+    entry: AgentJournalWhaleCardItem | WhaleStatusLine,
     observedAt: number
   ): Promise<boolean> => {
     const { sessionId } = destination
@@ -100,8 +100,8 @@ export function structuredAgentStartJournal(
     }
     const { journal } = await conversation(sessionId)
     const identity = {
-      provider: 'orca' as const,
-      clientMessageId: orcaCardMessageId(entry)
+      provider: 'whale' as const,
+      clientMessageId: whaleCardMessageId(entry)
     }
     const body = 'messageId' in entry ? entry.body : entry
     // The bot's own item write joins the turn running it, so its adds in one turn draw as one row.

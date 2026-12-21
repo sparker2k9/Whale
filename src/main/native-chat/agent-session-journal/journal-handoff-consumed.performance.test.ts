@@ -101,7 +101,7 @@ function insertRejectedSubmission(db: Database, index: number, dispatchFence: nu
 // Perf contract (PR #56200): provider handoff consumption must seek the effective-fence range
 // via journal_submission_accepted_fence instead of scanning pre-switch accepted sends.
 it('seeks only the post-switch effective-fence range and preserves fallback equivalence', () => {
-  const directory = mkdtempSync(join(tmpdir(), 'orca-handoff-consumed-perf-'))
+  const directory = mkdtempSync(join(tmpdir(), 'whale-handoff-consumed-perf-'))
   directories.push(directory)
   const dbPath = join(directory, 'journal.sqlite')
   const db = new Database(dbPath)
@@ -263,7 +263,7 @@ it('seeks only the post-switch effective-fence range and preserves fallback equi
 })
 
 it('preserves fallback equivalence when accepted_sequence is out of fence order', () => {
-  const directory = mkdtempSync(join(tmpdir(), 'orca-handoff-consumed-ooo-'))
+  const directory = mkdtempSync(join(tmpdir(), 'whale-handoff-consumed-ooo-'))
   directories.push(directory)
   const dbPath = join(directory, 'journal.sqlite')
   for (const current of [1, 0] as const) {

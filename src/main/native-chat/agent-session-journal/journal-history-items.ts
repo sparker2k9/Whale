@@ -277,7 +277,7 @@ export function readClaudeHistoryPrompts(
     return result
   }
   for (const itemId of userItemIds) {
-    if (parseAgentJournalItemKey(itemId)?.provider !== 'orca') {
+    if (parseAgentJournalItemKey(itemId)?.provider !== 'whale') {
       continue
     }
     const uuid = claudePromptUuidForSubmission(sessionId, itemId)

@@ -8,7 +8,7 @@ export function nativeForkCopyReaches(
   head: AgentSessionProviderHandle
 ): boolean {
   const reply = parseAgentJournalItemKey(selectedItemId)
-  if (!reply || reply.provider === 'orca') {
+  if (!reply || reply.provider === 'whale') {
     return true
   }
   const replyAgent = reply.provider === 'legacy' ? reply.agent : reply.provider

@@ -18,7 +18,7 @@ type Question = AgentJournalRenderItem & { body: AgentJournalQuestionItem }
  *  MCP form is one row whose key (`mcp-elicitation:<fence>:<request>`) has colons of its own. */
 function askKey(itemId: string): string {
   const identity = parseAgentJournalItemKey(itemId)
-  const parts = identity?.provider === 'orca' ? identity.clientMessageId.split(':') : []
+  const parts = identity?.provider === 'whale' ? identity.clientMessageId.split(':') : []
   return parts[0] === 'codex-prompt' && parts[2] !== 'mcp-elicitation'
     ? parts.slice(0, 3).join(':')
     : itemId
@@ -79,7 +79,7 @@ export function readJournalDomainBotAsks(scope: JournalSqlScope, limit: number):
   const undelivered = (itemId: string) =>
     marker.get(
       ...scope.prefix,
-      agentJournalItemKey({ provider: 'orca', clientMessageId: `${itemId}#delivery` })
+      agentJournalItemKey({ provider: 'whale', clientMessageId: `${itemId}#delivery` })
     ) !== undefined
   return [...asks.values()].map((rows) => ({
     // Rows come newest first; the ask reads as its first question.

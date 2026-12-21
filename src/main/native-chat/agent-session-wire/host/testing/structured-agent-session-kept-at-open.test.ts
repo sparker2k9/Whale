@@ -439,7 +439,11 @@ it.skipIf(process.platform === 'win32')(
         { store, now: () => 3, logger },
         SESSION,
         3,
-        { expected: true, reason: 'closed by Orca', failure: agentSessionFailureFact('hostFault') },
+        {
+          expected: true,
+          reason: 'closed by Whale',
+          failure: agentSessionFailureFact('hostFault')
+        },
         3
       )
       expect(storedRecord.lastRunPlacement).toMatchObject({ rootExited: true })

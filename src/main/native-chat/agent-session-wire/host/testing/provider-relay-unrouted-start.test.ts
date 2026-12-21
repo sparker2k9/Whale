@@ -106,7 +106,7 @@ it('Claude passes on a refused start as unproven and not to be retried', async (
 it('Codex passes on a refused start as unproven and not to be retried', async () => {
   unprovenPredecessor()
   const open = codexConnectionOpener({ sharedServers: () => false }, SESSION, {}, {}, 'linux')
-  const refused = await open({ command: 'orca-test-no-such-codex', args: [], cwd: '/' }, {}).then(
+  const refused = await open({ command: 'whale-test-no-such-codex', args: [], cwd: '/' }, {}).then(
     () => null,
     (error: unknown) => error
   )
@@ -126,7 +126,7 @@ it('Codex passes on a refused start as unproven and not to be retried', async ()
 
 it('ACP passes on a refused start as unproven and not to be retried', async () => {
   unprovenPredecessor()
-  const dataDirectory = await mkdtemp(join(tmpdir(), 'orca-unrouted-acp-'))
+  const dataDirectory = await mkdtemp(join(tmpdir(), 'whale-unrouted-acp-'))
   folders.push(dataDirectory)
   const connected: FakeAcpChild[] = []
   const deps = {

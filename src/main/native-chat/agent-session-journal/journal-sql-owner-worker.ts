@@ -59,7 +59,7 @@ export function defaultJournalSqlWorkerPath(dirname: string): string {
 
 export function spawnJournalSqlWorker(params: JournalSqlWorkerSpawnParams): JournalSqlWorkerHandle {
   const worker = spawnWorkerThread(params.workerPath, {
-    name: 'orca-journal-sql-writer',
+    name: 'whale-journal-sql-writer',
     workerData: {
       filename: params.filename,
       stateDirectory: params.stateDirectory,

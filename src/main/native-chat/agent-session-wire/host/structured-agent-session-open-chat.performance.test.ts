@@ -47,7 +47,7 @@ type SeededSize = {
 const seededBySize = new Map<number, SeededSize>()
 
 async function createSeededSize(size: number): Promise<SeededSize> {
-  const root = fs.realpathSync.native(fs.mkdtempSync(join(tmpdir(), 'orca-open-chat-io-')))
+  const root = fs.realpathSync.native(fs.mkdtempSync(join(tmpdir(), 'whale-open-chat-io-')))
   const stateDir = join(root, 'state')
   const codexHome = join(root, 'codex-home')
   fs.mkdirSync(stateDir, { recursive: true })
@@ -107,7 +107,7 @@ async function createSeededSize(size: number): Promise<SeededSize> {
   )
   try {
     await session.journal.appendItem(
-      { provider: 'orca', clientMessageId: 'turn-1' },
+      { provider: 'whale', clientMessageId: 'turn-1' },
       { kind: 'turn', turnId: 'turn-1', state: 'running', startedAt: NOW },
       { fence: 1, turnScope: AGENT_JOURNAL_THREAD_SCOPE }
     )
@@ -170,7 +170,7 @@ function seedCodexOpen(size: number, withRunningTurn: boolean, io: ReturnType<ty
   const readSpy = vi
     .spyOn(foreignReads, 'readCodexGoneRunRolloutFromWorker')
     .mockImplementation(io.wrap('sql', async () => ({ status: 'absent' as const })))
-  const managedSpy = vi.spyOn(homes, 'resolveOrcaManagedCodexHomePath').mockReturnValue(codexHome)
+  const managedSpy = vi.spyOn(homes, 'resolveWhaleManagedCodexHomePath').mockReturnValue(codexHome)
   const systemSpy = vi.spyOn(homes, 'getSystemCodexHomePath').mockReturnValue(codexHome)
   const statusPublished = Promise.withResolvers<void>()
   const unsubStatus = host.subscribeStatus({

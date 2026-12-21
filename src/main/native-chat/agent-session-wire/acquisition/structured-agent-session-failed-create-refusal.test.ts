@@ -55,7 +55,7 @@ describe('failed processless start', () => {
   let root: string
 
   beforeEach(async () => {
-    root = await mkdtemp(join(tmpdir(), 'orca-failed-create-refusal-'))
+    root = await mkdtemp(join(tmpdir(), 'whale-failed-create-refusal-'))
   })
 
   afterEach(async () => {
@@ -64,7 +64,7 @@ describe('failed processless start', () => {
 
   // #61002: a renamed folder fails the spawn before any process exists, so the start is processless.
   it('names a missing launch folder', async () => {
-    const error = await processlessClaudeStartError('/app/orca-provider-exec', {
+    const error = await processlessClaudeStartError('/app/whale-provider-exec', {
       cwd: join(root, 'renamed-away'),
       command: '/app/claude'
     })

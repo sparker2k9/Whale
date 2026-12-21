@@ -40,7 +40,7 @@ const RELEASE = releasePin('0.177.3')
 let dataDir: string
 
 beforeEach(async () => {
-  dataDir = await mkdtemp(join(tmpdir(), 'orca-catalog-managed-expiry-'))
+  dataDir = await mkdtemp(join(tmpdir(), 'whale-catalog-managed-expiry-'))
 })
 
 afterEach(async () => {

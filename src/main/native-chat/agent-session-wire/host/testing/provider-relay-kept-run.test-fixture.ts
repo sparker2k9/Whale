@@ -3,7 +3,7 @@ import type { DaemonClient } from '../../../../daemon/transport/client/daemon-cl
 import { DaemonClientListeners } from '../../../../daemon/transport/client/daemon-client-listener-registry'
 import type { ProviderRelayInfo } from '../../../../daemon/protocol/daemon-provider-relay-protocol'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../../shared/execution-host/execution-host'
-import { ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV } from '../../../../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
+import { WHALE_AGENT_SESSION_SPAWN_TOKEN_ENV } from '../../../../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
 
 // A relayed run's records, daemon starts and agent processes, for tests of whether it may still run.
 
@@ -89,7 +89,7 @@ export const chat = (lastRunPlacement?: unknown) => ({
 /** A running agent that carries its spawn token, as a relayed agent does. */
 export function liveAgent() {
   const agent = spawn(process.execPath, ['-e', 'setTimeout(() => {}, 60_000)'], {
-    env: { ...process.env, [ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV]: 'kept-agent-token' }
+    env: { ...process.env, [WHALE_AGENT_SESSION_SPAWN_TOKEN_ENV]: 'kept-agent-token' }
   })
   if (agent.pid === undefined) {
     throw new Error('no child pid')

@@ -21,7 +21,7 @@ const target = { sessionId: 'chat-1', epoch: 'e' }
 let dir = ''
 let db: Database
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'orca-stop-withdrawal-'))
+  dir = mkdtempSync(join(tmpdir(), 'whale-stop-withdrawal-'))
   db = new Database(join(dir, 'journal.db'))
   migrateJournalDomainSchema(db)
   ensureAgentSessionAttachmentClaimTables(db)
@@ -151,7 +151,7 @@ it('keeps a send a person’s Stop took back as stopped, even after a later Stop
   expect(outcomeOf('d1')).toBe('withdrawn')
 })
 
-it('leaves a send Orca’s own stop rejected to be reported as it failed', () => {
+it('leaves a send Whale’s own stop rejected to be reported as it failed', () => {
   send('d1')
   handOver('d1')
   stop('host-stop', NOW + 1)

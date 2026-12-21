@@ -22,7 +22,7 @@ afterEach(() => {
 })
 
 it('defaults appended text writes on and applies its kill switch to a running writer', async () => {
-  const userData = mkdtempSync(join(tmpdir(), 'orca-text-tail-rollout-'))
+  const userData = mkdtempSync(join(tmpdir(), 'whale-text-tail-rollout-'))
   dirs.push(userData)
   setAppEnvironment({
     getPath: () => userData,

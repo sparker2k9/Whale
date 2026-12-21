@@ -74,7 +74,7 @@ function tool(itemId: string, sequence: number): AgentJournalRenderItem {
 }
 
 it('stops compressed writes from the next row when an off block arrives mid-run', async () => {
-  const userData = mkdtempSync(join(tmpdir(), 'orca-stored-output-rollout-'))
+  const userData = mkdtempSync(join(tmpdir(), 'whale-stored-output-rollout-'))
   cleanups.push(() => rmSync(userData, { recursive: true, force: true }))
   setAppEnvironment({
     getPath: () => userData,

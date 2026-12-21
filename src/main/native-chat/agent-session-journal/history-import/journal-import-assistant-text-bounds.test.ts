@@ -43,7 +43,7 @@ afterEach(async () => {
 
 describe('legacy import assistant text bounds', () => {
   it('keeps a 37,380-byte multilingual assistant reply whole in paginated Codex import while bounding user text', async () => {
-    tempDir = await mkdtemp(join(tmpdir(), 'orca-import-text-codex-'))
+    tempDir = await mkdtemp(join(tmpdir(), 'whale-import-text-codex-'))
     const sessionsDir = join(tempDir, 'sessions')
     await mkdir(sessionsDir)
     const sessionId = '01a17c81-30d1-72f0-b84e-002ddfe6fd99'
@@ -114,7 +114,7 @@ describe('legacy import assistant text bounds', () => {
         expect(Buffer.byteLength(block.text, 'utf8')).toBe(TARGET_REPLY_BYTES)
         expect(block.text).toBe(assistantReply)
         expect(block.text.endsWith(FINAL_CITATION)).toBe(true)
-        expect(block.text).not.toContain('[Orca: output truncated —')
+        expect(block.text).not.toContain('[Whale: output truncated —')
       }
     }
 
@@ -123,7 +123,7 @@ describe('legacy import assistant text bounds', () => {
       const block = userMsg.body.blocks[0]
       expect(block?.type).toBe('text')
       if (block?.type === 'text') {
-        expect(block.text).toContain('[Orca: output truncated —')
+        expect(block.text).toContain('[Whale: output truncated —')
         expect(block.text).not.toContain('USER_END')
       }
     }
@@ -180,13 +180,13 @@ describe('legacy import assistant text bounds', () => {
     const [userItem, systemItem, assistantItem] = items
     expect(userItem?.body.kind).toBe('message')
     if (userItem?.body.kind === 'message' && userItem.body.blocks[0]?.type === 'text') {
-      expect(userItem.body.blocks[0].text).toContain('[Orca: output truncated —')
+      expect(userItem.body.blocks[0].text).toContain('[Whale: output truncated —')
       expect(userItem.body.blocks[0].text).not.toContain('USER_END')
     }
 
     expect(systemItem?.body.kind).toBe('message')
     if (systemItem?.body.kind === 'message' && systemItem.body.blocks[0]?.type === 'text') {
-      expect(systemItem.body.blocks[0].text).toContain('[Orca: output truncated —')
+      expect(systemItem.body.blocks[0].text).toContain('[Whale: output truncated —')
       expect(systemItem.body.blocks[0].text).not.toContain('SYS_END')
     }
 
@@ -204,7 +204,7 @@ describe('legacy import assistant text bounds', () => {
       }
       expect(third?.type).toBe('tool-result')
       if (third?.type === 'tool-result') {
-        expect(third.output).toContain('[Orca: output truncated —')
+        expect(third.output).toContain('[Whale: output truncated —')
         expect(third.output).not.toContain('TOOL_END')
       }
     }
@@ -252,7 +252,7 @@ describe('legacy import assistant text bounds', () => {
   })
 
   it('preserves prior journal state on write failure at the import boundary and recovers with whole text on retry', async () => {
-    tempDir = await mkdtemp(join(tmpdir(), 'orca-import-text-fail-'))
+    tempDir = await mkdtemp(join(tmpdir(), 'whale-import-text-fail-'))
     const sessionId = '00000000-0000-4000-8000-000000000149'
     const filePath = join(tempDir, `${sessionId}.jsonl`)
     const assistantReply = buildMultilingualText(TARGET_REPLY_BYTES)
@@ -331,7 +331,7 @@ describe('legacy import assistant text bounds', () => {
   })
 
   it('bounds OpenCode legacy import to MAX_LEGACY_IMPORT_RETAINED_BYTES while keeping newest assistant replies whole', async () => {
-    tempDir = await mkdtemp(join(tmpdir(), 'orca-import-text-opencode-'))
+    tempDir = await mkdtemp(join(tmpdir(), 'whale-import-text-opencode-'))
     const dbPath = join(tempDir, 'opencode.db')
     const db = new Database(dbPath)
     try {
@@ -404,7 +404,7 @@ describe('legacy import assistant text bounds', () => {
     expect(newest?.body.kind).toBe('message')
     if (newest?.body.kind === 'message' && newest.body.blocks[0]?.type === 'text') {
       expect(newest.body.blocks[0].text.endsWith('[end-649]')).toBe(true)
-      expect(newest.body.blocks[0].text).not.toContain('[Orca: output truncated —')
+      expect(newest.body.blocks[0].text).not.toContain('[Whale: output truncated —')
     }
   })
 })
