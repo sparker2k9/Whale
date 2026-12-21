@@ -1,10 +1,10 @@
-// A Pi bot's own tools reach its session through an extension Orca loads with it, which registers
+// A Pi bot's own tools reach its session through an extension Whale loads with it, which registers
 // them for that session only (Pi 0.99+); nothing is written to the owner's mcp.json or the folder's.
 import type { BotToolServer } from '../../shared/bot-tools'
 import type { SessionMcpTools } from '../mcp-servers/session-mcp-tools'
 
-export const PI_BOT_TOOLS_ENV = 'ORCA_PI_BOT_TOOLS'
-export const PI_BOT_TOOLS_EXTENSION_FILE = 'orca-bot-tools.ts'
+export const PI_BOT_TOOLS_ENV = 'WHALE_PI_BOT_TOOLS'
+export const PI_BOT_TOOLS_EXTENSION_FILE = 'whale-bot-tools.ts'
 
 /**
  * An extension that registers the servers `envName` holds (Pi's `mcp.json` entries, by name). The
@@ -14,7 +14,7 @@ export const PI_BOT_TOOLS_EXTENSION_FILE = 'orca-bot-tools.ts'
  */
 export function piMcpServersExtensionSource(envName: string): string {
   return [
-    `const KEPT = Symbol.for('orca.${envName}')`,
+    `const KEPT = Symbol.for('whale.${envName}')`,
     'export default function (pi) {',
     `  globalThis[KEPT] ??= process.env.${envName}`,
     `  delete process.env.${envName}`,
@@ -24,7 +24,7 @@ export function piMcpServersExtensionSource(envName: string): string {
     '    try {',
     '      pi.registerMcpServer(name, config)',
     '    } catch (error) {',
-    '      console.error(`Orca could not add the tool ${name}:`, error)',
+    '      console.error(`Whale could not add the tool ${name}:`, error)',
     '    }',
     '  }',
     '}',

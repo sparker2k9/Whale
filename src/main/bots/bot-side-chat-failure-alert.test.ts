@@ -36,16 +36,16 @@ import type {
   AgentJournalSnapshot
 } from '../../shared/agent-session/journal/agent-session-journal-types'
 import { readAgentJournalTurn } from '../../shared/agent-session/lifecycle/records/agent-session-turn-record'
-import { testOrcaSessionId } from '../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { testWhaleSessionId } from '../../shared/agent-session/identity/whale-session-address-test-fixture'
 import { folderWorkspaceKey } from '../../shared/workspace/identity/workspace-scope'
 import { makeTestBot } from './bot.test-fixture'
 import { sideChatFailureAlertId } from './bot-side-chat-failure-alert'
 
-const HOME = testOrcaSessionId('00000000-0000-4000-8000-000000000001')
-const TEAMMATE_HOME = testOrcaSessionId('00000000-0000-4000-8000-000000000005')
-const SIDE = testOrcaSessionId('00000000-0000-4000-8000-000000000002')
-const AUTO_CHAT = testOrcaSessionId('00000000-0000-4000-8000-000000000003')
-const GROUP_MEMBER = testOrcaSessionId('bot-group-member-00000004')
+const HOME = testWhaleSessionId('00000000-0000-4000-8000-000000000001')
+const TEAMMATE_HOME = testWhaleSessionId('00000000-0000-4000-8000-000000000005')
+const SIDE = testWhaleSessionId('00000000-0000-4000-8000-000000000002')
+const AUTO_CHAT = testWhaleSessionId('00000000-0000-4000-8000-000000000003')
+const GROUP_MEMBER = testWhaleSessionId('bot-group-member-00000004')
 const FOLDER = 'folder-bot-1'
 const WORKSPACE = folderWorkspaceKey(FOLDER)
 
@@ -96,7 +96,7 @@ function writePrompt(sessionId: string, clientMessageId: string, body: AgentJour
       { sessionId, epoch: 'epoch' },
       {
         kind: 'item',
-        identity: { provider: 'orca', clientMessageId },
+        identity: { provider: 'whale', clientMessageId },
         body,
         options: { turnScope: { kind: 'thread' }, fence: 1 }
       },
@@ -136,7 +136,7 @@ function writeClear(sessionId: string, id: string): void {
       { sessionId, epoch: 'epoch' },
       {
         kind: 'item',
-        identity: { provider: 'orca', clientMessageId: id },
+        identity: { provider: 'whale', clientMessageId: id },
         body: {
           kind: 'status',
           tone: 'info',
@@ -291,7 +291,7 @@ function homeMail() {
     .prepare(
       'SELECT id, from_handle, to_handle, type, subject, body FROM messages WHERE to_handle = ? ORDER BY sequence'
     )
-    .all(`orca_session_id:${HOME}`)
+    .all(`whale_session_id:${HOME}`)
     .map((row) => ({
       id: String(row.id),
       from_handle: String(row.from_handle),
@@ -303,7 +303,7 @@ function homeMail() {
 }
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'orca-side-chat-failure-'))
+  dir = mkdtempSync(join(tmpdir(), 'whale-side-chat-failure-'))
   journalDb = new Database(join(dir, 'journal.sqlite'))
   migrateJournalDomainSchema(journalDb)
   ensureAgentSessionAttachmentClaimTables(journalDb)
@@ -428,12 +428,12 @@ it('alerts Home Chat once for a side-chat failure and ignores replay and concurr
   const mail = homeMail()
   expect(mail).toHaveLength(1)
   expect(mail[0]!.id).toBe(sideChatFailureAlertId(SIDE, failure))
-  expect(mail[0]!.from_handle).toBe(`orca_session_id:${SIDE}`)
+  expect(mail[0]!.from_handle).toBe(`whale_session_id:${SIDE}`)
   expect(mail[0]!.type).toBe('status')
   expect(mail[0]!.subject).toBe('Side chat failed: Slack thread: deploy check')
   expect(mail[0]!.body).toContain('Slack thread: deploy check')
   expect(mail[0]!.body).not.toContain('secret-token-12345')
-  expect(woke).toEqual([{ to: `orca_session_id:${HOME}`, type: 'status' }])
+  expect(woke).toEqual([{ to: `whale_session_id:${HOME}`, type: 'status' }])
 })
 
 it('alerts on provider death interruptions and group room member chats, but skips plain interruptions', async () => {
@@ -462,7 +462,7 @@ it('alerts on provider death interruptions and group room member chats, but skip
   const roomTurn = writeTurn(GROUP_MEMBER, 'turn-room', 'completed', 'failure')
   await settleBotRequestFailure(runtime(), failedTurn(GROUP_MEMBER, roomTurn))
   expect(homeMail()).toHaveLength(2)
-  expect(homeMail()[1]!.from_handle).toBe(`orca_session_id:${GROUP_MEMBER}`)
+  expect(homeMail()[1]!.from_handle).toBe(`whale_session_id:${GROUP_MEMBER}`)
 })
 
 it('still alerts a side chat whose first prompt was a runsIn: chat automation when a later turn fails', async () => {
@@ -495,7 +495,7 @@ it('still alerts a side chat whose first prompt was a runsIn: chat automation wh
   const userTurn = writeTurn(SIDE, 'turn-after-chat-auto', 'completed', 'failure')
   await settleBotRequestFailure(runtime(), failedTurn(SIDE, userTurn))
   expect(homeMail()).toHaveLength(1)
-  expect(homeMail()[0]!.from_handle).toBe(`orca_session_id:${SIDE}`)
+  expect(homeMail()[0]!.from_handle).toBe(`whale_session_id:${SIDE}`)
 })
 
 it('still alerts a user follow-up failure after a deleted first-prompt automation', async () => {
@@ -563,14 +563,14 @@ it('skips usage-limit continues, worker chats, Home Chat, background/automation 
     objective: 'coord',
     coordinatorHandle: null,
     coordinatorPaneKey: null,
-    coordinatorOrcaSessionId: HOME
+    coordinatorWhaleSessionId: HOME
   })
   const task = db.createTask({ runId: run.id, spec: 'work' })
   const dispatch = db.createDispatchContext({
     taskId: task.id,
-    creator: { kind: 'session', orcaSessionId: HOME },
+    creator: { kind: 'session', whaleSessionId: HOME },
     maxDepth: 10,
-    assigneeHandle: `orca_session_id:${SIDE}`
+    assigneeHandle: `whale_session_id:${SIDE}`
   })
   await settleBotRequestFailure(runtime(), failedTurn(SIDE, t2))
   expect(homeMail()).toHaveLength(0)
@@ -642,7 +642,7 @@ it('skips usage-limit continues, worker chats, Home Chat, background/automation 
 it('falls back to owner Home when a teammate share is revoked before or during the teammate Home lock', async () => {
   db.recordBotConversationActsFor(SIDE, {
     actsFor: [
-      { kind: 'person', source: 'orca', userId: 'acct-tm', role: 'member', workspaceId: null }
+      { kind: 'person', source: 'whale', userId: 'acct-tm', role: 'member', workspaceId: null }
     ]
   })
   const withShare = makeTestBot({
@@ -690,6 +690,6 @@ it('falls back to owner Home when a teammate share is revoked before or during t
   expect(
     db.db
       .prepare('SELECT COUNT(*) AS count FROM messages WHERE to_handle = ?')
-      .get(`orca_session_id:${TEAMMATE_HOME}`)?.count
+      .get(`whale_session_id:${TEAMMATE_HOME}`)?.count
   ).toBe(0)
 })

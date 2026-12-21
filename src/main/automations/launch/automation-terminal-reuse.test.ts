@@ -3,7 +3,7 @@ import type { Automation } from '../../../shared/automations/automation-definiti
 import type { AutomationRun } from '../../../shared/automations/history/automation-run'
 import type { Repo } from '../../../shared/repository/repo-types'
 import type { AgentStatusIpcPayload } from '../../../shared/agent-status/contracts/agent-status-ipc-payload'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { AutomationDispatchRefusedError } from '../dispatch/automation-launch-runner'
 import type { AutomationRepoRunTarget } from '../ownership/run-target-resolution'
 import { createAutomationLaunchGate } from './automation-launch-gate'
@@ -117,7 +117,7 @@ function makeHarness(options: {
 
   const runLaunch = () =>
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: reuse calls only the runtime methods defined above.
-    launchAutomationTerminalAgent(runtime as unknown as OrcaRuntimeService, {
+    launchAutomationTerminalAgent(runtime as unknown as WhaleRuntimeService, {
       // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: terminal launch reads only these automation fields.
       automation: {
         id: 'auto-1',

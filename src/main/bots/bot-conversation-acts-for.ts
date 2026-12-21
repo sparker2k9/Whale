@@ -1,4 +1,4 @@
-// Whom a bot conversation acts for, as every check reads it: Orca's record, less the unknown causer an
+// Whom a bot conversation acts for, as every check reads it: Whale's record, less the unknown causer an
 // event run recorded before runs acted for their creator alone, when its automation proves that safe.
 import type { Automation } from '../../shared/automations/automation-definition'
 import type { AutomationRun } from '../../shared/automations/history/automation-run'
@@ -13,7 +13,7 @@ import {
   botHomePlaceholderAccount,
   type BotHomeOf
 } from '../../shared/bots/bot-home-of'
-import { createChatOrcaSessionIdResolver } from '../runtime/orchestration/addressing/session-lineage/canonical-orca-session-id'
+import { createChatWhaleSessionIdResolver } from '../runtime/orchestration/addressing/session-lineage/canonical-whale-session-id'
 import { chatWorkPerson } from './team-share/chat-work-person'
 
 export type BotConversationActsForSources = {
@@ -87,7 +87,7 @@ export function botHomeOfChat(
   bot: Pick<Bot, 'shares'>,
   sessionId: string
 ): BotHomeOf {
-  const root = createChatOrcaSessionIdResolver()(sessionId)
+  const root = createChatWhaleSessionIdResolver()(sessionId)
   return botHomesOfChats(sources, bot, [root]).get(root) ?? 'owner'
 }
 

@@ -1,11 +1,11 @@
 // The native-chat host a bot's work runs on, installed on first use.
 import type { StructuredAgentSessionHost } from '../native-chat/agent-session-wire/host/structured-agent-session-host'
 import { getStructuredAgentSessionHost } from '../native-chat/agent-session-wire/host/structured-agent-session-registry'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { isHostShuttingDown } from '../startup/quit/host-shutdown-state'
 import type { StructuredAgentSessionHostRequest } from '../runtime/agent-session/installation/structured-agent-session-runtime'
 
-type HostRuntime = Pick<OrcaRuntimeService, 'ensureStructuredAgentSessionHost'>
+type HostRuntime = Pick<WhaleRuntimeService, 'ensureStructuredAgentSessionHost'>
 
 /** Installs the native-chat host on first use. */
 export async function requireStructuredHost(

@@ -3,7 +3,7 @@ import type { Automation } from '../../../shared/automations/automation-definiti
 import type { AutomationRunCompletionObservation } from '../observation/run-completion-watcher'
 import { automationRunFailure } from '../../../shared/automations/history/automation-run-failure-copy'
 import { tuiAgentDisplayName } from '../../../shared/agent-launch/catalog/tui-agent-display-names'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import type {
   AutomationChatLaunchRequest,
   AutomationChatAgentLaunch
@@ -21,7 +21,7 @@ import { automationRunAcceptedTarget } from './automation-agent-run-result'
 import { publishChatTabInBackground } from '../../runtime/session-tabs/chat/background-chat-tab-publication'
 
 export async function reuseAutomationChat(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   { automation, run, runs, gate }: AutomationChatLaunchRequest
 ): Promise<AutomationChatAgentLaunch | null> {
   let preparationError: { error: unknown } | undefined
@@ -139,7 +139,7 @@ export async function reuseAutomationChat(
 
 /** A closed chat still receives the queued prompt, so publish that tab without taking focus. */
 async function openReusedAutomationChat(
-  runtime: Pick<OrcaRuntimeService, 'publishStructuredAgentSessionTab' | 'chatTabPersonOf'>,
+  runtime: Pick<WhaleRuntimeService, 'publishStructuredAgentSessionTab' | 'chatTabPersonOf'>,
   host: NonNullable<ReturnType<typeof getStructuredAgentSessionHost>>,
   sessionId: string
 ): Promise<void> {
@@ -152,7 +152,7 @@ async function openReusedAutomationChat(
 
 /** Observe a chat automation run and release an unviewed one-shot session once it settles. */
 export async function observeRuntimeAutomationChatRun(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   run: AutomationRun,
   automation: Automation | undefined,
   signal: AbortSignal

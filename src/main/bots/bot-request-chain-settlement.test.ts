@@ -33,7 +33,7 @@ import type {
   AgentJournalMessageItem,
   AgentJournalTurnJoin
 } from '../../shared/agent-session/journal/agent-session-journal-types'
-import { testOrcaSessionId } from '../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { testWhaleSessionId } from '../../shared/agent-session/identity/whale-session-address-test-fixture'
 import type { BotRequestRecord } from './bot-request-view'
 import { setStructuredAgentSessionHost } from '../native-chat/agent-session-wire/host/structured-agent-session-registry'
 import { LOCAL_EXECUTION_HOST_ID } from '../../shared/execution-host/execution-host'
@@ -57,7 +57,7 @@ vi.mock('./bot-chat-session', async (original) => ({
 }))
 
 const target = { sessionId: 'chat', epoch: 'epoch' }
-const CHAT_SESSION = testOrcaSessionId('00000000-0000-4000-8000-00000000c4a7')
+const CHAT_SESSION = testWhaleSessionId('00000000-0000-4000-8000-00000000c4a7')
 const turnOf = (id: string) => codexTurnLifecycleIdentity('chat', id)
 const TURN_A = turnOf('turn-a')
 const TURN_B = turnOf('turn-b')
@@ -71,7 +71,7 @@ let now = 1_800_000_000_000
 let ordinal = 0
 
 beforeEach(() => {
-  directory = mkdtempSync(join(tmpdir(), 'orca-bot-chain-settlement-'))
+  directory = mkdtempSync(join(tmpdir(), 'whale-bot-chain-settlement-'))
   journalDb = new Database(join(directory, 'journal.sqlite'))
   migrateJournalDomainSchema(journalDb)
   ensureAgentSessionAttachmentClaimTables(journalDb)
@@ -93,7 +93,7 @@ beforeEach(() => {
     objective: 'asker',
     coordinatorHandle: null,
     coordinatorPaneKey: null,
-    coordinatorOrcaSessionId: testOrcaSessionId('00000000-0000-4000-8000-00000000a5c0')
+    coordinatorWhaleSessionId: testWhaleSessionId('00000000-0000-4000-8000-00000000a5c0')
   }).id
 })
 
@@ -111,7 +111,7 @@ const runtime = () =>
     bots: { list: () => [] },
     readMachineName: () => 'Receiving computer',
     orchestrationSenderNames: {
-      sender: () => ({ name: 'Helper', party: { orcaSessionId: null } })
+      sender: () => ({ name: 'Helper', party: { whaleSessionId: null } })
     },
     getLiveTerminalPaneKey: () => null,
     ensureStructuredAgentSessionHost: async () => {},
@@ -280,7 +280,7 @@ function admitHandoff(opts: {
     record: JSON.stringify(record),
     message: {
       from: opts.from ?? ASKER(),
-      to: opts.to ?? 'orca_session_id:chat',
+      to: opts.to ?? 'whale_session_id:chat',
       subject: opts.subject,
       type: purpose,
       runId
@@ -301,8 +301,8 @@ it('holds an open parent handoff without outcome or mail while a linked child re
   turn('turn-a', 'm1', 'running')
   admitHandoff({
     subject: 'sub-job',
-    from: 'orca_session_id:chat',
-    to: 'orca_session_id:child-chat',
+    from: 'whale_session_id:chat',
+    to: 'whale_session_id:child-chat',
     fromBotId: 'helper',
     fromBotName: 'Helper',
     toBotId: 'worker-bot',
@@ -325,8 +325,8 @@ it('defers bounce while child answer mail awaits delivery, then settles on the n
   turn('turn-a', 'm1', 'running')
   const child = admitHandoff({
     subject: 'sub-job',
-    from: 'orca_session_id:chat',
-    to: 'orca_session_id:child-chat',
+    from: 'whale_session_id:chat',
+    to: 'whale_session_id:child-chat',
     fromBotId: 'helper',
     fromBotName: 'Helper',
     toBotId: 'worker-bot',
@@ -338,8 +338,8 @@ it('defers bounce while child answer mail awaits delivery, then settles on the n
   // Child answers and mails the parent before turn-a finishes settling (async race).
   expect(db.recordBotAnswer(child)).toEqual({ posted: false })
   const answerMail = db.insertMessage({
-    from: 'orca_session_id:child-chat',
-    to: 'orca_session_id:chat',
+    from: 'whale_session_id:child-chat',
+    to: 'whale_session_id:chat',
     subject: 'Re: sub-job',
     body: 'done',
     type: 'status',
@@ -360,7 +360,7 @@ it('defers bounce while child answer mail awaits delivery, then settles on the n
 })
 
 it('settles a read-but-unanswered child handoff on chat delete, waking and unsuppressing the parent', async () => {
-  const parentHandle = `orca_session_id:${CHAT_SESSION}`
+  const parentHandle = `whale_session_id:${CHAT_SESSION}`
   const parentRecord = {
     sessionId: CHAT_SESSION,
     location: { executionHostId: LOCAL_EXECUTION_HOST_ID, workspaceId: 'workspace' },
@@ -388,7 +388,7 @@ it('settles a read-but-unanswered child handoff on chat delete, waking and unsup
   const trackedChild = admitHandoff({
     subject: 'tracked sub-job',
     from: parentHandle,
-    to: 'orca_session_id:child-chat',
+    to: 'whale_session_id:child-chat',
     fromBotId: 'helper',
     fromBotName: 'Helper',
     toBotId: 'worker-bot',
@@ -432,7 +432,7 @@ it('settles a read-but-unanswered child handoff on chat delete, waking and unsup
 it('keeps unread drop wording distinct from read drop wording on chat delete', async () => {
   const unread = admitHandoff({
     subject: 'never read',
-    to: 'orca_session_id:child-chat',
+    to: 'whale_session_id:child-chat',
     toBotId: 'worker-bot',
     toBotName: 'WorkerBot'
   })
@@ -517,8 +517,8 @@ it('suppresses only the parent that has a live child when a turn handles two par
   send('m2', undelegated, TURN_A, { turn: TURN_A, via: 'steer' })
   admitHandoff({
     subject: 'only for delegated',
-    from: 'orca_session_id:chat',
-    to: 'orca_session_id:child-chat',
+    from: 'whale_session_id:chat',
+    to: 'whale_session_id:child-chat',
     fromBotId: 'helper',
     fromBotName: 'Helper',
     toBotId: 'worker-bot',
@@ -542,8 +542,8 @@ it('derives parent suppression from SQLite after a simulated restart (fresh Orch
   turn('turn-a', 'm1', 'running')
   admitHandoff({
     subject: 'child survives restart',
-    from: 'orca_session_id:chat',
-    to: 'orca_session_id:child-chat',
+    from: 'whale_session_id:chat',
+    to: 'whale_session_id:child-chat',
     fromBotId: 'helper',
     fromBotName: 'Helper',
     toBotId: 'worker-bot',
@@ -590,8 +590,8 @@ it('does not hold a parent open on a group-scoped handoff child whose soft end s
   turn('turn-a', 'm1', 'running')
   admitHandoff({
     subject: 'group child handoff',
-    from: 'orca_session_id:chat',
-    to: 'orca_session_id:child-chat',
+    from: 'whale_session_id:chat',
+    to: 'whale_session_id:child-chat',
     fromBotId: 'helper',
     fromBotName: 'Helper',
     toBotId: 'worker-bot',
@@ -616,13 +616,13 @@ it('does not hold a parent open on a group-scoped handoff child whose soft end s
 it('pausing a bot drops unread handoffs but leaves already-read in-flight handoffs open', async () => {
   const unread = admitHandoff({
     subject: 'still unread',
-    to: 'orca_session_id:child-chat',
+    to: 'whale_session_id:child-chat',
     toBotId: 'worker-bot',
     toBotName: 'WorkerBot'
   })
   const readInFlight = admitHandoff({
     subject: 'already running',
-    to: 'orca_session_id:child-chat',
+    to: 'whale_session_id:child-chat',
     toBotId: 'worker-bot',
     toBotName: 'WorkerBot'
   })
@@ -637,12 +637,12 @@ it('pausing a bot drops unread handoffs but leaves already-read in-flight handof
 })
 
 it('drops a read-but-unanswered handoff addressed through a Run when its coordinating chat is deleted', async () => {
-  const childChat = testOrcaSessionId('00000000-0000-4000-8000-00000000c11d')
+  const childChat = testWhaleSessionId('00000000-0000-4000-8000-00000000c11d')
   const childRun = db.createRun({
     objective: 'child run',
     coordinatorHandle: null,
     coordinatorPaneKey: null,
-    coordinatorOrcaSessionId: childChat
+    coordinatorWhaleSessionId: childChat
   })
   const handoff = admitHandoff({
     subject: 'run-routed handoff',
@@ -668,8 +668,8 @@ it('revisits a held parent on its child wake even after an intervening unrelated
   turn('turn-a', 'm1', 'running')
   const child = admitHandoff({
     subject: 'delegated child',
-    from: 'orca_session_id:chat',
-    to: 'orca_session_id:child-chat',
+    from: 'whale_session_id:chat',
+    to: 'whale_session_id:child-chat',
     fromBotId: 'helper',
     fromBotName: 'Helper',
     toBotId: 'worker-bot',
@@ -694,8 +694,8 @@ it('revisits a held parent on its child wake even after an intervening unrelated
   // Child later answers, waking chat via a reply carrying replyTo = child; turn-r must still revisit parent.
   expect(db.recordBotAnswer(child)).toEqual({ posted: false })
   const wakeReply = db.insertMessage({
-    from: 'orca_session_id:child-chat',
-    to: 'orca_session_id:chat',
+    from: 'whale_session_id:child-chat',
+    to: 'whale_session_id:chat',
     subject: 'Re: delegated child',
     body: 'done',
     type: 'status',
@@ -719,8 +719,8 @@ it('revisits both a child-woken earlier parent and a deferred acting handoff on 
   turn('turn-a', 'm1', 'running')
   const child = admitHandoff({
     subject: 'child for A',
-    from: 'orca_session_id:chat',
-    to: 'orca_session_id:child-chat',
+    from: 'whale_session_id:chat',
+    to: 'whale_session_id:child-chat',
     fromBotId: 'helper',
     fromBotName: 'Helper',
     toBotId: 'worker-bot',
@@ -740,8 +740,8 @@ it('revisits both a child-woken earlier parent and a deferred acting handoff on 
   turn('turn-b', 'm2', 'success')
   expect(db.recordBotAnswer(child)).toEqual({ posted: false })
   const wakeForA = db.insertMessage({
-    from: 'orca_session_id:child-chat',
-    to: 'orca_session_id:chat',
+    from: 'whale_session_id:child-chat',
+    to: 'whale_session_id:chat',
     subject: 'Re: child for A',
     body: 'done',
     type: 'status',
@@ -757,8 +757,8 @@ it('revisits both a child-woken earlier parent and a deferred acting handoff on 
   send('m3', wakeForA.id, null, { turn: TURN_R, via: 'start' })
   turn('turn-r', 'm3', 'success')
   const extraFollowUp = db.insertMessage({
-    from: 'orca_session_id:other',
-    to: 'orca_session_id:chat',
+    from: 'whale_session_id:other',
+    to: 'whale_session_id:chat',
     subject: 'FYI',
     body: 'note',
     type: 'status',
@@ -775,17 +775,17 @@ it('revisits both a child-woken earlier parent and a deferred acting handoff on 
 })
 
 it('does not drop a handoff read by a new Run coordinator (even within the same second) when an earlier coordinator chat is deleted', async () => {
-  const sideChat = testOrcaSessionId('00000000-0000-4000-8000-00000000c11d')
-  const homeChat = testOrcaSessionId('00000000-0000-4000-8000-00000000b00b')
+  const sideChat = testWhaleSessionId('00000000-0000-4000-8000-00000000c11d')
+  const homeChat = testWhaleSessionId('00000000-0000-4000-8000-00000000b00b')
   const sharedRun = db.createRun({
     objective: 'handed-over run',
     coordinatorHandle: null,
     coordinatorPaneKey: null,
-    coordinatorOrcaSessionId: sideChat
+    coordinatorWhaleSessionId: sideChat
   })
   // Hand Run over to homeChat; within the same second homeChat reads a new handoff on that Run.
   db.db
-    .prepare('UPDATE runs SET coordinator_orca_session_id = ? WHERE id = ?')
+    .prepare('UPDATE runs SET coordinator_whale_session_id = ? WHERE id = ?')
     .run(homeChat, sharedRun.id)
 
   const homeHandoff = admitHandoff({

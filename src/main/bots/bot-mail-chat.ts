@@ -3,7 +3,7 @@
 // member's chat closes.
 import type { Bot } from '../../shared/bot-types'
 import type { BotGroupMember } from '../../shared/bots/bot-group'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { closeStructuredAgentSessionChild } from '../runtime/agent-session/lifecycle/structured-agent-session-close'
 import { readAgentSessionRecordStore } from '../runtime/orchestration/addressing/session-lineage/structured-session-lineage'
 import { botChatTakingMail, botChatTakingMailNow } from '../runtime/rpc/methods/bots-chats'
@@ -15,7 +15,7 @@ import { botHome } from '../../shared/bots/bot-home-of'
 /** The session mail for `chatId` reaches; its person's Home Chat once that chat takes none (a room
  *  deleted or left, a chat closed), so item changes and worker reports are never left without a reader. */
 export async function botMailSession(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   bot: Bot,
   chatId: string
 ): Promise<string> {
@@ -28,7 +28,7 @@ export async function botMailSession(
 
 /** The Home Chat session that takes the bot's mail now. */
 export async function botHomeMailSession(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   bot: Bot,
   homeOf: ReturnType<typeof botHomeOfChat> = 'owner'
 ): Promise<string> {
@@ -38,7 +38,7 @@ export async function botHomeMailSession(
 
 /** The destination still takes this mail after a claim; check and insert in the same turn. */
 export function botMailSessionStillCurrent(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   botId: string,
   chatId: string,
   sessionId: string
@@ -57,7 +57,7 @@ export function botMailSessionStillCurrent(
 /** Closes a room member's chat. The workers it started still report, so its Runs go to the chat
  *  that reads the bot's mail for it now (Home Chat), as its items' mail does. */
 export async function closeMemberChat(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   member: BotGroupMember
 ): Promise<void> {
   // A closed host would skip the close, leaving the chat taking mail and its Runs where they are.

@@ -1,5 +1,5 @@
 // #56953: in double quotes the shell runs any `...` or $(...) in a fact, comment or reply before
-// orca sees it. The commands checked here put the text an agent fills in inside single quotes.
+// whale sees it. The commands checked here put the text an agent fills in inside single quotes.
 import { describe, expect, it } from 'vitest'
 import type { MessageRow } from '../runtime/orchestration/db/orchestration-records'
 import { formatMessageBanner } from '../runtime/orchestration/mailbox/formatting/message-formatting'
@@ -19,8 +19,8 @@ const FREE_TEXT_IN_DOUBLE_QUOTES = /--[a-z-]+ "[^"\n]*(?:<[^>"\n]*>|\.\.\.)[^"\n
 const mail: MessageRow = {
   id: 'msg_1',
   run_id: 'run_1',
-  from_handle: 'orca_session_id:22222222-2222-4222-8222-222222222222',
-  to_handle: 'orca_session_id:11111111-1111-4111-8111-111111111111',
+  from_handle: 'whale_session_id:22222222-2222-4222-8222-222222222222',
+  to_handle: 'whale_session_id:11111111-1111-4111-8111-111111111111',
   subject: 'Which branch?',
   body: 'Which branch has the fix?',
   type: 'question',
@@ -82,8 +82,8 @@ describe('commands shown to a bot', () => {
       formatMessageBanner(mail),
       formatOrchestrationCheckText({ messages: [mail], count: 1 }, mail.to_handle),
       ...followUps.map((followUp) => formatMessageBanner(mail, { followUp })),
-      ...Object.values(botRequestView(request({}), 'msg_1', 'orca_session_id:scout')),
-      ...Object.values(botRequestView(slackHandoff, 'msg_2', 'orca_session_id:scout'))
+      ...Object.values(botRequestView(request({}), 'msg_1', 'whale_session_id:scout')),
+      ...Object.values(botRequestView(slackHandoff, 'msg_2', 'whale_session_id:scout'))
     ].join('\n')
 
     expect(told).toContain("bot memory forget --fact '<its words>'")

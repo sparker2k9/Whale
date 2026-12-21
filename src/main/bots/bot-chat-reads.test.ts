@@ -7,7 +7,7 @@ import type {
   AgentJournalRenderItem
 } from '../../shared/agent-session/journal/agent-session-journal-types'
 import { agentJournalSubmissionKey } from '../../shared/agent-session/journal/agent-session-journal-item-key'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { runJournalTransaction } from '../native-chat/agent-session-journal/database/journal-database'
 import { writeJournalDomainCurrentItem } from '../native-chat/agent-session-journal/journal-domain-current-item'
 import {
@@ -79,7 +79,7 @@ it("reads Tidy-up's lines without tool calls or reasoning, but keeps a row of no
   })
 
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: only the stubbed host lookup takes the runtime.
-  const read = await botChatReads({} as OrcaRuntimeService).messagesSince('chat', 5)
+  const read = await botChatReads({} as WhaleRuntimeService).messagesSince('chat', 5)
 
   expect(read.items.map((item) => item.itemId)).toEqual([
     'ask',

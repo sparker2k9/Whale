@@ -25,7 +25,7 @@ import {
   type Delivered
 } from './bot-chat-delivery'
 export { botMessageBody, type BotChatSender, type BotRunFields } from './bot-chat-delivery'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import type { StructuredAgentTurnHost } from '../runtime/orchestration/turn-delivery/send-agent-turn'
 import { mintAgentSessionOperationId } from '../runtime/orchestration/mailbox/structured-pointer/structured-pointer-operation-id'
 import { createStructuredAgentSessionForWorktreeLazily } from '../runtime/rpc/methods/structured-sessions/creation/structured-agent-session-create-lazy'
@@ -191,9 +191,9 @@ export function botChatSessions(deps: BotChatDependencies) {
   }
 
   /** Held through admission, so a reset cannot retire the Home between choosing and sending. Queues
-   *  behind a running turn. `from` is absent for a person; `bot-created` is Orca's own first turn;
+   *  behind a running turn. `from` is absent for a person; `bot-created` is Whale's own first turn;
    *  `card-answer` is an owner's click on a card, which the chat draws as nothing; `took-over` is
-   *  Orca's turn handing the bot a workspace.
+   *  Whale's turn handing the bot a workspace.
    *  Returns the Chat it went to, and the fingerprint of the body it sent, which a queued card keeps
    *  until it is edited. */
   const send = (
@@ -257,7 +257,7 @@ export function botChatSessions(deps: BotChatDependencies) {
  *  under the caller's id so its turn can be found. A `background` one (a thread's or a run's) gets no
  *  tab; it waits in the bot's Activity. Nor does one a teammate started (`opensHostTab`). */
 export async function startBotSession(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   bot: Bot,
   input: BotSessionStart
 ): Promise<string> {
@@ -330,7 +330,7 @@ export async function startBotSession(
   return sessionId
 }
 
-export function runtimeBotChats(runtime: OrcaRuntimeService) {
+export function runtimeBotChats(runtime: WhaleRuntimeService) {
   return botChatSessions({
     bots: runtime.bots,
     host: () => requireStructuredHost(runtime),

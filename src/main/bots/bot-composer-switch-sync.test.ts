@@ -35,7 +35,7 @@ afterEach(async () => {
 })
 
 async function createBotHarness(initial: Bot) {
-  const botsRoot = await mkdtemp(join(tmpdir(), 'orca-bot-switch-'))
+  const botsRoot = await mkdtemp(join(tmpdir(), 'whale-bot-switch-'))
   tempDirs.push(botsRoot)
   let savedBot: Bot = { ...initial, folder: initial.id }
   await writeBotHome(localBotHomeFilesystem, join(botsRoot, savedBot.id), savedBot)

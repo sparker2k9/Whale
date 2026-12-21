@@ -55,7 +55,7 @@ afterEach(() => cleanups.splice(0).forEach((cleanup) => cleanup()))
 
 /** A real chat journal, written by the same writers the host uses. */
 function chatJournal(agent: 'codex' | 'claude' | 'pi', turn: AgentJournalItemIdentity) {
-  const directory = mkdtempSync(join(tmpdir(), 'orca-bot-run-turn-'))
+  const directory = mkdtempSync(join(tmpdir(), 'whale-bot-run-turn-'))
   const db = new Database(join(directory, 'journal.sqlite'))
   cleanups.push(() => {
     db.close()
@@ -442,7 +442,7 @@ it('a run whose turn was cut before recording an outcome ends interrupted, not u
     fence: 1
   })
   journal.accept('run', codexAcceptedSend('chat', codexEcho(0), echoes.sentVia('run')))
-  // As the host records a turn whose agent exited with Orca.
+  // As the host records a turn whose agent exited with Whale.
   journal.writeTurn('interrupted', undefined, agentJournalSubmissionKey('run'))
   const host = {
     subscribeTurnCompletions: () => () => {},

@@ -195,7 +195,7 @@ export function automationAgentDidNotStartFailure(agent: string): AutomationRunF
   return automationRunFailure('agentDidNotStartSlept', { agent })
 }
 
-/** A run sent before Orca could find its turn again: its chat has finished, but which reply was the run's is unknown. */
+/** A run sent before Whale could find its turn again: its chat has finished, but which reply was the run's is unknown. */
 export function automationRunResultNotRecorded(agent: string): AutomationRunFailure {
   return automationRunFailure('agentResultNotRecorded', { agent })
 }

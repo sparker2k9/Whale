@@ -136,7 +136,7 @@ describe('desktop secrets host channel and async Store hydration', () => {
     }))
     const pair = createControlPair()
     closers.push(pair.close)
-    const folder = await mkdtemp(join(tmpdir(), 'orca-integration-'))
+    const folder = await mkdtemp(join(tmpdir(), 'whale-integration-'))
     try {
       const path = join(folder, 'jira.enc')
       const backend = await prepareDesktopBackendSecrets((method, params, signal) =>

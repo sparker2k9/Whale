@@ -15,7 +15,7 @@ import {
   type RuntimeTerminalFitHandlers
 } from '../ipc/runtime-terminal-fit-handlers'
 import { setRuntimeDesktopSurface } from '../runtime/construction/runtime-desktop-surface'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 
 type PtyInvokeListener = Parameters<PtyIpcSurface['handle']>[1]
 type PtyOnListener = Parameters<PtyIpcSurface['on']>[1]
@@ -30,7 +30,7 @@ export type BackendTerminalIpcHost = {
     onInstalled(session: PtyIpcSession): void
     sendTerminalSideEffects: typeof sendTerminalSideEffects
   }
-  attachRuntime(runtime: OrcaRuntimeService): void
+  attachRuntime(runtime: WhaleRuntimeService): void
   invoke(params: BackendRuntimeTerminalInvokeParams, signal: AbortSignal): Promise<unknown>
   notify(params: BackendRuntimeTerminalNotifyParams): void
   cleanupSender(senderId: number): void
@@ -160,7 +160,7 @@ export function createBackendTerminalIpcHost(): BackendTerminalIpcHost {
         return handler(createSyntheticEvent(sender, binding.windowKey === 'main'), params)
       }
     },
-    attachRuntime(runtime: OrcaRuntimeService): void {
+    attachRuntime(runtime: WhaleRuntimeService): void {
       if (documents) {
         runtime.windowOwnership.setPorts({ ptys: documents })
       }

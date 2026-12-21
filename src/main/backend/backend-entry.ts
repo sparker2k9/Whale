@@ -15,9 +15,9 @@ import { createBackendChildIpcParent, type BackendParentChannel } from './backen
 import { createDesktopBackendEnvironment } from './node-service-environment'
 import { BackendDocumentPeers } from './backend-document-peers'
 import { BackendServiceLifetime, activateBackendServices } from './service-composition'
-import { acquireOrcadInstanceLock } from '../orcad/instance-lock/orcad-instance-lock'
-import { OrcadInstanceLockError } from '../orcad/instance-lock/orcad-data-root-privacy'
-import { ORCAD_SHUTDOWN_DEADLINE_MS } from '../orcad/host-lifecycle/managed-stop/orcad-stop-deadlines'
+import { acquireWhaledInstanceLock } from '../whaled/instance-lock/whaled-instance-lock'
+import { WhaledInstanceLockError } from '../whaled/instance-lock/whaled-data-root-privacy'
+import { WHALED_SHUTDOWN_DEADLINE_MS } from '../whaled/host-lifecycle/managed-stop/whaled-stop-deadlines'
 import { clearWindowsStdHandleInheritance } from '../startup/windows-startup/windows-std-handle-inheritance'
 import { installWindowsIsolatedSpawner } from '../startup/windows-startup/windows-isolated-spawner'
 import { dropE2eSpawnLogOutsideE2e } from '../startup/testing/e2e-spawn-log-env'
@@ -30,7 +30,7 @@ import { stripElectronJsFlagsFromExecArgv } from '../worker-threads/strip-electr
 import { stripInternalCompileCacheEnv } from '../worker-threads/worker-compile-cache-env'
 import { DESKTOP_OWNER_POLL_MS, watchDesktopOwner } from './backend-desktop-owner-watch'
 
-declare const __ORCA_DESKTOP_AOT_USAGE_ONLY__: boolean | undefined
+declare const __WHALE_DESKTOP_AOT_USAGE_ONLY__: boolean | undefined
 
 // A fatal V8 trap must crash, never spin on a JS fault-signal listener.
 installFatalSignalListenerGuard()
@@ -76,12 +76,12 @@ let startup: Promise<void> | undefined
 // Linux: no bootstrap means main died before sending it, and a leaked IPC fd can hide that.
 const bootstrapDeadline =
   process.platform === 'linux'
-    ? setTimeout(() => void stop(), ORCAD_SHUTDOWN_DEADLINE_MS * 2)
+    ? setTimeout(() => void stop(), WHALED_SHUTDOWN_DEADLINE_MS * 2)
     : undefined
 
 function stop(): Promise<void> {
   stopping ??= (async () => {
-    const deadline = setTimeout(() => process.exit(1), ORCAD_SHUTDOWN_DEADLINE_MS)
+    const deadline = setTimeout(() => process.exit(1), WHALED_SHUTDOWN_DEADLINE_MS)
     abort.abort(new Error('Backend is stopping.'))
     documents.closeAll()
     try {
@@ -102,18 +102,18 @@ const requestStop = (): void => void stop()
 async function acquireServiceLock(userDataPath: string) {
   // Room for an orphaned holder to notice its desktop is gone and finish stopping.
   const ownerWatchSlack = process.platform === 'linux' ? 2 * DESKTOP_OWNER_POLL_MS : 0
-  const deadline = Date.now() + ORCAD_SHUTDOWN_DEADLINE_MS + ownerWatchSlack
+  const deadline = Date.now() + WHALED_SHUTDOWN_DEADLINE_MS + ownerWatchSlack
   while (!abort.signal.aborted) {
     try {
-      return acquireOrcadInstanceLock(join(userDataPath, 'backend-service'), {
-        role: 'orcad',
+      return acquireWhaledInstanceLock(join(userDataPath, 'backend-service'), {
+        role: 'whaled',
         enforcePrivateDataRoot: false,
         onExclusivityLost: requestStop
       })
     } catch (error) {
       if (
-        !(error instanceof OrcadInstanceLockError) ||
-        error.code !== 'orcad_instance_lock_held' ||
+        !(error instanceof WhaledInstanceLockError) ||
+        error.code !== 'whaled_instance_lock_held' ||
         Date.now() >= deadline
       ) {
         throw error
@@ -167,7 +167,7 @@ async function bootstrap(raw: unknown, port: BackendNativePort): Promise<void> {
       if (!usage) {
         throw new Error(
           isRuntime
-            ? 'Orca backend is still starting. Try again shortly.'
+            ? 'Whale backend is still starting. Try again shortly.'
             : 'Usage is still starting. Try again shortly.'
         )
       }
@@ -202,8 +202,8 @@ async function bootstrap(raw: unknown, port: BackendNativePort): Promise<void> {
     activate: async (registerCleanup) => {
       if (isRuntime) {
         if (
-          typeof __ORCA_DESKTOP_AOT_USAGE_ONLY__ !== 'boolean' ||
-          !__ORCA_DESKTOP_AOT_USAGE_ONLY__
+          typeof __WHALE_DESKTOP_AOT_USAGE_ONLY__ !== 'boolean' ||
+          !__WHALE_DESKTOP_AOT_USAGE_ONLY__
         ) {
           const { startDesktopBackendRuntimeHost } = await import('./backend-runtime-host')
           runtimeHost = await startDesktopBackendRuntimeHost({

@@ -43,7 +43,7 @@ describe('bot own skills directory link resilience and path semantics', () => {
 
   beforeEach(async () => {
     hooks.symlink = null
-    root = await mkdtemp(join(tmpdir(), 'orca-bot-own-skills-dir-link-test-'))
+    root = await mkdtemp(join(tmpdir(), 'whale-bot-own-skills-dir-link-test-'))
     home = join(root, 'bot-home')
     await mkdir(home, { recursive: true })
   })

@@ -41,7 +41,7 @@ import type {
   AgentJournalSnapshot,
   AgentJournalTurnJoin
 } from '../../shared/agent-session/journal/agent-session-journal-types'
-import { testOrcaSessionId } from '../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { testWhaleSessionId } from '../../shared/agent-session/identity/whale-session-address-test-fixture'
 import type { BotRequestRecord } from './bot-request-view'
 import { TerminalHostCapError } from '../../shared/terminal/pty/lifecycle/terminal-host-cap-refusal'
 import { exposeUtcTimestamp } from '../runtime/orchestration/db/utc-timestamp'
@@ -70,7 +70,7 @@ vi.mock('./bot-chat-session', async (original) => ({
 
 const target = { sessionId: 'chat', epoch: 'epoch' }
 // The chat as orchestration records its starts' creator.
-const CHAT_SESSION = testOrcaSessionId('00000000-0000-4000-8000-00000000c4a7')
+const CHAT_SESSION = testWhaleSessionId('00000000-0000-4000-8000-00000000c4a7')
 const turnOf = (id: string) => codexTurnLifecycleIdentity('chat', id)
 const TURN_A = turnOf('turn-a')
 const TURN_B = turnOf('turn-b')
@@ -84,7 +84,7 @@ let now = 1_800_000_000_000
 let ordinal = 0
 
 beforeEach(() => {
-  directory = mkdtempSync(join(tmpdir(), 'orca-bot-request-settlement-'))
+  directory = mkdtempSync(join(tmpdir(), 'whale-bot-request-settlement-'))
   journalDb = new Database(join(directory, 'journal.sqlite'))
   migrateJournalDomainSchema(journalDb)
   ensureAgentSessionAttachmentClaimTables(journalDb)
@@ -106,7 +106,7 @@ beforeEach(() => {
     objective: 'asker',
     coordinatorHandle: null,
     coordinatorPaneKey: null,
-    coordinatorOrcaSessionId: testOrcaSessionId('00000000-0000-4000-8000-00000000a5c0')
+    coordinatorWhaleSessionId: testWhaleSessionId('00000000-0000-4000-8000-00000000a5c0')
   }).id
 })
 afterEach(() => {
@@ -122,7 +122,7 @@ const runtime = () =>
     bots: { list: () => [] },
     readMachineName: () => 'Receiving computer',
     orchestrationSenderNames: {
-      sender: () => ({ name: 'Helper', party: { orcaSessionId: null } })
+      sender: () => ({ name: 'Helper', party: { whaleSessionId: null } })
     },
     getLiveTerminalPaneKey: () => null,
     ensureStructuredAgentSessionHost: async () => {},
@@ -152,7 +152,7 @@ function request(subject: string, purpose: 'handoff' | 'question' = 'handoff'): 
     purpose,
     depth: 1,
     record: JSON.stringify(record),
-    message: { from: ASKER(), to: 'orca_session_id:chat', subject, type: purpose, runId }
+    message: { from: ASKER(), to: 'whale_session_id:chat', subject, type: purpose, runId }
   })
   if (admitted.kind !== 'sent') {
     throw new Error(`not admitted: ${admitted.kind}`)
@@ -344,7 +344,7 @@ it('names the host terminal cap when a worker start the failed turn made was ref
   // The chat's own worker start, refused at the cap while its turn ran.
   const task = db.createTask({ runId, spec: 'review' })
   const { dispatch } = db.createStartingWorkerDispatch({
-    creator: { kind: 'session', orcaSessionId: CHAT_SESSION },
+    creator: { kind: 'session', whaleSessionId: CHAT_SESSION },
     maxDepth: Number.MAX_SAFE_INTEGER,
     taskId: task.id,
     startOptions: {}
@@ -394,7 +394,7 @@ it('names the host terminal cap when a worker start the failed turn made was ref
   // The run's coordinator also got the failed start's own mail.
   expect(notices()).toContainEqual(
     expect.stringContaining(
-      "Helper's turn failed: Orca refused the terminal of a worker it started because this host is at its terminal limit (256 of 256 terminals in use)."
+      "Helper's turn failed: Whale refused the terminal of a worker it started because this host is at its terminal limit (256 of 256 terminals in use)."
     )
   )
 })
@@ -443,7 +443,7 @@ it('a turn woken by a worker report settles the acting turn before it, never one
   expect([r1, r2].map((id) => db.getBotRequestOutcome(id))).toEqual(['unanswered', null])
 })
 
-// A send the chat's agent never started for (the M4 stall: every start hung, so Orca stopped it)
+// A send the chat's agent never started for (the M4 stall: every start hung, so Whale stopped it)
 // never reached the agent: its request stays open, and its sender hears that once, never "do it
 // yourself", so it neither resends it nor takes it over.
 
@@ -452,7 +452,7 @@ const HOST_STOPPED = agentSessionFailureWords({ kind: 'hostStopped' }, { surface
 function reserveMail(messageId: string, operationId: string, replacing?: string) {
   return db.reserveStructuredMailSend(
     {
-      mailbox_handle: 'orca_session_id:chat',
+      mailbox_handle: 'whale_session_id:chat',
       message_id: messageId,
       session_id: 'chat',
       operation_id: operationId,
@@ -567,7 +567,7 @@ it("tells a question's asker once, without ending it, when its chat never starte
   })
   expect(told[0]?.body).toContain(r1)
   expect(told[0]?.body).toContain(
-    "If that reason tells you to send it or try again, don't: Orca hands it over on that chat's next turn that starts."
+    "If that reason tells you to send it or try again, don't: Whale hands it over on that chat's next turn that starts."
   )
   expect(db.getBotRequestOutcome(r1)).toBeNull()
   // Still unread, so the chat's next turn that starts hands it over.
@@ -607,7 +607,7 @@ it('says a never-started send waits as a Retry card when its card took it back',
   expect(db.getBotRequestOutcome(r1)).toBeNull()
 })
 
-it('a hung start Orca stopped after the send was handed over still ends the handoff as it did', async () => {
+it('a hung start Whale stopped after the send was handed over still ends the handoff as it did', async () => {
   const r1 = request('fix this')
   refuse('m1', r1, HOST_STOPPED, { handedOver: true })
 
@@ -751,7 +751,7 @@ it('skips an old failure after its mailbox reserves a later delivery', async () 
 it('skips an old mailbox failure after a rerouted request is delivered as a pointer', async () => {
   const id = request('fix this')
   refuse('m1', id, HOST_STOPPED)
-  const mailbox = 'orca_session_id:next-chat'
+  const mailbox = 'whale_session_id:next-chat'
   db.db.prepare('UPDATE messages SET to_handle = ? WHERE id = ?').run(mailbox, id)
   const attempt = {
     mailbox_handle: mailbox,
@@ -837,7 +837,7 @@ it('relays a pending notice as plain mail and keeps the question open on its hom
   }
 })
 
-const UNVERIFIED_ASKER = `orca_session_id:${testOrcaSessionId('00000000-0000-4000-8000-0000000000a3')}`
+const UNVERIFIED_ASKER = `whale_session_id:${testWhaleSessionId('00000000-0000-4000-8000-0000000000a3')}`
 const fromUnverified = (id: string): void => {
   db.db.prepare('UPDATE messages SET from_handle = ? WHERE id = ?').run(UNVERIFIED_ASKER, id)
 }

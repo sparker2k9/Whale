@@ -37,7 +37,7 @@ describe('bot own skills on Windows Antigravity', () => {
   let home: string
 
   beforeEach(async () => {
-    root = await mkdtemp(join(tmpdir(), 'orca-bot-own-skills-test-'))
+    root = await mkdtemp(join(tmpdir(), 'whale-bot-own-skills-test-'))
     home = join(root, 'bot-home')
     useBotToolCredentialsRoot(join(root, 'credentials'))
     await writeText(home, 'SOUL.md', '# Bot\n')
@@ -158,18 +158,18 @@ describe('bot own skills on Windows Antigravity', () => {
 
     expect(await lstat(join(home, '.agents/skills/triage')).catch(() => null)).toBeNull()
     expect(await readFile(join(home, '.agents/skills/notes/._notes.md'), 'utf8')).toBe('keep me')
-    expect(await lstat(join(home, '.orca/bot-skill-copies.json')).catch(() => null)).toBeNull()
+    expect(await lstat(join(home, '.whale/bot-skill-copies.json')).catch(() => null)).toBeNull()
   })
 
   it('refuses untracked publication when manifest is unavailable, then recovers cleanly', async () => {
     await writeText(home, 'skills/triage/SKILL.md', skillDoc('triage', 'v1'))
-    // Block `.orca` with a plain file so the manifest cannot be written.
-    await writeText(home, '.orca', 'not-a-dir')
+    // Block `.whale` with a plain file so the manifest cannot be written.
+    await writeText(home, '.whale', 'not-a-dir')
 
     await linkBotOwnSkills(home, { agent: 'antigravity', platform: 'win32' })
     expect(await lstat(join(home, '.agents/skills/triage')).catch(() => null)).toBeNull()
 
-    await rm(join(home, '.orca'))
+    await rm(join(home, '.whale'))
     await linkBotOwnSkills(home, { agent: 'antigravity', platform: 'win32' })
     expect(await readFile(join(home, '.agents/skills/triage/SKILL.md'), 'utf8')).toContain('v1')
 
@@ -219,7 +219,7 @@ describe('bot own skills on Windows Antigravity', () => {
       }
 
       // An unreadable manifest must not erase tracking for existing copies when adding a new skill.
-      const manifestPath = join(home, '.orca/bot-skill-copies.json')
+      const manifestPath = join(home, '.whale/bot-skill-copies.json')
       await writeText(home, 'skills/third/SKILL.md', skillDoc('third'))
       await chmod(manifestPath, 0)
       try {
@@ -266,7 +266,7 @@ describe('bot own skills on Windows Antigravity', () => {
     expect(after.ino).toBe(before.ino)
 
     await writeText(home, 'keep/SKILL.md', skillDoc('keep'))
-    const manifestPath = join(home, '.orca/bot-skill-copies.json')
+    const manifestPath = join(home, '.whale/bot-skill-copies.json')
     const raw = await readFile(manifestPath, 'utf8')
     const injected = raw.replace(
       '"entries": {',
@@ -362,7 +362,7 @@ describe('bot own skills on Windows Antigravity', () => {
       'Steps.'
     )
     // Tracking is retained on over-limit destinations so removing the oversized folder reconciles cleanly.
-    expect(await lstat(join(home, '.orca/bot-skill-copies.json')).catch(() => null)).not.toBeNull()
+    expect(await lstat(join(home, '.whale/bot-skill-copies.json')).catch(() => null)).not.toBeNull()
     await rm(join(home, '.agents/skills/ok-skill/node_modules'), { recursive: true, force: true })
     await linkBotOwnSkills(home, { agent: 'antigravity', platform: 'win32' })
     expect(await readFile(join(home, '.agents/skills/ok-skill/SKILL.md'), 'utf8')).toContain('v2')
@@ -373,7 +373,7 @@ describe('linkBotOwnSkills', () => {
   let root: string
 
   beforeEach(async () => {
-    root = await mkdtemp(join(tmpdir(), 'orca-bot-own-skill-links-test-'))
+    root = await mkdtemp(join(tmpdir(), 'whale-bot-own-skill-links-test-'))
   })
 
   afterEach(async () => {
@@ -423,7 +423,7 @@ describe('linkBotOwnSkills', () => {
         expect(await realpath(join(home, folder))).toBe(realSkills)
       }
 
-      // Writing a new skill mid-chat appears under .claude/skills and .agents/skills with no Orca call.
+      // Writing a new skill mid-chat appears under .claude/skills and .agents/skills with no Whale call.
       await writeText(home, 'skills/mid-chat/SKILL.md', skillDoc('mid-chat', 'Added live.'))
       expect(await readFile(join(home, '.claude/skills/mid-chat/SKILL.md'), 'utf8')).toContain(
         'Added live.'
@@ -506,7 +506,7 @@ describe('linkBotOwnSkills', () => {
       expect(await readFile(join(home, 'skills/alpha/SKILL.md'), 'utf8')).toContain('Skill alpha')
       expect(await readFile(join(home, 'skills/beta/SKILL.md'), 'utf8')).toContain('Skill beta')
 
-      // Mid-chat addition after migration appears immediately with no Orca call.
+      // Mid-chat addition after migration appears immediately with no Whale call.
       await writeText(home, 'skills/gamma/SKILL.md', skillDoc('gamma'))
       expect(await readFile(join(home, '.claude/skills/gamma/SKILL.md'), 'utf8')).toContain(
         'Skill gamma'
@@ -589,7 +589,7 @@ describe('botOwnSkillFolders', () => {
   let root: string
 
   beforeEach(async () => {
-    root = await mkdtemp(join(tmpdir(), 'orca-bot-own-skill-folders-test-'))
+    root = await mkdtemp(join(tmpdir(), 'whale-bot-own-skill-folders-test-'))
   })
 
   afterEach(async () => {

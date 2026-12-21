@@ -6,7 +6,7 @@ import type { AutomationRun } from '../../../shared/automations/history/automati
 import { structuredAgentSessionSendTurn } from '../../../shared/structured-agent-session-send-turn'
 import { makeTestBot } from '../../bots/bot.test-fixture'
 import { setStructuredAgentSessionHost } from '../../native-chat/agent-session-wire/host/structured-agent-session-registry'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { watchAndDeliverBotRun } from '../bot-run-watch-delivery'
 import { observeRuntimeAutomationChatRun } from '../launch/automation-chat-session-reuse'
 import { automationRunOperationId } from '../launch/automation-run-operation'
@@ -425,7 +425,7 @@ describe('observeRuntimeAutomationChatRun mid-turn restart delivery', () => {
       })
     }
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: stub implements only the runtime methods used by observeRuntimeAutomationChatRun.
-    const runtime = rawRuntime as unknown as OrcaRuntimeService
+    const runtime = rawRuntime as unknown as WhaleRuntimeService
 
     const pending = observeRuntimeAutomationChatRun(
       runtime,

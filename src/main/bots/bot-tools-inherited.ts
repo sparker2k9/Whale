@@ -6,7 +6,7 @@ import { readClaudeOwnerTools } from './bot-tools-claude'
 import { readCodexOwnedToolNames } from './bot-tools-codex'
 import { hasBotToolsCli, type BotToolsHome } from './bot-tools-home'
 
-type EffectiveServerState = { disabled: boolean; orcaOwned: boolean; listedOff: boolean }
+type EffectiveServerState = { disabled: boolean; whaleOwned: boolean; listedOff: boolean }
 
 /** The inherited tools, and the names an own tool can't take. */
 export async function ownerServers(
@@ -39,7 +39,7 @@ export async function ownerServers(
   const inherited = enabledUserServers(effective)
   const taken = new Set<string>()
   for (const [name, state] of effective) {
-    // Active entries (user or Orca bridge) and name-list disables collide with a same-named own tool.
+    // Active entries (user or Whale bridge) and name-list disables collide with a same-named own tool.
     if (!state.disabled || state.listedOff) {
       taken.add(name)
     }
@@ -98,10 +98,10 @@ async function ownServersEffective(
     const listedOff = folderDisabled.has(entry.name) || entry.listedOff === true
     const disabled =
       listedOff || (entry.keepsEarlierSwitch ? (prev?.disabled ?? false) : entry.disabled)
-    const orcaOwned = entry.keepsEarlierTransport
-      ? (prev?.orcaOwned ?? false)
-      : entry.orcaOwned === true
-    effective.set(entry.name, { disabled, orcaOwned, listedOff })
+    const whaleOwned = entry.keepsEarlierTransport
+      ? (prev?.whaleOwned ?? false)
+      : entry.whaleOwned === true
+    effective.set(entry.name, { disabled, whaleOwned, listedOff })
   }
   return effective
 }
@@ -109,4 +109,4 @@ async function ownServersEffective(
 const enabledUserServers = (
   effective: ReadonlyMap<string, EffectiveServerState>
 ): BotInheritedTool[] =>
-  [...effective].flatMap(([name, state]) => (state.disabled || state.orcaOwned ? [] : [{ name }]))
+  [...effective].flatMap(([name, state]) => (state.disabled || state.whaleOwned ? [] : [{ name }]))

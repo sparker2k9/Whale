@@ -24,7 +24,7 @@ function eligibleWaitingWhere(
       AND items.assignee_kind IS NULL
       AND items.owner_bot_id IN (SELECT value FROM json_each(?))${skipClause}
       AND NOT (
-        json_extract(ev.actor, '$.kind') = 'orca'
+        json_extract(ev.actor, '$.kind') = 'whale'
         AND json_extract(ev.actor, '$.why') = '${USAGE_LIMIT_WHY}'
       )
       AND NOT EXISTS (
@@ -32,7 +32,7 @@ function eligibleWaitingWhere(
         WHERE cb.item_uid = items.uid
           AND cb.id > items.wait_event
           AND cb.kind = 'commented'
-          AND json_extract(cb.actor, '$.kind') = 'orca'
+          AND json_extract(cb.actor, '$.kind') = 'whale'
           AND json_extract(cb.actor, '$.why') = '${BOT_ITEM_WAITING_CHECK_BACK_WHY}'
       )
       AND NOT EXISTS (
@@ -96,7 +96,7 @@ export function runWaitingCheckBacks(
     tx: <T>(write: () => T) => T
     add: (
       uid: string,
-      actor: { kind: 'orca'; why: string },
+      actor: { kind: 'whale'; why: string },
       data: Record<string, unknown>,
       now: number
     ) => void
@@ -112,7 +112,7 @@ export function runWaitingCheckBacks(
   if (selectWaitingCheckBackCandidates(store.db, now, activeBotIds, skipUids).length === 0) {
     return []
   }
-  const actor = { kind: 'orca' as const, why: BOT_ITEM_WAITING_CHECK_BACK_WHY }
+  const actor = { kind: 'whale' as const, why: BOT_ITEM_WAITING_CHECK_BACK_WHY }
   return store.tx(() => {
     const checked: Pick<BotItemRecord, 'uid' | 'ownerBotId'>[] = []
     for (const { uid, ownerBotId, waitNote } of selectWaitingCheckBackCandidates(

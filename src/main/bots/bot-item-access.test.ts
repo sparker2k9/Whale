@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, expect, it } from 'vitest'
 import { OWNER_ACTS_FOR, type BotRequestAsker } from '../../shared/bots/bot-acts-for'
-import { testOrcaSessionId } from '../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { testWhaleSessionId } from '../../shared/agent-session/identity/whale-session-address-test-fixture'
 import type { DispatchCreator } from '../runtime/orchestration/db/dispatch-depth'
 import { OrchestrationDb } from '../runtime/orchestration/db/orchestration-db'
 import { resolveItem } from '../runtime/rpc/methods/bots-items-write-support'
@@ -40,7 +40,7 @@ const sources = {
 }
 
 beforeEach(() => {
-  directory = mkdtempSync(join(tmpdir(), 'orca-bot-item-access-'))
+  directory = mkdtempSync(join(tmpdir(), 'whale-bot-item-access-'))
   db = new OrchestrationDb(join(directory, 'orchestration.db'))
   db.recordBotConversationActsFor(OWNER_CHAT, { actsFor: [...OWNER_ACTS_FOR] })
   db.recordBotConversationActsFor(TEAMMATE_CHAT, { actsFor: [teammate('acct-2')] })
@@ -71,7 +71,7 @@ afterEach(() => {
 
 // A chat's own calls, as the host verified them: its session, at its session address.
 const chat = (sessionId: string) => ({
-  identity: { handle: `orca_session_id:${sessionId}`, sessionId }
+  identity: { handle: `whale_session_id:${sessionId}`, sessionId }
 })
 
 function addItem(title: string, actsForAccounts: readonly string[] | null): void {
@@ -152,10 +152,10 @@ function startWorker(
     startOptions: { agent: 'claude' },
     ...(retryOf ? { retryOf } : {})
   })
-  const handle = 'session' in runsIn ? `orca_session_id:${runsIn.session}` : runsIn.terminal
+  const handle = 'session' in runsIn ? `whale_session_id:${runsIn.session}` : runsIn.terminal
   db.db
     .prepare(
-      'UPDATE dispatch_contexts SET assignee_handle = ?, assignee_orca_session_id = ? WHERE id = ?'
+      'UPDATE dispatch_contexts SET assignee_handle = ?, assignee_whale_session_id = ? WHERE id = ?'
     )
     .run(handle, 'session' in runsIn ? runsIn.session : null, dispatch.id)
   return handle
@@ -163,7 +163,7 @@ function startWorker(
 
 const fromSession = (sessionId: string): DispatchCreator => ({
   kind: 'session',
-  orcaSessionId: testOrcaSessionId(sessionId)
+  whaleSessionId: testWhaleSessionId(sessionId)
 })
 const reachOf = (handle: string) => listed(botItemAccessOfCaller(sources, { identity: { handle } }))
 

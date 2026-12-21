@@ -10,8 +10,8 @@ import {
   agentSessionLeaseFixture,
   agentSessionRecordFixture
 } from '../../shared/agent-session/lifecycle/records/agent-session-record.test-fixture'
-import { formatOrcaSessionAddress } from '../../shared/agent-session/identity/orca-session-address'
-import { testOrcaSessionId } from '../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { formatWhaleSessionAddress } from '../../shared/agent-session/identity/whale-session-address'
+import { testWhaleSessionId } from '../../shared/agent-session/identity/whale-session-address-test-fixture'
 import { chatPaneKey } from '../../shared/agent-session/view/structured-agent-session-projection'
 import { folderWorkspaceKey } from '../../shared/workspace/identity/workspace-scope'
 import type { ExternalConversationLink } from '../../shared/connectors/external-conversation-link'
@@ -26,9 +26,9 @@ import { readBotChatTree, readBotChatTreeParts, type BotChatTreeHost } from './b
 import { createBotChatTreeIndex } from './bot-chat-tree-index'
 import { resolveVisibleWorkspaceOriginChats } from './bot-workspace-origin-chats'
 
-const CHAT = testOrcaSessionId('parent-chat')
-const KEPT = testOrcaSessionId('kept-worker')
-const DELETED = testOrcaSessionId('deleted-worker')
+const CHAT = testWhaleSessionId('parent-chat')
+const KEPT = testWhaleSessionId('kept-worker')
+const DELETED = testWhaleSessionId('deleted-worker')
 
 let dir: string | undefined
 let db: OrchestrationDb | undefined
@@ -50,8 +50,8 @@ function chatWorker(
 ): string {
   const dispatch = orchestration.createDispatchContext({
     taskId: orchestration.createTask({ runId: 'run_legacy_local', spec }).id,
-    assigneeHandle: formatOrcaSessionAddress(worker),
-    creator: { kind: 'session', orcaSessionId: creator },
+    assigneeHandle: formatWhaleSessionAddress(worker),
+    creator: { kind: 'session', whaleSessionId: creator },
     maxDepth: Number.MAX_SAFE_INTEGER
   })
   orchestration.db
@@ -73,7 +73,7 @@ const parentChatLink: ExternalConversationLink = {
 }
 
 it("drops a deleted chat's worker from its parent chat, keeping its workspace there", async () => {
-  dir = mkdtempSync(join(tmpdir(), 'orca-bot-chat-tree-host-'))
+  dir = mkdtempSync(join(tmpdir(), 'whale-bot-chat-tree-host-'))
   const orchestration = new OrchestrationDb(join(dir, 'orchestration.db'))
   db = orchestration
   chatWorker(orchestration, KEPT, 'wt-kept')
@@ -104,7 +104,7 @@ it("drops a deleted chat's worker from its parent chat, keeping its workspace th
 })
 
 it('tells the bot a deleted worker chat in its own workspace worked for', () => {
-  dir = mkdtempSync(join(tmpdir(), 'orca-bot-chat-tree-index-'))
+  dir = mkdtempSync(join(tmpdir(), 'whale-bot-chat-tree-index-'))
   const orchestration = new OrchestrationDb(join(dir, 'orchestration.db'))
   db = orchestration
   chatWorker(orchestration, DELETED, 'wt-deleted')
@@ -148,7 +148,7 @@ it('tells the bot a deleted worker chat in its own workspace worked for', () => 
 })
 
 it("tells the bot when its chat's tab moves to or from the background, and not on a commit that moved none", () => {
-  dir = mkdtempSync(join(tmpdir(), 'orca-bot-chat-tree-index-'))
+  dir = mkdtempSync(join(tmpdir(), 'whale-bot-chat-tree-index-'))
   const orchestration = new OrchestrationDb(join(dir, 'orchestration.db'))
   db = orchestration
   const bot = makeTestBot()
@@ -198,13 +198,13 @@ it("tells the bot when its chat's tab moves to or from the background, and not o
 })
 
 it('matches deduplicated home worker chats by chat title, preview, and transcript without duplicating shown chats', async () => {
-  dir = mkdtempSync(join(tmpdir(), 'orca-bot-chat-search-'))
+  dir = mkdtempSync(join(tmpdir(), 'whale-bot-chat-search-'))
   const orchestration = new OrchestrationDb(join(dir, 'orchestration.db'))
   db = orchestration
   const bot = makeTestBot()
   const home = folderWorkspaceKey(bot.folderWorkspaceId)
-  const parentWorker = testOrcaSessionId('parent-worker')
-  const grandchildWorker = testOrcaSessionId('grandchild-worker')
+  const parentWorker = testWhaleSessionId('parent-worker')
+  const grandchildWorker = testWhaleSessionId('grandchild-worker')
 
   const olderLeafDispatchId = chatWorker(orchestration, KEPT, home, { spec: 'Earlier audit pass' })
   orchestration.db
@@ -313,7 +313,7 @@ it('remaps hidden worker origins and drops deleted origins from workspaceOriginC
     {
       'wt-from-hidden-worker': KEPT,
       'wt-from-visible-chat': CHAT,
-      'wt-from-deleted-chat': testOrcaSessionId('gone-chat'),
+      'wt-from-deleted-chat': testWhaleSessionId('gone-chat'),
       'wt-from-orphan-hidden': DELETED
     },
     [{ chatId: CHAT }],

@@ -26,13 +26,13 @@ import {
   agentSessionLeaseFixture,
   agentSessionRecordFixture
 } from '../../shared/agent-session/lifecycle/records/agent-session-record.test-fixture'
-import { testOrcaSessionId } from '../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { testWhaleSessionId } from '../../shared/agent-session/identity/whale-session-address-test-fixture'
 import { folderWorkspaceKey } from '../../shared/workspace/identity/workspace-scope'
 
 const BOT = makeTestBot({ id: 'bot-1', folderWorkspaceId: 'home-1' })
 const alice: BotRequestAsker = {
   kind: 'person',
-  source: 'orca',
+  source: 'whale',
   userId: 'acct-alice',
   workspaceId: null,
   role: 'member'
@@ -405,7 +405,7 @@ it('counts a teammate’s chat and the worker they start under the owner’s cha
 })
 
 it('counts its group room member chat as its own after one of its automations ran there', async () => {
-  const room = testOrcaSessionId('bot-group-member-4d1f6c2a-0b8e-4f53-9a51-7c1b2d3e4f50')
+  const room = testWhaleSessionId('bot-group-member-4d1f6c2a-0b8e-4f53-9a51-7c1b2d3e4f50')
   const base = agentSessionRecordFixture(agentSessionLeaseFixture({ sessionId: room }))
   const record = agentSessionConversationView({
     ...base,

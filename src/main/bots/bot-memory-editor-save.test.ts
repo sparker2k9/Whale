@@ -26,7 +26,7 @@ vi.mock('node:fs/promises', async (importOriginal) => {
   return { ...actual, readdir, realpath }
 })
 
-const dir = realpathSync(mkdtempSync(join(tmpdir(), 'orca-bots-root-')))
+const dir = realpathSync(mkdtempSync(join(tmpdir(), 'whale-bots-root-')))
 afterAll(() => rmSync(dir, { recursive: true, force: true }))
 
 const host = (botsRoot: string) => {

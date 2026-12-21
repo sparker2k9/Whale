@@ -63,7 +63,7 @@ function createWatchHarness(
   provider: 'claude' | 'codex' | 'acp',
   opts?: { onReadBackgroundWork?: () => void }
 ) {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-bot-bg-watch-'))
+  const dir = mkdtempSync(join(tmpdir(), 'whale-bot-bg-watch-'))
   const db = new Database(join(dir, 'journal.sqlite'))
   cleanups.push(() => {
     db.close()

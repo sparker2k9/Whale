@@ -1,4 +1,4 @@
-// Crash, failed-restore, and post-publish retirement recovery for `.orca-old-*` skill backups.
+// Crash, failed-restore, and post-publish retirement recovery for `.whale-old-*` skill backups.
 import { lstat, rm } from 'node:fs/promises'
 import { join } from 'node:path'
 import { realFolderUnderRoot } from '../filesystem/real-folder-under-root'
@@ -134,7 +134,7 @@ async function recoverCleanupBackups(args: {
   return { cleanups: remaining.length > 0 ? remaining : undefined, changed, parentInvalid: false }
 }
 
-/** Recovers displaced `.orca-old-*` backups from crashes, failed restores, or interrupted deletes.
+/** Recovers displaced `.whale-old-*` backups from crashes, failed restores, or interrupted deletes.
  *  Keeps `pendingBackup` only when restoration failed or a modified backup conflicts with `dest`. */
 export async function recoverPendingSkillCopyBackups(args: {
   home: string

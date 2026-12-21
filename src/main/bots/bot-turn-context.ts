@@ -55,7 +55,7 @@ export function createBotTurnContext(
     sessionId: string,
     message: AgentJournalMessageItem
   ) => Promise<string | null> = async () => null,
-  /** Each bot's MEMORY.md as Orca last recorded it, which Forget also updates. */
+  /** Each bot's MEMORY.md as Whale last recorded it, which Forget also updates. */
   record: Pick<
     BotMemoryRecord,
     'started' | 'version' | 'changedBesides' | 'removedSince' | 'after' | 'noted' | 'history'
@@ -106,17 +106,17 @@ export function createBotTurnContext(
     }
     return given.get(sessionId) ?? entry
   }
-  /** Orca's Tools and Rules, under the bot's current name, go first, where they outrank memory. */
-  const withOrcaRules = (sessionId: string, entry: Given, held: Held, plan: TurnPlan | null) => {
+  /** Whale's Tools and Rules, under the bot's current name, go first, where they outrank memory. */
+  const withWhaleRules = (sessionId: string, entry: Given, held: Held, plan: TurnPlan | null) => {
     const known = {
-      ...entry.orcaRules,
-      ...(entry.orcaRules.agent ? { block: botRulesBlock(entry.orcaRules.agent) } : {}),
-      name: currentBotName(entry.botId) ?? entry.orcaRules.name
+      ...entry.whaleRules,
+      ...(entry.whaleRules.agent ? { block: botRulesBlock(entry.whaleRules.agent) } : {}),
+      name: currentBotName(entry.botId) ?? entry.whaleRules.name
     }
-    return withBotRulesUpdate(known, held, plan, (orcaRules) => update(sessionId, { orcaRules }))
+    return withBotRulesUpdate(known, held, plan, (whaleRules) => update(sessionId, { whaleRules }))
   }
   return {
-    launched: (sessionId, botId, folder, files, delivered, orcaRules, resumed, recordedKeys) => {
+    launched: (sessionId, botId, folder, files, delivered, whaleRules, resumed, recordedKeys) => {
       if (!resumed) {
         turnEnd.clear(sessionId)
         firstRunEnd.clear(sessionId)
@@ -134,7 +134,7 @@ export function createBotTurnContext(
             linkedSkills.launchScanned(sessionId),
             linkedSkills.launchDisabledSkills?.(sessionId)
           ),
-          orcaRules,
+          whaleRules,
           prior: given.get(sessionId),
           resumed,
           recordedKeys
@@ -159,7 +159,7 @@ export function createBotTurnContext(
     launchedInstructions: (sessionId) => {
       const entry = given.get(sessionId)
       return entry
-        ? { ...botLaunchedInstructions(entry.orcaRules), botContextKeys: entry.launchedHomeKeys }
+        ? { ...botLaunchedInstructions(entry.whaleRules), botContextKeys: entry.launchedHomeKeys }
         : null
     },
     compacted: (sessionId) => {
@@ -224,7 +224,7 @@ export function createBotTurnContext(
               ...(botContextKeys ? { botContextKeys } : {}),
               given: taken
             }
-      return withOrcaRules(sessionId, entry, held, plan)
+      return withWhaleRules(sessionId, entry, held, plan)
     },
     plan: async (sessionId, message, held, clientMessageId) => {
       const stored = await storedAfterTurn(sessionId)
@@ -268,9 +268,9 @@ export function createBotTurnContext(
       const workNotes = [work, unanswered?.text].filter(Boolean)
       const updates = [...home.updates, skillsNow?.text, others].filter(Boolean)
       if (updates.length === 0 && !rules && workNotes.length === 0 && !unanswered) {
-        return withOrcaRules(sessionId, entry, held, null)
+        return withWhaleRules(sessionId, entry, held, null)
       }
-      return withOrcaRules(sessionId, entry, held, {
+      return withWhaleRules(sessionId, entry, held, {
         text: [...(rules ? [rules] : []), ...updates, ...workNotes].join('\n\n'),
         ...(home.note ? { note: home.note } : {}),
         ...(botContextKeys ? { botContextKeys } : {}),

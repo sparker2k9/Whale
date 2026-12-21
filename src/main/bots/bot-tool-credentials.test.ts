@@ -145,7 +145,7 @@ describe("a bot's sealed tool credentials", () => {
         record: { resource: LINEAR, tokens: { access_token: 'a', token_type: 'Bearer' } }
       }))
     ).toThrow('no system keyring')
-    // A hub entry holds no value of its own; Orca adds the key per call.
+    // A hub entry holds no value of its own; Whale adds the key per call.
     changeBotToolCredentials(
       folder,
       new Map([['cred-3', { url: LINEAR, headers: {}, source: 'composio' }]])
@@ -174,7 +174,7 @@ describe("a bot's sealed tool credentials", () => {
     const path = botToolCredentialsPath(folder)
     const rawV1 = `${JSON.stringify(v1Payload, null, 2)}\n`
     writeFileSync(path, rawV1)
-    mkdirSync(join(folder, '.orca'), { recursive: true })
+    mkdirSync(join(folder, '.whale'), { recursive: true })
     writeFileSync(
       botToolsPath(folder),
       JSON.stringify({
@@ -213,7 +213,7 @@ describe("a bot's sealed tool credentials", () => {
     }
     const mixedPath = botToolCredentialsPath(mixedFolder)
     writeFileSync(mixedPath, `${JSON.stringify(v1Payload, null, 2)}\n`)
-    mkdirSync(join(mixedFolder, '.orca'), { recursive: true })
+    mkdirSync(join(mixedFolder, '.whale'), { recursive: true })
     writeFileSync(
       botToolsPath(mixedFolder),
       JSON.stringify({

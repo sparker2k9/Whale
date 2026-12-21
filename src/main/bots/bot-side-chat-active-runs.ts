@@ -2,9 +2,9 @@
 import { sliceAtCodeUnitLimit } from '../../shared/text/surrogate-safe-text-slice'
 import type { Automation } from '../../shared/automations/automation-definition'
 import {
-  formatOrcaSessionAddress,
-  type OrcaSessionId
-} from '../../shared/agent-session/identity/orca-session-address'
+  formatWhaleSessionAddress,
+  type WhaleSessionId
+} from '../../shared/agent-session/identity/whale-session-address'
 import { scopedCrewChange } from '../runtime/orchestration/crew/crew-changes'
 import type { OrchestrationDb } from '../runtime/orchestration/db/orchestration-db'
 
@@ -42,12 +42,12 @@ export const clipTitle = (s: string | null | undefined, max = 80) => {
 export function unbindFinishedRuns(
   db: OrchestrationDb,
   ids: readonly string[],
-  from: readonly OrcaSessionId[]
+  from: readonly WhaleSessionId[]
 ): void {
   if (!ids.length || !from.length) {
     return
   }
-  const sql = `UPDATE runs SET coordinator_handle = NULL, coordinator_pane_key = NULL, coordinator_orca_session_id = NULL, coordinator_orca_session_id_generation = NULL, consumer_generation = consumer_generation + 1, updated_at = datetime('now') WHERE id ${J} AND coordinator_orca_session_id ${J} RETURNING id`
+  const sql = `UPDATE runs SET coordinator_handle = NULL, coordinator_pane_key = NULL, coordinator_whale_session_id = NULL, coordinator_whale_session_id_generation = NULL, consumer_generation = consumer_generation + 1, updated_at = datetime('now') WHERE id ${J} AND coordinator_whale_session_id ${J} RETURNING id`
   let changed: string[] = []
   db.db.exec('BEGIN IMMEDIATE')
   try {
@@ -90,13 +90,13 @@ export function sideChatOwesNoRunsOrAutomations(
   db: OrchestrationDb | null,
   automations: readonly Automation[],
   botId: string,
-  fromIds: readonly OrcaSessionId[],
+  fromIds: readonly WhaleSessionId[],
   matchIds: ReadonlySet<string>
 ): boolean {
   if (db) {
     const directStmt = db.db.prepare(DIRECT_CHAT_DEBT_SQL)
     for (const id of fromIds) {
-      if (directStmt.get(formatOrcaSessionAddress(id))) {
+      if (directStmt.get(formatWhaleSessionAddress(id))) {
         return false
       }
     }
@@ -109,7 +109,7 @@ export function sideChatOwesNoRunsOrAutomations(
 
 export function readSideChatRuns(
   db: OrchestrationDb | null,
-  from: readonly OrcaSessionId[],
+  from: readonly WhaleSessionId[],
   includeWorkers = true
 ): SideChatRuns {
   if (!db) {
@@ -117,9 +117,9 @@ export function readSideChatRuns(
   }
   const bound = [
     ...new Set(
-      from.flatMap((orcaSessionId) =>
+      from.flatMap((whaleSessionId) =>
         db
-          .runsBoundToCoordinator({ orcaSessionId, paneKey: null, terminalHandle: null })
+          .runsBoundToCoordinator({ whaleSessionId, paneKey: null, terminalHandle: null })
           .map((r) => r.id)
       )
     )

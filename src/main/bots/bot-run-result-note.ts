@@ -2,10 +2,10 @@
 
 import type { AgentMessageSource } from '../../shared/agent-session/journal/agent-session-message-source'
 import {
-  formatOrcaSessionAddress,
-  isOrcaSessionId
-} from '../../shared/agent-session/identity/orca-session-address'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+  formatWhaleSessionAddress,
+  isWhaleSessionId
+} from '../../shared/agent-session/identity/whale-session-address'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import type { AutomationBotTarget } from '../../shared/automations/automation-definition'
 import { hasAutomationSchedule } from '../../shared/automation-event-triggers'
 import {
@@ -14,7 +14,7 @@ import {
   makeAutomationResultNote,
   type AutomationResultNote
 } from '../../shared/bots/bot-automation-result-note'
-import { writeStructuredAgentSessionOrcaNote } from '../native-chat/agent-session-wire/structured-agent-session-orca-note'
+import { writeStructuredAgentSessionWhaleNote } from '../native-chat/agent-session-wire/structured-agent-session-whale-note'
 import { requireStructuredHost, type runtimeBotChats } from './bot-chat-session'
 import type { Bot } from '../../shared/bot-types'
 import type { BotRunResult } from './bot-run-results'
@@ -28,8 +28,8 @@ import { ANSWERED_TOGETHER_NOTICE } from '../../shared/automations/history/autom
 import {
   hostNotSignedIn,
   serverSignInSteps,
-  type OrcaSignInServer
-} from '../../shared/bots/host-orca-sign-in'
+  type WhaleSignInServer
+} from '../../shared/bots/host-whale-sign-in'
 import type { BotRunUnavailable } from './bot-run-turn-watch'
 import type { ConversationKey } from '../external-conversations/external-conversation-types'
 import { localReplyAccount } from '../external-conversations/local-connector-replies'
@@ -39,17 +39,17 @@ export const BOT_RUN_RESULT_COPY = {
   failed: (outcome: string) => `The bot's turn ended without finishing (${outcome}).`,
   emptyResult: "The bot's turn ended with no message to deliver.",
   chatResult: (automation: string, message: string) => `Result of "${automation}":\n\n${message}`,
-  cloudOff: "Orca Cloud isn't connected, so the result wasn't posted.",
-  signedOut: (place: string, server: OrcaSignInServer, botName: string) => {
+  cloudOff: "Whale Cloud isn't connected, so the result wasn't posted.",
+  signedOut: (place: string, server: WhaleSignInServer, botName: string) => {
     const steps = serverSignInSteps(server, botName, 'owner')
     return steps
       ? `Not posted to ${place}. ${hostNotSignedIn(server)}. ${steps}`
-      : `Not posted to ${place}: this computer isn't signed in to Orca Cloud.`
+      : `Not posted to ${place}: this computer isn't signed in to Whale Cloud.`
   },
   postFailed: "The result couldn't be posted.",
   chatFailed: "The result couldn't be sent to the bot's Chat.",
   notInThread:
-    "Orca Cloud didn't link this event to a thread, so the result stayed in this run's conversation.",
+    "Whale Cloud didn't link this event to a thread, so the result stayed in this run's conversation.",
   backgroundTimedOut:
     'Background work did not finish within 30 minutes, so this run finished with its latest update.',
   unavailable: {
@@ -58,13 +58,13 @@ export const BOT_RUN_RESULT_COPY = {
     edited: "This run's message was edited in the Chat before it was sent, so no result was sent.",
     shared: ANSWERED_TOGETHER_NOTICE,
     unattributed:
-      "Orca couldn't tell which reply in the Chat was this run's, so no result was sent.",
-    unread: "Orca couldn't read how this run's turn ended, so no result was sent."
+      "Whale couldn't tell which reply in the Chat was this run's, so no result was sent.",
+    unread: "Whale couldn't read how this run's turn ended, so no result was sent."
   } satisfies Record<BotRunUnavailable, string>
 }
 
 export type BotRunNoteDependencies = {
-  /** An Orca note in that person's Home Chat: the agent reads it only with their next message. */
+  /** An Whale note in that person's Home Chat: the agent reads it only with their next message. */
   noteToChat(bot: Bot, home: BotHomeOf, note: AutomationResultNote): Promise<unknown>
   /** Whose Home an automation's results use. */
   homeOf(bot: Bot, target: AutomationBotTarget | undefined): BotHomeOf
@@ -123,11 +123,11 @@ function botRunResultNote(
 }
 
 export function runtimeNoteToChat(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   chats: ReturnType<typeof runtimeBotChats>
 ): BotRunNoteDependencies['noteToChat'] {
   return async (bot, home, note) =>
-    writeStructuredAgentSessionOrcaNote(
+    writeStructuredAgentSessionWhaleNote(
       await requireStructuredHost(runtime),
       await chats.ensure(bot.id, home),
       automationResultNoteClientMessageId(note.runId),
@@ -136,7 +136,7 @@ export function runtimeNoteToChat(
 }
 
 export function runtimeReplyInThread(
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
 ): (
   conversation: ConversationKey,
   replyId: string,
@@ -168,13 +168,13 @@ export function runtimeReplyInThread(
 export function runSender(sessionId: string, name: string): AgentMessageSource {
   return {
     kind: 'agent',
-    senders: isOrcaSessionId(sessionId)
+    senders: isWhaleSessionId(sessionId)
       ? [
           {
             party: {
-              address: formatOrcaSessionAddress(sessionId),
+              address: formatWhaleSessionAddress(sessionId),
               terminalHandle: null,
-              orcaSessionId: sessionId
+              whaleSessionId: sessionId
             },
             name
           }
@@ -184,7 +184,7 @@ export function runSender(sessionId: string, name: string): AgentMessageSource {
   }
 }
 
-/** Why the result can't wake an Orca bot it mentions, said in the run where it shows. */
+/** Why the result can't wake an Whale bot it mentions, said in the run where it shows. */
 export async function noteNotices(
   noteToRun: (sessionId: string, noteId: string, text: string) => Promise<unknown>,
   result: Pick<BotRunResult, 'sessionId' | 'run'>,

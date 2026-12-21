@@ -33,7 +33,7 @@ import {
   makeRepo,
   testState
 } from '../persistence/persistence-test-harness'
-import { OrcaRuntimeService } from '../runtime/orca-runtime'
+import { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { getWindowOwnershipReader } from '../runtime/window-ownership/window-ownership-reader'
 import { registerAppWindow, resetAppWindowRegistryForTests } from '../window/app-window-registry'
 import type { SecondaryAppWindowKind } from '../window/window-list/window-list-types'
@@ -317,7 +317,7 @@ describe('backend window host scaling contract and cross-process round trip', ()
     store.addRepo(
       makeRepo({ id: 'repo-1', path: testState.dir, kind: 'folder', displayName: 'Alpha' })
     )
-    const runtime = new OrcaRuntimeService(store)
+    const runtime = new WhaleRuntimeService(store)
     const wsKey = 'folder::repo-1'
     runtime.windowOwnership.setPorts({
       catalog: {
@@ -427,7 +427,7 @@ describe('backend window host scaling contract and cross-process round trip', ()
 
   it('triggers 0 releases on focus-only or unguarded crashed rows, and 1 per unregister or guarded rendererGone', async () => {
     testState.dir = await mkdtemp(join(tmpdir(), 'backend-win-diff-'))
-    const runtime = new OrcaRuntimeService(createStore())
+    const runtime = new WhaleRuntimeService(createStore())
     const coreIpc = createBackendCoreIpcHost()
     const actions: unknown[] = []
     const host = installBackendWindowHost({
@@ -509,7 +509,7 @@ describe('backend window host scaling contract and cross-process round trip', ()
     testState.dir = await mkdtemp(join(tmpdir(), 'backend-win-rt-'))
     const store = createStore()
     store.addRepo(makeRepo({ id: 'repo-1', path: testState.dir, kind: 'folder' }))
-    const runtime = new OrcaRuntimeService(store)
+    const runtime = new WhaleRuntimeService(store)
     const wsKey = 'folder::repo-1'
     const wsId = workspaceIdentityOf(LOCAL_EXECUTION_HOST_ID, wsKey)
     const delivered: { ptyId: string; target: string; data: string }[] = []

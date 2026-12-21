@@ -1,6 +1,6 @@
 import { onTestFinished } from 'vitest'
 import type { BotGroup } from '../../shared/bots/bot-group'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { OrchestrationDb } from '../runtime/orchestration/db/orchestration-db'
 import { runtimeBotGroups } from './bot-group-runtime'
 
@@ -33,7 +33,7 @@ export function setup(ports: object = {}) {
     ...ports
   }
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the tests supply only the room lifecycle and notification ports.
-  const groups = runtimeBotGroups(runtime as unknown as OrcaRuntimeService)
+  const groups = runtimeBotGroups(runtime as unknown as WhaleRuntimeService)
   const { store } = groups
   function append(group: BotGroup, operationId = group.id) {
     const {

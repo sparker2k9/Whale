@@ -17,7 +17,7 @@ import {
 import type { ConversationKey } from '../../external-conversations/external-conversation-types'
 import { getStructuredAgentSessionHost } from '../../native-chat/agent-session-wire/host/structured-agent-session-registry'
 import type { StructuredAgentSessionHost } from '../../native-chat/agent-session-wire/host/structured-agent-session-host'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { watchAndDeliverBotRun } from '../bot-run-watch-delivery'
 import type { AutomationRunCompletionObservation } from './run-completion-watcher'
 import { resolveAutomationChatRunMessageId } from './runtime-chat-run-observer'
@@ -112,7 +112,7 @@ export async function rebuildBotRunSend(
 
 /** Observes a reattached bot run through the same turn watch and delivery path as launch. */
 export async function observeBotAutomationRun(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   run: AutomationRun,
   automation: Automation,
   signal: AbortSignal

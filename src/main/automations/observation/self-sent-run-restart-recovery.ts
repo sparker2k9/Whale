@@ -1,4 +1,4 @@
-// A run that sends its own prompt, after Orca quit inside its dispatch: its chat is found by the
+// A run that sends its own prompt, after Whale quit inside its dispatch: its chat is found by the
 // prompt's run-derived id, as a launch receipt finds any other run's, and a prompt that chat kept
 // unsent at the restart is sent then, once.
 import type { AutomationRun } from '../../../shared/automations/history/automation-run'
@@ -6,7 +6,7 @@ import { structuredAgentSessionPayloadFingerprint } from '../../../shared/agent-
 import { getStructuredAgentSessionHost } from '../../native-chat/agent-session-wire/host/structured-agent-session-registry'
 import { mintAgentSessionOperationId } from '../../runtime/orchestration/mailbox/structured-pointer/structured-pointer-operation-id'
 import { rpcCallerOperationKey } from '../../runtime/rpc/callers/rpc-caller-identity'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import {
   AUTOMATION_AGENT_CALLER,
   automationRunOperationId
@@ -15,10 +15,10 @@ import type { AutomationRunReceipt } from '../launch/automation-run-receipt'
 import { structuredQueuePauses } from '../../native-chat/agent-session-wire/delivery/structured-agent-session-queued-pause'
 import { queuePauseHolding } from '../../native-chat/agent-session-journal/queued-messages/queued-message-pause'
 
-/** The chat holding a self-sent run's prompt when Orca quit before saving that chat, found by the
+/** The chat holding a self-sent run's prompt when Whale quit before saving that chat, found by the
  *  prompt's run-derived id; null when none holds it (the run can't be confirmed, as for any run). */
 export async function selfSentRunReceipt(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   run: Pick<AutomationRun, 'id' | 'createdAt'>
 ): Promise<AutomationRunReceipt | null> {
   const messageId = automationRunOperationId(run, 'run-message')
@@ -30,11 +30,11 @@ export async function selfSentRunReceipt(
     : null
 }
 
-/** Sends a self-sent run's prompt that its chat kept unsent when Orca restarted, unless someone
+/** Sends a self-sent run's prompt that its chat kept unsent when Whale restarted, unless someone
  *  acted on it since (Stop, close, a hold or a refusal). Sending consumes the kept card, and a
  *  consumed card is never sent again. */
 export async function sendRunPromptKeptAtRestart(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   run: Pick<AutomationRun, 'id' | 'createdAt' | 'chatSessionId'>,
   signal: AbortSignal
 ): Promise<void> {

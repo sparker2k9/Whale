@@ -10,12 +10,12 @@ import {
   type QueuedMessageTestRig
 } from '../../native-chat/agent-session-wire/host/testing/structured-agent-session-queued-message-rig.test-fixture'
 import { setStructuredAgentSessionHost } from '../../native-chat/agent-session-wire/host/structured-agent-session-registry'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { agentSessionMessagePayload } from '../../../shared/agent-session/requests/structured-agent-session-send-mutation'
 import { automationRunOperationId } from '../launch/automation-run-operation'
 import { selfSentRunReceipt, sendRunPromptKeptAtRestart } from './self-sent-run-restart-recovery'
 
-// Orca quit while a self-sent run's prompt waited for its agent to start: after the restart, the run finds
+// Whale quit while a self-sent run's prompt waited for its agent to start: after the restart, the run finds
 // its chat by the prompt's id and sends the kept prompt exactly once, however often recovery runs.
 let rig: QueuedMessageTestRig | null = null
 const live = new AbortController().signal
@@ -65,7 +65,7 @@ async function sendRunPrompt(chat: QueuedMessageTestRig): Promise<void> {
   expect(sent).toMatchObject({ ok: true })
 }
 
-/** Orca quit while the run's prompt waited for its agent to start. */
+/** Whale quit while the run's prompt waited for its agent to start. */
 async function quitBeforeTheAgentGotIt(): Promise<QueuedMessageTestRig> {
   const chat = await createQueuedMessageTestRig({
     starting: true,
@@ -78,12 +78,12 @@ async function quitBeforeTheAgentGotIt(): Promise<QueuedMessageTestRig> {
   return chat
 }
 
-function runtimeOf(chat: QueuedMessageTestRig): OrcaRuntimeService {
+function runtimeOf(chat: QueuedMessageTestRig): WhaleRuntimeService {
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: only the runtime calls recovery makes
   return {
     ensureStructuredAgentSessionHost: async () => {},
     openAgentSessionRecordStore: async () => chat.store
-  } as unknown as OrcaRuntimeService
+  } as unknown as WhaleRuntimeService
 }
 
 async function sendsOf(chat: QueuedMessageTestRig) {
@@ -114,7 +114,7 @@ it('sends a run prompt kept at restart once, straight from a cold start', async 
   })
 })
 
-it('never sends a kept prompt once Orca is quitting', async () => {
+it('never sends a kept prompt once Whale is quitting', async () => {
   const chat = await quitBeforeTheAgentGotIt()
   const quitting = new AbortController()
   quitting.abort()
@@ -136,7 +136,7 @@ it('leaves a prompt queued behind a running turn to the queue, and still finds i
   expect(await sendsOf(rig)).toEqual([])
 })
 
-/** Restarts again, as Orca does after the person acted on the kept prompt. */
+/** Restarts again, as Whale does after the person acted on the kept prompt. */
 async function restartAgain(chat: QueuedMessageTestRig): Promise<void> {
   await chat.crashRestartHostFromDisk()
   setStructuredAgentSessionHost(chat.host)

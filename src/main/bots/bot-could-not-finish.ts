@@ -4,7 +4,7 @@ import type { Automation } from '../../shared/automations/automation-definition'
 import type { Bot } from '../../shared/bot-types'
 import { folderWorkspaceKey } from '../../shared/workspace/identity/workspace-scope'
 import type { OwnerNotice } from '../runtime/push/notifications/runtime-mobile-notification-controller'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { BOT_FOLDER_MISSING } from '../automations/bot-run-target'
 import { chatPaneKey } from '../../shared/agent-session/view/structured-agent-session-projection'
 import { botOwnerNoticeText } from './bot-owner-notice-copy'
@@ -27,7 +27,7 @@ export const BOT_COULD_NOT_FINISH_COPY = {
 }
 
 /** The runtime's owner notice, for every bot alert. */
-export function runtimeBotOwnerNotice(runtime: OrcaRuntimeService): BotOwnerNoticeDeps {
+export function runtimeBotOwnerNotice(runtime: WhaleRuntimeService): BotOwnerNoticeDeps {
   return {
     notify: (notice) => {
       if (notice.worktreeId && runtime.isWorkspaceNotificationMuted(notice.worktreeId)) {
@@ -88,7 +88,7 @@ export function botRunRefusalAlerts(
   }
 }
 
-/** A run that never got its session: a launch step timed out, or Orca stopped before it started. */
+/** A run that never got its session: a launch step timed out, or Whale stopped before it started. */
 export function botRunNotLaunchedAlerts(
   deps: BotOwnerNoticeDeps,
   bots: () => readonly Bot[]
@@ -115,13 +115,13 @@ export function alertBotCouldNotStart(
 }
 
 export function runtimeBotRunRefusals(
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
 ): (automation: Pick<Automation, 'name' | 'bot'>, error: string) => void {
   return botRunRefusalAlerts(runtimeBotOwnerNotice(runtime), () => runtime.bots.list())
 }
 
 export function runtimeBotRunsNotLaunched(
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
 ): (automation: Pick<Automation, 'name' | 'bot'>) => void {
   return botRunNotLaunchedAlerts(runtimeBotOwnerNotice(runtime), () => runtime.bots.list())
 }

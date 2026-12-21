@@ -1,14 +1,14 @@
-// Whether a bot's running turn may leave its Slack thread (`orca bot reply --leave-thread`): read
-// from Orca's own record of that turn, never the model's say-so. Only the turn now running counts,
+// Whether a bot's running turn may leave its Slack thread (`whale bot reply --leave-thread`): read
+// from Whale's own record of that turn, never the model's say-so. Only the turn now running counts,
 // never an earlier one a worker's report would read back to, and every message it took must be a
-// person who can ask the bot in this thread, the owner typing in Orca, or one of the bot's own
+// person who can ask the bot in this thread, the owner typing in Whale, or one of the bot's own
 // automations, whose prompt is its owner's instruction for the thread its run answers.
 import type {
   AgentJournalRenderItem,
   AgentJournalSubmission
 } from '../../shared/agent-session/journal/agent-session-journal-types'
 import { isRunningAgentJournalTurn } from '../../shared/agent-session/lifecycle/records/agent-session-turn-record'
-import { personSendsOf, typedInOrcaByPerson, type PersonSends } from './bot-typed-in-orca'
+import { personSendsOf, typedInWhaleByPerson, type PersonSends } from './bot-typed-in-whale'
 import { isRootTurnRecord, turnMessages } from './bot-turn-messages'
 import { askedInThread } from '../external-conversations/external-conversation-leave-eligibility'
 import { readAutomationRunMessage } from '../../shared/automations/automation-run-message'
@@ -16,7 +16,7 @@ import type { SlackConversationLike } from '../../shared/connectors/slack-mirror
 
 /** stale: no turn is running, or it took no message. mixed: it took a message that isn't from a
  *  person who can ask the bot here or its own automation (another app, a bot, agent mail, someone
- *  Orca can't name, or a batch with any of these). */
+ *  Whale can't name, or a batch with any of these). */
 export type LeaveThreadRefusal = 'leave_refused_stale' | 'leave_refused_mixed'
 
 type Conversation = SlackConversationLike
@@ -35,9 +35,9 @@ function eligible(
     return false
   }
   if (body.origin === undefined) {
-    return typedInOrcaByPerson(item, sends)
+    return typedInWhaleByPerson(item, sends)
   }
-  // Orca marks a run's prompt itself; the event's quoted words never make one.
+  // Whale marks a run's prompt itself; the event's quoted words never make one.
   if (body.origin === 'automation-run') {
     return readAutomationRunMessage(body.automationRun) !== undefined
   }
@@ -48,7 +48,7 @@ function eligible(
     askedInThread(body.asker, conversation) &&
     body.connectorConversation?.source === conversation.source &&
     body.connectorConversation.externalId === conversation.externalId &&
-    // Every message of its batch was such a person's too, as Orca found when it delivered it.
+    // Every message of its batch was such a person's too, as Whale found when it delivered it.
     body.leaveEligible === true
   )
 }

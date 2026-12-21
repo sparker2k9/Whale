@@ -8,7 +8,7 @@ import { tuiAgentDisplayName } from '../../../shared/agent-launch/catalog/tui-ag
 import type { RuntimeTerminalCreate } from '../../../shared/terminal/runtime/runtime-terminal-create-contract'
 import type { Automation } from '../../../shared/automations/automation-definition'
 import type { AutomationRun } from '../../../shared/automations/history/automation-run'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { AutomationRunLaunchError, type AutomationLaunch } from './automation-launch'
 import { requireWorkspaceId, resolveLocalExistingWorkspace } from './automation-existing-workspace'
 import { sendToReusableSession } from './automation-terminal-reuse'
@@ -30,7 +30,7 @@ export type AutomationTerminalAgentLaunch = Omit<AutomationLaunch, 'completion'>
 }
 
 export async function launchAutomationTerminalAgent(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   request: {
     automation: Automation
     run: Pick<AutomationRun, 'id' | 'title' | 'scheduledFor' | 'trigger'>
@@ -197,7 +197,7 @@ export async function launchAutomationTerminalAgent(
             ? settled.reason.message
             : String(settled.reason)
           : settled.value.prompt?.outcome === 'not-delivered'
-            ? `${tuiAgentDisplayName(agent)} started, but Orca could not send this run's prompt.`
+            ? `${tuiAgentDisplayName(agent)} started, but Whale could not send this run's prompt.`
             : null
     }))
   }
@@ -220,7 +220,7 @@ function runTargetOf(
 }
 
 export type RunOwnHandleRuntime = Pick<
-  OrcaRuntimeService,
+  WhaleRuntimeService,
   'getTerminalHandleForPaneKey' | 'getTerminalPtyIdForHandle' | 'getPtyLivenessVerdict'
 >
 

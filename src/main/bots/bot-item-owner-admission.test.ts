@@ -59,7 +59,7 @@ function makeItemMailRow(
     run_id: 'run_unbound',
     delivery_contract: 'current_delivery',
     from_handle: fromHandle,
-    to_handle: 'orca_session_id:s1',
+    to_handle: 'whale_session_id:s1',
     subject: 'Your owner commented',
     body: 'Use "Try again".',
     type: 'status',
@@ -94,7 +94,7 @@ describe('bot-item-owner admission & trust boundary', () => {
       botId: 'bot-1',
       name: 'Review Bot Snapshot'
     })
-    // Non-Orca sender or non-item-mail ID is rejected even if payload carries itemOwner.
+    // Non-Whale sender or non-item-mail ID is rejected even if payload carries itemOwner.
     expect(
       resolve(makeItemMailRow(`${BOT_ITEM_MAIL_ID_PREFIX}1`, payload, 'agent:spoof'))
     ).toBeNull()
@@ -186,7 +186,7 @@ describe('journal item_owner_json downgrade safety, edit/settle, and bounded fra
         senders: [],
         orchestration: {
           message: 'mail-notice',
-          mailbox: 'orca_session_id:session-downgrade',
+          mailbox: 'whale_session_id:session-downgrade',
           dispatchId: null,
           messages: [
             {

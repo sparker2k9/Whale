@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { testOrcaSessionId } from '../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { testWhaleSessionId } from '../../shared/agent-session/identity/whale-session-address-test-fixture'
 import { OrchestrationDb } from '../runtime/orchestration/db/orchestration-db'
 import '../runtime/orchestration/db/contract-constants'
 import '../runtime/orchestration/db/messages/mailbox-routing-page'
@@ -17,7 +17,7 @@ import {
 import { placeBotChatDispatches } from '../../shared/bots/bot-chat-tree-model'
 import { botWorkspaceChats } from '../../shared/bots/bot-workspace-chats'
 
-const CHAT_SESSION = testOrcaSessionId('chat-session')
+const CHAT_SESSION = testWhaleSessionId('chat-session')
 
 const opened: { db: OrchestrationDb; dir: string }[] = []
 
@@ -29,7 +29,7 @@ afterEach(() => {
 })
 
 function openDb(): OrchestrationDb {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-bot-chat-dispatches-'))
+  const dir = mkdtempSync(join(tmpdir(), 'whale-bot-chat-dispatches-'))
   const db = new OrchestrationDb(join(dir, 'orchestration.db'))
   opened.push({ db, dir })
   return db
@@ -41,7 +41,7 @@ function failedDispatch(db: OrchestrationDb, spec: string): string {
   const dispatch = db.createDispatchContext({
     taskId: task.id,
     assigneeHandle: `term_${spec}`,
-    creator: { kind: 'session', orcaSessionId: CHAT_SESSION },
+    creator: { kind: 'session', whaleSessionId: CHAT_SESSION },
     maxDepth: Number.MAX_SAFE_INTEGER
   })
   db.failDispatch(dispatch.id, 'boom')
@@ -53,7 +53,7 @@ function placed(db: OrchestrationDb) {
     db,
     (sessionId) => (sessionId === CHAT_SESSION ? 'chat' : null),
     () => null,
-    { orcaSessionIds: [CHAT_SESSION], paneKeys: [] }
+    { whaleSessionIds: [CHAT_SESSION], paneKeys: [] }
   )
 }
 
@@ -103,7 +103,7 @@ describe('botDispatches: a worker started on a paired server', () => {
       taskId: 'task_0123456789ab',
       requestKey: 'key',
       create: { spec: 'remote work' },
-      creator: { kind: 'session', orcaSessionId: CHAT_SESSION }
+      creator: { kind: 'session', whaleSessionId: CHAT_SESSION }
     })
     recordRemoteStart(db, {
       conversationId: link.conversation_id,

@@ -1,4 +1,4 @@
-import { isOrcaSessionId } from '../../shared/agent-session/identity/orca-session-address'
+import { isWhaleSessionId } from '../../shared/agent-session/identity/whale-session-address'
 import type { Bot } from '../../shared/bot-types'
 import { LOCAL_EXECUTION_HOST_ID } from '../../shared/execution-host/execution-host'
 import { folderWorkspaceKey } from '../../shared/workspace/identity/workspace-scope'
@@ -28,7 +28,7 @@ export function createBotIdleItemChatRouter() {
     const closed = records.isSessionTabRetired ? sessionTabClosedCheck(records) : () => false
     const workspace = folderWorkspaceKey(bot.folderWorkspaceId)
     const endpoint = (root: string) => {
-      if (!isOrcaSessionId(root)) {
+      if (!isWhaleSessionId(root)) {
         return null
       }
       let end = readEnd(root)

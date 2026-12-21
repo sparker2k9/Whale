@@ -18,8 +18,8 @@ import {
   withPlatform
 } from '../persistence/persistence-test-harness'
 import { getCompletedNestedRepoScan } from '../ipc/repos/nested-repo-scan-ipc'
-import { OrcaRuntimeService } from '../runtime/orca-runtime'
-import { getDefaultPersistedState } from '../../shared/orca-profiles/constants'
+import { WhaleRuntimeService } from '../runtime/whale-runtime'
+import { getDefaultPersistedState } from '../../shared/whale-profiles/constants'
 import { prepareWindowsHostGitEnvironment } from '../git/command-runner/host-routing/windows-host-git-environment'
 import * as windowsShell from '../startup/shell-environment/windows-shell-path-hydration'
 import {
@@ -39,7 +39,7 @@ it('shares one catalog between desktop and runtime mutations and broadcasts each
   testState.dir = await mkdtemp(join(tmpdir(), 'backend-catalog-'))
   const store = createStore()
   store.addRepo(makeRepo({ path: testState.dir }))
-  const runtime = new OrcaRuntimeService(store)
+  const runtime = new WhaleRuntimeService(store)
   const progress: unknown[] = []
   const host = createBackendCoreIpcHost({
     sendToRenderer(sender, channel, args) {
@@ -196,7 +196,7 @@ it('attributes folder creation to its sender and releases watcher signals on shu
   testState.dir = await mkdtemp(join(tmpdir(), 'backend-worktrees-'))
   const store = createStore()
   store.addRepo(makeRepo({ id: 'folder', path: testState.dir, kind: 'folder' }))
-  const runtime = new OrcaRuntimeService(store)
+  const runtime = new WhaleRuntimeService(store)
   const events: unknown[] = []
   const host = createBackendCoreIpcHost({
     sendToRenderer: (id, channel, args) => events.push([id, channel, ...args])

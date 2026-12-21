@@ -1,7 +1,7 @@
 import { expect, it, onTestFinished, vi } from 'vitest'
 import { OWNER_ACTS_FOR } from '../../shared/bots/bot-acts-for'
 import { loadBotSubsystems } from '../runtime/construction/bot-subsystems-slot'
-import { OrcaRuntimeService } from '../runtime/orca-runtime'
+import { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { OrchestrationDb } from '../runtime/orchestration/db/orchestration-db'
 import { botMessageBody } from './bot-run-message-body'
 import { createBotTurnContext } from './bot-turn-context'
@@ -21,7 +21,7 @@ it.each(['plan', 'launchUpdate'] as const)(
     onTestFinished(() => db.close())
     db.recordBotConversationActsFor('home', { actsFor: [...OWNER_ACTS_FOR] })
     await loadBotSubsystems()
-    const runtime = new OrcaRuntimeService(null)
+    const runtime = new WhaleRuntimeService(null)
     runtime.setOrchestrationDb(db)
     const context = createBotTurnContext(
       { readText: async () => null, replaceText: async () => false, writeText: async () => false },

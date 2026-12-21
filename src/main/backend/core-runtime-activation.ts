@@ -1,58 +1,58 @@
 import type { BackendCoreHost } from './core-runtime'
-import type { OrcadHandle } from '../orcad/serve-startup/orcad-start-contract'
+import type { WhaledHandle } from '../whaled/serve-startup/whaled-start-contract'
 import type { BackendCoreProfileShutdown } from './core-profile-shutdown'
 import { prepareBackendDaemon } from './core-daemon-startup'
 import { prepareWorktreeRemovalsForStore } from '../workspaces/removal/worktree-removal-records-load'
 import { worktreeRemovalLifetime } from '../workspaces/removal/worktree-removal-lifetime'
 import { getAppEnvironment } from '../../shared/app-lifecycle/app-environment'
 import {
-  describeOrcadBindExposure,
-  resolveOrcadBindHost
-} from '../../shared/remote-runtime/orcad-lifecycle/orcad-bind-address'
+  describeWhaledBindExposure,
+  resolveWhaledBindHost
+} from '../../shared/remote-runtime/whaled-lifecycle/whaled-bind-address'
 import {
-  startOrcadAgentSessionRecordStoreOpen,
-  stopOrcadStructuredAgentSessions
-} from '../orcad/host-lifecycle/orcad-lifecycle'
+  startWhaledAgentSessionRecordStoreOpen,
+  stopWhaledStructuredAgentSessions
+} from '../whaled/host-lifecycle/whaled-lifecycle'
 import type { BackendServiceCleanup } from './service-composition'
 import { closeRemoteServerUpdater } from '../runtime/hosts/management/remote-server-updater'
-import { bindOrcadStopTerminalAdmission } from '../orcad/host-lifecycle/managed-stop/orcad-stop-terminal-admission'
-import { beginOrcadIdleExit } from '../orcad/host-lifecycle/idle-exit/orcad-managed-idle-exit-host'
+import { bindWhaledStopTerminalAdmission } from '../whaled/host-lifecycle/managed-stop/whaled-stop-terminal-admission'
+import { beginWhaledIdleExit } from '../whaled/host-lifecycle/idle-exit/whaled-managed-idle-exit-host'
 import {
-  orcadSchedulersKeepHostBusy,
-  startOrcadSchedulers
-} from '../orcad/host-runtime/orcad-schedulers'
+  whaledSchedulersKeepHostBusy,
+  startWhaledSchedulers
+} from '../whaled/host-runtime/whaled-schedulers'
 import {
   changedAiVaultSearchSettings,
   type AiVaultSearchSettings
 } from '../../shared/ai-vault/search/ai-vault-search-settings'
-import { adoptWslHostLoginEnvironmentLogged } from '../orcad/host-runtime/orcad-wsl-host-login-environment'
-import { createOrcadStartupTimingForHost } from '../orcad/diagnostics/orcad-startup-timing'
-import { restoreOrcadTerminalAuthority } from '../orcad/host-runtime/orcad-restored-terminal-authority'
-import { installOrcadFeatureReadiness } from '../runtime/rpc/startup/orcad-readiness'
+import { adoptWslHostLoginEnvironmentLogged } from '../whaled/host-runtime/whaled-wsl-host-login-environment'
+import { createWhaledStartupTimingForHost } from '../whaled/diagnostics/whaled-startup-timing'
+import { restoreWhaledTerminalAuthority } from '../whaled/host-runtime/whaled-restored-terminal-authority'
+import { installWhaledFeatureReadiness } from '../runtime/rpc/startup/whaled-readiness'
 import { isAgentStatusHooksEnabled } from '../../shared/agent-hook-listener/configuration/agent-status-hooks-setting'
 import {
-  commitOrcadCandidateWithHealth,
-  orcadCandidateUncommitted
-} from '../orcad/host-lifecycle/orcad-supervisor-channel'
-import { installOrcadConnectorHost } from '../orcad/orcad-orca-account'
+  commitWhaledCandidateWithHealth,
+  whaledCandidateUncommitted
+} from '../whaled/host-lifecycle/whaled-supervisor-channel'
+import { installWhaledConnectorHost } from '../whaled/whaled-whale-account'
 import {
-  attachOrcadRuntimeServices,
-  installOrcadDaemonProviderRelayRoute,
-  maintainOrcadOrchestrationDbAtQuit,
-  publishOrcadRuntimeGraph,
-  registerOrcadRuntimeShutdownSteps,
-  repairOrcadDuplicatePtyPanes,
-  startOrcadHostSearchAndModels,
-  startOrcadManagedRuntimeReleases
-} from '../orcad/host-runtime/orcad-runtime-attachments'
+  attachWhaledRuntimeServices,
+  installWhaledDaemonProviderRelayRoute,
+  maintainWhaledOrchestrationDbAtQuit,
+  publishWhaledRuntimeGraph,
+  registerWhaledRuntimeShutdownSteps,
+  repairWhaledDuplicatePtyPanes,
+  startWhaledHostSearchAndModels,
+  startWhaledManagedRuntimeReleases
+} from '../whaled/host-runtime/whaled-runtime-attachments'
 
 export async function activateBackendRuntime(
   host: BackendCoreHost,
   registerCleanup: (cleanup: BackendServiceCleanup) => void,
   profileShutdown: BackendCoreProfileShutdown,
   setObservabilityCleanup: (close: () => Promise<void>) => void
-): Promise<Pick<OrcadHandle, 'readiness'>> {
-  const { time: timed, report } = createOrcadStartupTimingForHost(host.onProgress)
+): Promise<Pick<WhaledHandle, 'readiness'>> {
+  const { time: timed, report } = createWhaledStartupTimingForHost(host.onProgress)
   // Overlap login-shell probing with imports and store startup.
   const loginEnvironment = adoptWslHostLoginEnvironmentLogged()
   const { ready: daemonStartup } = await prepareBackendDaemon(
@@ -60,29 +60,30 @@ export async function activateBackendRuntime(
     timed,
     registerCleanup
   )
-  const { attachSharedRuntimeHostPorts, bindSharedRuntimeAgentHooks, createSharedOrcaRuntime } =
+  const { attachSharedRuntimeHostPorts, bindSharedRuntimeAgentHooks, createSharedWhaleRuntime } =
     await import('./shared-runtime-construction')
-  const { createOrcadRuntimeRpcServer } = await import('../orcad/host-runtime/orcad-runtime-rpc')
+  const { createWhaledRuntimeRpcServer } = await import('../whaled/host-runtime/whaled-runtime-rpc')
   const { registerHeadlessPtyRuntime } = await import('../ipc/pty/register-headless-runtime')
   const { getLocalPtyProvider } = await import('../ipc/pty/provider/registry')
-  const { installOrcadObservability } = await import('../orcad/diagnostics/orcad-observability')
-  setObservabilityCleanup(installOrcadObservability())
+  const { installWhaledObservability } = await import('../whaled/diagnostics/whaled-observability')
+  setObservabilityCleanup(installWhaledObservability())
   const { ServeReadinessPublisher } = await import('../server/serve-readiness')
   const { servePublishMode } = await import('../server/serve-pairing-readiness')
-  const { buildOrcadServeReadiness } = await import('../orcad/serve-startup/orcad-serve-readiness')
-  const { createOrcadProfileStateStartup } =
-    await import('../orcad/profile-state/orcad-profile-state-startup')
+  const { buildWhaledServeReadiness } =
+    await import('../whaled/serve-startup/whaled-serve-readiness')
+  const { createWhaledProfileStateStartup } =
+    await import('../whaled/profile-state/whaled-profile-state-startup')
   const { daemonOwnsFreshPersistentPtys, getDaemonProvider } =
     await import('../daemon/providers/lifecycle/daemon-provider-state')
   const { resolveDaemonSessionScrollbackRows } =
     await import('../daemon/sessions/daemon-session-scrollback-window')
-  const { collectOrcadHealth } = await import('../orcad/diagnostics/orcad-health')
+  const { collectWhaledHealth } = await import('../whaled/diagnostics/whaled-health')
   const { agentHookServer } = await import('../agent-hooks/server/agent-hook-server')
   await import('../agent-hooks/installation/managed-agent-hook-controls')
   const { installHookStatusSessionTabsRepublish } =
     await import('../agent-hooks/runtime/hook-status-session-tabs-republish')
-  const { startOrcadAgentHookServer, startOrcadManagedAgentHooks, stopOrcadAgentListeners } =
-    await import('../orcad/host-runtime/orcad-managed-agent-hooks')
+  const { startWhaledAgentHookServer, startWhaledManagedAgentHooks, stopWhaledAgentListeners } =
+    await import('../whaled/host-runtime/whaled-managed-agent-hooks')
   const { AgentStatusObservedPaneIdentities, AgentStatusObservedPaneIdentityCapture } =
     await import('../runtime/terminal/identity/agent-status-observed-pane-identity')
 
@@ -97,54 +98,60 @@ export async function activateBackendRuntime(
   // commit while one still reads would rebuild its history caches on this thread.
   let returnFreePagesAtStop: (() => Promise<void>) | undefined
   registerCleanup(({ failed }) => (failed ? undefined : returnFreePagesAtStop?.()))
-  registerCleanup(() => stopOrcadAgentListeners(agentHookServer))
+  registerCleanup(() => stopWhaledAgentListeners(agentHookServer))
   registerCleanup(() => uninstallHookStatusRepublish())
   registerCleanup(() => uninstallObservedStatusIdentity())
   registerCleanup(profileShutdown.finalize)
-  registerCleanup(stopOrcadStructuredAgentSessions)
+  registerCleanup(stopWhaledStructuredAgentSessions)
   registerCleanup(() => disposeWatcherProcessAndWait())
   // An update's download, staging and collection must not outlive the host that started them.
   registerCleanup(closeRemoteServerUpdater)
-  const { startOrcadDesktopPushService } = await import('../orcad/host-runtime/orcad-desktop-push')
+  const { startWhaledDesktopPushService } =
+    await import('../whaled/host-runtime/whaled-desktop-push')
 
   const runtimeUserDataPath = getAppEnvironment().getPath('userData')
   const { startEventLoopDelayProbe } = await import('../diagnostics/event-loop-delay-probe')
-  startEventLoopDelayProbe('orcad', runtimeUserDataPath)
+  startEventLoopDelayProbe('whaled', runtimeUserDataPath)
   await timed('cli-launcher', () => host.prepareCliLauncher()).catch((error: unknown) => {
-    console.warn('[orcad] Could not prepare the profile CLI launcher', error)
+    console.warn('[whaled] Could not prepare the profile CLI launcher', error)
   })
-  const idleExitStartup = beginOrcadIdleExit(runtimeUserDataPath)
-  const { applyOrcadSessionScannerIdleTimeout } =
-    await import('../orcad/host-runtime/orcad-session-scanner-idle')
-  await applyOrcadSessionScannerIdleTimeout()
+  const idleExitStartup = beginWhaledIdleExit(runtimeUserDataPath)
+  const { applyWhaledSessionScannerIdleTimeout } =
+    await import('../whaled/host-runtime/whaled-session-scanner-idle')
+  await applyWhaledSessionScannerIdleTimeout()
   // Initialize sealing before Store load unseals protected settings.
   await timed('secret-store', () => host.prepareSecrets(runtimeUserDataPath))
   const { store: profileStore, authority: profileStateAuthority } = await timed('profile', () =>
-    createOrcadProfileStateStartup(runtimeUserDataPath)
+    createWhaledProfileStateStartup(runtimeUserDataPath)
   )
   profileShutdown.store = profileStore
   await host.prepareFirstRunEducation?.(profileStore)
-  installOrcadDaemonProviderRelayRoute(daemonStartup, profileStore)
-  const { installOrcadUsageService } = await import('../orcad/host-runtime/orcad-usage-service')
-  const usageClients = installOrcadUsageService(profileStore, runtimeUserDataPath, registerCleanup)
+  installWhaledDaemonProviderRelayRoute(daemonStartup, profileStore)
+  const { installWhaledUsageService } = await import('../whaled/host-runtime/whaled-usage-service')
+  const usageClients = installWhaledUsageService(profileStore, runtimeUserDataPath, registerCleanup)
   registerCleanup(() => worktreeRemovalLifetime.close())
   await timed('worktree-removals', () => prepareWorktreeRemovalsForStore(profileStore))
   const observedPaneIdentities = new AgentStatusObservedPaneIdentities()
   const observedStatusCapture = new AgentStatusObservedPaneIdentityCapture(observedPaneIdentities)
   uninstallObservedStatusIdentity = observedStatusCapture.subscribe(agentHookServer)
-  const { startOrcadStats } = await import('../orcad/host-runtime/orcad-stats')
-  const stats = startOrcadStats(runtimeUserDataPath, agentHookServer, registerCleanup, profileStore)
-  await startOrcadAgentHookServer(agentHookServer, {
+  const { startWhaledStats } = await import('../whaled/host-runtime/whaled-stats')
+  const stats = startWhaledStats(
+    runtimeUserDataPath,
+    agentHookServer,
+    registerCleanup,
+    profileStore
+  )
+  await startWhaledAgentHookServer(agentHookServer, {
     env: host.agentHookEnv ?? 'production',
     userDataPath: runtimeUserDataPath,
     endpointNamespace: host.agentHookEndpointNamespace,
     statusHooksEnabled: isAgentStatusHooksEnabled(profileStore.getSettings()),
-    holdIngress: orcadCandidateUncommitted()
+    holdIngress: whaledCandidateUncommitted()
   })
 
   // Reconcile, daemon and runtime all consume this environment.
   await timed('login-env-wait', () => loginEnvironment)
-  const managedAgentHooks = startOrcadManagedAgentHooks(
+  const managedAgentHooks = startWhaledManagedAgentHooks(
     profileStore,
     (enabled) => agentHookServer.setStatusHooksEnabled(enabled),
     registerCleanup
@@ -154,23 +161,23 @@ export async function activateBackendRuntime(
   const { installLegacyJournalRetirementRelay } =
     await import('../native-chat/agent-session-journal/journal-legacy-retirement-relay')
   registerCleanup(installLegacyJournalRetirementRelay())
-  const chatJournal = await startOrcadAgentSessionRecordStoreOpen(profileStore)
+  const chatJournal = await startWhaledAgentSessionRecordStoreOpen(profileStore)
 
   // Install the daemon provider before PTY handlers can route their first call.
   await daemonStartup
 
   // Runtime constructor callbacks use this index only after it is installed.
   let sessionSearch: { apply(settings: AiVaultSearchSettings): void; dispose(): void } | null = null
-  const { orcadCodexAccountHomes } =
-    await import('../orcad/account-launch/orcad-codex-account-homes')
+  const { whaledCodexAccountHomes } =
+    await import('../whaled/account-launch/whaled-codex-account-homes')
   const getSettings = () => profileStore.getSettings()
-  const codexAccountHomes = orcadCodexAccountHomes(getSettings, registerCleanup)
+  const codexAccountHomes = whaledCodexAccountHomes(getSettings, registerCleanup)
 
   // Gates open where each phase finishes today; RPC starts after all of them.
-  const featureReadiness = installOrcadFeatureReadiness()
-  const { createOrcadAccountServices } =
-    await import('../orcad/account-launch/orcad-account-services')
-  const accountLaunch = createOrcadAccountServices({
+  const featureReadiness = installWhaledFeatureReadiness()
+  const { createWhaledAccountServices } =
+    await import('../whaled/account-launch/whaled-account-services')
+  const accountLaunch = createWhaledAccountServices({
     store: profileStore,
     setClaudeStatusLineListener: (listener) =>
       agentHookServer.setClaudeStatusLineListener(listener),
@@ -179,14 +186,14 @@ export async function activateBackendRuntime(
   })
   const { loadAgentSessionClaimSigner } =
     await import('../runtime/agent-session/ownership/agent-session-claim-identity')
-  const { createOrcadPairedEnvironmentOptions } =
-    await import('../orcad/host-runtime/orcad-paired-environment-options')
-  const pairedEnvironments = createOrcadPairedEnvironmentOptions()
+  const { createWhaledPairedEnvironmentOptions } =
+    await import('../whaled/host-runtime/whaled-paired-environment-options')
+  const pairedEnvironments = createWhaledPairedEnvironmentOptions()
   // A headless host runs its connectors and automations from startup.
   await (await import('../runtime/construction/bot-subsystems-slot')).loadBotSubsystems()
   const getAdditionalCodexHomePaths = (): readonly string[] =>
     codexAccountHomes.listSessionHomes().concat(accountLaunch?.listCodexSessionHomes() ?? [])
-  const { runtime } = createSharedOrcaRuntime({
+  const { runtime } = createSharedWhaleRuntime({
     store: profileStore,
     stats,
     agentSessionClaimSigner: loadAgentSessionClaimSigner(runtimeUserDataPath, runtimeUserDataPath),
@@ -211,10 +218,10 @@ export async function activateBackendRuntime(
       }
     }
   })
-  bindOrcadStopTerminalAdmission(runtime.terminalUpdateAdmission)
+  bindWhaledStopTerminalAdmission(runtime.terminalUpdateAdmission)
   profileShutdown.paneGrids = profileShutdown.paintLedger = runtime
   runtime.beginStructuredAgentSessionStartupOpen(chatJournal.maintenanceAfter, chatJournal.open)
-  const relay = await attachOrcadRuntimeServices({
+  const relay = await attachWhaledRuntimeServices({
     runtime,
     store: profileStore,
     userDataPath: runtimeUserDataPath,
@@ -222,13 +229,13 @@ export async function activateBackendRuntime(
     attachAccounts: () => accountLaunch?.attachToRuntime(runtime)
   })
   // Restore prior desktop-pushed account selection before automations or CLI launches.
-  const { restoreOrcadHostAccountLaunchEnv } =
-    await import('../orcad/account-launch/orcad-host-account-launch-env-store')
-  restoreOrcadHostAccountLaunchEnv(runtime, runtimeUserDataPath)
+  const { restoreWhaledHostAccountLaunchEnv } =
+    await import('../whaled/account-launch/whaled-host-account-launch-env-store')
+  restoreWhaledHostAccountLaunchEnv(runtime, runtimeUserDataPath)
   featureReadiness.open('accounts')
-  sessionSearch = await startOrcadHostSearchAndModels(profileStore, runtimeUserDataPath)
+  sessionSearch = await startWhaledHostSearchAndModels(profileStore, runtimeUserDataPath)
   featureReadiness.open('sessionSearch')
-  await repairOrcadDuplicatePtyPanes(profileStore, runtime)
+  await repairWhaledDuplicatePtyPanes(profileStore, runtime)
 
   // Status changes must republish session.tabs to paired clients.
   const getRuntime = () => runtime
@@ -253,12 +260,12 @@ export async function activateBackendRuntime(
   // Recover browser/orchestration authority before clients attach to the runtime graph.
   attachSharedRuntimeHostPorts(runtime, {})
 
-  await restoreOrcadTerminalAuthority(runtime, timed, featureReadiness)
+  await restoreWhaledTerminalAuthority(runtime, timed, featureReadiness)
   runtime.agentTransitions.seedRestoredRows()
   void runtime.sidebarFacts?.reconcileSortStampTiers(getLocalPtyProvider())
 
-  registerOrcadRuntimeShutdownSteps(runtime, profileStore, registerCleanup)
-  returnFreePagesAtStop = () => maintainOrcadOrchestrationDbAtQuit(runtime)
+  registerWhaledRuntimeShutdownSteps(runtime, profileStore, registerCleanup)
+  returnFreePagesAtStop = () => maintainWhaledOrchestrationDbAtQuit(runtime)
   // Recovery establishes terminal/dispatch identities before fencing observations; replay startup statuses into the resume recorder too.
   const hooks = bindSharedRuntimeAgentHooks(
     runtime,
@@ -267,21 +274,21 @@ export async function activateBackendRuntime(
     observedStatusCapture
   )
   registerCleanup(hooks)
-  await publishOrcadRuntimeGraph(runtime)
+  await publishWhaledRuntimeGraph(runtime)
 
-  const connector = await installOrcadConnectorHost(runtime, profileStore, registerCleanup)
+  const connector = await installWhaledConnectorHost(runtime, profileStore, registerCleanup)
 
-  const bindHost = resolveOrcadBindHost(host.options.bind)
-  const rpc = createOrcadRuntimeRpcServer(runtime, runtimeUserDataPath, host.options, bindHost)
+  const bindHost = resolveWhaledBindHost(host.options.bind)
+  const rpc = createWhaledRuntimeRpcServer(runtime, runtimeUserDataPath, host.options, bindHost)
   pairedEnvironments.bindRpc(rpc)
   runtime.setAgentSenderPeerKey(() => rpc.getE2EEPublicKey())
   // Stop RPC before cleanup can tear down writers and runtime state.
   registerCleanup(() => rpc.stop())
   await timed('rpc', () => rpc.start())
   // Nothing below may reach a client until a candidate's supervisor has durably committed it.
-  const collectHealth = await commitOrcadCandidateWithHealth(
+  const collectHealth = await commitWhaledCandidateWithHealth(
     () =>
-      collectOrcadHealth(
+      collectWhaledHealth(
         getAppEnvironment().getVersion(),
         profileStateAuthority,
         idleExitStartup.previousIdleStop
@@ -307,13 +314,18 @@ export async function activateBackendRuntime(
     .catch((error) => {
       console.warn('[worktrees] Failed to sweep leftover worktree directories:', error)
     })
-  const { automations } = startOrcadSchedulers(runtime, profileStore, usageClients, registerCleanup)
+  const { automations } = startWhaledSchedulers(
+    runtime,
+    profileStore,
+    usageClients,
+    registerCleanup
+  )
   connector.connect()
   relay.start(rpc)
-  startOrcadDesktopPushService(runtime, rpc)
-  console.error(`[orcad] ${describeOrcadBindExposure(bindHost)}`)
+  startWhaledDesktopPushService(runtime, rpc)
+  console.error(`[whaled] ${describeWhaledBindExposure(bindHost)}`)
 
-  const readiness = await buildOrcadServeReadiness({
+  const readiness = await buildWhaledServeReadiness({
     options: host.options,
     runtimeId: runtime.getRuntimeId(),
     rpc,
@@ -323,15 +335,15 @@ export async function activateBackendRuntime(
   await new ServeReadinessPublisher().publish(readiness, servePublishMode(host.options))
   // Background chat-journal maintenance, CI-line watches and runtime release reclaim start once this host is serving.
   chatJournal.serving(runtime)
-  await startOrcadManagedRuntimeReleases(runtime)
+  await startWhaledManagedRuntimeReleases(runtime)
   report()
   managedAgentHooks.readinessPublished()
 
   await idleExitStartup.start({
     rpc,
     agentStates: () => agentHookServer.getStatusSnapshot(),
-    hasStagedMigration: () => profileStore.hasStagedOrcadMigrationCatalog(),
-    automationsBusy: () => orcadSchedulersKeepHostBusy(runtime, profileStore),
+    hasStagedMigration: () => profileStore.hasStagedWhaledMigrationCatalog(),
+    automationsBusy: () => whaledSchedulersKeepHostBusy(runtime, profileStore),
     emulatorsBusy: async () =>
       (await runtime.getEmulatorBridge()?.hasLiveManagedSessions()) ?? false,
     registerCleanup

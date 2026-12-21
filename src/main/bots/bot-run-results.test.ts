@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { AutomationRun } from '../../shared/automations/history/automation-run'
 import { normalizeLoadedAutomationRuns } from '../persistence/loading-store/profile-loading/normalize-loaded-state-collections'
-import type { PersistedState } from '../../shared/orca-profiles/persisted-state-types'
+import type { PersistedState } from '../../shared/whale-profiles/persisted-state-types'
 import type { OwnerNotice } from '../runtime/push/notifications/runtime-mobile-notification-controller'
 import type { AutomationResultNote } from '../../shared/bots/bot-automation-result-note'
 import { makeTestBot } from './bot.test-fixture'
@@ -80,7 +80,7 @@ function makeResult(overrides?: {
       letBotReact: false,
       ...overrides?.target
     },
-    sessionId: 'orca_session_id:run-session-1',
+    sessionId: 'whale_session_id:run-session-1',
     ended: overrides?.ended ?? { outcome: 'success', message: 'All green.' }
   }
 }
@@ -185,7 +185,7 @@ describe('deliverBotRunResult status table', () => {
       status: 'dispatch_failed',
       alert: true,
       homeNote: 'couldNotFinish',
-      errorMatch: /Orca Cloud isn't connected/
+      errorMatch: /Whale Cloud isn't connected/
     },
     {
       name: 'signedOut on channel',
@@ -295,7 +295,7 @@ describe('deliverBotRunResult status table', () => {
       homeNote: null
     },
     {
-      name: 'owner delivery succeeds even when Orca Cloud is signed out',
+      name: 'owner delivery succeeds even when Whale Cloud is signed out',
       result: makeResult({
         automation: { bot: { botId: BOT.id, runsIn: 'new', resultsTo: 'owner' } },
         target: { runsIn: 'new', resultsTo: 'owner', letBotReact: false }

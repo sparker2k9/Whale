@@ -1,7 +1,7 @@
 import { join } from 'node:path'
 import type { AppEnvironment } from '../../shared/app-lifecycle/app-environment'
 import type { BackendBootstrap } from '../../shared/backend/backend-service-contract'
-import { resolveOrcadPath } from '../orcad/host-runtime/orcad-app-paths'
+import { resolveWhaledPath } from '../whaled/host-runtime/whaled-app-paths'
 
 export function createDesktopBackendEnvironment(config: BackendBootstrap) {
   return createNodeServiceEnvironment({
@@ -12,7 +12,7 @@ export function createDesktopBackendEnvironment(config: BackendBootstrap) {
       if (name === 'logs') {
         return join(config.paths.userData, 'logs')
       }
-      return resolveOrcadPath(name)
+      return resolveWhaledPath(name)
     },
     getAppPath: () => config.appPath,
     getVersion: () => config.build,

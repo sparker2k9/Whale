@@ -1,6 +1,6 @@
 import { setTimeout as sleep } from 'node:timers/promises'
 import { botGroupRoomMembers, type BotGroup } from '../../shared/bots/bot-group'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import type { OrchestrationDb } from '../runtime/orchestration/db/orchestration-db'
 import { pendingBotWorkResume } from '../runtime/construction/bot-work-allowed'
 import { isHostShuttingDown } from '../startup/quit/host-shutdown-state'
@@ -16,7 +16,7 @@ import { pausedBotChatHoldsMail } from './bot-paused-mail'
 const rechecking = new WeakSet<OrchestrationDb>()
 
 export function groupMailHeld(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   sessionId: string,
   mailbox?: string
 ): boolean {
@@ -28,7 +28,7 @@ export function groupMailHeld(
 }
 
 export function holdGroupMailForRecheck(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   sessionId: string,
   mailbox?: string
 ): void {
@@ -40,7 +40,7 @@ export function holdGroupMailForRecheck(
 }
 
 // Coalesce membership failures across mailboxes, including a reoffer that meets another lock.
-async function recheckHolds(runtime: OrcaRuntimeService, db: OrchestrationDb): Promise<void> {
+async function recheckHolds(runtime: WhaleRuntimeService, db: OrchestrationDb): Promise<void> {
   for (let delay = 50; heldGroupMail.get(db)?.size; delay = Math.min(delay * 5, 30_000)) {
     await sleep(delay, undefined, { ref: false })
     try {

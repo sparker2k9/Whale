@@ -9,7 +9,7 @@ import { botHomes } from '../../shared/bots/bot-home-of'
 import { runKeyedSerializedOperation } from '../../shared/concurrency/keyed-serialized-operations'
 import { folderWorkspaceKey } from '../../shared/workspace/identity/workspace-scope'
 import type { LaunchOptionsStageTarget } from '../runtime/agent-session/records/agent-session-record-options'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { workspaceConversationKeys } from '../runtime/agent-session/records/agent-session-conversation-key-index'
 import { botHomeRootOf } from './bot-home-chat-name'
 import { botDefaultTarget } from './bot-provider-switch-sync'
@@ -19,7 +19,7 @@ import { requireStructuredHost } from './bot-structured-host'
 const launchSyncQueues = new Map<string, Promise<void>>()
 
 function excludedNonHomeRoots(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   botId: string,
   nonHomeRoots: readonly string[],
   rootOf: (sessionId: string) => string
@@ -27,7 +27,7 @@ function excludedNonHomeRoots(
   const rows = runtime
     .getOrchestrationDb()
     .db.prepare(
-      'SELECT DISTINCT assignee_orca_session_id FROM dispatch_contexts WHERE assignee_orca_session_id IN (SELECT value FROM json_each(?))'
+      'SELECT DISTINCT assignee_whale_session_id FROM dispatch_contexts WHERE assignee_whale_session_id IN (SELECT value FROM json_each(?))'
     )
     .all(JSON.stringify(nonHomeRoots))
   const excluded = new Set(
@@ -50,7 +50,7 @@ function excludedNonHomeRoots(
 }
 
 export function syncBotLaunchOptions(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   botId: string,
   committed: Pick<Bot, 'agent' | 'launch'>,
   previousSetup?: Pick<Bot, 'agent' | 'launch'>,

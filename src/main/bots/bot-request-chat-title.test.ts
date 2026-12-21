@@ -5,7 +5,7 @@ import {
   resolveAgentMessageSenderName
 } from '../../shared/agent-session/view/messages/agent-message-presentation'
 
-const FROM = 'orca_session_id:8fb529d4-a014-4a87-aa26-5a119c07a2c1'
+const FROM = 'whale_session_id:8fb529d4-a014-4a87-aa26-5a119c07a2c1'
 
 const longSender = {
   fromBotId: null,
@@ -83,7 +83,7 @@ describe('paired senders saved before one field named them', () => {
     expect(botRequestSenderName(local, 'unknown on call')).toBe('unknown on call')
     const paired = { ...local, fromPairedComputer: 'Build Box' }
     expect(botRequestSenderName(paired, 'qa-gate on Build Box')).toBe('qa-gate on Build Box')
-    // An id Orca gave its own agent names no one, so the bot still reads whose agent it is.
+    // An id Whale gave its own agent names no one, so the bot still reads whose agent it is.
     expect(botRequestSenderName(local, FROM)).toBe("your owner's agent")
     expect(botRequestSenderName(local, 'term_9f3c')).toBe("your owner's agent")
     expect(botRequestSenderName(local, 'unknown')).toBe("your owner's agent")
@@ -93,10 +93,10 @@ describe('paired senders saved before one field named them', () => {
     expect(botRequestSenderName({ fromBotName: 'Docs' }, 'qa-gate')).toBe('Docs')
   })
 
-  it('marks a sender that named itself, never an Orca agent, with a command icon', () => {
+  it('marks a sender that named itself, never an Whale agent, with a command icon', () => {
     const marked = (address: string) =>
       agentMessageSenderIsSelfNamed({
-        party: { address, terminalHandle: null, orcaSessionId: null }
+        party: { address, terminalHandle: null, whaleSessionId: null }
       })
     expect(marked('qa-gate')).toBe(true)
     expect(marked('qa-gate on Build Box')).toBe(true)

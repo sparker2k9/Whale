@@ -586,7 +586,7 @@ it('shares an acquisition and announces only a new backend incarnation', async (
   const ipc = new EventEmitter()
   vi.doMock('electron', () => ({ ipcRenderer: ipc }))
   vi.doMock('../../shared/backend/desktop-core-owner-switch', () => ({
-    ORCA_DESKTOP_CORE_OWNER_IS_BACKEND: true
+    WHALE_DESKTOP_CORE_OWNER_IS_BACKEND: true
   }))
   let incarnation = 'one'
   const received: string[][] = []
@@ -688,7 +688,7 @@ it('refuses disconnected input and old delivery reports and probes only outstand
   const ipc = Object.assign(new EventEmitter(), { send: vi.fn() })
   vi.doMock('electron', () => ({ ipcRenderer: ipc }))
   vi.doMock('../../shared/backend/desktop-core-owner-switch', () => ({
-    ORCA_DESKTOP_CORE_OWNER_IS_BACKEND: true
+    WHALE_DESKTOP_CORE_OWNER_IS_BACKEND: true
   }))
   vi.doMock('../../preload/backend/acquire-backend-port', () => ({
     acquireBackendPort: async () => ({ port: pair.rendererSide, incarnation: 'one' })

@@ -1,4 +1,4 @@
-// What a look-around run may do: read. Enforced where tools are called and where Orca's own
+// What a look-around run may do: read. Enforced where tools are called and where Whale's own
 // commands are answered, never by asking the model. Anything not listed is refused.
 import type { ConnectorActionArgs } from '../../shared/connector-action-contract'
 import { CLI_BOOLEAN_FLAGS, CLI_GLOBAL_VALUE_FLAGS } from '../../shared/cli/cli-argument-boundary'
@@ -22,7 +22,7 @@ export const LOOK_AROUND_REFUSAL =
   'Looking around can only read. Suggest this as a next step instead.'
 
 /** How a read-only session is held: a look reads through the allow-list below; a reply-only run
- *  (a tidy-up, whose inputs are all in its prompt) gets no tools, hooks or Orca commands at all. */
+ *  (a tidy-up, whose inputs are all in its prompt) gets no tools, hooks or Whale commands at all. */
 export type ReadOnlySessionMode = 'look-around' | 'reply-only'
 
 /** A reply-only run needs no tools at all, so every agent runs it tool-free: launches that can't
@@ -35,7 +35,7 @@ export const REPLY_ONLY_REFUSAL = 'A tidy-up only replies: everything it needs i
 
 /** Read-only commands, by program then subcommand words; the subcommand must come first. */
 const READ_COMMANDS: Record<string, readonly (readonly string[])[]> = {
-  orca: [
+  whale: [
     ['slack', 'find'],
     ['slack', 'read'],
     ['slack', 'check'],
@@ -70,8 +70,8 @@ const READ_COMMANDS: Record<string, readonly (readonly string[])[]> = {
 
 /** Arguments that make an otherwise-read command write, run something, or send something. */
 const REFUSED_ARGUMENTS: Record<string, (word: string) => boolean> = {
-  // Joining a channel, saving a downloaded file, showing a Connect card, and reaching another Orca.
-  orca: (word) =>
+  // Joining a channel, saving a downloaded file, showing a Connect card, and reaching another Whale.
+  whale: (word) =>
     /^--(join|download|out|offer)/.test(word) ||
     CLI_GLOBAL_VALUE_FLAGS.some((flag) => word === `--${flag}` || word.startsWith(`--${flag}=`)),
   // Bundled short flags (`-iXPOST`, `-if`) count: any single-dash word naming X, f or F.
@@ -143,7 +143,7 @@ function partRefusal(part: string, shell: LookAroundShell): string | null {
   const read = part.replace(TRAILING_REDIRECT[shell], '')
   const inner =
     shell === 'bash' && read.startsWith(BOT_CLI_PREFIX)
-      ? `orca ${read.slice(BOT_CLI_PREFIX.length)}`
+      ? `whale ${read.slice(BOT_CLI_PREFIX.length)}`
       : read
   const parsed = words(inner)
   if (!parsed) {
@@ -177,8 +177,8 @@ function partRefusal(part: string, shell: LookAroundShell): string | null {
     const label = refused.startsWith('--') ? refused.split('=', 1)[0] : refused
     return notARead(`"${label}" makes "${name}" more than a read`)
   }
-  if (name === 'orca bot chats' && cliPositionalWords(args).includes('open')) {
-    return notARead('"orca bot chats open" changes which tabs are open')
+  if (name === 'whale bot chats' && cliPositionalWords(args).includes('open')) {
+    return notARead('"whale bot chats open" changes which tabs are open')
   }
   if (program === 'gh' && !ghStaysOnGitHub(args)) {
     return notARead(`"${name}" may only read github.com, without --web`)
@@ -210,7 +210,7 @@ export function lookAroundCommandRefusal(
       const selector = SELECTOR_FLAG.exec(part)?.[0]
       if (selector) {
         // Named by the flag alone: no refusal may echo the part, or the word a shell check quotes.
-        return notARead(`"${selector}" makes this more than a read of this Orca`)
+        return notARead(`"${selector}" makes this more than a read of this Whale`)
       }
       return parts.length > 1 ? `${refusal} Refused part: ${part || '(empty)'}` : refusal
     }

@@ -7,7 +7,7 @@ import { getLocalPtyProvider } from '../ipc/pty/provider/registry'
 import { dropUnhostedClientBrowserTabs } from '../runtime/browser/client-pages/client-hosted-browser-tab-records'
 import type { RuntimeConstructionDependencies } from '../runtime/construction/runtime-construction-dependencies'
 import type { RuntimeStore } from '../runtime/construction/runtime-store-contract'
-import { OrcaRuntimeService } from '../runtime/orca-runtime'
+import { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { setFreshLocalPtysPersistentCheck } from '../runtime/hosts/runtime-status-degradations'
 import {
   AgentStatusObservedPaneIdentities,
@@ -34,7 +34,7 @@ export type SharedRuntimeConstructionOptions = {
   observedPaneIdentities?: AgentStatusObservedPaneIdentities
   attestAgentHookCompatibilityAuthority?: boolean
   legacyStructuredSessionTabIds?: readonly string[]
-  servedOrcaProfileId?: string
+  servedWhaleProfileId?: string
   skillTransactionRecovery?: Promise<unknown>
   applySessionSearchSettings?: RuntimeConstructionDependencies['applySessionSearchSettings']
   workspaceSleepPlatform?: RuntimeConstructionDependencies['workspaceSleepPlatform']
@@ -45,7 +45,7 @@ export type SharedRuntimeConstructionOptions = {
 }
 
 export type SharedRuntimeConstructionResult = {
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
   observedPaneIdentities: AgentStatusObservedPaneIdentities
 }
 
@@ -84,8 +84,8 @@ export function buildSharedRuntimeConstructionDeps(options: SharedRuntimeConstru
       : {}),
     // Headless hosts cannot promote into desktop windows unless a desktop host port says otherwise.
     getDesktopWindowStatus: desktopHost?.getDesktopWindowStatus ?? (() => 'blocked'),
-    ...(options.servedOrcaProfileId !== undefined
-      ? { servedOrcaProfileId: options.servedOrcaProfileId }
+    ...(options.servedWhaleProfileId !== undefined
+      ? { servedWhaleProfileId: options.servedWhaleProfileId }
       : {}),
     ...(options.attestAgentHookCompatibilityAuthority
       ? {
@@ -114,12 +114,12 @@ export function buildSharedRuntimeConstructionDeps(options: SharedRuntimeConstru
 }
 
 /** Single plain-Node runtime constructor shared by Electron desktop and headless/backend hosts. */
-export function createSharedOrcaRuntime(
+export function createSharedWhaleRuntime(
   options: SharedRuntimeConstructionOptions
 ): SharedRuntimeConstructionResult {
   const { deps, observedPaneIdentities } = buildSharedRuntimeConstructionDeps(options)
-  const runtime = new OrcaRuntimeService(options.store, options.stats, deps)
-  // Fixed at startup: orcad has no desktop host, and Electron serve says so.
+  const runtime = new WhaleRuntimeService(options.store, options.stats, deps)
+  // Fixed at startup: whaled has no desktop host, and Electron serve says so.
   if (!options.desktopHost || options.desktopHost.headlessServer) {
     runtime.markHeadlessServer()
   }
@@ -133,14 +133,14 @@ export function createSharedOrcaRuntime(
 }
 
 export function bindSharedRuntimeAgentHooks(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   agentHookServer: AgentHookServer,
   observedPaneIdentities: AgentStatusObservedPaneIdentities,
   observedStatusCapture?: AgentStatusObservedPaneIdentityCapture
 ): () => void {
   agentHookServer.setCliWriterExecutionMatcher(observedPaneIdentities, runtime)
   agentHookServer.setClaudePermissionHolds(runtime.terminalWorkerApprovals)
-  // Both desktop main and headless orcad record live resume state for their own panes so crashes preserve agent resume.
+  // Both desktop main and headless whaled record live resume state for their own panes so crashes preserve agent resume.
   const recordResume = (enriched: Parameters<typeof toAgentStatusIpcPayload>[0]): void =>
     runtime.recordHookStatusResume(toAgentStatusIpcPayload(enriched))
   const unsubscribeEnriched = agentHookServer.subscribeEnrichedStatus(recordResume)
@@ -162,7 +162,7 @@ export function bindSharedRuntimeAgentHooks(
 
 /** Rehydrates browser state and attaches optional desktop browser and appearance ports. */
 export function attachSharedRuntimeHostPorts(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   options: SharedRuntimeHostAttachmentOptions
 ): void {
   // Rehydrate before clients attach so restarted runtimes can return their owned pages.
@@ -177,9 +177,9 @@ export function attachSharedRuntimeHostPorts(
   }
 }
 
-/** Desktop and headless hosts publish artifacts, skills and bots under their own Orca account. */
+/** Desktop and headless hosts publish artifacts, skills and bots under their own Whale account. */
 export function configureSharedCloudServices(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   options: { userDataPath: string; isPackaged: boolean; getSettings: () => GlobalSettings }
 ): void {
   const { userDataPath, isPackaged, getSettings } = options

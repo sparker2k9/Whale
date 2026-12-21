@@ -1,9 +1,9 @@
 // Automatically closes a finished bot side chat when it is idle, tabless, and owes nothing.
 import type { AgentSessionRecord } from '../../shared/agent-session/lifecycle/agent-session-record'
 import {
-  isOrcaSessionId,
-  type OrcaSessionId
-} from '../../shared/agent-session/identity/orca-session-address'
+  isWhaleSessionId,
+  type WhaleSessionId
+} from '../../shared/agent-session/identity/whale-session-address'
 import type { Bot } from '../../shared/bot-types'
 import { isBotGroupMemberSession } from '../../shared/bots/bot-group'
 import { botHomeOfSession } from '../../shared/bots/bot-home-of'
@@ -19,11 +19,11 @@ import {
   closeStructuredAgentSessionChild,
   isHeldInChatTab
 } from '../runtime/agent-session/lifecycle/structured-agent-session-close'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import {
-  canonicalOrcaSessionId,
-  createChatOrcaSessionIdResolver
-} from '../runtime/orchestration/addressing/session-lineage/canonical-orca-session-id'
+  canonicalWhaleSessionId,
+  createChatWhaleSessionIdResolver
+} from '../runtime/orchestration/addressing/session-lineage/canonical-whale-session-id'
 import {
   readAgentSessionRecordStore,
   resolveLineageRunningSession,
@@ -47,9 +47,9 @@ export const botChatLastActivityAt = (
 export const hostNow = (host: StructuredAgentSessionHost): number => host.deps.now?.() ?? Date.now()
 
 export const sideChatOwesNothingSync = (
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   botId: string,
-  fromIds: readonly OrcaSessionId[],
+  fromIds: readonly WhaleSessionId[],
   matchIds: ReadonlySet<string>
 ): boolean => {
   const db = runtime.getExistingOrchestrationDb
@@ -65,7 +65,7 @@ export const sideChatOwesNothingSync = (
 }
 
 export function isThreadLinkedChat(
-  runtime: Partial<Pick<OrcaRuntimeService, 'getExternalConversationSeam' | 'requireStore'>>,
+  runtime: Partial<Pick<WhaleRuntimeService, 'getExternalConversationSeam' | 'requireStore'>>,
   ids: readonly string[]
 ): boolean {
   const seam = runtime.getExternalConversationSeam?.()
@@ -84,9 +84,9 @@ export function isThreadLinkedChat(
 }
 
 export type CloseableBotChat = {
-  sessionId: OrcaSessionId
+  sessionId: WhaleSessionId
   lastActivityAt: number
-  fromIds: OrcaSessionId[]
+  fromIds: WhaleSessionId[]
   matchIds: ReadonlySet<string>
   backgroundRun: boolean
 }
@@ -95,7 +95,7 @@ export type CloseableBotChat = {
  *  Home Chat, group member, protected background run or
  *  thread-linked chat. */
 export function closeableBotChat(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   host: StructuredAgentSessionHost,
   bot: Bot,
   store: AgentSessionRecordReader,
@@ -108,16 +108,16 @@ export function closeableBotChat(
     return null
   }
   const { record, sessionId } = resolved
-  if (!isOrcaSessionId(sessionId) || host.reads.subscriberCount(sessionId) > 0) {
+  if (!isWhaleSessionId(sessionId) || host.reads.subscriberCount(sessionId) > 0) {
     return null
   }
-  const rootId = canonicalOrcaSessionId(sessionId, store)
+  const rootId = canonicalWhaleSessionId(sessionId, store)
   const fromIds = [...new Set([rootId, sessionId])]
   const matchIds = new Set<string>([...fromIds, chatId])
   const chatIds = [...matchIds]
   const backgroundRun = isBotBackgroundRun(runtime.lookAround, record)
   if (
-    botHomeOfSession(bot, rootId, createChatOrcaSessionIdResolver(store)) !== null ||
+    botHomeOfSession(bot, rootId, createChatWhaleSessionIdResolver(store)) !== null ||
     isBotGroupMemberSession(sessionId) ||
     isBotGroupMemberSession(rootId) ||
     !botOfHomeWorkspace([bot], record.location.workspaceId) ||
@@ -141,7 +141,7 @@ export function newestItemCloseAt(
   return closedAt.length === 0 ? null : Math.max(...closedAt)
 }
 
-/** Any reopen counts, also one Orca makes to deliver a prompt to a closed chat: the chat then stays
+/** Any reopen counts, also one Whale makes to deliver a prompt to a closed chat: the chat then stays
  *  until a later item closes in it. Closing its tab backgrounds a bot chat rather than closing it,
  *  so it then waits in the bot's Activity until the 7-day quiet close. */
 const reopenedSince = (record: Pick<AgentSessionRecord, 'reopenedAt'>, closedAt: number) =>
@@ -152,7 +152,7 @@ const reopenedSince = (record: Pick<AgentSessionRecord, 'reopenedAt'>, closedAt:
 export async function taskChatInUse(
   host: StructuredAgentSessionHost,
   store: AgentSessionRecordReader,
-  sessionId: OrcaSessionId,
+  sessionId: WhaleSessionId,
   closedAt: number
 ): Promise<boolean> {
   const live = resolveLineageRunningSession(store, sessionId)
@@ -175,14 +175,14 @@ export async function taskChatInUse(
 /** Closes a finished bot side chat through the normal idle-gated close path when it owes nothing
  *  and nobody is viewing it. Returns true only when the chat was closed. */
 export async function closeFinishedBotChat(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   botId: string,
   chatId: string,
   why: FinishedBotChatCloseReason,
   teammateTabs?: ReadonlySet<string>
 ): Promise<boolean> {
   const host = getStructuredAgentSessionHost()
-  if (!host || host.deps.store.readOnly || !isOrcaSessionId(chatId)) {
+  if (!host || host.deps.store.readOnly || !isWhaleSessionId(chatId)) {
     return false
   }
   const bot = runtime.bots.list().find((entry) => entry.id === botId)
@@ -206,7 +206,7 @@ export async function closeFinishedBotChat(
 
 /** The items, queued-input and idle-gated close steps for a chat `closeableBotChat` admitted. */
 export async function closeIdleFinishedChat(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   host: StructuredAgentSessionHost,
   bot: Bot,
   store: AgentSessionRecordReader,

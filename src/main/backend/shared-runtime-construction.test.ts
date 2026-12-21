@@ -7,7 +7,7 @@ import {
   bindSharedRuntimeAgentHooks,
   buildSharedRuntimeConstructionDeps,
   configureSharedCloudServices,
-  createSharedOrcaRuntime
+  createSharedWhaleRuntime
 } from './shared-runtime-construction'
 
 function makeStore() {
@@ -31,13 +31,13 @@ describe('shared-runtime-construction', () => {
     expect(deps.attestAgentHookCompatibilityAuthority).toBeUndefined()
     expect(deps.onTerminalSideEffects).toBeUndefined()
 
-    const { runtime } = createSharedOrcaRuntime(options)
+    const { runtime } = createSharedWhaleRuntime(options)
     expect(runtime.getSetupTerminalTitle()).toBe('Setup')
   })
 
   it('names a headless server when its own gate refuses a publish', async () => {
     const settings = { machineName: 'build-box', artifactSharingEnabled: false }
-    const { runtime } = createSharedOrcaRuntime({
+    const { runtime } = createSharedWhaleRuntime({
       store: partialRuntimeStore({ getSettings: () => settings }),
       stats: new StatsCollector(),
       agentHookServer: new AgentHookServer()
@@ -60,7 +60,7 @@ describe('shared-runtime-construction', () => {
       message: 'Publishing is off for build-box.',
       data: {
         nextSteps: [
-          'In Orca Settings > Artifacts, select build-box and turn on "Allow publishing public artifact links".',
+          'In Whale Settings > Artifacts, select build-box and turn on "Allow publishing public artifact links".',
           'Run the command again.'
         ]
       }
@@ -93,7 +93,7 @@ describe('shared-runtime-construction', () => {
       stats: new StatsCollector(),
       agentHookServer: hookServer,
       attestAgentHookCompatibilityAuthority: true,
-      servedOrcaProfileId: 'profile-1',
+      servedWhaleProfileId: 'profile-1',
       desktopHost
     }
 
@@ -102,7 +102,7 @@ describe('shared-runtime-construction', () => {
     expect(deps.onTerminalSideEffects).toBe(sendTerminalSideEffects)
     expect(deps.attestAgentHookCompatibilityAuthority).toBeTypeOf('function')
 
-    const { runtime, observedPaneIdentities } = createSharedOrcaRuntime(options)
+    const { runtime, observedPaneIdentities } = createSharedWhaleRuntime(options)
     expect(runtime.getSetupTerminalTitle()).toBe('Localized Setup')
 
     const matcherSpy = vi.spyOn(hookServer, 'setCliWriterExecutionMatcher')

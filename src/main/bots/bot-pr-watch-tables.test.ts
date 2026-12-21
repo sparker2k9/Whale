@@ -19,7 +19,7 @@ describe('BotPrWatchTables in bot-items.sqlite', () => {
   afterEach(() => dirs.splice(0).forEach((d) => rmSync(d, { recursive: true, force: true })))
 
   function openTempStore(): { path: string; store: BotItemsStore } {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-pr-watch-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-pr-watch-'))
     dirs.push(dir)
     const path = join(dir, 'bot-items.sqlite')
     return { path, store: BotItemsStore.open(path) }

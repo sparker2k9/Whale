@@ -2,14 +2,14 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { Bot } from '../../shared/bot-types'
 import { folderWorkspaceKey } from '../../shared/workspace/identity/workspace-scope'
 import { agentSessionConversationView } from '../../shared/agent-session/lifecycle/leases/agent-session-conversation-view'
-import type { PersistedMobileClientTabSelections } from '../../shared/orca-profiles/persisted-state-types'
+import type { PersistedMobileClientTabSelections } from '../../shared/whale-profiles/persisted-state-types'
 import type { WorkspaceSessionState } from '../../shared/workspace-session/workspace-session-state-types'
 import type { StructuredAgentSessionHost } from '../native-chat/agent-session-wire/host/structured-agent-session-host'
 import { setStructuredAgentSessionHost } from '../native-chat/agent-session-wire/host/structured-agent-session-registry'
 import { agentSessionRecordFixture } from '../native-chat/testing/agent-session-record-test-fixture'
 import { ClientSessionTabSelectionStore } from '../runtime/client/navigation/client-session-tab-selection'
 import { OrchestrationDb } from '../runtime/orchestration/db/orchestration-db'
-import { OrcaRuntimeService } from '../runtime/orca-runtime'
+import { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { BOT_KICKOFF_METHODS } from '../runtime/rpc/methods/bots-kickoff'
 import { botHomeMailSession } from './bot-mail-chat'
 
@@ -88,8 +88,8 @@ function makeFleetHeadlessRig(workspaceCount: number) {
     getRepo: () => undefined,
     getRepos: () => []
   }
-  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: minimal profile store stub for headless OrcaRuntimeService perf contract.
-  const runtime = new OrcaRuntimeService(storeStub as never)
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: minimal profile store stub for headless WhaleRuntimeService perf contract.
+  const runtime = new WhaleRuntimeService(storeStub as never)
   Object.defineProperty(runtime, 'bots', {
     value: {
       assertEnabled: () => {},

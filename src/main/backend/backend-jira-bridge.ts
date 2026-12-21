@@ -46,7 +46,7 @@ export function installBackendJiraBridge(
   }
 }
 
-/** Serves one orca-jira-image read for main's protocol handler, restoring a prior incarnation's grant. */
+/** Serves one whale-jira-image read for main's protocol handler, restoring a prior incarnation's grant. */
 export async function readBackendJiraImage(
   params: unknown,
   signal: AbortSignal

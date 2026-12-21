@@ -14,7 +14,7 @@ import type { HeldPtyInputSegment } from '../../shared/window-ownership/window-o
 import type { AgentHookIpcRegistrar } from '../ipc/agent-hooks/agent-hooks'
 import type { MainHeldPtyInputSegment } from '../ipc/pty/delivery/pty-window-holder-bridge'
 import { executeMoveWorkspaceFromBackendMenu } from '../menu/app-menu-move-workspace'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import type {
   WindowOwnershipPersistencePort,
   WindowOwnershipWindowPort
@@ -24,7 +24,7 @@ import { createBackendWindowReadyWaiters } from './backend-window-ready-waiters'
 import { createBackendWindowTitles, type BackendWindowTitlesStore } from './backend-window-titles'
 
 export type BackendWindowHostDeps = {
-  readonly runtime: OrcaRuntimeService
+  readonly runtime: WhaleRuntimeService
   readonly store?: BackendWindowTitlesStore & {
     markQuitPending?(): void
     resumeAfterQuitAborted?(): void

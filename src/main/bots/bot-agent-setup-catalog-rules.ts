@@ -76,7 +76,7 @@ function unlistedError(
         : 'Reset the model setting to default instead of saving "default".'),
     hit && `Did you mean "${hit.id}" (${hit.label})?`,
     sample.length && `Valid model IDs include: ${sample.join(', ')}${more}.`,
-    cliHints && cmdHint && `Run \`orca agent models --agent ${agent}\` to list all valid IDs.`
+    cliHints && cmdHint && `Run \`whale agent models --agent ${agent}\` to list all valid IDs.`
   ]
     .filter(Boolean)
     .join(' ')

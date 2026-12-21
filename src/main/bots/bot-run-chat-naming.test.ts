@@ -12,7 +12,7 @@ import {
 import { createStructuredAgentSessionLogger } from '../native-chat/agent-session-wire/host/structured-agent-session-logger'
 import { setStructuredAgentSessionHost } from '../native-chat/agent-session-wire/host/structured-agent-session-registry'
 import { createStructuredChatNamingHandler } from '../native-chat/structured-chat-naming'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { OWNER_ACTS_FOR } from '../../shared/bots/bot-acts-for'
 import { runtimeBotAutomationSessions } from './bot-automation-sessions'
 import { startBotSession } from './bot-chat-session'
@@ -72,7 +72,7 @@ async function bots() {
       accountHome: { variable: 'CODEX_HOME', path: '/home/dev/.codex' },
       runtimeKind: 'native'
     })
-  } as unknown as OrcaRuntimeService
+  } as unknown as WhaleRuntimeService
   return { generated, running, runtime }
 }
 

@@ -242,7 +242,7 @@ it('starts no queued run once a headless host begins shutting down (#52673)', as
     await runner.tick()
     await settle()
     expect(startedBots).toEqual(['bot-0', 'bot-1'])
-    // What orcad's shutdown admission and managed stop set, as Electron's will-quit does.
+    // What whaled's shutdown admission and managed stop set, as Electron's will-quit does.
     markHostShuttingDown()
     for (const [sessionId, end] of ends) {
       ends.delete(sessionId)

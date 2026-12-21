@@ -7,8 +7,8 @@ import {
   agentSessionLeaseFixture,
   agentSessionRecordFixture
 } from '../../shared/agent-session/lifecycle/records/agent-session-record.test-fixture'
-import { testOrcaSessionId } from '../../shared/agent-session/identity/orca-session-address-test-fixture'
-import { formatOrcaSessionAddress } from '../../shared/agent-session/identity/orca-session-address'
+import { testWhaleSessionId } from '../../shared/agent-session/identity/whale-session-address-test-fixture'
+import { formatWhaleSessionAddress } from '../../shared/agent-session/identity/whale-session-address'
 import { chatPaneKey } from '../../shared/agent-session/view/structured-agent-session-projection'
 import { folderWorkspaceKey } from '../../shared/workspace/identity/workspace-scope'
 import { OrchestrationDb } from '../runtime/orchestration/db/orchestration-db'
@@ -24,8 +24,8 @@ it.each([10, 100])(
   'finds a progress note owner without visiting any of %i bot placements',
   async (count) => {
     const db = new OrchestrationDb(':memory:')
-    const ownerSession = testOrcaSessionId('11111111-1111-4111-8111-111111111111')
-    const workerSession = testOrcaSessionId('22222222-2222-4222-8222-222222222222')
+    const ownerSession = testWhaleSessionId('11111111-1111-4111-8111-111111111111')
+    const workerSession = testWhaleSessionId('22222222-2222-4222-8222-222222222222')
     const bots = Array.from({ length: count }, (_, i) => makeTestBot({ id: `bot-${i}` }))
     const owner = bots.at(-1)!
     const listBots = vi.fn(() => bots)
@@ -66,8 +66,8 @@ it.each([10, 100])(
       db.workerStatusListener = (id, change) => index.dispatchLinkChanged(id, change)
       const dispatch = db.createDispatchContext({
         taskId: db.createTask({ runId: 'run_legacy_local', spec: 'Work' }).id,
-        creator: { kind: 'session', orcaSessionId: ownerSession },
-        assigneeHandle: formatOrcaSessionAddress(workerSession),
+        creator: { kind: 'session', whaleSessionId: ownerSession },
+        assigneeHandle: formatWhaleSessionAddress(workerSession),
         maxDepth: 10
       })
       // The production writer adds it to an already-built placement after the transaction.
@@ -97,7 +97,7 @@ it.each([10, 100, 1_000])(
   'settles with constant invalidation after %i historical failures',
   async (count) => {
     const db = new OrchestrationDb(':memory:')
-    const session = testOrcaSessionId('11111111-1111-4111-8111-111111111111')
+    const session = testWhaleSessionId('11111111-1111-4111-8111-111111111111')
     const bots = Array.from({ length: 10 }, (_, i) => makeTestBot({ id: `bot-${i}` }))
     const links = [
       {
@@ -128,7 +128,7 @@ it.each([10, 100, 1_000])(
       const task = db.createTask({ runId: run.id, spec: 'diff' })
       db.db.exec(`
         WITH RECURSIVE h(i) AS (VALUES(1) UNION ALL SELECT i+1 FROM h WHERE i < ${count})
-        INSERT INTO dispatch_contexts(id, task_id, run_id, creator_orca_session_id, status, last_failure)
+        INSERT INTO dispatch_contexts(id, task_id, run_id, creator_whale_session_id, status, last_failure)
         SELECT 'prior_' || i, '${task.id}', '${run.id}', '${session}', 'failed', 'Prev' FROM h;
         INSERT INTO remote_dispatches(dispatch_id, conversation_id, run_id, environment_id, task_id, status, task_settled_here)
         SELECT 'remote_' || id, 'peer_run', run_id, 'peer', task_id, 'dispatched', 2 FROM dispatch_contexts WHERE task_id = '${task.id}';
@@ -136,7 +136,7 @@ it.each([10, 100, 1_000])(
       const dispatch = db.createDispatchContext({
         taskId: task.id,
         assigneeHandle: 'term_worker',
-        creator: { kind: 'session', orcaSessionId: session },
+        creator: { kind: 'session', whaleSessionId: session },
         maxDepth: 10
       })
       const cache = new BotChatTreeWorkerCache()
@@ -219,14 +219,14 @@ it.each([10, 100, 1_000])(
 // newly created home sessions join incrementally with 0 full walks, falling back on /clear or worker collisions.
 it('adds new home sessions incrementally without re-walking historical Dispatches', async () => {
   const db = new OrchestrationDb(':memory:')
-  const existingSession = testOrcaSessionId('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa')
-  const newSession = testOrcaSessionId('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb')
-  const workerSession = testOrcaSessionId('cccccccc-cccc-4ccc-8ccc-cccccccccccc')
-  const clearedSession = testOrcaSessionId('dddddddd-dddd-4ddd-8ddd-dddddddddddd')
-  const collidingSession = testOrcaSessionId('eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee')
+  const existingSession = testWhaleSessionId('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa')
+  const newSession = testWhaleSessionId('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb')
+  const workerSession = testWhaleSessionId('cccccccc-cccc-4ccc-8ccc-cccccccccccc')
+  const clearedSession = testWhaleSessionId('dddddddd-dddd-4ddd-8ddd-dddddddddddd')
+  const collidingSession = testWhaleSessionId('eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee')
   const bot = makeTestBot({ id: 'bot-inc' })
   const home = folderWorkspaceKey(bot.folderWorkspaceId)
-  const makeRecord = (sessionId: ReturnType<typeof testOrcaSessionId>) => {
+  const makeRecord = (sessionId: ReturnType<typeof testWhaleSessionId>) => {
     const base = agentSessionRecordFixture(agentSessionLeaseFixture({ sessionId }))
     return agentSessionConversationView({
       ...base,
@@ -271,8 +271,8 @@ it('adds new home sessions incrementally without re-walking historical Dispatche
 
     const dispatch = db.createDispatchContext({
       taskId: db.createTask({ runId: 'run_legacy_local', spec: 'New chat work' }).id,
-      creator: { kind: 'session', orcaSessionId: newSession },
-      assigneeHandle: formatOrcaSessionAddress(workerSession),
+      creator: { kind: 'session', whaleSessionId: newSession },
+      assigneeHandle: formatWhaleSessionAddress(workerSession),
       maxDepth: 10
     })
     await Promise.resolve()
@@ -299,8 +299,8 @@ it('adds new home sessions incrementally without re-walking historical Dispatche
     walkSpy.mockClear()
     db.createDispatchContext({
       taskId: db.createTask({ runId: 'run_legacy_local', spec: 'Colliding worker' }).id,
-      creator: { kind: 'session', orcaSessionId: collidingSession },
-      assigneeHandle: formatOrcaSessionAddress(workerSession),
+      creator: { kind: 'session', whaleSessionId: collidingSession },
+      assigneeHandle: formatWhaleSessionAddress(workerSession),
       maxDepth: 10
     })
     records.set(collidingSession, makeRecord(collidingSession))
@@ -322,8 +322,8 @@ it('rebuilds only the bot whose home record became a look-around run', () => {
   const db = new OrchestrationDb(':memory:')
   const bots = ['bot-a', 'bot-b'].map((id) => makeTestBot({ id, folderWorkspaceId: `home-${id}` }))
   const sessions = [
-    testOrcaSessionId('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaab'),
-    testOrcaSessionId('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbc')
+    testWhaleSessionId('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaab'),
+    testWhaleSessionId('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbc')
   ]
   const records = new Map<string, AgentSessionConversationView>(
     bots.map((bot, i) => {

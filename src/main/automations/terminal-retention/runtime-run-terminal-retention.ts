@@ -1,12 +1,12 @@
 import type { AutomationRun } from '../../../shared/automations/history/automation-run'
 import type { Store } from '../../persistence/loading-store/store'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import type { AutomationService } from '../automation-service'
 import { createRunTerminalRetention, type RunTerminalRetention } from './run-terminal-retention'
 import { runPaneKeepsRunPty, runTabWasFocused } from './run-terminal-workspace-session'
 
 export type RunOwnHandleRuntime = Pick<
-  OrcaRuntimeService,
+  WhaleRuntimeService,
   'getTerminalHandleForPaneKey' | 'getTerminalPtyIdForHandle' | 'getPtyLivenessVerdict'
 >
 
@@ -26,7 +26,7 @@ export function runOwnHandle(runtime: RunOwnHandleRuntime, run: AutomationRun): 
 export function createRuntimeRunTerminalRetention(
   service: AutomationService,
   store: Store,
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
 ): RunTerminalRetention {
   return createRunTerminalRetention({
     listRuns: (automationId) => store.listAutomationRuns(automationId),

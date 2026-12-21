@@ -2,7 +2,7 @@ import { expect, it, vi } from 'vitest'
 import { BotItemNumbers } from './bot-item-numbers'
 
 const state = vi.hoisted(() => ({ directory: '/profile-a' }))
-vi.mock('../orca-profiles/profile-storage-paths', () => ({
+vi.mock('../whale-profiles/profile-storage-paths', () => ({
   getProfileUserDataPath: () => state.directory
 }))
 

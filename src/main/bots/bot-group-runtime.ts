@@ -11,7 +11,7 @@ import type {
   StructuredMailboxPointerHost,
   StructuredMailOwner
 } from '../runtime/orchestration/mailbox/structured-pointer/structured-mailbox-pointer-host-contract'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { botGroupRoomMembers, isBotGroupMemberSession } from '../../shared/bots/bot-group'
 import { folderWorkspaceKey } from '../../shared/workspace/identity/workspace-scope'
 import { botGroupRuntimes } from './bot-group-runtime-registry'
@@ -60,7 +60,7 @@ export { startBotGroupsSoon } from './bot-group-recovery'
 
 /** `homeChat`, also finding the group rooms a bot is a member of, where its automations may run. */
 export function withGroupRoomChats(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   homeChat: BotChatLookup
 ): BotChatLookup {
   return async (bot, id) =>
@@ -69,7 +69,7 @@ export function withGroupRoomChats(
 
 /** Cached snapshot of local bot groups for ownership checks without opening SQLite or querying when Bots is off. */
 export function listLocalBotGroupsForOwnership(
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
 ): readonly Pick<BotGroup, 'id' | 'folderWorkspaceId' | 'name'>[] {
   if (!runtime.bots.enabled()) {
     return []
@@ -85,7 +85,7 @@ export function listLocalBotGroupsForOwnership(
   }
 }
 
-export function runtimeBotGroups(runtime: OrcaRuntimeService): BotGroupRuntime {
+export function runtimeBotGroups(runtime: WhaleRuntimeService): BotGroupRuntime {
   let groups = botGroupRuntimes.get(runtime)
   if (!groups?.ownsDatabase()) {
     groups = new BotGroupRuntime(runtime)
@@ -96,7 +96,7 @@ export function runtimeBotGroups(runtime: OrcaRuntimeService): BotGroupRuntime {
 }
 
 /** The room a group member session talks in; null for any other session. */
-export function botGroupRoomOfSession(runtime: OrcaRuntimeService, sessionId: string) {
+export function botGroupRoomOfSession(runtime: WhaleRuntimeService, sessionId: string) {
   return isBotGroupMemberSession(sessionId)
     ? runtimeBotGroups(runtime).store.memberOf(sessionId)
     : null
@@ -104,7 +104,7 @@ export function botGroupRoomOfSession(runtime: OrcaRuntimeService, sessionId: st
 
 /** Bot rules for a chat's mail: group rules for group members, and a paused bot's chats hold
  *  theirs; other sessions pass through. */
-export function botMailOwner(runtime: OrcaRuntimeService): StructuredMailOwner {
+export function botMailOwner(runtime: WhaleRuntimeService): StructuredMailOwner {
   return {
     mailHeld: (id, mailbox) => groupMailHeld(runtime, id, mailbox),
     beforeSend: (input) =>
@@ -127,7 +127,7 @@ export function botMailOwner(runtime: OrcaRuntimeService): StructuredMailOwner {
 }
 
 export function assertBotGroupQueuedMessageAllowed(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   sessionId: string,
   messageId: string
 ): void {
@@ -165,7 +165,7 @@ export class BotGroupRuntime {
   >()
 
   constructor(
-    readonly runtime: OrcaRuntimeService,
+    readonly runtime: WhaleRuntimeService,
     readonly db = runtime.getOrchestrationDb()
   ) {
     this.store = new BotGroupStore(db)

@@ -17,7 +17,7 @@ const CHAT = '11111111-1111-4111-8111-111111111111'
 let directory = ''
 
 beforeEach(() => {
-  directory = mkdtempSync(join(tmpdir(), 'orca-bot-first-run-'))
+  directory = mkdtempSync(join(tmpdir(), 'whale-bot-first-run-'))
   writeFileSync(join(directory, 'SOUL.md'), '# Bot\n')
   writeFileSync(join(directory, 'MEMORY.md'), '# Memory\n')
 })

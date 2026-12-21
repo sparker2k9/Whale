@@ -80,7 +80,7 @@ describe('mid-chat own-skill copy sync on Windows Antigravity', () => {
     watchControl.failAttach = false
     watchControl.lastWatcher = null
     previousEnv = getAppEnvironment()
-    root = await mkdtemp(join(tmpdir(), 'orca-bot-own-skills-turn-sync-'))
+    root = await mkdtemp(join(tmpdir(), 'whale-bot-own-skills-turn-sync-'))
     const userData = join(root, 'userData')
     await mkdir(userData, { recursive: true })
     setAppEnvironment({ ...previousEnv, getPath: () => userData, getAppPath: () => userData })
@@ -270,7 +270,7 @@ describe('mid-chat own-skill copy sync on Windows Antigravity', () => {
       await ctx.handOverTurn('m1', 'hi')
       ctx.reply('t1')
       expect((await ctx.statPath('.agents/skills'))?.isSymbolicLink()).toBe(true)
-      expect(await ctx.statPath('.orca/bot-skill-copies.json')).toBeNull()
+      expect(await ctx.statPath('.whale/bot-skill-copies.json')).toBeNull()
     }
   })
 
@@ -306,7 +306,7 @@ describe('mid-chat own-skill copy sync on Windows Antigravity', () => {
     await waitForCommittedCopy('# after-watch-error')
 
     // A transient manifest failure keeps the bot dirty and retries on the next reply once repaired.
-    const manifestPath = join(s.home, '.orca', 'bot-skill-copies.json')
+    const manifestPath = join(s.home, '.whale', 'bot-skill-copies.json')
     const savedManifest = await readFile(manifestPath, 'utf8')
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
     try {
@@ -434,10 +434,10 @@ describe('mid-chat own-skill copy sync on Windows Antigravity', () => {
         'gone-with-backup',
         {
           digest: 'a'.repeat(64),
-          pendingBackup: '.gone-with-backup.orca-old-1-uuid',
+          pendingBackup: '.gone-with-backup.whale-old-1-uuid',
           cleanupBackups: [
             {
-              name: '.gone-with-backup.orca-old-0-uuid',
+              name: '.gone-with-backup.whale-old-0-uuid',
               status: 'unverified' as const,
               digest: 'b'.repeat(64)
             }

@@ -22,7 +22,7 @@ const ORIGIN: BotItemSlackOrigin = {
 
 const dirs: string[] = []
 const openStore = () => {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-drain-sql-'))
+  const dir = mkdtempSync(join(tmpdir(), 'whale-drain-sql-'))
   dirs.push(dir)
   return BotItemsStore.open(join(dir, 'bots.db'), { slackIntentsEnabled: true })
 }

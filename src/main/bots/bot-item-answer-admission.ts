@@ -2,7 +2,7 @@
 import type { Bot } from '../../shared/bot-types'
 import type { ConnectorItemAnswerDelivery } from '../../shared/connector-item-ask-contract'
 import type { ConnectorDeliveryResult } from '../../shared/connectors/connector-cloud-contract'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { BotItemError } from './bot-item-error'
 import {
   botItemLinkMatchesOrigin,
@@ -147,7 +147,7 @@ export async function handleBotItemAnswerDelivery(
   return { outcome: 'accepted' }
 }
 
-export function runtimeBotItemAnswerDeps(runtime: OrcaRuntimeService): BotItemAnswerDeps {
+export function runtimeBotItemAnswerDeps(runtime: WhaleRuntimeService): BotItemAnswerDeps {
   const origin = runtimeBotItemQuestionOrigin(runtime)
   const store = runtime.botItems.store()
   return {

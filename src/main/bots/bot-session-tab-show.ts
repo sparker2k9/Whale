@@ -1,7 +1,7 @@
 // A tab for one of a bot's chats in its home, shown without taking focus.
 import type { Bot } from '../../shared/bot-types'
 import { folderWorkspaceKey } from '../../shared/workspace/identity/workspace-scope'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { readAgentSessionRecordStore } from '../runtime/orchestration/addressing/session-lineage/structured-session-lineage'
 import { botSessionAgent } from './bot-preamble'
 
@@ -9,7 +9,7 @@ import { botSessionAgent } from './bot-preamble'
  *  visible, so it lists under the bot and comes back after a restart. A chat that is no one's tab (a
  *  removed teammate's) is not shown. */
 export async function showBotSessionTab(
-  runtime: Pick<OrcaRuntimeService, 'publishStructuredAgentSessionTab' | 'chatTabPersonOf'>,
+  runtime: Pick<WhaleRuntimeService, 'publishStructuredAgentSessionTab' | 'chatTabPersonOf'>,
   bot: Pick<Bot, 'folderWorkspaceId' | 'agent'>,
   sessionId: string,
   { activate = false }: { activate?: boolean } = {}
@@ -45,7 +45,7 @@ export type BotSessionTabHost = {
 export function syncBotSessionTabSnapshot(
   runtime: Partial<
     Pick<
-      OrcaRuntimeService,
+      WhaleRuntimeService,
       | 'canSaveMainLayout'
       | 'hasPublishedStructuredAgentSessionTab'
       | 'projectStructuredAgentSessionTab'

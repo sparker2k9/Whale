@@ -56,7 +56,7 @@ describe('bot deletion & group cleanup invariants', () => {
   it('clears bot-items holds, owed attachments, open items, and PR watches atomically', () => {
     const store = BotItemsStore.open(':memory:')
     disposables.push(store)
-    const upRoot = `/tmp/orca-uploads/${AGENT_SESSION_ATTACHMENTS_DIR_NAME}`
+    const upRoot = `/tmp/whale-uploads/${AGENT_SESSION_ATTACHMENTS_DIR_NAME}`
     const seed = (botId: string, pr: string, upId: string, s: string) => {
       const actor: BotItemBotActor = { kind: 'bot', botId, chatId: `c-${botId}` }
       const links = [
@@ -121,7 +121,7 @@ describe('bot deletion & group cleanup invariants', () => {
   })
 
   it('removes group-<slug> folders on delete/rollback while preserving escapes, bot homes, and shared paths', async () => {
-    const root = mkTemp('orca-bot-groups-')
+    const root = mkTemp('whale-bot-groups-')
     const botsRoot = join(root, 'bots')
     const dirs = [
       join(root, 'outside'),
@@ -295,7 +295,7 @@ describe('bot deletion & group cleanup invariants', () => {
   })
 
   it('forgets salvage entries and prunes orchestration acts-for (via index) + settled read requests', async () => {
-    const file = salvageStoreFile(mkTemp('orca-salvage-'))
+    const file = salvageStoreFile(mkTemp('whale-salvage-'))
     const io = salvageFileIo(() => file)
     const salvage = new BotSalvageStore(io)
     await salvage.recordMoved('b-dead', '2026-12', ['- old'], 100)

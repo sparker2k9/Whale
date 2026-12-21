@@ -1,12 +1,12 @@
 // Each bot's salvage record on its host: every line the status move took out of MEMORY.md, by its
-// hash, with where it stands. Kept beside the profile, not in the bot's home, so only a line Orca
+// hash, with where it stands. Kept beside the profile, not in the bot's home, so only a line Whale
 // itself moved is ever offered back: a line written into a journal file by hand never is.
 import { randomUUID } from 'node:crypto'
 import { readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { z } from 'zod'
 import { lazyZodSchema } from '../../shared/schema/lazy-zod-schema'
-import { getProfileUserDataPath } from '../orca-profiles/profile-storage-paths'
+import { getProfileUserDataPath } from '../whale-profiles/profile-storage-paths'
 import { SALVAGE, salvageLineDate, salvageLineHash } from './bot-memory-salvage'
 
 export function salvageStoreFile(userDataPath: string): string {

@@ -3,7 +3,7 @@
 
 import { expect, it } from 'vitest'
 import type { AutomationRun } from '../../../shared/automations/history/automation-run'
-import type { PersistedState } from '../../../shared/orca-profiles/persisted-state-types'
+import type { PersistedState } from '../../../shared/whale-profiles/persisted-state-types'
 import {
   updateAutomationRun,
   type AutomationRunOperations
@@ -20,7 +20,7 @@ function retainedRun(index: number): AutomationRun {
     workspaceId: 'ws-1',
     terminalSessionId: null,
     startedAt: index,
-    error: 'Cancelled before Orca saw it finish.'
+    error: 'Cancelled before Whale saw it finish.'
   } as AutomationRun
 }
 

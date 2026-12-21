@@ -54,7 +54,7 @@ export function addBotChatTreeSessions(
     if (
       !entry.build.placement.addCreators(
         ctx.db,
-        { orcaSessionIds: [sessionId], paneKeys: [paneKey] },
+        { whaleSessionIds: [sessionId], paneKeys: [paneKey] },
         onPlaced
       )
     ) {

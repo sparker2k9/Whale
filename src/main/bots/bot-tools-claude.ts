@@ -18,7 +18,7 @@ import {
   isWindowsAbsolutePathLike,
   normalizeRuntimePathForComparison
 } from '../../shared/file-access/cross-platform-path'
-import { rawOrcaBridgeEntry } from '../../shared/mcp/agent-mcp-bridge-entry'
+import { rawWhaleBridgeEntry } from '../../shared/mcp/agent-mcp-bridge-entry'
 import { toClaudeTrustKey } from '../claude/configuration/claude-folder-trust-file'
 import { resolveClaudeGlobalConfigFileAsync } from '../claude/configuration/claude-folder-trust-file-async'
 import { withoutByteOrderMark } from '../../shared/text/byte-order-mark'
@@ -91,7 +91,7 @@ export async function readClaudeOwnerTools(
       disabledNames.add(name)
     }
   }
-  const effective = new Map<string, { disabled: boolean; orcaOwned: boolean }>()
+  const effective = new Map<string, { disabled: boolean; whaleOwned: boolean }>()
   const serverBlocks = [
     record(config.mcpServers),
     ...projectBlocks.map((project) => record(project.mcpServers))
@@ -100,12 +100,12 @@ export async function readClaudeOwnerTools(
     for (const [name, raw] of Object.entries(block)) {
       effective.set(name, {
         disabled: disabledNames.has(name),
-        orcaOwned: rawOrcaBridgeEntry(raw, 'mcp-json') !== null
+        whaleOwned: rawWhaleBridgeEntry(raw, 'mcp-json') !== null
       })
     }
   }
   const servers = [...effective].flatMap(([name, state]) =>
-    state.disabled || state.orcaOwned ? [] : [{ name }]
+    state.disabled || state.whaleOwned ? [] : [{ name }]
   )
   const taken = new Set<string>([...effective.keys(), ...disabledNames])
   const plugins = Object.entries(record(settings.enabledPlugins)).flatMap(([key, on]) =>
@@ -124,7 +124,7 @@ export async function readClaudeInheritedTools(
 
 /**
  * The names of the servers Claude already loads in `cwd` for the account in `configDir`: its user
- * servers, its local ones for that folder and the folder's `.mcp.json`. A server from Orca of the
+ * servers, its local ones for that folder and the folder's `.mcp.json`. A server from Whale of the
  * same name would shadow or be shadowed by one of them.
  */
 export async function claudeOwnServerNames(

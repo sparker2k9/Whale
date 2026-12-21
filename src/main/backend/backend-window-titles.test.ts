@@ -13,11 +13,11 @@ import {
   makeRepo,
   testState
 } from '../persistence/persistence-test-harness'
-import { OrcaRuntimeService } from '../runtime/orca-runtime'
+import { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { createBackendWindowTitles } from './backend-window-titles'
 
 function stubPorts(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   opts: {
     readonly existingFolders?: ReadonlySet<ReturnType<typeof workspaceIdentityOf>>
     readonly hasBot?: () => boolean
@@ -75,7 +75,7 @@ describe('createBackendWindowTitles', () => {
     store.addRepo(
       makeRepo({ id: 'repo-1', path: testState.dir, kind: 'folder', displayName: 'Repo 1' })
     )
-    const runtime = new OrcaRuntimeService(store)
+    const runtime = new WhaleRuntimeService(store)
     const sent: Extract<BackendWindowHostAction, { type: 'titles' }>[] = []
 
     const publisher = createBackendWindowTitles({
@@ -165,7 +165,7 @@ describe('createBackendWindowTitles', () => {
       updatedAt: 1
     }
     store.saveBot(bot)
-    const runtime = new OrcaRuntimeService(store)
+    const runtime = new WhaleRuntimeService(store)
     const homeKey = folderWorkspaceKey(bot.folderWorkspaceId)
     const homeWs = workspaceIdentityOf(LOCAL_EXECUTION_HOST_ID, homeKey)
     const sent: Extract<BackendWindowHostAction, { type: 'titles' }>[] = []
@@ -179,7 +179,7 @@ describe('createBackendWindowTitles', () => {
       counts: { [bot.id]: 2 },
       at: 1_000
     })
-    const clientListeners: Parameters<OrcaRuntimeService['onClientEvent']>[0][] = []
+    const clientListeners: Parameters<WhaleRuntimeService['onClientEvent']>[0][] = []
     const origOnClientEvent = runtime.onClientEvent.bind(runtime)
     vi.spyOn(runtime, 'onClientEvent').mockImplementation((listener, opts) => {
       clientListeners.push(listener)

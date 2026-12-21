@@ -9,7 +9,7 @@ import {
   testState
 } from '../persistence/persistence-test-harness'
 import * as sources from '../runtime/window-ownership/window-ownership-quiesce-sources'
-import { OrcaRuntimeService } from '../runtime/orca-runtime'
+import { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { createBackendCoreIpcHost } from './backend-core-ipc-host'
 import { registerBackendCatalogIpcHandlers } from './backend-catalog-ipc-registration'
 import { installBackendWindowHost } from './backend-window-host'
@@ -32,7 +32,7 @@ async function catalog(folder = true) {
       ...(folder ? { kind: 'folder' as const } : {})
     })
   )
-  const runtime = new OrcaRuntimeService(store)
+  const runtime = new WhaleRuntimeService(store)
   runtime.noteWindowLayoutSubscriptionOpened('main')
   const events: unknown[] = []
   const host = createBackendCoreIpcHost({

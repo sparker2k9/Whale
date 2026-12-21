@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import type { Bot } from '../../shared/bot-types'
-import { formatOrcaSessionAddress } from '../../shared/agent-session/identity/orca-session-address'
-import { testOrcaSessionId } from '../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { formatWhaleSessionAddress } from '../../shared/agent-session/identity/whale-session-address'
+import { testWhaleSessionId } from '../../shared/agent-session/identity/whale-session-address-test-fixture'
 import * as ps from '../../shared/agent-session/lifecycle/provider-switch/agent-session-provider-switch'
 import { structuredAgentSessionStatusBlock } from '../../shared/agent-session/view/structured-agent-session-status-block'
 import { nativeChatNoticeLook } from '../../shared/native-chat/transcript/notices/native-chat-notice'
@@ -73,7 +73,7 @@ describe('bot launch settings apply on the next turn', () => {
   it('propagates updates to warm and batched at-rest home chats, skips non-eligible chats, and preserves in-flight clears', async () => {
     const m = 'claude-sonnet-4-6'
     const sonnet = { model: m, effort: 'medium' }
-    const workerId = testOrcaSessionId('bot-home-worker')
+    const workerId = testWhaleSessionId('bot-home-worker')
     let saved = makeTestBot({
       id: 'bot-1',
       agent: 'claude',
@@ -170,8 +170,8 @@ describe('bot launch settings apply on the next turn', () => {
       }
       db.createDispatchContext({
         taskId: db.createTask({ runId: 'run_legacy_local', spec: 'worker' }).id,
-        assigneeHandle: formatOrcaSessionAddress(workerId),
-        creator: { kind: 'session', orcaSessionId: testOrcaSessionId('bot-home-creator') },
+        assigneeHandle: formatWhaleSessionAddress(workerId),
+        creator: { kind: 'session', whaleSessionId: testWhaleSessionId('bot-home-creator') },
         maxDepth: Number.MAX_SAFE_INTEGER
       })
       const listSpy = vi.spyOn(cur.store, 'listRecords')
@@ -445,7 +445,11 @@ describe('bot launch settings apply on the next turn', () => {
       await cur.settleAccepted(cur.dispatch.mock.calls[n]![0].clientMessageId, id)
     }
     const mail = (text: string, n: number) => {
-      const party = { address: `orca_session_id:w-${n}`, terminalHandle: null, orcaSessionId: null }
+      const party = {
+        address: `whale_session_id:w-${n}`,
+        terminalHandle: null,
+        whaleSessionId: null
+      }
       const o = { message: 'mail-notice' as const, mailbox: sid, dispatchId: null, messages: [] }
       const senders = [{ name: `w-${n}`, party }]
       const from = { kind: 'agent' as const, senders, orchestration: o }

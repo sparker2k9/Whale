@@ -1,5 +1,5 @@
 // Whether a bot's run may use the Google accounts on its host: off for every bot until its owner turns
-// it on. Then it acts as the owner like gh and orca linear: chats follow the bot's Who can ask, and
+// it on. Then it acts as the owner like gh and whale linear: chats follow the bot's Who can ask, and
 // automation runs use it for their own job (an email-triggered one included). An event's run acts for
 // the automation's creator; what the event says is content, marked so on any request it sends on.
 import type { Bot } from '../../shared/bot-types'
@@ -15,7 +15,7 @@ export function botGoogleRefusal(bot: Pick<Bot, 'name' | 'google'> | null): stri
   if (!bot || bot.google === true) {
     return null
   }
-  return `Google is off for ${bot.name}. Run \`orca bot connectors --offer google\` to ask your owner.`
+  return `Google is off for ${bot.name}. Run \`whale bot connectors --offer google\` to ask your owner.`
 }
 
 /** Null when the calling run may use Google; else why not. The run is named by its bot token. */
@@ -32,7 +32,7 @@ export function readGoogleRefusal(
 
 /** Owner-only changes to this host's Google setup are refused from a bot's chat and agents' CLI. */
 export const GOOGLE_OWNER_ONLY =
-  'Only your owner can change Google on this computer; ask them in Orca.'
+  'Only your owner can change Google on this computer; ask them in Whale.'
 
 /** This host's Google, read for one bot: only the accounts it may use. A host without Google has no app. */
 export async function hostGoogleBotState(

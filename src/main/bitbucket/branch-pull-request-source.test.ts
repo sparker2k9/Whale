@@ -52,7 +52,7 @@ function servePulls(...pulls: ReturnType<typeof review>[]): void {
 const lookup = () => getBitbucketPullRequestForBranchOrThrow('/repo', 'fix')
 
 beforeEach(() => {
-  vi.stubEnv('ORCA_BITBUCKET_ACCESS_TOKEN', 'test-token')
+  vi.stubEnv('WHALE_BITBUCKET_ACCESS_TOKEN', 'test-token')
   getReviewBranchSource.mockResolvedValue({ urls: ['git@bitbucket.org:team/repo.git'] })
 })
 

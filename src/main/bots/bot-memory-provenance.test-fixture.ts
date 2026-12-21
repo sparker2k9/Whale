@@ -14,7 +14,7 @@ import { createBotMemoryRecord } from './bot-memory-record'
 import { createBotTurnContext } from './bot-turn-context'
 import type { BotChatJournal } from './bot-turn-rows'
 
-export const FOLDER = '/home/me/.orca/bots/scout'
+export const FOLDER = '/home/me/.whale/bots/scout'
 export const MEMORY = join(FOLDER, 'MEMORY.md')
 export const SOUL = join(FOLDER, 'SOUL.md')
 
@@ -275,7 +275,7 @@ export function bot(memory: string, turnEndWaitMs?: number, options?: { chats?: 
     writeSoul: (text: string) => files.set(SOUL, text),
     raceNextRead: (line: string) => (racing = line),
     remove: () => files.delete(MEMORY),
-    /** Forget, as Settings runs it, or as a chat's own `orca bot memory forget` does. */
+    /** Forget, as Settings runs it, or as a chat's own `whale bot memory forget` does. */
     forget: (fact: string, sessionId?: string) =>
       record.forget(
         'bot-1',

@@ -6,13 +6,13 @@ const ALLOW = 'allow'
 /** [command, ALLOW or text the refusal names]: Bash first, then PowerShell. */
 const BASH: readonly (readonly [string, string])[] = [
   ['gh pr view 12 --repo o/r', ALLOW],
-  ['orca bot list', ALLOW],
-  ['orca bot item show 3', ALLOW],
-  ['orca bot chats --bot ranger', ALLOW],
-  ['orca bot chats open chat:1 --bot ranger --focus', 'changes which tabs are open'],
-  ['orca bot chats --bot ranger open chat:1 --focus', 'changes which tabs are open'],
-  ['orca bot chats --json open chat:1', 'changes which tabs are open'],
-  ['orca bot chats --bot open', ALLOW],
+  ['whale bot list', ALLOW],
+  ['whale bot item show 3', ALLOW],
+  ['whale bot chats --bot ranger', ALLOW],
+  ['whale bot chats open chat:1 --bot ranger --focus', 'changes which tabs are open'],
+  ['whale bot chats --bot ranger open chat:1 --focus', 'changes which tabs are open'],
+  ['whale bot chats --json open chat:1', 'changes which tabs are open'],
+  ['whale bot chats --bot open', ALLOW],
   ['git log -3', ALLOW],
   ["gh pr list --search 'is:open draft'", ALLOW],
   ['gh pr list --author @me --json number,title', ALLOW],
@@ -25,7 +25,7 @@ const BASH: readonly (readonly [string, string])[] = [
   ['gh pr view 12 || gh pr list', ALLOW],
   ['gh pr checks 12 2>&1 && gh run list --limit 5 2>/dev/null', ALLOW],
   ["gh pr list --search 'a;b && c || d'", ALLOW],
-  ['"${ORCA_CLI_COMMAND:-orca}" bot list && "${ORCA_CLI_COMMAND:-orca}" bot chats', ALLOW],
+  ['"${WHALE_CLI_COMMAND:-whale}" bot list && "${WHALE_CLI_COMMAND:-whale}" bot chats', ALLOW],
   ["/bin/zsh -lc 'git status && git log -3 2>&1'", ALLOW],
   ["/bin/sh -c 'git status'", ALLOW],
   ["/opt/homebrew/bin/bash -lc 'git log -3'", ALLOW],
@@ -41,19 +41,22 @@ const BASH: readonly (readonly [string, string])[] = [
   ["sh\n-c 'git status'", 'a second line'],
   ["/usr/bin/zsh -lc 'git status; rm x'", '"rm x" isn\'t a read'],
   // Codex joins argv with shlex: a script with a ' is double-quoted, or split into runs.
-  [`/bin/zsh -lc "orca bot suggest --title 'Follow up' --why 'Needs review' --ask 'Do it'"`, ALLOW],
-  [`/bin/zsh -lc '"\${ORCA_CLI_COMMAND:-orca}" bot suggest --title '"'A b' --why 'c d'"`, ALLOW],
+  [
+    `/bin/zsh -lc "whale bot suggest --title 'Follow up' --why 'Needs review' --ask 'Do it'"`,
+    ALLOW
+  ],
+  [`/bin/zsh -lc '"\${WHALE_CLI_COMMAND:-whale}" bot suggest --title '"'A b' --why 'c d'"`, ALLOW],
   [`/bin/zsh -lc 'gh pr list --search '"'"'a b'"'"''`, ALLOW],
   [`/bin/zsh -lc 'gh pr list --search '\\''a b'"'"' --json '"'"'c, d'\\'`, ALLOW],
   [
-    `/bin/zsh -lc '"\${ORCA_CLI_COMMAND:-orca}" bot suggest --title '"'A b' && \\""'\${ORCA_CLI_COMMAND:-orca}" bot list'`,
+    `/bin/zsh -lc '"\${WHALE_CLI_COMMAND:-whale}" bot suggest --title '"'A b' && \\""'\${WHALE_CLI_COMMAND:-whale}" bot list'`,
     ALLOW
   ],
-  [`/bin/zsh -lc "orca bot suggest --title 'Ship it"'!'"' --why 'a\\\\b'"`, ALLOW],
+  [`/bin/zsh -lc "whale bot suggest --title 'Ship it"'!'"' --why 'a\\\\b'"`, ALLOW],
   [`/bin/zsh -lc "git log; rm x"`, '"rm x" isn\'t a read'],
   [`/bin/zsh -lc 'gh pr list --search '"'"'a'"'"'; rm x'`, '"rm x" isn\'t a read'],
   [`/bin/zsh -lc 'gh pr list --search '"'"'a'"'"' $(id)'`, 'expansion ("$(")'],
-  [`/bin/zsh -lc 'orca bot suggest --title '"'"'a b'`, '"\'a"'],
+  [`/bin/zsh -lc 'whale bot suggest --title '"'"'a b'`, '"\'a"'],
   [`/bin/zsh -lc 'git status'"'`, 'double quotes'],
   [`/bin/zsh -lc "gh pr list --search '$(id)'"`, 'double quotes'],
   [`/bin/zsh -lc "gh pr list --search \\"x\\""`, 'double quotes'],
@@ -109,7 +112,7 @@ const BASH: readonly (readonly [string, string])[] = [
   ['gh pr view 12 —web', 'a curly quote or dash ("—"'],
   // Single commands that aren't reads.
   ['gh pr merge 12', '"gh pr merge" isn\'t a read'],
-  ['orca bot item add --title x', '"orca bot item add" isn\'t a read'],
+  ['whale bot item add --title x', '"whale bot item add" isn\'t a read'],
   ['rm -rf x', '"rm" isn\'t a read'],
   ['FOO=1 gh pr list', '"FOO=1 gh pr list" isn\'t a read'],
   ['./gh pr list', '"./gh pr list" isn\'t a read'],
@@ -120,29 +123,29 @@ const BASH: readonly (readonly [string, string])[] = [
 ]
 
 const POWERSHELL: readonly (readonly [string, string])[] = [
-  ['orca bot list', ALLOW],
+  ['whale bot list', ALLOW],
   ['gh pr view 12 --repo o/r', ALLOW],
   ['git log -3; git status', ALLOW],
   ['git status && git log -3', ALLOW],
   ['gh pr checks 12 2>&1', ALLOW],
   ["gh pr list --search 'is:open draft'", ALLOW],
   ['gh pr list --author=@me --json number --json title', ALLOW],
-  ["orca bot suggest --title 'Fix CI' --why 'It is red' --ask 'Fix it'", ALLOW],
+  ["whale bot suggest --title 'Fix CI' --why 'It is red' --ask 'Fix it'", ALLOW],
   ["gh pr view 'a\u0000b'", 'a control or invisible character'],
   ['﻿git status', 'a control or invisible character'],
   ['git status\n; git log', 'a second line'],
   // cmd.exe re-parses a `.cmd` launcher's arguments, quotes or not.
-  ["orca bot list 'x&echo.pwned>file'", 'cmd.exe reads & | < > ^ % !'],
+  ["whale bot list 'x&echo.pwned>file'", 'cmd.exe reads & | < > ^ % !'],
   ["gh pr list --search 'a|b'", 'cmd.exe reads & | < > ^ % !'],
   ["gh pr list --search 'a^b'", 'cmd.exe reads & | < > ^ % !'],
-  ["orca bot list '%GITHUB_TOKEN%'", 'cmd.exe reads & | < > ^ % !'],
-  ["orca bot suggest --title '%GITHUB_TOKEN%' --why 'x' --ask 'x'", 'cmd.exe reads & | < > ^ % !'],
-  ["orca bot list '%VAR:a=b%'", 'cmd.exe reads & | < > ^ % !'],
+  ["whale bot list '%GITHUB_TOKEN%'", 'cmd.exe reads & | < > ^ % !'],
+  ["whale bot suggest --title '%GITHUB_TOKEN%' --why 'x' --ask 'x'", 'cmd.exe reads & | < > ^ % !'],
+  ["whale bot list '%VAR:a=b%'", 'cmd.exe reads & | < > ^ % !'],
   ["gh pr list --search '%OPENAI_API_KEY%'", 'cmd.exe reads & | < > ^ % !'],
-  ["orca bot list '!GITHUB_TOKEN!'", 'cmd.exe reads & | < > ^ % !'],
-  ["orca bot suggest --title 'Ship it!' --why 'x' --ask 'x'", 'cmd.exe reads & | < > ^ % !'],
-  ["orca slack check 'foo,--join'", 'cmd.exe splits a value at , or ;'],
-  ["orca slack check 'foo;--join'", 'cmd.exe splits a value at , or ;'],
+  ["whale bot list '!GITHUB_TOKEN!'", 'cmd.exe reads & | < > ^ % !'],
+  ["whale bot suggest --title 'Ship it!' --why 'x' --ask 'x'", 'cmd.exe reads & | < > ^ % !'],
+  ["whale slack check 'foo,--join'", 'cmd.exe splits a value at , or ;'],
+  ["whale slack check 'foo;--join'", 'cmd.exe splits a value at , or ;'],
   ["gh pr list --json 'number,title'", 'cmd.exe splits a value at , or ;'],
   ["gh pr list --search 'is:open draft' --json 'number, title'", ALLOW],
   // Curly quotes close PowerShell strings; these dashes read as `-`.
@@ -210,16 +213,16 @@ describe('lookAroundToolDecision', () => {
   })
 
   it("refuses cmd.exe operators in Bash's quoted words only on Windows", () => {
-    const command = "orca bot list 'x&echo.pwned>file'"
+    const command = "whale bot list 'x&echo.pwned>file'"
     expect(lookAroundToolDecision('Bash', { command })).toEqual({ decision: 'allow' })
     onPlatform('win32')
     const answer = lookAroundToolDecision('Bash', { command })
     expect(answer.decision === 'deny' && answer.reason).toContain('cmd.exe reads & | < > ^ % !')
     for (const value of ["'%GITHUB_TOKEN%'", "'!PATH!'"]) {
-      const expanded = lookAroundToolDecision('Bash', { command: `orca bot list ${value}` })
+      const expanded = lookAroundToolDecision('Bash', { command: `whale bot list ${value}` })
       expect(expanded.decision === 'deny' && expanded.reason).toContain('% !')
     }
-    const split = lookAroundToolDecision('Bash', { command: "orca slack check 'foo,--join'" })
+    const split = lookAroundToolDecision('Bash', { command: "whale slack check 'foo,--join'" })
     expect(split.decision === 'deny' && split.reason).toContain('splits a value at , or ;')
   })
 
@@ -228,24 +231,32 @@ describe('lookAroundToolDecision', () => {
     expect(answer.decision === 'deny' && answer.reason).toContain('the WebFetch tool')
   })
 
-  it('refuses global server selector flags on orca commands without echoing values', () => {
+  it('refuses global server selector flags on whale commands without echoing values', () => {
     for (const [command, flag, secret] of [
-      ['orca bot list --pairing-code secret-token', '--pairing-code', 'secret-token'],
-      ['orca bot suggest --title x --pairing-code=secret-token', '--pairing-code', 'secret-token'],
+      ['whale bot list --pairing-code secret-token', '--pairing-code', 'secret-token'],
+      ['whale bot suggest --title x --pairing-code=secret-token', '--pairing-code', 'secret-token'],
       // A real pairing code is a URL whose `?` fails the plain-word check before any flag is read.
-      ['orca bot list --pairing-code orca://pair?code=c2VjcmV0', '--pairing-code', 'c2VjcmV0'],
-      ['orca bot list --pairing-code=orca://pair?code=c2VjcmV0', '--pairing-code', 'c2VjcmV0'],
-      ['orca worktree ps --environment other-server', '--environment', 'other-server'],
-      ['git status && orca bot list --pairing-code=secret-token', '--pairing-code', 'secret-token'],
-      ['git status && orca bot list --pairing-code secret-token', '--pairing-code', 'secret-token'],
+      ['whale bot list --pairing-code whale://pair?code=c2VjcmV0', '--pairing-code', 'c2VjcmV0'],
+      ['whale bot list --pairing-code=whale://pair?code=c2VjcmV0', '--pairing-code', 'c2VjcmV0'],
+      ['whale worktree ps --environment other-server', '--environment', 'other-server'],
       [
-        'git status; orca bot list --pairing-code orca://pair?code=c2VjcmV0',
+        'git status && whale bot list --pairing-code=secret-token',
+        '--pairing-code',
+        'secret-token'
+      ],
+      [
+        'git status && whale bot list --pairing-code secret-token',
+        '--pairing-code',
+        'secret-token'
+      ],
+      [
+        'git status; whale bot list --pairing-code whale://pair?code=c2VjcmV0',
         '--pairing-code',
         'c2VjcmV0'
       ],
-      ['git status && orca bot list --pairing-code "secret token"', '--pairing-code', 'token'],
+      ['git status && whale bot list --pairing-code "secret token"', '--pairing-code', 'token'],
       [
-        "git status && orca bot list '--pairing-code' secret-token",
+        "git status && whale bot list '--pairing-code' secret-token",
         '--pairing-code',
         'secret-token'
       ]

@@ -4,7 +4,7 @@ import { readAgentSessionRecordStore } from '../runtime/orchestration/addressing
 import type { OrchestrationDb } from '../runtime/orchestration/db/orchestration-db'
 import { allowBotChatRestartWake } from '../runtime/orchestration/mailbox/structured-pointer/restored-mail-admission'
 import type { StructuredAgentSessionLaunchContinuationOnce } from '../runtime/agent-session/lifecycle/structured-agent-session-launch-continuation'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import type { BotController } from './bot-controller'
 import { closeFinishedBotChatsOnStart } from './bot-finished-chat-sweeps'
 import { isBotOwnChat } from './bot-own-chat'
@@ -59,7 +59,7 @@ export function wakeRestartHeldBotChats(runtime: BotChatRestartWakeRuntime): voi
 
 /** At host start, once closed chats are known: close finished bot chats, then wake those a restart
  *  held, so a chat the close pass took stays closed. */
-export function closeFinishedThenWakeBotChats(runtime: OrcaRuntimeService): void {
+export function closeFinishedThenWakeBotChats(runtime: WhaleRuntimeService): void {
   void closeFinishedBotChatsOnStart(runtime)
     .catch((error: unknown) =>
       console.warn('[bots] could not close finished task chats at host start', error)

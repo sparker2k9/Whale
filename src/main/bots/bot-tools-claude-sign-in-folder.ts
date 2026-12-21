@@ -4,7 +4,7 @@ import { BotFailureError } from '../../shared/bots/bot-failure-copy'
 import { mkdir } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import type { BotToolServer } from '../../shared/bot-tools'
 import {
   claudeMirrorArgs,

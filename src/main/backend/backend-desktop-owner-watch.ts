@@ -3,7 +3,7 @@ import { readFile, readlink, unlink } from 'node:fs/promises'
 import { createConnection, createServer, type Server, type Socket } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { parseLinuxStartTicks } from '../orcad/instance-lock/parse-linux-start-ticks'
+import { parseLinuxStartTicks } from '../whaled/instance-lock/parse-linux-start-ticks'
 import type { BackendDesktopOwner } from '../../shared/backend/backend-service-contract'
 
 export const DESKTOP_OWNER_POLL_MS = 2_000
@@ -16,7 +16,7 @@ export async function createDesktopOwnerWatchServer(): Promise<
   if (process.platform !== 'linux') {
     return undefined
   }
-  const socketPath = join(tmpdir(), `orca-owner-${randomUUID().slice(0, 12)}.sock`)
+  const socketPath = join(tmpdir(), `whale-owner-${randomUUID().slice(0, 12)}.sock`)
   const sockets = new Set<Socket>()
   let closed = false
   const server: Server = createServer((socket) => {

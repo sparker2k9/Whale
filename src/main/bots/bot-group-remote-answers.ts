@@ -150,7 +150,7 @@ export function collectRemoteAnswers(
     }
   })
   if (read.length > 0) {
-    db.markAsRead(read, { kind: 'orca' })
+    db.markAsRead(read, { kind: 'whale' })
   }
   return messages.map((message) => updated.get(message.id) ?? message)
 }
@@ -212,7 +212,7 @@ export function remoteRoomMailArrived(groups: BotGroupRuntime, groupId: string):
     if (!db.botGroupExists(groupId)) {
       db.markAsRead(
         rows.map((row) => row.id),
-        { kind: 'orca' }
+        { kind: 'whale' }
       )
       return
     }
@@ -238,7 +238,7 @@ export function remoteRoomMailArrived(groups: BotGroupRuntime, groupId: string):
       }
     }
     if (settled.length > 0) {
-      db.markAsRead(settled, { kind: 'orca' })
+      db.markAsRead(settled, { kind: 'whale' })
     }
   } catch (error) {
     console.warn('[bot-groups] could not read a remote member answer', error)

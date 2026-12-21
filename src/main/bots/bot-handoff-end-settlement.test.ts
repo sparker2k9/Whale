@@ -30,7 +30,7 @@ import {
 import type * as SessionTabs from './bot-session-tabs'
 import type * as ChatSession from './bot-chat-session'
 import type { AgentJournalMessageItem } from '../../shared/agent-session/journal/agent-session-journal-types'
-import { testOrcaSessionId } from '../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { testWhaleSessionId } from '../../shared/agent-session/identity/whale-session-address-test-fixture'
 import type { BotRequestRecord } from './bot-request-view'
 
 // When an answered handoff's work ends (bot_request_outcomes.ended_at), on the chat's real journal
@@ -48,7 +48,7 @@ vi.mock('./bot-chat-session', async (original) => ({
 }))
 
 const target = { sessionId: 'chat', epoch: 'epoch' }
-const MAILBOX = 'orca_session_id:chat'
+const MAILBOX = 'whale_session_id:chat'
 const turnOf = (id: string) => codexTurnLifecycleIdentity('chat', id)
 const SUCCESS = { outcome: 'success' } as const
 
@@ -65,7 +65,7 @@ const scope = () => new JournalSqlScope(journalDb, 'chat', 'epoch')
 const input = vi.fn(async (operation: JournalInputRead) => readJournalSqlInput(scope(), operation))
 
 beforeEach(() => {
-  directory = mkdtempSync(join(tmpdir(), 'orca-bot-handoff-end-'))
+  directory = mkdtempSync(join(tmpdir(), 'whale-bot-handoff-end-'))
   journalDb = new Database(join(directory, 'journal.sqlite'))
   migrateJournalDomainSchema(journalDb)
   ensureAgentSessionAttachmentClaimTables(journalDb)
@@ -91,7 +91,7 @@ beforeEach(() => {
     objective: 'asker',
     coordinatorHandle: null,
     coordinatorPaneKey: null,
-    coordinatorOrcaSessionId: testOrcaSessionId('00000000-0000-4000-8000-00000000a5c0')
+    coordinatorWhaleSessionId: testWhaleSessionId('00000000-0000-4000-8000-00000000a5c0')
   }).id
 })
 afterEach(() => {
@@ -107,7 +107,7 @@ const runtime = () =>
     bots: { list: () => [] },
     readMachineName: () => 'Receiving computer',
     orchestrationSenderNames: {
-      sender: () => ({ name: 'Helper', party: { orcaSessionId: null } })
+      sender: () => ({ name: 'Helper', party: { whaleSessionId: null } })
     },
     getLiveTerminalPaneKey: () => null,
     ensureStructuredAgentSessionHost: async () => {},
@@ -282,7 +282,7 @@ function startWorker(): string {
   }).dispatch.id
   db.db
     .prepare(
-      "UPDATE dispatch_contexts SET creator_orca_session_id = 'chat', status = 'dispatched' WHERE id = ?"
+      "UPDATE dispatch_contexts SET creator_whale_session_id = 'chat', status = 'dispatched' WHERE id = ?"
     )
     .run(id)
   return id

@@ -1,5 +1,5 @@
 import { BackendTerminalPreview } from './backend-terminal-preview'
-import { OrcaRuntimeService } from '../runtime/orca-runtime'
+import { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { afterEach, expect, it } from 'vitest'
 import type { BackendDocumentBinding } from '../../shared/backend/backend-service-contract'
 import type { BackendStreamFrame } from '../../shared/backend/backend-terminal-port-contract'
@@ -141,7 +141,7 @@ it('shares one holder identity for control and direct calls, data, side effects 
 })
 
 it('publishes runtime facts while a full desktop window holds the terminal', () => {
-  const runtime = new OrcaRuntimeService(null, undefined, {
+  const runtime = new WhaleRuntimeService(null, undefined, {
     onTerminalSideEffects: sendTerminalSideEffects
   })
   const session = createPtyIpcSession({ runtime })
@@ -177,7 +177,7 @@ it('publishes runtime facts while a full desktop window holds the terminal', () 
 })
 
 it('isolates preview output, credit and presence by admitted document lifetime', async () => {
-  const runtime = new OrcaRuntimeService(null)
+  const runtime = new WhaleRuntimeService(null)
   const ptyId = 'folder:f-1@@serve-1'
   const snapshot = { data: 'start', cols: 80, rows: 24 }
   runtime.serializeTerminalBuffer = async () => snapshot

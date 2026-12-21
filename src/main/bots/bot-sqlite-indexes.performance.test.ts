@@ -185,7 +185,7 @@ describe('bot SQLite partial/covering index query plans', () => {
     const waitingPlan = explainPlan(
       db,
       `SELECT items.uid FROM items JOIN item_events ON item_events.id = items.wait_event
-       WHERE items.status = 'waiting' AND json_extract(item_events.actor, '$.kind') = 'orca'
+       WHERE items.status = 'waiting' AND json_extract(item_events.actor, '$.kind') = 'whale'
          AND json_extract(item_events.actor, '$.why') = ?`,
       BOT_ITEM_USAGE_LIMIT_WAIT
     )

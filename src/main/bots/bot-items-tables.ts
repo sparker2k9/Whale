@@ -28,7 +28,7 @@ export class BotItemsTables {
 
   constructor(
     protected readonly db: SyncDatabase,
-    /** A newer Orca changed this file in a way this one can't follow: reads only. */
+    /** A newer Whale changed this file in a way this one can't follow: reads only. */
     readonly readOnly: boolean,
     protected readonly canMutateSchema: boolean = !readOnly
   ) {}
@@ -147,10 +147,10 @@ export class BotItemsTables {
            updated_at = ?, others_last_event_id = CASE WHEN ? THEN ? ELSE others_last_event_id END
          WHERE uid = ?`
       )
-      // Automated Orca events and snooze/unsnooze never reset the stale clock; unseen tracks any non-owner event.
+      // Automated Whale events and snooze/unsnooze never reset the stale clock; unseen tracks any non-owner event.
       .run(
         id,
-        Number(actor.kind !== 'orca' && kind !== 'snoozed' && kind !== 'unsnoozed'),
+        Number(actor.kind !== 'whale' && kind !== 'snoozed' && kind !== 'unsnoozed'),
         now,
         now,
         Number(botItemAuthorViewer(actor) !== BOT_ITEM_OWNER_VIEWER),
@@ -195,7 +195,7 @@ export class BotItemsTables {
     if (actor.kind === 'bot' && item.status === 'canceled' && this.canceledByOwner(item.uid)) {
       throw new BotItemError(
         'item_closed',
-        `Your owner canceled item ${item.number}, so ask them on the item (\`orca bot item comment ${item.number} --text '...'\`) before reopening it.`
+        `Your owner canceled item ${item.number}, so ask them on the item (\`whale bot item comment ${item.number} --text '...'\`) before reopening it.`
       )
     }
   }

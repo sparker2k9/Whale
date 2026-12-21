@@ -11,7 +11,7 @@ import type {
 import { DISPATCH_REJECTED_CANCELLED } from '../../shared/agent-session/requests/structured-agent-session-dispatch-rejection'
 import type { AgentJournalTurnOutcome } from '../../shared/agent-status/lifecycle/agent-turn-outcome'
 import { OrchestrationDb } from '../runtime/orchestration/db/orchestration-db'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { BOT_GROUP_METHODS } from '../runtime/rpc/methods/bot-groups'
 import { completedGroupReplies } from './bot-group-completed-replies'
 import { readBotGroup } from './bot-group-delivery'
@@ -89,7 +89,7 @@ let directory: string
 let db: OrchestrationDb
 
 beforeEach(() => {
-  directory = mkdtempSync(join(tmpdir(), 'orca-group-ended-turn-'))
+  directory = mkdtempSync(join(tmpdir(), 'whale-group-ended-turn-'))
   journal.mockReset()
 })
 
@@ -110,7 +110,7 @@ function openRuntime() {
     notifyBotGroupsChanged: changed
   }
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: tests exercise real group persistence and RPC with stubbed host ports.
-  const groups = runtimeBotGroups(runtime as unknown as OrcaRuntimeService)
+  const groups = runtimeBotGroups(runtime as unknown as WhaleRuntimeService)
   return { groups, changed }
 }
 

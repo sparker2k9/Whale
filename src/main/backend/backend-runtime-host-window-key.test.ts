@@ -6,7 +6,7 @@ import {
 import type { BackendPortRpc } from '../../shared/backend/backend-port-rpc'
 import type { BackendBootstrap } from '../../shared/backend/backend-service-contract'
 import type { BackendServiceCleanup } from './service-composition'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import type { Store } from '../persistence/loading-store/store'
 import type { BackendExposedCoreServices } from './core-runtime'
 
@@ -19,7 +19,7 @@ vi.mock('./backend-wsl-startup', () => ({
   configureBackendWslHostsGate: async () => {},
   createBackendWslStartup: () => () => {}
 }))
-vi.mock('../orcad/profile-state/orcad-profile-state-startup', () => ({
+vi.mock('../whaled/profile-state/whaled-profile-state-startup', () => ({
   setDesktopCoreWslStartup: () => {}
 }))
 vi.mock('../persistence/profile-state/access/profile-state-access', () => ({
@@ -68,7 +68,7 @@ vi.mock('./backend-terminal-preview', () => ({
 vi.mock('./core-runtime-activation', () => ({
   activateBackendRuntime: async (opts: {
     exposeRuntime: (
-      runtime: OrcaRuntimeService,
+      runtime: WhaleRuntimeService,
       store: Store,
       services: BackendExposedCoreServices
     ) => void
@@ -89,7 +89,7 @@ vi.mock('./core-runtime-activation', () => ({
     }
     const fakeServicesRaw = {}
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: Stub exposes only the runtime surface touched by RpcDispatcher and window.claim in this test.
-    const fakeRuntime = fakeRuntimeRaw as unknown as OrcaRuntimeService
+    const fakeRuntime = fakeRuntimeRaw as unknown as WhaleRuntimeService
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: Stub exposes only Store.getSettings read during host bootstrap.
     const fakeStore = fakeStoreRaw as unknown as Store
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: IPC registration helpers are mocked, so services are unused in this test.

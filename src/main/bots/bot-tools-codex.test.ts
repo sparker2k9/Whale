@@ -57,10 +57,10 @@ describe('codexBotToolsThreadConfig', () => {
     expect(codexBotToolsThreadConfig(tools, new Set(), 'chat-1')).toEqual({
       'mcp_servers.agent-one.command': 'node',
       'mcp_servers.agent-one.args': ['agent-one-mcp'],
-      'mcp_servers.agent-one.env': { JSON: '1', ORCA_AGENT_SESSION_ID: 'chat-1' },
+      'mcp_servers.agent-one.env': { JSON: '1', WHALE_AGENT_SESSION_ID: 'chat-1' },
       'mcp_servers.agent-two.command': 'node',
       'mcp_servers.agent-two.args': ['agent-two-mcp'],
-      'mcp_servers.agent-two.env': { ORCA_AGENT_SESSION_ID: 'chat-1' },
+      'mcp_servers.agent-two.env': { WHALE_AGENT_SESSION_ID: 'chat-1' },
       'mcp_servers.linear.url': 'https://mcp.linear.app/mcp',
       'mcp_servers.docs.command': 'npx',
       'mcp_servers.docs.args': ['docs-mcp']
@@ -69,7 +69,7 @@ describe('codexBotToolsThreadConfig', () => {
 })
 
 describe('botToolProblems on Codex', () => {
-  it("fails each url tool named like the owner's stdio server, even one Orca signs in to, without starting Codex", async () => {
+  it("fails each url tool named like the owner's stdio server, even one Whale signs in to, without starting Codex", async () => {
     useBotToolCredentialsRoot(tempDir('bot-tool-credentials-'))
     setSecretStore({
       isEncryptionAvailable: () => true,

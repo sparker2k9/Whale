@@ -152,7 +152,7 @@ export async function resolveNewGroupRemoteMembers(
   return resolveRemoteMembers(groups, localBots, input, undefined, computers)
 }
 
-/** The paired computer, refused with the group's own words when its Orca can't take bot questions. */
+/** The paired computer, refused with the group's own words when its Whale can't take bot questions. */
 async function requireRemoteComputer(groups: BotGroupRuntime, environmentId: string) {
   // Agent mail has no identity through a paired computer's relay to its WSL host, so its bots
   // can't take a group's questions yet; refused before any call, so nothing dials or wakes it.

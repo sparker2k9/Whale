@@ -26,7 +26,7 @@ import {
 import { getPtyIdForPaneKey } from '../ipc/pty/pane/key-state'
 import type { Store } from '../persistence/loading-store/store'
 import { bindAgentAwakeToHookStatus } from '../power/agent-awake-hook-status-binding'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { registerLazyBackendIpcGroup } from './backend-core-ipc-host'
 import type { BackendExposedCoreServices } from './core-runtime'
 import type { BackendServiceCleanup } from './service-composition'
@@ -37,7 +37,7 @@ const channelsByPrefix = (prefix: string) =>
 export type RegisterBackendCoreIpcOptions = {
   registrar: AgentHookIpcRegistrar
   userDataPath: string
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
   store: Store
   services: BackendExposedCoreServices
   hasLiveDesktopRenderer: () => boolean
@@ -51,7 +51,7 @@ export type RegisterBackendCoreIpcOptions = {
 }
 
 function syncBackendSyntheticTitle(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   paneKey: string,
   agentType: string | undefined,
   state: Parameters<typeof shouldDriveSyntheticAgentTitleFromHook>[1]
@@ -81,7 +81,7 @@ function syncBackendSyntheticTitle(
 
 /** Installs desktop status/clear/migration/awake-lease push bridges on backend's `agentHookServer`. */
 export function installBackendAgentStatusPublisher(opts: {
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
   agentHookServer: AgentHookServer
   hostSend: RegisterBackendCoreIpcOptions['hostSend']
   registerCleanup: (cleanup: BackendServiceCleanup) => void

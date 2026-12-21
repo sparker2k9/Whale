@@ -1,4 +1,4 @@
-import { spawnProcess } from '@orca/process-host'
+import { spawnProcess } from '@whale/process-host'
 import { dirname } from 'node:path'
 import { MessageChannelMain, utilityProcess, type UtilityProcess } from 'electron'
 import { recordDurableCrashBreadcrumb } from '../crash-reporting/breadcrumbs/durable-crash-breadcrumb'
@@ -8,7 +8,7 @@ import {
   resolveDesktopBunAotRuntimePath
 } from '../../shared/runtime/desktop-bun-aot-runtime'
 import { deleteEnvKeys } from '../../shared/runtime/install-sibling-require'
-import { buildOrcaInternalChildArgs } from '../../shared/runtime/orcad-internal-child'
+import { buildWhaleInternalChildArgs } from '../../shared/runtime/whaled-internal-child'
 import { createBackendParentIpcBridge } from '../backend/backend-ipc-port'
 import {
   BACKEND_UTILITY_PROCESS_NAME,
@@ -66,7 +66,7 @@ export function spawnBackendChild(args: {
     ? createBackendParentIpcBridge(
         spawnProcess({
           program: desktopAotRuntime,
-          args: buildOrcaInternalChildArgs('backend-entry'),
+          args: buildWhaleInternalChildArgs('backend-entry'),
           cwd: dirname(desktopAotRuntime),
           stdio: ['ignore', 'ignore', 'pipe', 'ipc'],
           env: (() => {
@@ -87,7 +87,7 @@ export function spawnBackendChild(args: {
       (bridge as unknown as UtilityProcess)
     : utilityProcess.fork(entry, [], {
         serviceName: BACKEND_UTILITY_PROCESS_NAME,
-        // Cap V8 young-gen semi-spaces via --js-flags (Electron utilityProcess ignores bare V8 flags): 4 MB for usage, 8 MB for runtime (matches ORCAD_RUNTIME_V8_FLAGS).
+        // Cap V8 young-gen semi-spaces via --js-flags (Electron utilityProcess ignores bare V8 flags): 4 MB for usage, 8 MB for runtime (matches WHALED_RUNTIME_V8_FLAGS).
         execArgv: [
           args.role === 'usage'
             ? '--js-flags=--max-semi-space-size=4'

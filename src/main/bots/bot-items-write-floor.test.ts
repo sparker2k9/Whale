@@ -39,7 +39,7 @@ const RAISING: SqliteMigration = {
   sql: 'ALTER TABLE items RENAME COLUMN close_note TO closing_note'
 }
 const WORDS =
-  'This Orca is older than the one that last changed your items. Update Orca to edit them.'
+  'This Whale is older than the one that last changed your items. Update Whale to edit them.'
 const english = (_key: string, fallback: string): string => fallback
 
 describe('items write floor', () => {
@@ -48,7 +48,7 @@ describe('items write floor', () => {
 
   /** A file this build made, holding one item. */
   function itemsFile(): { path: string; uid: string } {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-items-floor-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-items-floor-'))
     dirs.push(dir)
     const path = join(dir, 'bot-items.sqlite')
     const store = BotItemsStore.open(path)
@@ -207,7 +207,7 @@ describe('items write floor', () => {
   })
 
   it("upgrades a v1.4.287 file with older rows reading as the owner's, and blocks v1.4.287 from writing a v6 file", () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-items-floor-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-items-floor-'))
     dirs.push(dir)
     const path = join(dir, 'bot-items.sqlite')
     readFile(path, (db) => {
@@ -225,7 +225,7 @@ describe('items write floor', () => {
   })
 
   it("upgrades a preview's version-5 file to v7 with reassign columns, bot_pr_watches, and acts_for_accounts", () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-items-floor-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-items-floor-'))
     dirs.push(dir)
     const path = join(dir, 'bot-items.sqlite')
     // The preview ran the four steps, then added the accounts column as step 5, recording no floor.
@@ -273,7 +273,7 @@ describe('items write floor', () => {
   })
 
   it('upgrades a prior sharing-numbered v6 file (missing bot_pr_watches) cleanly with no write lock', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-items-floor-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-items-floor-'))
     dirs.push(dir)
     const path = join(dir, 'bot-items.sqlite')
     // Prior sharing build (#56681): steps 1..4 + reserved step 5 + reassign at step 6 + acts_for_accounts, no bot_pr_watches.
@@ -319,7 +319,7 @@ describe('items write floor', () => {
   })
 
   it("upgrades main's newest v6 file (#56615) cleanly without duplicating tables/columns or locking out main", () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-items-floor-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-items-floor-'))
     dirs.push(dir)
     const path = join(dir, 'bot-items.sqlite')
     // Main (#56615): steps 1..6 (reassign at step 5, bot_pr_watches at step 6), no acts_for_accounts.
@@ -358,7 +358,7 @@ describe('items write floor', () => {
   })
 
   it('upgrades a main v5 file (#56247) that already has reassign columns without duplicating them', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-items-floor-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-items-floor-'))
     dirs.push(dir)
     const path = join(dir, 'bot-items.sqlite')
     // Main (#56247) ran steps 1..4 plus assignee_kind/reassign_event at step 5 without acts_for_accounts.
@@ -397,7 +397,7 @@ describe('items write floor', () => {
   })
 
   it('adds the column once when a second opener adds it first', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-items-floor-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-items-floor-'))
     dirs.push(dir)
     const path = join(dir, 'bot-items.sqlite')
     readFile(path, (db) => migrateSqliteSchema(db, BOT_ITEMS_MIGRATIONS.slice(0, 7)))

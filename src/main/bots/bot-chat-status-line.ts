@@ -1,4 +1,4 @@
-// A status line Orca writes into a bot's chat, as the journal shows it: no turn, no notification.
+// A status line Whale writes into a bot's chat, as the journal shows it: no turn, no notification.
 import { randomUUID } from 'node:crypto'
 import type { AgentJournalPlainStatusItem } from '../../shared/agent-session/journal/agent-session-journal-types'
 import type { StructuredAgentSessionHost } from '../native-chat/agent-session-wire/host/structured-agent-session-host'
@@ -9,7 +9,7 @@ export type ChatStatusLineHost = Pick<
   'captureAgentStartDestination' | 'appendAgentStart'
 >
 
-/** An Orca status line in a chat; a failed write is logged, never thrown. */
+/** An Whale status line in a chat; a failed write is logged, never thrown. */
 export function noteInChat(sessionId: string | undefined, text: string): void {
   writeInChat(sessionId, { kind: 'status', text }, 'look-around')
 }

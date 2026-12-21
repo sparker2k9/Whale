@@ -6,7 +6,7 @@ import type {
   WORKSPACE_CLEANUP_IPC_CHANNELS,
   WORKSPACE_SPACE_ANALYSIS_IPC_CHANNELS
 } from '../../shared/backend/backend-worktree-ipc-channels'
-import { ORCA_DESKTOP_CORE_OWNER_IS_BACKEND } from '../../shared/backend/desktop-core-owner-switch'
+import { WHALE_DESKTOP_CORE_OWNER_IS_BACKEND } from '../../shared/backend/desktop-core-owner-switch'
 import { WORKSPACE_CLEANUP_CLASSIFIER_VERSION } from '../../shared/workspace-cleanup/workspace-cleanup'
 import type { WorkspaceCleanupRun } from '../../shared/workspace-cleanup/workspace-cleanup-run'
 import type { WorkspaceSpaceAnalysis } from '../../shared/workspace-disk-space/workspace-space-types'
@@ -16,7 +16,7 @@ import {
   makeRepo,
   testState
 } from '../persistence/persistence-test-harness'
-import { OrcaRuntimeService } from '../runtime/orca-runtime'
+import { WhaleRuntimeService } from '../runtime/whale-runtime'
 import * as cleanupScan from '../ipc/workspace-cleanup/workspace-cleanup-scan'
 import { WorkspaceCleanupScanCancelledError } from '../ipc/workspace-cleanup/workspace-cleanup-scan-primitives'
 import * as spaceAnalysis from '../workspaces/space-analysis/workspace-space-analysis'
@@ -26,9 +26,9 @@ import { registerBackendCatalogIpcHandlers } from './backend-catalog-ipc-registr
 import { createBackendCoreIpcHost } from './backend-core-ipc-host'
 
 const SIDECAR_SNAPSHOT_FILES = [
-  'orca-workspace-cleanup-scan.json',
-  'orca-workspace-space-analysis.json',
-  'orca-workspace-space-analysis-host.json'
+  'whale-workspace-cleanup-scan.json',
+  'whale-workspace-space-analysis.json',
+  'whale-workspace-space-analysis-host.json'
 ] as const
 
 vi.mock('../window/app-window-routing', () => {
@@ -42,7 +42,7 @@ async function createBackendFixture(prefix: string) {
   const dir = await mkdtemp(join(tmpdir(), prefix))
   testState.dir = dir
   const store = createStore()
-  const runtime = new OrcaRuntimeService(store)
+  const runtime = new WhaleRuntimeService(store)
   const senderEvents: unknown[] = []
   const broadcastEvents: unknown[] = []
   const host = createBackendCoreIpcHost({
@@ -317,7 +317,7 @@ it('rejects a pending first Space invoke when disposed before the lazy import se
 
 it('scales with O(1) DB lookups, broadcasts, shared Space scans, and zero leaked senders at N=10 and 10N=100', async () => {
   // Default-on switch remains off so existing users incur zero extra backend work.
-  expect(ORCA_DESKTOP_CORE_OWNER_IS_BACKEND).toBe(false)
+  expect(WHALE_DESKTOP_CORE_OWNER_IS_BACKEND).toBe(false)
 
   async function measure(count: number) {
     const fixture = await createBackendFixture(`backend-scale-${count}-`)

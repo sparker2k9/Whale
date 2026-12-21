@@ -10,7 +10,7 @@ import {
   LOCAL_CLI_RPC_CALLER,
   type RpcCallerIdentity
 } from '../runtime/rpc/callers/rpc-caller-identity'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import * as botHomeModule from './bot-home'
 import { prepareBotAgentSetupUpdate } from './bot-agent-setup-validation'
 import { makeTestBot } from './bot.test-fixture'
@@ -82,7 +82,7 @@ function makeHarness(args: {
     bots: { list: () => [args.bot] },
     structuredAgentModelCatalog: async () => ({ read: readCatalog }),
     requireStore: () => ({ getSettings: () => args.settings ?? {} })
-  } as unknown as OrcaRuntimeService
+  } as unknown as WhaleRuntimeService
   const prepare = (
     updates: BotUpdateParams['updates'],
     caller: RpcCallerIdentity = LOCAL_CLI_RPC_CALLER
@@ -113,7 +113,7 @@ describe('bot-agent-setup-validation', () => {
     })
     await fail(
       { setupEdit: { model: 'gemini-4-neon-high' } },
-      /not available for claude.*orca agent models --agent claude/
+      /not available for claude.*whale agent models --agent claude/
     )
     await fail({ setupEdit: { model: 'Sonnet 4.6' } }, /Did you mean "claude-sonnet-4-6"/)
     await fail({ launch: { model: 'default' } }, /--model default/)
@@ -298,7 +298,7 @@ describe('bot-agent-setup-validation', () => {
     await claude.ok(pickB, pickB, ui)
     await claude.ok(opusFast, opusFast, ui)
     expect(await claudeErr('gemini-4-neon')).toMatch(/not available for claude/)
-    expect(await claudeErr('gemini-4-neon')).not.toMatch(/--model|orca agent models/)
+    expect(await claudeErr('gemini-4-neon')).not.toMatch(/--model|whale agent models/)
     expect(await claudeErr('default')).not.toMatch(/--model default/)
     await claude.fail({ setupEdit: { model: 'listed-b' } }, /signed out/)
 

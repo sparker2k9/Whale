@@ -1,5 +1,5 @@
 // The bot items file: forward-only migrations by `user_version`, each one transaction, and its rows'
-// shapes. A newer Orca's file opens read-only unless every step this build lacks left its floor alone.
+// shapes. A newer Whale's file opens read-only unless every step this build lacks left its floor alone.
 import type SyncDatabase from '../sqlite/sync-database'
 import {
   migrateSqliteSchema,
@@ -178,7 +178,7 @@ const BOT_ITEMS_INDEX_SQL = `
   CREATE INDEX IF NOT EXISTS idx_items_planned_activity ON items(owner_bot_id, MAX(last_activity_at, COALESCE(snoozed_until, last_activity_at)) ASC, number ASC) WHERE status = 'planned';
   CREATE INDEX IF NOT EXISTS idx_items_planned_owner_activity ON items(owner_bot_id, MAX(last_activity_at, COALESCE(snoozed_until, last_activity_at)) ASC, number ASC) WHERE status = 'planned' AND acts_for_accounts IS NULL;
   CREATE INDEX IF NOT EXISTS idx_item_events_item_mail_owed ON item_events(item_uid) WHERE mail = 'owed';
-  CREATE INDEX IF NOT EXISTS idx_item_events_waiting_check_back ON item_events(item_uid, id) WHERE kind = 'commented' AND json_extract(actor, '$.kind') = 'orca' AND json_extract(actor, '$.why') = 'check_back';`
+  CREATE INDEX IF NOT EXISTS idx_item_events_waiting_check_back ON item_events(item_uid, id) WHERE kind = 'commented' AND json_extract(actor, '$.kind') = 'whale' AND json_extract(actor, '$.why') = 'check_back';`
 
 const ACTIVE_ITEM_LINKS_TRIGGERS_SQL = `
   CREATE INDEX IF NOT EXISTS idx_active_item_links_uid
@@ -288,7 +288,7 @@ export type BotItemRecord = {
   chatId: string
   source: BotItemSource
   madeBy: BotItemMadeBy | null
-  /** The teammates it is for, by Orca account, sorted; null: the owner's. */
+  /** The teammates it is for, by Whale account, sorted; null: the owner's. */
   actsForAccounts: readonly string[] | null
   title: string
   description: string | null

@@ -9,7 +9,7 @@ import {
   collectAgentWorkspaceSet
 } from '../runtime/workspaces/process-listing/agent-workspace-set'
 import { recordCreatedWorktreeLineage } from '../runtime/workspaces/lineage/runtime-worktree-lineage-recording'
-import { OrcaRuntimeWithListManagedWorktrees } from '../runtime/workspaces/managed-workspace-operations'
+import { WhaleRuntimeWithListManagedWorktrees } from '../runtime/workspaces/managed-workspace-operations'
 import { WORKTREE_SHOW_METHOD } from '../runtime/rpc/methods/workspaces/worktree-show-method'
 import { updateRuntimeManagedWorktreeMetadata } from '../runtime/workspaces/metadata/runtime-managed-worktree-metadata'
 import { readHostBotWorkspacePlace } from './bot-workspace-place'
@@ -190,7 +190,7 @@ describe('explicit top-level placement from an agent home', () => {
     expect(topTarget).toEqual({ repoSelector: 'repo-demo' })
     const topWorkerRes = await controller.resolveCreate({
       noParent: true,
-      callerTerminalHandle: 'orca_session_id:sess-nova-home',
+      callerTerminalHandle: 'whale_session_id:sess-nova-home',
       callerAgentSessionId: 'sess-nova-home',
       orchestrationContext: dispatch
     })
@@ -220,7 +220,7 @@ describe('explicit top-level placement from an agent home', () => {
     const childWorkerRes = await controller.resolveCreate({
       parentWorkspace: childTarget.parentFolderWorkspace,
       noParent: false,
-      callerTerminalHandle: 'orca_session_id:sess-nova-home',
+      callerTerminalHandle: 'whale_session_id:sess-nova-home',
       callerAgentSessionId: 'sess-nova-home',
       orchestrationContext: dispatch
     })
@@ -340,7 +340,7 @@ describe('explicit top-level placement from an agent home', () => {
     }
 
     const showRaw = (row: ResolvedWorktree) =>
-      OrcaRuntimeWithListManagedWorktrees.prototype.showManagedWorktree.call(
+      WhaleRuntimeWithListManagedWorktrees.prototype.showManagedWorktree.call(
         stub({ store, resolveWorkspaceSelector: async () => row }),
         `id:${row.id}`
       )

@@ -1,7 +1,7 @@
 import { EventEmitter } from 'node:events'
 import { MessageChannel } from 'node:worker_threads'
 import { expect, it, vi } from 'vitest'
-import { OrcaRuntimeService } from '../runtime/orca-runtime'
+import { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { BackendDocumentPeers } from './backend-document-peers'
 import { createBackendTerminalIpcHost } from './backend-terminal-ipc-host'
 import { BackendTerminalPreview } from './backend-terminal-preview'
@@ -10,14 +10,14 @@ it('releases the preview grid before immediate reopen even with a full input bud
   const { port1, port2 } = new MessageChannel()
   vi.doMock('electron', () => ({ ipcRenderer: new EventEmitter() }))
   vi.doMock('../../shared/backend/desktop-core-owner-switch', () => ({
-    ORCA_DESKTOP_CORE_OWNER_IS_BACKEND: true
+    WHALE_DESKTOP_CORE_OWNER_IS_BACKEND: true
   }))
   vi.doMock('../../preload/backend/acquire-backend-port', () => ({
     acquireBackendPort: async () => ({ port: port2, incarnation: 'one' })
   }))
   const { terminalPreviewApi: api } =
     await import('../../preload/api/terminal/terminal-preview-bridge')
-  const runtime = new OrcaRuntimeService(null)
+  const runtime = new WhaleRuntimeService(null)
   const ptyId = 'folder:f-1@@serve-1'
   let size = { cols: 80, rows: 24 }
   runtime.setPtyController({

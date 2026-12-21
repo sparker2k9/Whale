@@ -42,6 +42,6 @@ export async function recordGroupWorker(
         groups.runtime.deliverPendingMessagesForHandle(handle)
       }
     }
-    groups.runtime.notifyMessageArrived(`orca_session_id:${bound.session}`, 'message')
+    groups.runtime.notifyMessageArrived(`whale_session_id:${bound.session}`, 'message')
   }
 }

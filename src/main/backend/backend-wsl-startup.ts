@@ -1,10 +1,10 @@
 /**
- * Main's WSL startup steps for the desktop backend core. With ORCA_DESKTOP_CORE_OWNER=backend main
+ * Main's WSL startup steps for the desktop backend core. With WHALE_DESKTOP_CORE_OWNER=backend main
  * skips its foundation, so the backend that loads the store runs them, in main's order around it.
  */
 import type { WslMoveBrowserCookieCopyDependencies } from '../persistence/moving-wsl-projects/desktop-state/wsl-move-browser-cookie-copy'
-import type { ProfileStateWslStartup } from '../orcad/profile-state/orcad-profile-state-startup'
-import { getProfileUserDataPath } from '../orca-profiles/profile-storage-paths'
+import type { ProfileStateWslStartup } from '../whaled/profile-state/whaled-profile-state-startup'
+import { getProfileUserDataPath } from '../whale-profiles/profile-storage-paths'
 import type { BackendBootstrap } from '../../shared/backend/backend-service-contract'
 import {
   adoptWslHostsGate,
@@ -26,7 +26,7 @@ export function backendWslMoveBrowserCookies(
   return {
     userDataPath,
     sessionsReady: () => false,
-    orcaProfileId: () => null,
+    whaleProfileId: () => null,
     listEnvironments: () => [],
     listBrowserProfiles: () => [],
     resolveHostStorage: sessionsNotReady,

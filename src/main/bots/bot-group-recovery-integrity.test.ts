@@ -116,7 +116,7 @@ it('reoffers the same item mailbox through six busy membership scans and a rehol
   store.put(group)
   const mail = db.insertMessage({
     from: BOT_ITEM_MAIL_SENDER,
-    orcaAuthored: 'item-mail',
+    whaleAuthored: 'item-mail',
     to: mailboxHandle,
     subject: 'Check'
   })
@@ -170,7 +170,7 @@ it.each(['tie', 'replyTie'])('keeps the latest preview after reopening an extrem
 })
 
 function contendedReply(stampBlocked?: Promise<void>) {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-room-news-'))
+  const dir = mkdtempSync(join(tmpdir(), 'whale-room-news-'))
   testState.dir = dir
   onTestFinished(async () => {
     vi.useRealTimers()

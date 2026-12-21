@@ -9,7 +9,7 @@ import type {
   BotGroupTakesOver,
   BotGroupTurnStretch
 } from '../../shared/bots/bot-group-turn-takeovers'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { requireStructuredHost } from './bot-chat-session'
 import type { JournalOperationWindowAnchors } from '../native-chat/agent-session-journal/journal-domain-operation-window'
 import { getStructuredAgentSessionHost } from '../native-chat/agent-session-wire/host/structured-agent-session-registry'
@@ -162,7 +162,7 @@ export function botChatJournal(
   }
 }
 
-export function botChatReads(runtime: OrcaRuntimeService): BotChatReads {
+export function botChatReads(runtime: WhaleRuntimeService): BotChatReads {
   // Tidy-up and group replies read messages and turns, never tool output.
   const window = async (
     sessionId: string,

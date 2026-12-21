@@ -1,8 +1,8 @@
 import type { Automation } from '../../shared/automations/automation-definition'
 import type { Bot } from '../../shared/bot-types'
 import type { AgentSessionExecutionLocation } from '../../shared/agent-session/lifecycle/agent-session-record'
-import type { OrcaSessionId } from '../../shared/agent-session/identity/orca-session-address'
-import { testOrcaSessionId } from '../../shared/agent-session/identity/orca-session-address-test-fixture'
+import type { WhaleSessionId } from '../../shared/agent-session/identity/whale-session-address'
+import { testWhaleSessionId } from '../../shared/agent-session/identity/whale-session-address-test-fixture'
 import { LOCAL_EXECUTION_HOST_ID } from '../../shared/execution-host/execution-host'
 import { folderWorkspaceKey } from '../../shared/workspace/identity/workspace-scope'
 import type { StructuredAgentSessionHost } from '../native-chat/agent-session-wire/host/structured-agent-session-host'
@@ -12,19 +12,19 @@ import {
   hostTestAttachParams,
   hostTestOperationId
 } from '../native-chat/agent-session-wire/host/testing/structured-agent-session-host-test-data.test-fixture'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import type { BotItemsRemote } from './bot-items-ops'
 import type { BotItemsStore } from './bot-items-store'
 
-export const HOME = testOrcaSessionId('9a1c4c55-1f7e-4c55-9d43-1b1a8c3c2100')
-export const TASK_CHAT = testOrcaSessionId('9a1c4c55-1f7e-4c55-9d43-1b1a8c3c2101')
-export const BG_TASK_CHAT = testOrcaSessionId('9a1c4c55-1f7e-4c55-9d43-1b1a8c3c2102')
-export const NO_TASK_CHAT = testOrcaSessionId('9a1c4c55-1f7e-4c55-9d43-1b1a8c3c2103')
+export const HOME = testWhaleSessionId('9a1c4c55-1f7e-4c55-9d43-1b1a8c3c2100')
+export const TASK_CHAT = testWhaleSessionId('9a1c4c55-1f7e-4c55-9d43-1b1a8c3c2101')
+export const BG_TASK_CHAT = testWhaleSessionId('9a1c4c55-1f7e-4c55-9d43-1b1a8c3c2102')
+export const NO_TASK_CHAT = testWhaleSessionId('9a1c4c55-1f7e-4c55-9d43-1b1a8c3c2103')
 export const testChatId = (n: number) =>
-  testOrcaSessionId(`9a1c4c55-1f7e-4c55-9d43-1b1a8c3c21${String(n).padStart(2, '0')}`)
+  testWhaleSessionId(`9a1c4c55-1f7e-4c55-9d43-1b1a8c3c21${String(n).padStart(2, '0')}`)
 export const newerChats = (count: number) =>
   Array.from({ length: count }, (_, index) =>
-    testOrcaSessionId(`9a1c4c55-1f7e-4c55-9d43-${String(index).padStart(12, '0')}`)
+    testWhaleSessionId(`9a1c4c55-1f7e-4c55-9d43-${String(index).padStart(12, '0')}`)
   )
 export const HOME_FOLDER_ID = 'fw-bot-2100'
 export const MAIL = { kind: 'agent' as const, senders: [], orchestration: null }
@@ -52,7 +52,7 @@ export const makeBot = (chatSessionId: string = HOME): Bot => ({
 
 // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: narrow test stubs for real host/store invariants.
 export const asStub = <T>(stub: unknown) => stub as T
-export const asRuntime = (stub: unknown) => asStub<OrcaRuntimeService>(stub)
+export const asRuntime = (stub: unknown) => asStub<WhaleRuntimeService>(stub)
 
 export const botLoc = (
   workspaceId = folderWorkspaceKey(HOME_FOLDER_ID)
@@ -77,7 +77,7 @@ export const asyncItemsRemote = (store: BotItemsStore, onItemsRead?: () => void)
 
 export const attachChat = (
   host: StructuredAgentSessionHost,
-  sessionId: OrcaSessionId,
+  sessionId: WhaleSessionId,
   threadId: string,
   location = botLoc()
 ) =>

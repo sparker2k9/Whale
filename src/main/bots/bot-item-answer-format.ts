@@ -8,7 +8,7 @@ import { botItemAnswersText } from '../../shared/bots/bot-item-answer-lines'
 import { BOT_ITEM_LIMITS } from '../../shared/bots/bot-items'
 import type { ConnectorItemAnswerPayload } from '../../shared/connector-item-ask-contract'
 import type { ExternalConversationLink } from '../../shared/connectors/external-conversation-link'
-import { getProfileUserDataPath } from '../orca-profiles/profile-storage-paths'
+import { getProfileUserDataPath } from '../whale-profiles/profile-storage-paths'
 import {
   knownHostInstallationId,
   loadOrCreateHostInstallationId

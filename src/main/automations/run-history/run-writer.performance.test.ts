@@ -6,7 +6,7 @@ import {
   AUTOMATION_RUN_CANCELLED_ERROR,
   type AutomationRun
 } from '../../../shared/automations/history/automation-run'
-import type { PersistedState } from '../../../shared/orca-profiles/persisted-state-types'
+import type { PersistedState } from '../../../shared/whale-profiles/persisted-state-types'
 import type { Automation } from '../../../shared/automations/automation-definition'
 import { WAIT_EXPIRY_MS } from '../../../shared/automation-once'
 import {

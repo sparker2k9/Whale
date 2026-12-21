@@ -5,7 +5,7 @@ import { setStructuredAgentSessionHost } from '../native-chat/agent-session-wire
 import type { StructuredAgentSessionHost } from '../native-chat/agent-session-wire/host/structured-agent-session-host'
 import { agentSessionRecordFixture } from '../native-chat/testing/agent-session-record-test-fixture'
 import { OrchestrationDb } from '../runtime/orchestration/db/orchestration-db'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import type { Bot } from '../../shared/bot-types'
 import { botHomeMailSession } from './bot-mail-chat'
 
@@ -75,7 +75,7 @@ function makeRig(extraTabs: number, retired = false) {
     ensureStructuredAgentSessionHost: ensureHost
   }
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: runtime stub for botHomeMailSession perf contract.
-  const runtime = runtimeFields as unknown as OrcaRuntimeService
+  const runtime = runtimeFields as unknown as WhaleRuntimeService
   return { bot, chats, mail, publishTab, listConversations, ensureHost, runtime }
 }
 

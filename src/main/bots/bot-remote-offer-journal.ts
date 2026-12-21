@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto'
 import type { Bot } from '../../shared/bot-types'
 import { withAcceptedOffer } from '../../shared/bots/bot-proposal'
-import { serializeOrcadMigrationValue } from '../../shared/orcad-migration/orcad-migration-manifest'
+import { serializeWhaledMigrationValue } from '../../shared/whaled-migration/whaled-migration-manifest'
 import {
   botOfferSourceKey,
   type BotOfferDestinationState,
@@ -14,14 +14,14 @@ import {
 import type { BotOfferStore } from './bot-controller-store'
 
 export function botOfferCreateDigest(create: BotRemoteOfferCreateParams): string {
-  return createHash('sha256').update(serializeOrcadMigrationValue(create)).digest('hex')
+  return createHash('sha256').update(serializeWhaledMigrationValue(create)).digest('hex')
 }
 
 function sameReservation(
   left: BotRemoteOfferReservation,
   right: BotRemoteOfferReservation
 ): boolean {
-  return serializeOrcadMigrationValue(left) === serializeOrcadMigrationValue(right)
+  return serializeWhaledMigrationValue(left) === serializeWhaledMigrationValue(right)
 }
 
 export function readBotOfferSource(store: BotOfferStore, offer: BotOfferKey) {

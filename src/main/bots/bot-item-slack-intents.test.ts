@@ -6,7 +6,7 @@ import { botItemEventId } from '../../shared/bots/bot-items'
 import type { AgentJournalRenderItem } from '../../shared/agent-session/journal/agent-session-journal-types'
 import type { ConnectorMessageAsker } from '../../shared/connector-message-asker'
 import { JournalWindowNotIndexed } from '../native-chat/agent-session-journal/journal-operation-window-sends'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import type { OrchestrationDb } from '../runtime/orchestration/db/orchestration-db'
 import {
   readBotTurnStart,
@@ -43,7 +43,7 @@ vi.mock('./bot-chat-session', () => ({
     })
   })
 }))
-vi.mock('../orca-profiles/profile-storage-paths', () => ({ getProfileUserDataPath: () => '/tmp' }))
+vi.mock('../whale-profiles/profile-storage-paths', () => ({ getProfileUserDataPath: () => '/tmp' }))
 vi.mock('../runtime/hosts/platform-probe/host-descriptor', () => ({
   knownHostInstallationId: () => 'host-1',
   loadOrCreateHostInstallationId: async () => 'host-1'
@@ -91,7 +91,7 @@ const slackMsg = (asker: Partial<ConnectorMessageAsker> = {}): AgentJournalRende
   }
 })
 
-const orcaMsg = (text: string, memorySource?: string): AgentJournalRenderItem => ({
+const whaleMsg = (text: string, memorySource?: string): AgentJournalRenderItem => ({
   itemId: 'msg-2',
   revision: 1,
   sequence: 2,
@@ -128,7 +128,7 @@ describe('bot item Slack origin provenance and transactional intents', () => {
   afterEach(() => dirs.splice(0).forEach((d) => rmSync(d, { recursive: true, force: true })))
 
   const openDb = (options?: { slackIntentsEnabled?: boolean }) => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-slack-intents-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-slack-intents-'))
     dirs.push(dir)
     const path = join(dir, 'bot-items.sqlite')
     return { path, store: BotItemsStore.open(path, options) }
@@ -205,7 +205,7 @@ describe('bot item Slack origin provenance and transactional intents', () => {
       },
       { newestWindow: [slackMsg({ via: { userId: 'UBOT2', name: 'OtherBot' } })] },
       { newestWindow: [slackMsg({ app: true })] },
-      { newestWindow: [slackMsg(), orcaMsg('Private note')] },
+      { newestWindow: [slackMsg(), whaleMsg('Private note')] },
       { newestWindow: [slackMsg({ url: undefined })] },
       { newestWindow: [slackMsg({ url: 'https://acme.slack.com/archives/C1/p17001' })] }
     ]
@@ -225,7 +225,7 @@ describe('bot item Slack origin provenance and transactional intents', () => {
       })
     expect(check({ rootItemId: null, actingOnRequestId: null, requestIds: [] }, [])).toBe(false)
     expect(check(base.turn, [slackMsg()])).toBe(false)
-    expect(check({ ...base.turn, typedByOwner: true }, [orcaMsg('Private')])).toBe(true)
+    expect(check({ ...base.turn, typedByOwner: true }, [whaleMsg('Private')])).toBe(true)
     expect(check({ ...base.turn, automationRun: true }, [])).toBe(true)
     const foreignUrl = 'https://app.slack.com/client/T1/C2/thread/C2-9.1'
     expect(
@@ -320,7 +320,7 @@ describe('bot item Slack origin provenance and transactional intents', () => {
     reopened.dispose()
   })
 
-  it('marks partial Orca answers continue_in_orca, keeps plain comments open, and preserves waiting structured asks', () => {
+  it('marks partial Whale answers continue_in_whale, keeps plain comments open, and preserves waiting structured asks', () => {
     const { store } = openDb({ slackIntentsEnabled: true })
     const uid = addItem(store)
     store.set(
@@ -350,7 +350,7 @@ describe('bot item Slack origin provenance and transactional intents', () => {
     expectSingleIntent(store, uid, {
       cycle: askEvent,
       state: 'terminal',
-      terminalReason: 'continue_in_orca',
+      terminalReason: 'continue_in_whale',
       revision: 2
     })
     store.dispose()
@@ -488,7 +488,7 @@ describe('bot item Slack origin provenance and transactional intents', () => {
     recovered.dispose()
   })
 
-  it('replays multi-action downgraded answer + later ask with answered (not continue_in_orca) and tolerates additive columns', () => {
+  it('replays multi-action downgraded answer + later ask with answered (not continue_in_whale) and tolerates additive columns', () => {
     const { path, store } = openDb({ slackIntentsEnabled: true })
     const uid = addItem(store, 'Multi-action replay')
     store.set(
@@ -600,7 +600,7 @@ describe('bot item Slack origin provenance and transactional intents', () => {
           replyTarget: () => null
         }),
         getConnectorCloud: () => ({ signedInAccount: () => 'acct-1' })
-      }) as unknown as OrcaRuntimeService
+      }) as unknown as WhaleRuntimeService
     const mkLink = (externalId: string) => ({
       source: 'slack' as const,
       externalId,
@@ -638,7 +638,7 @@ describe('bot item Slack origin provenance and transactional intents', () => {
 
     // 3. Home chat stays indexedOnly; automation & foreign thread fail closed.
     await expect(start(null)).rejects.toThrow('journal window needs the whole conversation')
-    mockHost.items = [orcaMsg('Run', 'Scheduled check'), turnRow('at1', 2)]
+    mockHost.items = [whaleMsg('Run', 'Scheduled check'), turnRow('at1', 2)]
     expect([(await start(chLink)).slackOrigin, await suppress(chLink)]).toEqual([null, true])
     const fUrl = 'https://app.slack.com/client/T1/C2/thread/C2-9.1'
     mockHost.items = [
@@ -650,7 +650,7 @@ describe('bot item Slack origin provenance and transactional intents', () => {
   })
 
   it('creates zero intents by default, updates live in the DB worker without retroactive spam, and retires open intents on disable', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-slack-intents-worker-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-slack-intents-worker-'))
     dirs.push(dir)
     const dbPath = join(dir, 'bot-items.sqlite')
     let enabled = false
@@ -705,11 +705,11 @@ describe('bot item Slack origin provenance and transactional intents', () => {
         expect.objectContaining({ itemUid: liveUid, state: 'open', revision: 1 })
       ])
 
-      // Toggle ON -> OFF: stops new intents live and retires open intents for this host with continue_in_orca.
+      // Toggle ON -> OFF: stops new intents live and retires open intents for this host with continue_in_whale.
       enabled = false
       const retired = await remote.retireSlackIntents(
         { hostId: MATCHING_ORIGIN.hostId, all: true },
-        'continue_in_orca',
+        'continue_in_whale',
         1400
       )
       expect(retired).toBe(1)
@@ -717,7 +717,7 @@ describe('bot item Slack origin provenance and transactional intents', () => {
         expect.objectContaining({
           itemUid: liveUid,
           state: 'terminal',
-          terminalReason: 'continue_in_orca',
+          terminalReason: 'continue_in_whale',
           revision: 2
         })
       ])

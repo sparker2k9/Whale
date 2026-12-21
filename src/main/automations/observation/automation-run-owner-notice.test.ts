@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { formatOrcaSessionAddress } from '../../../shared/agent-session/identity/orca-session-address'
-import { testOrcaSessionId } from '../../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { formatWhaleSessionAddress } from '../../../shared/agent-session/identity/whale-session-address'
+import { testWhaleSessionId } from '../../../shared/agent-session/identity/whale-session-address-test-fixture'
 import { agentJournalSubmissionKey } from '../../../shared/agent-session/journal/agent-session-journal-item-key'
 import type {
   AgentJournalRenderItem,
@@ -10,7 +10,7 @@ import type { AgentSessionStatusSummary } from '../../../shared/agent-session/ag
 import type { Automation } from '../../../shared/automations/automation-definition'
 import type { AutomationRun } from '../../../shared/automations/history/automation-run'
 import { setStructuredAgentSessionHost } from '../../native-chat/agent-session-wire/host/structured-agent-session-registry'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { OrchestrationDb } from '../../runtime/orchestration/db/orchestration-db'
 import { automationRunOperationId } from '../launch/automation-run-operation'
 import {
@@ -25,14 +25,14 @@ import {
 import { observeAutomationChatRun } from './runtime-chat-run-observer'
 
 const NOW = Date.parse('2026-12-10T10:00:00Z')
-const STARTER_SESSION = testOrcaSessionId('11111111-1111-4111-8111-111111111111')
-const RUN_CHAT_SESSION = testOrcaSessionId('22222222-2222-4222-8222-222222222222')
-const BOT_HOME_SESSION = testOrcaSessionId('33333333-3333-4333-8333-333333333333')
-const UNRELATED_SESSION = testOrcaSessionId('44444444-4444-4444-8444-444444444444')
+const STARTER_SESSION = testWhaleSessionId('11111111-1111-4111-8111-111111111111')
+const RUN_CHAT_SESSION = testWhaleSessionId('22222222-2222-4222-8222-222222222222')
+const BOT_HOME_SESSION = testWhaleSessionId('33333333-3333-4333-8333-333333333333')
+const UNRELATED_SESSION = testWhaleSessionId('44444444-4444-4444-8444-444444444444')
 
-const STARTER_ADDRESS = formatOrcaSessionAddress(STARTER_SESSION)
-const BOT_HOME_ADDRESS = formatOrcaSessionAddress(BOT_HOME_SESSION)
-const UNRELATED_ADDRESS = formatOrcaSessionAddress(UNRELATED_SESSION)
+const STARTER_ADDRESS = formatWhaleSessionAddress(STARTER_SESSION)
+const BOT_HOME_ADDRESS = formatWhaleSessionAddress(BOT_HOME_SESSION)
+const UNRELATED_ADDRESS = formatWhaleSessionAddress(UNRELATED_SESSION)
 
 function makeRun(overrides: Partial<AutomationRun> = {}): AutomationRun {
   return {
@@ -186,7 +186,7 @@ function createHarness(): ObserverHarness {
         bots: {
           list: () => [{ id: 'bot-1', chatSessionId: BOT_HOME_SESSION }]
         }
-      } as unknown as OrcaRuntimeService
+      } as unknown as WhaleRuntimeService
       const controller = new AbortController()
       // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: test fixture supplies the fields the observer reads
       const fullAutomation = {
@@ -266,8 +266,8 @@ describe('automation run owner notices', () => {
         'run-42',
         RUN_CHAT_SESSION,
         'Run rm -rf build',
-        'orca automations runs --id auto-1',
-        'orca automations cancel-run --id auto-1 --run run-42'
+        'whale automations runs --id auto-1',
+        'whale automations cancel-run --id auto-1 --run run-42'
       ]) {
         expect(sent?.body).toContain(expected)
       }
@@ -310,8 +310,8 @@ describe('automation run owner notices', () => {
         priority: 'high'
       })
       expect(quiet?.body).toContain('10 min')
-      expect(quiet?.body).toContain('orca automations runs --id auto-1')
-      expect(quiet?.body).toContain('orca automations cancel-run --id auto-1 --run run-42')
+      expect(quiet?.body).toContain('whale automations runs --id auto-1')
+      expect(quiet?.body).toContain('whale automations cancel-run --id auto-1 --run run-42')
       expect(harness.notified).toHaveLength(2)
       afterRestart.abort()
     })

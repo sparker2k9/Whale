@@ -17,7 +17,7 @@ import type {
   LinkedSkillListing,
   LinkedSkills
 } from '../native-chat/native-chat-skill-roots'
-import { getProfileUserDataPath } from '../orca-profiles/profile-storage-paths'
+import { getProfileUserDataPath } from '../whale-profiles/profile-storage-paths'
 import { retireAtRestCommandContext } from '../native-chat/agent-session-wire/options/at-rest-command-context'
 import { isDefinitiveAbsence } from '../../shared/errors/definitive-filesystem-absence'
 import { folderWorkspaceKey } from '../../shared/workspace/identity/workspace-scope'
@@ -26,7 +26,7 @@ import { folderWorkspaceKey } from '../../shared/workspace/identity/workspace-sc
 const SKILL_FOLDERS = ['.agents', '.claude'] as const
 const MAX_SKILL_FILE_BYTES = 256 * 1024
 
-/** An admitted skill, with the real folder its link in Orca's folder points to. */
+/** An admitted skill, with the real folder its link in Whale's folder points to. */
 export type ScannedSkill = LinkedProjectSkill & { folder: string }
 
 type ScannedProject = { skillsDir: string; skills: ScannedSkill[] }
@@ -164,7 +164,7 @@ async function syncLinks(skillsDir: string, links: ReadonlyMap<string, string>):
     const path = join(skillsDir, link)
     await symlink(target, path, process.platform === 'win32' ? 'junction' : 'dir').catch(
       async (error: NodeJS.ErrnoException) => {
-        // Taken counts only when it is this link (another Orca process made it); anything else
+        // Taken counts only when it is this link (another Whale process made it); anything else
         // there is left alone, and the sync fails so the chat gets the list instead.
         if (error.code !== 'EEXIST' || (await realpath(path).catch(() => null)) !== target) {
           throw error

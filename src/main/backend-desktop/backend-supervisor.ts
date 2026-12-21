@@ -7,9 +7,9 @@ import {
   type BackendConnectionState,
   type BackendSupervisorRole
 } from '../../shared/backend/backend-service-contract'
-import { ORCA_DESKTOP_CORE_OWNER_IS_BACKEND } from '../../shared/backend/desktop-core-owner-switch'
-import { ManagedOrcadEventWindow } from '../managed-server/lifecycle/orcad-managed-event-window'
-import { ORCAD_SHUTDOWN_DEADLINE_MS } from '../orcad/host-lifecycle/managed-stop/orcad-stop-deadlines'
+import { WHALE_DESKTOP_CORE_OWNER_IS_BACKEND } from '../../shared/backend/desktop-core-owner-switch'
+import { ManagedWhaledEventWindow } from '../managed-server/lifecycle/whaled-managed-event-window'
+import { WHALED_SHUTDOWN_DEADLINE_MS } from '../whaled/host-lifecycle/managed-stop/whaled-stop-deadlines'
 import {
   backendDocumentRole,
   BackendIdleStopTimer,
@@ -42,7 +42,7 @@ export class BackendSupervisor {
   private desiredRunning = true
   private exited: Promise<void> = Promise.resolve()
   private restartTimer: ReturnType<typeof setTimeout> | undefined
-  private readonly failures = new ManagedOrcadEventWindow(5 * 60_000, Date.now)
+  private readonly failures = new ManagedWhaledEventWindow(5 * 60_000, Date.now)
   private incarnation: string | undefined
   private readonly documents: BackendDocumentPortBroker
   private readonly connectionTracker: ReturnType<typeof createConnectionStateTracker>
@@ -67,7 +67,7 @@ export class BackendSupervisor {
     if (!capturedBootstrap) {
       throw new Error('Backend paths were not captured during preflight.')
     }
-    this.role = options?.role ?? (ORCA_DESKTOP_CORE_OWNER_IS_BACKEND ? 'runtime' : 'usage')
+    this.role = options?.role ?? (WHALE_DESKTOP_CORE_OWNER_IS_BACKEND ? 'runtime' : 'usage')
     this.documents = new BackendDocumentPortBroker({
       tracksTerminalWindows: this.role === 'runtime',
       isDesiredRunning: () => this.desiredRunning,
@@ -205,7 +205,7 @@ export class BackendSupervisor {
         control: this.control,
         exited: this.exited,
         isCurrentChild: (candidate) => this.child === candidate,
-        deadlineMs: ORCAD_SHUTDOWN_DEADLINE_MS + 1_000
+        deadlineMs: WHALED_SHUTDOWN_DEADLINE_MS + 1_000
       })
     })()
     return this.stopping
@@ -235,10 +235,10 @@ export class BackendSupervisor {
 
   private async ensureReady(explicit: boolean): Promise<void> {
     if (!this.desiredRunning) {
-      throw new Error('Orca is shutting down.')
+      throw new Error('Whale is shutting down.')
     }
     if (explicit && this.disposeFailedStartup && !this.disposeFailedStartup()) {
-      throw new Error('Previous Orca backend process is still shutting down. Try again shortly.')
+      throw new Error('Previous Whale backend process is still shutting down. Try again shortly.')
     }
     if (this.ready) {
       return this.ready
@@ -256,8 +256,8 @@ export class BackendSupervisor {
       store: this.store,
       options: this.options,
       stallTimeoutMs: this.options?.stallTimeoutMs ?? BACKEND_RPC_STALL_TIMEOUT_MS,
-      startupTimeoutMs: this.options?.startupProgressTimeoutMs ?? ORCAD_SHUTDOWN_DEADLINE_MS * 2,
-      killExitGraceMs: this.options?.killExitGraceMs ?? ORCAD_SHUTDOWN_DEADLINE_MS,
+      startupTimeoutMs: this.options?.startupProgressTimeoutMs ?? WHALED_SHUTDOWN_DEADLINE_MS * 2,
+      killExitGraceMs: this.options?.killExitGraceMs ?? WHALED_SHUTDOWN_DEADLINE_MS,
       isCurrent: (candidate) => this.child === candidate,
       isDesiredRunning: () => this.desiredRunning,
       isIdleRetired: (candidate) => this.idleRetired.has(candidate),

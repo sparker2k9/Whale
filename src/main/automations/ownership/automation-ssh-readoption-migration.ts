@@ -1,6 +1,6 @@
 import type { Automation } from '../../../shared/automations/automation-definition'
 import type { AutomationRun } from '../../../shared/automations/history/automation-run'
-import type { PersistedUIState } from '../../../shared/orca-profiles/persisted-ui-state-types'
+import type { PersistedUIState } from '../../../shared/whale-profiles/persisted-ui-state-types'
 import type {
   TaskSourceContext,
   WorkspaceRunContext

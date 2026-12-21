@@ -14,12 +14,12 @@ import {
 } from './bot-item-slack-origin'
 
 type Reason = ConnectorItemAskTerminalReason
-const REASONS = new Set<string>(['answered', 'continue_in_orca', 'done', 'canceled', 'moved_on'])
+const REASONS = new Set<string>(['answered', 'continue_in_whale', 'done', 'canceled', 'moved_on'])
 const DDL = `CREATE TABLE IF NOT EXISTS item_slack_intents (
   item_uid TEXT NOT NULL, cycle INTEGER NOT NULL, account_id TEXT NOT NULL, host_id TEXT NOT NULL,
   bot_id TEXT NOT NULL, root_chat_id TEXT NOT NULL, source TEXT NOT NULL, external_id TEXT NOT NULL,
   state TEXT NOT NULL CHECK(state IN ('open', 'terminal')), desired_event INTEGER NOT NULL, revision INTEGER NOT NULL,
-  terminal_reason TEXT CHECK(terminal_reason IS NULL OR terminal_reason IN ('answered', 'continue_in_orca', 'done', 'canceled', 'moved_on')),
+  terminal_reason TEXT CHECK(terminal_reason IS NULL OR terminal_reason IN ('answered', 'continue_in_whale', 'done', 'canceled', 'moved_on')),
   acked_revision INTEGER NOT NULL DEFAULT 0, updated_at INTEGER NOT NULL, PRIMARY KEY (item_uid, cycle)
 ) WITHOUT ROWID;
 CREATE INDEX IF NOT EXISTS idx_item_slack_intents_dirty ON item_slack_intents(item_uid, cycle) WHERE item_uid != '' AND revision > acked_revision;
@@ -137,7 +137,7 @@ const terminalReason = (
     ? to
     : to === 'working' && cause === 'answer'
       ? pairWaitingAsk(db, uid, upToId).ask !== null
-        ? 'continue_in_orca'
+        ? 'continue_in_whale'
         : 'answered'
       : 'moved_on'
 

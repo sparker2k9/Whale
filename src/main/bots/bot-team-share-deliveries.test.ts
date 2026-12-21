@@ -60,7 +60,7 @@ function accept(shareId: string, accountId: string) {
     kind: 'share_accept' as const,
     deliveryId: 'd1',
     expiresAt: 10,
-    conversation: { source: 'orca' as const, externalId: shareId },
+    conversation: { source: 'whale' as const, externalId: shareId },
     shareId,
     botId: 'bot-1',
     accountId,
@@ -114,7 +114,7 @@ describe('share accept on the host', () => {
     let listed = shares
     const bots = { list: () => [{ id: 'bot-1', shares: listed }] }
     const store = new BotShareDeviceStore(
-      mkdtempSync(join(tmpdir(), 'orca-share-race-')),
+      mkdtempSync(join(tmpdir(), 'whale-share-race-')),
       (grant) => botSharedWithAccount(bots.list(), grant)
     )
     let deviceId = ''
@@ -199,7 +199,7 @@ describe('invite resolved on the host', () => {
     kind: 'share_resolved' as const,
     deliveryId: 'd2',
     expiresAt: 10,
-    conversation: { source: 'orca' as const, externalId: 'share-carol' },
+    conversation: { source: 'whale' as const, externalId: 'share-carol' },
     shareId: 'share-carol',
     botId: 'bot-1',
     email: 'carol@example.com',

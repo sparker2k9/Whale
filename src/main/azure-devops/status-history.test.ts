@@ -37,7 +37,7 @@ function serveStatuses({
   latestCommit?: PostedStatus[]
   continuationToken?: string
 }): void {
-  vi.stubEnv('ORCA_AZURE_DEVOPS_API_BASE_URL', '')
+  vi.stubEnv('WHALE_AZURE_DEVOPS_API_BASE_URL', '')
   setMainHttpClient({
     fetch: async (input: string | URL) => {
       const url = new URL(input)

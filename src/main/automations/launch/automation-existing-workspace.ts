@@ -5,13 +5,13 @@ import {
 } from '../../../shared/execution-host/execution-host'
 import { automationRunFailure } from '../../../shared/automations/history/automation-run-failure-copy'
 import type { Automation } from '../../../shared/automations/automation-definition'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { AutomationDispatchRefusedError } from '../dispatch/automation-launch-runner'
 import type { AutomationRepoRunTarget } from '../ownership/run-target-resolution'
 
 /** A missing workspace or one owned by a paired server is a typed skip, never a fresh local launch. */
 export async function resolveLocalExistingWorkspace(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   automation: Automation,
   target: AutomationRepoRunTarget
 ) {

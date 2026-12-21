@@ -23,7 +23,7 @@ import { dispatchDelivery, type SendDelivery } from '../connector-cloud/connecto
 import { fakeMachine, fakeSeam } from '../connector-cloud/fake-connector-seam.test-fixture'
 import { setStructuredAgentSessionHost } from '../native-chat/agent-session-wire/host/structured-agent-session-registry'
 import { OrchestrationDb } from '../runtime/orchestration/db/orchestration-db'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { actAsBot, type ConnectorActError } from '../runtime/rpc/methods/connector-act'
 import { wakingMessageRef } from '../runtime/rpc/methods/connector-react'
 import { readBotTurnStart } from '../runtime/rpc/methods/orchestration/messaging/bot-turn-origin'
@@ -345,8 +345,8 @@ describe('opaque Slack thread consumers', () => {
         externalId: `${TEAM_ID}:${CHANNEL_ID}:${THREAD_TS}:UBOT`
       })
     ).toBe(TEAM_ID)
-    expect(workspaceOfConversation({ source: 'github', externalId: 'stablyai/orca:42' })).toBe(
-      'stablyai/orca'
+    expect(workspaceOfConversation({ source: 'github', externalId: 'sparker2k9/Whale:42' })).toBe(
+      'sparker2k9/Whale'
     )
     expect(
       workspaceOfConversation({ source: 'linear', externalId: 'trigger:sha256deadbeef' })
@@ -402,7 +402,7 @@ describe('opaque Slack thread consumers', () => {
       getExistingOrchestrationDb: () => currentDb,
       getExternalConversationSeam: () => ({ replyTarget: () => currentTarget }),
       bots: { list: () => [] }
-    } as unknown as OrcaRuntimeService
+    } as unknown as WhaleRuntimeService
 
     const withPlace = await readBotTurn(runtime, db, 'session-1')
     expect(withPlace.conversation).toEqual({ ...OPAQUE, slackPlace: PLACE })

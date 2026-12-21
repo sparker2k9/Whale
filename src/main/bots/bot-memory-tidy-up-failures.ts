@@ -23,7 +23,7 @@ export function tidyUpFailureLimitReached(
   return failedLooksInARow(tidyUpRunsSinceOn(state, bot)) >= LOOK_FAILURES_TO_TURN_OFF
 }
 
-/** Whether Orca, not the owner, turned it off: the error it stopped on, else null. */
+/** Whether Whale, not the owner, turned it off: the error it stopped on, else null. */
 export function tidyUpTurnedOff(state: BotTidyUpState, bot: Pick<Bot, 'tidyUp'>): string | null {
   return !botTidyUp(bot).on && tidyUpFailureLimitReached(state, bot)
     ? (state.runs.at(-1)?.error ?? null)

@@ -6,7 +6,7 @@ import {
   type BotChangeScope,
   type BotNeedsYouCounts
 } from '../../shared/bots/bot-change-scope'
-import { getProfileUserDataPath } from '../orca-profiles/profile-storage-paths'
+import { getProfileUserDataPath } from '../whale-profiles/profile-storage-paths'
 import { retainedItemAttachmentUploads } from './bot-item-attachment-retention'
 import { botItemViewsFromRows, type BotItemViewDeps } from './bot-item-views'
 import { BotItemWorkerLinks } from './bot-item-worker-links'
@@ -93,7 +93,7 @@ export class BotItemsHost {
       store: () => this.openedStore(),
       join: this.join,
       sessionOf: (dispatchId) => {
-        const session = db()?.getDispatchContextById(dispatchId)?.assignee_orca_session_id
+        const session = db()?.getDispatchContextById(dispatchId)?.assignee_whale_session_id
         return session ? deps.chatRoot(session) : null
       },
       root: deps.chatRoot,

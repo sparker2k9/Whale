@@ -6,7 +6,7 @@ import { setGitHubWorkItemMutationPort } from '../github/work-items/github-work-
 import type { IpcHandleRegistrar } from '../ipc/lazy-ipc-handle-group'
 import { registerGitHubPRRefreshHandlers } from '../ipc/source-control/github-pr-refresh-handlers'
 import type { Store } from '../persistence/loading-store/store'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { registerLazyBackendIpcGroup } from './backend-core-ipc-host'
 import type { BackendExposedCoreServices } from './core-runtime'
 
@@ -81,8 +81,8 @@ const GITHUB_ISSUE_MUTATION_CHANNELS = [
 
 const GITHUB_ACCOUNT_CHANNELS = [
   'gh:viewer',
-  'gh:checkOrcaStarred',
-  'gh:starOrca',
+  'gh:checkWhaleStarred',
+  'gh:starWhale',
   'gh:rateLimit',
   'gh:diagnoseAuth',
   'gh:listBindableAccounts',
@@ -91,7 +91,7 @@ const GITHUB_ACCOUNT_CHANNELS = [
 
 export type RegisterBackendIntegrationIpcOptions = {
   registrar: IpcHandleRegistrar
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
   store: Store
   services: BackendExposedCoreServices
   hasLiveDesktopRenderer: () => boolean

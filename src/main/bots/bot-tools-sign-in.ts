@@ -66,7 +66,7 @@ export function forgetBotToolSignIns(botId: string, name?: string): void {
 }
 
 /** Claude on a Windows host opens its own browser there, so its sign-in asked from another computer
- *  (a paired device or a teammate's Orca) is refused rather than opened on the host's screen. */
+ *  (a paired device or a teammate's Whale) is refused rather than opened on the host's screen. */
 function refuseHostBrowserSignIn(caller: RpcCallerIdentity | undefined): void {
   if (process.platform === 'win32' && caller?.kind === 'paired-device') {
     throw new Error('This tool signs in on the computer the agent runs on. Sign in to it there.')
@@ -222,7 +222,7 @@ async function waitUntil(timeoutMs: number, done: () => Promise<boolean>): Promi
   return false
 }
 
-// Claude hands BROWSER the page; this writes it where Orca reads it and opens nothing.
+// Claude hands BROWSER the page; this writes it where Whale reads it and opens nothing.
 const LINK_HELPER = `#!/bin/sh\nprintf '%s' "$1" > "$0.tmp" && mv "$0.tmp" "$0.link"\n`
 
 /** `claude mcp login` needs a terminal; it waits on its own localhost callback until the browser returns. */
@@ -234,7 +234,7 @@ async function claudeLogin(
   const folder = await claudeSignInFolder(cli, servers)
   // Windows has no sh for the helper, so Claude opens the browser there itself.
   const capture = process.platform !== 'win32'
-  const dir = await mkdtemp(join(tmpdir(), 'orca-bot-tool-sign-in-'))
+  const dir = await mkdtemp(join(tmpdir(), 'whale-bot-tool-sign-in-'))
   const helper = join(dir, 'browser')
   if (capture) {
     await writeFile(helper, LINK_HELPER, { mode: 0o700 })

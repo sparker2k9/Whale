@@ -1,4 +1,4 @@
-import { visibleRepos } from '../persistence/migrating-orcad-catalog/source/catalog/orcad-source-visibility'
+import { visibleRepos } from '../persistence/migrating-whaled-catalog/source/catalog/whaled-source-visibility'
 import {
   getRepoExecutionHostId,
   LOCAL_EXECUTION_HOST_ID
@@ -33,7 +33,7 @@ import { registerProjectWorkspaceHandlers } from '../ipc/repos/project-workspace
 import { registerProjectGroupHandlers } from '../ipc/repos/project-group-handlers'
 import { registerFolderWorkspaceHandlers } from '../ipc/repos/folder-workspace-handlers'
 import type { Store } from '../persistence/loading-store/store'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { configureWindowsHostGitEnvironmentReadiness } from '../git/command-runner/host-routing/windows-host-git-environment'
 import { installProjectRuntimeGitRouter } from '../workspaces/execution-host/project-runtime-git-router'
 
@@ -70,7 +70,7 @@ export function registerBackendCatalogIpcHandlers(options: {
   userDataPath: string
   rewatchMountedPaths: (paths: ReadonlySet<string>) => void
   store: Store
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
   hostSend: (
     senderId: number | null,
     channel: BackendCoreIpcHostSendChannel,
@@ -215,7 +215,7 @@ const BASE_REF_QUERY_CHANNELS = [
 export function registerCatalogHandlers(
   mainWindow: Parameters<typeof registerRepoCatalogHandlers>[0],
   store: Store,
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   registrar: IpcHandleRegistrar,
   registerLazy: typeof registerLazyIpcHandleGroup,
   broadcastWhenWslDistroRunning?: (distro: string, key: string) => void

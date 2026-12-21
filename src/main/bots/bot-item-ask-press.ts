@@ -13,7 +13,7 @@ import {
 import type { ExternalConversationLink } from '../../shared/connectors/external-conversation-link'
 import { slackActionArgs } from '../connector-cloud/connector-slack-text'
 import type { Delivery } from '../external-conversations/external-conversation-types'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { BotItemError } from './bot-item-error'
 import {
   botItemLinkMatchesOrigin,
@@ -78,7 +78,7 @@ export function botItemAskStalePostId(deliveryId: string): string {
 }
 
 export function botItemAskStaleText(): string {
-  return "This question already moved on; that choice wasn't recorded. Check the item in Orca."
+  return "This question already moved on; that choice wasn't recorded. Check the item in Whale."
 }
 
 /** Resolves an authorized presser (bot owner, usable account share, or Slack Who can ask member) to
@@ -288,7 +288,7 @@ export async function handleBotItemAskPress(
   return { outcome: 'refused', reason: 'prompt_not_pending' }
 }
 
-export function runtimeBotItemAskPress(runtime: OrcaRuntimeService): BotItemAskPressDeps {
+export function runtimeBotItemAskPress(runtime: WhaleRuntimeService): BotItemAskPressDeps {
   const origin = runtimeBotItemQuestionOrigin(runtime)
   const store = runtime.botItems.store()
   return {

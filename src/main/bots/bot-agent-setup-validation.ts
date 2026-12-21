@@ -23,7 +23,7 @@ import {
   isAgentRpcCaller,
   type RpcCallerIdentity
 } from '../runtime/rpc/callers/rpc-caller-identity'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { botHomeFolder } from './bot-home'
 import {
   reconcileCarriedOptions,
@@ -104,7 +104,7 @@ function describeCatalogFailure(
 }
 
 async function loadCatalogContext(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   agent: BotAgent,
   workspacePath: string,
   opts: { cliHints: boolean; selectedModel?: string; preservedModel?: string }
@@ -223,7 +223,7 @@ function computeNextSetup(
 
 /** Runs host-side eligibility/catalog checks outside BotController's lock, then resolves inside the lock. */
 export async function prepareBotAgentSetupUpdate(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   botId: string,
   updates: Pick<BotUpdateParams['updates'], 'setupEdit' | 'agent' | 'launch'>,
   caller?: RpcCallerIdentity

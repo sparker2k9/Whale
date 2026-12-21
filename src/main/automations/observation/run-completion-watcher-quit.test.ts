@@ -42,8 +42,8 @@ function freshHistory(): RunHistory {
   return { run: dispatchedRun(), results: [] }
 }
 
-/** One Orca process: its window graph, its view of the agent's status, and the run history it writes. */
-function startOrca(history: RunHistory) {
+/** One Whale process: its window graph, its view of the agent's status, and the run history it writes. */
+function startWhale(history: RunHistory) {
   let graphAvailable = true
   let quitting = false
   const pendingWaits: ((error: Error) => void)[] = []
@@ -105,7 +105,7 @@ function startOrca(history: RunHistory) {
 
 const settle = () => vi.runAllTimersAsync()
 
-describe('AutomationRunCompletionWatcher across an Orca quit', () => {
+describe('AutomationRunCompletionWatcher across an Whale quit', () => {
   beforeEach(() => {
     vi.useFakeTimers()
   })
@@ -115,7 +115,7 @@ describe('AutomationRunCompletionWatcher across an Orca quit', () => {
 
   it('leaves a run watched at quit for the next start, which completes it from the agent done', async () => {
     const history = freshHistory()
-    const first = startOrca(history)
+    const first = startWhale(history)
     first.watcher.watch(history.run)
     await settle()
 
@@ -125,7 +125,7 @@ describe('AutomationRunCompletionWatcher across an Orca quit', () => {
     expect(history.results).toEqual([])
     expect(history.run.status).toBe('dispatched')
 
-    const second = startOrca(history)
+    const second = startWhale(history)
     second.agentFinished()
     second.watcher.reconcileRetainedRuns([history.run])
     await settle()
@@ -134,25 +134,25 @@ describe('AutomationRunCompletionWatcher across an Orca quit', () => {
 
   it('leaves a run watched when the native update install closes the window long before will-quit', async () => {
     const history = freshHistory()
-    const orca = startOrca(history)
-    orca.watcher.watch(history.run)
+    const whale = startWhale(history)
+    whale.watcher.watch(history.run)
     await settle()
 
-    orca.startNativeUpdateInstall()
-    await orca.closeWindow()
+    whale.startNativeUpdateInstall()
+    await whale.closeWindow()
     await settle()
-    orca.watcher.dispose()
+    whale.watcher.dispose()
     expect(history.results).toEqual([])
     expect(history.run.status).toBe('dispatched')
   })
 
   it('fails a run whose wait broke with no quit under way', async () => {
     const history = freshHistory()
-    const orca = startOrca(history)
-    orca.watcher.watch(history.run)
+    const whale = startWhale(history)
+    whale.watcher.watch(history.run)
     await settle()
 
-    await orca.closeWindow()
+    await whale.closeWindow()
     await settle()
     expect(history.results.map((result) => result.status)).toEqual(['dispatch_failed'])
   })

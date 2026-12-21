@@ -8,7 +8,7 @@ import {
   updateAutomations
 } from '../persistence/scheduling-automations/automation-definition-update'
 import type { AutomationDefinitionOperations } from '../persistence/scheduling-automations/automation-definition-operations'
-import { OrcaRuntimeService } from '../runtime/orca-runtime'
+import { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { makeTestBot } from './bot.test-fixture'
 
 function makeAutomation(id: string, overrides: Partial<Automation> = {}): Automation {
@@ -92,7 +92,7 @@ function createRuntimeHarness(initialBots: Bot[], initialAutomations: Automation
   }
 
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: narrow RuntimeStore subset for bot automation sync tests.
-  const runtime = new OrcaRuntimeService(store as never)
+  const runtime = new WhaleRuntimeService(store as never)
   const notifier = {
     automationsChanged: (payload?: unknown) => {
       publishedChanges.push(payload)

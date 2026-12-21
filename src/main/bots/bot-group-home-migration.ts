@@ -4,7 +4,7 @@ import { pendingBotWorkResume } from '../runtime/construction/bot-work-allowed'
 import { isHostShuttingDown } from '../startup/quit/host-shutdown-state'
 import { releaseVerifiedGroupMail } from './bot-group-held-mail'
 import { removeBotGroupHome } from './bot-home-workspace'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import type { BotGroupRuntime } from './bot-group-runtime'
 import { requireStructuredHost } from './bot-chat-session'
 
@@ -95,7 +95,7 @@ export async function migrateBotGroupHomes(
 }
 
 export function isBotGroupHomeFolderWorkspace(
-  runtime: Partial<Pick<OrcaRuntimeService, 'getExistingOrchestrationDb'>>,
+  runtime: Partial<Pick<WhaleRuntimeService, 'getExistingOrchestrationDb'>>,
   folderWorkspaceId: string
 ): boolean {
   const orchestration = runtime.getExistingOrchestrationDb?.()
@@ -106,7 +106,7 @@ export function isBotGroupHomeFolderWorkspace(
 }
 
 export function assertNotBotGroupHomeFolderWorkspace(
-  runtime: Partial<Pick<OrcaRuntimeService, 'getExistingOrchestrationDb'>>,
+  runtime: Partial<Pick<WhaleRuntimeService, 'getExistingOrchestrationDb'>>,
   folderWorkspaceId: string
 ): void {
   if (isBotGroupHomeFolderWorkspace(runtime, folderWorkspaceId)) {

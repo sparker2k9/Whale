@@ -75,8 +75,8 @@ const state = await vi.hoisted(async () => {
 vi.mock('electron', () => ({
   app: Object.assign(state.appEmitter, {
     getVersion: () => '1.0.0',
-    getPath: () => '/tmp/orca-test-userdata',
-    getAppPath: () => '/tmp/orca-test-app',
+    getPath: () => '/tmp/whale-test-userdata',
+    getAppPath: () => '/tmp/whale-test-app',
     isPackaged: false
   }),
   ipcMain: {
@@ -123,8 +123,8 @@ vi.mock('./backend-bootstrap', () => ({
     requiredCapabilities: ['usage'],
     services: ['usage'],
     build: '1.0.0',
-    paths: { userData: '/tmp/orca-test-userdata' },
-    appPath: '/tmp/orca-test-app',
+    paths: { userData: '/tmp/whale-test-userdata' },
+    appPath: '/tmp/whale-test-app',
     isPackaged: false
   },
   captureBackendBootstrap: vi.fn(),
@@ -299,10 +299,10 @@ describe('BackendSupervisor runtime role state machine', () => {
     const warnings: string[] = []
     expect(readDesktopCoreOwner({}, (msg) => warnings.push(msg))).toBe('main')
     expect(
-      readDesktopCoreOwner({ ORCA_DESKTOP_CORE_OWNER: 'backend' }, (msg) => warnings.push(msg))
+      readDesktopCoreOwner({ WHALE_DESKTOP_CORE_OWNER: 'backend' }, (msg) => warnings.push(msg))
     ).toBe('backend')
     expect(
-      readDesktopCoreOwner({ ORCA_DESKTOP_CORE_OWNER: 'invalid' }, (msg) => warnings.push(msg))
+      readDesktopCoreOwner({ WHALE_DESKTOP_CORE_OWNER: 'invalid' }, (msg) => warnings.push(msg))
     ).toBe('main')
     expect(warnings).toHaveLength(1)
   })
@@ -422,7 +422,7 @@ describe('BackendSupervisor runtime role state machine', () => {
     await vi.advanceTimersByTimeAsync(60_000)
     expect(state.children).toHaveLength(4)
     await expect(supervisor.callRuntimeControl('runtime-call.dispatch', {})).rejects.toThrow(
-      'Orca backend disconnected'
+      'Whale backend disconnected'
     )
     expect(state.children).toHaveLength(4)
 
@@ -433,7 +433,7 @@ describe('BackendSupervisor runtime role state machine', () => {
     expect(supervisor.getConnectionState().incarnation).toBe('inc-recovered')
     await stopSupervisorWithFakeTimers(supervisor)
     await expect(supervisor.callControl('claudeUsage:getSummary', {})).rejects.toThrow(
-      'Orca is shutting down.'
+      'Whale is shutting down.'
     )
   })
 

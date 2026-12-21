@@ -4,7 +4,7 @@ import type {
 } from '../../shared/backend/backend-window-host-contract'
 import type { WorkspaceIdentity } from '../../shared/window-ownership/window-claims'
 import type { StateWriteOptions } from '../persistence/loading-store/profile-writing/write-scheduling'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { installBotWindowTitleNeedsYouSync } from '../window/bot-window-title-needs-you'
 import {
   shouldInvalidateWindowBaseTitles,
@@ -18,7 +18,7 @@ export type BackendWindowTitlesStore = {
 }
 
 export type BackendWindowTitlesDeps = {
-  readonly runtime: OrcaRuntimeService
+  readonly runtime: WhaleRuntimeService
   readonly store?: BackendWindowTitlesStore
   readonly send: (action: BackendWindowHostAction) => void
 }

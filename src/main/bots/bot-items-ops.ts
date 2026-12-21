@@ -49,7 +49,7 @@ export const BOT_ITEMS_OPS = [
   'nextWaitingCheckBackAt',
   'waitingCheckBacks',
   'usageLimitWaitUids',
-  'orcaComment',
+  'whaleComment',
   'ownerComment',
   'ownerCommentByRequest',
   'ownerStatus',

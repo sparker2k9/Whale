@@ -1,4 +1,4 @@
-// Each bot's memory history, one file per bot in Orca's data folder: outside the bot's home, so the
+// Each bot's memory history, one file per bot in Whale's data folder: outside the bot's home, so the
 // bot's own tools can't rewrite the record of what it changed.
 import { randomUUID } from 'node:crypto'
 import { readdir, readFile, rm } from 'node:fs/promises'
@@ -20,7 +20,7 @@ import {
   removeStaleOwnerOnlyStaging,
   writeOwnerOnlyFileDurable
 } from '../filesystem/owner-only-durable-file-write'
-import { getProfileUserDataPath } from '../orca-profiles/profile-storage-paths'
+import { getProfileUserDataPath } from '../whale-profiles/profile-storage-paths'
 
 /** At most this many rows a bot, newest kept. */
 const MAX_ROWS = 1_000

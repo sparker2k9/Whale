@@ -7,7 +7,7 @@ import { z } from 'zod'
 import { lazyZodSchema } from '../../shared/schema/lazy-zod-schema'
 import { sliceAtCodeUnitLimit } from '../../shared/text/surrogate-safe-text-slice'
 import { BotFailureError, botFailure, botFailureEnglish } from '../../shared/bots/bot-failure-copy'
-import { ORCA_AGENT_SESSION_ID_ENV } from '../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
+import { WHALE_AGENT_SESSION_ID_ENV } from '../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
 import type { BotToolProblem, BotToolServer } from '../../shared/bot-tools'
 import { readMcpServerTomlOwnership } from '../codex/configuration/toml/config-toml-mcp-servers'
 import type { CodexAppServerRpc } from '../codex/app-server/codex-app-server-session'
@@ -51,7 +51,7 @@ export function codexBotToolsThreadConfig(
       // A bot's own servers learn the calling session; the host list's are shared across chats.
       const env =
         sessionId !== undefined && tools.botId !== null && !tools.hostNames.has(server.name)
-          ? { ...server.env, [ORCA_AGENT_SESSION_ID_ENV]: sessionId }
+          ? { ...server.env, [WHALE_AGENT_SESSION_ID_ENV]: sessionId }
           : server.env
       return env ? [...entries, [`${key}.env`, env]] : entries
     })

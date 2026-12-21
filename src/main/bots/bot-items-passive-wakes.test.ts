@@ -36,7 +36,7 @@ function addItem(
   ).uid
 }
 
-describe('passive ORCA:ITEMS wake suppression', () => {
+describe('passive WHALE:ITEMS wake suppression', () => {
   it('suppresses repeated waiting->waiting note-only updates while keeping Activity and waking on first wait or mixed comment', () => {
     const store = openStore()
     const uid = addItem(store)

@@ -20,8 +20,8 @@ describe('inherited tools and name checks across agent configs', () => {
     const homeDir = join(root, 'home')
     vi.stubEnv('HOME', homeDir)
     vi.stubEnv('USERPROFILE', homeDir)
-    vi.stubEnv('XDG_CONFIG_HOME', join(root, 'orca-env-xdg'))
-    vi.stubEnv('OPENCODE_CONFIG_DIR', join(root, 'orca-env-config'))
+    vi.stubEnv('XDG_CONFIG_HOME', join(root, 'whale-env-xdg'))
+    vi.stubEnv('OPENCODE_CONFIG_DIR', join(root, 'whale-env-config'))
     vi.stubEnv('OPENCODE_CONFIG', '')
     vi.stubEnv('OPENCODE_CONFIG_CONTENT', '')
     vi.stubEnv('OPENCODE_TEST_MANAGED_CONFIG_DIR', join(root, 'managed'))
@@ -79,7 +79,7 @@ describe('inherited tools and name checks across agent configs', () => {
     writeJson(join(folder, 'rel-config.json'), { mcp: { base: off, custom: remote } })
     writeJson(join(folder, 'opencode.json'), { mcp: { docs: remote, projectOverride: off } })
     writeJson(join(folder, 'opencode.jsonc'), { mcp: { projectOverride: on } })
-    writeJson(join(folder, '.orca', 'bot-tools.json'), {
+    writeJson(join(folder, '.whale', 'bot-tools.json'), {
       servers: [{ name: 'own', url: 'https://own.example.com/mcp' }]
     })
     writeJson(join(root, 'shared-oc', 'opencode.json'), { mcp: { dirTool: remote } })
@@ -123,7 +123,7 @@ describe('inherited tools and name checks across agent configs', () => {
     const xdg = join(root, 'xdg')
     writeJson(join(xdg, 'opencode', 'opencode.json'), { mcp: { servers: { globalOnly: remote } } })
     const customDir = join(root, 'custom-v2')
-    const bridge = (name: string) => ({ type: 'local', command: ['orca', 'mcp', 'connect', name] })
+    const bridge = (name: string) => ({ type: 'local', command: ['whale', 'mcp', 'connect', name] })
     writeJson(join(customDir, 'opencode.json'), {
       mcp: {
         servers: {
@@ -182,7 +182,7 @@ describe('inherited tools and name checks across agent configs', () => {
         withDisabledFlag: { type: 'http', url: 'https://a.example.com/mcp', disabled: true },
         withEnabledFalse: { command: 'off-mcp', enabled: false },
         folderOff: { type: 'http', url: 'https://folder.example.com/mcp' },
-        orcaBridge: { command: 'orca', args: ['mcp', 'connect', 'x'] }
+        whaleBridge: { command: 'whale', args: ['mcp', 'connect', 'x'] }
       },
       projects: {
         [folder]: {
@@ -203,7 +203,7 @@ describe('inherited tools and name checks across agent configs', () => {
       code: 'toolNameTakenByAgent',
       params: { agent: 'Claude Code', name: 'folderOff' }
     })
-    for (const reserved of ['disabledOnly', 'withDisabledFlag', 'orcaBridge']) {
+    for (const reserved of ['disabledOnly', 'withDisabledFlag', 'whaleBridge']) {
       expect((await taken(home, reserved))?.code).toBe('toolNameTakenByAgent')
     }
   })
