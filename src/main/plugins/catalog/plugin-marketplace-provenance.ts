@@ -137,12 +137,12 @@ export function validateMarketplaceProvenance(
     }
     if (!official) {
       throw new Error(
-        `${entry.id} uses a name reserved for official Orca plugins; only Orca's official catalog may list it`
+        `${entry.id} uses a name reserved for official Whale plugins; only Whale's official catalog may list it`
       )
     }
     if (!isOfficialOrganizationGitSource(entry.source.url)) {
       throw new Error(
-        `reserved plugin identity ${entry.id} must resolve to the stablyai organization`
+        `reserved plugin identity ${entry.id} must resolve to the sparker2k9 organization`
       )
     }
   }

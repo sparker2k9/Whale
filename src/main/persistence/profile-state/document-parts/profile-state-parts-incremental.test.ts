@@ -33,7 +33,7 @@ afterEach(() => {
 })
 
 function openDb() {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-parts-incremental-'))
+  const dir = mkdtempSync(join(tmpdir(), 'whale-parts-incremental-'))
   tempDirs.push(dir)
   return openProfileStateDatabase(join(dir, 'profile-state.db'), 'parts-inc-test').db
 }

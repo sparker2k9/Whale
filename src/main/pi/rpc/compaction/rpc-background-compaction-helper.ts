@@ -144,7 +144,7 @@ export async function runPiBackgroundCompactionHelper(input: {
   if (signal.aborted) {
     return false
   }
-  const tempDir = await mkdtemp(join(tmpdir(), 'orca-pi-bg-compact-'))
+  const tempDir = await mkdtemp(join(tmpdir(), 'whale-pi-bg-compact-'))
   let helper: JsonlRpcAgentConnection | undefined
   let staged: string | undefined
   let renamed = false

@@ -3,7 +3,7 @@ import { createAgentStatusExtensionHarness } from './agent-status-extension-test
 
 const discovered = { provider: 'opencode-zen', id: 'grok-4.7' }
 
-describe('OMP /orca-model command', () => {
+describe('OMP /whale-model command', () => {
   it('selects a model that appears once background discovery settles', async () => {
     const harness = createAgentStatusExtensionHarness({ kind: 'omp' })
     let available: { provider: string; id: string }[] = []
@@ -17,7 +17,7 @@ describe('OMP /orca-model command', () => {
       ui: { notify: vi.fn() }
     }
 
-    await harness.commands['orca-model'].handler('opencode-zen/grok-4.7', context)
+    await harness.commands['whale-model'].handler('opencode-zen/grok-4.7', context)
 
     expect(harness.setModelMock).toHaveBeenCalledWith(discovered)
     expect(context.ui.notify).toHaveBeenCalledExactlyOnceWith(
@@ -39,8 +39,8 @@ describe('OMP /orca-model command', () => {
       ui: { notify: vi.fn() }
     }
 
-    const earlier = harness.commands['orca-model'].handler('opencode-zen/grok-4.7', context)
-    await harness.commands['orca-model'].handler('anthropic/claude-opus', context)
+    const earlier = harness.commands['whale-model'].handler('opencode-zen/grok-4.7', context)
+    await harness.commands['whale-model'].handler('anthropic/claude-opus', context)
     available = [listed, discovered]
     refresh.resolve()
     await earlier
@@ -58,7 +58,7 @@ describe('OMP /orca-model command', () => {
       ui: { notify: vi.fn() }
     }
 
-    await harness.commands['orca-model'].handler('opencode-zen/grok-4.7', context)
+    await harness.commands['whale-model'].handler('opencode-zen/grok-4.7', context)
 
     expect(context.modelRegistry.awaitBackgroundRefresh).not.toHaveBeenCalled()
     expect(harness.setModelMock).toHaveBeenCalledWith(discovered)
@@ -74,7 +74,7 @@ describe('OMP /orca-model command', () => {
       ui: { notify: vi.fn() }
     }
 
-    await harness.commands['orca-model'].handler('opencode-zen/grok-4.7', context)
+    await harness.commands['whale-model'].handler('opencode-zen/grok-4.7', context)
 
     expect(harness.setModelMock).not.toHaveBeenCalled()
     expect(context.ui.notify).toHaveBeenCalledWith(

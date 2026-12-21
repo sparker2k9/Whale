@@ -12,7 +12,7 @@ import {
   readPaneKeyTimestampRecord
 } from '../../../shared/agent-session/view/pane-key-timestamp-record'
 import { chatPaneKey } from '../../../shared/agent-session/view/structured-agent-session-projection'
-import type { PersistedState } from '../../../shared/orca-profiles/persisted-state-types'
+import type { PersistedState } from '../../../shared/whale-profiles/persisted-state-types'
 import type { WorkspaceSessionState } from '../../../shared/workspace-session/workspace-session-state-types'
 import {
   rewriteEveryPersonsActivityMarks,

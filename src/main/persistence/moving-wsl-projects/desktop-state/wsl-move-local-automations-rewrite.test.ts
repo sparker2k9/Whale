@@ -16,7 +16,7 @@ import {
 } from './wsl-move-desktop-rewrite-stores'
 import { listWslMoveCutovers } from '../cutover-recovery/wsl-move-cutover-journal'
 import { advanceAutomationNextRuns } from '../../scheduling-automations/automation-schedule-operations'
-import type { PersistedState } from '../../../../shared/orca-profiles/persisted-state-types'
+import type { PersistedState } from '../../../../shared/whale-profiles/persisted-state-types'
 import {
   disableLocalAutomationsOfEarlierWslMoves,
   registerWslMoveLocalAutomationsStore

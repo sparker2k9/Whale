@@ -55,7 +55,7 @@ const cachedSnapshot = {
             commit: COMMIT,
             contentHash: 'b'.repeat(64),
             execution: 'data',
-            minimumOrca: '1.0.0',
+            minimumWhale: '1.0.0',
             images: {
               cover: {
                 path: 'c.png',
@@ -84,7 +84,7 @@ async function uncachedImageCache(): Promise<{
   cache: PluginImageCache
   has: ReturnType<typeof vi.spyOn>
 }> {
-  const dir = await mkdtemp(join(tmpdir(), 'orca-fetch-unchanged-'))
+  const dir = await mkdtemp(join(tmpdir(), 'whale-fetch-unchanged-'))
   dirs.push(dir)
   const cache = new PluginImageCache(dir)
   return { cache, has: vi.spyOn(cache, 'has') }

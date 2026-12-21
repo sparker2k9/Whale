@@ -13,11 +13,11 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterAll, afterEach, beforeAll, expect, it, vi } from 'vitest'
 import { installFakeAppEnvironment } from '../../../config/scripts/test-runtime/environment/vitest-host-ports-setup'
-import { getDefaultWorkspaceSession } from '../../shared/orca-profiles/constants'
-import { profileStateDatabaseFile } from '../../shared/orca-profiles/profile-state-storage-paths'
-import { getOrcaProfileDataFile } from '../orca-profiles/profile-storage-paths'
+import { getDefaultWorkspaceSession } from '../../shared/whale-profiles/constants'
+import { profileStateDatabaseFile } from '../../shared/whale-profiles/profile-state-storage-paths'
+import { getWhaleProfileDataFile } from '../whale-profiles/profile-storage-paths'
 import { createInitialHomeProject } from './loading-store/profile-loading/initial-home-workspace'
-import { initializeNewOrcaProfileState } from '../orca-profiles/storage/new-profile-state'
+import { initializeNewWhaleProfileState } from '../whale-profiles/storage/new-profile-state'
 import { sanitizeRendererSettingsUpdate } from '../ipc/settings/renderer-settings-update'
 import { experimentCohortProps } from '../telemetry/experiment-cohort-props'
 import { commonPropsSchema, validate } from '../telemetry/validator'
@@ -47,7 +47,7 @@ vi.mock('node:crypto', async (importOriginal) => ({
 }))
 
 beforeAll(async () => {
-  bundleRoot = mkdtempSync(join(tmpdir(), 'orca-onboarding-writer-'))
+  bundleRoot = mkdtempSync(join(tmpdir(), 'whale-onboarding-writer-'))
   workerPath = join(bundleRoot, 'profile-state-writer-worker-entry.cjs')
   await build({
     entryPoints: ['src/main/persistence/profile-state/writer/profile-state-writer-worker-entry.ts'],
@@ -72,14 +72,14 @@ afterEach(async () => {
 afterAll(() => rmSync(bundleRoot, { recursive: true, force: true }))
 
 function profile(): ProfileStateStartupAuthorityOptions {
-  const userDataPath = mkdtempSync(join(tmpdir(), 'orca-onboarding-cohort-'))
+  const userDataPath = mkdtempSync(join(tmpdir(), 'whale-onboarding-cohort-'))
   roots.add(userDataPath)
   installFakeAppEnvironment({ getPath: () => userDataPath })
   initDataPath()
   return {
     userDataPath,
     profileId: 'onboarding-cohort',
-    dataFile: join(userDataPath, 'orca-data.json'),
+    dataFile: join(userDataPath, 'whale-data.json'),
     databaseFile: profileStateDatabaseFile(userDataPath),
     runtime: 'desktop',
     storageAuthority: 'desktop',
@@ -101,7 +101,7 @@ async function close(store: Store): Promise<void> {
 
 it('reserves a new Home without adopting existing files or reseeding on restart', async () => {
   const options = { ...profile(), initializeHomeWorkspace: true }
-  const projects = join(dirname(options.dataFile), 'orca', 'projects')
+  const projects = join(dirname(options.dataFile), 'whale', 'projects')
   mkdirSync(join(projects, 'Home'), { recursive: true })
   writeFileSync(join(projects, 'Home', 'private.txt'), 'existing')
   const fresh = await start(options)
@@ -118,7 +118,7 @@ it('reserves a new Home without adopting existing files or reseeding on restart'
 
 it('reuses the Home a launch reserved before it died without saving', async () => {
   const options = { ...profile(), initializeHomeWorkspace: true }
-  const projects = join(dirname(options.dataFile), 'orca', 'projects')
+  const projects = join(dirname(options.dataFile), 'whale', 'projects')
   const reservation = `${options.databaseFile}.initial-home`
   const first = await createInitialHomeProject(reservation)
   expect(first?.path).toBe(join(projects, 'Home'))
@@ -148,26 +148,26 @@ it('keeps a fresh workspace outside a redirected projects directory', async () =
   const home = dirname(options.dataFile)
   const target = join(home, 'elsewhere')
   mkdirSync(target)
-  mkdirSync(join(home, 'orca'))
-  symlinkSync(target, join(home, 'orca', 'projects'), 'junction')
-  mkdirSync(join(home, 'Orca Home'))
+  mkdirSync(join(home, 'whale'))
+  symlinkSync(target, join(home, 'whale', 'projects'), 'junction')
+  mkdirSync(join(home, 'Whale Home'))
 
   const fresh = await start(options)
-  const path = join(home, 'Orca Home 2')
+  const path = join(home, 'Whale Home 2')
   expect(fresh.getRepos()[0]).toMatchObject({ kind: 'folder', path })
   expect(readdirSync(path)).toEqual([])
   expect(readdirSync(target)).toEqual([])
 })
 
-it('does not create projects inside an existing Orca checkout', async () => {
+it('does not create projects inside an existing Whale checkout', async () => {
   const options = { ...profile(), initializeHomeWorkspace: true }
   const home = dirname(options.dataFile)
-  const checkout = join(home, 'orca')
+  const checkout = join(home, 'whale')
   mkdirSync(checkout)
-  writeFileSync(join(checkout, '.git'), 'gitdir: ../main/.git/worktrees/orca')
+  writeFileSync(join(checkout, '.git'), 'gitdir: ../main/.git/worktrees/whale')
 
   const fresh = await start(options)
-  expect(fresh.getRepos()[0]?.path).toBe(join(home, 'Orca Home'))
+  expect(fresh.getRepos()[0]?.path).toBe(join(home, 'Whale Home'))
   expect(readdirSync(checkout)).toEqual(['.git'])
 })
 
@@ -200,8 +200,8 @@ it('preserves the original home folder and active workspace through migration an
     expect(store.getSettings().workspaceDir).toBe(join(home, 'custom'))
     await close(store)
   }
-  expect(existsSync(join(home, 'orca'))).toBe(false)
-  expect(existsSync(join(home, 'Orca Home'))).toBe(false)
+  expect(existsSync(join(home, 'whale'))).toBe(false)
+  expect(existsSync(join(home, 'Whale Home'))).toBe(false)
 })
 
 it('leaves a saved empty profile empty without creating a Home directory', async () => {
@@ -209,26 +209,26 @@ it('leaves a saved empty profile empty without creating a Home directory', async
   await close(await start(options))
   const reopened = await start({ ...options, initializeHomeWorkspace: true })
   expect(reopened.getRepos()).toEqual([])
-  expect(existsSync(join(dirname(options.dataFile), 'orca'))).toBe(false)
+  expect(existsSync(join(dirname(options.dataFile), 'whale'))).toBe(false)
 })
 
 it('enrolls once with a forced background E2E identity and inherits both across profiles', async () => {
   const options = { ...profile(), onboardingAgentSurfaceLaunch: 'background' as const }
-  vi.stubEnv('ORCA_E2E_HEADLESS', '1')
-  vi.stubEnv('ORCA_E2E_ONBOARDING_AGENT_SURFACE_ARM', 'treatment')
+  vi.stubEnv('WHALE_E2E_HEADLESS', '1')
+  vi.stubEnv('WHALE_E2E_ONBOARDING_AGENT_SURFACE_ARM', 'treatment')
   const fresh = await start(options)
   const first = fresh.getSettings().telemetry
   expect(first?.onboardingAgentSurfaceCohort).toBe('treatment')
   await close(fresh)
 
-  vi.stubEnv('ORCA_E2E_ONBOARDING_AGENT_SURFACE_ARM', 'control')
+  vi.stubEnv('WHALE_E2E_ONBOARDING_AGENT_SURFACE_ARM', 'control')
   const reopened = await start(options)
   expect(reopened.getSettings().telemetry).toEqual(first)
   await close(reopened)
 
   const root = dirname(options.dataFile)
-  await initializeNewOrcaProfileState('secondary', first, root)
-  const inherited = readPersistedState(getOrcaProfileDataFile('secondary', root), 'secondary')
+  await initializeNewWhaleProfileState('secondary', first, root)
+  const inherited = readPersistedState(getWhaleProfileDataFile('secondary', root), 'secondary')
   expect(inherited.settings.telemetry).toMatchObject({
     installId: first?.installId,
     onboardingAgentSurfaceCohort: 'treatment'
@@ -236,18 +236,18 @@ it('enrolls once with a forced background E2E identity and inherits both across 
 })
 
 it('ignores a forced arm outside main E2E mode', async () => {
-  vi.stubEnv('ORCA_E2E_HEADLESS', undefined)
-  vi.stubEnv('ORCA_E2E_USER_DATA_DIR', undefined)
-  vi.stubEnv('ORCA_E2E_ONBOARDING_AGENT_SURFACE_ARM', 'treatment')
+  vi.stubEnv('WHALE_E2E_HEADLESS', undefined)
+  vi.stubEnv('WHALE_E2E_USER_DATA_DIR', undefined)
+  vi.stubEnv('WHALE_E2E_ONBOARDING_AGENT_SURFACE_ARM', 'treatment')
   const store = await start(profile())
   expect(store.getSettings().telemetry?.onboardingAgentSurfaceCohort).toBe('control')
 })
 
 it('keeps a fresh background identity unassigned on later interactive startup', async () => {
   const options = profile()
-  vi.stubEnv('ORCA_E2E_HEADLESS', undefined)
-  vi.stubEnv('ORCA_E2E_USER_DATA_DIR', undefined)
-  vi.stubEnv('ORCA_E2E_ONBOARDING_AGENT_SURFACE_ARM', 'treatment')
+  vi.stubEnv('WHALE_E2E_HEADLESS', undefined)
+  vi.stubEnv('WHALE_E2E_USER_DATA_DIR', undefined)
+  vi.stubEnv('WHALE_E2E_ONBOARDING_AGENT_SURFACE_ARM', 'treatment')
   const background = await start({ ...options, onboardingAgentSurfaceLaunch: 'background' })
   const initial = background.getSettings().telemetry
   expect(initial?.installId).toMatch(/^[\da-f-]{36}$/)
@@ -279,7 +279,7 @@ it('commits an ordinary renderer setting with the original telemetry identity an
   expect(settings.telemetry).toEqual(original)
 })
 
-it.each(['cli', 'orcad', 'serve', 'legacy JSON', 'legacy JSON recovery'])(
+it.each(['cli', 'whaled', 'serve', 'legacy JSON', 'legacy JSON recovery'])(
   'leaves %s first profiles unassigned on interactive startup',
   async (firstWriter) => {
     const options = profile()
@@ -298,7 +298,7 @@ it.each(['cli', 'orcad', 'serve', 'legacy JSON', 'legacy JSON recovery'])(
     } else {
       const first = await start({
         ...options,
-        runtime: firstWriter === 'orcad' ? 'orcad' : 'desktop',
+        runtime: firstWriter === 'whaled' ? 'whaled' : 'desktop',
         storageAuthority: 'runtime'
       })
       expect(first.getSettings().telemetry?.onboardingAgentSurfaceCohort).toBeUndefined()
@@ -312,8 +312,8 @@ it.each(['cli', 'orcad', 'serve', 'legacy JSON', 'legacy JSON recovery'])(
 
 it('enrolls a first boot that published its empty database but never committed', async () => {
   const options = profile()
-  vi.stubEnv('ORCA_E2E_HEADLESS', undefined)
-  vi.stubEnv('ORCA_E2E_USER_DATA_DIR', undefined)
+  vi.stubEnv('WHALE_E2E_HEADLESS', undefined)
+  vi.stubEnv('WHALE_E2E_USER_DATA_DIR', undefined)
   // What an interrupted first launch leaves: the empty revision-0 database, and no commit.
   bootstrapProfileStateAuthority({
     ...options,
@@ -327,8 +327,8 @@ it('enrolls a first boot that published its empty database but never committed',
   await close(first)
 
   // Once committed, the arm is never drawn again, even by an assigner that would pick the other one.
-  vi.stubEnv('ORCA_E2E_HEADLESS', '1')
-  vi.stubEnv('ORCA_E2E_ONBOARDING_AGENT_SURFACE_ARM', 'treatment')
+  vi.stubEnv('WHALE_E2E_HEADLESS', '1')
+  vi.stubEnv('WHALE_E2E_ONBOARDING_AGENT_SURFACE_ARM', 'treatment')
   const reopened = await start(options)
   expect(reopened.getSettings().telemetry).toEqual(enrolled)
 })
@@ -365,7 +365,7 @@ it('validates the arm as common metadata and keeps outcome payload schemas intac
     platform: 'darwin',
     arch: 'arm64',
     os_release: 'test',
-    orca_channel: 'rc'
+    whale_channel: 'rc'
   }
   for (const arm of ['control', 'treatment', undefined, 'invalid']) {
     const telemetry = { ...original }

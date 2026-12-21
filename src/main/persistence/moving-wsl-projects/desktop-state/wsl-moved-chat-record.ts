@@ -4,7 +4,7 @@ import type {
   WslMovedProject,
   WslMovedProjectKind
 } from '../../../../shared/wsl-move/wsl-moved-project'
-import { isRecord } from '../../../../shared/orcad-migration/orcad-migration-manifest-fields'
+import { isRecord } from '../../../../shared/whaled-migration/whaled-migration-manifest-fields'
 import { isDefinitiveAbsence } from '../../../../shared/errors/definitive-filesystem-absence'
 import { readNodeFileWithinLimit } from '../../../../shared/file-content/node-bounded-file-reader'
 import {

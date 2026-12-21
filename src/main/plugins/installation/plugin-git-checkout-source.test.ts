@@ -34,7 +34,7 @@ describe('checkoutPluginGitSource', () => {
       stderr: ''
     }))
     vi.mocked(gitExecFileAsyncBuffer).mockResolvedValue({ stdout: Buffer.alloc(0) })
-    root = await mkdtemp(join(tmpdir(), 'orca-plugin-checkout-test-'))
+    root = await mkdtemp(join(tmpdir(), 'whale-plugin-checkout-test-'))
 
     await checkoutPluginGitSource({
       url: 'https://example.test/repo.git',

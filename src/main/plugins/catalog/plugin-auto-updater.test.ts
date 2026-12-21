@@ -16,7 +16,7 @@ afterEach(async () => {
 })
 
 async function tempRoot(): Promise<string> {
-  const root = await mkdtemp(join(tmpdir(), 'orca-plugin-auto-update-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-plugin-auto-update-'))
   roots.push(root)
   return root
 }
@@ -28,7 +28,7 @@ function manifestOf(version: string): ValidDiscoveredPlugin['manifest'] {
     publisher: 'samples',
     name: 'Demo',
     version,
-    engines: { orca: '>=1.0.0' },
+    engines: { whale: '>=1.0.0' },
     pluginApi: 1,
     capabilities: []
   })
@@ -36,7 +36,7 @@ function manifestOf(version: string): ValidDiscoveredPlugin['manifest'] {
 
 async function install(pluginsDir: string, version: string) {
   const sourcePath = await tempRoot()
-  await writeFile(join(sourcePath, 'orca-plugin.json'), JSON.stringify(manifestOf(version)))
+  await writeFile(join(sourcePath, 'whale-plugin.json'), JSON.stringify(manifestOf(version)))
   return installPluginFromLocalPath({ pluginsDir, sourcePath, hostVersion: '1.4.0' })
 }
 

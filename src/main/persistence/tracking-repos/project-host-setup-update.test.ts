@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { getDefaultPersistedState } from '../../../shared/orca-profiles/constants'
+import { getDefaultPersistedState } from '../../../shared/whale-profiles/constants'
 import type { ProjectHostSetup } from '../../../shared/project/project-types'
 import type { Repo } from '../../../shared/repository/repo-types'
 import { ProjectHostSetupPersistenceOperations } from './project-host-setup-update'

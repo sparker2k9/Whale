@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import type { Automation } from '../../../shared/automations/automation-definition'
-import { getDefaultPersistedState } from '../../../shared/orca-profiles/constants'
+import { getDefaultPersistedState } from '../../../shared/whale-profiles/constants'
 import { createAutomationRun, type AutomationRunOperations } from './automation-run-operations'
 
 const slot = Date.parse('2026-11-30T09:30:00Z')

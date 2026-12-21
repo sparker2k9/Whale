@@ -6,7 +6,7 @@ import { PI_BACKGROUND_WORK_DIR_ENV } from '../background-work/rpc-background-wo
 import { writePiExtensionFile } from '../launch/pi-extension-file'
 import { piSessionlessToolLimit } from '../launch/rpc-launch'
 
-export const PI_BACKGROUND_COMPACTION_EXTENSION_FILE = 'orca-background-compaction.ts'
+export const PI_BACKGROUND_COMPACTION_EXTENSION_FILE = 'whale-background-compaction.ts'
 export const PI_PREPARED_COMPACTION_FILENAME = 'prepared-compaction.json'
 
 export function getPiBackgroundCompactionExtensionSource(): string {

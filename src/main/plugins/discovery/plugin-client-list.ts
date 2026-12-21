@@ -5,7 +5,7 @@ import {
 } from '../../../shared/plugins/approval/plugin-consent-state'
 import { pluginHostVersion } from '../../../shared/plugins/installation/plugin-host-version'
 import type { GlobalSettings } from '../../../shared/settings/global-settings-types'
-import { getActiveTeamCapabilities } from '../../orca-profiles/cloud-auth/active-team-capabilities'
+import { getActiveTeamCapabilities } from '../../whale-profiles/cloud-auth/active-team-capabilities'
 import { PluginKillListStore } from '../catalog/plugin-kill-list-store'
 import { getCatalogManagingTeams } from '../catalog/plugin-marketplace-team-policy'
 import { findTeamPluginBlock } from '../installation/plugin-team-install-policy'

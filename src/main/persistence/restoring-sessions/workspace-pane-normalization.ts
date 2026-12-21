@@ -1,7 +1,7 @@
 import type {
   LegacyPaneKeyAliasEntry,
   PersistedState
-} from '../../../shared/orca-profiles/persisted-state-types'
+} from '../../../shared/whale-profiles/persisted-state-types'
 import type { WorkspaceSessionPartitionId as PartitionId } from '../../../shared/workspace-session/teammate-homes-session-partition'
 import type { TerminalLayoutSnapshot } from '../../../shared/workspace-layout/terminal-tab-types'
 import type { WorkspaceSessionState } from '../../../shared/workspace-session/workspace-session-state-types'

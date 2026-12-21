@@ -38,7 +38,7 @@ function codex(id: string): CodexManagedAccount {
 
 describe('provider account order', () => {
   beforeEach(() => {
-    testState.dir = mkdtempSync(join(tmpdir(), 'orca-provider-account-order-'))
+    testState.dir = mkdtempSync(join(tmpdir(), 'whale-provider-account-order-'))
   })
 
   afterEach(async () => {

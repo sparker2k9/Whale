@@ -1,5 +1,5 @@
-import { ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV } from '../../../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
-import { ORCA_AGENT_SESSION_CALLER_ENV_KEYS } from '../../../ipc/pty/host-env/spawn-env-keys'
+import { WHALE_AGENT_SESSION_SPAWN_TOKEN_ENV } from '../../../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
+import { WHALE_AGENT_SESSION_CALLER_ENV_KEYS } from '../../../ipc/pty/host-env/spawn-env-keys'
 import { STRUCTURED_CHILD_ENV_TO_DELETE } from '../../../runtime/agent-session/environment/structured-session-child-env'
 import {
   LEGACY_NATIVE_CHAT_VISUALS_DIR_ENV,
@@ -32,18 +32,18 @@ export type PiRpcLaunchOptions = {
   skillDirs?: readonly string[]
   /** Absent: every tool Pi has. */
   tools?: PiToolLimit
-  /** Orca's background-work bridge for this launch; absent when it could not be prepared. */
+  /** Whale's background-work bridge for this launch; absent when it could not be prepared. */
   backgroundWork?: PiBackgroundWorkLaunch
-  /** Orca's background-compaction hook extension path; absent when unavailable or limited-tools. */
+  /** Whale's background-compaction hook extension path; absent when unavailable or limited-tools. */
   backgroundCompactionExtension?: string
   /** The extension that registers a bot's own tools, and the servers it reads; absent: none. */
   botTools?: { extension: string; servers: string }
 }
 
 const CALLER_ENV_TO_DELETE = [
-  ...ORCA_AGENT_SESSION_CALLER_ENV_KEYS,
-  'ORCA_TERMINAL_HANDLE',
-  ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV
+  ...WHALE_AGENT_SESSION_CALLER_ENV_KEYS,
+  'WHALE_TERMINAL_HANDLE',
+  WHALE_AGENT_SESSION_SPAWN_TOKEN_ENV
 ]
 
 /** This chat's own scratch folder, if it has one; an inherited one belongs to another chat. */

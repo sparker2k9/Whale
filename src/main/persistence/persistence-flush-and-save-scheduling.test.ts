@@ -14,8 +14,8 @@ import {
 import { hostWorktreeTarget } from '../../shared/worktree/host-qualified-identity'
 import { ProfileStateSqliteAuthority } from './profile-state/profile-state-sqlite-authority'
 import './persistence-session-fixtures'
-import '../../shared/orca-profiles/constants'
-import type { PersistedState } from '../../shared/orca-profiles/persisted-state-types'
+import '../../shared/whale-profiles/constants'
+import type { PersistedState } from '../../shared/whale-profiles/persisted-state-types'
 
 import '../observability/tracer'
 import { _resetPtyBindingSpanSamplingForTests } from './loading-store/terminal-bindings/pty-binding-span'
@@ -69,7 +69,7 @@ vi.mock('../telemetry/cohort-classifier', () => ({
 
 describe('Store', () => {
   beforeEach(() => {
-    testState.dir = mkdtempSync(join(tmpdir(), 'orca-test-'))
+    testState.dir = mkdtempSync(join(tmpdir(), 'whale-test-'))
     trackMock.mockReset()
     getCohortAtEmitMock.mockReset()
     getCohortAtEmitMock.mockReturnValue({ nth_repo_added: 2 })
@@ -82,10 +82,10 @@ describe('Store', () => {
     rmSync(testState.dir, { recursive: true, force: true })
   })
 
-  it('keeps Orca cleanup off after a failed opt-in, another save and a restart', async () => {
+  it('keeps Whale cleanup off after a failed opt-in, another save and a restart', async () => {
     writeDataFile({
       settings: {
-        deleteOrcaChatsWithWorkspace: false,
+        deleteWhaleChatsWithWorkspace: false,
         deleteAgentTranscriptsWithWorkspace: true,
         deleteChatHistoryWithWorkspace: false
       }
@@ -99,7 +99,7 @@ describe('Store', () => {
       })
     try {
       await expect(
-        store.updateSettingsAndFlush({ deleteOrcaChatsWithWorkspace: true })
+        store.updateSettingsAndFlush({ deleteWhaleChatsWithWorkspace: true })
       ).rejects.toThrow('settings write failed')
     } finally {
       write.mockRestore()
@@ -110,7 +110,7 @@ describe('Store', () => {
 
     expect(createStore().getSettings()).toMatchObject({
       theme: 'light',
-      deleteOrcaChatsWithWorkspace: false,
+      deleteWhaleChatsWithWorkspace: false,
       deleteAgentTranscriptsWithWorkspace: true,
       deleteChatHistoryWithWorkspace: false
     })
@@ -136,7 +136,7 @@ describe('Store', () => {
     await store.flushPendingOrThrowAsync()
     await closeTestStores()
     expect(createStore().getSettings()).toMatchObject({
-      deleteOrcaChatsWithWorkspace: true,
+      deleteWhaleChatsWithWorkspace: true,
       deleteAgentTranscriptsWithWorkspace: false,
       deleteChatHistoryWithWorkspace: false
     })
@@ -297,8 +297,8 @@ describe('Store', () => {
   it('keeps the GitHub cache scoped to explicit profile data files', async () => {
     const profileADir = join(testState.dir, 'profiles', 'a')
     const profileBDir = join(testState.dir, 'profiles', 'b')
-    const profileADataFile = join(profileADir, 'orca-data.json')
-    const profileBDataFile = join(profileBDir, 'orca-data.json')
+    const profileADataFile = join(profileADir, 'whale-data.json')
+    const profileBDataFile = join(profileBDir, 'whale-data.json')
     mkdirSync(profileADir, { recursive: true })
     mkdirSync(profileBDir, { recursive: true })
 

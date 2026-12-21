@@ -2,15 +2,15 @@ import { lstat, readdir, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
-export const PLUGIN_GIT_CLONE_TEMP_PREFIX = 'orca-plugin-git-'
-export const PLUGIN_GIT_LS_REMOTE_TEMP_PREFIX = 'orca-plugin-ls-remote-'
+export const PLUGIN_GIT_CLONE_TEMP_PREFIX = 'whale-plugin-git-'
+export const PLUGIN_GIT_LS_REMOTE_TEMP_PREFIX = 'whale-plugin-ls-remote-'
 // Why: mkdtemp appends exactly six [A-Za-z0-9] characters, so nothing else in tmpdir() matches.
-const PLUGIN_GIT_TEMP_NAME = /^orca-plugin-(?:git|ls-remote)-[A-Za-z0-9]{6}$/
-// Why an hour: far past any live run (120 s per git call), so another Orca's fetch is never touched.
+const PLUGIN_GIT_TEMP_NAME = /^whale-plugin-(?:git|ls-remote)-[A-Za-z0-9]{6}$/
+// Why an hour: far past any live run (120 s per git call), so another Whale's fetch is never touched.
 const PLUGIN_GIT_TEMP_MAX_AGE_MS = 60 * 60 * 1000
 const SWEEP_STARTUP_DELAY_MS = 30_000
 
-/** Removes plugin Git temp folders a killed or quit Orca left behind; best effort. */
+/** Removes plugin Git temp folders a killed or quit Whale left behind; best effort. */
 export async function sweepStalePluginGitTempDirs(
   root = tmpdir(),
   now = Date.now()

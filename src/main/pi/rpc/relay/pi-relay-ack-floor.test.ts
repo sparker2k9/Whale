@@ -181,7 +181,7 @@ describe('Pi relay work markers and v72 JSON-string setStatus rosters', () => {
     // Ending the turn while sub-0 is still live keeps the agent busy.
     expect(feed(line({ type: 'agent_end', messages: [] }))).toBe(true)
     // Real Pi setStatus shape updating subagents to empty ends sub-0.
-    expect(feed(statusLine('orca-subagents', JSON.stringify({ subagents: [] })))).toBe(false)
+    expect(feed(statusLine('whale-subagents', JSON.stringify({ subagents: [] })))).toBe(false)
 
     // Command-only prompt sends no agent_start and opens no turn.
     expect(
@@ -203,7 +203,7 @@ describe('Pi relay work markers and v72 JSON-string setStatus rosters', () => {
     expect(
       feed(
         statusLine(
-          'orca-subagents',
+          'whale-subagents',
           JSON.stringify({ subagents: [{ id: 'sub-1', state: 'working' }] })
         )
       )
@@ -211,7 +211,7 @@ describe('Pi relay work markers and v72 JSON-string setStatus rosters', () => {
     expect(
       feed(
         statusLine(
-          'orca-background-commands',
+          'whale-background-commands',
           JSON.stringify({ commands: [{ id: 'proc-1', state: 'working' }] })
         )
       )
@@ -226,21 +226,21 @@ describe('Pi relay work markers and v72 JSON-string setStatus rosters', () => {
       JSON.stringify({ subagents: 'not-an-array' }),
       'x'.repeat(256 * 1024 + 1)
     ]) {
-      expect(feed(statusLine('orca-subagents', bad))).toBe(true)
+      expect(feed(statusLine('whale-subagents', bad))).toBe(true)
     }
 
     // Omitted, null, and empty statusText clear the channel's roster.
-    expect(feed(statusLine('orca-subagents'))).toBe(true) // proc-1 still live
-    expect(feed(statusLine('orca-background-commands', null))).toBe(false)
+    expect(feed(statusLine('whale-subagents'))).toBe(true) // proc-1 still live
+    expect(feed(statusLine('whale-background-commands', null))).toBe(false)
 
     expect(
       feed(
         statusLine(
-          'orca-background-commands',
+          'whale-background-commands',
           JSON.stringify({ commands: [{ id: 'proc-2', state: 'working' }] })
         )
       )
     ).toBe(true)
-    expect(feed(statusLine('orca-background-commands', ''))).toBe(false)
+    expect(feed(statusLine('whale-background-commands', ''))).toBe(false)
   })
 })

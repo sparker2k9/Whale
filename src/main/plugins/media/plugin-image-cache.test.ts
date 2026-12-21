@@ -26,7 +26,7 @@ describe('PluginImageCache', () => {
   })
 
   it('prunes aged unreferenced images and stale temp files while keeping retained and fresh previews', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-plugin-image-cache-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-plugin-image-cache-'))
     dirs.push(dir)
     const cache = new PluginImageCache(dir, { maxBytes: 1024 * 1024, minAgeMs: 60_000 })
 
@@ -52,7 +52,7 @@ describe('PluginImageCache', () => {
   })
 
   it('evicts oldest unretained images first when over maxBytes', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-plugin-image-cache-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-plugin-image-cache-'))
     dirs.push(dir)
     const cache = new PluginImageCache(dir, { maxBytes: 1024, minAgeMs: 60_000 })
 

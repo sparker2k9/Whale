@@ -24,7 +24,7 @@ it('sends the plugins view release records without image records, keeping the sh
           commit: 'a'.repeat(40),
           contentHash: 'b'.repeat(64),
           execution: 'data',
-          minimumOrca: '1.0.0',
+          minimumWhale: '1.0.0',
           images: { cover }
         }))
       }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../shared/execution-host/execution-host'
-import { getDefaultUIState } from '../../../../shared/orca-profiles/constants'
+import { getDefaultUIState } from '../../../../shared/whale-profiles/constants'
 import type { LayoutCommand } from '../../../../shared/workspace-layout/workspace-layout-command-types'
 import type { PartitionHeldLayout } from '../../loading-store/workspace-sessions/held-layouts'
 import { fleet, key, leaf } from '../pane-admission/pane-admission-slice.test-fixture'

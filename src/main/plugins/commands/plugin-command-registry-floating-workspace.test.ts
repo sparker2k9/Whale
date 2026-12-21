@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
-import { getDefaultPersistedState } from '../../../shared/orca-profiles/constants'
+import { getDefaultPersistedState } from '../../../shared/whale-profiles/constants'
 import { pluginManifestSchema } from '../../../shared/plugins/manifest/plugin-manifest'
 import { areFloatingWorkspaceShortcutsActive } from '../../../shared/settings/floating-workspace-cohort'
 import type { GlobalSettings } from '../../../shared/settings/global-settings-types'
@@ -23,7 +23,7 @@ function plugin(
     publisher: 'samples',
     name: id,
     version: '1.0.0',
-    engines: { orca: '>=1.4.160' },
+    engines: { whale: '>=1.4.160' },
     pluginApi: 1,
     capabilities: [],
     contributes: { commands: [command], keybindings: [{ command: command.id, key }] }
@@ -61,7 +61,7 @@ describe('plugin command chords while the floating workspace is inactive', () =>
   })
 
   it('keeps plugin chords on the committed snapshot after a failed enable and subsequent disable', () => {
-    const homePath = mkdtempSync(join(tmpdir(), 'orca-plugin-chords-'))
+    const homePath = mkdtempSync(join(tmpdir(), 'whale-plugin-chords-'))
     try {
       let settings = {
         ...getDefaultPersistedState(homePath).settings,

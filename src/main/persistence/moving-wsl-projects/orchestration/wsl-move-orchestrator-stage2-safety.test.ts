@@ -225,7 +225,7 @@ describe("Stage 2's own moves", () => {
     vi.mocked(ports.start).mockResolvedValueOnce({
       outcome: 'reset',
       migrationId: 'm1',
-      detail: 'orcad_migration_repository_path_conflict:/home/u/app',
+      detail: 'whaled_migration_repository_path_conflict:/home/u/app',
       paused: true
     })
     await orchestrator.trigger('Ubuntu', 'connect')

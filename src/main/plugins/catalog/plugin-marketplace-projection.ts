@@ -20,7 +20,7 @@ import {
 } from '../../../shared/plugins/images/plugin-image-url'
 import type { PluginCatalogRelease } from '../../../shared/plugins/catalog/plugin-catalog-release'
 import { estimatePluginAddedAt } from '../../../shared/plugins/catalog/plugin-added-at'
-import type { RequiredPluginRule } from '../../../shared/orca-profiles/orca-cloud-team-policy'
+import type { RequiredPluginRule } from '../../../shared/whale-profiles/whale-cloud-team-policy'
 import type { PluginMarketplaceTeamPolicy } from './plugin-marketplace-team-policy'
 import { requiredPluginReleaseAllowed } from '../installation/required-plugin-release-policy'
 
@@ -43,7 +43,7 @@ export type PluginMarketplaceSourceState = {
 
 export type PluginMarketplaceListing = {
   marketplaceSourceId: string
-  /** The Git URL Orca reads the catalog from, never the catalog's own claim. */
+  /** The Git URL Whale reads the catalog from, never the catalog's own claim. */
   marketplaceUrl: string
   marketplaceName: string
   marketplaceOwner: string
@@ -60,7 +60,7 @@ export type PluginMarketplaceListing = {
    *  official plugins and undated releases; catalogs carry no listing date of their own. */
   addedAt?: string
   /** The release offered to this host: the newest it can install, else the one needing the least
-   *  newer Orca. Absent for v1 catalogs. */
+   *  newer Whale. Absent for v1 catalogs. */
   release?: PluginCatalogRelease
   /** Every release the catalog lists for this plugin, newest first. */
   releases?: PluginCatalogRelease[]

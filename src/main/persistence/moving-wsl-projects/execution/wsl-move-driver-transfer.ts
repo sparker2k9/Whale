@@ -3,18 +3,18 @@
  * the scrollback snapshots and blobs, then ask for the commit. Each step is journaled before the
  * next starts, and the commit is requested only from `blobs-transferred` (#29825's contract).
  */
-import type { OrcadMigrationBlobDescriptor } from '../../../../shared/orcad-migration/orcad-migration-blob-transfer'
-import type { OrcadMigrationCatalogState } from '../../../../shared/orcad-migration/orcad-migration-manifest'
+import type { WhaledMigrationBlobDescriptor } from '../../../../shared/whaled-migration/whaled-migration-blob-transfer'
+import type { WhaledMigrationCatalogState } from '../../../../shared/whaled-migration/whaled-migration-manifest'
 import type {
   WslMoveCutover,
   WslMoveCutoverPhase
 } from '../../../../shared/wsl-move/wsl-move-cutover'
 import {
-  transferOrcadMigrationBlobs,
-  type OrcadMigrationBlobSource
-} from '../../../managed-server/migration/transfers/orcad-migration-blob-coordinator'
-import { resolveDurableOrcadCatalogMutation } from '../../../managed-server/migration/cutover/orcad-catalog-durable-mutation'
-import { transferOrcadMigrationSnapshots } from '../../../managed-server/migration/transfers/orcad-migration-snapshot-coordinator'
+  transferWhaledMigrationBlobs,
+  type WhaledMigrationBlobSource
+} from '../../../managed-server/migration/transfers/whaled-migration-blob-coordinator'
+import { resolveDurableWhaledCatalogMutation } from '../../../managed-server/migration/cutover/whaled-catalog-durable-mutation'
+import { transferWhaledMigrationSnapshots } from '../../../managed-server/migration/transfers/whaled-migration-snapshot-coordinator'
 import { writeWslMoveCutover } from '../cutover-recovery/wsl-move-cutover-journal'
 import type { WslMoveDriverDeps, WslMoveHost } from './wsl-move-driver-ports'
 import type { WslMoveManifestExport } from '../manifest-scope/wsl-move-manifest-export'
@@ -40,7 +40,7 @@ export function advanceWslMove(
 /** The move's bytes as progress shows them: the terminal history sent while staging, then the blobs. */
 export function wslMoveCopyBytes(
   quiesced: Pick<WslMoveCutover, 'manifest'>,
-  blobs: readonly Pick<OrcadMigrationBlobDescriptor, 'byteLength'>[]
+  blobs: readonly Pick<WhaledMigrationBlobDescriptor, 'byteLength'>[]
 ): { snapshotBytes: number; bytesTotal: number } {
   const snapshots = quiesced.manifest.payload.dormantState?.terminalScrollbackSnapshots ?? []
   const snapshotBytes = snapshots.reduce((sum, snapshot) => sum + snapshot.byteLength, 0)
@@ -56,7 +56,7 @@ export async function stageWslMove(
   quiesced: WslMoveCutover
 ): Promise<WslMoveCutover> {
   const { catalog } = host
-  const state = await resolveDurableOrcadCatalogMutation(
+  const state = await resolveDurableWhaledCatalogMutation(
     () => catalog.stage(quiesced.manifest),
     () => catalog.readState(quiesced.manifest),
     (observed) => observed.state !== 'absent'
@@ -67,7 +67,7 @@ export async function stageWslMove(
   }
   assertSameMigration(quiesced, state)
   const staged = advanceWslMove(deps, quiesced, 'destination-staged')
-  await transferOrcadMigrationSnapshots({
+  await transferWhaledMigrationSnapshots({
     source: deps.snapshots,
     manifest: staged.manifest,
     state,
@@ -82,7 +82,7 @@ export async function collectWslMoveBlobs(
   cutover: WslMoveCutover,
   worktrees: WslMoveManifestExport['worktrees'],
   slept: WslMoveSleptScrollback
-): Promise<{ descriptors: OrcadMigrationBlobDescriptor[]; source: OrcadMigrationBlobSource }> {
+): Promise<{ descriptors: WhaledMigrationBlobDescriptor[]; source: WhaledMigrationBlobSource }> {
   const panes = wslMoveTerminalHistoryBlobs(slept, cutover.manifest)
   const history = await deps.shellHistory(cutover.manifest.source.distro, worktrees)
   const descriptors = [...panes.descriptors, ...history.descriptors]
@@ -103,7 +103,7 @@ export async function sendWslMoveBlobs(
   staged: WslMoveCutover,
   blobs: Awaited<ReturnType<typeof collectWslMoveBlobs>>
 ): Promise<void> {
-  await transferOrcadMigrationBlobs({
+  await transferWhaledMigrationBlobs({
     source: blobs.source,
     manifest: staged.manifest,
     blobs: blobs.descriptors,
@@ -123,7 +123,7 @@ export async function commitWslMove(
   deps: TransferDeps,
   host: WslMoveHost,
   transferred: WslMoveCutover,
-  expectedBlobs: readonly OrcadMigrationBlobDescriptor[]
+  expectedBlobs: readonly WhaledMigrationBlobDescriptor[]
 ): Promise<WslMoveCutover> {
   assertWslMoveCommitRequestAllowed(transferred)
   const state = await host.commitWithBlobs(transferred.manifest, expectedBlobs)
@@ -140,7 +140,7 @@ export async function commitWslMove(
   return advanceWslMove(deps, transferred, 'destination-committed')
 }
 
-function assertSameMigration(cutover: WslMoveCutover, state: OrcadMigrationCatalogState): void {
+function assertSameMigration(cutover: WslMoveCutover, state: WhaledMigrationCatalogState): void {
   if (
     state.migrationId !== cutover.migrationId ||
     state.manifestSha256 !== cutover.manifestSha256

@@ -1,17 +1,17 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import {
-  getOrcaProfileDataFile,
-  getOrcaProfileStateDatabaseFile
-} from '../../../../shared/orca-profiles/profile-state-storage-paths'
+  getWhaleProfileDataFile,
+  getWhaleProfileStateDatabaseFile
+} from '../../../../shared/whale-profiles/profile-state-storage-paths'
 import type { ProfileStateOfflineLocation } from './profile-state-offline-settings'
-import { ProfileStateRecoveryCommandError } from '../../../../shared/orca-profiles/profile-state-recovery-command'
+import { ProfileStateRecoveryCommandError } from '../../../../shared/whale-profiles/profile-state-recovery-command'
 
 export function getActiveProfileStateLocation(
   userDataPath: string,
   selectedProfileId?: string
 ): ProfileStateOfflineLocation | undefined {
-  const indexPath = join(userDataPath, 'orca-profile-index.json')
+  const indexPath = join(userDataPath, 'whale-profile-index.json')
   let foundIndex = false
   for (const candidate of [indexPath, `${indexPath}.bak`]) {
     if (!existsSync(candidate)) {
@@ -30,8 +30,8 @@ export function getActiveProfileStateLocation(
         parsed.profiles.some((profile) => isRecord(profile) && profile.id === profileId)
       ) {
         return {
-          dataFile: getOrcaProfileDataFile(profileId, userDataPath),
-          databaseFile: getOrcaProfileStateDatabaseFile(profileId, userDataPath),
+          dataFile: getWhaleProfileDataFile(profileId, userDataPath),
+          databaseFile: getWhaleProfileStateDatabaseFile(profileId, userDataPath),
           profileId
         }
       }

@@ -4,7 +4,7 @@ import type { Repo } from '../../../shared/repository/repo-types'
 import { mergeProjectHostSetupCompatibilityState } from './project-host-compatibility'
 import { mergeProjectCompatibilityProject } from '../../../shared/project/catalog/project-compatibility-merge'
 import { ProjectHostPersistenceOperations } from './project-host-operations'
-import type { PersistedState } from '../../../shared/orca-profiles/persisted-state-types'
+import type { PersistedState } from '../../../shared/whale-profiles/persisted-state-types'
 
 function makeRepo(overrides: Partial<Repo> = {}): Repo {
   return {

@@ -1,4 +1,4 @@
-// Perf contract: 1.4.283-hourly telemetry showed orca-profile-state-writer doing 378 writes in 22m
+// Perf contract: 1.4.283-hourly telemetry showed whale-profile-state-writer doing 378 writes in 22m
 // with 75-179 MB worker heap spikes on a 94 MB profile-state.db (46,178 split parts, 29,993 in
 // workspaceSession) because (1) automationRuns delta forced split domains to fall back from 'patch'
 // to 'whole', (2) whole writes allocated a second 12.8 MB string to check round-trip assembly,
@@ -36,7 +36,7 @@ import {
 } from './profile-state-parts-tree-storage'
 import { recordRemoteLayoutFrame } from '../../../remote-layout-snapshot/remote-layout-snapshot-recorder'
 import { registerSessionReadAndFlushHandlers } from '../../../ipc/session-write-trace'
-import type { OrcaRuntimeService } from '../../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../../runtime/whale-runtime'
 import { persistBotStore } from '../../../bots/bot-controller-store'
 import type { RuntimeMobileSessionTabsResult } from '../../../../shared/remote-runtime/session-graph/runtime-session-contracts'
 
@@ -98,7 +98,7 @@ function makeTabsFrame(
 describe('profile-state-writer incremental performance contract', () => {
   it('patches workspaceSession instead of falling back to whole when automationRuns delta is dirty', async () => {
     vi.useFakeTimers({ toFake: ['Date'] })
-    const appDir = makeTempDir('orca-perf-auto-patch-')
+    const appDir = makeTempDir('whale-perf-auto-patch-')
     installFakeAppEnvironment({ getPath: () => appDir })
     const { store, authority, readState } = await fixture()
 
@@ -136,7 +136,7 @@ describe('profile-state-writer incremental performance contract', () => {
   })
 
   it('hashes and updates O(1) parts on a 1-key patch in a 2,000-part split domain with exact hash parity', () => {
-    const dir = makeTempDir('orca-perf-2000-parts-')
+    const dir = makeTempDir('whale-perf-2000-parts-')
     const { db } = openProfileStateDatabase(join(dir, 'profile-state.db'), 'perf-2000')
     try {
       const partCount = 2_000
@@ -227,7 +227,7 @@ describe('profile-state-writer incremental performance contract', () => {
 
   it('skips content-equal remote layout frames, coalesces bursts, and preserves the final frame on flush', async () => {
     vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] })
-    const appDir = makeTempDir('orca-perf-remote-layout-')
+    const appDir = makeTempDir('whale-perf-remote-layout-')
     installFakeAppEnvironment({ getPath: () => appDir })
     const { store, authority, readState } = await fixture()
 
@@ -320,7 +320,7 @@ describe('profile-state-writer incremental performance contract', () => {
 
   it('patches remoteLayoutSnapshots as keyed depth-3 entries instead of rewriting the whole domain', async () => {
     vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] })
-    const appDir = makeTempDir('orca-perf-remote-layout-patch-')
+    const appDir = makeTempDir('whale-perf-remote-layout-patch-')
     installFakeAppEnvironment({ getPath: () => appDir })
     const { store, authority, readState } = await fixture()
 
@@ -373,7 +373,7 @@ describe('profile-state-writer incremental performance contract', () => {
   })
 
   it('keeps sustained depth-2 nested appends O(1) without global ordinal renumbering on legacy 1024-gap databases', () => {
-    const dir = makeTempDir('orca-perf-nested-appends-')
+    const dir = makeTempDir('whale-perf-nested-appends-')
     const { db } = openProfileStateDatabase(join(dir, 'profile-state.db'), 'perf-nested-2000')
     try {
       const session: {
@@ -482,7 +482,7 @@ describe('profile-state-writer incremental performance contract', () => {
 
   it('keeps persistPtyBinding on fast_lane when unrelated domains are dirty, and flushes only when its own session domain is dirty', async () => {
     vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] })
-    const appDir = makeTempDir('orca-perf-pty-binding-fast-lane-')
+    const appDir = makeTempDir('whale-perf-pty-binding-fast-lane-')
     installFakeAppEnvironment({ getPath: () => appDir })
     const { store, authority, readState } = await fixture()
 
@@ -564,12 +564,12 @@ describe('profile-state-writer incremental performance contract', () => {
   // PR #69511: an untracked session or bot barrier woke the writer and widened queued writes.
   it('skips worker writes on clean trackedOnly flushes and preserves selective workspaceSession patches when coalesced', async () => {
     vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] })
-    const appDir = makeTempDir('orca-perf-tracked-only-flush-')
+    const appDir = makeTempDir('whale-perf-tracked-only-flush-')
     installFakeAppEnvironment({ getPath: () => appDir })
     const { store, authority, readState } = await fixture()
 
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: Only session:flush runs, and it reads only the Store.
-    registerSessionReadAndFlushHandlers(store, {} as OrcaRuntimeService, () => {})
+    registerSessionReadAndFlushHandlers(store, {} as WhaleRuntimeService, () => {})
     const flushSession = handlers.get('session:flush')!
     const visits = Object.fromEntries(
       Array.from({ length: 1_900 }, (_, i) => [`repo::/wt/${i}`, i + 1])
@@ -629,7 +629,7 @@ describe('profile-state-writer incremental performance contract', () => {
   // PRs #44784 and #61132: existing SQLite part updates and legacy mirror removal, independent of #69511's Store barrier.
   it('keeps warm visit-only workspaceSession updates single-part and identical replays zero-write with zero legacy payload rewrites', () => {
     vi.useFakeTimers({ toFake: ['Date'] })
-    const dir = makeTempDir('orca-perf-warm-visit-')
+    const dir = makeTempDir('whale-perf-warm-visit-')
     const { db } = openProfileStateDatabase(join(dir, 'profile-state.db'), 'perf-warm-visit')
     try {
       const lastVisitedAtByWorktreeId: Record<string, number> = {}

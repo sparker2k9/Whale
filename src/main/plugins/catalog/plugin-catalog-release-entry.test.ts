@@ -2,11 +2,11 @@ import { execFileSync } from 'node:child_process'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import * as processHost from '@orca/process-host'
+import * as processHost from '@whale/process-host'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { pluginCatalogReleaseForHead } from './plugin-catalog-release-entry'
 
-vi.mock('@orca/process-host', async (importOriginal) => {
+vi.mock('@whale/process-host', async (importOriginal) => {
   const actual = await importOriginal<typeof processHost>()
   return { ...actual, runProcess: vi.fn(actual.runProcess) }
 })
@@ -14,7 +14,7 @@ vi.mock('@orca/process-host', async (importOriginal) => {
 let dir: string
 
 beforeEach(async () => {
-  dir = await mkdtemp(join(tmpdir(), 'orca-release-entry-'))
+  dir = await mkdtemp(join(tmpdir(), 'whale-release-entry-'))
   vi.stubEnv('GIT_CEILING_DIRECTORIES', tmpdir())
 })
 

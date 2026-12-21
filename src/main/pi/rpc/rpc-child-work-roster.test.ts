@@ -104,12 +104,12 @@ function createHarness() {
 }
 
 describe('PiRpcDialogCallbacks background command roster', () => {
-  it('tracks orca-background-commands as Monitoring command work that blocks idle stop until removed', () => {
+  it('tracks whale-background-commands as Monitoring command work that blocks idle stop until removed', () => {
     const h = createHarness()
 
     h.dialogs.receive(
       statusFrame(
-        'orca-background-commands',
+        'whale-background-commands',
         JSON.stringify({
           commands: [
             {
@@ -144,7 +144,7 @@ describe('PiRpcDialogCallbacks background command roster', () => {
       { providerId: 'command:proc_1', kind: 'command', state: 'working', description: 'pnpm dev' }
     ])
 
-    h.dialogs.receive(statusFrame('orca-background-commands', JSON.stringify({ commands: [] })))
+    h.dialogs.receive(statusFrame('whale-background-commands', JSON.stringify({ commands: [] })))
 
     expect(h.delivered[1]).toMatchObject([
       { type: 'ended', handle: { idKind: 'task_id', id: 'command:proc_1' }, outcome: 'unknown' }
@@ -159,13 +159,13 @@ describe('PiRpcDialogCallbacks background command roster', () => {
 
     h.dialogs.receive(
       statusFrame(
-        'orca-background-commands',
+        'whale-background-commands',
         JSON.stringify({ commands: [{ id: 'proc_1', state: 'working' }] })
       )
     )
     expect(h.idleSweepBlocked()).toBe(true)
 
-    h.dialogs.receive(statusFrame('orca-background-commands'))
+    h.dialogs.receive(statusFrame('whale-background-commands'))
     expect(h.idleSweepBlocked()).toBe(false)
     expect(h.delivered[1]).toMatchObject([
       { type: 'ended', handle: { idKind: 'task_id', id: 'command:proc_1' }, outcome: 'unknown' }
@@ -174,13 +174,13 @@ describe('PiRpcDialogCallbacks background command roster', () => {
     // Reusing the same command id after it ended must resume Monitoring rather than be dropped as stale.
     h.dialogs.receive(
       statusFrame(
-        'orca-background-commands',
+        'whale-background-commands',
         JSON.stringify({ commands: [{ id: 'proc_1', state: 'working', description: 'restarted' }] })
       )
     )
     h.dialogs.receive(
       statusFrame(
-        'orca-subagents',
+        'whale-subagents',
         JSON.stringify({ subagents: [{ id: 'sub_1', state: 'working' }] })
       )
     )
@@ -194,12 +194,12 @@ describe('PiRpcDialogCallbacks background command roster', () => {
     expect(h.leadFold()).toEqual({ stateName: 'done' })
   })
 
-  it('isolates command: handles from orca-subagents and preserves live commands on malformed or oversized payloads', () => {
+  it('isolates command: handles from whale-subagents and preserves live commands on malformed or oversized payloads', () => {
     const h = createHarness()
 
     h.dialogs.receive(
       statusFrame(
-        'orca-subagents',
+        'whale-subagents',
         JSON.stringify({
           subagents: [{ id: 'command:proc_1', state: 'working' }],
           ended: { 'command:proc_2': 'completed' }
@@ -210,7 +210,7 @@ describe('PiRpcDialogCallbacks background command roster', () => {
 
     h.dialogs.receive(
       statusFrame(
-        'orca-background-commands',
+        'whale-background-commands',
         JSON.stringify({ commands: [{ id: 'proc_1', state: 'working' }] })
       )
     )
@@ -225,7 +225,7 @@ describe('PiRpcDialogCallbacks background command roster', () => {
       42,
       'x'.repeat(256 * 1024 + 1)
     ]) {
-      h.dialogs.receive(statusFrame('orca-background-commands', bad))
+      h.dialogs.receive(statusFrame('whale-background-commands', bad))
     }
     expect(h.delivered).toHaveLength(countAfterStart)
     expect(h.idleSweepBlocked()).toBe(true)
@@ -238,7 +238,7 @@ describe('PiRpcDialogCallbacks background command roster', () => {
         state: 'working'
       }))
     ]
-    h.dialogs.receive(statusFrame('orca-background-commands', JSON.stringify({ commands: many })))
+    h.dialogs.receive(statusFrame('whale-background-commands', JSON.stringify({ commands: many })))
     expect(h.runningViews()).toHaveLength(256)
     expect(h.openChildWork.handles(h.sessionId)).toBeDefined()
     expect([...(h.openChildWork.handles(h.sessionId) ?? [])]).not.toContain('command:bad\nid')
@@ -248,7 +248,7 @@ describe('PiRpcDialogCallbacks background command roster', () => {
     const h = createHarness()
     const extension = createAgentStatusExtensionHarness({
       kind: 'pi',
-      env: { ORCA_STRUCTURED_SESSION: '1' }
+      env: { WHALE_STRUCTURED_SESSION: '1' }
     })
     const frameBytes: number[] = []
     await extension.callHook(

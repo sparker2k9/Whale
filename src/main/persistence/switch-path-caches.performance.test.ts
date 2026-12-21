@@ -8,7 +8,7 @@ import { applyWorkspaceSessionEntriesPatch } from '../../shared/workspace-sessio
 import type { WorkspaceSessionEntriesPatch } from '../../shared/workspace-session/workspace-session-entries-patch'
 import type { WorkspaceSessionState } from '../../shared/workspace-session/workspace-session-state-types'
 import { worktreeWorkspaceKey } from '../../shared/workspace/identity/workspace-scope'
-import { getDefaultPersistedState } from '../../shared/orca-profiles/constants'
+import { getDefaultPersistedState } from '../../shared/whale-profiles/constants'
 import { LOCAL_EXECUTION_HOST_ID } from '../../shared/execution-host/execution-host'
 import { hostWorktreeTarget } from '../../shared/worktree/host-qualified-identity'
 import { getAllowedRoots } from '../ipc/filesystem/access/filesystem-allowed-roots'
@@ -123,7 +123,7 @@ function measureSwitchSessionChecks(workspaceCount: number, switches: number): n
 async function measureWarmAllowedRootsReads(repoCount: number, lookups: number): Promise<number> {
   await closeTestStores()
   rmSync(testState.dir, { recursive: true, force: true })
-  testState.dir = mkdtempSync(join(tmpdir(), 'orca-switch-path-roots-'))
+  testState.dir = mkdtempSync(join(tmpdir(), 'whale-switch-path-roots-'))
   const store = createStore()
   const workspaceDir = resolve('/workspaces')
   store.updateSettings({ workspaceDir })
@@ -186,7 +186,7 @@ async function measureWarmAllowedRootsReads(repoCount: number, lookups: number):
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] })
   vi.setSystemTime(NOW)
-  testState.dir = mkdtempSync(join(tmpdir(), 'orca-switch-path-caches-'))
+  testState.dir = mkdtempSync(join(tmpdir(), 'whale-switch-path-caches-'))
 })
 
 afterEach(async () => {

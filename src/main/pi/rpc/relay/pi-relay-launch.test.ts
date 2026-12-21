@@ -212,7 +212,7 @@ describe('Pi relay launch and reattach invariants', () => {
     const mk = (statusText: string) => ({
       type: 'extension_ui_request' as const,
       method: 'setStatus',
-      statusKey: 'orca-background-work',
+      statusKey: 'whale-background-work',
       statusText
     })
     bw.receive(mk('answer:inst-1:old-nonce:idle'))
@@ -289,7 +289,7 @@ describe('Pi relay launch and reattach invariants', () => {
     expect(piSessionRelayOpenWork(st.session, true)?.turn).toEqual([])
     const opening = st.session.open(new AbortController().signal)
     current = false
-    const reqId = `orca-${st.session.connection.requestIdPrefix}-1`
+    const reqId = `whale-${st.session.connection.requestIdPrefix}-1`
     st.sink().line('relayData', 1, stateReply(reqId, false))
     await expect(opening).rejects.toThrow('Pi closed while starting')
     st.session.fail(new Error('sink failed'))

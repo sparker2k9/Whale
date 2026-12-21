@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { LOCAL_EXECUTION_HOST_ID } from '../../shared/execution-host/execution-host'
-import { getDefaultPersistedState } from '../../shared/orca-profiles/constants'
+import { getDefaultPersistedState } from '../../shared/whale-profiles/constants'
 import { toRemoteRuntimePtyId } from '../../shared/remote-runtime/remote-runtime-pty-id'
 import { personWorkspaceKey } from '../../shared/workspace/identity/person-workspace-key'
 import { teammateViewOwner } from '../../shared/workspace/identity/teammate-view-owner-name'

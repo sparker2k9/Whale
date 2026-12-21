@@ -38,7 +38,7 @@ describe('migrateTerminalAttentionDeprecationNotice', () => {
 
 describe('Terminal attention deprecation notice persistence', () => {
   beforeEach(() => {
-    testState.dir = mkdtempSync(join(tmpdir(), 'orca-terminal-attention-notice-'))
+    testState.dir = mkdtempSync(join(tmpdir(), 'whale-terminal-attention-notice-'))
   })
 
   afterEach(async () => {
@@ -74,7 +74,7 @@ describe('Terminal attention deprecation notice persistence', () => {
     await closeTestStores()
 
     rmSync(testState.dir, { recursive: true, force: true })
-    testState.dir = mkdtempSync(join(tmpdir(), 'orca-terminal-attention-notice-'))
+    testState.dir = mkdtempSync(join(tmpdir(), 'whale-terminal-attention-notice-'))
     writeDataFile({ schemaVersion: 1, settings: {} })
     expect(createStore().getSettings().terminalAttentionDeprecationNotice).toBeUndefined()
   })

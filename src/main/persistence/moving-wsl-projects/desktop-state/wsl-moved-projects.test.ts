@@ -89,7 +89,7 @@ describe('listAndRecordWslMovedProjects', () => {
     seedRetainedMove()
     await list([repo('repo-1', REPO_PATH)])
     vi.spyOn(console, 'warn').mockImplementation(() => {})
-    writeFileSync(join(userDataPath, 'orcad-migration-cutovers-wsl', 'corrupt.json'), '{')
+    writeFileSync(join(userDataPath, 'whaled-migration-cutovers-wsl', 'corrupt.json'), '{')
     loadWslMoveFence(userDataPath)
 
     // The row lists as its journal says (not at all), as before the record existed.

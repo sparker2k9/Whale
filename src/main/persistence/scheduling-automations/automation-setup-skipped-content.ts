@@ -1,6 +1,6 @@
 import type { AutomationRun } from '../../../shared/automations/history/automation-run'
 
-// orca.yaml setup is small; a larger value is not worth keeping on every run record.
+// whale.yaml setup is small; a larger value is not worth keeping on every run record.
 const MAX_SETUP_SKIPPED_CONTENT_CHARS = 64 * 1024
 
 /** Keeps a run's skipped setup content only when it is well formed; reviewing it re-hashes anyway. */

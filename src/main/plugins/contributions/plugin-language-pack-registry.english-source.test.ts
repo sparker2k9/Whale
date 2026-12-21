@@ -80,7 +80,7 @@ const ELIGIBLE = ENGLISH_LEAVES.filter(
 )
 
 async function packPlugin(entries: [string, string][]): Promise<ValidDiscoveredPlugin> {
-  const rootDir = await mkdtemp(join(tmpdir(), 'orca-english-source-'))
+  const rootDir = await mkdtemp(join(tmpdir(), 'whale-english-source-'))
   roots.push(rootDir)
   await mkdir(join(rootDir, 'locales'))
   await writeFile(
@@ -96,7 +96,7 @@ async function packPlugin(entries: [string, string][]): Promise<ValidDiscoveredP
       publisher: 'samples',
       name: 'Pack',
       version: '1.0.0',
-      engines: { orca: '>=1.0.0' },
+      engines: { whale: '>=1.0.0' },
       pluginApi: 1,
       capabilities: [],
       contributes: { languagePacks: [{ locale: 'pt-BR', path: 'locales/pt-BR.json' }] }

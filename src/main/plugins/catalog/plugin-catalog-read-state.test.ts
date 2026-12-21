@@ -22,7 +22,7 @@ it('forgets how removed catalogs were read when the image cache is pruned', asyn
     catalogReads.set(url, { commit: 'a'.repeat(40), blobless: true })
     catalogsWithoutSingleImages.add(url)
   }
-  dir = await mkdtemp(join(tmpdir(), 'orca-catalog-read-state-'))
+  dir = await mkdtemp(join(tmpdir(), 'whale-catalog-read-state-'))
   const store = new PluginMarketplaceStore(join(dir, 'plugins'))
   vi.spyOn(store, 'listSources').mockResolvedValue([
     { id: '0'.repeat(32), source: { kind: 'git', url: KEPT, ref: 'main' }, addedAt: 0 }

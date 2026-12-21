@@ -1,9 +1,9 @@
-import type { OrcaVmRecipe } from '../../../shared/workspace-setup/orca-yaml-hook-types'
+import type { WhaleVmRecipe } from '../../../shared/workspace-setup/whale-yaml-hook-types'
 import type { PluginService } from '../plugin-service'
 
 export async function getApprovedPluginVmRecipes(
   pluginService?: PluginService
-): Promise<OrcaVmRecipe[]> {
+): Promise<WhaleVmRecipe[]> {
   if (!pluginService) {
     return []
   }

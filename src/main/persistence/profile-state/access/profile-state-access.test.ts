@@ -88,7 +88,7 @@ it.each([
   }
 )
 
-// #61561: pre-#61783 Windows orcad owners wrote machineIdentity: null with win32-creation-ms.
+// #61561: pre-#61783 Windows whaled owners wrote machineIdentity: null with win32-creation-ms.
 it('reclaims a legacy null-machineIdentity Windows owner when a same-user process reused its PID', () => {
   mockWindowsHost()
   vi.spyOn(process, 'kill').mockReturnValue(true)

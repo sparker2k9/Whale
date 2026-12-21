@@ -28,7 +28,7 @@ function themeIn(path: string, profileId: string): unknown {
 }
 
 it('keeps the first pre-repair copy across later boots that changed the profile', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'orca-pre-repair-backup-'))
+  const root = mkdtempSync(join(tmpdir(), 'whale-pre-repair-backup-'))
   roots.push(root)
   const path = join(root, 'profile-state.db')
   const profileId = 'pre-repair'

@@ -31,7 +31,7 @@ function makePng(width: number, height: number): Buffer {
 
 describe('reuseCachedCatalogBlobs', () => {
   it('reuses cached bytes only when their Git blob SHA-1 matches the commit tree entry', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-cached-blobs-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-cached-blobs-'))
     try {
       const cache = new PluginImageCache(dir)
       const png = makePng(128, 128)

@@ -5,9 +5,9 @@ import {
   ProfileStateRecoveryCommandError,
   profileStateRepairSectionApproval,
   type ProfileStateRecoveryRepairSection
-} from '../../../../shared/orca-profiles/profile-state-recovery-command'
+} from '../../../../shared/whale-profiles/profile-state-recovery-command'
 import type { ProfileStateMaintenance } from '../access/profile-state-access'
-import { profileHasPendingProjectMove } from '../../../orca-profiles/project-transfer/profile-project-move-record'
+import { profileHasPendingProjectMove } from '../../../whale-profiles/project-transfer/profile-project-move-record'
 import '../automation-runs/profile-state-automation-runs'
 import { readProfileStateAutomationRunsDocument } from '../automation-runs/profile-state-automation-runs-reader'
 import { profileStateDatabaseBackups } from '../backup/profile-state-backup-path'
@@ -70,7 +70,7 @@ export function repairProfileStateSections(options: {
   if (plan === undefined) {
     throw new ProfileStateRecoveryCommandError(
       'runtime_error',
-      `Orca can't repair this profile one section at a time (${reason}). Nothing was changed. Run \`orca profile state exports\` and restore a whole backup with \`orca profile state rollback --backup <id>\`.`
+      `Whale can't repair this profile one section at a time (${reason}). Nothing was changed. Run \`whale profile state exports\` and restore a whole backup with \`whale profile state rollback --backup <id>\`.`
     )
   }
   if (options.approved !== undefined && !sameSections(options.approved, plan.sections)) {
@@ -116,7 +116,7 @@ function assertProfileOpens(
   } catch (error) {
     throw new ProfileStateRecoveryCommandError(
       'runtime_error',
-      `Orca replaced the damaged sections, but the profile still can't be opened (${error instanceof Error ? error.message : String(error)}). The profile as it was before the repair is kept in ${quarantineDirectory}.`
+      `Whale replaced the damaged sections, but the profile still can't be opened (${error instanceof Error ? error.message : String(error)}). The profile as it was before the repair is kept in ${quarantineDirectory}.`
     )
   } finally {
     authority.close()

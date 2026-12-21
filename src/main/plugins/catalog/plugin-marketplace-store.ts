@@ -74,7 +74,7 @@ const SNAPSHOT_FILE_MAX_BYTES = 16 * 1024 * 1024
 export function marketplaceSourceId(source: PluginMarketplaceGitSource): string {
   const parsed = pluginMarketplaceGitSourceSchema.parse(source)
   return createHash('sha256')
-    .update(`orca-plugin-marketplace-source-v1\0${parsed.url}\0${parsed.ref}`)
+    .update(`whale-plugin-marketplace-source-v1\0${parsed.url}\0${parsed.ref}`)
     .digest('hex')
     .slice(0, 32)
 }
@@ -137,7 +137,7 @@ export class PluginMarketplaceStore {
     return removed
   }
 
-  /** Whether Orca already added this default source once; a user's later removal must stick. */
+  /** Whether Whale already added this default source once; a user's later removal must stick. */
   async hasSeededDefault(name: PluginMarketplaceDefaultSource): Promise<boolean> {
     return (await this.readSeededDefaults()).includes(name)
   }

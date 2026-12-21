@@ -1,4 +1,4 @@
-import type { PersistedState } from '../../../shared/orca-profiles/persisted-state-types'
+import type { PersistedState } from '../../../shared/whale-profiles/persisted-state-types'
 import { ACTIVITY_MARK_FIELDS } from '../../../shared/agent-status/activity-marks/activity-mark-patch'
 import { rewriteEveryPersonsActivityMarks } from '../../../shared/agent-status/activity-marks/every-person-activity-marks'
 import {

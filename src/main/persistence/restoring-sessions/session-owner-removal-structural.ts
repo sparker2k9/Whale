@@ -7,8 +7,8 @@ import {
 } from '../../../shared/worktree/host-qualified-identity'
 import { getRepoIdFromWorktreeId } from '../../../shared/worktree/id'
 import { worktreeWorkspaceKey } from '../../../shared/workspace/identity/workspace-scope'
-import { sessionFieldsRemovedWithWorkspace } from '../../orca-profiles/project-transfer/profile-project-session-field-disposition'
-import { markdownFileIdCandidates } from '../../orca-profiles/project-transfer/profile-session-markdown-transfer'
+import { sessionFieldsRemovedWithWorkspace } from '../../whale-profiles/project-transfer/profile-project-session-field-disposition'
+import { markdownFileIdCandidates } from '../../whale-profiles/project-transfer/profile-session-markdown-transfer'
 import type {
   RemovedOwnerFileIds,
   WorkspaceSessionOwnerRemovalOptions

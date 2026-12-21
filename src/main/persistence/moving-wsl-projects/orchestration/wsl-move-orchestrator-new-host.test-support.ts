@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { afterEach, beforeEach, expect, vi } from 'vitest'
 import { wslMoveCutoverFixture } from '../../__fixtures__/wsl-mover/wsl-move-cutover-fixture'
 import { repo, wslMoverPaths } from '../../__fixtures__/wsl-mover/wsl-mover-profile-rows'
-import { computeOrcadMigrationManifestSha256 } from '../../../orcad/migration/orcad-migration-manifest-digest'
+import { computeWhaledMigrationManifestSha256 } from '../../../whaled/migration/whaled-migration-manifest-digest'
 import {
   findWslHostDeployment,
   setWslHostDistroId
@@ -51,7 +51,7 @@ export function movedUnderOldGuid(
   const cutover = wslMoveCutoverFixture(migrationId, 'retained', extra, { repoIds })
   const { manifestSha256: _sha, ...unsigned } = cutover.manifest
   const signed = { ...unsigned, source: { ...unsigned.source, distroGuid: OLD_GUID } }
-  const manifestSha256 = computeOrcadMigrationManifestSha256(signed)
+  const manifestSha256 = computeWhaledMigrationManifestSha256(signed)
   return { ...cutover, manifestSha256, manifest: { ...signed, manifestSha256 } }
 }
 

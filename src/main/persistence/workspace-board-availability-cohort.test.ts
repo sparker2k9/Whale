@@ -11,8 +11,8 @@ import {
   testState,
   writeDataFile
 } from './persistence-test-harness'
-import { initializeNewOrcaProfileState } from '../orca-profiles/storage/new-profile-state'
-import { getOrcaProfileDataFile } from '../orca-profiles/profile-storage-paths'
+import { initializeNewWhaleProfileState } from '../whale-profiles/storage/new-profile-state'
+import { getWhaleProfileDataFile } from '../whale-profiles/profile-storage-paths'
 import { sanitizeRendererSettingsUpdate } from '../ipc/settings/renderer-settings-update'
 import { isWorkspaceBoardAvailable } from '../../shared/settings/workspace-board-availability'
 import { getUnavailableKeybindingActionIds } from '../../shared/keybindings/keybinding-feature-gates'
@@ -47,7 +47,7 @@ async function loadedAvailability(): Promise<boolean | undefined> {
 
 describe('workspace board availability cohort', () => {
   beforeEach(() => {
-    testState.dir = mkdtempSync(join(tmpdir(), 'orca-workspace-board-cohort-'))
+    testState.dir = mkdtempSync(join(tmpdir(), 'whale-workspace-board-cohort-'))
     installFakeAppEnvironment({ getPath: () => testState.dir })
   })
 
@@ -92,15 +92,15 @@ describe('workspace board availability cohort', () => {
   })
 
   it('carries an existing person’s board into a profile they create, and only theirs', async () => {
-    await initializeNewOrcaProfileState('from-existing', undefined, testState.dir, {
+    await initializeNewWhaleProfileState('from-existing', undefined, testState.dir, {
       workspaceBoardAvailable: true
     })
-    await initializeNewOrcaProfileState('from-new', undefined, testState.dir, {
+    await initializeNewWhaleProfileState('from-new', undefined, testState.dir, {
       workspaceBoardAvailable: false
     })
-    await initializeNewOrcaProfileState('no-creator', undefined, testState.dir)
+    await initializeNewWhaleProfileState('no-creator', undefined, testState.dir)
     const read = (id: string): boolean | undefined =>
-      readPersistedState(getOrcaProfileDataFile(id, testState.dir), id).settings
+      readPersistedState(getWhaleProfileDataFile(id, testState.dir), id).settings
         .workspaceBoardAvailable
     expect([read('from-existing'), read('from-new'), read('no-creator')]).toEqual([
       true,

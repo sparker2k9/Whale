@@ -1,5 +1,5 @@
 // How Stage 2's own failures wait and when they tell the user: failures that paused nothing back
-// off on a ladder of their own, and every park Orca's own moves never leave raises a notice.
+// off on a ladder of their own, and every park Whale's own moves never leave raises a notice.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { wslMoveJournalKey } from '../../../../shared/wsl-move/wsl-move-cutover'
 import type {
@@ -116,7 +116,7 @@ describe("Stage 2's own failures", () => {
       ? true
       : false = true
     expect(everyReason).toBe(true)
-    const notOrcas = new Set<WslMoveOrchestratorParkReason>([
+    const notWhales = new Set<WslMoveOrchestratorParkReason>([
       'not-now',
       'declined',
       'removal-pending',
@@ -128,7 +128,7 @@ describe("Stage 2's own failures", () => {
         const state = { kind: 'parked' as const, reason }
         const forGood = !parkedMayStart(state, true, attempts < WSL_MOVE_ORCHESTRATOR_MAX_ATTEMPTS)
         const notice = wslMoveNeedsAttention(record({}), record({ state, attempts }))
-        expect(notice !== null, `${reason} at ${attempts}`).toBe(forGood && !notOrcas.has(reason))
+        expect(notice !== null, `${reason} at ${attempts}`).toBe(forGood && !notWhales.has(reason))
         if (notice) {
           told.push(`${reason}@${attempts}`)
         }
@@ -162,7 +162,7 @@ describe("Stage 2's own failures", () => {
     })
   })
 
-  it('tell the user when Orca’s own preview finds too much to move', async () => {
+  it('tell the user when Whale’s own preview finds too much to move', async () => {
     vi.mocked(ports.preview).mockResolvedValue({
       outcome: 'refused',
       code: 'wsl_move_manifest_too_large'

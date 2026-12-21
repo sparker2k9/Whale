@@ -53,7 +53,7 @@ const failures = (folders: string[], hasLiveTerminal = () => false) =>
 
 describe('wslMoveSleepFailures', () => {
   it('counts a worktree Git does not list and whose folder is gone as paused', async () => {
-    await expect(failures(['deleted-outside-orca'])).resolves.toEqual([])
+    await expect(failures(['deleted-outside-whale'])).resolves.toEqual([])
     expect(listing).not.toHaveBeenCalled()
   })
 
@@ -80,9 +80,9 @@ describe('wslMoveSleepFailures', () => {
   })
 
   it('keeps refusing a removed worktree while a terminal of it runs', async () => {
-    await expect(failures(['empty', 'deleted-outside-orca'], () => true)).resolves.toEqual([
+    await expect(failures(['empty', 'deleted-outside-whale'], () => true)).resolves.toEqual([
       id('empty'),
-      id('deleted-outside-orca')
+      id('deleted-outside-whale')
     ])
   })
 })

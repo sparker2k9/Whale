@@ -51,7 +51,7 @@ afterEach(async () => {
 })
 
 function tempProfileDir(): string {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-empty-groups-'))
+  const dir = mkdtempSync(join(tmpdir(), 'whale-empty-groups-'))
   tempDirs.push(dir)
   return dir
 }

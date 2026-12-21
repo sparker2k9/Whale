@@ -102,7 +102,7 @@ describe('plugin catalog re-registered under another URL spelling', () => {
     let version = 0
     vi.mocked(checkoutPluginGitSource).mockImplementation(async ({ destination }) => {
       await writeFile(
-        join(destination, 'orca-plugin.json'),
+        join(destination, 'whale-plugin.json'),
         JSON.stringify({
           manifestVersion: 1,
           id: 'demo',
@@ -110,7 +110,7 @@ describe('plugin catalog re-registered under another URL spelling', () => {
           name: 'Demo',
           // Why a new version each pass: a same-byte reinstall keeps the prior lock provenance.
           version: `1.0.${version++}`,
-          engines: { orca: '>=1.0.0' },
+          engines: { whale: '>=1.0.0' },
           pluginApi: 1,
           contributes: { panels: [], commands: [], events: [] },
           capabilities: []
@@ -118,7 +118,7 @@ describe('plugin catalog re-registered under another URL spelling', () => {
       )
       return commit
     })
-    const root = await mkdtemp(join(tmpdir(), 'orca-catalog-spelling-install-'))
+    const root = await mkdtemp(join(tmpdir(), 'whale-catalog-spelling-install-'))
     roots.push(root)
     const pluginsDir = join(root, 'plugins')
     const install = (url: string, requireInstalled: boolean) =>
@@ -208,7 +208,7 @@ describe('plugin catalog re-registered under another URL spelling', () => {
   })
 
   it('does not revoke consent when a moved self-hosted Git replacement is rejected by guards or checkout', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'orca-catalog-consent-guard-'))
+    const root = await mkdtemp(join(tmpdir(), 'whale-catalog-consent-guard-'))
     roots.push(root)
     const pluginsDir = join(root, 'plugins')
     const store = new PluginMarketplaceStore(join(root, 'plugins-data'))
@@ -233,14 +233,14 @@ describe('plugin catalog re-registered under another URL spelling', () => {
     const nextCommit = 'c'.repeat(40)
     vi.mocked(checkoutPluginGitSource).mockImplementation(async ({ destination }) => {
       await writeFile(
-        join(destination, 'orca-plugin.json'),
+        join(destination, 'whale-plugin.json'),
         JSON.stringify({
           manifestVersion: 1,
           id: 'demo',
           publisher: 'acme',
           name: 'Demo',
           version: '1.0.0',
-          engines: { orca: '>=1.0.0' },
+          engines: { whale: '>=1.0.0' },
           pluginApi: 1,
           contributes: { panels: [], commands: [], events: [] },
           capabilities: []
@@ -318,14 +318,14 @@ describe('plugin catalog re-registered under another URL spelling', () => {
     // 3. Same catalog, moved plugin repo, checkout matches and succeeds: consent is revoked before publish.
     vi.mocked(checkoutPluginGitSource).mockImplementation(async ({ destination }) => {
       await writeFile(
-        join(destination, 'orca-plugin.json'),
+        join(destination, 'whale-plugin.json'),
         JSON.stringify({
           manifestVersion: 1,
           id: 'demo',
           publisher: 'acme',
           name: 'Demo',
           version: '1.0.1',
-          engines: { orca: '>=1.0.0' },
+          engines: { whale: '>=1.0.0' },
           pluginApi: 1,
           contributes: { panels: [], commands: [], events: [] },
           capabilities: []
@@ -351,7 +351,7 @@ async function setUp(installed: typeof installedSource = installedSource): Promi
   hostUpdateSourceId: () => Promise<string | null>
   previewUpdate: () => Promise<unknown>
 }> {
-  const root = await mkdtemp(join(tmpdir(), 'orca-catalog-spelling-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-catalog-spelling-'))
   roots.push(root)
   const store = new PluginMarketplaceStore(join(root, 'plugins-data'))
   const marketplace = new PluginMarketplaceService({
@@ -402,7 +402,7 @@ async function setUp(installed: typeof installedSource = installedSource): Promi
                       commit: 'c'.repeat(40),
                       contentHash: 'd'.repeat(64),
                       execution: 'data',
-                      minimumOrca: '1.0.0'
+                      minimumWhale: '1.0.0'
                     }
                   ]
                 }

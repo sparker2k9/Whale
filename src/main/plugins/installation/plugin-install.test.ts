@@ -13,8 +13,8 @@ import { listPluginsForClients } from '../discovery/plugin-client-list'
 import { readPluginCurrentPointer } from './plugin-current-pointer'
 import { installStagedPluginTree } from './plugin-install-staging'
 import { getRequiredTeamPlugins } from './plugin-team-install-policy'
-import { createDefaultLocalOrcaProfile } from '../../../shared/orca-profiles/orca-profiles'
-import { initializeActiveTeamProfile } from '../../orca-profiles/cloud-auth/active-team-capabilities'
+import { createDefaultLocalWhaleProfile } from '../../../shared/whale-profiles/whale-profiles'
+import { initializeActiveTeamProfile } from '../../whale-profiles/cloud-auth/active-team-capabilities'
 import { loadPluginDevFolder } from '../development/plugin-dev-folders'
 import type * as ParcelWatcherProcess from '../../ipc/filesystem/watcher-process/parcel-watcher-process'
 
@@ -43,14 +43,14 @@ async function writePluginSource(
 ): Promise<void> {
   const panelEntry = options.panelEntry ?? 'panel.html'
   await writeFile(
-    join(root, 'orca-plugin.json'),
+    join(root, 'whale-plugin.json'),
     JSON.stringify({
       manifestVersion: 1,
       id: options.id ?? 'demo',
       publisher: 'samples',
       name: 'Demo',
       version: '1.0.0',
-      engines: { orca: '>=1.0.0' },
+      engines: { whale: '>=1.0.0' },
       pluginApi: 1,
       contributes: {
         panels: [{ id: 'panel', title: 'Panel', entry: panelEntry }],
@@ -74,9 +74,9 @@ afterEach(async () => {
 
 describe('installPluginFromLocalPath', () => {
   it('lists installed plugins in installation order even when IDs sort differently', async () => {
-    const userDataPath = await tempRoot('orca-plugin-order-')
-    const firstSource = await tempRoot('orca-plugin-first-')
-    const secondSource = await tempRoot('orca-plugin-second-')
+    const userDataPath = await tempRoot('whale-plugin-order-')
+    const firstSource = await tempRoot('whale-plugin-first-')
+    const secondSource = await tempRoot('whale-plugin-second-')
     await writePluginSource(firstSource, { id: 'z-first' })
     await writePluginSource(secondSource, { id: 'a-second' })
     const pluginsDir = join(userDataPath, 'plugins')
@@ -111,9 +111,9 @@ describe('installPluginFromLocalPath', () => {
   it.each(['equal', 'missing'] as const)(
     'orders plugin IDs by code point when install times are %s',
     async (times) => {
-      const userDataPath = await tempRoot('orca-plugin-tie-')
-      const zSource = await tempRoot('orca-plugin-z-')
-      const aaSource = await tempRoot('orca-plugin-aa-')
+      const userDataPath = await tempRoot('whale-plugin-tie-')
+      const zSource = await tempRoot('whale-plugin-z-')
+      const aaSource = await tempRoot('whale-plugin-aa-')
       await writePluginSource(zSource, { id: 'z' })
       await writePluginSource(aaSource, { id: 'aa' })
       const pluginsDir = join(userDataPath, 'plugins')
@@ -170,8 +170,8 @@ describe('installPluginFromLocalPath', () => {
   )
 
   it('restores the previous current pointer when lockfile publication fails', async () => {
-    const sourcePath = await tempRoot('orca-plugin-source-')
-    const pluginsDir = await tempRoot('orca-plugin-installs-')
+    const sourcePath = await tempRoot('whale-plugin-source-')
+    const pluginsDir = await tempRoot('whale-plugin-installs-')
     await writePluginSource(sourcePath)
     const first = await installPluginFromLocalPath({ pluginsDir, sourcePath, hostVersion: '1.4.0' })
     expect(first.ok).toBe(true)
@@ -195,9 +195,9 @@ describe('installPluginFromLocalPath', () => {
   })
 
   it('preserves legacy lock provenance during a same-content reinstall', async () => {
-    const firstSource = await tempRoot('orca-plugin-source-')
-    const secondSource = await tempRoot('orca-plugin-source-')
-    const pluginsDir = await tempRoot('orca-plugin-installs-')
+    const firstSource = await tempRoot('whale-plugin-source-')
+    const secondSource = await tempRoot('whale-plugin-source-')
+    const pluginsDir = await tempRoot('whale-plugin-installs-')
     await writePluginSource(firstSource)
     await writePluginSource(secondSource)
     const first = await installPluginFromLocalPath({
@@ -227,9 +227,9 @@ describe('installPluginFromLocalPath', () => {
   })
 
   it('serializes concurrent installs so lockfile entries are not lost', async () => {
-    const firstSource = await tempRoot('orca-plugin-source-')
-    const secondSource = await tempRoot('orca-plugin-source-')
-    const pluginsDir = await tempRoot('orca-plugin-installs-')
+    const firstSource = await tempRoot('whale-plugin-source-')
+    const secondSource = await tempRoot('whale-plugin-source-')
+    const pluginsDir = await tempRoot('whale-plugin-installs-')
     await writePluginSource(firstSource, { id: 'first' })
     await writePluginSource(secondSource, { id: 'second' })
 
@@ -245,10 +245,10 @@ describe('installPluginFromLocalPath', () => {
   })
 
   it('copies a plugin reached through a linked source directory as a real directory without .git', async () => {
-    const parent = await tempRoot('orca-plugin-linked-')
+    const parent = await tempRoot('whale-plugin-linked-')
     const realSource = join(parent, 'real-source')
     const linkedSource = join(parent, 'linked-source')
-    const pluginsDir = await tempRoot('orca-plugin-installs-')
+    const pluginsDir = await tempRoot('whale-plugin-installs-')
     await mkdir(realSource)
     await writePluginSource(realSource)
     await mkdir(join(realSource, '.git'))
@@ -274,11 +274,11 @@ describe('installPluginFromLocalPath', () => {
 
 describe('removeInstalledPlugin', () => {
   it('blocks development folders under team rules and keeps the installed required plugin discoverable', async () => {
-    const userDataPath = await tempRoot('orca-dev-policy-')
-    const source = await tempRoot('orca-dev-policy-source-')
+    const userDataPath = await tempRoot('whale-dev-policy-')
+    const source = await tempRoot('whale-dev-policy-source-')
     const pluginsDir = join(userDataPath, 'plugins')
     const pluginKey = 'samples.demo'
-    const localProfile = createDefaultLocalOrcaProfile(1)
+    const localProfile = createDefaultLocalWhaleProfile(1)
     initializeActiveTeamProfile(userDataPath, localProfile)(undefined)
     await writePluginSource(source)
     const installed = await installPluginFromLocalPath({
@@ -355,8 +355,8 @@ describe('removeInstalledPlugin', () => {
   })
 
   it('revokes activation for an approved install that conflicts with a team release rule', async () => {
-    const userDataPath = await tempRoot('orca-required-plugin-')
-    const stagingDir = await tempRoot('orca-required-plugin-source-')
+    const userDataPath = await tempRoot('whale-required-plugin-')
+    const stagingDir = await tempRoot('whale-required-plugin-source-')
     const pluginsDir = join(userDataPath, 'plugins')
     const pluginKey = 'samples.demo'
     const requiredCatalog = {
@@ -391,7 +391,7 @@ describe('removeInstalledPlugin', () => {
       email: 'member@example.test',
       linkedAt: 1
     }
-    const localProfile = createDefaultLocalOrcaProfile(1)
+    const localProfile = createDefaultLocalWhaleProfile(1)
     const applyRequirement = (version: string) =>
       initializeActiveTeamProfile(userDataPath, { ...localProfile, cloud })({
         accessToken: 'access',
@@ -465,9 +465,9 @@ describe('removeInstalledPlugin', () => {
   })
 
   it('rejects a resolved uninstall target outside its root', async () => {
-    const pluginsDir = await tempRoot('orca-plugin-installs-')
-    const pluginsDataDir = await tempRoot('orca-plugin-data-')
-    const outside = await tempRoot('orca-plugin-outside-')
+    const pluginsDir = await tempRoot('whale-plugin-installs-')
+    const pluginsDataDir = await tempRoot('whale-plugin-data-')
+    const outside = await tempRoot('whale-plugin-outside-')
     const marker = join(outside, 'keep.txt')
     await writeFile(marker, 'keep')
     await symlink(
@@ -487,8 +487,8 @@ describe('removeInstalledPlugin', () => {
   })
 
   it('runs beforeRemove before deleting files and keeps them when it fails', async () => {
-    const pluginsDir = await tempRoot('orca-plugin-installs-')
-    const pluginsDataDir = await tempRoot('orca-plugin-data-')
+    const pluginsDir = await tempRoot('whale-plugin-installs-')
+    const pluginsDataDir = await tempRoot('whale-plugin-data-')
     const key = 'samples.demo'
     await mkdir(join(pluginsDir, key))
     await writeFile(join(pluginsDir, key, 'content'), 'installed')
@@ -519,7 +519,7 @@ describe('removeInstalledPlugin', () => {
   })
 
   it('recovers plugin lockfile in memory without mutating disk when persistRecovery is false', async () => {
-    const pluginsDir = await tempRoot('orca-plugin-installs-')
+    const pluginsDir = await tempRoot('whale-plugin-installs-')
     const lockPath = join(pluginsDir, 'plugins.lock.json')
     const staleLock = JSON.stringify(
       {

@@ -1,5 +1,5 @@
 /**
- * The orchestrator's per-distro records, in their own sidecar: older builds rewrite orca-data.json
+ * The orchestrator's per-distro records, in their own sidecar: older builds rewrite whale-data.json
  * without fields they do not know. A file that cannot be read now is never replaced, as it may
  * hold a distro's decline; the move journal stays the source of truth for any move itself.
  */

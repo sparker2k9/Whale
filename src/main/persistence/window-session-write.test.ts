@@ -17,10 +17,10 @@ vi.mock('electron', async (original) => ({
 import { closeTestStores, createStore, testState, writeDataFile } from './persistence-test-harness'
 import { registerSessionHandlers } from '../ipc/session'
 import { createRendererShutdownCheckpointService } from '../core-desktop/renderer-shutdown-checkpoint-service'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import type { Store } from './loading-store/store'
 import { windowSessionWrite, withoutTeammateWorkspaces } from './window-session-write'
-import { getDefaultPersistedState } from '../../shared/orca-profiles/constants'
+import { getDefaultPersistedState } from '../../shared/whale-profiles/constants'
 import {
   OWNER_VIEW_ACCOUNT,
   personWorkspaceKey
@@ -309,7 +309,7 @@ async function savedBy(path: (store: Store, save: WorkspaceSessionState) => unkn
     rmSync(testState.dir, { recursive: true, force: true })
     const store = freshStore()
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: no unfenced main-owned save reads the runtime with the layout owner off.
-    registerSessionHandlers(store, {} as OrcaRuntimeService)
+    registerSessionHandlers(store, {} as WhaleRuntimeService)
     await path(store, save)
     results.push(structuredClone(store.getWorkspaceSession('local')))
   }
@@ -321,7 +321,7 @@ const invoke = (channel: string, ...args: unknown[]) => handlers.get(channel)!({
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] })
   vi.setSystemTime(NOW)
-  testState.dir = mkdtempSync(join(tmpdir(), 'orca-window-session-write-'))
+  testState.dir = mkdtempSync(join(tmpdir(), 'whale-window-session-write-'))
 })
 
 afterEach(async () => {
@@ -397,7 +397,7 @@ describe('a window save', () => {
     // Orphaned owned editor file ID without any openFilesByWorktree row still drops on patch.
     const store = freshStore()
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: no unfenced main-owned save reads the runtime with the layout owner off.
-    registerSessionHandlers(store, {} as OrcaRuntimeService)
+    registerSessionHandlers(store, {} as WhaleRuntimeService)
     await invoke('session:patch-entries', {
       fields: {},
       entries: {
@@ -522,7 +522,7 @@ describe('a window save', () => {
 
     const store = freshStore()
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: no unfenced main-owned save reads the runtime with the layout owner off.
-    registerSessionHandlers(store, {} as OrcaRuntimeService)
+    registerSessionHandlers(store, {} as WhaleRuntimeService)
     await invoke('session:set', pairedSave, PAIRED_HOST)
     const afterSet = JSON.stringify(store.getWorkspaceSession(PAIRED_HOST))
     expect(afterSet).toBe(directSet)
@@ -558,7 +558,7 @@ describe('a window save', () => {
     const store = freshStore()
     const team = structuredClone(store.getWorkspaceSession(TEAM))
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: every write here is refused before the runtime is read.
-    registerSessionHandlers(store, {} as OrcaRuntimeService)
+    registerSessionHandlers(store, {} as WhaleRuntimeService)
     expect(await invoke('session:set', viewSave(), TEAM)).toEqual({ status: 'skipped' })
     createRendererShutdownCheckpointService(store).stage({
       // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the unload IPC is untyped; a window can name any partition.
@@ -602,7 +602,7 @@ describe('loading an older build’s local session', () => {
     const ownerViewEnv = teammateViewOwner(ownerView)
     const ownerViewHostId = teammateViewHostId(ownerView)
     const ghostRepoId = '32a0226d-9f33-42e8-8b7b-24867dea06d4'
-    const ghostWorktreeId = `${ghostRepoId}::/Users/jinwoo/orca/workspaces/orca/pencilfish-1572`
+    const ghostWorktreeId = `${ghostRepoId}::/Users/jinwoo/whale/workspaces/whale/pencilfish-1572`
     const leakedTabId = 'web-terminal-27fc86c9-b8e8-4bf8-96fc-ef44e2df486a'
     const leakedLeafId = '00000000-0000-4000-8000-000000000099'
     const leakedPtyId = toRemoteRuntimePtyId(

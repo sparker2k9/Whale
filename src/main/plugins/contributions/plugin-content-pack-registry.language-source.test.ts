@@ -83,7 +83,7 @@ function manifest(id: string, files: Record<string, string>): PluginManifest {
     publisher: 'samples',
     name: id,
     version: '1.0.0',
-    engines: { orca: '>=1.0.0' },
+    engines: { whale: '>=1.0.0' },
     pluginApi: 1,
     capabilities: [],
     contributes: {
@@ -106,7 +106,7 @@ async function writePlugin(
   const pluginDir = join(userDataPath, 'plugins', pluginKey)
   const stagingDir = join(pluginDir, 'staging')
   for (const [path, text] of Object.entries({
-    'orca-plugin.json': JSON.stringify(pluginManifest),
+    'whale-plugin.json': JSON.stringify(pluginManifest),
     ...files
   })) {
     await mkdir(join(stagingDir, path, '..'), { recursive: true })
@@ -122,7 +122,7 @@ async function writePlugin(
 }
 
 async function tempDir(): Promise<string> {
-  const root = await mkdtemp(join(tmpdir(), 'orca-language-source-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-language-source-'))
   roots.push(root)
   return root
 }
@@ -209,8 +209,8 @@ describe('language packs when the English source is unavailable', () => {
     ).toBe(false)
     expect(service.contentPacks.error('samples.charlie')).not.toBeNull()
 
-    const { createOrcaI18n } = await import('../../../shared/i18n/orca-i18n-instance')
-    const i18n = createOrcaI18n({ loadCatalog: () => undefined, englishResources: {} })
+    const { createWhaleI18n } = await import('../../../shared/i18n/whale-i18n-instance')
+    const i18n = createWhaleI18n({ loadCatalog: () => undefined, englishResources: {} })
     i18n.setPluginLanguagePacks(service.contentPacks.languagePacks.list())
     expect(i18n.resolveResourceLanguage('plugin:samples.alpha/pt-BR')).toBe('en')
 

@@ -60,7 +60,7 @@ export const WORKSPACE_CATALOG_SAVE_DOMAINS: readonly string[] = [
   'deletedSshConfigAliases',
   'removedSshTargetTombstones',
   'sshPtyConsumerRecoveries',
-  'orcadMigrationStagedCatalogs'
+  'whaledMigrationStagedCatalogs'
 ]
 
 /** Subset of catalog domains that workspace-to-partition routing (`tryGetHostId`) actually reads. */

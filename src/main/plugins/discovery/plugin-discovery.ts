@@ -13,7 +13,7 @@ import {
   type PluginManifest
 } from '../../../shared/plugins/manifest/plugin-manifest'
 import { isQualifiedPluginKey } from '../../../shared/plugins/frames/plugin-tab-key'
-import { satisfiesOrcaEngineRange } from '../../../shared/plugins/manifest/plugin-manifest-engine-range'
+import { satisfiesWhaleEngineRange } from '../../../shared/plugins/manifest/plugin-manifest-engine-range'
 import {
   localPluginPublisher,
   withPluginPublisher
@@ -130,11 +130,11 @@ async function readManifestDir(
   )
   const pluginKey = qualifiedPluginKey(manifest)
   logPluginManifestWarnings(rootDir, pluginKey, parsed.warnings ?? [])
-  if (!satisfiesOrcaEngineRange(hostVersion, manifest.engines.orca)) {
+  if (!satisfiesWhaleEngineRange(hostVersion, manifest.engines.whale)) {
     return {
       pluginKey,
       rootDir,
-      error: `requires Orca ${manifest.engines.orca} (this is ${hostVersion})`,
+      error: `requires Whale ${manifest.engines.whale} (this is ${hostVersion})`,
       isDev
     }
   }

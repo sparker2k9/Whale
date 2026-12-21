@@ -59,7 +59,7 @@ function rig(overrides: Partial<PiAtRestCommandDeps> = {}, hang = false): Rig {
 }
 
 beforeEach(async () => {
-  workspace = await mkdtemp(join(tmpdir(), 'orca-48023-pi-commands-'))
+  workspace = await mkdtemp(join(tmpdir(), 'whale-48023-pi-commands-'))
 })
 
 afterEach(async () => {

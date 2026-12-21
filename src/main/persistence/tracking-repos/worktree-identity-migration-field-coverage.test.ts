@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest'
 import {
   getDefaultPersistedState,
   getDefaultWorkspaceSession
-} from '../../../shared/orca-profiles/constants'
-import type { PersistedState } from '../../../shared/orca-profiles/persisted-state-types'
+} from '../../../shared/whale-profiles/constants'
+import type { PersistedState } from '../../../shared/whale-profiles/persisted-state-types'
 import type { WorkspaceSessionState } from '../../../shared/workspace-session/workspace-session-state-types'
 
 import { migrateWorktreeIdentity } from './worktree-identity-migration'

@@ -1,4 +1,4 @@
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS as flags } from '../../../shared/orca-profiles/orca-cloud-team-policy'
+import { WHALE_CLOUD_TEAM_POLICY_FLAGS as flags } from '../../../shared/whale-profiles/whale-cloud-team-policy'
 import { allowsTeamCatalogSource } from '../catalog/plugin-marketplace-team-policy'
 import type {
   PluginBlockNotice,
@@ -8,7 +8,7 @@ import type {
   PluginInstallSource,
   PluginLockEntry
 } from '../../../shared/plugins/installation/plugin-install-lockfile'
-import { getActiveTeamCapabilities } from '../../orca-profiles/cloud-auth/active-team-capabilities'
+import { getActiveTeamCapabilities } from '../../whale-profiles/cloud-auth/active-team-capabilities'
 import { requiredPluginInstallError } from './required-plugin-release-policy'
 
 export function teamAllowsMemberPluginSource(): boolean {

@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { afterEach, expect, it, vi } from 'vitest'
 import { chatPaneKey } from '../../../shared/agent-session/view/structured-agent-session-projection'
 import { moveChatReadMarksAtLoad } from './chat-read-mark-move-at-load'
-import { getDefaultPersistedState } from '../../../shared/orca-profiles/constants'
+import { getDefaultPersistedState } from '../../../shared/whale-profiles/constants'
 import * as writeScheduling from '../loading-store/profile-writing/write-scheduling'
 import {
   closeTestStores,
@@ -17,7 +17,7 @@ import {
 vi.mock('electron', () => ({
   app: {
     getPath: () => tmpdir(),
-    getName: () => 'orca-test',
+    getName: () => 'whale-test',
     getVersion: () => '0.0.0-test',
     isPackaged: false,
     on: () => {},
@@ -41,7 +41,7 @@ const WORKTREE = 'repo::/a|b'
 
 function seed(): string {
   const dataFile = join(
-    realpathSync(mkdtempSync(join(tmpdir(), 'orca-read-mark-move-'))),
+    realpathSync(mkdtempSync(join(tmpdir(), 'whale-read-mark-move-'))),
     'state.json'
   )
   const state = getDefaultPersistedState(tmpdir())

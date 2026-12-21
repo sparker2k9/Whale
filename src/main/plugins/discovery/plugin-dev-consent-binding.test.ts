@@ -13,7 +13,7 @@ const manifest = (key: string) => ({
   publisher: 'acme',
   name: 'Demo',
   version: '0.1.0',
-  engines: { orca: '>=1.4.246' },
+  engines: { whale: '>=1.4.246' },
   execution: 'trusted-worker',
   pluginApi: 1,
   main: 'worker.js',
@@ -38,10 +38,10 @@ async function consentFingerprint(): Promise<string> {
 }
 
 beforeEach(async () => {
-  root = await mkdtemp(join(tmpdir(), 'orca-dev-consent-'))
+  root = await mkdtemp(join(tmpdir(), 'whale-dev-consent-'))
   dir = join(root, 'plugin')
   await mkdir(join(dir, 'recipes'), { recursive: true })
-  await writeFile(join(dir, 'orca-plugin.json'), JSON.stringify(manifest('CmdOrCtrl+Shift+9')))
+  await writeFile(join(dir, 'whale-plugin.json'), JSON.stringify(manifest('CmdOrCtrl+Shift+9')))
   await writeFile(join(dir, 'worker.js'), 'export function activate() {}\n')
   await writeFile(join(dir, 'recipes', 'vm.json'), '{"create":"a"}')
 })
@@ -59,6 +59,6 @@ it('binds a dev folder approval to its shortcuts and recipes but not its worker 
   const recipeEdited = await consentFingerprint()
   expect(recipeEdited).not.toBe(approved)
 
-  await writeFile(join(dir, 'orca-plugin.json'), JSON.stringify(manifest('CmdOrCtrl+Shift+8')))
+  await writeFile(join(dir, 'whale-plugin.json'), JSON.stringify(manifest('CmdOrCtrl+Shift+8')))
   expect(await consentFingerprint()).not.toBe(recipeEdited)
 })

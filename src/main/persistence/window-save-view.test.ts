@@ -6,7 +6,7 @@ import { LOCAL_EXECUTION_HOST_ID } from '../../shared/execution-host/execution-h
 import {
   getDefaultSettings,
   getDefaultWorkspaceSession
-} from '../../shared/orca-profiles/constants'
+} from '../../shared/whale-profiles/constants'
 import { createLayoutFallbackWindowTracker } from '../../shared/workspace-layout/layout-fallback-counters'
 import {
   advanceSavedPartitionForViewWrite,
@@ -146,8 +146,8 @@ describe('a window view record on a main-owned layout', () => {
   })
 
   it('reuses the already-loaded partition on large (>64 workspace) view patches and keeps row refreshes dirty-scoped', () => {
-    const prevOracle = process.env.ORCA_LAYOUT_CACHE_ORACLE
-    process.env.ORCA_LAYOUT_CACHE_ORACLE = '1'
+    const prevOracle = process.env.WHALE_LAYOUT_CACHE_ORACLE
+    process.env.WHALE_LAYOUT_CACHE_ORACLE = '1'
     try {
       // Build a 100-workspace fleet (> MAX_SLICED_WORKSPACES = 64) with non-terminal chat tabs.
       const stored: WorkspaceSessionState = {
@@ -331,9 +331,9 @@ describe('a window view record on a main-owned layout', () => {
       ).toThrow(/saved-partition-layout-cache/)
     } finally {
       if (prevOracle === undefined) {
-        delete process.env.ORCA_LAYOUT_CACHE_ORACLE
+        delete process.env.WHALE_LAYOUT_CACHE_ORACLE
       } else {
-        process.env.ORCA_LAYOUT_CACHE_ORACLE = prevOracle
+        process.env.WHALE_LAYOUT_CACHE_ORACLE = prevOracle
       }
     }
   })

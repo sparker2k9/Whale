@@ -21,8 +21,8 @@ describe('ActiveViewPreference', () => {
   let dataFile: string
 
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), 'orca-active-view-'))
-    dataFile = join(dir, 'orca-data.json')
+    dir = mkdtempSync(join(tmpdir(), 'whale-active-view-'))
+    dataFile = join(dir, 'whale-data.json')
   })
 
   afterEach(() => {

@@ -2,7 +2,7 @@ import type {
   Automation,
   AutomationUpdateInput
 } from '../../../shared/automations/automation-definition'
-import type { PersistedState } from '../../../shared/orca-profiles/persisted-state-types'
+import type { PersistedState } from '../../../shared/whale-profiles/persisted-state-types'
 import {
   latestAutomationOccurrenceAtOrBefore,
   nextAutomationOccurrenceAfter

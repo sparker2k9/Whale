@@ -40,7 +40,7 @@ describe('CatalogImageLoader', () => {
   })
 
   it('reads images asked for during a read in one next read, then serves them from the cache', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-catalog-image-on-demand-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-catalog-image-on-demand-'))
     dirs.push(dir)
     const cache = new PluginImageCache(dir)
     const files = new Map([
@@ -135,7 +135,7 @@ describe('CatalogImageLoader', () => {
                   commit: COMMIT,
                   contentHash: 'b'.repeat(64),
                   execution: 'data' as const,
-                  minimumOrca: '1.0.0',
+                  minimumWhale: '1.0.0',
                   images: { cover: slot.image }
                 }
               ]

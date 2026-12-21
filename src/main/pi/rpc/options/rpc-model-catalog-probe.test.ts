@@ -8,7 +8,7 @@ import { PI_RPC_AGENT } from '../../rpc-agent-definition'
 import { createPiModelCatalogProbe } from './rpc-model-catalog-probe'
 
 it('re-stamps the Pi catalog when models, settings, or signed-in providers change', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-pi-catalog-stamp-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-pi-catalog-stamp-'))
   try {
     const executable = join(root, process.platform === 'win32' ? 'pi.cmd' : 'pi')
     await writeFile(executable, '', { mode: 0o755 })
@@ -57,7 +57,7 @@ it('re-stamps the Pi catalog when models, settings, or signed-in providers chang
 })
 
 it('re-stamps the Pi catalog when a wrapped stub runtime or package.json upgrades', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-pi-catalog-wrapper-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-pi-catalog-wrapper-'))
   try {
     const pkgRoot = join(root, 'global', 'node_modules', 'pi-coding-agent')
     const bundleDir = join(pkgRoot, 'dist', 'bundle')
@@ -122,7 +122,7 @@ it.each([
     noTools: false
   }
 ])('lists models with $name without starting MCP servers it can skip', async (input) => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-pi-catalog-tools-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-pi-catalog-tools-'))
   try {
     // A Command resolves its program on PATH, so it must find this one, not a host install.
     const executable = join(root, process.platform === 'win32' ? 'pi.cmd' : 'pi')

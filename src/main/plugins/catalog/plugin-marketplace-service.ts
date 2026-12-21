@@ -26,7 +26,7 @@ import {
 } from './plugin-marketplace-provenance'
 import { CommunityMarketplaceSeed } from './plugin-community-marketplace-seed'
 import { COMMUNITY_MARKETPLACE_GIT_SOURCE } from '../../../shared/plugins/catalog/plugin-install-link'
-import type { OrcaCloudCapabilities } from '../../../shared/orca-profiles/orca-cloud-capabilities'
+import type { WhaleCloudCapabilities } from '../../../shared/whale-profiles/whale-cloud-capabilities'
 import { PluginMarketplaceTeamPolicy } from './plugin-marketplace-team-policy'
 import { pluginMarketplaceErrorMessage } from './plugin-marketplace-error-message'
 import { rethrowMissingCatalogGit } from './plugin-marketplace-git-missing'
@@ -70,7 +70,7 @@ export class PluginMarketplaceService {
     /** Picks which of an entry's releases to offer; without it the newest is offered. */
     hostVersion?: string
     imageCache?: PluginImageCache
-    getTeamCapabilities?: () => OrcaCloudCapabilities | undefined
+    getTeamCapabilities?: () => WhaleCloudCapabilities | undefined
   }) {
     this.hostVersion = options.hostVersion ?? null
     this.imageCache = options.imageCache ?? null
@@ -148,7 +148,7 @@ export class PluginMarketplaceService {
     }
     const source = (await this.store.listSources()).find((candidate) => candidate.id === sourceId)
     if (source && isOfficialMarketplaceGitSource(source.source.url)) {
-      throw new Error('the official marketplace is managed by Orca and cannot be removed')
+      throw new Error('the official marketplace is managed by Whale and cannot be removed')
     }
     const removed = await this.store.removeSource(sourceId)
     if (removed) {

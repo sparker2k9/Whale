@@ -6,7 +6,7 @@ import {
 import { parsePluginGitSingleRefCommit } from '../installation/plugin-git-ref-resolution'
 import { parsePluginMarketplaceIndex } from './plugin-marketplace-fetch'
 
-it('reads an orca-catalog.json saved with a UTF-8 BOM', () => {
+it('reads an whale-catalog.json saved with a UTF-8 BOM', () => {
   const catalog = {
     catalogVersion: PLUGIN_CATALOG_VERSION,
     name: 'Acme',

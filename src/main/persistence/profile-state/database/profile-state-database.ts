@@ -11,7 +11,7 @@ import {
 } from './profile-state-database-schema'
 import { existsSync, mkdirSync } from 'node:fs'
 import { dirname } from 'node:path'
-import '../../../../shared/orca-profiles/profile-state-storage-paths'
+import '../../../../shared/whale-profiles/profile-state-storage-paths'
 import { ProfileStateDatabaseOpenError } from './profile-state-database-errors'
 import { profileStateWalFailureText } from '../startup/profile-state-startup-failure'
 import {
@@ -37,7 +37,7 @@ export function openWritableProfileStateDatabase(
     opened.db.close()
     throw new ProfileStateDatabaseOpenError(
       'newer-schema',
-      'This profile requires a newer version of Orca'
+      'This profile requires a newer version of Whale'
     )
   }
   return opened

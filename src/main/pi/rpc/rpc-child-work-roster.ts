@@ -42,7 +42,7 @@ export const PI_RPC_SUBAGENTS_CHANNEL: PiRpcChildWorkChannel = {
 
 /** Any extension may list its background commands here; live commands hold the chat in Monitoring. */
 export const PI_RPC_BACKGROUND_COMMANDS_CHANNEL: PiRpcChildWorkChannel = {
-  statusKey: 'orca-background-commands',
+  statusKey: 'whale-background-commands',
   field: 'commands',
   kind: 'command',
   idPrefix: PI_CHILD_WORK_COMMAND_ID_PREFIX

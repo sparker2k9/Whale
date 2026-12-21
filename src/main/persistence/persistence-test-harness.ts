@@ -9,8 +9,8 @@ import {
   worktreeWorkspaceKey
 } from '../../shared/workspace/identity/workspace-scope'
 import { getRepoIdFromWorktreeId } from '../../shared/worktree/id'
-import type { PersistedState } from '../../shared/orca-profiles/persisted-state-types'
-import { getDefaultPersistedState } from '../../shared/orca-profiles/constants'
+import type { PersistedState } from '../../shared/whale-profiles/persisted-state-types'
+import { getDefaultPersistedState } from '../../shared/whale-profiles/constants'
 import type { SshRemotePtyLease } from '../../shared/remote-runtime/ssh/ssh-types'
 import { hydrateWorktreeMetaAliasProjection } from './loading-store/worktree-metadata/worktree-meta-alias-projection'
 import { Store } from './loading-store/store'
@@ -18,7 +18,7 @@ import { getDataFile, initDataPath } from './loading-store/user-data-path'
 import type { StoreRuntimeOptions } from './loading-store/store-runtime-state'
 import { ProfileStateSqliteAuthority } from './profile-state/profile-state-sqlite-authority'
 import { openProfileStateDatabaseReadOnly } from './profile-state/database/profile-state-database'
-import { profileStateDatabaseFile } from '../../shared/orca-profiles/profile-state-storage-paths'
+import { profileStateDatabaseFile } from '../../shared/whale-profiles/profile-state-storage-paths'
 import { exportProfileStateJson } from './profile-state/documents/profile-state-documents'
 
 export const testState = { dir: '' }
@@ -111,7 +111,7 @@ export async function withPlatform<T>(platform: NodeJS.Platform, fn: () => Promi
 }
 
 export function dataFile(): string {
-  return join(testState.dir, 'orca-data.json')
+  return join(testState.dir, 'whale-data.json')
 }
 
 export function writeDataFile(data: unknown): void {

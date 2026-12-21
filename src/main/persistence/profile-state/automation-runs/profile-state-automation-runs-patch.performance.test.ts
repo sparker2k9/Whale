@@ -100,10 +100,10 @@ function buildRuns(count: number, automationId: string, outputBytes: number): Au
 }
 
 async function measureCommitsAtScale(count: number, outputBytes: number) {
-  const dir = makeTempDir(`orca-auto-runs-scale-${count}-`)
+  const dir = makeTempDir(`whale-auto-runs-scale-${count}-`)
   installFakeAppEnvironment({ getPath: () => dir })
   const dbPath = join(dir, 'profile-state.db')
-  const dataFile = join(dir, 'orca-data.json')
+  const dataFile = join(dir, 'whale-data.json')
   const profileId = `scale-${count}`
 
   const baseFixture = buildProfileStateCutoverFixture(dir)
@@ -250,7 +250,7 @@ describe('automation run commit serialization performance contract', () => {
       ['100k+350', 100_000, 350]
     ]
     for (const [label, initialCount, appendCount] of appendCases) {
-      const dir = makeTempDir(`orca-auto-runs-checkpoints-${initialCount}-`)
+      const dir = makeTempDir(`whale-auto-runs-checkpoints-${initialCount}-`)
       const { db } = openProfileStateDatabase(join(dir, 'profile-state.db'), `cp-${initialCount}`)
       try {
         const seedRuns = buildRuns(initialCount, 'auto-0', 64)
@@ -309,10 +309,10 @@ describe('automation run commit serialization performance contract', () => {
   }, 60_000)
 
   it('keeps the complete-document fallback working for legacy duplicate-ID histories', async () => {
-    const dir = makeTempDir('orca-auto-runs-legacy-dup-perf-')
+    const dir = makeTempDir('whale-auto-runs-legacy-dup-perf-')
     installFakeAppEnvironment({ getPath: () => dir })
     const dbPath = join(dir, 'profile-state.db')
-    const dataFile = join(dir, 'orca-data.json')
+    const dataFile = join(dir, 'whale-data.json')
     const profileId = 'legacy-dup-scale'
 
     const baseFixture = buildProfileStateCutoverFixture(dir)

@@ -1,5 +1,5 @@
 // The host's commit refuses a whole move over one folder that is already another project there
-// (orcad_migration_repository_path_conflict). The plan leaves such a project here, listed.
+// (whaled_migration_repository_path_conflict). The plan leaves such a project here, listed.
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'

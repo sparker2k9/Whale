@@ -1,4 +1,4 @@
-// @orca-isolated-worker
+// @whale-isolated-worker
 import { readFileSync } from 'node:fs'
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -57,7 +57,7 @@ beforeAll(async () => {
   await callHook(plugin.buildStart, { meta: { watchMode: false } })
   subset = JSON.parse(String(await callHook(plugin.load, {}, ENGLISH_PATH)))
   mainPaths = translatableCatalogPaths(subset)
-  rootDir = await mkdtemp(join(tmpdir(), 'orca-language-coverage-'))
+  rootDir = await mkdtemp(join(tmpdir(), 'whale-language-coverage-'))
   await mkdir(join(rootDir, 'locales'))
 })
 
@@ -100,7 +100,7 @@ async function loadPack(locale: string, entries: [string, string][]) {
       publisher: 'samples',
       name: locale,
       version: '1.0.0',
-      engines: { orca: '>=1.0.0' },
+      engines: { whale: '>=1.0.0' },
       pluginApi: 1,
       capabilities: [],
       contributes: { languagePacks: [{ locale, path: `locales/${locale}.json` }] }

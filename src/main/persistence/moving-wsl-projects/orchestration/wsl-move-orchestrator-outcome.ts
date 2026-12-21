@@ -18,7 +18,7 @@ const IN_FLIGHT_UNVERIFIABLE = 'wsl_move_already_in_flight_unverifiable'
 /** An up-to-date server (any detail) lacking the capability: an update never fixes it, so it never parks as one. */
 const HOST_NOT_WSL_LAUNCHED = 'wsl_move_host_not_wsl_launched'
 /** The host's commit refused a project whose path it already lists under another project. */
-const PATH_CONFLICT = 'orcad_migration_repository_path_conflict:'
+const PATH_CONFLICT = 'whaled_migration_repository_path_conflict:'
 /** Enough of the path to find it; the status line truncates the rest. */
 const CONFLICT_PATH_LIMIT = 1_024
 
@@ -46,7 +46,7 @@ function refusalOutcome(
 ): WslMoveOutcome {
   switch (code) {
     case 'wsl_move_nothing_new':
-      // What it left, so Orca's own move can tell the user once why nothing moves.
+      // What it left, so Whale's own move can tell the user once why nothing moves.
       return {
         next: 'idle',
         settled: true,

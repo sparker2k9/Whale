@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest'
 import type { Repo } from '../../../../shared/repository/repo-types'
 import {
   emptyDormantPayload,
-  type OrcadMigrationSourceDormantInspection
-} from '../../migrating-orcad-catalog/source/dormancy/orcad-source-dormant-state'
+  type WhaledMigrationSourceDormantInspection
+} from '../../migrating-whaled-catalog/source/dormancy/whaled-source-dormant-state'
 import { exportWslMoveManifest } from './wsl-move-manifest-export'
 
 const repo: Repo = {
@@ -15,7 +15,7 @@ const repo: Repo = {
 }
 
 function exported(counts: { automation: number; run: number }, inFlightRunIds: string[]) {
-  const blockedCounts: OrcadMigrationSourceDormantInspection['blockedCounts'] = {
+  const blockedCounts: WhaledMigrationSourceDormantInspection['blockedCounts'] = {
     'worktree-metadata': 0,
     'worktree-lineage': 0,
     'workspace-lineage': 0,
@@ -28,7 +28,7 @@ function exported(counts: { automation: number; run: number }, inFlightRunIds: s
     'ui-routing': 0,
     'saved-port-forward': 0
   }
-  const inspection: OrcadMigrationSourceDormantInspection = {
+  const inspection: WhaledMigrationSourceDormantInspection = {
     payload: emptyDormantPayload(),
     blockedCounts,
     blockedSessionItems: [],
@@ -46,7 +46,7 @@ function exported(counts: { automation: number; run: number }, inFlightRunIds: s
       getRepos: () => [repo],
       getFolderWorkspaces: () => [],
       getProjectGroups: () => [],
-      inspectOrcadMigrationSourceDormantState: () => inspection
+      inspectWhaledMigrationSourceDormantState: () => inspection
     },
     {
       migrationId: 'm1',
