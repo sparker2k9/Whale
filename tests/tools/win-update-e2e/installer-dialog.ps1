@@ -12,7 +12,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Text;
-public static class OrcaInstallerDialog {
+public static class WhaleInstallerDialog {
   delegate bool EnumProc(IntPtr hwnd, IntPtr lParam);
   [DllImport("user32.dll")] static extern bool EnumWindows(EnumProc cb, IntPtr lParam);
   [DllImport("user32.dll")] static extern bool EnumChildWindows(IntPtr parent, EnumProc cb, IntPtr lParam);
@@ -44,7 +44,7 @@ $deadline = (Get-Date).AddSeconds($TimeoutSec)
 $hit = $null
 while ((Get-Date) -lt $deadline -and -not $hit) {
   if (-not (Get-Process -Id $InstallerPid -ErrorAction SilentlyContinue)) { break }
-  $hit = [OrcaInstallerDialog]::Find([uint32]$InstallerPid, $TextMatch)
+  $hit = [WhaleInstallerDialog]::Find([uint32]$InstallerPid, $TextMatch)
   if (-not $hit) { Start-Sleep -Milliseconds 250 }
 }
 if (-not $hit) {
@@ -56,6 +56,6 @@ $hwnd = [IntPtr][long]$parts[0]
 if ($Press -ne 'none') {
   # WM_COMMAND with IDOK (1) or IDCANCEL (2), as a click on that button sends.
   $id = if ($Press -eq 'ok') { 1 } else { 2 }
-  [void][OrcaInstallerDialog]::PostMessage($hwnd, 0x0111, [IntPtr]$id, [IntPtr]::Zero)
+  [void][WhaleInstallerDialog]::PostMessage($hwnd, 0x0111, [IntPtr]$id, [IntPtr]::Zero)
 }
 [pscustomobject]@{ found = $true; text = $parts[1]; pressed = $Press } | ConvertTo-Json -Compress

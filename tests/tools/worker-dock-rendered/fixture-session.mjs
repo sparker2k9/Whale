@@ -36,7 +36,7 @@ export async function createFixtureSession({ base, filter, fixture: FIXTURE }) {
   const results = []
   const browser = await chromium.launch({
     headless: true,
-    executablePath: process.env.ORCA_FIXTURES_BROWSER
+    executablePath: process.env.WHALE_FIXTURES_BROWSER
   })
 
   const pages = new Map()
@@ -61,7 +61,7 @@ export async function createFixtureSession({ base, filter, fixture: FIXTURE }) {
     const opened = pages.get(touch)
     try {
       await opened.page.waitForFunction(
-        () => Boolean(window.__orcaComponentFixtureHost),
+        () => Boolean(window.__whaleComponentFixtureHost),
         undefined,
         {
           timeout: 60_000
@@ -83,7 +83,7 @@ export async function createFixtureSession({ base, filter, fixture: FIXTURE }) {
     errors.length = 0
     await page.setViewportSize({ width, height })
     await page.evaluate(
-      ([id, fixtureTheme]) => window.__orcaComponentFixtureHost.render(id, fixtureTheme),
+      ([id, fixtureTheme]) => window.__whaleComponentFixtureHost.render(id, fixtureTheme),
       [`${fixture}:${scene}`, theme]
     )
     await page.waitForFunction(

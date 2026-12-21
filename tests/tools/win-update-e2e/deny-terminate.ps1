@@ -6,7 +6,7 @@ param([Parameter(Mandatory = $true)][int]$TargetPid)
 Add-Type @'
 using System;
 using System.Runtime.InteropServices;
-public static class OrcaDenyTerminate {
+public static class whaledenyTerminate {
   [DllImport("kernel32.dll", SetLastError = true)] static extern IntPtr OpenProcess(uint access, bool inherit, uint pid);
   [DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr h);
   [DllImport("advapi32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
@@ -33,5 +33,5 @@ public static class OrcaDenyTerminate {
 }
 '@
 
-$err = [OrcaDenyTerminate]::Apply([uint32]$TargetPid)
+$err = [whaledenyTerminate]::Apply([uint32]$TargetPid)
 [pscustomobject]@{ ok = ($null -eq $err); error = $err } | ConvertTo-Json -Compress

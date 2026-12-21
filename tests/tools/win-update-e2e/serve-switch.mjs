@@ -1,10 +1,10 @@
 // Packaged-Windows D7: a terminal the installed desktop app opened (its daemon forked from the
-// relocated %LOCALAPPDATA%\Orca\daemon-host) survives `orca serve` taking the same profile on
-// orcad, and the desktop reattaches it afterwards. Also proves the desktop still writes its
-// settings once orcad has applied its data-root ACL. Windows-only; run on a disposable runner.
+// relocated %LOCALAPPDATA%\Whale\daemon-host) survives `whale serve` taking the same profile on
+// whaled, and the desktop reattaches it afterwards. Also proves the desktop still writes its
+// settings once whaled has applied its data-root ACL. Windows-only; run on a disposable runner.
 //
-//   node tests/tools/win-update-e2e/serve-switch.mjs --installer dist/orca-windows-setup.exe \
-//     --template out/orcad-template
+//   node tests/tools/win-update-e2e/serve-switch.mjs --installer dist/whale-windows-setup.exe \
+//     --template out/whaled-template
 
 import { execFileSync, spawn } from 'node:child_process'
 import { cpSync, mkdtempSync, readFileSync } from 'node:fs'
@@ -55,19 +55,19 @@ function killPid(pid, { tree = false } = {}) {
   }
 }
 
-/** `orca serve` through the installed app's own CLI, on the desktop's profile. */
-async function startOrcaServe(exePath, userDataDir) {
+/** `whale serve` through the installed app's own CLI, on the desktop's profile. */
+async function startWhaleServe(exePath, userDataDir) {
   const cli = path.join(path.dirname(exePath), 'resources', 'app.asar', 'out', 'cli', 'index.js')
   const child = spawn(
     exePath,
     [cli, 'serve', '--json', '--port', '0', '--pairing-address', '127.0.0.1'],
     {
-      // orcad is opt-in on Windows until Electron serve can adopt a daemon orcad forked.
+      // whaled is opt-in on Windows until Electron serve can adopt a daemon whaled forked.
       env: {
         ...process.env,
         ELECTRON_RUN_AS_NODE: '1',
-        ORCA_SERVE_RUNTIME: 'orcad',
-        ORCA_USER_DATA_PATH: userDataDir
+        WHALE_SERVE_RUNTIME: 'whaled',
+        WHALE_USER_DATA_PATH: userDataDir
       },
       windowsHide: true
     }
@@ -76,8 +76,8 @@ async function startOrcaServe(exePath, userDataDir) {
   let stderr = ''
   child.stderr.on('data', (chunk) => (stderr += chunk))
   const readiness = await new Promise((resolve, reject) => {
-    // A first run fetches and verifies the pinned Node before orcad starts.
-    const timer = setTimeout(() => reject(new Error(`orca serve not ready: ${stderr}`)), 300_000)
+    // A first run fetches and verifies the pinned Node before whaled starts.
+    const timer = setTimeout(() => reject(new Error(`whale serve not ready: ${stderr}`)), 300_000)
     child.stdout.on('data', (chunk) => {
       stdout += chunk
       const line = stdout.split('\n').find((candidate) => candidate.trim().startsWith('{'))
@@ -88,19 +88,19 @@ async function startOrcaServe(exePath, userDataDir) {
     })
     child.once('exit', (code) => {
       clearTimeout(timer)
-      reject(new Error(`orca serve exited ${code}: ${stderr}`))
+      reject(new Error(`whale serve exited ${code}: ${stderr}`))
     })
   })
   return { child, readiness, stderr: () => stderr }
 }
 
-/** Windows cannot forward a stop: end the CLI, then orcad (the lock holder), never the daemon. */
-function stopOrcaServe(serve, userDataDir) {
+/** Windows cannot forward a stop: end the CLI, then whaled (the lock holder), never the daemon. */
+function stopWhaleServe(serve, userDataDir) {
   killPid(serve.child.pid)
   try {
-    killPid(JSON.parse(readFileSync(path.join(userDataDir, 'orcad.lock'), 'utf8')).pid)
+    killPid(JSON.parse(readFileSync(path.join(userDataDir, 'whaled.lock'), 'utf8')).pid)
   } catch {
-    /* orcad already released the profile */
+    /* whaled already released the profile */
   }
 }
 
@@ -119,16 +119,16 @@ async function waitForText(page, text, timeoutMs = 30_000) {
 async function run(ctx) {
   const installer = argValue('--installer')
   const template = argValue('--template')
-  const runDir = mkdtempSync(path.join(tmpdir(), 'orca-serve-switch-'))
+  const runDir = mkdtempSync(path.join(tmpdir(), 'whale-serve-switch-'))
   const userDataDir = path.join(runDir, 'userData')
   const heartbeatFile = path.join(runDir, 'heartbeat.txt')
-  const canary = `ORCA-SERVE-SWITCH-${Date.now()}`
+  const canary = `WHALE-SERVE-SWITCH-${Date.now()}`
   ctx.userDataDir = userDataDir
 
   const installed = silentInstall(installer)
   ctx.installDir = path.dirname(installed.exePath)
   // The per-target template packaging would verify in full; this leg needs only win32-x64.
-  cpSync(template, path.join(ctx.installDir, 'resources', 'orcad-template'), { recursive: true })
+  cpSync(template, path.join(ctx.installDir, 'resources', 'whaled-template'), { recursive: true })
   log('install', `${installed.exePath} (${installed.version})`)
 
   const seedProfile = buildFreshProfile({ repo: createSeededRepo(path.join(runDir, 'repo')) })
@@ -158,28 +158,28 @@ async function run(ctx) {
   ctx.daemonPid = before.pid
   check(
     'desktop daemon runs from the relocated daemon-host',
-    /\\Orca\\(?:rust-)?daemon-host(?:-profiles)?\\/i.test(before.commandLine),
+    /\\Whale\\(?:rust-)?daemon-host(?:-profiles)?\\/i.test(before.commandLine),
     before.commandLine.slice(0, 160)
   )
   await closeApp(ctx.session.app, 45_000, { allowForceKill: false })
   ctx.session = null
   check('daemon outlives the desktop', isPidAlive(before.pid), `pid ${before.pid}`)
 
-  const serve = await startOrcaServe(installed.exePath, userDataDir)
+  const serve = await startWhaleServe(installed.exePath, userDataDir)
   ctx.serve = serve
   const daemon = serve.readiness.health?.terminalDaemon
-  const orcadDaemonPid =
+  const whaledDaemonPid =
     daemon?.state === 'live' && typeof daemon.pid === 'number' ? daemon.pid : null
-  ctx.orcadDaemonPid = orcadDaemonPid
-  // With same-protocol live handover enabled, orcad may either adopt desktop's relocated daemon or hand it over seamlessly.
-  const adoptedOk = orcadDaemonPid !== null && orcadDaemonPid > 0
+  ctx.whaledDaemonPid = whaledDaemonPid
+  // With same-protocol live handover enabled, whaled may either adopt desktop's relocated daemon or hand it over seamlessly.
+  const adoptedOk = whaledDaemonPid !== null && whaledDaemonPid > 0
   check(
-    'orcad adopted or handed over the relocated daemon',
+    'whaled adopted or handed over the relocated daemon',
     adoptedOk,
     `${daemon?.state} pid ${daemon?.pid} (before ${before.pid})`
   )
   if (!adoptedOk) {
-    log('orcad-stderr', serve.stderr().slice(-1500))
+    log('whaled-stderr', serve.stderr().slice(-1500))
     try {
       const daemonLog = readFileSync(path.join(userDataDir, 'logs', 'daemon.log'), 'utf8')
       log('daemon-log', daemonLog.slice(-1500))
@@ -187,12 +187,12 @@ async function run(ctx) {
       /* no daemon log */
     }
   }
-  check('terminal keeps running under orcad', await probeHeartbeatAdvancing(heartbeatFile))
+  check('terminal keeps running under whaled', await probeHeartbeatAdvancing(heartbeatFile))
   log('acl', execFileSync('icacls', [userDataDir], { encoding: 'utf8' }).trim())
-  stopOrcaServe(serve, userDataDir)
+  stopWhaleServe(serve, userDataDir)
   ctx.serve = null
-  const activeAfterOrcadPid = orcadDaemonPid ?? before.pid
-  check('daemon outlives orcad', isPidAlive(activeAfterOrcadPid), `pid ${activeAfterOrcadPid}`)
+  const activeAfterWhaledPid = whaledDaemonPid ?? before.pid
+  check('daemon outlives whaled', isPidAlive(activeAfterWhaledPid), `pid ${activeAfterWhaledPid}`)
 
   ctx.session = await launchInstalledApp({ exePath: installed.exePath, userDataDir })
   await ensureTerminal(ctx.session.page, { allowCreate: false })
@@ -218,7 +218,7 @@ async function run(ctx) {
   const fontSize = await ctx.session.page.evaluate(
     async () => (await window.api.settings.get()).terminalFontSize
   )
-  check('desktop persists settings under the orcad data-root ACL', fontSize === 15, `${fontSize}`)
+  check('desktop persists settings under the whaled data-root ACL', fontSize === 15, `${fontSize}`)
 }
 
 async function main() {
@@ -229,7 +229,7 @@ async function main() {
     installDir: null,
     userDataDir: null,
     daemonPid: null,
-    orcadDaemonPid: null
+    whaledDaemonPid: null
   }
   let failed = false
   try {
@@ -243,12 +243,12 @@ async function main() {
   } finally {
     await closeApp(ctx.session?.app).catch(() => {})
     if (ctx.serve) {
-      stopOrcaServe(ctx.serve, ctx.userDataDir)
+      stopWhaleServe(ctx.serve, ctx.userDataDir)
     }
     // The daemon's tree holds the marker loop the terminal ran.
     killPid(ctx.daemonPid, { tree: true })
-    if (ctx.orcadDaemonPid && ctx.orcadDaemonPid !== ctx.daemonPid) {
-      killPid(ctx.orcadDaemonPid, { tree: true })
+    if (ctx.whaledDaemonPid && ctx.whaledDaemonPid !== ctx.daemonPid) {
+      killPid(ctx.whaledDaemonPid, { tree: true })
     }
     if (ctx.userDataDir) {
       const currentDaemonPid = scopedDaemon(ctx.userDataDir).pid

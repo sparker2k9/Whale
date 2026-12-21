@@ -8,7 +8,7 @@ const OXLINT_BIN = path.join(ROOT, 'node_modules/oxlint/bin/oxlint')
 const PLUGIN_SPECIFIER = path.join(ROOT, 'config/oxlint-plugins/app-store-performance.mjs')
 
 export function createAppStoreLintHarness({ wildcard = false } = {}) {
-  const tempRoot = mkdtempSync(path.join(tmpdir(), 'orca-app-store-lint-'))
+  const tempRoot = mkdtempSync(path.join(tmpdir(), 'whale-app-store-lint-'))
   const configPath = path.join(tempRoot, 'oxlint.json')
   writeFileSync(
     configPath,
