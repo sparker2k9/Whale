@@ -21,9 +21,9 @@ import {
   DispatchParams,
   DispatchShowParams
 } from '../../../../../../shared/rpc-contract/orchestration/orchestration-params'
-import { formatOrcaSessionAddress } from '../../../../../../shared/agent-session/identity/orca-session-address'
+import { formatWhaleSessionAddress } from '../../../../../../shared/agent-session/identity/whale-session-address'
 import {
-  orcaSessionIdOrHandle,
+  whaleSessionIdOrHandle,
   resolveDispatchAssigneeParty
 } from '../../../../orchestration/addressing/orchestration-party'
 import {
@@ -79,8 +79,8 @@ export const ORCHESTRATION_DISPATCH_METHODS = [
           dispatchId: 'ctx_dryrun',
           canDispatchSubWorkers: previewDepth < maxDepth,
           taskSpec: task.spec,
-          coordinatorHandle: orcaSessionIdOrHandle(params.from ?? 'coordinator', db),
-          workerHandle: assignee ? orcaSessionIdOrHandle(assignee, db) : 'worker',
+          coordinatorHandle: whaleSessionIdOrHandle(params.from ?? 'coordinator', db),
+          workerHandle: assignee ? whaleSessionIdOrHandle(assignee, db) : 'worker',
           devMode: params.devMode,
           ...(assignee
             ? runtime.getTerminalOrchestrationCliTarget(assignee)
@@ -122,7 +122,7 @@ export const ORCHESTRATION_DISPATCH_METHODS = [
         // The session wins over `--from`, so a chat calling with none is still refused here.
         refuseChatSelfAssignment({
           sessionId: chatAssignee,
-          coordinatorSessionId: orchestrationCaller?.orcaSessionId,
+          coordinatorSessionId: orchestrationCaller?.whaleSessionId,
           remedy: 'Dispatch to a different agent, or use worker-start to create one.'
         })
       }
@@ -182,8 +182,8 @@ export const ORCHESTRATION_DISPATCH_METHODS = [
         dispatchId: ctx.id,
         canDispatchSubWorkers: ctx.depth < runtime.getNestedWorkerMaxDepth(),
         taskSpec: task.spec,
-        coordinatorHandle: orcaSessionIdOrHandle(params.from ?? 'coordinator', db),
-        workerHandle: orcaSessionIdOrHandle(to, db),
+        coordinatorHandle: whaleSessionIdOrHandle(params.from ?? 'coordinator', db),
+        workerHandle: whaleSessionIdOrHandle(to, db),
         devMode: params.devMode,
         ...cliTarget
       })
@@ -277,9 +277,9 @@ export const ORCHESTRATION_DISPATCH_METHODS = [
         }
         const workerHandle = ctx?.assignee_handle ?? 'worker'
         // Only a pre-dispatch preview may use the inspecting caller as a stand-in.
-        const coordinatorHandle = ctx?.creator_orca_session_id
-          ? formatOrcaSessionAddress(ctx.creator_orca_session_id)
-          : orcaSessionIdOrHandle((ctx ? ctx.creator_handle : params.from) ?? 'coordinator', db)
+        const coordinatorHandle = ctx?.creator_whale_session_id
+          ? formatWhaleSessionAddress(ctx.creator_whale_session_id)
+          : whaleSessionIdOrHandle((ctx ? ctx.creator_handle : params.from) ?? 'coordinator', db)
         const preamble = buildDispatchPreamble({
           taskId: task.id,
           // Use the real Dispatch id for matching previews; use a placeholder before dispatch.
@@ -287,7 +287,7 @@ export const ORCHESTRATION_DISPATCH_METHODS = [
           canDispatchSubWorkers: (ctx?.depth ?? 1) < runtime.getNestedWorkerMaxDepth(),
           taskSpec: task.spec,
           coordinatorHandle,
-          workerHandle: orcaSessionIdOrHandle(workerHandle, db),
+          workerHandle: whaleSessionIdOrHandle(workerHandle, db),
           devMode: params.devMode,
           ...(ctx
             ? runtime.getTerminalOrchestrationCliTarget(workerHandle)

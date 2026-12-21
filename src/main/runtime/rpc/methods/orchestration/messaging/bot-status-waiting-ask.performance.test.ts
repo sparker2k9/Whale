@@ -36,8 +36,8 @@ it.each([
         `INSERT INTO bot_requests (message_id, root_key, from_bot_id, to_bot_id, purpose, depth, record, created_at)
        VALUES (?, ?, 'ranger', 'ranger', 'question', 0, ?, ?)`
       )
-      const from = `orca_session_id:${ASKER}`
-      const to = `orca_session_id:${ASKED}`
+      const from = `whale_session_id:${ASKER}`
+      const to = `whale_session_id:${ASKED}`
       const addAsk = (id: string, runId: string, address: string, record = '{}') => {
         message.run(id, runId, from, address, CREATED_AT)
         request.run(id, id, record, CREATED_AT)

@@ -7,14 +7,14 @@ import {
   isBotGroupMemberSession
 } from '../../../../../shared/bots/bot-group'
 import { runtimeChatHost } from '../../../../external-conversations/external-conversation-chat'
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../whale-runtime'
 import { InvalidArgumentError, type RpcContext } from '../../core'
 import { isAgentRpcCaller } from '../../callers/rpc-caller-identity'
 import { callerBotChat } from '../bots-chats'
 import { botHomeOfChat } from '../../../../bots/bot-conversation-acts-for'
 
 const GROUP_ROOM_SEAT_AUTOMATION_REFUSAL =
-  "Only the human owner or that seat's own bot can schedule or edit an automation that runs in a group room seat. Do it in the Orca app as the human owner, or from that bot's own chats."
+  "Only the human owner or that seat's own bot can schedule or edit an automation that runs in a group room seat. Do it in the Whale app as the human owner, or from that bot's own chats."
 
 /** Group room runs post as the owner, so only the human owner or that seat's own bot may schedule or edit them. */
 export function assertBotGroupRoomAutomationCaller(
@@ -41,7 +41,7 @@ export function assertBotGroupRoomAutomationCaller(
 
 /** `caller` is the seat itself or one of its bot's owner chats (another room's seat is not), and the bot still sits in that room. */
 function isSeatBotChat(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   botId: string,
   seat: string,
   caller: string
@@ -59,7 +59,7 @@ function isSeatBotChat(
 /** An automation made from a teammate's chat of its agent is theirs, whatever it runs in: stamped with
  *  their account, so its runs use their Home and act for them. The owner's are left as they are. */
 export function withCallerHome(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   caller: string | undefined,
   target: AutomationBotTarget
 ): AutomationBotTarget {
@@ -79,7 +79,7 @@ export function withCallerHome(
  * made from a group room the bot is a member of runs in that room, and is refused once it left.
  */
 export async function targetInCallerChat(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   caller: string | undefined,
   target: AutomationBotTarget,
   once: boolean

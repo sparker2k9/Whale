@@ -187,7 +187,7 @@ export const MCP_SERVER_METHODS = [
             const home = await toolsHomeFor(context.runtime, agent, {
               botId: MCP_HOST_LIST_RELAY_OWNER,
               folder,
-              signInFolder: join(folder, '.orca', 'sign-in'),
+              signInFolder: join(folder, '.whale', 'sign-in'),
               otherBotFolders: []
             })
             const byName = await botToolProblems(home, { remote, signal, only: names })
@@ -285,7 +285,7 @@ export const MCP_SERVER_METHODS = [
       )
   }),
   defineMethod({
-    // `orca mcp connect` in Grok's, Cursor's and Droid's own MCP files. The answer carries the
+    // `whale mcp connect` in Grok's, Cursor's and Droid's own MCP files. The answer carries the
     // relay token or a command's secret env, so this host's own CLI is the only caller it serves.
     name: 'mcpServers.connect',
     ...notShared('workspace'),

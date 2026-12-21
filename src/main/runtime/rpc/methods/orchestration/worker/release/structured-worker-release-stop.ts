@@ -4,7 +4,7 @@ import {
   structuredSessionCloseSettled
 } from '../../../../../orchestration/terminal-authority/structured-sessions/structured-worker-authority'
 import type { WorkerTerminalReleaseRuntime } from '../../../../../orchestration/terminal-authority/release/worker-terminal-release-runtime'
-import type { OrcaRuntimeService } from '../../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../../whale-runtime'
 import type { OrchestrationDb } from '../../../../../orchestration/db/orchestration-db'
 import type { WorkerTerminalResourceRow } from '../../../../../orchestration/terminal-authority/release/worker-terminal-ownership'
 import { stopStructuredWorker } from '../../structured-workers/orchestration-structured-worker-lifecycle'
@@ -141,7 +141,7 @@ function settleStructuredRelease(args: {
 
 /** Confirms or closes a failed pre-handover chat worker's structured session before releasing it. */
 export async function releaseFailedPreHandoverStructuredWorker(args: {
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
   db: OrchestrationDb
   dispatchId: string
 }): Promise<WorkerReleaseReceipt | null> {

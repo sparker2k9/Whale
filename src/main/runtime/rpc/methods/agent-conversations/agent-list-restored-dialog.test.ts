@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { OrcaRuntimeService } from '../../../orca-runtime'
+import { WhaleRuntimeService } from '../../../whale-runtime'
 import { partialRuntimeStore } from '../../../construction/test-context/runtime-store-partial-fixture'
 import { registerBoundPty } from '../../../terminal/layout/bind-first-pane.test-fixture'
 import { RpcDispatcher } from '../../dispatcher'
@@ -43,12 +43,12 @@ type Internals = {
   headlessTerminals: Map<string, { writeChain: Promise<void> }>
 }
 
-/** A Claude session left on a question when Orca restarted: its process and PTY survived. */
+/** A Claude session left on a question when Whale restarted: its process and PTY survived. */
 async function listAfterRestart(state: 'waiting' | 'working', screen: string) {
   const store = partialRuntimeStore({
     getRepos: () => [fake(REPO)],
     getRepo: () => fake(REPO),
-    getSettings: () => fake({ workspaceDir: '/home/user/orca/workspaces', nestWorkspaces: true }),
+    getSettings: () => fake({ workspaceDir: '/home/user/whale/workspaces', nestWorkspaces: true }),
     getAllWorktreeMeta: () => ({}),
     getWorktreeMeta: () => undefined,
     getFolderWorkspaces: () => []
@@ -67,7 +67,7 @@ async function listAfterRestart(state: 'waiting' | 'working', screen: string) {
     receivedAt: FIXED_NOW - 2 * 60 * 60_000,
     stateStartedAt: FIXED_NOW - 2 * 60 * 60_000
   })
-  const runtime = new OrcaRuntimeService(store, undefined, {
+  const runtime = new WhaleRuntimeService(store, undefined, {
     getAgentStatusSnapshot: () => [restoredRow]
   })
   runtime.setPtyController({
@@ -124,7 +124,7 @@ async function listAfterRestart(state: 'waiting' | 'working', screen: string) {
   }
 }
 
-// No input reaches a pane while Orca is down, so a question open at shutdown still needs the user.
+// No input reaches a pane while Whale is down, so a question open at shutdown still needs the user.
 describe('agent.list after a restart that a Claude session on a question survived', () => {
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ['Date'] })
@@ -140,7 +140,7 @@ describe('agent.list after a restart that a Claude session on a question survive
       (await listAfterRestart(state, screen)).map((agent) => agent.state)
     expect(await states('waiting', QUESTION_DIALOG)).toEqual(['waiting'])
     expect(await states('waiting', IDLE_PROMPT)).toEqual([])
-    // Restored work makes no claim: it may have finished while Orca was down.
+    // Restored work makes no claim: it may have finished while Whale was down.
     expect(await states('working', QUESTION_DIALOG)).toEqual([])
   })
 })

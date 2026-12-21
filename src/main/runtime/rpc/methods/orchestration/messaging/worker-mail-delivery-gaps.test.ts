@@ -29,7 +29,7 @@ import { armStrandedDispatchMailCheck } from './send-delivery-hold'
 import { ORCHESTRATION_SEND_METHODS } from './send-methods'
 import { continueAllUnreadWorkerMail } from './settled-worker-follow-through'
 
-const CHAT_ASSIGNEE = `orca_session_id:${HOST_TEST_SESSION}`
+const CHAT_ASSIGNEE = `whale_session_id:${HOST_TEST_SESSION}`
 
 async function providerTurn(
   rig: QueuedMessageTestRig,
@@ -304,7 +304,7 @@ describe('worker-mail silent-drop delivery guarantees', () => {
     const unread = s.db.getUnreadMessages(to)
     expect(unread.some((m) => m.subject === 'Second redirect')).toBe(true)
     const ids = unread.map((m) => m.id)
-    s.db.markAsRead(ids, { kind: 'orca' })
+    s.db.markAsRead(ids, { kind: 'whale' })
     await tick(STRANDED_WORKER_MAIL_BOUNCE_MS + 100)
     expect(bouncesFor(s, 'Queued mail has not reached the worker')).toHaveLength(1)
     const restored = makeWorker(s, 'restored held worker')
@@ -389,7 +389,7 @@ describe('worker-mail silent-drop delivery guarantees', () => {
     const b1 = queueMail(s, batched.id, 'Batch 1 mail')
     monitor.arm(mk(batched.id, async () => ({ description: 'Held.' }), b1.id))
     await tick(900)
-    s.db.markAsRead([b1.id], { kind: 'orca' })
+    s.db.markAsRead([b1.id], { kind: 'whale' })
     const b2 = queueMail(s, batched.id, 'Batch 2 fresh mail')
     monitor.arm(mk(batched.id, async () => ({ description: 'Held.' }), b2.id))
     await tick(150)

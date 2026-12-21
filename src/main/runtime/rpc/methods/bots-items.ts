@@ -28,7 +28,7 @@ import { isBotOwnChat } from '../../../bots/bot-own-chat'
 import { actingTeammateOf } from '../../../bots/team-share/bot-share-chats'
 import { SHARE_BY_BOT } from '../../../../shared/bots/bot-share-rpc-methods'
 import { readAgentSessionRecordStore } from '../../orchestration/addressing/session-lineage/structured-session-lineage'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 import { defineMethod, type RpcContext } from '../core'
 import { itemsAccess, itemsReader, itemsWriter } from './bots-items-caller'
 import { assertItemsOfBot, ownerActor } from './bots-items-owner-person'
@@ -121,13 +121,13 @@ const SHOW = defineMethod({
   }
 })
 
-const WORKER_REF = /^(dispatch:|orca_session_id:|term_|ctx_)/i
+const WORKER_REF = /^(dispatch:|whale_session_id:|term_|ctx_)/i
 function fail(code: BotItemError['code'], msg: string): never {
   throw new BotItemError(code, msg)
 }
 
 async function resolveBotReassignTarget(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   item: BotItemRecord,
   bot: Bot,
   requestedChat?: string
@@ -139,7 +139,7 @@ async function resolveBotReassignTarget(
     requestedChat !== undefined
       ? await botChatAddress(runtime, `bot:${bot.id}`, requestedChat)
       : await botHomeMailSession(runtime, bot)
-  const sid = raw.replace(/^orca_session_id:/, '')
+  const sid = raw.replace(/^whale_session_id:/, '')
   if (requestedChat !== undefined) {
     const s = readAgentSessionRecordStore()
     const rec = s?.getRecord(sid)
@@ -161,7 +161,7 @@ async function runReassign(
   context: RpcContext,
   item: BotItemRecord,
   target: BotItemReassignTarget,
-  actor: Parameters<ReturnType<OrcaRuntimeService['botItems']['store']>['reassign']>[2],
+  actor: Parameters<ReturnType<WhaleRuntimeService['botItems']['store']>['reassign']>[2],
   base: { note?: string; expectedVersion?: number },
   writerSessionId?: string
 ) {

@@ -6,7 +6,7 @@ import {
   reserveRemotePlacement
 } from '../../../orchestration/db/remote-owned/remote-placements'
 import { routeRemoteOwnedCall } from '../../../orchestration/federation/remote-owned/remote-owned-route'
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../whale-runtime'
 import { eraseRpcMethods, type RpcContext } from '../../core'
 import { ORCHESTRATION_CALLER_METHODS } from './caller-show'
 import { ORCHESTRATION_WORKER_TRANSCRIPT_METHODS } from './worker/worker-transcript'
@@ -21,7 +21,7 @@ const runtime = {
   getTerminalPaneKey: () => null,
   getTerminalHandleForPaneKey: () => null,
   callOrchestrationWorkerServer: callServer
-} as unknown as OrcaRuntimeService
+} as unknown as WhaleRuntimeService
 // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: a local desktop caller.
 const ctx = { runtime } as unknown as RpcContext
 
@@ -51,7 +51,7 @@ beforeEach(() => {
 })
 afterEach(() => db.close())
 
-// Only the paired server knows where its worker runs; this Orca's answer names that server for
+// Only the paired server knows where its worker runs; this Whale's answer names that server for
 // the opener to ask, whichever lookup the opener uses, never a location in the server's own terms.
 it.each(['orchestration.partyOpen', 'orchestration.partyLocation'])(
   '%s for a worker a paired server runs names that server',

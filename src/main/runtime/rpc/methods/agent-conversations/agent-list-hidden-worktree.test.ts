@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { OrcaRuntimeService } from '../../../orca-runtime'
+import { WhaleRuntimeService } from '../../../whale-runtime'
 import { RpcDispatcher } from '../../dispatcher'
 import { AGENT_CONVERSATION_METHODS } from './agent-conversation-methods'
 import type { AgentListResult } from '../../../../../shared/agent-conversations/agent-conversation-contracts'
@@ -74,7 +74,7 @@ async function listAgents(
     getRepos: () => repos,
     getRepo: (id: string) => repos.find((repo) => repo.id === id),
     getSettings: () => ({
-      workspaceDir: '/home/user/orca/workspaces',
+      workspaceDir: '/home/user/whale/workspaces',
       nestWorkspaces: true,
       worktreeVisibilityDefaults: { external: 'hide' }
     }),
@@ -82,7 +82,7 @@ async function listAgents(
     getWorktreeMeta: () => undefined,
     getFolderWorkspaces: () => []
   }
-  const runtime = new OrcaRuntimeService(fake(store), undefined, {
+  const runtime = new WhaleRuntimeService(fake(store), undefined, {
     getAgentStatusSnapshot: () => catalog.agentWorktreeIds.map(agentRow)
   })
   vi.spyOn(

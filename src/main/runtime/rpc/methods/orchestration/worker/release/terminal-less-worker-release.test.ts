@@ -6,7 +6,7 @@ import type { StructuredAgentSessionHost } from '../../../../../../native-chat/a
 import { setStructuredAgentSessionHost } from '../../../../../../native-chat/agent-session-wire/host/structured-agent-session-registry'
 import type { RuntimeStore } from '../../../../../construction/runtime-store-contract'
 import type { OrchestrationDb } from '../../../../../orchestration/db/orchestration-db'
-import type { OrcaRuntimeService } from '../../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../../whale-runtime'
 import { dispatchCompletionEpoch } from '../../../../../orchestration/db/dispatch-context/dispatch-completion-epoch'
 import { listWorkerCreatedWorktrees } from '../../../../../orchestration/db/worker-dispatch/worker-created-worktrees'
 import { bindWorkerTerminal } from '../../../../../orchestration/db/worker-terminal/worker-bound-terminals'
@@ -31,7 +31,7 @@ const stubStore = { getWorktreeLineage: () => undefined } as unknown as RuntimeS
 describe('terminal-less settled worker release and created-worktree cleanup', () => {
   let db: OrchestrationDb
   let dbOpen = false
-  let runtime: OrcaRuntimeService
+  let runtime: WhaleRuntimeService
   let activeRunId: string
   let fixture: WorkerReleaseFixture
 

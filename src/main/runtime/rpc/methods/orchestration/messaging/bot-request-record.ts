@@ -3,7 +3,7 @@ import type { OrchestrationDb } from '../../../../orchestration/db/orchestration
 import type { BotRequestRecord } from '../../../../../bots/bot-request-view'
 import type { Bot } from '../../../../../../shared/bot-types'
 import type { BotRequestActsFor } from '../../../../../bots/bot-request-asker'
-import type { OrcaRuntimeService } from '../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../whale-runtime'
 import { runtimeChatHost } from '../../../../../external-conversations/external-conversation-chat'
 import type { ActingMail, ActingSender } from './bot-recipient'
 
@@ -46,7 +46,7 @@ export function botRequestActsFor(
 /** A chat's request sent while its conversation's turn ran: a thread ask passed on to another bot,
  *  whose answer finishes it there (conversation-ask-answer.ts reads it). A worker's is its own. */
 export function askedInConversation(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   acting: Pick<ActingSender, 'sessionId' | 'worker'>
 ): Pick<BotRequestRecord, 'askedInConversation'> {
   const { sessionId } = acting
@@ -75,8 +75,8 @@ export function answersRequest(
   return id ? { answersRequest: id } : {}
 }
 
-/** Who sent a request: this Orca's own bot, or a sender on a paired computer (either side of the
- *  pairing). That bot is no bot of this Orca's, so only its name is kept, beside its computer. */
+/** Who sent a request: this Whale's own bot, or a sender on a paired computer (either side of the
+ *  pairing). That bot is no bot of this Whale's, so only its name is kept, beside its computer. */
 export function botRequestSender(
   bot: Pick<Bot, 'id' | 'name'> | null,
   paired: ActingMail['pairedSender']

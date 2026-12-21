@@ -1,10 +1,10 @@
 import type { AgentSessionConversationView } from '../../../../../shared/agent-session/lifecycle/leases/agent-session-conversation-view'
 import {
-  formatOrcaSessionAddress,
-  type OrcaSessionId
-} from '../../../../../shared/agent-session/identity/orca-session-address'
+  formatWhaleSessionAddress,
+  type WhaleSessionId
+} from '../../../../../shared/agent-session/identity/whale-session-address'
 import { ORCHESTRATION_SESSION_CALLER_ERROR_CODES as CODES } from '../../../../../shared/orchestration/orchestration-session-caller-codes'
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../whale-runtime'
 import type { AgentLaunchModeReceipt as WorkerStartModeReceipt } from '../../../../../shared/agent-launch/contracts/agent-launch-intent'
 import { observeChatAssignee } from '../../../orchestration/workers/lifecycle/chat-assignee'
 import type { OrchestrationDb } from '../../../orchestration/db/orchestration-db'
@@ -18,18 +18,18 @@ import {
 
 const NO_EFFECTS = 'No effects were applied.'
 
-/** A chat with no worker handle has no pane or process; its Dispatch names it by its Orca session ID alone. */
+/** A chat with no worker handle has no pane or process; its Dispatch names it by its Whale session ID alone. */
 export const CHAT_WORKER_AUTHORITY = { paneKey: null, processIncarnation: null } as const
 
 /** The chat a party is, whichever name reached it: a structured worker's handle names its chat too. Null for a terminal. */
-export function chatAssigneeOf(party: OrchestrationParty): OrcaSessionId | null {
-  return party.orcaSessionId
+export function chatAssigneeOf(party: OrchestrationParty): WhaleSessionId | null {
+  return party.whaleSessionId
 }
 
 /** Use the same reach rules as mail before creating anything; return the assignee's currently running session. */
 export async function admitChatAssignee(
-  runtime: Pick<OrcaRuntimeService, 'ensureStructuredAgentSessionHost'>,
-  sessionId: OrcaSessionId,
+  runtime: Pick<WhaleRuntimeService, 'ensureStructuredAgentSessionHost'>,
+  sessionId: WhaleSessionId,
   db: OrchestrationDb
 ): Promise<AgentSessionConversationView> {
   // A failed install leaves no store, which the refusal below names.
@@ -38,7 +38,7 @@ export async function admitChatAssignee(
   // Read after every wait: the store this admission checks is the one it then observes.
   const store = readAgentSessionRecordStore()
   const refusal = refuseUndeliverableSessionRecipient(
-    { sessionId, address: formatOrcaSessionAddress(sessionId) },
+    { sessionId, address: formatWhaleSessionAddress(sessionId) },
     store,
     db,
     terminalRecipient,
@@ -60,14 +60,14 @@ export async function admitChatAssignee(
 
 /** A coordinator can't be its own worker: it would answer its own task forever. */
 export function refuseChatSelfAssignment(args: {
-  sessionId: OrcaSessionId
-  coordinatorSessionId: OrcaSessionId | null | undefined
+  sessionId: WhaleSessionId
+  coordinatorSessionId: WhaleSessionId | null | undefined
   remedy: string
 }): void {
   if (args.sessionId === args.coordinatorSessionId) {
     throw new OrchestrationError(
       'terminal_is_coordinator',
-      `${formatOrcaSessionAddress(args.sessionId)} is this coordinator's own Orca session ID. ${args.remedy}`
+      `${formatWhaleSessionAddress(args.sessionId)} is this coordinator's own Whale session ID. ${args.remedy}`
     )
   }
 }
@@ -75,12 +75,12 @@ export function refuseChatSelfAssignment(args: {
 /** A chat adopted as a worker is given the task, not launched; the decided mode stands. */
 export function chatWorkerMode(
   mode: WorkerStartModeReceipt,
-  chat: OrcaSessionId | null
+  chat: WhaleSessionId | null
 ): WorkerStartModeReceipt {
   return chat
     ? {
         ...mode,
-        detail: `--terminal names the chat ${formatOrcaSessionAddress(chat)}; its task goes to that chat and no agent is launched.`
+        detail: `--terminal names the chat ${formatWhaleSessionAddress(chat)}; its task goes to that chat and no agent is launched.`
       }
     : mode
 }

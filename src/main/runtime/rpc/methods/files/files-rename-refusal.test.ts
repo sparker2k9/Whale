@@ -4,14 +4,14 @@ import { join } from 'node:path'
 import { afterEach, beforeEach, expect, it } from 'vitest'
 import { renameLocalPathSerializedByDestination } from '../../../../filesystem/destination-serialized-local-rename'
 import { FILE_WRITE_REFUSED_CODE } from '../../../../../shared/file-write/file-write-disk-precondition'
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../whale-runtime'
 import { RpcDispatcher } from '../../dispatcher'
 import { FILE_MUTATION_METHODS } from './files-mutation-methods'
 
 let root: string
 
 beforeEach(async () => {
-  root = await mkdtemp(join(tmpdir(), 'orca-files-rename-refusal-'))
+  root = await mkdtemp(join(tmpdir(), 'whale-files-rename-refusal-'))
 })
 
 afterEach(async () => {
@@ -30,7 +30,7 @@ it('answers a rename blocked by an existing destination with the refusal code', 
   }
   const dispatcher = new RpcDispatcher({
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: files.rename reaches only renameFileExplorerPath.
-    runtime: runtime as unknown as OrcaRuntimeService,
+    runtime: runtime as unknown as WhaleRuntimeService,
     methods: FILE_MUTATION_METHODS
   })
 

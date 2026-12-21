@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { selectBareRecipientOwner } from './recipient-owner-selection'
 
-const CHAT = 'orca_session_id:chat-a'
+const CHAT = 'whale_session_id:chat-a'
 
 const select = (senderCoordinates: boolean) =>
   selectBareRecipientOwner({

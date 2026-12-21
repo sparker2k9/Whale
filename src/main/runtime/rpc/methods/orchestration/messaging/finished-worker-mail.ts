@@ -14,7 +14,10 @@ import type { MessageRouting } from '../routing'
 
 /** A terminal also proves its process, so a new process in the same pane is not taken for the old worker;
  *  a session caller is already bound to its own identity. */
-type FinishedSender = Pick<OrchestrationCallerIdentity, 'address' | 'paneKey' | 'orcaSessionId'> & {
+type FinishedSender = Pick<
+  OrchestrationCallerIdentity,
+  'address' | 'paneKey' | 'whaleSessionId'
+> & {
   processIncarnation: () => string | undefined
 }
 
@@ -38,7 +41,7 @@ export function finishedWorkerDispatch(
     dispatch.status === 'pending' ||
     dispatch.status === 'dispatched' ||
     !isDispatchAssignee(dispatch, sender.address, sender.paneKey) ||
-    (!sender.orcaSessionId &&
+    (!sender.whaleSessionId &&
       dispatch.process_incarnation &&
       !db.isDispatchProcessCurrent({
         dispatchId: dispatch.id,
@@ -104,7 +107,7 @@ function refuseStaleWorkerDone(
   }
   throw new OrchestrationError(
     'dispatch_inactive',
-    `Dispatch ${finished.id} (task ${finished.task_id}) is already ${finished.status}. Your open Dispatch is ${open.id} (task ${open.task_id}). Nothing was sent. If this report is for task ${open.task_id}, resend with your Orca CLI's ${workerDoneResendCommand(sender.address, open)}. If it is about task ${finished.task_id}, send it with \`--type status\` instead.`,
+    `Dispatch ${finished.id} (task ${finished.task_id}) is already ${finished.status}. Your open Dispatch is ${open.id} (task ${open.task_id}). Nothing was sent. If this report is for task ${open.task_id}, resend with your Whale CLI's ${workerDoneResendCommand(sender.address, open)}. If it is about task ${finished.task_id}, send it with \`--type status\` instead.`,
     { effectsApplied: false, taskId: open.task_id, dispatchId: open.id }
   )
 }

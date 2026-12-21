@@ -42,7 +42,7 @@ it('refuses a worker whose agent its computer lacks before any terminal or Dispa
   expect(
     db.db.prepare('SELECT count(*) AS n FROM dispatch_contexts WHERE task_id = ?').get(task.id)
   ).toEqual({ n: 0 })
-  // A paired server's refusal names that server, as this Orca calls it.
+  // A paired server's refusal names that server, as this Whale calls it.
   expect(nameRefusingComputer(refused, 'g16')).toMatchObject({
     message: expect.stringContaining("Codex isn't installed on g16")
   })
@@ -103,8 +103,8 @@ it("refuses a new workspace's chat worker whose agent the repo's computer lacks"
 })
 
 it('accepts a chat-only dsh install on the native host for structured workers while refusing terminal, WSL, and missing installs', async () => {
-  const binDir = mkdtempSync(join(tmpdir(), 'orca-dsh-preflight-'))
-  const emptyDir = mkdtempSync(join(tmpdir(), 'orca-dsh-empty-'))
+  const binDir = mkdtempSync(join(tmpdir(), 'whale-dsh-preflight-'))
+  const emptyDir = mkdtempSync(join(tmpdir(), 'whale-dsh-empty-'))
   const binName = process.platform === 'win32' ? 'dsh.cmd' : 'dsh'
   const binPath = join(binDir, binName)
   writeFileSync(binPath, process.platform === 'win32' ? '@echo off\r\n' : '#!/bin/sh\n')

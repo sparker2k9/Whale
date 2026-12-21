@@ -1,5 +1,5 @@
 import type { RuntimeTerminalWait } from '../../../../../../../../shared/terminal/runtime/runtime-terminal-contracts'
-import type { OrcaRuntimeService } from '../../../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../../../whale-runtime'
 import { agentStartupBlockedMessage } from '../../../../../../terminal/wait/agent-startup-blocked-message'
 import { waitForWorkerAgentReady } from '../../../../../../terminal/wait/launched-agent-composer-readiness'
 import { watchSetupEnd, type SetupEndWatch } from './worker-setup-end-watch'
@@ -19,7 +19,7 @@ import {
 } from './worker-start-structured-setup-gate'
 
 type PlacedWorkerReadiness = {
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
   structuredSession: Awaited<ReturnType<typeof createStructuredWorkerSessionForWorktree>> | null
   workerChat: boolean
   setupStage: WorkerSetupStageArgs
@@ -161,7 +161,7 @@ async function awaitPlacedWorkerReadiness(
 /** A reused slept agent resumes in place first, so readiness, authority and custody are its woken
  *  process's; returns the stopped process whose custody passes to the resume. */
 export async function wakeReusedSleptAgent(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   placed: Pick<PlacedWorkerReadiness, 'structuredSession'> & { terminalHandle: string },
   workerChat: unknown,
   timeoutMs: number
@@ -192,7 +192,7 @@ async function settleReadinessWait(
     wait.blockedReason
       ? await agentStartupBlockedMessage(runtime, setupStage.terminalHandle, wait.blockedReason)
       : unobserved
-        ? `Orca lost sight of Setup (${wait.reason}), so it never sent the brief; Setup may still be running.`
+        ? `Whale lost sight of Setup (${wait.reason}), so it never sent the brief; Setup may still be running.`
         : structuredSession
           ? `Setup did not finish before the structured worker started (${wait.status}).`
           : `Agent did not become ready (${wait.status}).`

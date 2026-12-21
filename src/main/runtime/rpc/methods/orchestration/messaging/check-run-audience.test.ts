@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
 import { createOrchestrationRpcHarness } from '../rpc-test-harness'
-import { testOrcaSessionId } from '../../../../../../shared/agent-session/identity/orca-session-address-test-fixture'
-import { formatOrcaSessionAddress } from '../../../../../../shared/agent-session/identity/orca-session-address'
+import { testWhaleSessionId } from '../../../../../../shared/agent-session/identity/whale-session-address-test-fixture'
+import { formatWhaleSessionAddress } from '../../../../../../shared/agent-session/identity/whale-session-address'
 import { ExternalConversationSeam } from '../../../../../external-conversations/external-conversation-seam'
 import type { ExternalConversationLink } from '../../../../../../shared/connectors/external-conversation-link'
 import type { AgentJournalRenderItem } from '../../../../../../shared/agent-session/journal/agent-session-journal-types'
@@ -15,8 +15,8 @@ import type { MessageRow } from '../../../../orchestration/db/orchestration-reco
 import { ORCHESTRATION_UNBOUND_RUN_ID } from '../../../../../../shared/orchestration/orchestration-rpc-contract'
 import type { RpcContext } from '../../../core'
 
-const SESSION = testOrcaSessionId('bound-bot-thread-session')
-const SESSION_HANDLE = formatOrcaSessionAddress(SESSION)
+const SESSION = testWhaleSessionId('bound-bot-thread-session')
+const SESSION_HANDLE = formatWhaleSessionAddress(SESSION)
 const PANE_KEY = `chat:${SESSION}`
 
 const CheckReceipt = z.object({
@@ -135,7 +135,7 @@ describe('orchestration.check audience isolation on bound external conversations
       address: SESSION_HANDLE,
       terminalHandle: null,
       paneKey: PANE_KEY,
-      orcaSessionId: SESSION,
+      whaleSessionId: SESSION,
       sessionId: SESSION,
       workspaceId: 'wt_ops'
     }
@@ -149,12 +149,12 @@ describe('orchestration.check audience isolation on bound external conversations
       objective: 'bound thread run',
       coordinatorHandle: SESSION_HANDLE,
       coordinatorPaneKey: PANE_KEY,
-      coordinatorOrcaSessionId: SESSION
+      coordinatorWhaleSessionId: SESSION
     })
     const mailbox = `run:${run.id}`
 
     function addRunMessage(
-      audience: 'connector' | 'orca',
+      audience: 'connector' | 'whale',
       index: number,
       opts?: { alreadyOffered?: boolean; reserveOpId?: string }
     ): MessageRow {
@@ -206,7 +206,7 @@ describe('orchestration.check audience isolation on bound external conversations
         dispatchId: null,
         message,
         allowWhole: false,
-        cliCommand: 'orca',
+        cliCommand: 'whale',
         senderSnapshot: runtime.orchestrationSenderNames.snapshotReader(),
         followUp: undefined,
         sessionId: SESSION
@@ -217,19 +217,19 @@ describe('orchestration.check audience isolation on bound external conversations
     return { db, runtime, ctx, run, mailbox, addRunMessage, pointerOpenerFor }
   }
 
-  it('keeps unread Orca-audience sibling out of an external-audience split pointer check --run (STA-21286)', async () => {
+  it('keeps unread Whale-audience sibling out of an external-audience split pointer check --run (STA-21286)', async () => {
     const { db, ctx, run, mailbox, addRunMessage, pointerOpenerFor } = setupBoundEnv()
     const connectorMsg = addRunMessage('connector', 0, {
       alreadyOffered: true,
       reserveOpId: 'op-card-connector'
     })
-    const orcaMsg = addRunMessage('orca', 1, {
+    const whaleMsg = addRunMessage('whale', 1, {
       alreadyOffered: true,
-      reserveOpId: 'op-card-orca'
+      reserveOpId: 'op-card-whale'
     })
 
     const card1Opener = pointerOpenerFor(connectorMsg, 'item-card-1')
-    const card2Opener = pointerOpenerFor(orcaMsg, 'item-card-2')
+    const card2Opener = pointerOpenerFor(whaleMsg, 'item-card-2')
     expect(isConversationReport(card1Opener.body)).toBe(true)
     expect(isConversationReport(card2Opener.body)).toBe(false)
 
@@ -240,42 +240,42 @@ describe('orchestration.check audience isolation on bound external conversations
     expect(first.count).toBe(1)
     expect(first.next).toBeUndefined()
     expect(db.getMessageById(connectorMsg.id)?.read).toBe(1)
-    expect(db.getMessageById(orcaMsg.id)?.read).toBe(0)
+    expect(db.getMessageById(whaleMsg.id)?.read).toBe(0)
     expect(withdrawn.map((w) => w.operationId)).toEqual(['op-card-connector'])
-    expect(db.getStructuredMailSends(mailbox).some((row) => row.message_id === orcaMsg.id)).toBe(
+    expect(db.getStructuredMailSends(mailbox).some((row) => row.message_id === whaleMsg.id)).toBe(
       true
     )
 
     const second = await callCheck({ run: run.id, terminal: SESSION_HANDLE }, ctx)
     expect(second.count).toBe(0)
-    expect(db.getMessageById(orcaMsg.id)?.read).toBe(0)
+    expect(db.getMessageById(whaleMsg.id)?.read).toBe(0)
 
     const peeked = await callCheck({ run: run.id, terminal: SESSION_HANDLE, peek: true }, ctx)
     expect(peeked.count).toBe(0)
 
     activeOpener = card2Opener
-    const orcaCheck = await callCheck({ run: run.id, terminal: SESSION_HANDLE }, ctx)
-    expect(orcaCheck.messages.map((m) => m.id)).toEqual([orcaMsg.id])
-    expect(db.getMessageById(orcaMsg.id)?.read).toBe(1)
+    const whaleCheck = await callCheck({ run: run.id, terminal: SESSION_HANDLE }, ctx)
+    expect(whaleCheck.messages.map((m) => m.id)).toEqual([whaleMsg.id])
+    expect(db.getMessageById(whaleMsg.id)?.read).toBe(1)
   })
 
-  it('keeps unread connector-audience sibling out of an Orca-only turn check --run (orca then connector)', async () => {
+  it('keeps unread connector-audience sibling out of an Whale-only turn check --run (whale then connector)', async () => {
     const { db, ctx, run, addRunMessage, pointerOpenerFor } = setupBoundEnv()
-    const orcaMsg = addRunMessage('orca', 0, {
+    const whaleMsg = addRunMessage('whale', 0, {
       alreadyOffered: true,
-      reserveOpId: 'op-card-orca'
+      reserveOpId: 'op-card-whale'
     })
     const connectorMsg = addRunMessage('connector', 1, {
       alreadyOffered: true,
       reserveOpId: 'op-card-connector'
     })
 
-    activeOpener = pointerOpenerFor(orcaMsg, 'item-card-1')
+    activeOpener = pointerOpenerFor(whaleMsg, 'item-card-1')
     const first = await callCheck({ run: run.id, terminal: SESSION_HANDLE }, ctx)
 
-    expect(first.messages.map((m) => m.id)).toEqual([orcaMsg.id])
+    expect(first.messages.map((m) => m.id)).toEqual([whaleMsg.id])
     expect(first.next).toBeUndefined()
-    expect(db.getMessageById(orcaMsg.id)?.read).toBe(1)
+    expect(db.getMessageById(whaleMsg.id)?.read).toBe(1)
     expect(db.getMessageById(connectorMsg.id)?.read).toBe(0)
 
     activeOpener = pointerOpenerFor(connectorMsg, 'item-card-2')
@@ -298,18 +298,18 @@ describe('orchestration.check audience isolation on bound external conversations
   it('does not filter mixed-audience batches on an unbound chat', async () => {
     const { ctx, run, addRunMessage } = setupBoundEnv({ linked: false })
     const connectorMsg = addRunMessage('connector', 0, { alreadyOffered: true })
-    const orcaMsg = addRunMessage('orca', 1, { alreadyOffered: true })
+    const whaleMsg = addRunMessage('whale', 1, { alreadyOffered: true })
 
     const result = await callCheck({ run: run.id, terminal: SESSION_HANDLE }, ctx)
 
-    expect(result.messages.map((m) => m.id)).toEqual([connectorMsg.id, orcaMsg.id])
+    expect(result.messages.map((m) => m.id)).toEqual([connectorMsg.id, whaleMsg.id])
   })
 
   it('scans past more than one page of wrong-audience unread mail to find matching mail', async () => {
     const { db, ctx, run, addRunMessage, pointerOpenerFor } = setupBoundEnv()
-    const orcaIds: string[] = []
+    const whaleIds: string[] = []
     for (let i = 0; i < 55; i++) {
-      orcaIds.push(addRunMessage('orca', i).id)
+      whaleIds.push(addRunMessage('whale', i).id)
     }
     const connectorMsg = addRunMessage('connector', 55)
 
@@ -319,7 +319,7 @@ describe('orchestration.check audience isolation on bound external conversations
     expect(result.messages.map((m) => m.id)).toEqual([connectorMsg.id])
     expect(result.next).toBeUndefined()
     expect(db.getMessageById(connectorMsg.id)?.read).toBe(1)
-    expect(orcaIds.every((id) => db.getMessageById(id)?.read === 0)).toBe(true)
+    expect(whaleIds.every((id) => db.getMessageById(id)?.read === 0)).toBe(true)
   })
 
   it('isolates unread direct mail by audience during an external turn', async () => {
@@ -353,7 +353,7 @@ describe('orchestration.check audience isolation on bound external conversations
       from: 'term_other_bot',
       to: SESSION_HANDLE,
       subject: 'private peer note',
-      body: 'orca-only secret',
+      body: 'whale-only secret',
       type: 'handoff'
     })
 
@@ -379,13 +379,13 @@ describe('orchestration.check audience isolation on bound external conversations
 
   it('recovers when a cross-audience outstanding delivery sits ahead of matching mail', async () => {
     const { db, ctx, run, mailbox, addRunMessage, pointerOpenerFor } = setupBoundEnv()
-    const orcaMsg = addRunMessage('orca', 0)
+    const whaleMsg = addRunMessage('whale', 0)
     const stale = db.getOrCreateMailboxDelivery({
       runId: run.id,
       mailboxHandle: mailbox,
       consumerGeneration: run.consumer_generation
     })
-    expect(stale?.messages.map((m) => m.id)).toEqual([orcaMsg.id])
+    expect(stale?.messages.map((m) => m.id)).toEqual([whaleMsg.id])
 
     const connectorMsg = addRunMessage('connector', 1)
     activeOpener = pointerOpenerFor(connectorMsg, 'item-card-connector')
@@ -394,13 +394,13 @@ describe('orchestration.check audience isolation on bound external conversations
 
     expect(extCheck.messages.map((m) => m.id)).toEqual([connectorMsg.id])
     expect(db.getMessageById(connectorMsg.id)?.read).toBe(1)
-    expect(db.getMessageById(orcaMsg.id)?.read).toBe(0)
+    expect(db.getMessageById(whaleMsg.id)?.read).toBe(0)
     expect(db.getDeliveryRaw(stale!.delivery.id)?.status).toBe('fenced')
 
-    activeOpener = pointerOpenerFor(orcaMsg, 'item-card-orca')
-    const orcaCheck = await callCheck({ run: run.id, terminal: SESSION_HANDLE }, ctx)
-    expect(orcaCheck.messages.map((m) => m.id)).toEqual([orcaMsg.id])
-    expect(db.getMessageById(orcaMsg.id)?.read).toBe(1)
+    activeOpener = pointerOpenerFor(whaleMsg, 'item-card-whale')
+    const whaleCheck = await callCheck({ run: run.id, terminal: SESSION_HANDLE }, ctx)
+    expect(whaleCheck.messages.map((m) => m.id)).toEqual([whaleMsg.id])
+    expect(db.getMessageById(whaleMsg.id)?.read).toBe(1)
   })
 
   it('continues check --wait past opposite-audience arrivals until matching mail arrives', async () => {
@@ -421,8 +421,8 @@ describe('orchestration.check audience isolation on bound external conversations
     )
 
     await flushMicrotasks()
-    const orcaMsg = addRunMessage('orca', 0)
-    runtime.notifyMessageArrived(mailbox, orcaMsg.type)
+    const whaleMsg = addRunMessage('whale', 0)
+    runtime.notifyMessageArrived(mailbox, whaleMsg.type)
 
     await flushMicrotasks()
     const connectorMsg = addRunMessage('connector', 1)
@@ -432,13 +432,13 @@ describe('orchestration.check audience isolation on bound external conversations
     expect(result.timedOut).toBe(false)
     expect(result.messages.map((m) => m.id)).toEqual([connectorMsg.id])
     expect(db.getMessageById(connectorMsg.id)?.read).toBe(1)
-    expect(db.getMessageById(orcaMsg.id)?.read).toBe(0)
+    expect(db.getMessageById(whaleMsg.id)?.read).toBe(0)
   })
 
   it('avoids rescanning excluded opposite-audience backlog on repeated unchanged checks', async () => {
     const { db, ctx, run, addRunMessage } = setupBoundEnv()
     for (let i = 0; i < 120; i++) {
-      addRunMessage('orca', i)
+      addRunMessage('whale', i)
     }
     activeOpener = makeOpenerItem(
       {
@@ -532,18 +532,18 @@ describe('orchestration.check audience isolation on bound external conversations
       senderDispatchId: dispatch.id
     })
     for (let i = 0; i < 60; i++) {
-      const t = db.createTask({ runId: run.id, spec: `orca q ${i}` })
+      const t = db.createTask({ runId: run.id, spec: `whale q ${i}` })
       const d = db.createDispatchContext({
         taskId: t.id,
-        assigneeHandle: `term_orca_q_${i}`,
+        assigneeHandle: `term_whale_q_${i}`,
         creator: { kind: 'terminal', handle: SESSION_HANDLE },
         maxDepth: Number.MAX_SAFE_INTEGER
       })
       db.insertMessage({
         runId: run.id,
-        from: `term_orca_q_${i}`,
+        from: `term_whale_q_${i}`,
         to: `run:${run.id}`,
-        subject: `orca q ${i}`,
+        subject: `whale q ${i}`,
         body: 'private',
         type: 'question',
         senderDispatchId: d.id

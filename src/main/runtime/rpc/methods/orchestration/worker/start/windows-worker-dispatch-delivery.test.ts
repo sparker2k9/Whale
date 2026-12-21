@@ -8,8 +8,8 @@ import { planStartupWithPromptCandidate } from '../../../../../../../shared/agen
 import { tokenizeStartupCommand } from '../../../../../../../shared/agent-launch/startup/tui-agent-startup-shell'
 import * as appEnvironment from '../../../../../../../shared/app-lifecycle/app-environment'
 import { buildWindowsDispatchBriefPointer } from '../../../../../../../shared/orchestration/workers/dispatch-brief-pointer'
-import { ORCA_DISPATCH_PROMPT_LEAD_LINE } from '../../../../../../../shared/orchestration/workers/orca-dispatch-status-prompt'
-import { OrcaRuntimeService } from '../../../../../orca-runtime'
+import { WHALE_DISPATCH_PROMPT_LEAD_LINE } from '../../../../../../../shared/orchestration/workers/whale-dispatch-status-prompt'
+import { WhaleRuntimeService } from '../../../../../whale-runtime'
 import { OrchestrationDb } from '../../../../../orchestration/db/orchestration-db'
 import { buildDispatchPreamble } from '../../../../../orchestration/workers/launch/worker-dispatch-preamble'
 import { createWorkerLaunchReceipt } from './launch/worker-launch-preferences'
@@ -26,9 +26,9 @@ const FIXED_TEST_TIME_MS = 1_767_225_600_000
 
 const DISPATCH_ID = 'ctx_7a1e3c9b4d2f'
 const EXPECTED_POINTER =
-  'You are a worker started by Orca, the multi-agent IDE you are running in. Get your task from Orca by running `orca orchestration brief --dispatch ctx_7a1e3c9b4d2f`, then follow it.'
+  'You are a worker started by Whale, the multi-agent IDE you are running in. Get your task from Whale by running `whale orchestration brief --dispatch ctx_7a1e3c9b4d2f`, then follow it.'
 const EXPECTED_DEV_POINTER =
-  'You are a worker started by Orca, the multi-agent IDE you are running in. Get your task from Orca by running `orca-dev orchestration brief --dispatch ctx_7a1e3c9b4d2f`, then follow it.'
+  'You are a worker started by Whale, the multi-agent IDE you are running in. Get your task from Whale by running `whale-dev orchestration brief --dispatch ctx_7a1e3c9b4d2f`, then follow it.'
 
 const TERMINAL_MODE: AgentLaunchModeReceipt = {
   mode: 'terminal',
@@ -98,8 +98,8 @@ describe('Windows worker dispatch brief pointer launch and delivery', () => {
   })
 
   it('builds the exact one-line pointer with intact backticks and quotes it safely for PowerShell and cmd.exe', () => {
-    expect(buildWindowsDispatchBriefPointer(DISPATCH_ID, 'orca')).toBe(EXPECTED_POINTER)
-    expect(buildWindowsDispatchBriefPointer(DISPATCH_ID, 'orca-dev')).toBe(EXPECTED_DEV_POINTER)
+    expect(buildWindowsDispatchBriefPointer(DISPATCH_ID, 'whale')).toBe(EXPECTED_POINTER)
+    expect(buildWindowsDispatchBriefPointer(DISPATCH_ID, 'whale-dev')).toBe(EXPECTED_DEV_POINTER)
 
     for (const agent of [
       'codex',
@@ -152,10 +152,10 @@ describe('Windows worker dispatch brief pointer launch and delivery', () => {
       storeOverrides?: Parameters<typeof makeWindowsStore>[0]
     ): Parameters<typeof resolveWindowsWorkerStartupPrompt>[0]['runtime'] => {
       const store = makeWindowsStore(storeOverrides)
-      const runtime = new OrcaRuntimeService(null)
+      const runtime = new WhaleRuntimeService(null)
       vi.spyOn(runtime, 'requireStore').mockReturnValue(
         // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: test fixture supplies only the store methods read by resolveWindowsWorkerStartupPrompt.
-        store as unknown as ReturnType<OrcaRuntimeService['requireStore']>
+        store as unknown as ReturnType<WhaleRuntimeService['requireStore']>
       )
       vi.spyOn(runtime, 'showManagedWorktree').mockResolvedValue(
         // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: test fixture supplies the managed worktree fields read by resolveWindowsWorkerStartupPrompt.
@@ -163,16 +163,16 @@ describe('Windows worker dispatch brief pointer launch and delivery', () => {
           id: 'repo_1::C:\\Users\\alice\\repo',
           repoId: 'repo_1',
           path: storeOverrides?.worktreePath ?? 'C:\\Users\\alice\\repo'
-        } as Awaited<ReturnType<OrcaRuntimeService['showManagedWorktree']>>
+        } as Awaited<ReturnType<WhaleRuntimeService['showManagedWorktree']>>
       )
       vi.spyOn(runtime, 'showRepo').mockResolvedValue(
         // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: test fixture supplies the repo fields read by resolveWindowsWorkerStartupPrompt.
-        store.getRepo() as unknown as Awaited<ReturnType<OrcaRuntimeService['showRepo']>>
+        store.getRepo() as unknown as Awaited<ReturnType<WhaleRuntimeService['showRepo']>>
       )
       return runtime
     }
 
-    // Fresh native Windows launch for claude (packaged build -> orca, dev build -> orca-dev)
+    // Fresh native Windows launch for claude (packaged build -> whale, dev build -> whale-dev)
     vi.spyOn(appEnvironment, 'hasAppEnvironment').mockReturnValue(true)
     vi.spyOn(appEnvironment, 'getAppEnvironment').mockReturnValue({
       ...appEnvironment.getAppEnvironment(),
@@ -354,7 +354,7 @@ describe('Windows worker dispatch brief pointer launch and delivery', () => {
       terminalOwnership: 'created'
     })
 
-    const runtime = new OrcaRuntimeService(null)
+    const runtime = new WhaleRuntimeService(null)
     runtime.setOrchestrationDb(db)
     const sentCalls: { prompt: string; leadLine: string | undefined }[] = []
     vi.spyOn(runtime, 'sendTerminalAgentPrompt').mockImplementation(
@@ -366,7 +366,7 @@ describe('Windows worker dispatch brief pointer launch and delivery', () => {
 
     // Native Windows paste path (reused terminal / stdin-after-start like Muse)
     vi.spyOn(runtime, 'getTerminalOrchestrationCliTarget').mockReturnValue({
-      cliCommand: 'orca',
+      cliCommand: 'whale',
       runsOnNativeWindows: true
     })
     await deliverWorkerDispatchPreamble({
@@ -385,7 +385,7 @@ describe('Windows worker dispatch brief pointer launch and delivery', () => {
       launchedAgent: 'muse'
     })
     expect(sentCalls).toHaveLength(1)
-    expect(sentCalls[0].prompt).toBe(buildWindowsDispatchBriefPointer(dispatch.id, 'orca'))
+    expect(sentCalls[0].prompt).toBe(buildWindowsDispatchBriefPointer(dispatch.id, 'whale'))
     expect(sentCalls[0].leadLine).toBeUndefined()
 
     // Non-Windows (macOS / Linux / WSL / SSH): output is byte-for-byte identical to buildDispatchPreamble
@@ -397,13 +397,13 @@ describe('Windows worker dispatch brief pointer launch and delivery', () => {
       coordinatorHandle: 'term_coord',
       workerHandle: 'term_worker',
       devMode: false,
-      cliCommand: 'orca',
+      cliCommand: 'whale',
       runsOnNativeWindows: false,
       runsInAntigravity: false,
       unreadMail: false
     })
     vi.spyOn(runtime, 'getTerminalOrchestrationCliTarget').mockReturnValue({
-      cliCommand: 'orca',
+      cliCommand: 'whale',
       runsOnNativeWindows: false
     })
     await deliverWorkerDispatchPreamble({
@@ -423,7 +423,7 @@ describe('Windows worker dispatch brief pointer launch and delivery', () => {
     })
     expect(sentCalls).toHaveLength(2)
     expect(sentCalls[1].prompt).toBe(expectedNonWindowsPreamble)
-    expect(sentCalls[1].leadLine).toBe(ORCA_DISPATCH_PROMPT_LEAD_LINE)
+    expect(sentCalls[1].leadLine).toBe(WHALE_DISPATCH_PROMPT_LEAD_LINE)
   })
 
   it('skips PTY paste on fresh launch-arg delivery and observes turn start when orchestration brief is fetched', async () => {
@@ -456,7 +456,7 @@ describe('Windows worker dispatch brief pointer launch and delivery', () => {
       terminalOwnership: 'created'
     })
 
-    const runtime = new OrcaRuntimeService(null)
+    const runtime = new WhaleRuntimeService(null)
     runtime.setOrchestrationDb(db)
     const sendSpy = vi.spyOn(runtime, 'sendTerminalAgentPrompt')
     vi.spyOn(runtime, 'getTerminalPromptRequestBinding').mockReturnValue({
@@ -509,7 +509,7 @@ describe('Windows worker dispatch brief pointer launch and delivery', () => {
       onStage: () => undefined
     })
 
-    // Simulate the launched worker running `orca orchestration brief --dispatch <id>`.
+    // Simulate the launched worker running `whale orchestration brief --dispatch <id>`.
     queueMicrotask(() => {
       db.recordDispatchBriefFetched(dispatch.id)
     })
@@ -553,7 +553,7 @@ describe('Windows worker dispatch brief pointer launch and delivery', () => {
         terminalOwnership: 'created'
       })
 
-      const runtime = new OrcaRuntimeService(null)
+      const runtime = new WhaleRuntimeService(null)
       runtime.setOrchestrationDb(db)
       const sendSpy = vi.spyOn(runtime, 'sendTerminalAgentPrompt')
       // Simulate a live mid-turn agent: tui-idle never resolves until aborted.
@@ -585,7 +585,7 @@ describe('Windows worker dispatch brief pointer launch and delivery', () => {
         outputSequence: 0,
         status: null
       }
-      // Exercise real OrcaRuntimeWithAgentPromptRequestCorrelation.observeTerminalAgentPrompt (not mocked).
+      // Exercise real WhaleRuntimeWithAgentPromptRequestCorrelation.observeTerminalAgentPrompt (not mocked).
       vi.spyOn(
         // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: tests spy on the protected activity reader used by real observeTerminalAgentPrompt.
         runtime as unknown as { getAgentPromptActivity: () => typeof activity },

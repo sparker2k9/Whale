@@ -10,7 +10,7 @@ vi.mock('../../../../../bots/bot-chat-status-line', () => ({ writeInChat: vi.fn(
 function writtenCard(to: string) {
   vi.mocked(writeInChat).mockClear()
   clientAskCard({
-    asker: 'orca_session_id:11111111-1111-4111-8111-111111111111',
+    asker: 'whale_session_id:11111111-1111-4111-8111-111111111111',
     to,
     type: 'question',
     subject: 'Hello',

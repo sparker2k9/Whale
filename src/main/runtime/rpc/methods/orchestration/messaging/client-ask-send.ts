@@ -4,7 +4,7 @@ import {
   BOT_REQUEST_UNREAD_NOTE_PAIRED,
   sentRequestAwaitsWord
 } from '../../../../../bots/bot-request-pending-view'
-import type { OrcaRuntimeService } from '../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../whale-runtime'
 import { prepareGroupPeerMailBinding } from '../../../../../bots/bot-group-peer-mail-binding'
 import {
   sessionCallerOf,
@@ -49,7 +49,7 @@ const NOTHING_SENT = { effectsApplied: false } as const
  *  while it is connected and decides there whether its agent takes it. Its replies come back here. */
 export async function sendClientAsk(args: {
   params: z.infer<typeof SendParams> & { onClient: string }
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
   orchestrationCaller: OrchestrationEntryCaller | undefined
   attestedCaller: OrchestrationCompatibilityCallerAuthority | undefined
   orchestrationMutation: { callerFingerprint: string; requestId: string } | undefined
@@ -82,7 +82,7 @@ export async function sendClientAsk(args: {
   if (params.payload !== undefined || params.chat !== undefined || params.item !== undefined) {
     throw new OrchestrationError(
       'invalid_argument',
-      '--on-client carries a subject and body; --chat, --item and payload fields name work on this Orca only. Nothing was sent.',
+      '--on-client carries a subject and body; --chat, --item and payload fields name work on this Whale only. Nothing was sent.',
       NOTHING_SENT
     )
   }
@@ -177,7 +177,7 @@ export async function sendClientAsk(args: {
         {
           code: 'files_not_sent',
           recipient: to,
-          message: `${client.name} can't receive files from this Orca, so the message went without them.`
+          message: `${client.name} can't receive files from this Whale, so the message went without them.`
         }
       ]
     : []

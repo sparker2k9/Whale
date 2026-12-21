@@ -7,7 +7,7 @@ import {
 import type { WorkerTerminalReleaseRuntime } from '../../../../../orchestration/terminal-authority/release/worker-terminal-release-runtime'
 import {
   deriveWorkerOutputReferenceFromSavedState,
-  releaseCommitFieldsForCapturedArchive
+  releaseCommitFieldsFWhalepturedArchive
 } from '../../../../../orchestration/workers/archives/worker-output-archive'
 import { structuredWorkerSessionForgotten } from '../../../../../orchestration/terminal-authority/structured-sessions/structured-worker-session-forgotten'
 import { resolveStructuredWorkerForDispatch } from '../../structured-workers/orchestration-structured-worker-lifecycle'
@@ -54,7 +54,7 @@ export async function settleProvenExitedWorkerTerminal(args: {
         : { ...resource, releaseAttempt: args.expectedAttempt },
     // The saved session may have moved during the proof; read it from the row being settled.
     output: (current) =>
-      releaseCommitFieldsForCapturedArchive(
+      releaseCommitFieldsFWhalepturedArchive(
         deriveWorkerOutputReferenceFromSavedState({
           resource: current,
           structuredWorker,

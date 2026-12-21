@@ -5,7 +5,7 @@ import type { BotAskRow } from '../../../../shared/bots/bot-ask-row'
 import { botOfHomeWorkspace } from '../../../../shared/bots/bot-homes'
 import { BotAsks } from '../../../../shared/rpc-contract/bots-params'
 import { folderWorkspaceKey } from '../../../../shared/workspace/identity/workspace-scope'
-import { isOrcaSessionId } from '../../../../shared/agent-session/identity/orca-session-address'
+import { isWhaleSessionId } from '../../../../shared/agent-session/identity/whale-session-address'
 import {
   isBotBackgroundRun,
   type BotBackgroundRuns
@@ -13,7 +13,7 @@ import {
 import { requireStructuredHost } from '../../../bots/bot-structured-host'
 import { BOT_TOKEN_ENDED, botOfToken } from '../../../bots/bot-of-caller'
 import { journalSqlReads } from '../../../native-chat/agent-session-journal/journal-sql-reads'
-import { createCanonicalOrcaSessionResolver } from '../../orchestration/addressing/session-lineage/canonical-orca-session-id'
+import { createCanonicalWhaleSessionResolver } from '../../orchestration/addressing/session-lineage/canonical-whale-session-id'
 import {
   conversationRecordReader,
   type AgentSessionRecordReader
@@ -34,10 +34,10 @@ export async function readBotAsks(
   backgroundRuns: BotBackgroundRuns,
   bot: Pick<Bot, 'folderWorkspaceId'>
 ): Promise<BotAskRow[]> {
-  const root = createCanonicalOrcaSessionResolver(store)
+  const root = createCanonicalWhaleSessionResolver(store)
   const home = folderWorkspaceKey(bot.folderWorkspaceId)
   const sessions = (store.listRecordsInWorkspace?.(home) ?? store.listRecords()).flatMap((record) =>
-    isOrcaSessionId(record.sessionId) &&
+    isWhaleSessionId(record.sessionId) &&
     botOfHomeWorkspace([bot], record.location.workspaceId) &&
     !isBotBackgroundRun(backgroundRuns, record)
       ? [record.sessionId]
@@ -62,7 +62,7 @@ export const BOT_ASKS_METHOD = defineMethod({
   params: BotAsks,
   handler: async (params, { runtime, pairedDeviceId }) => {
     runtime.bots.assertEnabled()
-    // The token Orca handed the bot's run names it; a session id is the caller's to choose.
+    // The token Whale handed the bot's run names it; a session id is the caller's to choose.
     const caller = botOfToken(runtime, params.botToken, pairedDeviceId)
     if (caller.kind === 'ended') {
       throw new InvalidArgumentError(BOT_TOKEN_ENDED)

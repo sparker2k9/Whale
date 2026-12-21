@@ -3,25 +3,25 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, expect, it } from 'vitest'
 import { ORCHESTRATION_CONTRACT_VERSION } from '../../../../../../shared/orchestration/orchestration-runtime-capabilities'
-import { createOrcaSessionId } from '../../../../../../shared/agent-session/identity/orca-session-address'
+import { createWhaleSessionId } from '../../../../../../shared/agent-session/identity/whale-session-address'
 import { setStructuredAgentSessionHost } from '../../../../../native-chat/agent-session-wire/host/structured-agent-session-registry'
-import { OrcaRuntimeService } from '../../../../orca-runtime'
+import { WhaleRuntimeService } from '../../../../whale-runtime'
 import { OrchestrationDb } from '../../../../orchestration/db/orchestration-db'
 import { RpcDispatcher } from '../../../dispatcher'
 import { ORCHESTRATION_METHODS } from '../orchestration'
 import { botChat, receiveBotHomeMail } from './sending-bot-turn.test-fixture'
 
-const HOME = createOrcaSessionId(() => '22222222-2222-4222-8222-222222222222')
-const CLOSED = createOrcaSessionId(() => '33333333-3333-4333-8333-333333333333')
+const HOME = createWhaleSessionId(() => '22222222-2222-4222-8222-222222222222')
+const CLOSED = createWhaleSessionId(() => '33333333-3333-4333-8333-333333333333')
 
 let dir: string
 let db: OrchestrationDb
-let runtime: OrcaRuntimeService
+let runtime: WhaleRuntimeService
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'orca-peer-closed-chat-'))
+  dir = mkdtempSync(join(tmpdir(), 'whale-peer-closed-chat-'))
   db = new OrchestrationDb(join(dir, 'b.db'))
-  runtime = new OrcaRuntimeService(null)
+  runtime = new WhaleRuntimeService(null)
   runtime.setOrchestrationDb(db)
   receiveBotHomeMail(runtime, botChat('Docs', HOME), {
     others: [botChat('Docs', CLOSED).record],
@@ -41,7 +41,7 @@ it("takes a room's question for a bot's closed chat in its Home Chat, not in the
     objective: 'earlier work',
     coordinatorHandle: null,
     coordinatorPaneKey: null,
-    coordinatorOrcaSessionId: CLOSED
+    coordinatorWhaleSessionId: CLOSED
   })
   const delivered = await new RpcDispatcher({ runtime, methods: ORCHESTRATION_METHODS }).dispatch(
     {
@@ -69,13 +69,13 @@ it("takes a room's question for a bot's closed chat in its Home Chat, not in the
   )
   expect(delivered).toMatchObject({ ok: true })
   expect(db.getUnreadMessages(`run:${run.id}`)).toEqual([])
-  expect(db.getUnreadMessages(`orca_session_id:${HOME}`)).toMatchObject([
+  expect(db.getUnreadMessages(`whale_session_id:${HOME}`)).toMatchObject([
     { id: 'msg_bbbbbbbbbbbb' }
   ])
 })
 
 it('does not divert homeOnceClosed mail to Home Chat when the chat record is missing', async () => {
-  const missing = createOrcaSessionId(() => '44444444-4444-4444-8444-444444444444')
+  const missing = createWhaleSessionId(() => '44444444-4444-4444-8444-444444444444')
   const delivered = await new RpcDispatcher({ runtime, methods: ORCHESTRATION_METHODS }).dispatch(
     {
       id: 'from_a_missing',
@@ -101,12 +101,12 @@ it('does not divert homeOnceClosed mail to Home Chat when the chat record is mis
     }
   )
   expect(delivered).toMatchObject({ ok: false })
-  expect(db.getUnreadMessages(`orca_session_id:${HOME}`)).toEqual([])
+  expect(db.getUnreadMessages(`whale_session_id:${HOME}`)).toEqual([])
 })
 
 it('does not divert homeOnceClosed mail to Home Chat when lineage is unverifiable', async () => {
-  const broken = createOrcaSessionId(() => '55555555-5555-4555-8555-555555555555')
-  const missingSuccessor = createOrcaSessionId(() => '66666666-6666-4666-8666-666666666666')
+  const broken = createWhaleSessionId(() => '55555555-5555-4555-8555-555555555555')
+  const missingSuccessor = createWhaleSessionId(() => '66666666-6666-4666-8666-666666666666')
   const brokenChat = botChat('Docs', broken)
   receiveBotHomeMail(runtime, botChat('Docs', HOME), {
     others: [
@@ -148,5 +148,5 @@ it('does not divert homeOnceClosed mail to Home Chat when lineage is unverifiabl
     }
   )
   expect(delivered).toMatchObject({ ok: false })
-  expect(db.getUnreadMessages(`orca_session_id:${HOME}`)).toEqual([])
+  expect(db.getUnreadMessages(`whale_session_id:${HOME}`)).toEqual([])
 })

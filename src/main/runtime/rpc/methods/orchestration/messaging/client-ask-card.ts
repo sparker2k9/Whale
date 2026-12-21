@@ -1,10 +1,10 @@
 // The card a send to an agent on a paired computer leaves in the asking chat: the same bot-request
-// card bot-to-bot requests leave, naming that computer, its outcome read from this Orca's own record.
+// card bot-to-bot requests leave, naming that computer, its outcome read from this Whale's own record.
 import { writeInChat } from '../../../../../bots/bot-chat-status-line'
 import { isBotRequestPurpose } from '../../../../../bots/bot-request-policy'
 import { isBotAnswer } from '../../../../../bots/bot-group-remote-answers'
 import { parseBotAddress } from '../../../../../../shared/bot-roster'
-import { parseOrcaSessionAddress } from '../../../../../../shared/agent-session/identity/orca-session-address'
+import { parseWhaleSessionAddress } from '../../../../../../shared/agent-session/identity/whale-session-address'
 import {
   botRequestCardBody,
   type BotRequestCard,
@@ -27,7 +27,7 @@ export function clientAskCard(args: {
   write: (fields: Pick<BotRequestCard, 'messageId' | 'refusal'>) => void
   refused: (error: unknown) => void
 } {
-  const sessionId = parseOrcaSessionAddress(args.asker)
+  const sessionId = parseWhaleSessionAddress(args.asker)
   const address = parseBotAddress(args.to)
   const bot = address ? clientBotNamed(args.bots ?? [], address) : undefined
   const write = (fields: Pick<BotRequestCard, 'messageId' | 'refusal'>): void => {

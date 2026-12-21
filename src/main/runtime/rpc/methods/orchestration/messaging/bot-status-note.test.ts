@@ -39,8 +39,8 @@ vi.mock('./recipient-routing', async (original) =>
 )
 
 const RANGER = { kind: 'bot', botId: 'ranger', chatId: RANGER_THREAD } as const
-const RANGER_HOME_ADDRESS = `orca_session_id:${RANGER_THREAD}`
-const RANGER_CHAT_ADDRESS = `orca_session_id:${RANGER_CHAT}`
+const RANGER_HOME_ADDRESS = `whale_session_id:${RANGER_THREAD}`
+const RANGER_CHAT_ADDRESS = `whale_session_id:${RANGER_CHAT}`
 const RANGER_THIRD_CHAT = '55555555-5555-4555-8555-555555555555'
 
 describe('a bot status to another bot is recorded on its item, not delivered', () => {
@@ -84,7 +84,7 @@ describe('a bot status to another bot is recorded on its item, not delivered', (
 
   it.each([
     ['another bot', 'bot:Docs'],
-    ["the bot's own other chat", `orca_session_id:${RANGER_CHAT}`]
+    ["the bot's own other chat", `whale_session_id:${RANGER_CHAT}`]
   ])('to %s: no message, no wake, a note on the item, a receipt naming it', async (_, to) => {
     const { uid } = addItem('Fix the install docs')
     const number = items.get(uid)!.number
@@ -101,7 +101,7 @@ describe('a bot status to another bot is recorded on its item, not delivered', (
     await expect(
       mail.send(RANGER_THREAD, { to: 'bot:Docs', type: 'status', body: 'b' })
     ).rejects.toThrow(
-      /No open item.*--type question or --type handoff.*orchestration reply --id <msg>.*--item <n>.*orca bot item comment/
+      /No open item.*--type question or --type handoff.*orchestration reply --id <msg>.*--item <n>.*whale bot item comment/
     )
     const first = items.get(addItem('One').uid)!.number
     const second = items.get(addItem('Two').uid)!.number
@@ -142,7 +142,7 @@ describe('a bot status to another bot is recorded on its item, not delivered', (
 
     await expect(
       mail.send(RANGER_THREAD, {
-        to: `orca_session_id:${RANGER_THREAD}`,
+        to: `whale_session_id:${RANGER_THREAD}`,
         type: 'status',
         body: 'b'
       })
@@ -207,7 +207,7 @@ describe('a bot status to another bot is recorded on its item, not delivered', (
     const { dispatch } = db.createStartingWorkerDispatch({
       taskSpec: 'Check the install docs',
       taskRunId: run.id,
-      creator: { kind: 'session', orcaSessionId: caller(RANGER_THREAD).orcaSessionId },
+      creator: { kind: 'session', whaleSessionId: caller(RANGER_THREAD).whaleSessionId },
       maxDepth: 10,
       startOptions: { agent: 'codex' }
     })
@@ -266,7 +266,7 @@ describe('a bot status to another bot is recorded on its item, not delivered', (
   })
 
   it('only names a question between the two chats involved in the status', async () => {
-    const otherAddress = `orca_session_id:${RANGER_THIRD_CHAT}`
+    const otherAddress = `whale_session_id:${RANGER_THIRD_CHAT}`
     const { uid } = addItem('Fix the install docs')
     const asked = await mail.sent(RANGER_CHAT, {
       to: RANGER_HOME_ADDRESS,
@@ -294,13 +294,13 @@ describe('a bot status to another bot is recorded on its item, not delivered', (
 
   it("does not suggest the new coordinator's question to the chat that handed over its Run", async () => {
     const { uid } = addItem('Fix the install docs')
-    const oldCoordinator = caller(RANGER_THREAD).orcaSessionId
-    const newCoordinator = caller(RANGER_THIRD_CHAT).orcaSessionId
+    const oldCoordinator = caller(RANGER_THREAD).whaleSessionId
+    const newCoordinator = caller(RANGER_THIRD_CHAT).whaleSessionId
     const run = mail.db.createRun({
       objective: 'Review the docs',
       coordinatorHandle: null,
       coordinatorPaneKey: null,
-      coordinatorOrcaSessionId: oldCoordinator
+      coordinatorWhaleSessionId: oldCoordinator
     })
     expect(handOverCoordinatorChatRuns(mail.db, oldCoordinator, newCoordinator)).toBe(true)
     const runAddress = `run:${run.id}`
@@ -350,7 +350,7 @@ describe('a bot status to another bot is recorded on its item, not delivered', (
       coordinatorHandle: 'term_docs',
       coordinatorPaneKey: null
     })
-    mail.db.rememberRunCoordinatorHandle(run.id, `orca_session_id:${DOCS_CHAT}`)
+    mail.db.rememberRunCoordinatorHandle(run.id, `whale_session_id:${DOCS_CHAT}`)
     mail.db.db
       .prepare('UPDATE messages SET to_handle = ?, run_id = ? WHERE id = ?')
       .run(`run:${run.id}`, run.id, asked.message.id)
@@ -435,7 +435,7 @@ describe('a bot status to another bot is recorded on its item, not delivered', (
       runtime: mail.runtime,
       caller: { kind: 'desktop' }
     } as unknown as RpcContext)
-  // The first reply Orca stored to that ask: where it went and which thread it is on.
+  // The first reply Whale stored to that ask: where it went and which thread it is on.
   const replyTo = (askId: string) =>
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: both columns are TEXT.
     mail.db.db

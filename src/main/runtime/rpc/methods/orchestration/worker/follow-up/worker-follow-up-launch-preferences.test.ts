@@ -7,7 +7,7 @@ import { buildAgentStartupPlan } from '../../../../../../../shared/agent-launch/
 import { tokenizeStartupCommand } from '../../../../../../../shared/agent-launch/startup/tui-agent-startup-shell'
 import type { TuiAgent } from '../../../../../../../shared/agent-launch/catalog/tui-agent'
 import { buildSleepingAgentLaunchConfig } from '../../../../../../../shared/agent-session/lifecycle/resume/sleeping-agent-launch-config'
-import { testOrcaSessionId } from '../../../../../../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { testWhaleSessionId } from '../../../../../../../shared/agent-session/identity/whale-session-address-test-fixture'
 import {
   agentSessionLeaseFixture,
   agentSessionRecordFixture
@@ -503,7 +503,7 @@ describe('worker follow-up model and effort inheritance (#63365)', () => {
   it("reports a reopened structured chat's own options rather than the dispatch's recorded pair", async () => {
     const { db, runtime, sendFollowUp } = createFollowUpLaunchFixture()
     activeDb = db
-    const dshSession = testOrcaSessionId('9a41a4a2-2463-41db-a47d-1e63b470c7d1')
+    const dshSession = testWhaleSessionId('9a41a4a2-2463-41db-a47d-1e63b470c7d1')
     const dshHandle = mintStructuredWorkerHandle()
     const visible = new Set<string>()
     const baseRecord = agentSessionRecordFixture(

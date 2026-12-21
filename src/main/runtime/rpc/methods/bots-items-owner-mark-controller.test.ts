@@ -67,8 +67,8 @@ function context(): RpcContext {
 beforeEach(() => {
   // Snoozes read the clock: a fixed one, with timers left real for the stores.
   vi.useFakeTimers({ toFake: ['Date'], now: NOW })
-  testState.dir = mkdtempSync(join(tmpdir(), 'orca-bots-profile-'))
-  osHome.dir = mkdtempSync(join(tmpdir(), 'orca-bots-home-'))
+  testState.dir = mkdtempSync(join(tmpdir(), 'whale-bots-profile-'))
+  osHome.dir = mkdtempSync(join(tmpdir(), 'whale-bots-home-'))
   store = createStore()
   reads = []
   itemWrites = new BotItemWriteRevisions()

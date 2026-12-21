@@ -1,17 +1,17 @@
 import { z } from 'zod'
 import { lazyZodSchema } from '../../../../../shared/schema/lazy-zod-schema'
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../whale-runtime'
 import { projectWorkerListFleet } from './worker/fleet/worker-list-projection'
 import type { OrchestrationDb } from '../../../orchestration/db/orchestration-db'
 import { orchestrationReader } from '../../../orchestration/db/reader-worker/orchestration-reader-client'
 import type { WorkerTerminalListRow } from '../../../orchestration/db/worker-terminal/worker-terminal-list-page-read'
 
 // Only an empty check sees the whole mailbox, so only it says to stop.
-const AWAIT_WAKE = "Orca wakes you when workers report; end your turn when you're done."
+const AWAIT_WAKE = "Whale wakes you when workers report; end your turn when you're done."
 const FINISH_MAILBOX = 'Finish the rest of your mail.'
 const MORE_MAIL = 'More mail is waiting: run check again.'
 const AWAIT_WORKER_REPORTS =
-  'Orca wakes you when a worker reports. Once every worker you need is started, end your turn. Do not poll.'
+  'Whale wakes you when a worker reports. Once every worker you need is started, end your turn. Do not poll.'
 export const WORKER_DONE_RECORDED_NEXT = 'Recorded. End your turn.'
 // From the request, queue time included; the reader's own timeout starts only once a read runs.
 const WORKER_REPORT_WAIT_READ_DEADLINE_MS = 3_000
@@ -85,7 +85,7 @@ export function withWorkerStartNext(
 }
 
 export async function withRunCheckNext(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   result: unknown
 ): Promise<unknown> {
   // A batch is capped, so a take that leaves unread mail behind is the one case that needs another check.
@@ -115,7 +115,7 @@ export function withAnswerNext<T extends object>(receipt: T): T & { next: string
 }
 
 /** A worker still runs and worker-list owes no action: each running worker's stop or exit sends mail. */
-async function awaitsWorkerReports(runtime: OrcaRuntimeService, runId: string): Promise<boolean> {
+async function awaitsWorkerReports(runtime: WhaleRuntimeService, runId: string): Promise<boolean> {
   const db = runtime.getOrchestrationDb()
   const workers: Awaited<ReturnType<typeof projectWorkerListFleet>>['workers'] = []
   // Settled history projects to no action, so a long Run's past workers are never projected here.

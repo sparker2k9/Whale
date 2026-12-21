@@ -1,6 +1,6 @@
 import { defineMethod } from '../../core'
 import { MOBILE_PROJECT_SECTIONS_METHOD } from '../../../../../shared/sidebar-list/catalog/mobile-project-sections-contract'
-import { ORCA_SIDEBAR_INPUTS_IS_MAIN } from '../../../../../shared/sidebar-list/feed/sidebar-inputs-switch'
+import { WHALE_SIDEBAR_INPUTS_IS_MAIN } from '../../../../../shared/sidebar-list/feed/sidebar-inputs-switch'
 import { readMobileProjectSectionsWithWindow } from '../../../sidebar-inputs/catalog/mobile-project-sections-snapshot'
 import { requireSwitchedOn } from '../../../construction/require-sidebar-inputs-enabled'
 import {
@@ -16,7 +16,7 @@ export const MOBILE_PROJECT_SECTIONS_METHODS = [
     params: null,
     // Switch point: for a page that predates the feed's projectCatalog domain, main's own catalog.
     handler: async (_params, { runtime, mobileRelayHosts }) => {
-      if (ORCA_SIDEBAR_INPUTS_IS_MAIN) {
+      if (WHALE_SIDEBAR_INPUTS_IS_MAIN) {
         return {
           catalog: readSidebarProjectCatalog(
             runtime.requireStore(),
@@ -33,7 +33,7 @@ export const MOBILE_PROJECT_SECTIONS_METHODS = [
         mobileRelayHosts?.pauseProjectCatalogs?.()
         return { catalog: snapshot.catalog }
       }
-      // Without a live renderer snapshot (startup, closed windows, or headless orca serve), read own store + paired servers.
+      // Without a live renderer snapshot (startup, closed windows, or headless whale serve), read own store + paired servers.
       const store = runtime.peekStore()
       if (!store) {
         return { catalog: snapshot.catalog }

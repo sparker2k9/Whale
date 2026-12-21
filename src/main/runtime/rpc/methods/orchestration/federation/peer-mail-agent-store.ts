@@ -1,5 +1,5 @@
 import type { z } from 'zod'
-import type { OrcaRuntimeService } from '../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../whale-runtime'
 import type { PeerMailDeliverParams } from '../../../../../../shared/rpc-contract/orchestration/orchestration-peer-mail-params'
 import { OrchestrationError } from '../../../../orchestration/orchestration-error'
 import { resolveBareOrchestrationRecipient } from '../messaging/recipient-routing'
@@ -9,11 +9,11 @@ import { admitQueuedTerminalDelivery } from '../messaging/send-delivery-admissio
 
 const NOTHING_DELIVERED = { effectsApplied: false } as const
 
-/** Stores peer mail for an agent that is no bot (or a reply to one) as this Orca's own mail, once.
+/** Stores peer mail for an agent that is no bot (or a reply to one) as this Whale's own mail, once.
  *  `landedAgain` reads whether a copy landed while the recipient was being prepared; `received`
  *  makes the answer for a stored copy from its mailbox and whether a waiter takes it. */
 export async function storePeerMailForAgent<R>(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   params: Pick<
     z.infer<typeof PeerMailDeliverParams>,
     | 'conversationId'
@@ -28,12 +28,12 @@ export async function storePeerMailForAgent<R>(
     to: string
     body: string | undefined
     peerFingerprint: string
-    /** The server this Orca dials that opened the conversation, for mail it pulled. */
+    /** The server this Whale dials that opened the conversation, for mail it pulled. */
     environmentId?: string
     senderSnapshot: string | undefined
     /** Whether the resolved recipient may take it; otherwise it is dropped with a warning. */
     admits?: (to: string) => boolean
-    /** A reply coming home to this Orca's own asker keeps its routing. */
+    /** A reply coming home to this Whale's own asker keeps its routing. */
     keepLegacyAttachedRouting?: true
   },
   landedAgain: () => R | null | Promise<R | null>,

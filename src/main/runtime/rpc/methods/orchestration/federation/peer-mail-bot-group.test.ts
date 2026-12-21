@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { testOrcaSessionId } from '../../../../../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { testWhaleSessionId } from '../../../../../../shared/agent-session/identity/whale-session-address-test-fixture'
 import { ORCHESTRATION_CONTRACT_VERSION } from '../../../../../../shared/orchestration/orchestration-runtime-capabilities'
 import type { RuntimeRpcResponse } from '../../../../../../shared/remote-runtime/rpc/runtime-rpc-envelope'
 import { mailRoot } from '../../../../../bots/bot-group-mail-root'
@@ -12,7 +12,7 @@ import {
 } from '../../../../../bots/bot-group-peer-requests'
 import { runtimeBotGroups } from '../../../../../bots/bot-group-runtime'
 import { setStructuredAgentSessionHost } from '../../../../../native-chat/agent-session-wire/host/structured-agent-session-registry'
-import { OrcaRuntimeService } from '../../../../orca-runtime'
+import { WhaleRuntimeService } from '../../../../whale-runtime'
 import type { OrchestrationSessionCaller } from '../../../../orchestration/addressing/orchestration-caller-identity'
 import { OrchestrationDb } from '../../../../orchestration/db/orchestration-db'
 import type { OrchestrationEnvironmentTransport } from '../../../../orchestration/federation/environment-transport'
@@ -22,9 +22,9 @@ import { ORCHESTRATION_REPLY_METHOD } from '../messaging/reply-method'
 import { ORCHESTRATION_METHODS } from '../orchestration'
 import { botChat, receiveBotHomeMail } from './sending-bot-turn.test-fixture'
 
-const CHAT_ON_B = 'orca_session_id:22222222-2222-4222-8222-222222222222'
+const CHAT_ON_B = 'whale_session_id:22222222-2222-4222-8222-222222222222'
 
-type Side = { db: OrchestrationDb; runtime: OrcaRuntimeService; dispatcher: RpcDispatcher }
+type Side = { db: OrchestrationDb; runtime: WhaleRuntimeService; dispatcher: RpcDispatcher }
 
 describe('cross-machine peer replies for bot group members', () => {
   let dir: string
@@ -33,7 +33,7 @@ describe('cross-machine peer replies for bot group members', () => {
 
   function openSide(name: string, machine: string, transport?: OrchestrationEnvironmentTransport) {
     const db = new OrchestrationDb(join(dir, `${name}.db`))
-    const runtime = new OrcaRuntimeService(null, undefined, {
+    const runtime = new WhaleRuntimeService(null, undefined, {
       orchestrationEnvironmentTransport: transport
     })
     vi.spyOn(runtime, 'readMachineName').mockReturnValue(machine)
@@ -85,7 +85,7 @@ describe('cross-machine peer replies for bot group members', () => {
   }
 
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), 'orca-peer-mail-group-'))
+    dir = mkdtempSync(join(tmpdir(), 'whale-peer-mail-group-'))
     b = openSide('b', 'Build Box')
     a = openSide('a', "Jinwoo's Mac", transport)
   })
@@ -100,12 +100,12 @@ describe('cross-machine peer replies for bot group members', () => {
   })
 
   it('binds a group member cross-machine ask to its room turn so the pulled reply passes group narrowing', async () => {
-    const groupSessionId = testOrcaSessionId(
+    const groupSessionId = testWhaleSessionId(
       'bot-group-member-f76d45a0-bb2f-49e8-a2b1-6614ea1ae48c'
     )
-    const groupAddress = `orca_session_id:${groupSessionId}`
+    const groupAddress = `whale_session_id:${groupSessionId}`
     const sender = botChat('Scout', groupSessionId)
-    receiveBotHomeMail(b.runtime, botChat('Docs', CHAT_ON_B.slice('orca_session_id:'.length)), {
+    receiveBotHomeMail(b.runtime, botChat('Docs', CHAT_ON_B.slice('whale_session_id:'.length)), {
       others: [sender.record]
     })
     vi.spyOn(a.runtime.bots, 'list').mockReturnValue([sender.bot])
@@ -145,7 +145,7 @@ describe('cross-machine peer replies for bot group members', () => {
       objective: 'Older run',
       coordinatorHandle: null,
       coordinatorPaneKey: null,
-      coordinatorOrcaSessionId: groupSessionId
+      coordinatorWhaleSessionId: groupSessionId
     })
     const send = ORCHESTRATION_METHODS.find((method) => method.name === 'orchestration.send')!
     const sendContext = {
@@ -153,7 +153,7 @@ describe('cross-machine peer replies for bot group members', () => {
       orchestrationCaller: {
         address: groupAddress,
         terminalHandle: null,
-        orcaSessionId: groupSessionId,
+        whaleSessionId: groupSessionId,
         sessionId: groupSessionId,
         paneKey: null
       }
@@ -171,7 +171,7 @@ describe('cross-machine peer replies for bot group members', () => {
     const replyCaller = {
       address: CHAT_ON_B,
       terminalHandle: null,
-      orcaSessionId: CHAT_ON_B.slice('orca_session_id:'.length),
+      whaleSessionId: CHAT_ON_B.slice('whale_session_id:'.length),
       paneKey: null
     } as unknown as OrchestrationSessionCaller
     await ORCHESTRATION_REPLY_METHOD.handler(

@@ -17,7 +17,7 @@ import {
   savedChatPermissionMode
 } from '../../../../../../../../shared/agent-launch/permissions/agent-chat-permission-support'
 import { supportedStructuredSeedOptions } from '../../../../../../agent-session/installation/structured-agent-runtime-metadata'
-import type { OrcaRuntimeService } from '../../../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../../../whale-runtime'
 import type { OrchestrationDb } from '../../../../../../orchestration/db/orchestration-db'
 import { createStructuredWorkerSession } from '../../../structured-workers/orchestration-structured-worker-session'
 import { dispatchReportMailbox } from '../../../../../../orchestration/workers/reports/dispatch-report-mailbox'
@@ -64,7 +64,7 @@ export type WorkerSetupReceipt = {
     | 'not_applicable'
 }
 
-export function requireWorkerAuthority(runtime: OrcaRuntimeService, terminalHandle: string) {
+export function requireWorkerAuthority(runtime: WhaleRuntimeService, terminalHandle: string) {
   const authority = runtime.getOrchestrationDispatchAuthority(terminalHandle)
   const paneKey = authority?.paneKey ?? runtime.getTerminalPaneKey(terminalHandle)
   const processIncarnation =
@@ -81,7 +81,7 @@ export function requireWorkerAuthority(runtime: OrcaRuntimeService, terminalHand
 }
 
 export async function createExistingWorktreeWorkerTerminal(args: {
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
   worktreeId: string
   agent: TuiAgent
   launchPreferences?: AgentLaunchPreferences
@@ -97,7 +97,7 @@ export async function createExistingWorktreeWorkerTerminal(args: {
   if (args.person === 'no-one') {
     throw new OrchestrationError(
       'worker_starter_unknown',
-      "This worker's starter doesn't share this agent, so Orca can't open its terminal in the agent's Home. Start it from a chat or terminal of someone the agent is shared with."
+      "This worker's starter doesn't share this agent, so Whale can't open its terminal in the agent's Home. Start it from a chat or terminal of someone the agent is shared with."
     )
   }
   const list = homeTabListOf(args.person, args.worktreeId, args.runtime.bots.list())
@@ -127,7 +127,7 @@ export async function createExistingWorktreeWorkerTerminal(args: {
 
 /** Return structured workers in the terminal authority shape; registry-backed pane/incarnation getters keep requireWorkerAuthority mode-independent. */
 export async function createStructuredWorkerSessionForWorktree(args: {
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
   worktreeId: string
   agent: TuiAgent
   dispatchId: string
@@ -199,7 +199,7 @@ export function applyWaitForSetupOutcome(
 }
 
 export function monitorWorkerSetup(args: {
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
   db: OrchestrationDb
   runId: string
   dispatchId: string
@@ -252,7 +252,7 @@ export function monitorWorkerSetup(args: {
 }
 
 export function createWorkerTerminalBinder(args: {
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
   setupStage: {
     db: OrchestrationDb
     dispatchId: string

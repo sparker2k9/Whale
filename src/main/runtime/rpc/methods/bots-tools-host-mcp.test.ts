@@ -5,7 +5,7 @@ import type { Bot } from '../../../../shared/bot-types'
 import { cliWithLaunchTools } from '../../../bots/bot-launch-tools'
 import type { BotToolsCli } from '../../../bots/bot-tools-host'
 import { botToolRelay } from '../../../bots/tool-relay/bot-tool-relay'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 import type { RpcContext } from '../core'
 import { botToolsHome } from './bots-tools'
 import { BOT_TOOLS_HOST_MCP_METHODS } from './bots-tools-host-mcp'
@@ -39,7 +39,7 @@ describe('bots.tools.setHostMcpServers', () => {
       const { context, update } = contextFor(caller)
       await expect(
         setHostMcpServers!.handler({ botId: BOT.id, enabled: true }, context)
-      ).rejects.toThrow('Change which servers a bot gets in Orca.')
+      ).rejects.toThrow('Change which servers a bot gets in Whale.')
       expect(update).not.toHaveBeenCalled()
     }
     const { context, update } = contextFor({ kind: 'desktop' })
@@ -62,8 +62,8 @@ describe('bots.tools.setHostMcpServers', () => {
   })
 
   it('never restores a revoked host MCP relay grant from a stale bot snapshot or pre-revocation home', async () => {
-    const botFolder = join(tmpdir(), 'orca-test-bot-scout')
-    const hostFolder = join(tmpdir(), 'orca-test-host-mcp')
+    const botFolder = join(tmpdir(), 'whale-test-bot-scout')
+    const hostFolder = join(tmpdir(), 'whale-test-host-mcp')
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: botToolsHome reads only id, agent, folder and hostMcpServers.
     let liveBot = {
       id: 'scout',
@@ -82,7 +82,7 @@ describe('bots.tools.setHostMcpServers', () => {
           return liveBot
         })
       }
-    } as unknown as OrcaRuntimeService
+    } as unknown as WhaleRuntimeService
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the method reads only runtime.bots and caller.
     const context = { runtime, caller: { kind: 'desktop' } } as unknown as RpcContext
 

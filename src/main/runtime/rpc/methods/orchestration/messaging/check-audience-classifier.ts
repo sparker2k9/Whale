@@ -1,4 +1,4 @@
-import type { OrcaRuntimeService } from '../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../whale-runtime'
 import type { OrchestrationDb } from '../../../../orchestration/db/orchestration-db'
 import {
   structuredMailBatchSource,
@@ -9,7 +9,7 @@ import { runtimeChatHost } from '../../../../../external-conversations/external-
 import { isConversationReport } from '../../../../../external-conversations/external-conversation-turn-opener'
 import { conversationMailReadAudience } from '../../../../../external-conversations/external-conversation-turn-state'
 
-export type CheckMailAudience = 'conversation' | 'orca'
+export type CheckMailAudience = 'conversation' | 'whale'
 
 export type AudienceMetaRow = MailSourceMessage & { sequence: number }
 
@@ -18,9 +18,9 @@ export const AUDIENCE_META_COLUMNS =
   'id, sequence, from_handle, run_id, type, payload, answer_sender_snapshot, created_at, thread_id'
 
 /** Audience scope for unread mail checks from a chat bound to an external conversation; null when
- *  no audience split applies (unbound chats, terminal agents, or a bot's shared Chat in an Orca turn). */
+ *  no audience split applies (unbound chats, terminal agents, or a bot's shared Chat in an Whale turn). */
 export function resolveCheckMailAudience(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   sessionId: string | undefined
 ): CheckMailAudience | null {
   if (!sessionId) {
@@ -42,7 +42,7 @@ export function classifyAudienceBatch(args: {
   db: OrchestrationDb
   mailboxHandle: string
   sessionId: string
-  senderSnapshot: ReturnType<OrcaRuntimeService['orchestrationSenderNames']['snapshotReader']>
+  senderSnapshot: ReturnType<WhaleRuntimeService['orchestrationSenderNames']['snapshotReader']>
   provenanceCache: StructuredMailProvenanceCache
   messages: readonly MailSourceMessage[]
 }): Map<string, boolean> {

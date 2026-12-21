@@ -1,5 +1,5 @@
 import type { z } from 'zod'
-import type { OrcaRuntimeService } from '../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../whale-runtime'
 import { handBackReplayTargets } from '../../../../orchestration/db/messages/helper-mailbox-hand-back'
 import {
   readMutationReplayNudge,
@@ -15,7 +15,7 @@ import type { SentSessionRequestReceiptKey } from '../../../../orchestration/db/
 
 /** An accepted send's replay redelivers its nudge and follow-through; undefined when it carries none. */
 export function replayAcceptedSend(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   params: z.infer<typeof SendParams>,
   replayedMutationReceipt: unknown,
   mutationReceiptKey?: SentSessionRequestReceiptKey

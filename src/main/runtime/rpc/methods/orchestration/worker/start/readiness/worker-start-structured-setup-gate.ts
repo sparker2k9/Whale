@@ -1,12 +1,12 @@
 /** Structured chats have no startup command to sequence after setup, so the start waits on Setup explicitly.
  * No applicable wait needs no receipt; a wait that loses sight of Setup records wait_unevaluated and fails the start. */
 
-import type { OrcaRuntimeService } from '../../../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../../../whale-runtime'
 import type { WorkerEffect, WorkerSetupReceipt } from '../placement/worker-placement-topology'
 
 export type StructuredWorkerSetupGate = {
   satisfied: boolean
-  /** `exited`, `timeout`, or `unobserved` when Orca lost sight of Setup (see `reason`). */
+  /** `exited`, `timeout`, or `unobserved` when Whale lost sight of Setup (see `reason`). */
   status: string
   reason?: string
   /** A setup gate has no agent prompt to block on; declared so the wait union stays property-typed. */
@@ -24,7 +24,7 @@ export type StructuredWorkerSetupWatch = {
 
 /** Null when no wait applies: no wait-for-setup policy, Setup not running, or no setup terminal. */
 export function watchStructuredWorkerSetup(args: {
-  runtime: Pick<OrcaRuntimeService, 'waitForSetupTerminalCompletion'>
+  runtime: Pick<WhaleRuntimeService, 'waitForSetupTerminalCompletion'>
   setup: WorkerSetupReceipt
   effects: WorkerEffect[]
 }): StructuredWorkerSetupWatch | null {

@@ -1,11 +1,11 @@
 import { describe, expect, it, vi } from 'vitest'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../shared/execution-host/execution-host'
 import { folderWorkspaceKey } from '../../../../shared/workspace/identity/workspace-scope'
-import { parseOrcaSessionAddress } from '../../../../shared/agent-session/identity/orca-session-address'
+import { parseWhaleSessionAddress } from '../../../../shared/agent-session/identity/whale-session-address'
 import { makeTestBot } from '../../../bots/bot.test-fixture'
 import { setStructuredAgentSessionHost } from '../../../native-chat/agent-session-wire/host/structured-agent-session-registry'
 import type { StructuredAgentSessionHost } from '../../../native-chat/agent-session-wire/host/structured-agent-session-host'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 import { OrchestrationDb } from '../../orchestration/db/orchestration-db'
 import {
   clientAskPullStarted,
@@ -22,8 +22,8 @@ import { RpcDispatcher } from '../dispatcher'
 import { BOT_METHODS } from './bots'
 
 describe("bots.roster's paired computers", () => {
-  it("gives them to this Orca's own callers and never to a paired caller", async () => {
-    const runtime = new OrcaRuntimeService(null)
+  it("gives them to this Whale's own callers and never to a paired caller", async () => {
+    const runtime = new WhaleRuntimeService(null)
     vi.spyOn(runtime.bots, 'roster').mockResolvedValue([])
     vi.spyOn(runtime, 'listOrchestrationWorkerServers').mockResolvedValue([])
     clientAskPullStarted(
@@ -64,7 +64,7 @@ describe("bots.roster's paired computers", () => {
   })
 
   it("scopes paired computers to the caller's root agent for chats, minted-handle workers, and terminal agents", async () => {
-    const runtime = new OrcaRuntimeService(null)
+    const runtime = new WhaleRuntimeService(null)
     const db = new OrchestrationDb(':memory:')
     runtime.setOrchestrationDb(db)
     const sharedAgent = makeTestBot({
@@ -115,7 +115,7 @@ describe("bots.roster's paired computers", () => {
       pull('dev_share', 'install_both', 'Cedar', [{ id: 'share-a', name: 'Share' }], 'shared-agent')
       pull('dev_only', 'install_only', 'Maple', [{ id: 'maple-a', name: 'Maple' }], 'shared-agent')
 
-      const coordinator = `orca_session_id:${sharedAgent.chatSessionId}`
+      const coordinator = `whale_session_id:${sharedAgent.chatSessionId}`
       const run = db.createRun({
         objective: 'Shared work',
         coordinatorHandle: coordinator,
@@ -131,8 +131,8 @@ describe("bots.roster's paired computers", () => {
         })
       }
       // 1. Structured worker with a minted handle (session id resolves to mintedHandle via host party).
-      const workerSession = parseOrcaSessionAddress(
-        'orca_session_id:33333333-3333-4333-8333-333333333333'
+      const workerSession = parseWhaleSessionAddress(
+        'whale_session_id:33333333-3333-4333-8333-333333333333'
       )!
       structuredWorkerIdentities.register({
         handle: mintedHandle,

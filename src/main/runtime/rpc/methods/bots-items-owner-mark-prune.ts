@@ -6,7 +6,7 @@ import {
   type BotItemActivityMark
 } from '../../../../shared/bots/bot-item-activity-marks'
 import type { BotItemsRemote } from '../../../bots/bot-items-ops'
-import { getProfileUserDataPath } from '../../../orca-profiles/profile-storage-paths'
+import { getProfileUserDataPath } from '../../../whale-profiles/profile-storage-paths'
 import type {
   BotItemsRevision,
   BotItemWriteRevisions

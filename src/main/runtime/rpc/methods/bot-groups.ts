@@ -12,10 +12,10 @@ import {
 } from '../../../../shared/bots/bot-group'
 import { discoverStoredBotGroups } from '../../../bots/bot-group-runtime-registry'
 import { loadBotSubsystems } from '../../construction/bot-subsystems-slot'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 import { defineMethod, type RpcContext } from '../core'
 
-async function botGroups(runtime: OrcaRuntimeService) {
+async function botGroups(runtime: WhaleRuntimeService) {
   return (await loadBotSubsystems()).runtimeBotGroups(runtime)
 }
 

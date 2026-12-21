@@ -36,7 +36,7 @@ const BOT = {
 
 vi.mock('../../../bots/bot-session-tabs', () => ({ botOfSession: () => BOT }))
 vi.mock('../../../bots/bot-group-session-access', () => ({ refuseBotGroupRoomCard: () => {} }))
-vi.mock('../../../bots/orca-sign-in-server', () => ({ orcaSignInServer: () => undefined }))
+vi.mock('../../../bots/whale-sign-in-server', () => ({ whaleSignInServer: () => undefined }))
 vi.mock('../../../bots/bot-google-access', () => ({
   hostGoogleBotState: async () => ({ allowed: true, host: 'connected' })
 }))
@@ -85,7 +85,7 @@ const SLACK_LINK = {
   externalId: 'T1:C1:1700000000.000100',
   sessionId: 'chat-1',
   bot: { kind: 'bot', botId: 'bot-1' },
-  place: '#orca'
+  place: '#whale'
 }
 
 async function offer(
@@ -106,44 +106,44 @@ describe('bots.connector.offer', () => {
     state.github = null
   })
 
-  it('tells a bot answering a Slack thread that the card is only in Orca, and what to write there', async () => {
+  it('tells a bot answering a Slack thread that the card is only in Whale, and what to write there', async () => {
     const result = await offer()
     expect(result.offered).toBe(true)
     expect(state.appended).toBe(1)
     expect(result.message).toContain('Your owner now sees a Connect card for GitHub')
-    expect(result.message).toContain('not in the Slack thread in #orca')
-    expect(result.message).toContain('"Open Orca to connect GitHub."')
+    expect(result.message).toContain('not in the Slack thread in #whale')
+    expect(result.message).toContain('"Open Whale to connect GitHub."')
     expect(result.message).not.toContain("Don't tell them where to click")
   })
 
   it('gives the add-access line when the source is already connected', async () => {
     state.github = { installationId: 'i-1' }
     const { message } = await offer()
-    expect(message).toContain('"Open Orca to add more GitHub repositories or organizations."')
+    expect(message).toContain('"Open Whale to add more GitHub repositories or organizations."')
   })
 
   it('gives the sign-in line for a Sign in card', async () => {
     state.cloud = 'signed-out'
     const result = await offer('webhook')
     expect(result.offered).toBe(true)
-    expect(result.message).toContain('"Open Orca to sign in to Orca Cloud."')
+    expect(result.message).toContain('"Open Whale to sign in to Whale Cloud."')
     expect(result.message).not.toContain("Don't tell them where to click")
   })
 
   it('asks for another Google account when Google is already on', async () => {
     const result = await offer('google')
     expect(result.offered).toBe(true)
-    expect(result.message).toContain('"Open Orca to add another Google account."')
+    expect(result.message).toContain('"Open Whale to add another Google account."')
   })
 
-  it('keeps the answer for Orca when the turn does not answer its thread', async () => {
+  it('keeps the answer for Whale when the turn does not answer its thread', async () => {
     state.conversationTurn = false
     const { message } = await offer()
     expect(message).toContain("Don't tell them where to click")
-    expect(message).not.toContain('only in Orca')
+    expect(message).not.toContain('only in Whale')
   })
 
-  it('keeps the answer for Orca when connectors are off on this host', async () => {
+  it('keeps the answer for Whale when connectors are off on this host', async () => {
     state.seam = false
     const result = await offer()
     expect(result.offered).toBe(true)
@@ -159,9 +159,9 @@ describe('bots.connector.offer', () => {
 
   it('adds nothing for a chat no thread links, or one another bot answers', async () => {
     state.links = []
-    expect((await offer()).message).not.toContain('only in Orca')
+    expect((await offer()).message).not.toContain('only in Whale')
     state.links = [{ link: { ...SLACK_LINK, bot: { kind: 'bot', botId: 'bot-2' } } }]
-    expect((await offer()).message).not.toContain('only in Orca')
+    expect((await offer()).message).not.toContain('only in Whale')
   })
 
   it("doesn't say a card is shown when the chat changed before it was written", async () => {

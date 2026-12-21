@@ -1,6 +1,6 @@
 import type { TuiAgent } from '../../../../../../../../shared/agent-launch/catalog/tui-agent'
 import type { RuntimeTerminalPromptDelivery } from '../../../../../../../../shared/terminal/runtime/runtime-terminal-send-contract'
-import type { OrcaRuntimeService } from '../../../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../../../whale-runtime'
 import type { OrchestrationDb } from '../../../../../../orchestration/db/orchestration-db'
 import type { CarriedWorkerPromptReadiness } from '../../../../../../terminal/wait/carried-worker-prompt-readiness'
 import type { TerminalReadinessCreation } from '../../../../../../terminal/wait/launched-agent-composer-readiness'
@@ -9,7 +9,7 @@ import type { WorkerReadinessWaitArgs } from './worker-start-background-readines
 /** Wire a carried launch's registered spawn baseline and brief-fetch watch into worker readiness. */
 export function createCarriedWorkerReadiness(args: {
   runtime: Pick<
-    OrcaRuntimeService,
+    WhaleRuntimeService,
     | 'registerCarriedLaunchPromptDelivery'
     | 'forgetTerminalAgentPromptRequest'
     | 'observeTerminalAgentPrompt'
@@ -52,7 +52,7 @@ export function createCarriedWorkerReadiness(args: {
 
 export function buildWorkerReadinessState(args: {
   runtime: Pick<
-    OrcaRuntimeService,
+    WhaleRuntimeService,
     | 'registerCarriedLaunchPromptDelivery'
     | 'forgetTerminalAgentPromptRequest'
     | 'observeTerminalAgentPrompt'

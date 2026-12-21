@@ -1,5 +1,5 @@
 import type { OrchestrationDb } from '../../../../orchestration/db/orchestration-db'
-import type { OrcaRuntimeService } from '../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../whale-runtime'
 import { OrchestrationError } from '../../../../orchestration/orchestration-error'
 import { isPotentiallyLiveRemoteAttachment } from '../../../../orchestration/db/federation/remote-attachment-liveness'
 import type { BareRecipientResolution } from './recipient-routing'
@@ -16,7 +16,7 @@ const LEGACY_ATTACHMENT_REFUSAL_CODES: readonly string[] = [
   'dispatch_inactive'
 ] satisfies LegacyAttachmentRefusal['code'][]
 
-/** A terminal working another Orca's Task reads only that Task's mail, which only its home writes. */
+/** A terminal working another Whale's Task reads only that Task's mail, which only its home writes. */
 export function legacyAttachmentRefusal(
   db: OrchestrationDb,
   terminalHandle: string,
@@ -32,11 +32,11 @@ export function legacyAttachmentRefusal(
   return attachment.state === 'ready'
     ? {
         code: 'capability_unsupported',
-        message: `${terminalHandle} is working a Task for another Orca; mail can't reach it there. Message that Task's coordinator.`
+        message: `${terminalHandle} is working a Task for another Whale; mail can't reach it there. Message that Task's coordinator.`
       }
     : {
         code: 'dispatch_inactive',
-        message: `${terminalHandle} is starting or finishing a Task for another Orca; mail can't reach it there. Message that Task's coordinator.`
+        message: `${terminalHandle} is starting or finishing a Task for another Whale; mail can't reach it there. Message that Task's coordinator.`
       }
 }
 
@@ -46,7 +46,7 @@ function retainedLiveAttachment(db: OrchestrationDb, terminalHandle: string) {
   return isPotentiallyLiveRemoteAttachment(retained) ? retained : undefined
 }
 
-/** The resolver step: a bare terminal another Orca's Task holds, by live pane or recorded handle. */
+/** The resolver step: a bare terminal another Whale's Task holds, by live pane or recorded handle. */
 export function legacyAttachedRecipient(
   db: OrchestrationDb,
   recipient: { handle: string; keepLegacyAttachedRouting?: true },
@@ -98,7 +98,7 @@ export function legacyAttachmentError(
 
 /** Store-time recheck for a bare terminal recipient resolved before an await. */
 export function refuseLegacyAttachedRecipient(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   db: OrchestrationDb,
   to: string,
   nothingDone: string,

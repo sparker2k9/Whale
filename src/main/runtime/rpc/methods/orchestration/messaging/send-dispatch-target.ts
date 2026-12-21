@@ -1,5 +1,5 @@
 import type { OrchestrationDb } from '../../../../orchestration/db/orchestration-db'
-import type { OrcaRuntimeService } from '../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../whale-runtime'
 import {
   assertDispatchMailboxDeliverable,
   resolveRunBoundDispatchRecipient,
@@ -22,7 +22,7 @@ export type ResolvedDispatchSendTarget =
  *  active Dispatch synchronously so the caller checks deliverability and inserts without awaiting. */
 export function resolveLocalDispatchSendTarget(args: {
   ctx: FollowUpContext
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
   db: OrchestrationDb
   addressedDispatchId: string
   from: string
@@ -55,7 +55,7 @@ export function resolveLocalDispatchSendTarget(args: {
 
 /** Validates an active local Dispatch mailbox and resolves any nested-coordinator Run redirect. */
 export function resolveDeliverableLocalDispatch(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   db: OrchestrationDb,
   dispatchId: string,
   explicitRunId?: string
@@ -68,7 +68,7 @@ export function resolveDeliverableLocalDispatch(
 }
 
 async function finishStartedFollowUp(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   db: OrchestrationDb,
   forItem: string | undefined,
   pending: Promise<WorkerFollowUpOutcome>

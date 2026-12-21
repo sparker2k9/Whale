@@ -94,7 +94,7 @@ describe("a group member's request names a chat", () => {
   it.each([
     ['--chat: its own chat in another room', { to: 'bot:Ranger', chat: RANGER_A2 }],
     ["--chat: a room-mate's Home Chat", { to: 'bot:Docs', chat: DOCS_CHAT }],
-    ["an address: a room-mate's Home Chat", { to: `orca_session_id:${DOCS_CHAT}` }]
+    ["an address: a room-mate's Home Chat", { to: `whale_session_id:${DOCS_CHAT}` }]
   ])('refuses %s instead of mailing the room member', async (_, params) => {
     await expect(handoff(params)).rejects.toThrow(
       /That chat is (Ranger|Docs)'s outside this room, and from here only \1's chat in this room can be reached\. Nothing was sent/
@@ -113,7 +113,7 @@ describe("a group member's request names a chat", () => {
 
   it("still delivers when --chat names the room-mate's chat in this room", async () => {
     await handoff({ to: 'bot:Docs', chat: DOCS_A1 })
-    expect(messages()).toEqual([{ to_handle: `orca_session_id:${DOCS_A1}` }])
+    expect(messages()).toEqual([{ to_handle: `whale_session_id:${DOCS_A1}` }])
   })
 
   it('sends one message for the same handoff by name and then by --chat its room chat', async () => {
@@ -121,7 +121,7 @@ describe("a group member's request names a chat", () => {
     journals[RANGER_A1] = runningTurnItems(opener)
     await handoff({ to: 'bot:Docs' })
     await handoff({ to: 'bot:Docs', chat: DOCS_A1 })
-    expect(messages()).toEqual([{ to_handle: `orca_session_id:${DOCS_A1}` }])
+    expect(messages()).toEqual([{ to_handle: `whale_session_id:${DOCS_A1}` }])
   })
 
   const docsHomeItem = (madeBy?: { botId: string; chatId: string }) =>
@@ -141,7 +141,7 @@ describe("a group member's request names a chat", () => {
   it("delivers --item to the room-mate in this room, the item's chat elsewhere", async () => {
     const { uid } = docsHomeItem()
     await handoff({ to: 'bot:Docs', item: String(items.get(uid)!.number) })
-    expect(messages()).toEqual([{ to_handle: `orca_session_id:${DOCS_A1}` }])
+    expect(messages()).toEqual([{ to_handle: `whale_session_id:${DOCS_A1}` }])
     expect(mail.db.db.prepare('SELECT record FROM bot_requests').get()).toEqual({
       record: expect.stringContaining(`"item":"${uid}"`)
     })
@@ -167,6 +167,6 @@ describe("a group member's request names a chat", () => {
     )
     expect(comment).toHaveBeenCalledWith(uid, 'Use the new install path.', writer.actor, [])
     expect(comment.mock.results[0]).toMatchObject({ type: 'return' })
-    expect(messages()).toEqual([{ to_handle: `orca_session_id:${DOCS_A1}` }])
+    expect(messages()).toEqual([{ to_handle: `whale_session_id:${DOCS_A1}` }])
   })
 })

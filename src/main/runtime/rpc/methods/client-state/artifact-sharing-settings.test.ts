@@ -7,8 +7,8 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { ORCHESTRATION_PERSON_APPROVALS_CLIENT_CAPABILITY } from '../../../../../shared/orchestration/orchestration-runtime-capabilities'
 import { CLI_AGENT_CALLER_CLIENT_CAPABILITY } from '../../../../../shared/remote-runtime/cli-agent-caller-capability'
 import { ELECTRON_REMOTE_RUNTIME_CLIENT_CAPABILITIES } from '../../../../../shared/remote-runtime/protocol/electron-remote-runtime-client-capabilities'
-import { createDefaultLocalOrcaProfile } from '../../../../../shared/orca-profiles/orca-profiles'
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../shared/orca-profiles/orca-cloud-team-policy'
+import { createDefaultLocalWhaleProfile } from '../../../../../shared/whale-profiles/whale-profiles'
+import { WHALE_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../shared/whale-profiles/whale-cloud-team-policy'
 import { NODE_PAIRED_E2EE_PRIMITIVES } from '../../../../../shared/remote-runtime/e2ee/node/paired-e2ee-node-primitives'
 import { createPairedE2EEClientHandshake } from '../../../../../shared/remote-runtime/e2ee/paired-e2ee-client-handshake'
 import { pairedRuntimeConnectionFromOffer } from '../../../../../shared/remote-runtime/pairing/paired-runtime-connection'
@@ -16,17 +16,17 @@ import { parsePairingCode } from '../../../../../shared/remote-runtime/pairing/p
 import { WEB_RUNTIME_CLIENT_CAPABILITIES } from '../../../../../shared/remote-runtime/protocol/web-runtime-client-capabilities'
 import { RemoteRuntimeRequestConnection } from '../../../../../shared/remote-runtime/requests/remote-runtime-request-connection'
 import { ArtifactCloudService } from '../../../../artifacts/artifact-cloud-service'
-import { initializeActiveTeamProfile } from '../../../../orca-profiles/cloud-auth/active-team-capabilities'
+import { initializeActiveTeamProfile } from '../../../../whale-profiles/cloud-auth/active-team-capabilities'
 import { Store } from '../../../../persistence/loading-store/store'
 import {
   closeTestStores,
   createSqliteTestStore,
   readPersistedState
 } from '../../../../persistence/persistence-test-harness'
-import { OrcaRuntimeService } from '../../../orca-runtime'
+import { WhaleRuntimeService } from '../../../whale-runtime'
 import { RpcDispatcher } from '../../dispatcher'
 import type { RpcCallerScope } from '../../callers/rpc-caller-scope'
-import { OrcaRuntimeRpcServer } from '../../server/runtime-rpc'
+import { WhaleRuntimeRpcServer } from '../../server/runtime-rpc'
 import { CLIENT_UI_METHODS } from './client-ui'
 
 vi.mock('electron', () => ({
@@ -43,11 +43,11 @@ const patch = { artifactSharingEnabled: true }
 let directory: string
 
 beforeEach(() => {
-  directory = mkdtempSync(join(tmpdir(), 'orca-artifact-sharing-'))
+  directory = mkdtempSync(join(tmpdir(), 'whale-artifact-sharing-'))
 })
 
 afterEach(async () => {
-  initializeActiveTeamProfile(directory, createDefaultLocalOrcaProfile(1))(undefined)
+  initializeActiveTeamProfile(directory, createDefaultLocalWhaleProfile(1))(undefined)
   await closeTestStores()
   rmSync(directory, { recursive: true, force: true })
 })
@@ -56,7 +56,7 @@ function makeHost() {
   const dataFile = join(directory, 'state.json')
   const store = createSqliteTestStore(Store, { dataFile })
   store.updateSettings({ artifactSharingEnabled: false })
-  const runtime = new OrcaRuntimeService(store)
+  const runtime = new WhaleRuntimeService(store)
   return {
     runtime,
     startArtifacts: () =>
@@ -105,7 +105,7 @@ it('refuses publishing changes from a browser and persists paired desktop consen
   await expect(call({ kind: 'mobile' }, 'settings.update', patch)).resolves.toMatchObject({
     ok: false
   })
-  const server = new OrcaRuntimeRpcServer({
+  const server = new WhaleRuntimeRpcServer({
     runtime,
     userDataPath: directory,
     enableWebSocket: true,
@@ -127,12 +127,12 @@ it('refuses publishing changes from a browser and persists paired desktop consen
       transport: 'direct',
       v2TokenCapabilities: true
     })
-    const browser = new WebSocket(connection.endpoint, { origin: 'https://orca.example.test' })
+    const browser = new WebSocket(connection.endpoint, { origin: 'https://whale.example.test' })
     const desktop = new RemoteRuntimeRequestConnection(
       connection,
       ELECTRON_REMOTE_RUNTIME_CLIENT_CAPABILITIES
     )
-    // The orca CLI reaches a host with the desktop's own pairing.
+    // The whale CLI reaches a host with the desktop's own pairing.
     const cli = new RemoteRuntimeRequestConnection(connection, [CLI_AGENT_CALLER_CLIENT_CAPABILITY])
     try {
       await once(browser, 'open', { signal: AbortSignal.timeout(5_000) })
@@ -159,7 +159,7 @@ it('refuses publishing changes from a browser and persists paired desktop consen
         ok: false,
         error: {
           code: 'invalid_argument',
-          message: 'Change this setting from the Orca desktop app.'
+          message: 'Change this setting from the Whale desktop app.'
         }
       })
       await expect(cli.request('settings.update', patch, 5_000)).resolves.toMatchObject({
@@ -192,13 +192,13 @@ it('obeys the receiving host team policy before persisting consent', async () =>
     linkedAt: 1,
     activeOrgId: 'org_1'
   }
-  initializeActiveTeamProfile(directory, { ...createDefaultLocalOrcaProfile(1), cloud })({
+  initializeActiveTeamProfile(directory, { ...createDefaultLocalWhaleProfile(1), cloud })({
     accessToken: 'access',
     refreshToken: 'refresh',
     expiresAt: 2,
     identity: cloud,
     capabilities: {
-      flags: { team_settings: true, [ORCA_CLOUD_TEAM_POLICY_FLAGS.artifactSharing]: false },
+      flags: { team_settings: true, [WHALE_CLOUD_TEAM_POLICY_FLAGS.artifactSharing]: false },
       teamPolicy: { orgIds: ['org_1'] },
       refreshedAt: 1
     }

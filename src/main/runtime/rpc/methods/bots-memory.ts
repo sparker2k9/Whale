@@ -18,7 +18,7 @@ import type {
   BotMemoryHistoryView
 } from '../../../../shared/bots/bot-memory-history'
 import { botHomeFolder } from '../../../bots/bot-home'
-import { namedOrCallerBot } from './bots-caller-bot'
+import { namedWhalellerBot } from './bots-caller-bot'
 import { readBotChats } from './bots-chats'
 import { defineMethod, InvalidArgumentError } from '../core'
 
@@ -52,7 +52,7 @@ export const BOT_MEMORY_METHODS = [
     params: BotMemoryForget,
     handler: async (params, context) => {
       context.runtime.bots.assertEnabled()
-      const { bot, caller } = namedOrCallerBot(params, context)
+      const { bot, caller } = namedWhalellerBot(params, context)
       return {
         forgot: await context.runtime.bots.memory.forget(
           bot.id,
@@ -70,7 +70,7 @@ export const BOT_MEMORY_METHODS = [
     params: BotMemoryEdit,
     handler: async (params, context) => {
       context.runtime.bots.assertEnabled()
-      const { bot } = namedOrCallerBot(params, context)
+      const { bot } = namedWhalellerBot(params, context)
       if (params.fact === undefined && params.text.trim() === '') {
         throw new InvalidArgumentError('Missing text')
       }
@@ -106,7 +106,7 @@ export const BOT_MEMORY_METHODS = [
     handler: async (params, context) => {
       const { runtime } = context
       runtime.bots.assertEnabled()
-      const { bot } = namedOrCallerBot(params, context)
+      const { bot } = namedWhalellerBot(params, context)
       const listed = runtime.bots.memory.history(bot.id)
       let view = historyViews.get(listed)
       if (!view) {
@@ -123,7 +123,7 @@ export const BOT_MEMORY_METHODS = [
     params: BotMemoryUndo,
     handler: async (params, context) => {
       context.runtime.bots.assertEnabled()
-      const { bot } = namedOrCallerBot(params, context)
+      const { bot } = namedWhalellerBot(params, context)
       return {
         undone: await context.runtime.bots.memory.undo(bot.id, botHomeFolder(bot), params.id)
       }

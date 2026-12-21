@@ -1,7 +1,7 @@
 import { expect, it, vi } from 'vitest'
 import { z } from 'zod'
 import { ORCHESTRATION_CONTRACT_VERSION } from '../../../../../../shared/orchestration/orchestration-runtime-capabilities'
-import { OrcaRuntimeService } from '../../../../orca-runtime'
+import { WhaleRuntimeService } from '../../../../whale-runtime'
 import { OrchestrationDb } from '../../../../orchestration/db/orchestration-db'
 import { createOrchestrationRpcHarness } from '../rpc-test-harness'
 import { getRemoteDispatch } from '../../../../orchestration/db/remote-owned/remote-dispatch-records'
@@ -24,7 +24,7 @@ it('relays a paired worker status as progress at home and still wakes for action
   const server = harness.setup(false)
   const dispatcher = new RpcDispatcher({ runtime: server.runtime, methods: ORCHESTRATION_METHODS })
   const pulls = new AbortController()
-  const runtime = new OrcaRuntimeService(null, undefined, {
+  const runtime = new WhaleRuntimeService(null, undefined, {
     orchestrationEnvironmentTransport: {
       resolve: () => paired,
       call: async (_selector, method, params) => {

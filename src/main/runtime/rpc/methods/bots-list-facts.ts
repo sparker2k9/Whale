@@ -2,7 +2,7 @@
 // Needs you counts with their snapshot and refresh times.
 import { listBotWaits } from '../../../../shared/bots/bot-list-waits'
 import { BOTS_PERSISTENT_NEEDS_YOU_CAPABILITY } from '../../../../shared/bot-runtime-capabilities'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 import { listPairedServerPromptBotIds } from '../../orchestration/db/federation/paired-server-asks-store'
 import type { RpcContext } from '../core'
 import type { BotNeedsYouCountOptions } from '../../../bots/bot-items-ops'
@@ -19,7 +19,7 @@ export function needsLegacyBotCounts({
 
 /** Needs you counts of the owner's own items, or with `teammate` theirs on their shared bot alone. */
 export async function listedNeedsYouFacts(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   options: BotNeedsYouCountOptions = {}
 ) {
   const { teammate } = options
@@ -43,7 +43,7 @@ export async function listedNeedsYouFacts(
     : {}
 }
 
-export async function listedBotsFacts(runtime: OrcaRuntimeService, legacy: boolean) {
+export async function listedBotsFacts(runtime: WhaleRuntimeService, legacy: boolean) {
   const db = runtime.getExistingOrchestrationDb()
   return {
     // The agents showing a paired server's prompt, so each row says so without reading its chats.

@@ -1,5 +1,5 @@
-// `bots.takeOver`: the owner handed a bot a workspace (Hand to bot…), which Orca already moved under
-// the bot's home. Orca tells the bot in its Home when the bot was just made for it, else in a new chat.
+// `bots.takeOver`: the owner handed a bot a workspace (Hand to bot…), which Whale already moved under
+// the bot's home. Whale tells the bot in its Home when the bot was just made for it, else in a new chat.
 // A turn the chat refuses is an error, so the owner's client puts the workspace back and can retry.
 import { OWNER_ACTS_FOR } from '../../../../shared/bots/bot-acts-for'
 import { botTakeOverKickoff, type BotTakeOver } from '../../../../shared/bots/bot-take-over'
@@ -15,7 +15,7 @@ import {
 } from '../../../bots/bot-chat-session'
 import { chatThatTookIt } from '../../../bots/bot-automation-sessions'
 import { forgetPairedReads } from '../../../bots/bot-paired-handed-agents'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 import { ownerOnly } from './bots-caller-gates'
 import { defineMethod, InvalidArgumentError } from '../core'
 
@@ -27,7 +27,7 @@ export const BOT_TAKE_OVER_METHOD = defineMethod({
   handler: async ({ botId, chat, takeOver }, context) => {
     const { runtime } = context
     runtime.bots.assertEnabled()
-    ownerOnly(context, 'Only your owner hands you a workspace, in Orca.')
+    ownerOnly(context, 'Only your owner hands you a workspace, in Whale.')
     const bot = runtime.bots.list().find((entry) => entry.id === botId)
     if (!bot) {
       throw new InvalidArgumentError('bot_not_found')
@@ -60,7 +60,7 @@ export const BOT_TAKE_OVER_METHOD = defineMethod({
         actsFor: { actsFor: [...OWNER_ACTS_FOR] }
       })
       try {
-        // Named for the hand-over, not from Orca's turn, which is the bot's context.
+        // Named for the hand-over, not from Whale's turn, which is the bot's context.
         await (
           await requireStructuredHost(runtime)
         )
@@ -86,7 +86,7 @@ export const BOT_TAKE_OVER_METHOD = defineMethod({
 /** Stamps `how: 'handed-over'` on the workspace's owning host once the bot accepts the hand-over. */
 async function stampHandedOverWorkspace(
   runtime: Pick<
-    OrcaRuntimeService,
+    WhaleRuntimeService,
     | 'readStoreInstallationId'
     | 'updateManagedWorktreeMeta'
     | 'resolveOrchestrationWorkerServer'
@@ -122,7 +122,7 @@ async function stampHandedOverWorkspace(
 /** A paired computer's workspace keeps its link to the bot in that computer's store; the bot keeps
  *  where to ask, so its Activity can show the agents there. */
 async function rememberPairedWorkspace(
-  runtime: Pick<OrcaRuntimeService, 'bots' | 'callOrchestrationWorkerServer'>,
+  runtime: Pick<WhaleRuntimeService, 'bots' | 'callOrchestrationWorkerServer'>,
   bot: Bot,
   workspace: BotTakeOver['workspace']
 ): Promise<void> {

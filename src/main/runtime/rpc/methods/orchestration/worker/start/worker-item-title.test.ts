@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { BotItemsStore } from '../../../../../../bots/bot-items-store'
-import { formatOrcaSessionAddress } from '../../../../../../../shared/agent-session/identity/orca-session-address'
-import { testOrcaSessionId } from '../../../../../../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { formatWhaleSessionAddress } from '../../../../../../../shared/agent-session/identity/whale-session-address'
+import { testWhaleSessionId } from '../../../../../../../shared/agent-session/identity/whale-session-address-test-fixture'
 import { workerIdentity } from '../../../../../orchestration/workers/identity/worker-identity'
 import { eraseRpcMethods, isStreamingMethod, type RpcContext } from '../../../../core'
 import { memoryBotItemsRemote } from '../../messaging/bot-recipient.test-fixture'
@@ -12,8 +12,8 @@ vi.mock('../../../bots-items-caller', () => ({
   itemsWriter: (sessionId: string) => ({ bot: { id: sessionId } })
 }))
 
-const BOT_SESSION = testOrcaSessionId('3a1b2c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d')
-const BOT_ADDRESS = formatOrcaSessionAddress(BOT_SESSION)
+const BOT_SESSION = testWhaleSessionId('3a1b2c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d')
+const BOT_ADDRESS = formatWhaleSessionAddress(BOT_SESSION)
 const SPEC = 'Reply briefly.\n\nFix search pagination in list view'
 
 function setupItemWorkerStartFixture(options?: { itemTitle?: string; overrideReadTitle?: string }) {
@@ -59,7 +59,7 @@ function setupItemWorkerStartFixture(options?: { itemTitle?: string; overrideRea
     address: BOT_ADDRESS,
     terminalHandle: null,
     paneKey: null,
-    orcaSessionId: BOT_SESSION,
+    whaleSessionId: BOT_SESSION,
     sessionId: BOT_SESSION,
     workspaceId: 'repo::worktree'
   }

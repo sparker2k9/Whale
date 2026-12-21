@@ -1,4 +1,4 @@
-import type { OrcaRuntimeService } from '../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../whale-runtime'
 import type { OrchestrationDb } from '../../../../orchestration/db/orchestration-db'
 import { OrchestrationError } from '../../../../orchestration/orchestration-error'
 import { isDispatchMutationMessageType } from '../../../../../../shared/rpc-contract/orchestration/orchestration-params'
@@ -17,7 +17,7 @@ import { withDeliveryHoldWarning } from './send-delivery-hold'
 import { followThroughWorkerReport, settledDispatchId } from './settled-worker-follow-through'
 
 function readUnreadableHold(
-  runtime: Pick<OrcaRuntimeService, 'readTerminalMailHold'>,
+  runtime: Pick<WhaleRuntimeService, 'readTerminalMailHold'>,
   db: OrchestrationDb,
   to: string
 ): PermanentlyUnreadableMailboxHold | null {
@@ -35,7 +35,7 @@ function readUnreadableHold(
 
 /** Synchronously checks waiter and refuses permanently unreadable terminal mailboxes before storing mail. */
 export function admitQueuedTerminalDelivery(
-  runtime: Pick<OrcaRuntimeService, 'hasMessageWaiterFor' | 'readTerminalMailHold'>,
+  runtime: Pick<WhaleRuntimeService, 'hasMessageWaiterFor' | 'readTerminalMailHold'>,
   db: OrchestrationDb,
   to: string,
   type: string,
@@ -57,8 +57,8 @@ export function admitQueuedTerminalDelivery(
 
 export function filterReadableGroupRecipients<T extends { to: string; runId?: string }>(
   ctx: {
-    runtime: Pick<OrcaRuntimeService, 'readTerminalMailHold'> &
-      Partial<Pick<OrcaRuntimeService, 'hasMessageWaiterFor'>>
+    runtime: Pick<WhaleRuntimeService, 'readTerminalMailHold'> &
+      Partial<Pick<WhaleRuntimeService, 'hasMessageWaiterFor'>>
     db: OrchestrationDb
     senderMailboxKey?: string
     warnings: SendRecipientWarning[]
@@ -99,7 +99,7 @@ export function assertGroupRecipientsReachable(warnings: readonly SendRecipientW
 
 /** Async live-only admission for `--delivery immediate`; caller re-asserts dispatch state synchronously before insert. */
 export async function admitImmediateDispatchDelivery(
-  ctx: { runtime: OrcaRuntimeService; revalidateLegacyCoordinator?: () => string },
+  ctx: { runtime: WhaleRuntimeService; revalidateLegacyCoordinator?: () => string },
   to: string,
   type: string,
   dispatchId?: string
@@ -145,7 +145,7 @@ export async function admitImmediateDispatchDelivery(
 }
 
 export function admitPointToPointDelivery(
-  ctx: { runtime: OrcaRuntimeService; revalidateLegacyCoordinator?: () => string },
+  ctx: { runtime: WhaleRuntimeService; revalidateLegacyCoordinator?: () => string },
   to: string,
   params: { type?: string; delivery?: 'queue' | 'immediate' },
   federated: boolean,
@@ -159,7 +159,7 @@ export function admitPointToPointDelivery(
 }
 
 export function finishPointToPointReceipt(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   to: string,
   sent: { receipt: unknown; finishPublication?: (receipt: unknown) => Promise<unknown> },
   takenByWaiter: boolean,

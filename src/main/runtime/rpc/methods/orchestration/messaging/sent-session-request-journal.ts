@@ -1,13 +1,13 @@
 import {
-  formatOrcaSessionAddress,
-  isOrcaSessionId
-} from '../../../../../../shared/agent-session/identity/orca-session-address'
+  formatWhaleSessionAddress,
+  isWhaleSessionId
+} from '../../../../../../shared/agent-session/identity/whale-session-address'
 import { agentMessageShownName } from '../../../../../../shared/agent-session/view/messages/agent-message-presentation'
 import type { SentSessionRequest } from '../../../../../../shared/native-chat/transcript/events/sent-session-request'
 import { sliceAtCodeUnitLimit } from '../../../../../../shared/text/surrogate-safe-text-slice'
 import { getStructuredAgentSessionHost } from '../../../../../native-chat/agent-session-wire/host/structured-agent-session-registry'
 import { structuredMailboxCustody } from '../../../../orchestration/mailbox/routing/structured-session-mail-target'
-import type { OrcaRuntimeService } from '../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../whale-runtime'
 import {
   sessionCallerOf,
   type OrchestrationEntryCaller
@@ -65,7 +65,7 @@ export type CapturedSentSessionRequest = {
 }
 
 export function sentSessionRequestRouting(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   to: string,
   caller: OrchestrationEntryCaller | undefined,
   params: { type?: MessageRow['type']; subject: string; interrupt?: boolean }
@@ -85,7 +85,7 @@ export function sentSessionRequestRouting(
 }
 
 function captureSentSessionRequest(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   to: string,
   caller: OrchestrationEntryCaller | undefined,
   params: { type?: string; subject: string },
@@ -97,7 +97,7 @@ function captureSentSessionRequest(
   }
   const { sessionId, contextId } = source
   try {
-    const address = isOrcaSessionId(to) ? formatOrcaSessionAddress(to) : to
+    const address = isWhaleSessionId(to) ? formatWhaleSessionAddress(to) : to
     if (!mayReachAnotherLocalChat(runtime, address, sessionId, planFollowUp)) {
       return null
     }
@@ -126,7 +126,7 @@ function captureSentSessionRequest(
 }
 
 function mayReachAnotherLocalChat(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   address: string,
   sessionId: string,
   planFollowUp: (dispatchId: string) => ReturnType<typeof planWorkerFollowUp>
@@ -150,17 +150,17 @@ function mayReachAnotherLocalChat(
   return Boolean(handle && (isStructuredWorkerHandle(handle) || chatAssigneeSessionId(handle)))
 }
 
-function localRecipientSession(runtime: OrcaRuntimeService, mailbox: string, sender: string) {
+function localRecipientSession(runtime: WhaleRuntimeService, mailbox: string, sender: string) {
   const target = structuredMailboxCustody(mailbox, runtime.getOrchestrationDb())
   return typeof target === 'object' &&
     target.sessionId !== sender &&
-    isOrcaSessionId(target.sessionId)
+    isWhaleSessionId(target.sessionId)
     ? target.sessionId
     : null
 }
 
 export function prepareSentSessionRequest(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   mailbox: string,
   captured: CapturedSentSessionRequest | null,
   message: Pick<MessageRow, 'id' | 'created_at'>
@@ -174,7 +174,7 @@ export function prepareSentSessionRequest(
     const recipient =
       target &&
       agentMessageShownName(
-        runtime.orchestrationSenderNames.sender(formatOrcaSessionAddress(target))
+        runtime.orchestrationSenderNames.sender(formatWhaleSessionAddress(target))
       )
     return recipient
       ? {

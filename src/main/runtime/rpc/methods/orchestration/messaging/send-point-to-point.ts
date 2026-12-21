@@ -1,10 +1,10 @@
-import { parseOrcaSessionAddress } from '../../../../../../shared/agent-session/identity/orca-session-address'
+import { parseWhaleSessionAddress } from '../../../../../../shared/agent-session/identity/whale-session-address'
 import type {
   MessagePriority,
   MessageType
 } from '../../../../orchestration/db/orchestration-records'
 import type { OrchestrationDb } from '../../../../orchestration/db/orchestration-db'
-import type { OrcaRuntimeService } from '../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../whale-runtime'
 import {
   isFederatedRelaySender,
   reconcileLifecycleMessage
@@ -41,7 +41,7 @@ type SendReceipt = <T extends object>(receipt: T) => T & { warnings?: SendRecipi
 
 export function sendPointToPointMessage(args: {
   params: SendParamsInput
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
   db: OrchestrationDb
   from: string
   to: string
@@ -99,7 +99,7 @@ export function sendPointToPointMessage(args: {
         ? {
             code: 'stale_task_id',
             recipient: to,
-            message: `Task ${staleTaskId} is an earlier task of this worker; Orca read it as task ${dispatch.task_id} of Dispatch ${dispatch.id}. Use task ${dispatch.task_id} from now on.`
+            message: `Task ${staleTaskId} is an earlier task of this worker; Whale read it as task ${dispatch.task_id} of Dispatch ${dispatch.id}. Use task ${dispatch.task_id} from now on.`
           }
         : undefined
     const withReportWarnings: SendReceipt = (receipt) => {
@@ -115,7 +115,7 @@ export function sendPointToPointMessage(args: {
       from,
       to,
       // Keep the chat the sender addressed before routing to the Run or Dispatch mailbox.
-      addressedSession: parseOrcaSessionAddress(params.to) ?? undefined,
+      addressedSession: parseWhaleSessionAddress(params.to) ?? undefined,
       subject: params.subject,
       body: params.body,
       type: messageType,
@@ -157,7 +157,7 @@ export function sendPointToPointMessage(args: {
         // No Dispatch means no coordinator can act on it; mark it read and record the receipt
         // directly, since recordReceiptForPostCommitNudge would default a replay nudge.
         if (!dispatch) {
-          db.markAsRead([msg.id], { kind: 'orca' })
+          db.markAsRead([msg.id], { kind: 'whale' })
           recordMutationReceipt?.(receipt)
           return { receipt, nudge: () => undefined }
         }
@@ -271,7 +271,7 @@ function lifecycleRefusal(args: {
       ? {
           code: 'sender_not_assignee',
           reason:
-            'No active Dispatch belongs to this message sender. Send --type status instead; `orca orchestration gate-create` only blocks a Task in a Run you coordinate.'
+            'No active Dispatch belongs to this message sender. Send --type status instead; `whale orchestration gate-create` only blocks a Task in a Run you coordinate.'
         }
       : null
   }

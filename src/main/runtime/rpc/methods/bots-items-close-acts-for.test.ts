@@ -1,11 +1,11 @@
 // Security invariant: a close keeps whom its item was added for when the add could tell, else whom
-// its chat acts for, read without opening a conversation, and never the owner when Orca can't tell.
+// its chat acts for, read without opening a conversation, and never the owner when Whale can't tell.
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { AgentJournalRenderItem } from '../../../../shared/agent-session/journal/agent-session-journal-types'
 import type { BotRequestAsker } from '../../../../shared/bots/bot-acts-for'
 import { BotItemsStore } from '../../../bots/bot-items-store'
 import { journalCloseLabel } from '../../../bots/bot-memory-journal'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 import type { OrchestrationDb } from '../../orchestration/db/orchestration-db'
 import { closingChatActsFor } from './bots-items-close-acts-for'
 import { readBotTurnStart } from './orchestration/messaging/bot-turn-origin'
@@ -82,7 +82,7 @@ const db = {
   getBotRequest: () => undefined
 } as unknown as OrchestrationDb
 // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the add-time read reads only the seam and its host.
-const runtime = { getExternalConversationSeam: () => null } as unknown as OrcaRuntimeService
+const runtime = { getExternalConversationSeam: () => null } as unknown as WhaleRuntimeService
 const items = {
   store: () => ({ madeActsFor: async (uid: string) => store.madeActsFor(uid) })
 }
@@ -150,7 +150,7 @@ describe('whom a close keeps its item acting for', () => {
     expect(await closing('old', await added('old'))).toEqual(OWNER)
   })
 
-  it('keeps a paired device Orca cannot place as the owner as someone unknown', async () => {
+  it('keeps a paired device Whale cannot place as the owner as someone unknown', async () => {
     records = { home: OWNER }
     host.newest = [message({ typedBy: { by: 'device', deviceId: 'd1' } })]
     expect(await closing('home', await added('home'))).toEqual([...OWNER, { kind: 'unknown' }])

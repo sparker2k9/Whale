@@ -3,7 +3,7 @@ import type { Bot } from '../../../../shared/bot-types'
 import type { RpcContext } from '../core'
 import { BOT_ITEMS_OWNER_METHODS } from './bots-items-owner-methods'
 
-vi.mock('../../../orca-profiles/profile-storage-paths', () => ({
+vi.mock('../../../whale-profiles/profile-storage-paths', () => ({
   getProfileUserDataPath: () => '/profiles/a'
 }))
 

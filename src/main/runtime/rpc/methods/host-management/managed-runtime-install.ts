@@ -1,6 +1,6 @@
 // Install on the agent's chat host without a workspace; negotiate install.v1/remove.v1 and stream a snapshot followed by state revisions.
 
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../whale-runtime'
 import {
   ManagedRuntimeAgentParams,
   ManagedRuntimeCancelParams
@@ -16,7 +16,7 @@ import { ManagedRuntimeInstallation } from '../../../../node-runtime/managed-run
 import { onManagedServerUse } from '../../../../node-runtime/managed-runtime-release'
 import '../../../../native-chat/agent-session-wire/providers/structured-agent-session-adapter'
 import { isAgentSessionPreSpawnError } from '../../../../native-chat/agent-session-wire/providers/structured-agent-session-adapter-errors'
-import { getProfileUserDataPath } from '../../../../orca-profiles/profile-storage-paths'
+import { getProfileUserDataPath } from '../../../../whale-profiles/profile-storage-paths'
 import { stopStructuredAgentChats } from '../../../agent-session/lifecycle/structured-agent-chat-stop'
 import {
   resolveHostStructuredAgentLaunchEnvironment,
@@ -46,7 +46,7 @@ import { removeTree } from '../../../../../shared/file-write/windows-transient-l
 const installations = new Map<string, ManagedRuntimeInstallation>()
 const revisionClocks = new Map<string, RevisionClock>()
 
-/** What Orca keeps for `agent`: its ACP launch's own server, its copy of the CLI, or both. */
+/** What Whale keeps for `agent`: its ACP launch's own server, its copy of the CLI, or both. */
 function installationPrograms(agent: string): ManagedRuntimeProgram[] {
   const cli = isManagedAgentCli(agent)
   const server = Boolean(acpLaunchSpecFor(agent)?.managedRuntime) || !cli
@@ -56,7 +56,7 @@ function installationPrograms(agent: string): ManagedRuntimeProgram[] {
 function installationOf(
   agent: string,
   program: ManagedRuntimeProgram,
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
 ): ManagedRuntimeInstallation {
   const key = `${program}:${agent}`
   const existing = installations.get(key)
@@ -81,7 +81,7 @@ function revisionClockFor(agent: string): RevisionClock {
 /** The installation `program` names, or the one Install, its status and removal act on. */
 function selectedInstallation(
   agent: string,
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   program?: ManagedRuntimeProgram
 ): ManagedRuntimeInstallation {
   const programs = installationPrograms(agent)
@@ -90,18 +90,18 @@ function selectedInstallation(
   return installationOf(agent, selected, runtime)
 }
 
-// An older client may still offer Install for agy, which Orca no longer downloads.
+// An older client may still offer Install for agy, which Whale no longer downloads.
 function noRuntimeError(agent: string): Error {
   const command = agent === 'antigravity' && agentSessionInstallCommand(agent, process.platform)
   return new Error(
     command
-      ? `Orca no longer installs agy. Install it with: ${command}`
-      : `Orca installs no runtime for ${agent}.`
+      ? `Whale no longer installs agy. Install it with: ${command}`
+      : `Whale installs no runtime for ${agent}.`
   )
 }
 
 function managedRuntimeUpdatePolicy(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   agent: TuiAgent,
   spec?: AcpLaunchSpec
 ) {
@@ -123,7 +123,7 @@ function managedRuntimeUpdatePolicy(
 
 function acpInstallation(
   agent: string,
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   revisions: RevisionClock
 ): ManagedRuntimeInstallation {
   const spec = acpLaunchSpecFor(agent)
@@ -170,10 +170,10 @@ function acpInstallation(
   })
 }
 
-/** These chats run the user's own install when the host has one, so Orca's copy is the fallback. */
+/** These chats run the user's own install when the host has one, so Whale's copy is the fallback. */
 function agentCliInstallation(
   agent: ManagedAgentCliId,
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   revisions: RevisionClock
 ): ManagedRuntimeInstallation {
   const managedRuntime = managedAgentCli(agent).runtime
@@ -191,7 +191,7 @@ function agentCliInstallation(
     if (found === null || isPathInsideOrEqual(managedRuntime.root(dataDirectory), found)) {
       return false
     }
-    // Keep an existing Orca-managed Codex active ahead of the desktop-app fallback.
+    // Keep an existing Whale-managed Codex active ahead of the desktop-app fallback.
     return !(
       agent === 'codex' &&
       isCodexAppFallback(found, env.PATH ?? env.Path) &&
@@ -212,7 +212,7 @@ function agentCliInstallation(
 }
 
 /** Each installation reclaims stale releases when created, so create them every launch, not only when a client asks. */
-export function reclaimManagedRuntimeReleasesAtLaunch(runtime: OrcaRuntimeService): void {
+export function reclaimManagedRuntimeReleasesAtLaunch(runtime: WhaleRuntimeService): void {
   provideManagedAgentDetection()
   removeRetiredAgyCopies(getProfileUserDataPath())
   const agents = new Set([
@@ -231,11 +231,11 @@ export function reclaimManagedRuntimeReleasesAtLaunch(runtime: OrcaRuntimeServic
   noteManagedReleasesRead()
 }
 
-/** Orca's own agy and its retired ACP server; a file Windows still holds open goes next launch. */
+/** Whale's own agy and its retired ACP server; a file Windows still holds open goes next launch. */
 function removeRetiredAgyCopies(dataDirectory: string): void {
   for (const name of ['agy', 'antigravity']) {
     void removeTree(join(dataDirectory, 'agent-runtimes', name)).catch((error: unknown) =>
-      console.warn(`[managed-runtime] Orca's old ${name} copy not removed yet:`, error)
+      console.warn(`[managed-runtime] Whale's old ${name} copy not removed yet:`, error)
     )
   }
 }
@@ -261,7 +261,7 @@ function checkForUpdate(key: string): void {
     .catch((error: unknown) => console.warn(`[managed-runtime] ${key} update check failed:`, error))
 }
 
-/** Keep Orca's own copies current without a client ever prompting: once after launch, then as they're used.
+/** Keep Whale's own copies current without a client ever prompting: once after launch, then as they're used.
  *  Installs only add a release folder, so chats on the older one keep running it. */
 export function startManagedRuntimeAutoUpdates(): void {
   if (autoUpdatesStarted) {

@@ -22,7 +22,7 @@ function pairedContext(extra: Partial<RpcContext>): RpcContext {
 describe('mcpServers.connect', () => {
   it('refuses every paired device before reading a relay token or secret env', async () => {
     const params = { id: 'linear', agent: 'cursor', workspaceId: null }
-    // A paired phone or desktop, and the orca CLI using that device's pairing, as the transport stamps them.
+    // A paired phone or desktop, and the whale CLI using that device's pairing, as the transport stamps them.
     for (const context of [
       pairedContext({ pairedDeviceId: 'd', caller: { kind: 'paired-device', deviceId: 'd' } }),
       pairedContext({

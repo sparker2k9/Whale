@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 import { hostBotAgentChoices, hostOffersNewChatAgent } from './bots-agent-choices'
 
 vi.mock('../../../preflight/workspace-agent-detection', async (original) => ({
@@ -12,7 +12,7 @@ afterEach(() => {
 })
 
 it('reports a chat-only installed agent as runnable under terminal default', async () => {
-  const runtime = new OrcaRuntimeService()
+  const runtime = new WhaleRuntimeService()
   vi.spyOn(runtime, 'requireStore').mockReturnValue(
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: hostBotAgentChoices reads only agentDefaultSurface, defaultTuiAgent, disabledTuiAgents, and nativeChatProviders.
     {

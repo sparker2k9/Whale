@@ -1,4 +1,4 @@
-import type { OrcaRuntimeService } from '../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../whale-runtime'
 import type { OrchestrationDb } from '../../../../orchestration/db/orchestration-db'
 import { structuredMailboxCustody } from '../../../../orchestration/mailbox/routing/structured-session-mail-target'
 import { getStructuredAgentSessionHost } from '../../../../../native-chat/agent-session-wire/host/structured-agent-session-registry'
@@ -20,11 +20,14 @@ const isScheduledUsageLimit = (hold: MailboxDeliveryHold | undefined) =>
   hold?.kind === 'failed-turn' && hold.usageLimit?.state === 'scheduled'
 
 type HoldRuntime = Pick<
-  OrcaRuntimeService,
+  WhaleRuntimeService,
   'readTerminalMailHold' | 'getTerminalOrchestrationCliTarget'
 > &
   Partial<
-    Pick<OrcaRuntimeService, 'readSleepingMailHold' | 'notifyMessageArrived' | 'getOrchestrationDb'>
+    Pick<
+      WhaleRuntimeService,
+      'readSleepingMailHold' | 'notifyMessageArrived' | 'getOrchestrationDb'
+    >
   >
 
 /** The receipt line for mail the delivery gate would hold right now; null when it would deliver.
@@ -137,7 +140,7 @@ function isRecordedStatusNote(sent: unknown): boolean {
   return typeof sent === 'object' && sent !== null && 'recorded' in sent
 }
 
-/** A paired server's worker: this Orca sees only that the relay took the mail. */
+/** A paired server's worker: this Whale sees only that the relay took the mail. */
 export function relayedDeliveryUnknownWarning(recipient: string): SendRecipientWarning {
   return {
     code: 'recipient_delivery_unknown',

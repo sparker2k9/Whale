@@ -1,4 +1,4 @@
-// `orca bot reply` in a Telegram, Feishu / Lark or iMessage chat: the real connector.reply handler,
+// `whale bot reply` in a Telegram, Feishu / Lark or iMessage chat: the real connector.reply handler,
 // a real journal file's reply outbox and each connector's real drainer, against a fake platform.
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -65,7 +65,7 @@ let db: Database
 let journal: ConnectorReplyJournal
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'orca-local-reply-'))
+  dir = mkdtempSync(join(tmpdir(), 'whale-local-reply-'))
   db = new Database(join(dir, 'journal.db'))
   migrateJournalDomainSchema(db)
   journal = {

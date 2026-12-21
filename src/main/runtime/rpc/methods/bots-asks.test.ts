@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import Database from '../../../sqlite/sync-database'
 import { agentJournalItemKey } from '../../../../shared/agent-session/journal/agent-session-journal-item-key'
 import type { AgentJournalResolution } from '../../../../shared/agent-session/journal/agent-session-journal-types'
-import { testOrcaSessionId } from '../../../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { testWhaleSessionId } from '../../../../shared/agent-session/identity/whale-session-address-test-fixture'
 import { folderWorkspaceKey } from '../../../../shared/workspace/identity/workspace-scope'
 import { migrateJournalDomainSchema } from '../../../native-chat/agent-session-journal/journal-domain-schema'
 import { writeJournalDomainCurrentItem } from '../../../native-chat/agent-session-journal/journal-domain-current-item'
@@ -17,12 +17,12 @@ import { BOT_TOKEN_ENDED } from '../../../bots/bot-of-caller'
 import type { RpcContext } from '../core'
 import { BOT_ASKS_METHOD, readBotAsks } from './bots-asks'
 
-const CHAT = testOrcaSessionId('00000000-0000-4000-8000-0000000000a1')
-const SIDE_CHAT = testOrcaSessionId('00000000-0000-4000-8000-0000000000a2')
-const LOOK = testOrcaSessionId('00000000-0000-4000-8000-0000000000a3')
-const OTHER_BOT_CHAT = testOrcaSessionId('00000000-0000-4000-8000-0000000000b1')
+const CHAT = testWhaleSessionId('00000000-0000-4000-8000-0000000000a1')
+const SIDE_CHAT = testWhaleSessionId('00000000-0000-4000-8000-0000000000a2')
+const LOOK = testWhaleSessionId('00000000-0000-4000-8000-0000000000a3')
+const OTHER_BOT_CHAT = testWhaleSessionId('00000000-0000-4000-8000-0000000000b1')
 // A legacy chat not yet converted to SQL has no epoch, so nothing of it is readable.
-const UNCONVERTED = testOrcaSessionId('00000000-0000-4000-8000-0000000000a4')
+const UNCONVERTED = testWhaleSessionId('00000000-0000-4000-8000-0000000000a4')
 
 const resolved: AgentJournalResolution = {
   state: 'resolved',
@@ -48,7 +48,7 @@ function journal(asks: readonly { sessionId: string; question: string; at: numbe
         { sessionId: ask.sessionId, epoch: 'epoch' },
         {
           item: {
-            itemId: agentJournalItemKey({ provider: 'orca', clientMessageId }),
+            itemId: agentJournalItemKey({ provider: 'whale', clientMessageId }),
             revision: 1,
             sequence: index + 1,
             observedAt: ask.at,

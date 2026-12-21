@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
 import { PeerMailItem } from '../../../../../../shared/rpc-contract/orchestration/orchestration-peer-mail-params'
 import { ORCHESTRATION_CONTRACT_VERSION } from '../../../../../../shared/orchestration/orchestration-runtime-capabilities'
-import { OrcaRuntimeService } from '../../../../orca-runtime'
+import { WhaleRuntimeService } from '../../../../whale-runtime'
 import { OrchestrationDb } from '../../../../orchestration/db/orchestration-db'
 import {
   peerMailRelayEnvironments,
@@ -34,14 +34,14 @@ const Pulled = z.object({
 describe('agents here messaging agents on a paired computer', () => {
   let dir: string
   let db: OrchestrationDb
-  let runtime: OrcaRuntimeService
+  let runtime: WhaleRuntimeService
   let dispatcher: RpcDispatcher
   let count = 0
 
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), 'orca-client-asks-'))
+    dir = mkdtempSync(join(tmpdir(), 'whale-client-asks-'))
     db = new OrchestrationDb(join(dir, 'server.db'))
-    runtime = new OrcaRuntimeService(null)
+    runtime = new WhaleRuntimeService(null)
     vi.spyOn(runtime, 'readMachineName').mockReturnValue('Build Box')
     vi.spyOn(runtime, 'getTerminalHandleForPaneKey').mockReturnValue(null)
     vi.spyOn(runtime, 'getLiveTerminalPaneKey').mockImplementation((handle) =>
@@ -262,7 +262,7 @@ describe('agents here messaging agents on a paired computer', () => {
 
     expect(told()).toHaveLength(1)
     expect(told()[0]).toMatch(
-      /^Client A was removed from this Orca's paired computers\. Your question msg_/
+      /^Client A was removed from this Whale's paired computers\. Your question msg_/
     )
     expect(await ask()).toMatchObject({ ok: false, error: { code: 'remote_runtime_unavailable' } })
   })

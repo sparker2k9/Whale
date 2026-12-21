@@ -24,10 +24,10 @@ import {
 
 /** Clearing a profile's cookies signs the person out everywhere; only their own click in Settings may. */
 export function refuseAgentCookieClear(context: Pick<RpcContext, 'caller'>): void {
-  // An orcad's browser engine hears only from that orcad, which refused agents before forwarding.
+  // An whaled's browser engine hears only from that whaled, which refused agents before forwarding.
   if (isAgentRpcCaller(context.caller) && !isBrowserEngineSidecarLaunch()) {
     throw new InvalidArgumentError(
-      "Agents can't clear a browser profile's cookies. Clear them from Settings › Browser in Orca."
+      "Agents can't clear a browser profile's cookies. Clear them from Settings › Browser in Whale."
     )
   }
 }
@@ -46,7 +46,7 @@ function requiresAgentCookieApproval(
   context: Pick<RpcContext, 'caller'>,
   sidecarFlag: true | undefined
 ): boolean {
-  // Outside the sidecar, require approval unless caller is a non-agent transport; inside, orcad flags it.
+  // Outside the sidecar, require approval unless caller is a non-agent transport; inside, whaled flags it.
   return isBrowserEngineSidecarLaunch()
     ? sidecarFlag === true
     : !context.caller || isAgentRpcCaller(context.caller)

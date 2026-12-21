@@ -3,7 +3,7 @@
 import type { AgentType } from '../../../../../../shared/agent-status/contracts/agent-status-types'
 import type { NativeChatMessage } from '../../../../../../shared/native-chat/native-chat-types'
 import type { OrchestrationWorkerReadTranscriptResult } from '../../../../../../shared/orchestration/workers/orchestration-worker-output'
-import type { OrcaRuntimeService } from '../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../whale-runtime'
 import type { OrchestrationDb } from '../../../../orchestration/db/orchestration-db'
 import { OrchestrationError } from '../../../../orchestration/orchestration-error'
 import type { WorkerStructuredJournalArchive } from '../../../../orchestration/workers/archives/structured-worker-journal-archive'
@@ -67,7 +67,7 @@ export type StructuredWorkerStopOutcome = {
 export async function stopStructuredWorker(
   identity: StructuredWorkerIdentity,
   runtime?: StructuredSessionSurfaceRuntime &
-    Pick<OrcaRuntimeService, 'forgetStructuredSessionMail'>,
+    Pick<WhaleRuntimeService, 'forgetStructuredSessionMail'>,
   closeOptions?: Pick<StructuredAgentSessionCloseOptions, 'admitClose' | 'closesHeldTab'>
 ): Promise<StructuredWorkerStopOutcome> {
   const closed = new Set<string>()

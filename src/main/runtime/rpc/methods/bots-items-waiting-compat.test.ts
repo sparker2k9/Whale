@@ -26,7 +26,7 @@ describe('Waiting for a client that predates it', () => {
   const moved: BotItemEvent = {
     id: 'e5',
     kind: 'status',
-    actor: { kind: 'orca', why: 'usage-limit' },
+    actor: { kind: 'whale', why: 'usage-limit' },
     data: { from: 'working', to: 'waiting', note: 'CI on #9' },
     at: 1
   }
@@ -95,7 +95,7 @@ describe('a wait_ended event for a client that predates it', () => {
   const ended: BotItemEvent = {
     id: 'e6',
     kind: 'wait_ended',
-    actor: { kind: 'orca', why: 'wait' },
+    actor: { kind: 'whale', why: 'wait' },
     data: { id: 'a1', name: 'PR o/r#1', ending: { kind: 'cancelled', at: 1 } },
     at: 1
   }

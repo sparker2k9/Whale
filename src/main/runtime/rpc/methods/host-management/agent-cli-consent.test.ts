@@ -2,10 +2,10 @@ import * as controller from '../../../../agent-cli-update/agent-cli-auto-update'
 import { receiptStatus } from './status'
 import { stripReceiptToken } from '../../../../ipc/runtime-environments/status/runtime-environment-status-owner'
 import {
-  startOrcadSchedulers,
-  orcadSchedulersKeepHostBusy
-} from '../../../../orcad/host-runtime/orcad-schedulers'
-import * as paths from '../../../../orca-profiles/profile-storage-paths'
+  startWhaledSchedulers,
+  whaledSchedulersKeepHostBusy
+} from '../../../../whaled/host-runtime/whaled-schedulers'
+import * as paths from '../../../../whale-profiles/profile-storage-paths'
 import { prepareAgentCliConsent } from '../../../../agent-cli-update/agent-cli-consent'
 import { desktopRuntimeDispatchOptions } from '../../../../ipc/runtime-client/desktop-renderer-runtime-capabilities'
 import { RpcDispatcher } from '../../dispatcher'
@@ -16,14 +16,14 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { createOrcaSessionId } from '../../../../../shared/agent-session/identity/orca-session-address'
-import { createDefaultLocalOrcaProfile } from '../../../../../shared/orca-profiles/orca-profiles'
+import { createWhaleSessionId } from '../../../../../shared/agent-session/identity/whale-session-address'
+import { createDefaultLocalWhaleProfile } from '../../../../../shared/whale-profiles/whale-profiles'
 import { ORCHESTRATION_PERSON_APPROVALS_CLIENT_CAPABILITY } from '../../../../../shared/orchestration/orchestration-runtime-capabilities'
 import { createAgentCliAutoUpdate } from '../../../../agent-cli-update/agent-cli-auto-update'
 import {
   getActiveAgentCliPolicy,
   initializeActiveTeamProfile
-} from '../../../../orca-profiles/cloud-auth/active-team-capabilities'
+} from '../../../../whale-profiles/cloud-auth/active-team-capabilities'
 import {
   closeTestStores,
   createStore,
@@ -33,13 +33,13 @@ import {
   registerAgentCliConsent,
   unregisterAgentCliConsent
 } from '../../../host-runtime-capabilities'
-import { OrcaRuntimeService } from '../../../orca-runtime'
+import { WhaleRuntimeService } from '../../../whale-runtime'
 import type { RpcContext } from '../../core'
 import { AGENT_CLI_UPDATE_METHODS } from './agent-cli-update'
 
-vi.mock('../../../../orcad/host-runtime/orcad-automations', () => ({
-  startOrcadAutomations: vi.fn(),
-  orcadAutomationsKeepHostBusy: () => false
+vi.mock('../../../../whaled/host-runtime/whaled-automations', () => ({
+  startWhaledAutomations: vi.fn(),
+  whaledAutomationsKeepHostBusy: () => false
 }))
 vi.mock('../../../../workspaces/cleanup/workspace-cleanup-runner-startup', () => ({
   startWorkspaceCleanupRunner: vi.fn()
@@ -50,8 +50,8 @@ const set = AGENT_CLI_UPDATE_METHODS.find((m) => m.name === 'agentCliUpdate.cons
 const originalPlatform = process.platform
 beforeEach(() => {
   testState.dir = mkdtempSync(join(tmpdir(), 'cli-consent-'))
-  initializeActiveTeamProfile(testState.dir, createDefaultLocalOrcaProfile(1))
-  vi.stubEnv('ORCA_DESKTOP_CORE_OWNER', 'main')
+  initializeActiveTeamProfile(testState.dir, createDefaultLocalWhaleProfile(1))
+  vi.stubEnv('WHALE_DESKTOP_CORE_OWNER', 'main')
 })
 afterEach(async () => {
   Object.defineProperty(process, 'platform', { value: originalPlatform, configurable: true })
@@ -64,7 +64,7 @@ afterEach(async () => {
 
 function setup() {
   const store = createStore()
-  const runtime = new OrcaRuntimeService(store)
+  const runtime = new WhaleRuntimeService(store)
   const owner: RpcContext = { runtime, caller: { kind: 'desktop' }, callerScope: { kind: 'owner' } }
   const paired: RpcContext = {
     runtime,
@@ -78,7 +78,7 @@ function setup() {
 it('rejects untrusted callers before consulting either consent handler’s store', async () => {
   const { store, runtime, owner, paired } = setup()
   registerAgentCliConsent(runtime, store)
-  const sessionId = createOrcaSessionId(randomUUID)
+  const sessionId = createWhaleSessionId(randomUUID)
   const blocked: RpcContext[] = [
     { ...owner, callerScope: undefined },
     { ...owner, callerScope: { kind: 'bot-share', botId: 'b', accountId: 'a', viewedBy: 'owner' } },
@@ -95,7 +95,7 @@ it('rejects untrusted callers before consulting either consent handler’s store
         terminalHandle: null,
         paneKey: null,
         sessionId,
-        orcaSessionId: sessionId,
+        whaleSessionId: sessionId,
         workspaceId: 'w'
       }
     }
@@ -190,7 +190,7 @@ it('treats a forced Auto conflicting with managed app updates as pending across 
   registerAgentCliConsent(runtime, store)
   vi.useFakeTimers({ toFake: ['Date'], now: 10_000 })
   const cloud = { userId: 'u', cloudProfileId: 'c', email: 'u@example.test', linkedAt: 1 }
-  const profile = { ...createDefaultLocalOrcaProfile(1), cloud }
+  const profile = { ...createDefaultLocalWhaleProfile(1), cloud }
   initializeActiveTeamProfile(
     testState.dir,
     profile
@@ -221,7 +221,7 @@ it('treats a forced Auto conflicting with managed app updates as pending across 
 })
 
 it('uses owner scope for both desktop backend unary consent calls', async () => {
-  vi.stubEnv('ORCA_DESKTOP_CORE_OWNER', 'backend')
+  vi.stubEnv('WHALE_DESKTOP_CORE_OWNER', 'backend')
   const { runtime, store, owner } = setup()
   registerAgentCliConsent(runtime, store)
   const dispatcher = new RpcDispatcher({ runtime, methods: AGENT_CLI_UPDATE_METHODS })
@@ -294,7 +294,7 @@ it('activates only after scheduler commitment and headless continuation, keeping
   try {
     expect(runtime.getStatus().capabilities).not.toContain('agent-cli-receipts.v1')
     expect(activate).not.toHaveBeenCalled()
-    startOrcadSchedulers(runtime, store, { claudeUsage: usage, codexUsage: usage }, (fn) =>
+    startWhaledSchedulers(runtime, store, { claudeUsage: usage, codexUsage: usage }, (fn) =>
       cleanup.push(fn)
     )
     expect(activate).not.toHaveBeenCalled()
@@ -304,9 +304,9 @@ it('activates only after scheduler commitment and headless continuation, keeping
     await vi.advanceTimersByTimeAsync(0)
     expect(activate).toHaveBeenCalledOnce()
     expect(vi.getTimerCount()).toBe(before + 1)
-    expect(orcadSchedulersKeepHostBusy(runtime, store)).toBe(false)
+    expect(whaledSchedulersKeepHostBusy(runtime, store)).toBe(false)
     vi.spyOn(runner, 'installing').mockReturnValueOnce(true)
-    expect(orcadSchedulersKeepHostBusy(runtime, store)).toBe(true)
+    expect(whaledSchedulersKeepHostBusy(runtime, store)).toBe(true)
     expect(runtime.getStatus().capabilities).toContain('agent-cli-receipts.v1')
     const result = await receipts.handler(undefined, paired)
     expect(result.receipts).toEqual([])

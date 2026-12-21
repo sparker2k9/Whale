@@ -23,7 +23,7 @@ import { getStructuredAgentSessionHost } from '../../../../../native-chat/agent-
 import type { TuiAgent } from '../../../../../../shared/agent-launch/catalog/tui-agent'
 import { antigravityListedFamilySelection } from '../../../../../acp/acp-dialects/antigravity-dialect'
 import type { AgentSessionRecord } from '../../../../../../shared/agent-session/lifecycle/agent-session-record'
-import type { OrcaRuntimeService } from '../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../whale-runtime'
 import { OrchestrationError } from '../../../../orchestration/orchestration-error'
 import { mintAgentSessionOperationId } from '../../../../orchestration/mailbox/structured-pointer/structured-pointer-operation-id'
 import { structuredPointerCallerKey } from '../../../../orchestration/mailbox/structured-pointer/structured-mailbox-pointer-host'
@@ -55,7 +55,7 @@ const handlesBySessionId = new Map<string, string>()
 /** Every stop/release/abandon must drop identity and parked mail across the worker's /clear lineage, even after restart lost its binding. */
 export function releaseStructuredWorkerSession(
   workerSessionId: string | null | undefined,
-  runtime?: Pick<OrcaRuntimeService, 'forgetStructuredSessionMail'>
+  runtime?: Pick<WhaleRuntimeService, 'forgetStructuredSessionMail'>
 ): void {
   if (!workerSessionId) {
     return
@@ -121,7 +121,7 @@ async function seedListedAntigravityFamily(
 
 /** Whom a new worker chat acts for, stamped before it is founded, once its host can tell it is new. */
 async function stampWorkerChat(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   worktreeId: string,
   sessionId: string,
   dispatchId: string
@@ -134,7 +134,7 @@ async function stampWorkerChat(
 }
 
 export async function createStructuredWorkerSession(args: {
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
   worktreeId: string
   agent: TuiAgent
   dispatchId: string
@@ -150,7 +150,7 @@ export async function createStructuredWorkerSession(args: {
   options?: Readonly<Record<string, string>>
 }> {
   const sessionId = randomUUID()
-  // Register before attach builds child env or missing ORCA_TERMINAL_HANDLE can misroute orchestration to the coordinator.
+  // Register before attach builds child env or missing WHALE_TERMINAL_HANDLE can misroute orchestration to the coordinator.
   // Assert the provisional local scope against the created record; discard non-local sessions.
   const identity = structuredWorkerIdentities.register({
     handle: mintStructuredWorkerHandle(),

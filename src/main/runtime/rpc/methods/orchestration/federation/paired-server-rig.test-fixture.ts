@@ -11,7 +11,7 @@ import {
   ORCHESTRATION_CONTRACT_VERSION
 } from '../../../../../../shared/orchestration/orchestration-runtime-capabilities'
 import type { RuntimeRpcResponse } from '../../../../../../shared/remote-runtime/rpc/runtime-rpc-envelope'
-import { OrcaRuntimeService } from '../../../../orca-runtime'
+import { WhaleRuntimeService } from '../../../../whale-runtime'
 import { OrchestrationDb } from '../../../../orchestration/db/orchestration-db'
 import type { OrchestrationEnvironmentTransport } from '../../../../orchestration/federation/environment-transport'
 import type { OrchestrationSessionCaller } from '../../../../orchestration/addressing/orchestration-caller-identity'
@@ -26,19 +26,19 @@ import { DOCS_CHAT, RANGER_THREAD, withChat } from '../messaging/bot-recipient.t
 
 const PullParams = lazyZodSchema(() => z.record(z.string(), z.unknown()))
 // The asker is a chat on the server; Docs is a bot on this computer.
-export const ASKER = `orca_session_id:${RANGER_THREAD}`
-export const DOCS_HOME = `orca_session_id:${DOCS_CHAT}`
+export const ASKER = `whale_session_id:${RANGER_THREAD}`
+export const DOCS_HOME = `whale_session_id:${DOCS_CHAT}`
 
-type Side = { db: OrchestrationDb; runtime: OrcaRuntimeService; dispatcher: RpcDispatcher }
+type Side = { db: OrchestrationDb; runtime: WhaleRuntimeService; dispatcher: RpcDispatcher }
 
 export function sessionCaller(address: string): OrchestrationSessionCaller {
-  const id = address.slice('orca_session_id:'.length)
+  const id = address.slice('whale_session_id:'.length)
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: a test double carrying only the fields the code under test reads.
   return {
     address,
     terminalHandle: null,
     paneKey: null,
-    orcaSessionId: id,
+    whaleSessionId: id,
     sessionId: id,
     workspaceId: 'w'
   } as OrchestrationSessionCaller
@@ -87,7 +87,7 @@ export function usePairedServerRig() {
     transport?: OrchestrationEnvironmentTransport
   ): Side {
     const db = new OrchestrationDb(join(dir, `${name}.db`))
-    const runtime = new OrcaRuntimeService(null, undefined, {
+    const runtime = new WhaleRuntimeService(null, undefined, {
       orchestrationEnvironmentTransport: transport
     })
     vi.spyOn(runtime, 'readMachineName').mockReturnValue(machine)
@@ -195,7 +195,7 @@ export function usePairedServerRig() {
     readyOnlyPulls.length = 0
     verified.clear()
     ready.clear()
-    dir = mkdtempSync(join(tmpdir(), 'orca-paired-server-asks-'))
+    dir = mkdtempSync(join(tmpdir(), 'whale-paired-server-asks-'))
     withChat.mockReset()
     withChat.mockImplementation((_botId, _of, work) => work(DOCS_CHAT))
     server = openSide('server', 'Build Box', [makeTestBot({ id: 'ranger', name: 'Ranger' })])

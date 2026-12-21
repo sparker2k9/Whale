@@ -25,7 +25,7 @@ import {
   markRuntimeEnvironmentManuallyDisconnected
 } from '../../../ipc/runtime-environments/connectivity/runtime-environment-manual-disconnect'
 import { journalRowDeclaresMore } from '../../../native-chat/agent-session-journal/durable-rows/journal-storage-row-schema'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 import {
   pairedOrchestrationPeers,
   type OrchestrationEnvironmentTransport
@@ -89,7 +89,7 @@ function pairedFixture(
   const replacement = makePairing('replacement-id', 2)
   const store = { environments: options.ambiguous ? [initial, replacement] : [initial] }
   const methods: string[] = []
-  const destinationRuntime = new OrcaRuntimeService(null)
+  const destinationRuntime = new WhaleRuntimeService(null)
   vi.spyOn(destinationRuntime.bots, 'enabled').mockReturnValue(!options.off)
   vi.spyOn(destinationRuntime.bots, 'list').mockReturnValue(
     options.taken ? [makeTestBot({ name: name.toUpperCase() })] : []
@@ -178,7 +178,7 @@ function pairedFixture(
       return response
     }
   }
-  const runtime = new OrcaRuntimeService(null, undefined, {
+  const runtime = new WhaleRuntimeService(null, undefined, {
     orchestrationEnvironmentTransport: transport
   })
   vi.spyOn(runtime.bots, 'list').mockReturnValue([
@@ -222,7 +222,7 @@ describe('a bot offering to create on a paired server', () => {
     expect(await offer({ on: alias })).toMatchObject({ ok: true, result: { offered: true } })
     const body = savedStatus()
     expect(body.providerFrame).toMatchObject({
-      provider: 'orca',
+      provider: 'whale',
       kind: 'bot-create-offer:destination.v1',
       payload: { truncated: false }
     })
@@ -245,7 +245,7 @@ describe('a bot offering to create on a paired server', () => {
     ['ambiguous', { ambiguous: true }, alias, /ambiguous/i],
     ['unavailable', { unavailable: true }, alias, /unavailable/i],
     ['older', { old: true }, alias, /support.*bot creation/i],
-    ['missing the name check', { legacyNameCheck: true }, alias, /update Orca/i],
+    ['missing the name check', { legacyNameCheck: true }, alias, /update Whale/i],
     ['replaced', { replace: true }, alias, /pairing.*changed/i],
     ['disabled', { off: true }, alias, /bots.*turned off/i],
     ['without the agent', { unavailableAgent: true }, alias, /cannot run/i],

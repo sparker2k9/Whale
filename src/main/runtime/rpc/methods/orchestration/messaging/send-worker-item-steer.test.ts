@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { StructuredAgentSessionHost } from '../../../../../native-chat/agent-session-wire/host/structured-agent-session-host'
 import { BotItemsStore } from '../../../../../bots/bot-items-store'
 import { makeTestBot } from '../../../../../bots/bot.test-fixture'
-import { testOrcaSessionId } from '../../../../../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { testWhaleSessionId } from '../../../../../../shared/agent-session/identity/whale-session-address-test-fixture'
 import { folderWorkspaceKey } from '../../../../../../shared/workspace/identity/workspace-scope'
 import { getFollowUpDispatch } from '../../../../orchestration/db/dispatch-context/worker-follow-up-lineage'
 import {
@@ -35,7 +35,7 @@ vi.mock(
   })
 )
 
-const WORKER_SESSION_B = testOrcaSessionId('9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d')
+const WORKER_SESSION_B = testWhaleSessionId('9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d')
 const HOME_FOLDER_ID = 'folder-atlas'
 const HOME_WORKSPACE = folderWorkspaceKey(HOME_FOLDER_ID)
 const HOST_SCOPE = JSON.stringify({ kind: 'local', hostId: 'local' })
@@ -90,7 +90,7 @@ describe('orchestration.send --to dispatch:<id> --item <n> for working vs finish
     const { dispatch, task } = h.db.createStartingWorkerDispatch({
       taskSpec: 'Handle queued work',
       taskRunId: runId,
-      creator: { kind: 'session', orcaSessionId: SESSION_X },
+      creator: { kind: 'session', whaleSessionId: SESSION_X },
       maxDepth: 3,
       startOptions: { agent: 'claude' },
       runtimeEpoch: h.runtime.getRuntimeId(),
@@ -109,7 +109,7 @@ describe('orchestration.send --to dispatch:<id> --item <n> for working vs finish
       terminalOwnership: 'created'
     })
     h.db.db
-      .prepare('UPDATE dispatch_contexts SET assignee_orca_session_id = ? WHERE id = ?')
+      .prepare('UPDATE dispatch_contexts SET assignee_whale_session_id = ? WHERE id = ?')
       .run(options.sessionId, dispatch.id)
     h.db.markWorkerDispatchReady(dispatch.id)
     visible.add(options.sessionId)
@@ -372,7 +372,7 @@ describe('orchestration.send --to dispatch:<id> --item <n> for working vs finish
 
     const remoteTask = h.db.createTask({ runId, spec: 'Remote worker task' })
     const { dispatch: remoteDispatch } = h.db.createStartingWorkerDispatch({
-      creator: { kind: 'session', orcaSessionId: SESSION_X },
+      creator: { kind: 'session', whaleSessionId: SESSION_X },
       maxDepth: 3,
       taskId: remoteTask.id,
       startOptions: { agent: 'claude' },

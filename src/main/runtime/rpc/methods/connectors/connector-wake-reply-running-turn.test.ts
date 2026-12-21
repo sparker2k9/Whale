@@ -225,7 +225,7 @@ async function linkedBotChat(externalId: string, channel: string) {
       ).toEqual({ outcome: 'accepted' })
     )
   }
-  /** The owner types into the chat in Orca. */
+  /** The owner types into the chat in Whale. */
   const typed = async (text: string) => {
     const { id, result } = current.send(text)
     await result
@@ -242,10 +242,10 @@ async function linkedBotChat(externalId: string, channel: string) {
           ensureStructuredAgentSessionHost: async () => {}
         },
         orchestrationCaller: {
-          address: `orca_session_id:${CHAT}`,
+          address: `whale_session_id:${CHAT}`,
           terminalHandle: null,
           paneKey: null,
-          orcaSessionId: CHAT,
+          whaleSessionId: CHAT,
           sessionId: CHAT,
           workspaceId: 'w'
         }
@@ -286,12 +286,12 @@ describe.each(SHAPES)('a $shape request', ({ externalId, channel }) => {
 })
 
 describe('a turn no Slack request opened', () => {
-  it('names no place: a turn typed in Orca after a request', async () => {
+  it('names no place: a turn typed in Whale after a request', async () => {
     const chat = await linkedBotChat('T1:D0X:D0X:UBOT', 'D0X')
     const ask = await idOf(await chat.deliver('ask'))
     await chat.startTurn('ask-turn', ask)
     await chat.endTurn('ask-turn', ask)
-    const local = await chat.typed('typed in Orca')
+    const local = await chat.typed('typed in Whale')
     await chat.startTurn('typed-turn', local)
     expect(await chat.placeAsked()).toEqual({ place: null })
   })

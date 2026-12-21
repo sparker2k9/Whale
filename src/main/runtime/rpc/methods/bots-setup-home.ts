@@ -14,13 +14,13 @@ import { runtimeBotChats } from '../../../bots/bot-chat-session'
 import { composioSetupHomes } from '../../../composio/composio-setup-homes'
 import { googleSetupRuns } from '../../../google/google-setup-runs'
 import { isAgentRpcCaller } from '../callers/rpc-caller-identity'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 import { InvalidArgumentError, type RpcContext } from '../core'
 
 export type SetupKind = 'google' | 'composio'
 
 export const SETUP_HOME_UNKNOWN =
-  'Orca doesn’t know whose chat this setup is in. Start it again from Connectors.'
+  'Whale doesn’t know whose chat this setup is in. Start it again from Connectors.'
 export const OUTSIDE_AGENT_CHAT = "Run this from the agent's chat."
 export const SETUP_HOME_NOT_YOURS =
   'This agent’s setup is running in someone else’s Home. Start it again once it’s done.'
@@ -39,7 +39,7 @@ function setupHomesRead(kind: SetupKind): Promise<void> {
 
 /** That Home's chat, once opened; none when the Home isn't known. */
 export function setupChatOf(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   kind: SetupKind,
   botId: string
 ): string | undefined {
@@ -60,7 +60,7 @@ export async function requireSetupHome(kind: SetupKind, botId: string): Promise<
 
 /** A turn for the agent in the setup's Home; refused when the Home isn't known. */
 export async function tellSetupHome(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   kind: SetupKind,
   botId: string,
   line: string
@@ -138,7 +138,7 @@ export async function requireSetupCaller(
 }
 
 /** The Composio setup's chat deps, through the same Home. */
-export function composioSetupChatDeps(runtime: OrcaRuntimeService): {
+export function composioSetupChatDeps(runtime: WhaleRuntimeService): {
   tellBot: (botId: string, line: string) => Promise<{ sessionId: string }>
   chatOf: (botId: string) => string | undefined
 } {

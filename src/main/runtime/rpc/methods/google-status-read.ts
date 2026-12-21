@@ -2,7 +2,7 @@
 // the shared bot) sees only its own.
 import type { GoogleConnect } from '../../../google/google-connect'
 import type { GoogleStatusView } from '../../../../shared/google/google-connect-types'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 import type { botOfToken } from '../../../bots/bot-of-caller'
 import { readGoogleDefaultAccount } from '../../../google/google-credential-store'
 import {
@@ -13,7 +13,7 @@ import {
 } from '../../../../shared/google/google-bot-accounts'
 
 async function statusView(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   connect: GoogleConnect
 ): Promise<Omit<GoogleStatusView, 'accounts'>> {
   return {
@@ -43,7 +43,7 @@ async function botDefaultAccount(access: BotGoogleAccess): Promise<string | null
 export async function readGoogleStatus(
   connect: GoogleConnect,
   { check }: { check?: boolean },
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   caller: ReturnType<typeof botOfToken>
 ): Promise<GoogleStatusView> {
   const access = caller.kind === 'bot' ? botGoogleAccess(caller.bot) : null

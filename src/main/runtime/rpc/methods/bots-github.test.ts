@@ -16,7 +16,7 @@ vi.mock('../../../git/command-runner/hosted-cli/gh-exec-file', () => ({
 }))
 
 const CLOUD_STATE = {
-  installUrl: 'https://github.com/apps/orca/installations/new',
+  installUrl: 'https://github.com/apps/whale/installations/new',
   account: { userId: '1', login: 'owner' },
   installations: [{ installationId: '2', accountLogin: 'acme', repositories: null }],
   defaultBotId: null

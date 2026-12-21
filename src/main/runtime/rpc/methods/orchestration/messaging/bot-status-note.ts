@@ -1,5 +1,5 @@
 // A bot's `send --type status` to another bot or its own other chat wakes no one: where its work
-// stands lives on an item, so Orca records it there and the other bot reads it when it needs it.
+// stands lives on an item, so Whale records it there and the other bot reads it when it needs it.
 import {
   BOT_ITEM_OPEN_STATUSES,
   isOpenBotItemStatus
@@ -12,7 +12,7 @@ import type { Bot } from '../../../../../../shared/bot-types'
 import type { BotItemRecord } from '../../../../../bots/bot-items-schema'
 import type { BotItemsRemote } from '../../../../../bots/bot-items-ops'
 import { OrchestrationError } from '../../../../orchestration/orchestration-error'
-import type { OrcaRuntimeService } from '../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../whale-runtime'
 import type { RpcContext } from '../../../core'
 import { assertNoWaitingAsk, itemUidOfRequest } from './bot-status-waiting-ask'
 import { resolveItem } from '../../bots-items-write-support'
@@ -37,7 +37,7 @@ type StatusMail = { subject: string; body?: string; item?: string; images?: read
 const CANDIDATES_SHOWN = 6
 
 const STATUS_FILES_REFUSAL =
-  "A status is recorded on an item, which takes no files this way. Nothing was sent. Attach them with `orca bot item comment <n> --text '...' --file <path>`."
+  "A status is recorded on an item, which takes no files this way. Nothing was sent. Attach them with `whale bot item comment <n> --text '...' --file <path>`."
 
 /** Whether a bot's own status send (not an item comment, paired mail or a group room's) is recorded
  *  instead of sent. */
@@ -53,10 +53,10 @@ function isRecordedStatus(
   )
 }
 
-/** The bot whose own status send this is, when Orca records it instead of sending it; null for any
+/** The bot whose own status send this is, when Whale records it instead of sending it; null for any
  *  other mail. Read before `--item` routing and `--file` claims, which a recorded status skips. */
 export async function recordedStatusSender(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   mail: { params: { type?: string }; messageId?: string; to: string },
   sender: OrchestrationPartyIdentity,
   callerSessionId: string | undefined
@@ -134,7 +134,7 @@ export async function statusNoteInstead(
 }
 
 async function recordBotStatusNote(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   acting: ActingSender & { bot: Bot; sessionId: string },
   target: Bot,
   mail: StatusMail
@@ -145,7 +145,7 @@ async function recordBotStatusNote(
   const store = runtime.botItems.store()
   const item = await statusItem(runtime, store, acting, mail.item)
   const text = `Status from ${acting.bot.name} for ${target.name}: ${mail.subject}${mail.body?.trim() ? `\n\n${mail.body}` : ''}`
-  await store.orcaComment(item.uid, text, 'bot-status')
+  await store.whaleComment(item.uid, text, 'bot-status')
   const owner = runtime.bots.list().find((bot) => bot.id === item.ownerBotId)?.name ?? 'its bot'
   const n = item.number
   // The bot's own other chat is the reader there, not the bot by name.
@@ -154,14 +154,14 @@ async function recordBotStatusNote(
     recorded: { item: item.number, bot: owner },
     messages: [],
     recipients: 0,
-    next: `Recorded on item ${n}; NOT delivered, ${reader} won't see it until it reads that item (\`orca bot item show ${n}\`). If ${reader} must act on this (an approval, a stop, an instruction), send it as a handoff instead.`
+    next: `Recorded on item ${n}; NOT delivered, ${reader} won't see it until it reads that item (\`whale bot item show ${n}\`). If ${reader} must act on this (an approval, a stop, an instruction), send it as a handoff instead.`
   }
 }
 
 /** The item the status is about: the one `--item` names, the worker's, the item request that woke
  *  the turn, or the sending chat's one open item. Never a guess between several. */
 async function statusItem(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   store: BotItemsRemote,
   acting: ActingSender & { bot: Bot; sessionId: string },
   named: string | undefined
@@ -179,7 +179,7 @@ async function statusItem(
     if (!item) {
       throw new OrchestrationError(
         'not_found',
-        `No item ${trimmed} on this computer, so nothing was recorded. \`orca bot item list\` lists yours.`
+        `No item ${trimmed} on this computer, so nothing was recorded. \`whale bot item list\` lists yours.`
       )
     }
     if (!isOpenBotItemStatus(item.status)) {
@@ -228,11 +228,11 @@ function pickOne(open: OpenItems): BotItemRecord {
   if (items.length === 0) {
     throw new OrchestrationError(
       'invalid_argument',
-      "No open item to record this status on, so nothing was sent. If the other bot needs to act, use --type question or --type handoff; if it is waiting on your answer, reply to its message with `orca orchestration reply --id <msg>`; to record status on your own item, pass --item <n> or run `orca bot item comment <n> --text '...'`; otherwise there is nothing to send, so tell your owner that, and don't make an item to hold it or offer to send it as a message."
+      "No open item to record this status on, so nothing was sent. If the other bot needs to act, use --type question or --type handoff; if it is waiting on your answer, reply to its message with `whale orchestration reply --id <msg>`; to record status on your own item, pass --item <n> or run `whale bot item comment <n> --text '...'`; otherwise there is nothing to send, so tell your owner that, and don't make an item to hold it or offer to send it as a message."
     )
   }
   throw new OrchestrationError(
     'invalid_argument',
-    `A status is recorded on the item it is about, and this chat has several open items: ${listed(open)}. Nothing was sent. To answer a bot waiting on you, reply to its message (\`orca orchestration reply --id <msg>\`). Otherwise send it again once, with --item <n> for the one item it is about; if it is about none of them, there is nothing to record, so don't make an item to hold it or offer to send it as a message.`
+    `A status is recorded on the item it is about, and this chat has several open items: ${listed(open)}. Nothing was sent. To answer a bot waiting on you, reply to its message (\`whale orchestration reply --id <msg>\`). Otherwise send it again once, with --item <n> for the one item it is about; if it is about none of them, there is nothing to record, so don't make an item to hold it or offer to send it as a message.`
   )
 }

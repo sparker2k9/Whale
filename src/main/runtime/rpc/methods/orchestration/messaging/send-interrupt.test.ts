@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { parseOrcaSessionAddress } from '../../../../../../shared/agent-session/identity/orca-session-address'
+import { parseWhaleSessionAddress } from '../../../../../../shared/agent-session/identity/whale-session-address'
 import { AGENT_JOURNAL_THREAD_SCOPE } from '../../../../../../shared/agent-session/journal/agent-session-journal-types'
 import { agentJournalSubmissionKey } from '../../../../../../shared/agent-session/journal/agent-session-journal-item-key'
 import { setStructuredAgentSessionHost } from '../../../../../native-chat/agent-session-wire/host/structured-agent-session-registry'
@@ -21,7 +21,7 @@ import { eraseRpcMethods } from '../../../core'
 import { createOrchestrationRpcHarness } from '../rpc-test-harness'
 import { ORCHESTRATION_SEND_METHODS } from './send-methods'
 
-const CHAT_ASSIGNEE = `orca_session_id:${HOST_TEST_SESSION}`
+const CHAT_ASSIGNEE = `whale_session_id:${HOST_TEST_SESSION}`
 
 async function providerTurn(
   rig: QueuedMessageTestRig,
@@ -60,7 +60,7 @@ function wireStructuredDelivery(
       const custody = structuredMailboxCustody(handle, db)
       return typeof custody === 'object' ? custody : null
     },
-    getCliCommand: () => 'orca',
+    getCliCommand: () => 'whale',
     senderSnapshot: () => ({ name: null, agent: null }),
     host: createStructuredMailboxPointerHost()
   })
@@ -185,7 +185,7 @@ describe('orchestration.send --interrupt (chat workers)', () => {
     expect(rig.starts.mock.calls.length).toBe(startsBefore)
 
     expect(db.getDispatchContextById(dispatch.id)?.status).toBe('dispatched')
-    const chatSessionId = parseOrcaSessionAddress(CHAT_ASSIGNEE)!
+    const chatSessionId = parseWhaleSessionAddress(CHAT_ASSIGNEE)!
     await expect(
       harness.call(
         'orchestration.send',
@@ -206,7 +206,7 @@ describe('orchestration.send --interrupt (chat workers)', () => {
             address: CHAT_ASSIGNEE,
             terminalHandle: null,
             paneKey: null,
-            orcaSessionId: chatSessionId,
+            whaleSessionId: chatSessionId,
             sessionId: chatSessionId,
             workspaceId: 'ws-1'
           }

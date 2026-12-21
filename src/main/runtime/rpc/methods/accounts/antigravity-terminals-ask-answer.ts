@@ -1,4 +1,4 @@
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../whale-runtime'
 import type { getAntigravityAccountService } from '../../../../antigravity/native-account-host'
 import type {
   AntigravityAccountSelectResult,
@@ -9,7 +9,7 @@ import { withAntigravityChatBackend } from './antigravity-chat-backend'
 /** Answers the Ask a switch to `accountId` left on the host's agy terminals. It selects nothing, so
  *  it can never undo a later switch. */
 export async function answerAntigravityTerminalsAsk(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   target: AntigravityAccountTarget,
   accountId: string,
   service: Awaited<ReturnType<typeof getAntigravityAccountService>>

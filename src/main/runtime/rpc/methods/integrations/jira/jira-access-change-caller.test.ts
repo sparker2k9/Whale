@@ -1,7 +1,7 @@
 import { expect, it, vi } from 'vitest'
 import { ORCHESTRATION_PERSON_APPROVALS_CLIENT_CAPABILITY } from '../../../../../../shared/orchestration/orchestration-runtime-capabilities'
 import { CLI_AGENT_CALLER_CLIENT_CAPABILITY } from '../../../../../../shared/remote-runtime/cli-agent-caller-capability'
-import type { OrcaRuntimeService } from '../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../whale-runtime'
 import { RpcDispatcher } from '../../../dispatcher'
 import type { RpcDispatchStreamingOptions } from '../../../dispatch/dispatcher-stream-options'
 import { JIRA_METHODS } from './jira'
@@ -51,7 +51,7 @@ it('refuses Jira credential changes from a CLI over a pairing while leaving read
   }
   const dispatcher = new RpcDispatcher({
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the dispatcher reads the runtime id; these handlers call only the stubbed methods.
-    runtime: runtime as unknown as OrcaRuntimeService,
+    runtime: runtime as unknown as WhaleRuntimeService,
     methods: JIRA_METHODS
   })
   const call = (method: string, params: unknown, options: RpcDispatchStreamingOptions) =>

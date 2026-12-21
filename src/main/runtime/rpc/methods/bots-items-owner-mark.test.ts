@@ -17,7 +17,7 @@ import {
 import { BOT_ITEMS_OWNER_METHODS } from './bots-items-owner-methods'
 
 const profile = vi.hoisted(() => ({ path: '/profiles/a' }))
-vi.mock('../../../orca-profiles/profile-storage-paths', () => ({
+vi.mock('../../../whale-profiles/profile-storage-paths', () => ({
   getProfileUserDataPath: () => profile.path
 }))
 
@@ -345,7 +345,7 @@ it('lands a mark another device writes during the items read after the prune, so
 })
 
 it('reads the facts of only the named items of the bot', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'orca-item-marks-'))
+  const dir = await mkdtemp(join(tmpdir(), 'whale-item-marks-'))
   const store = BotItemsStore.open(join(dir, 'items.sqlite'))
   try {
     const add = (ownerBotId: string) =>

@@ -43,7 +43,7 @@ import {
   SheetsWriteParams
 } from '../../../../shared/rpc-contract/google-files-params'
 import { defineMethod } from '../core'
-import { attributedGoogleText, googleApiForCaller, googleWriteAskedBy } from '../google-caller-api'
+import { attributedGoogleText, googleApiFWhaleller, googleWriteAskedBy } from '../google-caller-api'
 
 export const GOOGLE_FILES_METHODS = [
   defineMethod({
@@ -52,7 +52,7 @@ export const GOOGLE_FILES_METHODS = [
     share: 'not-shared',
     params: DriveSearchParams,
     handler: async (params, context) =>
-      searchDrive(await googleApiForCaller(params, context), params)
+      searchDrive(await googleApiFWhaleller(params, context), params)
   }),
   defineMethod({
     name: 'google.drive.list',
@@ -60,14 +60,15 @@ export const GOOGLE_FILES_METHODS = [
     share: 'not-shared',
     params: DriveListParams,
     handler: async (params, context) =>
-      searchDrive(await googleApiForCaller(params, context), { ...params, in: params.folder })
+      searchDrive(await googleApiFWhaleller(params, context), { ...params, in: params.folder })
   }),
   defineMethod({
     name: 'google.drive.read',
     permission: 'workspace',
     share: 'not-shared',
     params: DriveReadParams,
-    handler: async (params, context) => readDrive(await googleApiForCaller(params, context), params)
+    handler: async (params, context) =>
+      readDrive(await googleApiFWhaleller(params, context), params)
   }),
   defineMethod({
     name: 'google.drive.download',
@@ -75,7 +76,7 @@ export const GOOGLE_FILES_METHODS = [
     share: 'not-shared',
     params: DriveDownloadParams,
     handler: async (params, context) =>
-      downloadDrive(await googleApiForCaller(params, context), params.ref)
+      downloadDrive(await googleApiFWhaleller(params, context), params.ref)
   }),
   defineMethod({
     name: 'google.drive.upload',
@@ -83,7 +84,7 @@ export const GOOGLE_FILES_METHODS = [
     share: 'not-shared',
     params: DriveUploadParams,
     handler: async (params, context) =>
-      uploadDrive(await googleApiForCaller(params, context, [], context.signal), {
+      uploadDrive(await googleApiFWhaleller(params, context, [], context.signal), {
         ...params,
         askedBy: await googleWriteAskedBy(params, context)
       })
@@ -94,7 +95,7 @@ export const GOOGLE_FILES_METHODS = [
     share: 'not-shared',
     params: DriveMkdirParams,
     handler: async (params, context) =>
-      makeFolder(await googleApiForCaller(params, context, [], context.signal), {
+      makeFolder(await googleApiFWhaleller(params, context, [], context.signal), {
         ...params,
         askedBy: await googleWriteAskedBy(params, context)
       })
@@ -105,7 +106,7 @@ export const GOOGLE_FILES_METHODS = [
     share: 'not-shared',
     params: DriveMoveParams,
     handler: async (params, context) =>
-      moveDrive(await googleApiForCaller(params, context, [], context.signal), params)
+      moveDrive(await googleApiFWhaleller(params, context, [], context.signal), params)
   }),
   defineMethod({
     name: 'google.drive.share',
@@ -113,7 +114,7 @@ export const GOOGLE_FILES_METHODS = [
     share: 'not-shared',
     params: DriveShareParams,
     handler: async (params, context) =>
-      shareDrive(await googleApiForCaller(params, context), {
+      shareDrive(await googleApiFWhaleller(params, context), {
         ...params,
         askedBy: await googleWriteAskedBy(params, context)
       })
@@ -123,7 +124,7 @@ export const GOOGLE_FILES_METHODS = [
     permission: 'workspace',
     share: 'not-shared',
     params: DocsReadParams,
-    handler: async (params, context) => readDoc(await googleApiForCaller(params, context), params)
+    handler: async (params, context) => readDoc(await googleApiFWhaleller(params, context), params)
   }),
   defineMethod({
     name: 'google.docs.create',
@@ -131,7 +132,7 @@ export const GOOGLE_FILES_METHODS = [
     share: 'not-shared',
     params: DocsCreateParams,
     handler: async (params, context) =>
-      createDoc(await googleApiForCaller(params, context, [], context.signal), {
+      createDoc(await googleApiFWhaleller(params, context, [], context.signal), {
         ...params,
         askedBy: await googleWriteAskedBy(params, context)
       })
@@ -141,7 +142,8 @@ export const GOOGLE_FILES_METHODS = [
     permission: 'workspace',
     share: 'not-shared',
     params: DocsAppendParams,
-    handler: async (params, context) => appendDoc(await googleApiForCaller(params, context), params)
+    handler: async (params, context) =>
+      appendDoc(await googleApiFWhaleller(params, context), params)
   }),
   defineMethod({
     name: 'google.docs.replace',
@@ -149,7 +151,7 @@ export const GOOGLE_FILES_METHODS = [
     share: 'not-shared',
     params: DocsReplaceParams,
     handler: async (params, context) =>
-      replaceInDoc(await googleApiForCaller(params, context), params)
+      replaceInDoc(await googleApiFWhaleller(params, context), params)
   }),
   defineMethod({
     name: 'google.docs.comment',
@@ -157,7 +159,7 @@ export const GOOGLE_FILES_METHODS = [
     share: 'not-shared',
     params: DocsCommentParams,
     handler: async (params, context) =>
-      commentOnDoc(await googleApiForCaller(params, context), {
+      commentOnDoc(await googleApiFWhaleller(params, context), {
         ...params,
         text: (await attributedGoogleText(params.text, params, context)) ?? params.text
       })
@@ -168,14 +170,15 @@ export const GOOGLE_FILES_METHODS = [
     share: 'not-shared',
     params: SheetsCreateParams,
     handler: async (params, context) =>
-      createSheet(await googleApiForCaller(params, context), params.title)
+      createSheet(await googleApiFWhaleller(params, context), params.title)
   }),
   defineMethod({
     name: 'google.sheets.read',
     permission: 'workspace',
     share: 'not-shared',
     params: SheetsReadParams,
-    handler: async (params, context) => readSheet(await googleApiForCaller(params, context), params)
+    handler: async (params, context) =>
+      readSheet(await googleApiFWhaleller(params, context), params)
   }),
   defineMethod({
     name: 'google.sheets.write',
@@ -183,7 +186,7 @@ export const GOOGLE_FILES_METHODS = [
     share: 'not-shared',
     params: SheetsWriteParams,
     handler: async (params, context) =>
-      writeSheet(await googleApiForCaller(params, context), params)
+      writeSheet(await googleApiFWhaleller(params, context), params)
   }),
   defineMethod({
     name: 'google.sheets.append',
@@ -191,7 +194,7 @@ export const GOOGLE_FILES_METHODS = [
     share: 'not-shared',
     params: SheetsAppendParams,
     handler: async (params, context) =>
-      appendSheet(await googleApiForCaller(params, context), params)
+      appendSheet(await googleApiFWhaleller(params, context), params)
   }),
   defineMethod({
     name: 'google.sheets.upsert',
@@ -199,6 +202,6 @@ export const GOOGLE_FILES_METHODS = [
     share: 'not-shared',
     params: SheetsUpsertParams,
     handler: async (params, context) =>
-      upsertSheet(await googleApiForCaller(params, context), params)
+      upsertSheet(await googleApiFWhaleller(params, context), params)
   })
 ] as const

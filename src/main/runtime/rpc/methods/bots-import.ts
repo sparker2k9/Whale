@@ -1,5 +1,5 @@
 // Bringing a bot over from another app: the bots other apps keep on this host, and the plan and summary
-// cards the new bot puts in its chat (`orca bot import plan|done`).
+// cards the new bot puts in its chat (`whale bot import plan|done`).
 import { randomUUID } from 'node:crypto'
 import { homedir } from 'node:os'
 import { botImportDoneBody, botImportPlanBody } from '../../../../shared/bots/bot-import-cards'
@@ -14,11 +14,11 @@ import { botOfSession } from '../../../bots/bot-session-tabs'
 import { LOOK_AROUND_REFUSAL } from '../../../bots/bot-look-around-policy'
 import { refuseBotGroupRoomCard } from '../../../bots/bot-group-session-access'
 import { getStructuredAgentSessionHost } from '../../../native-chat/agent-session-wire/host/structured-agent-session-registry'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 import { defineMethod, InvalidArgumentError } from '../core'
 
 function callingBot(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   callerSessionId: string,
   pairedDeviceId: string | undefined
 ) {
@@ -40,7 +40,7 @@ async function writeCard(sessionId: string, body: AgentJournalPlainStatusItem, k
   // Null for a session this host doesn't run.
   const destination = await host?.captureAgentStartDestination(sessionId)
   if (!host || !destination) {
-    throw new InvalidArgumentError('Run this from your chat in Orca.')
+    throw new InvalidArgumentError('Run this from your chat in Whale.')
   }
   await host.appendAgentStart(
     destination,

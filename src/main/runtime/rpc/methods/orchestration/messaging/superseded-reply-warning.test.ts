@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ORCHESTRATION_CONTRACT_VERSION } from '../../../../../../shared/orchestration/orchestration-runtime-capabilities'
-import { OrcaRuntimeService } from '../../../../orca-runtime'
+import { WhaleRuntimeService } from '../../../../whale-runtime'
 import { OrchestrationDb } from '../../../../orchestration/db/orchestration-db'
 import { RpcDispatcher } from '../../../dispatcher'
 import { ORCHESTRATION_METHODS } from '../orchestration'
@@ -21,7 +21,7 @@ describe('a reply to mail its sender has since followed up', () => {
 
   beforeEach(() => {
     db = new OrchestrationDb(':memory:')
-    const runtime = new OrcaRuntimeService(null)
+    const runtime = new WhaleRuntimeService(null)
     vi.spyOn(runtime, 'getTerminalHandleForPaneKey').mockReturnValue(null)
     vi.spyOn(runtime, 'getLiveTerminalPaneKey').mockImplementation((h) => PANES[h] ?? null)
     vi.spyOn(runtime, 'getTerminalPaneKey').mockImplementation((h) => PANES[h] ?? null)
@@ -58,7 +58,7 @@ describe('a reply to mail its sender has since followed up', () => {
   it('still sends, and names newer mail on the same thread, read or unread', async () => {
     const stale = mail('term_lead', 'term_helper', 'Sign-in in progress')
     const newer = mail('term_lead', 'term_helper', 'Signed in', stale.id)
-    db.markAsRead([newer.id], { kind: 'orca' })
+    db.markAsRead([newer.id], { kind: 'whale' })
     mail('term_lead', 'term_other', 'Mail to someone else')
 
     expect(await replyWarnings(stale.id)).toEqual([

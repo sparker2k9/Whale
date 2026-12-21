@@ -16,7 +16,7 @@ import { isOwnersView } from '../../../bots/team-share/teammate-view-caller'
 import type { RpcContext } from '../core'
 import { ownerOnly } from './bots-caller-gates'
 
-const REFUSAL = 'Only your owner changes items this way, in Orca.'
+const REFUSAL = 'Only your owner changes items this way, in Whale.'
 
 function pairedPersonOf(context: RpcContext): BotChatPerson | null {
   const { caller } = context
@@ -24,7 +24,7 @@ function pairedPersonOf(context: RpcContext): BotChatPerson | null {
     return null
   }
   const connectionClaim =
-    context.clientKind === 'mobile' ? undefined : (context.deviceSelf?.orcaAccount() ?? null)
+    context.clientKind === 'mobile' ? undefined : (context.deviceSelf?.whaleAccount() ?? null)
   const claim = context.runtime.pairedDeviceAccount?.(caller.deviceId, connectionClaim)
   if (!claim?.id) {
     return null

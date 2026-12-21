@@ -4,7 +4,7 @@ import { InvalidArgumentError, type RpcContext } from '../core'
 
 /** The bot `botId` names, else the calling chat's; a session id names a chat only on its own host,
  *  so a paired client's claim names none. */
-export function namedOrCallerBot(
+export function namedWhalellerBot(
   params: { botId?: string; callerSessionId?: string },
   context: Pick<RpcContext, 'runtime' | 'pairedDeviceId'>
 ): { bot: Bot; caller: string | undefined; callerBot: Bot | null } {

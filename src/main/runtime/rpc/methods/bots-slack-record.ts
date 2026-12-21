@@ -10,7 +10,7 @@ import {
   type BotSlackLink
 } from '../../../../shared/bot-types'
 import { CONNECT_ACCOUNT_CHANGED } from '../../../../shared/connectors/connector-cloud-contract'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 
 function nextSlackApps(bot: Pick<Bot, 'slack' | 'slackApps'>, set: BotSlackApp): BotSlackApp[] {
   const apps = botSlackApps(bot)
@@ -29,7 +29,7 @@ export type SlackRecordChange =
     }
 
 export async function recordSlack(
-  runtime: Pick<OrcaRuntimeService, 'bots'>,
+  runtime: Pick<WhaleRuntimeService, 'bots'>,
   botId: string,
   change: SlackRecordChange
 ): Promise<BotSlackResult<undefined>> {

@@ -1,4 +1,4 @@
-// Which of Orca's copies of agent CLIs are installed, for agent detection.
+// Which of Whale's copies of agent CLIs are installed, for agent detection.
 
 import {
   installedManagedAgentCommand,
@@ -9,7 +9,7 @@ import {
   type ManagedAgentCliId
 } from '../../../../managed-agent-cli/managed-agent-cli-registry'
 import { runtimeReleaseMayBePublished } from '../../../../node-runtime/managed-runtime-release'
-import { getProfileUserDataPath } from '../../../../orca-profiles/profile-storage-paths'
+import { getProfileUserDataPath } from '../../../../whale-profiles/profile-storage-paths'
 import { provideInstalledManagedAgents } from '../../../../preflight/managed-agent-detection'
 import { notifyAgentsRefreshedOnHost } from '../../../../preflight/agents-refreshed-on-host'
 import { provideWindowsCodexAppRegistryReader } from '../../../../../shared/shell/command-resolution/codex-app-launcher'
@@ -24,7 +24,7 @@ function rememberedManagedAgents(): ManagedAgentCliId[] {
 }
 
 /** An installed copy is an installed agent to menus and Settings. Until launch reclaim has read
- *  Orca's releases, detection looks for them itself, so no reader waits for that read. */
+ *  Whale's releases, detection looks for them itself, so no reader waits for that read. */
 export function provideManagedAgentDetection(): void {
   if (process.platform === 'win32') {
     provideWindowsCodexAppRegistryReader({
@@ -58,13 +58,13 @@ export function provideManagedAgentDetection(): void {
       }
       return found
     } catch (error) {
-      console.warn('[managed-runtime] Orca-installed agents left out of detection:', error)
+      console.warn('[managed-runtime] Whale-installed agents left out of detection:', error)
       return []
     }
   })
 }
 
-/** Launch reclaim has read Orca's releases: detection answers from them from now on, and a copy the
+/** Launch reclaim has read Whale's releases: detection answers from them from now on, and a copy the
  *  disk check counted that the read found unusable (damaged, another platform's) is announced. */
 export function noteManagedReleasesRead(): void {
   noteLaunchReleasesRecorded()

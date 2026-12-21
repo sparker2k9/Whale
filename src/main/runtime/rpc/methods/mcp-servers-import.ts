@@ -21,12 +21,12 @@ import {
 } from '../../../mcp-servers/agent-configs/agent-mcp-import'
 import { AgentMcpConfigEditError } from '../../../mcp-servers/agent-configs/agent-mcp-config-removal'
 import { hasMcpAgentProblem } from '../../../mcp-servers/mcp-agent-problems'
-import { thisAppOrcaCliLauncher } from '../../../cli/launchers/this-app-orca-cli-launcher'
+import { thisAppWhaleCliLauncher } from '../../../cli/launchers/this-app-whale-cli-launcher'
 import { terminalMcpAdapterFor } from '../../../mcp-servers/terminal/terminal-mcp-adapters'
 import { addMcpServers } from '../../../mcp-servers/mcp-host-list-add'
 import { findOwnMcpServer, readMcpAgentFiles } from '../../../mcp-servers/mcp-host-list-file-reads'
 import { McpServersError } from '../../../mcp-servers/mcp-servers-error'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 import type { RpcContext } from '../core'
 
 export { copyAgentMcpServer, listAgentMcpServers, moveAgentMcpServer }
@@ -36,14 +36,14 @@ const isLocal = (executionHostId: string | null | undefined): boolean =>
 
 /**
  * Which agents' new sessions on this host get its list: Grok, Cursor and Droid once the user let
- * Orca into their own file, the others when their terminal takes the servers and no launch learned
- * otherwise. Orca launches no other agent (Gemini CLI) with the list.
+ * Whale into their own file, the others when their terminal takes the servers and no launch learned
+ * otherwise. Whale launches no other agent (Gemini CLI) with the list.
  */
 async function hostListReaches(agents: readonly string[]): Promise<AgentMcpReach> {
   // The consent is read only when a file-based agent is asked about.
   const asksFiles = agents.some((agent) => MCP_FILE_AGENTS.some((fileAgent) => fileAgent === agent))
   const hasLauncher = asksFiles
-    ? thisAppOrcaCliLauncher(getAppEnvironment().getPath('userData')) !== null
+    ? thisAppWhaleCliLauncher(getAppEnvironment().getPath('userData')) !== null
     : false
   const agentFiles = asksFiles && hasLauncher ? await readMcpAgentFiles() : null
   return (agent) => {
@@ -56,7 +56,7 @@ async function hostListReaches(agents: readonly string[]): Promise<AgentMcpReach
 }
 
 /** This host's repos, their worktrees and folder workspaces: what a Claude project path maps to. */
-export function agentMcpImportHost(runtime: OrcaRuntimeService): AgentMcpImportHost {
+export function agentMcpImportHost(runtime: WhaleRuntimeService): AgentMcpImportHost {
   return localAgentMcpImportHost(
     getAppEnvironment().getPath('userData'),
     async () => {
@@ -81,11 +81,11 @@ export function agentMcpImportHost(runtime: OrcaRuntimeService): AgentMcpImportH
 function editFailure(error: AgentMcpConfigEditError): string {
   switch (error.reason) {
     case 'changed':
-      return `${error.path} changed after Orca listed it, so the server stays there too. Refresh and move it again.`
+      return `${error.path} changed after Whale listed it, so the server stays there too. Refresh and move it again.`
     case 'unparseable':
-      return `Orca couldn’t read ${error.path}, so the server stays there too.`
+      return `Whale couldn’t read ${error.path}, so the server stays there too.`
     case 'not-editable':
-      return `Orca couldn’t take the server out of ${error.path} safely, so it stays there too.`
+      return `Whale couldn’t take the server out of ${error.path} safely, so it stays there too.`
     case 'locked':
       return `Claude Code was saving ${error.path}, so the server stays there too. Try again in a moment.`
   }
@@ -113,8 +113,8 @@ export async function importAgentMcpServer(
     { workspaces, agentsOff },
     keepsCopies
   ) => {
-    // Already Orca's (a copy an agent Orca's list doesn't reach kept after a Move): nothing is added
-    // twice. A Move that takes copies out adds its own, scoped like them: Orca's may reach less.
+    // Already Whale's (a copy an agent Whale's list doesn't reach kept after a Move): nothing is added
+    // twice. A Move that takes copies out adds its own, scoped like them: Whale's may reach less.
     const definition = agentMcpServerMergeKey('', server)
     const existing = keepsCopies
       ? await findOwnMcpServer((own) => agentMcpServerMergeKey('', own) === definition)
@@ -141,7 +141,7 @@ export async function importAgentMcpServer(
     if (!added) {
       throw error
     }
-    // It's in Orca's list now even though an agent file kept its copy: every client re-reads.
+    // It's in Whale's list now even though an agent file kept its copy: every client re-reads.
     context.runtime.notifyMcpServersChanged()
     throw error instanceof AgentMcpConfigEditError ? new Error(editFailure(error)) : error
   }

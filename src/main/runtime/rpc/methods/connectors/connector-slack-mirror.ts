@@ -1,4 +1,4 @@
-// The owner's Slack thread switch and post actions for a bot's chat, from Orca or a phone; an agent's
+// The owner's Slack thread switch and post actions for a bot's chat, from Whale or a phone; an agent's
 // CLI never changes who sees the owner's words.
 import {
   ConnectorSlackMirrorPost,
@@ -7,12 +7,12 @@ import {
 } from '../../../../../shared/rpc-contract/connectors/connector-params'
 import { defineMethod } from '../../core'
 import { ownerOnly } from '../bots-caller-gates'
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../whale-runtime'
 import type { SlackMirror } from '../../../../external-conversations/slack-mirror'
 
 const REFUSAL = 'Only the owner can change what posts to Slack'
 
-function requireMirror(runtime: Pick<OrcaRuntimeService, 'getSlackMirror'>): SlackMirror {
+function requireMirror(runtime: Pick<WhaleRuntimeService, 'getSlackMirror'>): SlackMirror {
   const mirror = runtime.getSlackMirror()
   if (!mirror) {
     throw new Error('connectors_disabled')

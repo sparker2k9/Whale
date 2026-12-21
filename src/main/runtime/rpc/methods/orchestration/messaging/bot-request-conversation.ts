@@ -3,9 +3,9 @@
 // request went nowhere.
 import type { Bot } from '../../../../../../shared/bot-types'
 import {
-  formatOrcaSessionAddress,
-  isOrcaSessionId
-} from '../../../../../../shared/agent-session/identity/orca-session-address'
+  formatWhaleSessionAddress,
+  isWhaleSessionId
+} from '../../../../../../shared/agent-session/identity/whale-session-address'
 import {
   closeBotSession,
   requireStructuredHost,
@@ -15,12 +15,12 @@ import { showBotSessionTab } from '../../../../../bots/bot-session-tab-show'
 import { botRequestChatTitle, type BotRequestRecord } from '../../../../../bots/bot-request-view'
 import { teammateTabListKey } from '../../../../../bots/team-share/teammate-rules'
 import { OrchestrationError } from '../../../../orchestration/orchestration-error'
-import type { OrcaRuntimeService } from '../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../whale-runtime'
 
 /** The chat `--chat new` starts in the bot's home; it acts for whom the request is for. A teammate's
  *  is theirs, in their list, whoever else their sending turn was answering. */
 async function requestConversation(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   bot: Bot,
   record: BotRequestRecord,
   from: string,
@@ -46,10 +46,10 @@ async function requestConversation(
 
 /** Admits a reserved request into a chat of its own; when it goes nowhere the chat is closed again
  *  and the reservation given back. The chat gets a tab in the bot's home and lists under the bot like
- *  a chat opened from the tab bar, whoever it acts for: the owner's Orca holds it either way, in the
+ *  a chat opened from the tab bar, whoever it acts for: the owner's Whale holds it either way, in the
  *  list of the `teammate` who sent it, else the owner's. */
 export async function admitInNewChat(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   bot: Bot,
   record: BotRequestRecord,
   from: string,
@@ -91,7 +91,7 @@ export async function admitInNewChat(
 /** The request is already delivered, so a tab that can't be shown only leaves the chat in the bot's
  *  Chats, where it was before; reopening it from there publishes the same tab. */
 async function showConversationTab(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   bot: Bot,
   sessionId: string
 ): Promise<void> {
@@ -101,8 +101,8 @@ async function showConversationTab(
 }
 
 export function sessionAddress(sessionId: string): string {
-  if (!isOrcaSessionId(sessionId)) {
+  if (!isWhaleSessionId(sessionId)) {
     throw new OrchestrationError('bot_not_found', 'That bot has no conversation to mail.')
   }
-  return formatOrcaSessionAddress(sessionId)
+  return formatWhaleSessionAddress(sessionId)
 }

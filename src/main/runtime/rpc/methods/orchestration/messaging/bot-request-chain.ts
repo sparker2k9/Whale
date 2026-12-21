@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto'
 import type { Bot } from '../../../../../../shared/bot-types'
 import type { BotActingTurn } from '../../../../../bots/bot-request-asker'
 import type { OrchestrationDb } from '../../../../orchestration/db/orchestration-db'
-import { createChatOrcaSessionIdResolver } from '../../../../orchestration/addressing/session-lineage/canonical-orca-session-id'
+import { createChatWhaleSessionIdResolver } from '../../../../orchestration/addressing/session-lineage/canonical-whale-session-id'
 
 export type BotRequestChain = {
   /** The new request's hop: 1 from a person's turn, one past the deepest request that woke the turn. */
@@ -15,7 +15,7 @@ export type BotRequestChain = {
   turnKey: string | null
 }
 
-/** Read from Orca's records of the waking requests, never from the sender's text. */
+/** Read from Whale's records of the waking requests, never from the sender's text. */
 export function botRequestChain(
   db: OrchestrationDb,
   sessionId: string | null,
@@ -49,7 +49,7 @@ export function botRequestSendKey(
   const digest = createHash('sha256')
     .update(JSON.stringify([text.subject, text.body ?? '']))
     .digest('hex')
-  const root = createChatOrcaSessionIdResolver()
+  const root = createChatWhaleSessionIdResolver()
   const landsIn = chat === null ? null : root(chat)
   const home = bot.chatSessionId === null ? null : root(bot.chatSessionId)
   return JSON.stringify([turnKey, bot.id, purpose, digest, landsIn === home ? null : landsIn])

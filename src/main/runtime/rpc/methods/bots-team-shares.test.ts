@@ -130,7 +130,7 @@ it('refuses a teammate’s invite, removal or resend in the handler too, the sha
 })
 
 it('refuses the owner’s invite, removal or resend while sharing is off, the share list untouched', async () => {
-  delete process.env.ORCA_TEST_TEAM_SHARING
+  delete process.env.WHALE_TEST_TEAM_SHARING
   const update = vi.fn()
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the handlers read only these context fields before refusing.
   const context = {

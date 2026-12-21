@@ -19,7 +19,7 @@ import {
 } from './sending-bot-turn.test-fixture'
 import { turnActsForOwner } from '../../../../../bots/bot-request-asker'
 import { setStructuredAgentSessionHost } from '../../../../../native-chat/agent-session-wire/host/structured-agent-session-registry'
-import { OrcaRuntimeService } from '../../../../orca-runtime'
+import { WhaleRuntimeService } from '../../../../whale-runtime'
 import { OrchestrationDb } from '../../../../orchestration/db/orchestration-db'
 import type { OrchestrationEnvironmentTransport } from '../../../../orchestration/federation/environment-transport'
 import type { OrchestrationSessionCaller } from '../../../../orchestration/addressing/orchestration-caller-identity'
@@ -29,7 +29,7 @@ import { ORCHESTRATION_METHODS } from '../orchestration'
 import { ORCHESTRATION_REPLY_METHOD } from '../messaging/reply-method'
 import { notifyPeerMailQueued } from '../../../../orchestration/federation/peer-mail/peer-mail-waiters'
 import { structuredMailMessage } from '../../../../orchestration/mailbox/structured-mail/structured-mail-source'
-import { OrcaRuntimeRpcServer } from '../../../server/runtime-rpc'
+import { WhaleRuntimeRpcServer } from '../../../server/runtime-rpc'
 import { STATUS_METHODS } from '../../host-management/status'
 import { TERMINAL_QUERY_METHODS } from '../../terminal/terminal-query-methods'
 
@@ -44,8 +44,8 @@ vi.mock(
 
 const A_PANE = 'tab_a:aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
 const B_PANE = 'tab_b:bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'
-const CHAT_ON_A = 'orca_session_id:11111111-1111-4111-8111-111111111111'
-const CHAT_ON_B = 'orca_session_id:22222222-2222-4222-8222-222222222222'
+const CHAT_ON_A = 'whale_session_id:11111111-1111-4111-8111-111111111111'
+const CHAT_ON_B = 'whale_session_id:22222222-2222-4222-8222-222222222222'
 const OWNERS_TURN = {
   kind: 'message',
   role: 'user',
@@ -53,9 +53,9 @@ const OWNERS_TURN = {
   typedBy: { by: 'host' }
 }
 
-type Side = { db: OrchestrationDb; runtime: OrcaRuntimeService; dispatcher: RpcDispatcher }
+type Side = { db: OrchestrationDb; runtime: WhaleRuntimeService; dispatcher: RpcDispatcher }
 
-describe('agent mail between paired Orca servers', () => {
+describe('agent mail between paired Whale servers', () => {
   let dir: string
   let a: Side
   let b: Side
@@ -63,7 +63,7 @@ describe('agent mail between paired Orca servers', () => {
   let bClientKind: 'runtime' | 'mobile'
   let aCredential: string
   let hasEnvironment: () => boolean
-  const cliServers = new Map<Side, OrcaRuntimeRpcServer>()
+  const cliServers = new Map<Side, WhaleRuntimeRpcServer>()
 
   async function cli(side: Side, ...args: string[]) {
     for (const name of [
@@ -75,16 +75,16 @@ describe('agent mail between paired Orca servers', () => {
       'ENVIRONMENT',
       'AGENT_LAUNCH_TOKEN'
     ]) {
-      vi.stubEnv(`ORCA_${name}`, '')
+      vi.stubEnv(`WHALE_${name}`, '')
     }
     for (const name of ['ID', 'INCARNATION', 'PROFILE_PATH']) {
-      vi.stubEnv(`ORCA_RUNTIME_SOURCE_${name}`, '')
+      vi.stubEnv(`WHALE_RUNTIME_SOURCE_${name}`, '')
     }
     const userDataPath = join(dir, side === a ? 'cli-a' : 'cli-b')
-    vi.stubEnv('ORCA_USER_DATA_PATH', userDataPath)
+    vi.stubEnv('WHALE_USER_DATA_PATH', userDataPath)
     if (!cliServers.has(side)) {
       mkdirSync(userDataPath, { recursive: true })
-      const server = new OrcaRuntimeRpcServer({
+      const server = new WhaleRuntimeRpcServer({
         runtime: side.runtime,
         userDataPath,
         methods: [...STATUS_METHODS, ...TERMINAL_QUERY_METHODS, ...ORCHESTRATION_METHODS]
@@ -108,7 +108,7 @@ describe('agent mail between paired Orca servers', () => {
 
   function openSide(name: string, machine: string, transport?: OrchestrationEnvironmentTransport) {
     const db = new OrchestrationDb(join(dir, `${name}.db`))
-    const runtime = new OrcaRuntimeService(null, undefined, {
+    const runtime = new WhaleRuntimeService(null, undefined, {
       orchestrationEnvironmentTransport: transport
     })
     vi.spyOn(runtime, 'readMachineName').mockReturnValue(machine)
@@ -163,7 +163,7 @@ describe('agent mail between paired Orca servers', () => {
   }
 
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), 'orca-peer-mail-'))
+    dir = mkdtempSync(join(tmpdir(), 'whale-peer-mail-'))
     bCapabilities = (capabilities) => capabilities
     bClientKind = 'runtime'
     aCredential = 'fingerprint_a'
@@ -204,7 +204,7 @@ describe('agent mail between paired Orca servers', () => {
     const orchestrationCaller = {
       address: caller,
       terminalHandle: null,
-      orcaSessionId: caller.slice('orca_session_id:'.length),
+      whaleSessionId: caller.slice('whale_session_id:'.length),
       paneKey: null
     } as unknown as OrchestrationSessionCaller
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: a test double carrying only the fields the code under test reads.
@@ -220,10 +220,10 @@ describe('agent mail between paired Orca servers', () => {
 
   /** `sending`: a bot on A whose chat's running turn opened with this message. */
   function receivingBotHome(held = false, sending?: { opener: unknown }): string[] {
-    const sender = botChat('Scout', CHAT_ON_A.slice('orca_session_id:'.length))
+    const sender = botChat('Scout', CHAT_ON_A.slice('whale_session_id:'.length))
     const notes = receiveBotHomeMail(
       b.runtime,
-      botChat('Docs', CHAT_ON_B.slice('orca_session_id:'.length)),
+      botChat('Docs', CHAT_ON_B.slice('whale_session_id:'.length)),
       { held, opener: sending?.opener, others: sending ? [sender.record] : [] }
     )
     if (sending) {
@@ -243,13 +243,13 @@ describe('agent mail between paired Orca servers', () => {
   ) {
     receivingBotHome(false, { opener })
     const send = ORCHESTRATION_METHODS.find((method) => method.name === 'orchestration.send')!
-    const sessionId = CHAT_ON_A.slice('orca_session_id:'.length)
+    const sessionId = CHAT_ON_A.slice('whale_session_id:'.length)
     const context = {
       runtime: a.runtime,
       orchestrationCaller: {
         address: CHAT_ON_A,
         terminalHandle: null,
-        orcaSessionId: sessionId,
+        whaleSessionId: sessionId,
         sessionId,
         paneKey: null
       }
@@ -288,7 +288,7 @@ describe('agent mail between paired Orca servers', () => {
       mailboxHandle: CHAT_ON_B,
       dispatchId: null,
       message,
-      cliCommand: 'orca',
+      cliCommand: 'whale',
       senderSnapshot: () => ({ name: null, agent: null }),
       followUp: undefined
     })
@@ -348,7 +348,7 @@ describe('agent mail between paired Orca servers', () => {
     expect(JSON.stringify(lastReceipt)).toContain(BOT_REQUEST_UNREAD_NOTE_PAIRED)
   })
 
-  it.each(['bot:Docs', CHAT_ON_B, CHAT_ON_B.slice('orca_session_id:'.length)])(
+  it.each(['bot:Docs', CHAT_ON_B, CHAT_ON_B.slice('whale_session_id:'.length)])(
     "holds a teammate's turn on A to the teammate on B, never to the owner alone (to %s)",
     async (to) => {
       const record = await botAsksAcross(DANA_OPENER, to)
@@ -364,7 +364,7 @@ describe('agent mail between paired Orca servers', () => {
     expect(turnActsForOwner({ askers: record.askers })).toBe(true)
   })
 
-  it('still names a person a newer Orca describes in ways it does not know, and ignores fields it does not know', async () => {
+  it('still names a person a newer Whale describes in ways it does not know, and ignores fields it does not know', async () => {
     receivingBotHome()
     const { conversation_id } = a.db.openHomePeerMailConversation({
       environmentId: 'env_b',
@@ -392,8 +392,8 @@ describe('agent mail between paired Orca servers', () => {
           mood: 1
         }
       ],
-      // A field from a newer Orca, as an older one reads `askers`.
-      fromLaterOrca: { depth: 2 }
+      // A field from a newer Whale, as an older one reads `askers`.
+      fromLaterWhale: { depth: 2 }
     })
     expect(result).toMatchObject({ ok: true })
     const [message] = mailFor(b, CHAT_ON_B)
@@ -575,7 +575,7 @@ describe('agent mail between paired Orca servers', () => {
       orchestrationCaller: {
         address: CHAT_ON_A,
         terminalHandle: null,
-        orcaSessionId: CHAT_ON_A.slice(16),
+        whaleSessionId: CHAT_ON_A.slice(16),
         paneKey: null
       }
     } as unknown as RpcContext)
@@ -763,7 +763,7 @@ describe('agent mail between paired Orca servers', () => {
     expect(b.db.getInbox(10).filter((message) => message.subject === 'Once')).toHaveLength(1)
   })
 
-  it('refuses mail to a worker another Orca coordinates', async () => {
+  it('refuses mail to a worker another Whale coordinates', async () => {
     vi.spyOn(b.db, 'findActiveRemoteAttachmentForPane').mockImplementation((paneKey) =>
       // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: a test double carrying only the fields the code under test reads.
       paneKey === B_PANE ? ({ dispatch_id: 'ctx_remote', state: 'ready' } as never) : undefined
@@ -792,7 +792,7 @@ describe('agent mail between paired Orca servers', () => {
     a.runtime.ensureOrchestrationFederationRelay()
     await vi.waitFor(() => expect(mailFor(a, 'term_a')).toHaveLength(1))
     const [answer] = mailFor(a, 'term_a')
-    b.db.markAsRead([first!.id], { kind: 'orca' })
+    b.db.markAsRead([first!.id], { kind: 'whale' })
 
     aCredential = 'fingerprint_a_repaired'
     await expect(
@@ -810,7 +810,7 @@ describe('agent mail between paired Orca servers', () => {
     expect(mailFor(b, 'term_b').map((message) => message.subject)).toEqual(['Second', 'Re: First'])
   })
 
-  it('acknowledges a reply replayed after this Orca reset its mail', async () => {
+  it('acknowledges a reply replayed after this Whale reset its mail', async () => {
     await mutation(a, 'orchestration.send', {
       from: 'term_a',
       on: 'devB',

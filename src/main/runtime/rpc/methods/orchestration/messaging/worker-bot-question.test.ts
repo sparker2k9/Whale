@@ -80,7 +80,7 @@ it('holds a clean stop only while the worker’s bot question is open and no new
   await askDocs('Which section?')
   expect(resting('finished')).toBe(true)
   mail.db.insertMessage({
-    from: `orca_session_id:${DOCS_CHAT}`,
+    from: `whale_session_id:${DOCS_CHAT}`,
     to: `dispatch:${dispatch.id}`,
     type: 'status',
     subject: 'Please keep going'

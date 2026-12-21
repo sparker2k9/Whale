@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { OrcaRuntimeService } from '../../../../orca-runtime'
+import { WhaleRuntimeService } from '../../../../whale-runtime'
 import { partialRuntimeStore } from '../../../../construction/test-context/runtime-store-partial-fixture'
 import { registerBoundPty } from '../../../../terminal/layout/bind-first-pane.test-fixture'
 import { OrchestrationDb } from '../../../../orchestration/db/orchestration-db'
@@ -15,7 +15,7 @@ import { buildDispatchPreamble } from '../../../../orchestration/workers/launch/
 import { deliverWorkerDispatchPreamble } from '../worker/start/readiness/deliver-worker-dispatch-preamble'
 import type { TerminalAgent } from '../../../../../../shared/agent-status/identity/terminal-agent'
 import type { TuiAgent } from '../../../../../../shared/agent-launch/catalog/tui-agent'
-import { getOrcaDispatchBriefPointerDispatchId } from '../../../../../../shared/orchestration/workers/dispatch-brief-pointer'
+import { getwhaledispatchBriefPointerDispatchId } from '../../../../../../shared/orchestration/workers/dispatch-brief-pointer'
 import { parseDispatchBriefContext } from '../../../../orchestration/db/dispatch-context/dispatch-brief'
 
 const originalPlatform = Object.getOwnPropertyDescriptor(process, 'platform')!
@@ -32,7 +32,7 @@ const WORKER_LEAF_ID = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'
 const WORKER_PANE_KEY = `${WORKER_TAB_ID}:${WORKER_LEAF_ID}`
 const WORKTREE_ID = 'repo_1::/tmp/wt'
 
-class TestRuntime extends OrcaRuntimeService {
+class TestRuntime extends WhaleRuntimeService {
   setPtyAgents(
     ptyId: string,
     agents: { foregroundAgent?: TerminalAgent | null; launchAgent?: TuiAgent | null }
@@ -184,12 +184,12 @@ describe('orchestration.dispatch Antigravity sandbox bypass preamble', () => {
       receipt.preamble.indexOf('```sh')
     )
     expect(bypassSection).toContain(
-      'Run only these `orca-dev orchestration` commands (`check`, `ask`, `send`, `task-update`, `reply`)'
+      'Run only these `whale-dev orchestration` commands (`check`, `ask`, `send`, `task-update`, `reply`)'
     )
     expect(bypassSection).toContain('with the terminal sandbox bypassed (`BypassSandbox: true`)')
     expect(bypassSection).not.toContain('such as')
-    expect(bypassSection).not.toContain('Run `orca-dev` commands')
-    expect(bypassSection).not.toContain('Run `orca` commands')
+    expect(bypassSection).not.toContain('Run `whale-dev` commands')
+    expect(bypassSection).not.toContain('Run `whale` commands')
   })
 
   it('omits the sandbox bypass when live foreground codex overrides stale cached antigravity PTY fields, without an extra foreground read', async () => {
@@ -240,11 +240,11 @@ describe('orchestration.dispatch Antigravity sandbox bypass preamble', () => {
     expect(agyReceipt.injected).toBe(true)
     expect(agy.delivered).toHaveLength(1)
     expect(agy.delivered[0]).toBe(
-      'You are a worker started by Orca, the multi-agent IDE you are running in. Get your task ' +
-        `from Orca by running \`orca-dev orchestration brief --dispatch ${agyReceipt.dispatchId}\`, ` +
+      'You are a worker started by Whale, the multi-agent IDE you are running in. Get your task ' +
+        `from Whale by running \`whale-dev orchestration brief --dispatch ${agyReceipt.dispatchId}\`, ` +
         'then follow it.'
     )
-    expect(getOrcaDispatchBriefPointerDispatchId(agy.delivered[0])).toBe(agyReceipt.dispatchId)
+    expect(getwhaledispatchBriefPointerDispatchId(agy.delivered[0])).toBe(agyReceipt.dispatchId)
     // The coordinator still gets the full preamble, bypass wording included.
     expect(agyReceipt.preamble).toContain('=== CLI COMMANDS ===')
     expect(agyReceipt.preamble).toContain('BypassSandbox: true')
@@ -268,7 +268,7 @@ describe('orchestration.dispatch Antigravity sandbox bypass preamble', () => {
     )
 
     expect(codex.delivered).toHaveLength(1)
-    expect(getOrcaDispatchBriefPointerDispatchId(codex.delivered[0])).toBe(codexReceipt.dispatchId)
+    expect(getwhaledispatchBriefPointerDispatchId(codex.delivered[0])).toBe(codexReceipt.dispatchId)
     expect(codexReceipt.preamble).not.toContain('BypassSandbox')
     expect(
       parseDispatchBriefContext(
@@ -325,9 +325,9 @@ describe('orchestration.dispatch Antigravity sandbox bypass preamble', () => {
     expect(receiptB.preamble).toContain('BypassSandbox: true')
   })
 
-  it('does not let the shared process basename `orca` override cached antigravity', async () => {
+  it('does not let the shared process basename `whale` override cached antigravity', async () => {
     const { db, ctx, activeRunId } = setupReusedTerminal({
-      foregroundProcess: 'orca',
+      foregroundProcess: 'whale',
       cachedLaunchAgent: 'antigravity'
     })
     const task = db.createTask({ spec: 'Reply with hello', runId: activeRunId })
@@ -485,10 +485,10 @@ describe('orchestration.dispatch Antigravity sandbox bypass preamble', () => {
       packaged.indexOf('```sh')
     )
     expect(bypassSection).toContain(
-      'Run only these `orca orchestration` commands (`check`, `ask`, `send`, `task-update`, `reply`)'
+      'Run only these `whale orchestration` commands (`check`, `ask`, `send`, `task-update`, `reply`)'
     )
     expect(bypassSection).not.toContain('such as')
-    expect(bypassSection).not.toContain('Run `orca` commands')
+    expect(bypassSection).not.toContain('Run `whale` commands')
     expect(bypassSection).not.toContain('worker-start')
     expect(bypassSection).not.toContain('plugin')
 
@@ -526,8 +526,8 @@ describe('orchestration.dispatch Antigravity sandbox bypass preamble', () => {
       runsInAntigravity: true
     })
     expect(dev).toContain(
-      'Run only these `orca-dev orchestration` commands (`check`, `ask`, `send`, `task-update`, `reply`)'
+      'Run only these `whale-dev orchestration` commands (`check`, `ask`, `send`, `task-update`, `reply`)'
     )
-    expect(dev).not.toContain('Run `orca-dev` commands')
+    expect(dev).not.toContain('Run `whale-dev` commands')
   })
 })

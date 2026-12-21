@@ -31,7 +31,7 @@ import {
 import type { BotItemMail } from '../../../bots/bot-items-schema'
 import { isBotItemChatQuestion, type BotItemChatQuestion } from '../../../bots/bot-items-input'
 import { getStructuredAgentSessionHost } from '../../../native-chat/agent-session-wire/host/structured-agent-session-registry'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 
 /** A message id from the first item event it carries. */
 export function botItemMailId(eventId: number): string {
@@ -41,7 +41,7 @@ export function botItemMailId(eventId: number): string {
 /** Who a mailed change's note names: the owner, the bot's chat that made it ('other-chat' once
  *  that chat is gone), or another agent. */
 function noteBy(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   bot: Bot,
   actor: BotItemActor | undefined
 ): BotItemNoteBy {
@@ -142,7 +142,7 @@ function leadActor(botId: string, changes: BotItemMail['changes']): BotItemActor
 
 /** Handles one owed item write: mails and wakes the chat unless every change is this bot's own sibling-chat echo, and appends the passive chat note. */
 export async function sendBotItemMail(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   owed: BotItemMail
 ): Promise<boolean> {
   const db = runtime.getOrchestrationDb()
@@ -233,7 +233,7 @@ export async function sendBotItemMail(
       // checks it is that chat (conversation-ask-answer.ts).
       ...(asker ? { askedInConversation: asker } : {})
     })
-    const to = `orca_session_id:${sessionId}`
+    const to = `whale_session_id:${sessionId}`
     db.insertMessage({
       id,
       from: BOT_ITEM_MAIL_SENDER,
@@ -241,17 +241,17 @@ export async function sendBotItemMail(
       type: 'status',
       subject: mail.subject,
       body: expired.size
-        ? `${delivered.body}\n\n[Orca: Some of the owner's attachments expired before delivery.]`
+        ? `${delivered.body}\n\n[Whale: Some of the owner's attachments expired before delivery.]`
         : delivered.body,
       payload,
-      orcaAuthored: 'item-mail'
+      whaleAuthored: 'item-mail'
     })
     runtime.notifyMessageArrived(to, 'status')
   }
   // Only mailed asks show in the chat; comments and status moves stay in the item's Activity, and
-  // Orca's own automated mail (e.g. 3-day check-backs) wakes the bot without an extra chat note card.
+  // Whale's own automated mail (e.g. 3-day check-backs) wakes the bot without an extra chat note card.
   const actor = leadActor(bot.id, owed.changes)
-  const by = actor?.kind === 'orca' ? null : noteBy(runtime, bot, actor)
+  const by = actor?.kind === 'whale' ? null : noteBy(runtime, bot, actor)
   if (
     by !== null &&
     by !== 'owner' &&

@@ -1,10 +1,10 @@
-// `bots.sendRunAgain`: the owner's Send again on a run that couldn't start. Orca sends the text its
+// `bots.sendRunAgain`: the owner's Send again on a run that couldn't start. Whale sends the text its
 // card kept, with the same run, to the chat the card is in, once ever: the first attempt spends the run
 // in the orchestration database before it sends, and any later one, from any client or after a
 // restart, is refused.
 import { BotRunSendAgainParams } from '../../../../shared/rpc-contract/bots-params'
 import type { AgentJournalItemBody } from '../../../../shared/agent-session/journal/agent-session-journal-types'
-import type { AgentJournalAutomationRunNotStartedItem } from '../../../../shared/agent-journal-orca-card-items'
+import type { AgentJournalAutomationRunNotStartedItem } from '../../../../shared/agent-journal-whale-card-items'
 import { readAutomationRunMessage } from '../../../../shared/automations/automation-run-message'
 import { runKeyedSerializedOperation } from '../../../../shared/concurrency/keyed-serialized-operations'
 import type { StructuredAgentSessionHost } from '../../../native-chat/agent-session-wire/host/structured-agent-session-host'
@@ -101,7 +101,7 @@ export const BOT_RUN_SEND_AGAIN_METHOD = defineMethod({
   handler: async ({ botId, sessionId, runId }, context) => {
     const { runtime } = context
     runtime.bots.assertEnabled()
-    ownerOnly(context, 'Only your owner sends a run again, in Orca.')
+    ownerOnly(context, 'Only your owner sends a run again, in Whale.')
     const bot = runtime.bots.list().find((entry) => entry.id === botId)
     if (!bot) {
       throw new InvalidArgumentError('bot_not_found')

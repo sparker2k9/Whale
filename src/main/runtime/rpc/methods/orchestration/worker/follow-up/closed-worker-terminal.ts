@@ -1,9 +1,9 @@
-/** A terminal worker Orca closed keeps its conversation; resume it in a terminal of the user's so any client can open it. */
+/** A terminal worker Whale closed keeps its conversation; resume it in a terminal of the user's so any client can open it. */
 
 import { randomUUID } from 'node:crypto'
 import { isResumableTuiAgent } from '../../../../../../../shared/agent-session/lifecycle/agent-session-resume'
 import type { OrchestrationPartyLocation } from '../../../../../../../shared/orchestration/orchestration-caller-status'
-import type { OrcaRuntimeService } from '../../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../../whale-runtime'
 import type { OrchestrationDb } from '../../../../../orchestration/db/orchestration-db'
 import { readWorkerResumeSession } from '../../../../../orchestration/db/dispatch-context/worker-follow-up-lineage'
 import { userTabHoldingSession } from './worker-follow-up-choice'
@@ -15,7 +15,7 @@ const uncertain = new Map<string, string>()
 
 /** Null keeps the lookup's answer: the worker's terminal is still there, or its conversation cannot resume here. */
 export async function openClosedWorkerTerminal(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   db: OrchestrationDb,
   handle: string
 ): Promise<OrchestrationPartyLocation | null> {

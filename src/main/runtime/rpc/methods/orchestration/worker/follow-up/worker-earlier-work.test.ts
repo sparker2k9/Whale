@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
-import { formatOrcaSessionAddress } from '../../../../../../../shared/agent-session/identity/orca-session-address'
-import { testOrcaSessionId } from '../../../../../../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { formatWhaleSessionAddress } from '../../../../../../../shared/agent-session/identity/whale-session-address'
+import { testWhaleSessionId } from '../../../../../../../shared/agent-session/identity/whale-session-address-test-fixture'
 import { OrchestrationDb } from '../../../../../orchestration/db/orchestration-db'
 import { earlierWork } from './worker-earlier-work'
 
@@ -14,10 +14,10 @@ it('does not cut the earlier task inside an emoji', () => {
     taskId: task.id,
     creator: {
       kind: 'session',
-      orcaSessionId: testOrcaSessionId('11111111-1111-4111-8111-111111111111')
+      whaleSessionId: testWhaleSessionId('11111111-1111-4111-8111-111111111111')
     },
-    assigneeHandle: formatOrcaSessionAddress(
-      testOrcaSessionId('22222222-2222-4222-8222-222222222222')
+    assigneeHandle: formatWhaleSessionAddress(
+      testWhaleSessionId('22222222-2222-4222-8222-222222222222')
     ),
     maxDepth: 10
   })

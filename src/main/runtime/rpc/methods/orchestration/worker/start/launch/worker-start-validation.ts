@@ -12,7 +12,7 @@ import {
   HOST_DEFAULT_AGENT_DETECTION,
   resolveConfiguredWindowsAgentDetectionHost
 } from '../../../../../../../preflight/workspace-agent-detection'
-import type { OrcaRuntimeService } from '../../../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../../../whale-runtime'
 import { OrchestrationError } from '../../../../../../orchestration/orchestration-error'
 import { hostDetectionOptions } from '../../../../preflight/preflight'
 import type { FederationAttachStartInput } from '../../../../../../../../shared/rpc-contract/orchestration/orchestration-federation-start-params'
@@ -27,7 +27,7 @@ type WorkerStartLaunch = ReturnType<typeof resolveWorkerLaunchPreferences>
 
 const inFlightMissingAgentDetection = new Map<string, Promise<string[] | null>>()
 
-function detectHostAgentsForHint(runtime: OrcaRuntimeService): Promise<string[] | null> {
+function detectHostAgentsForHint(runtime: WhaleRuntimeService): Promise<string[] | null> {
   let host = HOST_DEFAULT_AGENT_DETECTION
   try {
     host = resolveConfiguredWindowsAgentDetectionHost(runtime.requireStore())
@@ -91,7 +91,7 @@ export function validateFederatedWorkerStartPlacement(
 export async function prepareLocalWorkerStart(args: {
   params: WorkerStartInput
   createsWorktree: boolean
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
   openCodeModelLaunchSupported?: boolean
 }): Promise<{ agent: TuiAgent | undefined; launch: WorkerStartLaunch }> {
   const { params, createsWorktree, runtime } = args
@@ -127,7 +127,7 @@ export async function prepareLocalWorkerStart(args: {
 export async function prepareFederationAttachmentWorkerStart(args: {
   params: FederationAttachStartInput
   createsWorktree: boolean
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
   openCodeModelLaunchSupported?: boolean
 }): Promise<{ agent: TuiAgent | undefined; launch: WorkerStartLaunch }> {
   const { params, createsWorktree, runtime } = args
@@ -171,7 +171,7 @@ export async function prepareFederationAttachmentWorkerStart(args: {
 }
 
 async function resolveWorkerStartAgent(args: {
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
   openCodeModelLaunchSupported?: boolean
   createsWorktree: boolean
   surface?: AgentLaunchSurface

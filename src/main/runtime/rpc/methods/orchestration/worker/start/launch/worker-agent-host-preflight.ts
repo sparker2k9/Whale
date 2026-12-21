@@ -1,7 +1,7 @@
 import type { TuiAgent } from '../../../../../../../../shared/agent-launch/catalog/tui-agent'
 import { isTuiAgent } from '../../../../../../../../shared/agent-launch/catalog/tui-agent-config'
 import type { AgentLaunchModeReceipt as WorkerStartModeReceipt } from '../../../../../../../../shared/agent-launch/contracts/agent-launch-intent'
-import type { OrcaRuntimeService } from '../../../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../../../whale-runtime'
 import { OrchestrationError } from '../../../../../../orchestration/orchestration-error'
 import {
   THIS_COMPUTER,
@@ -17,7 +17,7 @@ import type { OrchestrationWorkerLaunchReceipt } from './worker-launch-preferenc
 import { chatWorkerMode } from '../../../chat-assignee-admission'
 import { lineageModeForResolvedAgent } from '../worker-chat-lineage'
 import type { WorkerStartInput } from '../worker-start-input'
-import type { OrcaSessionId } from '../../../../../../../../shared/agent-session/identity/orca-session-address'
+import type { WhaleSessionId } from '../../../../../../../../shared/agent-session/identity/whale-session-address'
 import { resolveWorkerStartModeOnHost } from '../../../structured-workers/orchestration-worker-start-mode'
 import { structuredAgentChatProgramInstalled } from '../../../../../../agent-session/launch/structured-agent-availability'
 
@@ -25,13 +25,13 @@ export const WORKER_AGENT_UNAVAILABLE = 'worker_agent_unavailable'
 
 export async function preflightWorkerLaunchMode(
   args: Omit<Parameters<typeof lineageModeForResolvedAgent>[2], 'agent' | 'params'> & {
-    runtime: OrcaRuntimeService
+    runtime: WhaleRuntimeService
     mode: WorkerStartModeReceipt
     agent: TuiAgent | undefined
     params: WorkerStartInput
     resolvedWorktree?: { id: string; repoId: string }
     creationTarget?: { repoSelector: string }
-    chat: OrcaSessionId | null
+    chat: WhaleSessionId | null
     reopensTerminal?: true
     resolvedLaunch: {
       launch: {
@@ -64,7 +64,7 @@ export async function preflightWorkerLaunchMode(
   return { mode, launch: settled.launch, warning: joinWorkerStartWarnings(settled.warning) }
 }
 
-/** A paired server's not-installed refusal, naming the server as this Orca calls it. */
+/** A paired server's not-installed refusal, naming the server as this Whale calls it. */
 export function nameRefusingComputer(error: unknown, computer: string): unknown {
   const data =
     error instanceof OrchestrationError &&
@@ -84,10 +84,10 @@ export function nameRefusingComputer(error: unknown, computer: string): unknown 
 }
 
 type PreflightRuntime = Pick<
-  OrcaRuntimeService,
+  WhaleRuntimeService,
   'getStructuredAgentSessionCreateSupport' | 'detectProjectLaunchContext'
 > &
-  Partial<Pick<OrcaRuntimeService, 'requireStore'>>
+  Partial<Pick<WhaleRuntimeService, 'requireStore'>>
 
 /**
  * Settle the worker's mode, and that its agent can run, on the computer that runs it, before any
@@ -121,8 +121,8 @@ export async function preflightWorkerAgentOnHost(args: {
 /** Every worker start's installed-agent check, before any workspace, terminal or Dispatch exists. An
  *  unreadable host (an unserved SSH target, a folder without one repo) is left to the launch. */
 export async function refuseUninstalledWorkerAgent(
-  runtime: Pick<OrcaRuntimeService, 'detectProjectLaunchContext'> &
-    Partial<Pick<OrcaRuntimeService, 'requireStore'>>,
+  runtime: Pick<WhaleRuntimeService, 'detectProjectLaunchContext'> &
+    Partial<Pick<WhaleRuntimeService, 'requireStore'>>,
   target: {
     agent: TuiAgent | undefined
     repoSelector: string | undefined

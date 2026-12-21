@@ -1,5 +1,8 @@
 // Host RPC methods for Telegram one-tap Managed Bots setup, pasted tokens, privacy check, people lookup & disconnect.
-import { diagnosticsJson, resolveOrcaVersion } from '../../../connector-cloud/connector-diagnostics'
+import {
+  diagnosticsJson,
+  resolveWhaleVersion
+} from '../../../connector-cloud/connector-diagnostics'
 import { BOT_TELEGRAM_OFF } from '../../../../shared/connector-bot-telegram-contract'
 import {
   BotTelegramConnectToken,
@@ -208,7 +211,7 @@ export const BOT_TELEGRAM_METHODS = [
           telegramBotId,
           credential: h.getCredential(telegramBotId),
           poller: h.getPollerDiagnostics(telegramBotId),
-          orcaVersion: resolveOrcaVersion()
+          whaleVersion: resolveWhaleVersion()
         })
         return ok(diagnosticsJson(bundle))
       })

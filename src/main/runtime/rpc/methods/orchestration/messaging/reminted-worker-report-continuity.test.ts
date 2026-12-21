@@ -3,7 +3,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { RpcContext } from '../../../core'
 import type { OrchestrationDb } from '../../../../orchestration/db/orchestration-db'
-import type { OrcaRuntimeService } from '../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../whale-runtime'
 import { createOrchestrationRpcHarness } from '../rpc-test-harness'
 import { createRootDispatch } from '../../../../orchestration/db/root-dispatch-test-fixture'
 import { resolveWorkerReporterIdentity } from '../../../../orchestration/workers/reports/reminted-worker-reporter'
@@ -22,7 +22,7 @@ describe('restart-reissued worker handle across finished and federated Dispatche
   const harness = createOrchestrationRpcHarness()
   const { coordinatorPaneKey } = harness
   let db: OrchestrationDb
-  let runtime: OrcaRuntimeService
+  let runtime: WhaleRuntimeService
   let ctx: RpcContext
   // What the runtime records for the worker pane; a test swaps it to model a replacement process.
   let paneIncarnation = INCARNATION
@@ -118,7 +118,7 @@ describe('restart-reissued worker handle across finished and federated Dispatche
       workerEnv()
     )
 
-  /** The plain `orchestration check` an Orca wake types: the env handle and pane, nothing else. */
+  /** The plain `orchestration check` an Whale wake types: the env handle and pane, nothing else. */
   const check = (from: string = STALE_HANDLE, env: RpcContext = workerEnv()) =>
     harness.call('orchestration.check', { terminal: from, terminalPaneKey: WORKER_PANE }, env)
 

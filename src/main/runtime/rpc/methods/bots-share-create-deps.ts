@@ -2,10 +2,10 @@
 // the owner opened, and the normal automation create for each schedule, turned off.
 import { botsRootFolder, localBotHomeFilesystem } from '../../../bots/bot-home'
 import type { BotShareCreateDeps } from '../../../bots/sharing/bot-share-create'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 
 export function botShareCreateDeps(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   remoteOffer = false
 ): BotShareCreateDeps {
   return {

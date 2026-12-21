@@ -1,4 +1,4 @@
-// `orca bot reply --react`: the calling bot's emoji on the message that woke its run, as the bot.
+// `whale bot reply --react`: the calling bot's emoji on the message that woke its run, as the bot.
 import { ConnectorReact } from '../../../../shared/rpc-contract/connectors/connector-params'
 import { slackPlaceOfConversation } from '../../../../shared/connectors/slack-place'
 import { defineMethod } from '../core'
@@ -33,7 +33,7 @@ export function wakingMessageRef(
 }
 
 const NO_MESSAGE =
-  'Nothing to react to: no Slack or GitHub message woke this run. Reply with `orca bot reply --text` instead.'
+  'Nothing to react to: no Slack or GitHub message woke this run. Reply with `whale bot reply --text` instead.'
 
 export const CONNECTOR_REACT_METHOD = defineMethod({
   name: 'connector.react',

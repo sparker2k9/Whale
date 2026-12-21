@@ -1,4 +1,4 @@
-// A bot chat whose running turn a person opened, as the structured host serves it to Orca's readers.
+// A bot chat whose running turn a person opened, as the structured host serves it to Whale's readers.
 import { vi } from 'vitest'
 import type { AgentJournalRenderItem } from '../../../../../../shared/agent-session/journal/agent-session-journal-types'
 import { agentSessionConversationView } from '../../../../../../shared/agent-session/lifecycle/leases/agent-session-conversation-view'
@@ -10,7 +10,7 @@ import { folderWorkspaceKey } from '../../../../../../shared/workspace/identity/
 import { makeTestBot } from '../../../../../bots/bot.test-fixture'
 import type { StructuredAgentSessionHost } from '../../../../../native-chat/agent-session-wire/host/structured-agent-session-host'
 import { setStructuredAgentSessionHost } from '../../../../../native-chat/agent-session-wire/host/structured-agent-session-registry'
-import type { OrcaRuntimeService } from '../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../whale-runtime'
 
 export function botChat(name: string, sessionId: string) {
   const bot = makeTestBot({ name, agent: 'claude', chatSessionId: sessionId })
@@ -22,7 +22,7 @@ export function botChat(name: string, sessionId: string) {
   return { bot, record }
 }
 
-/** A teammate's Slack message, as the cloud stamps it, and whom Orca records it for. */
+/** A teammate's Slack message, as the cloud stamps it, and whom Whale records it for. */
 export const DANA_OPENER = {
   kind: 'message',
   role: 'user',
@@ -76,7 +76,7 @@ export function runningTurnReads(opener: unknown) {
  *  one of them whose tab has closed; `held`: Home's queue holds failed mail; `opener`: what opened
  *  the running turn of the chats the host serves. */
 export function receiveBotHomeMail(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   home: ReturnType<typeof botChat>,
   options: {
     others?: readonly ReturnType<typeof botChat>['record'][]

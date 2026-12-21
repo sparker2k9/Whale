@@ -25,7 +25,7 @@ import { waitForAgentSend } from '../../../agent-conversations/agent-conversatio
 // Listing reads every workspace's open agents, so no workspace page may hide one.
 const AGENT_LIST_WORKTREE_LIMIT = 10_000
 
-/** `orca agent list/show/read/send/wait`: agents by their Orca session ID. Only `send` writes: one
+/** `whale agent list/show/read/send/wait`: agents by their Whale session ID. Only `send` writes: one
  *  message into a chat, kept under its request ID; the rest never send to, start or wake an agent. */
 export const AGENT_CONVERSATION_METHODS = [
   defineMethod({
@@ -49,7 +49,7 @@ export const AGENT_CONVERSATION_METHODS = [
     handler: async (params, { runtime }): Promise<AgentShowResult> => {
       const resolved = await resolveAgentConversation(runtime, params.id)
       return {
-        orcaSessionId: resolved.orcaSessionId,
+        whaleSessionId: resolved.whaleSessionId,
         kind: resolved.kind,
         places: await agentConversationPlaces(runtime, resolved)
       }

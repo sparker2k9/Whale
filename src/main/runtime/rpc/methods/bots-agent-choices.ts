@@ -1,6 +1,6 @@
 // `bots.agentChoices`: the agents this host's New bot offers and the one it picks first, and those its
 // + menu offers for a new chat, for a client that can't read this host's agent menu itself (a phone, a
-// teammate's Orca). Same rows, filters and pick as the desktop's, from this host's own facts.
+// teammate's Whale). Same rows, filters and pick as the desktop's, from this host's own facts.
 import type { AgentSessionAgentAvailability } from '../../../../shared/agent-session/agent-discovery/agent-session-agent-availability'
 import {
   buildNewTabAgentMenuRows,
@@ -20,8 +20,8 @@ import { SHARE_SCOPED } from '../../../../shared/bots/bot-share-rpc-methods'
 import { botShareScopedView } from '../../../bots/team-share/bot-share-scoped-view'
 import { nativeChatPreferenceFor } from '../../../../shared/agent-launch/choices/structured-native-chat-launch-route'
 import { BotAgentChoices } from '../../../../shared/rpc-contract/bots-lifecycle-params'
-import type { OrcaRuntimeService } from '../../orca-runtime'
-import { getActivePolicyRefreshState } from '../../../orca-profiles/cloud-auth/active-team-capabilities'
+import type { WhaleRuntimeService } from '../../whale-runtime'
+import { getActivePolicyRefreshState } from '../../../whale-profiles/cloud-auth/active-team-capabilities'
 import {
   detectAgentsOnHost,
   HOST_DEFAULT_AGENT_DETECTION
@@ -33,7 +33,7 @@ import { hostDetectionOptions } from './preflight/preflight'
 const AVAILABILITY_WAIT_MS = 10_000
 
 function availabilitySnapshot(
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
 ): Promise<ReadonlyMap<string, AgentSessionAgentAvailability> | null> {
   return new Promise((resolve) => {
     let release: (() => void) | null = null
@@ -66,7 +66,7 @@ export type HostBotAgentChoices = {
 }
 
 export async function hostBotAgentChoices(
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
 ): Promise<HostBotAgentChoices> {
   const settings = runtime.requireStore().getSettings()
   const [detected, roster] = await Promise.all([
@@ -125,7 +125,7 @@ export async function hostBotAgentChoices(
 /** Whether this host's + menu offers a new chat on `agent` that can start: the one list a teammate's
  *  pick is held to. */
 export async function hostOffersNewChatAgent(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   agent: BotAgent
 ): Promise<boolean> {
   const { newChatAgents } = await hostBotAgentChoices(runtime)

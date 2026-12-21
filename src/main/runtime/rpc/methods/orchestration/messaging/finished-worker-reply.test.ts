@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ORCHESTRATION_CONTRACT_VERSION } from '../../../../../../shared/orchestration/orchestration-runtime-capabilities'
-import { OrcaRuntimeService } from '../../../../orca-runtime'
+import { WhaleRuntimeService } from '../../../../whale-runtime'
 import { OrchestrationDb } from '../../../../orchestration/db/orchestration-db'
 import { createRootDispatch } from '../../../../orchestration/db/root-dispatch-test-fixture'
 import { RpcDispatcher } from '../../../dispatcher'
@@ -15,7 +15,7 @@ describe('reply to mail from a worker whose task finished', () => {
 
   beforeEach(() => {
     db = new OrchestrationDb(':memory:')
-    const runtime = new OrcaRuntimeService(null)
+    const runtime = new WhaleRuntimeService(null)
     // The worker's terminal is closed: only the coordinator has a live pane.
     const pane = (handle: string) => (handle === 'term_coord' ? COORDINATOR_PANE : null)
     vi.spyOn(runtime, 'getTerminalHandleForPaneKey').mockReturnValue(null)

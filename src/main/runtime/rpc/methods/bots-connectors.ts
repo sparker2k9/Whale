@@ -1,4 +1,4 @@
-// `orca bot connectors`: what a bot can use where, read live on this computer and from Orca Cloud.
+// `whale bot connectors`: what a bot can use where, read live on this computer and from Whale Cloud.
 import { z } from 'zod'
 import { lazyZodSchema } from '../../../../shared/schema/lazy-zod-schema'
 import {
@@ -7,7 +7,7 @@ import {
 } from '../../../../shared/bots/bot-connectors-view'
 import { BotConnectors } from '../../../../shared/rpc-contract/bots-look-around-params'
 import { readGhSignIn } from '../../../bots/bot-local-sign-ins'
-import { orcaSignInServer } from '../../../bots/orca-sign-in-server'
+import { whaleSignInServer } from '../../../bots/whale-sign-in-server'
 import { resolveGoogleConnect } from '../../../google/google-connect-slot'
 import { readGoogleDefaultAccount } from '../../../google/google-credential-store'
 import { botOfSession } from '../../../bots/bot-session-tabs'
@@ -72,7 +72,7 @@ export const BOT_CONNECTORS_METHOD = defineMethod({
               ? places.message
               : places && !places.ok
                 ? places.message
-                : 'Orca Cloud could not list them.'
+                : 'Whale Cloud could not list them.'
         }
     const googleConnect = await resolveGoogleConnect()
     return {
@@ -81,7 +81,7 @@ export const BOT_CONNECTORS_METHOD = defineMethod({
         bot,
         {
           gh,
-          server: orcaSignInServer(runtime),
+          server: whaleSignInServer(runtime),
           cloudFailure:
             capabilities instanceof Error
               ? capabilities.message

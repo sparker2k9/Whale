@@ -1,4 +1,4 @@
-import type { OrcaRuntimeService } from '../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../whale-runtime'
 import type { OrchestrationEntryCaller } from '../../../../orchestration/addressing/orchestration-caller-identity'
 import type { PeerMailMessageRow } from '../../../../orchestration/db/federation/peer-mail-store'
 import type { MessageRow } from '../../../../orchestration/db/orchestration-records'
@@ -28,9 +28,9 @@ import { replySubject } from '../../../../../../shared/orchestration/mailbox/rep
 
 const NOTHING_SENT = { effectsApplied: false } as const
 
-/** A reply to mail that came from another Orca goes back over that mail's conversation. */
+/** A reply to mail that came from another Whale goes back over that mail's conversation. */
 export async function replyOverPeerMail(args: {
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
   original: MessageRow
   route: PeerMailMessageRow
   params: { body: string; from?: string; on?: string }
@@ -44,7 +44,7 @@ export async function replyOverPeerMail(args: {
   if (!conversation) {
     throw new OrchestrationError(
       'request_mismatch',
-      `The conversation ${original.id} came on is gone from this Orca. No reply was sent.`,
+      `The conversation ${original.id} came on is gone from this Whale. No reply was sent.`,
       NOTHING_SENT
     )
   }

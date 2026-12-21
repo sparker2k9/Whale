@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { StructuredAgentSessionHost } from '../../../../../native-chat/agent-session-wire/host/structured-agent-session-host'
-import { formatOrcaSessionAddress } from '../../../../../../shared/agent-session/identity/orca-session-address'
-import { testOrcaSessionId } from '../../../../../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { formatWhaleSessionAddress } from '../../../../../../shared/agent-session/identity/whale-session-address'
+import { testWhaleSessionId } from '../../../../../../shared/agent-session/identity/whale-session-address-test-fixture'
 import { folderWorkspaceKey } from '../../../../../../shared/workspace/identity/workspace-scope'
 import { BotItemsStore } from '../../../../../bots/bot-items-store'
 import { makeTestBot } from '../../../../../bots/bot.test-fixture'
@@ -41,8 +41,8 @@ vi.mock(
   })
 )
 
-const SESSION_ASKER = testOrcaSessionId('1b2c3d4e-5f6a-4b7c-8d9e-0f1a2b3c4d5e')
-const ADDRESS_ASKER = formatOrcaSessionAddress(SESSION_ASKER)
+const SESSION_ASKER = testWhaleSessionId('1b2c3d4e-5f6a-4b7c-8d9e-0f1a2b3c4d5e')
+const ADDRESS_ASKER = formatWhaleSessionAddress(SESSION_ASKER)
 const BOT_FOLDER_ID = 'bot-docs'
 const BOT_HOME_WORKSPACE = folderWorkspaceKey(BOT_FOLDER_ID)
 const hostScope = JSON.stringify({ kind: 'local', hostId: 'local' })
@@ -104,7 +104,7 @@ describe('orchestration.send concurrent active-dispatch settlement race', () => 
     const { dispatch, task } = h.db.createStartingWorkerDispatch({
       taskSpec: 'Active worker task',
       taskRunId: runId,
-      creator: { kind: 'session', orcaSessionId: SESSION_X },
+      creator: { kind: 'session', whaleSessionId: SESSION_X },
       maxDepth: 3,
       startOptions: { agent: 'claude' },
       runtimeEpoch: h.runtime.getRuntimeId(),
@@ -122,7 +122,7 @@ describe('orchestration.send concurrent active-dispatch settlement race', () => 
       terminalOwnership: 'created'
     })
     h.db.db
-      .prepare('UPDATE dispatch_contexts SET assignee_orca_session_id = ? WHERE id = ?')
+      .prepare('UPDATE dispatch_contexts SET assignee_whale_session_id = ? WHERE id = ?')
       .run(sessionId, dispatch.id)
     h.db.markWorkerDispatchReady(dispatch.id)
     visible.add(sessionId)
@@ -504,13 +504,13 @@ describe('orchestration.send concurrent active-dispatch settlement race', () => 
     expect(receipt.forQuestion).toEqual({
       question: questionId,
       linked: false,
-      why: `Orca could not link Dispatch ${worker.dispatchId} to question ${questionId}`
+      why: `Whale could not link Dispatch ${worker.dispatchId} to question ${questionId}`
     })
     expect(receipt.warnings).toEqual([
       {
         code: 'question_link_failed',
         recipient: `dispatch:${worker.dispatchId}`,
-        message: `Message was sent, but Orca could not link Dispatch ${worker.dispatchId} to question ${questionId}.`
+        message: `Message was sent, but Whale could not link Dispatch ${worker.dispatchId} to question ${questionId}.`
       }
     ])
     expect(h.db.getUnreadMessages(`dispatch:${worker.dispatchId}`).map((m) => m.subject)).toContain(

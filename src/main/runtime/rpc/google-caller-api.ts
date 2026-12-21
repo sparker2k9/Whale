@@ -20,7 +20,7 @@ import { readBotWriteTurn } from './methods/bot-write-turn'
 type GoogleCaller = { botToken?: string; callerSessionId?: string }
 
 /** `gmailRefs`: the Gmail refs a command names; a web link's account stands in for --account. */
-export async function googleApiForCaller(
+export async function googleApiFWhaleller(
   params: GoogleCaller & { account?: string },
   context: RpcContext,
   gmailRefs: readonly (string | undefined)[] = [],
@@ -82,7 +82,7 @@ export async function googleCallerAccount(
   const account = fallback.email
   if (!account) {
     throw new InvalidArgumentError(
-      `No Google account is chosen for ${caller.bot.name}. Ask your owner to choose one in Orca.`
+      `No Google account is chosen for ${caller.bot.name}. Ask your owner to choose one in Whale.`
     )
   }
   return account

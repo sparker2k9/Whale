@@ -1,10 +1,10 @@
 /** Telling a bot request's sender how it ended: the outcome and its notice commit together, by the
- *  route the request came on, and only to a sender Orca can verify. */
+ *  route the request came on, and only to a sender Whale can verify. */
 
 import type { MessageRow } from '../../../../orchestration/db/orchestration-records'
 import type { OrchestrationDb } from '../../../../orchestration/db/orchestration-db'
 import type { BotRequestOutcome } from '../../../../orchestration/db/bot-requests/bot-request-outcomes'
-import type { OrcaRuntimeService } from '../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../whale-runtime'
 import {
   answeredOnCard,
   botRequestUnansweredText,
@@ -36,19 +36,19 @@ import {
   readAgentSessionRecordStore,
   resolveLineageRunningSession
 } from '../../../../orchestration/addressing/session-lineage/structured-session-lineage'
-import { ORCA_SESSION_ADDRESS_PREFIX } from '../../../../../../shared/agent-session/identity/orca-session-address-prefix'
+import { WHALE_SESSION_ADDRESS_PREFIX } from '../../../../../../shared/agent-session/identity/whale-session-address-prefix'
 import {
-  isOrcaSessionId,
-  parseOrcaSessionAddress
-} from '../../../../../../shared/agent-session/identity/orca-session-address'
-import { lookupOrcaAgentSession } from '../../../../orchestration/mailbox/routing/structured-session-mail-address'
+  isWhaleSessionId,
+  parseWhaleSessionAddress
+} from '../../../../../../shared/agent-session/identity/whale-session-address'
+import { lookupWhaleAgentSession } from '../../../../orchestration/mailbox/routing/structured-session-mail-address'
 import { runLifecycleWriteTransaction } from '../../../../orchestration/db/lifecycle-write-transaction-runner'
 import { replySubject } from '../../../../../../shared/orchestration/mailbox/reply-subject'
 import { isLegacyAttachmentRefusal } from './legacy-attachment-recipient-refusal'
 
 // Session senders resolve against the session records, which a restart leaves uninstalled until asked.
 export async function ensureSenderRecords(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   requests: readonly (MessageRow | null | undefined)[]
 ): Promise<void> {
   if (requests.some((request) => request && mayNameSession(request.from_handle))) {
@@ -59,7 +59,7 @@ export async function ensureSenderRecords(
 /** False leaves the request as it was: its sender cannot be verified yet, so a later end retries.
  *  `settled` runs in the same write as the outcome whenever the request is settled here. */
 export function tellSender(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   db: OrchestrationDb,
   request: MessageRow,
   outcome: BotRequestOutcome,
@@ -95,7 +95,7 @@ export function tellSender(
  *  it as the request's end. Only an unanswered, ungrouped question or handoff gets it.
  *  'unverified' claims nothing, so a later failure may still tell it; 'gone' claims it and sends nothing. */
 export function tellSenderNotStarted(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   db: OrchestrationDb,
   request: MessageRow,
   attempt: Parameters<typeof claimBotRequestPendingNotice>[2],
@@ -117,7 +117,7 @@ export function tellSenderNotStarted(
  *  the not-started notice it records no outcome, so the request still ends as it would have.
  *  Null when no such notice may be sent (a room's request, or one already ended): it ends now. */
 export function tellSenderHeld(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   db: OrchestrationDb,
   request: MessageRow
 ): 'told' | 'skipped' | 'unverified' | null {
@@ -156,10 +156,10 @@ type Notice = {
 }
 
 /** Sends a notice by the route the request came on: over its paired conversation, from the bot's
- *  own address, or to its local sender once Orca can verify it. The claim and the mail commit
+ *  own address, or to its local sender once Whale can verify it. The claim and the mail commit
  *  together. */
 function deliverNotice(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   db: OrchestrationDb,
   request: MessageRow,
   notice: Notice
@@ -229,7 +229,7 @@ function deliverNotice(
 // 'unverified': the session records are not installed, or its /clear lineage can't be read yet,
 // which proves neither.
 function reachableSender(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   db: OrchestrationDb,
   request: MessageRow
 ): ReturnType<typeof resolveReplyRecipient> | 'gone' | 'unverified' {
@@ -248,7 +248,7 @@ function reachableSender(
   } catch (error) {
     if (error instanceof OrchestrationError) {
       const from = request.from_handle
-      // The notice keeps main's routing for a sender working another Orca's Task: it reads it after.
+      // The notice keeps main's routing for a sender working another Whale's Task: it reads it after.
       // Only a bare sender's resolution gives these codes for an attachment.
       const bare = !from.startsWith('run:') && !from.startsWith('dispatch:')
       if (bare && isLegacyAttachmentRefusal(error)) {
@@ -272,9 +272,9 @@ function reachableSender(
 
 /** A known session whose /clear successor has no readable record yet: not proof that it ended. */
 function senderLineageUnproven(from: string): boolean {
-  const sessionId = from.startsWith(ORCA_SESSION_ADDRESS_PREFIX)
-    ? parseOrcaSessionAddress(from)
-    : isOrcaSessionId(from)
+  const sessionId = from.startsWith(WHALE_SESSION_ADDRESS_PREFIX)
+    ? parseWhaleSessionAddress(from)
+    : isWhaleSessionId(from)
       ? from
       : null
   const store = sessionId ? readAgentSessionRecordStore() : null
@@ -282,12 +282,12 @@ function senderLineageUnproven(from: string): boolean {
     return false
   }
   try {
-    const found = lookupOrcaAgentSession(store, sessionId)
+    const found = lookupWhaleAgentSession(store, sessionId)
     const known =
       found.kind === 'found'
         ? found.record.sessionId
         : found.kind === 'provider-id'
-          ? found.orcaSessionId
+          ? found.whaleSessionId
           : null
     return known !== null && resolveLineageRunningSession(store, known).kind === 'unverifiable'
   } catch {

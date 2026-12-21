@@ -7,13 +7,13 @@ import {
 import { SHARE_BY_BOT } from '../../../../shared/bots/bot-share-rpc-methods'
 import { runtimeBotChats } from '../../../bots/bot-chat-session'
 import { botOfSession } from '../../../bots/bot-session-tabs'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 import { defineMethod, InvalidArgumentError } from '../core'
 import { ownerOnly } from './bots-caller-gates'
 
 /** Sends `line` as a card answer into `sessionId`, which must be one of the bot's chats, or into its Chat. */
 export async function tellBotCardAnswer(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   botId: string,
   sessionId: string | undefined,
   line: string
@@ -53,7 +53,7 @@ export const BOT_OFFER_ANSWER_METHOD = defineMethod({
   share: SHARE_BY_BOT,
   params: BotOfferAnswerParams,
   handler: async ({ botId, sessionId, text }, context) => {
-    ownerOnly(context, 'Only your owner answers offer cards, in Orca.')
+    ownerOnly(context, 'Only your owner answers offer cards, in Whale.')
     if (context.callerScope?.kind === 'bot-share') {
       if (text !== BOT_OFFER_DISMISS_ANSWER) {
         throw new InvalidArgumentError('Only the owner can accept offer cards.')

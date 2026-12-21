@@ -47,9 +47,9 @@ describe('a chat-lineage worker start', () => {
     expect(wsl.detail).toContain(lead)
   })
 
-  it("starts a terminal where the agent's chat couldn't run Orca commands as itself", async () => {
+  it("starts a terminal where the agent's chat couldn't run Whale commands as itself", async () => {
     const gap =
-      "Orca's agent status hooks for Hermes are off in the Hermes profile its chats run in"
+      "Whale's agent status hooks for Hermes are off in the Hermes profile its chats run in"
     const getStructuredAgentSessionCreateSupport = vi.fn(
       async (_place: unknown, _agent: unknown, options?: { requireChatToolIdentity?: boolean }) =>
         options?.requireChatToolIdentity
@@ -64,9 +64,9 @@ describe('a chat-lineage worker start', () => {
       chatLineage: true
     })
     const fallback = await resolveWorkerStartModeOnHost(runtime, lineage, place, 'hermes')
-    expect(fallback).toMatchObject({ mode: 'terminal', reason: 'chat_cannot_run_orca_commands' })
+    expect(fallback).toMatchObject({ mode: 'terminal', reason: 'chat_cannot_run_whale_commands' })
     expect(fallback.detail).toBe(
-      `Workers started from a persistent agent's home, and their workers, run as structured chat sessions, but ${gap}, so its chats here can't run Orca commands as themselves; started a terminal agent worker instead.`
+      `Workers started from a persistent agent's home, and their workers, run as structured chat sessions, but ${gap}, so its chats here can't run Whale commands as themselves; started a terminal agent worker instead.`
     )
     // A chat the settings chose keeps the check it had.
     const chosen = decideWorkerStartMode({
@@ -145,9 +145,9 @@ describe('the chat-lineage stamp', () => {
 
     const sessionId = '6f1c2a9e-5b7d-4c3e-9a8f-1d2e3f4a5b6c'
     const stamped = start({ kind: 'system' }, { chatLineage: true })
-    bind(stamped, `orca_session_id:${sessionId}`)
-    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: a well-formed Orca session id.
-    const creator = { kind: 'session', orcaSessionId: sessionId } as Parameters<
+    bind(stamped, `whale_session_id:${sessionId}`)
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: a well-formed Whale session id.
+    const creator = { kind: 'session', whaleSessionId: sessionId } as Parameters<
       OrchestrationDb['creatorStartsChatWorkers']
     >[0]
     expect(db.creatorStartsChatWorkers(creator)).toBe(true)
@@ -178,8 +178,8 @@ describe('a chat-lineage start that took a terminal', () => {
     const changed: string[] = []
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the note calls only these store methods.
     const remote = {
-      orcaComment: async (...args: Parameters<BotItemsStore['orcaComment']>) =>
-        store.orcaComment(...args),
+      whaleComment: async (...args: Parameters<BotItemsStore['whaleComment']>) =>
+        store.whaleComment(...args),
       get: async (uid: string) => store.get(uid)
     } as unknown as ReturnType<
       Parameters<typeof noteTerminalFallbackOnItem>[0]['botItems']['store']
@@ -203,7 +203,7 @@ describe('a chat-lineage start that took a terminal', () => {
 
     await noteTerminalFallbackOnItem(
       runtime,
-      { itemUid, chatLineage: true, terminal: 'orca_session_id:x' },
+      { itemUid, chatLineage: true, terminal: 'whale_session_id:x' },
       receipt('ready')
     )
     await noteTerminalFallbackOnItem(runtime, { itemUid, chatLineage: true }, receipt('failed'))

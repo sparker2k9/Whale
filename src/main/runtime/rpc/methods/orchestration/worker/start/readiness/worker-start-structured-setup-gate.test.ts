@@ -3,7 +3,7 @@ import { setRuntimeDesktopSurface } from '../../../../../../construction/runtime
 import {
   setupLayoutOwnerRuntime,
   WORKTREE_ID
-} from '../../../../../../terminal/layout/orca-runtime-layout-owner-start-fixture'
+} from '../../../../../../terminal/layout/whale-runtime-layout-owner-start-fixture'
 import type { WorkerEffect, WorkerSetupReceipt } from '../placement/worker-placement-topology'
 import { watchStructuredWorkerSetup } from './worker-start-structured-setup-gate'
 import { registerBoundPty } from '../../../../../../terminal/layout/bind-first-pane.test-fixture'
@@ -55,7 +55,7 @@ it('waits for setup on a terminal the window adopted before the wait began', asy
     await vi.advanceTimersByTimeAsync(2_999)
     expect(settled).toBe(false)
 
-    runtime.onPtyData(ptyId, '\n__ORCA_SETUP_COMPLETE__:token-1:0\n', 1)
+    runtime.onPtyData(ptyId, '\n__WHALE_SETUP_COMPLETE__:token-1:0\n', 1)
     expect(await gate).toEqual({ satisfied: true, status: 'exited' })
     expect(effects.some((effect) => effect.action === 'wait_unevaluated')).toBe(false)
   } finally {

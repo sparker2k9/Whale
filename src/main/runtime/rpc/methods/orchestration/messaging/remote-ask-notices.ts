@@ -1,8 +1,8 @@
-/** A question a worker on a paired computer asked this Orca's coordinator, under a Run whose
+/** A question a worker on a paired computer asked this Whale's coordinator, under a Run whose
  *  workers that computer runs: the notice goes there the way the answer would, as coordinator mail
  *  to the worker's Dispatch, and its outcome is recorded once the computer has taken it. */
 
-import type { OrcaRuntimeService } from '../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../whale-runtime'
 import type { OrchestrationDb } from '../../../../orchestration/db/orchestration-db'
 import type { QuestionNoticeWriter } from '../../../../orchestration/mailbox/questions/question-reconcile'
 import { getRemoteOwnedQuestion } from '../../../../orchestration/db/remote-owned/remote-dispatch-records'
@@ -37,7 +37,7 @@ function endRemoteAsk(db: OrchestrationDb, messageId: string, ended: 'unanswered
 
 export function remoteAskNotices(
   runtime: Pick<
-    OrcaRuntimeService,
+    WhaleRuntimeService,
     | 'getOrchestrationDb'
     | 'resolveOrchestrationWorkerServer'
     | 'callOrchestrationWorkerServer'

@@ -1,7 +1,7 @@
 /** The notice an agent question's asker gets when its taker stopped without answering, or never
  *  read it: worded from the taker's last turn, sent by the asker's own route with its outcome. */
 
-import type { OrcaRuntimeService } from '../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../whale-runtime'
 import type { QuestionNoticeWriter } from '../../../../orchestration/mailbox/questions/question-reconcile'
 import { liveLineageSession } from '../../../../orchestration/mailbox/questions/question-party-facts'
 import {
@@ -72,7 +72,7 @@ async function noticeWords(taker: string, readChat?: ChatStateReader): Promise<N
 }
 
 export async function botQuestionNotices(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   taker: string,
   messageIds: readonly string[],
   readChat?: ChatStateReader

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { TUI_AGENT_AUTO_PICK_ORDER } from '../../../../../../../../shared/agent-launch/catalog/tui-agent-selection'
-import type { OrcaRuntimeService } from '../../../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../../../whale-runtime'
 
 const detectAgentsOnHost = vi.fn()
 const assertAgentDetectionHostRunning = vi.fn()
@@ -14,13 +14,13 @@ vi.mock('../../../../../../../preflight/workspace-agent-detection', () => ({
 
 import { prepareLocalWorkerStart } from './worker-start-validation'
 
-function fakeRuntime(disabledTuiAgents: string[] = []): OrcaRuntimeService {
+function fakeRuntime(disabledTuiAgents: string[] = []): WhaleRuntimeService {
   const stub = {
     getClientSettings: () => ({ disabledTuiAgents }),
     requireStore: () => ({ getSettings: () => ({ agentCmdOverrides: undefined }) })
   }
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: missing-agent validation only reads getClientSettings and requireStore on this test stub.
-  return stub as OrcaRuntimeService
+  return stub as WhaleRuntimeService
 }
 
 describe('worker-start missing-agent hint', () => {

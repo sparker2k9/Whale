@@ -32,7 +32,7 @@ vi.mock('node:os', async (importOriginal) => ({
   homedir: () => osHome.dir
 }))
 vi.mock('electron', () => ({ app: { getPath: () => testState.dir } }))
-vi.mock('../../../orca-profiles/profile-storage-paths', async (importOriginal) => ({
+vi.mock('../../../whale-profiles/profile-storage-paths', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   getProfileUserDataPath: () => testState.dir
 }))
@@ -133,8 +133,8 @@ function savedMarks(botId: string) {
 beforeEach(() => {
   // Snoozes read the clock: a fixed one, with timers left real for the stores.
   vi.useFakeTimers({ toFake: ['Date'], now: NOW })
-  testState.dir = mkdtempSync(join(tmpdir(), 'orca-bots-profile-'))
-  osHome.dir = mkdtempSync(join(tmpdir(), 'orca-bots-home-'))
+  testState.dir = mkdtempSync(join(tmpdir(), 'whale-bots-profile-'))
+  osHome.dir = mkdtempSync(join(tmpdir(), 'whale-bots-home-'))
   store = createStore()
   createGate = null
   const projectGroups = new RuntimeProjectGroupController({

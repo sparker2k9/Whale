@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { NativeChatMessage } from '../../../../../shared/native-chat/native-chat-types'
 import type { SubscribeNativeChatTranscriptArgs } from '../../../../native-chat/transcript-watching/transcript-watch-contract'
 import { MOBILE_BRIDGE_MAX_FRAME_BYTES } from '../../../../../shared/mobile-bridge/mobile-bridge-frame-bytes'
-import { OrcaRuntimeService } from '../../../orca-runtime'
+import { WhaleRuntimeService } from '../../../whale-runtime'
 import { eraseRpcMethods, type RpcContext } from '../../core'
 import { NATIVE_CHAT_METHODS } from './native-chat'
 
@@ -48,7 +48,7 @@ function claudeTranscript(count: number): string {
 }
 
 function mobile(): RpcContext {
-  return { runtime: new OrcaRuntimeService(), clientKind: 'mobile', connectionId: 'c1' }
+  return { runtime: new WhaleRuntimeService(), clientKind: 'mobile', connectionId: 'c1' }
 }
 
 type Frame = {

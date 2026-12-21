@@ -17,7 +17,7 @@ import {
   readPersistedState
 } from '../../../persistence/persistence-test-harness'
 import type { StructuredSessionTurnOutcome } from '../../orchestration/turn-delivery/send-agent-turn'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 import { RpcDispatcher } from '../dispatcher'
 import { DESKTOP_RPC_CALLER, LOCAL_CLI_RPC_CALLER } from '../callers/rpc-caller-identity'
 import type { RpcDispatchStreamingOptions } from '../dispatch/dispatcher-stream-options'
@@ -63,7 +63,7 @@ const template = { ...create, fromTemplate: { id: 'ci-failures', skills: ['ci-fa
 
 let root: string
 beforeEach(() => {
-  root = mkdtempSync(join(tmpdir(), 'orca-paired-offer-'))
+  root = mkdtempSync(join(tmpdir(), 'whale-paired-offer-'))
   installFakeAppEnvironment({ getPath: () => root })
   sendToChat.mockReset().mockResolvedValue(admitted)
 })
@@ -75,8 +75,8 @@ afterEach(async () => {
 function host(role: 'source' | 'destination', filesystem = localBotHomeFilesystem) {
   const dir = join(root, role)
   const home = join(dir, 'Bots')
-  const store = createSqliteTestStore(Store, { dataFile: join(dir, 'orca-data.json') })
-  const runtime = new OrcaRuntimeService(store)
+  const store = createSqliteTestStore(Store, { dataFile: join(dir, 'whale-data.json') })
+  const runtime = new WhaleRuntimeService(store)
   const id = role === 'source' ? SOURCE_ID : DESTINATION_ID
   vi.spyOn(runtime, 'readStoreInstallationId').mockResolvedValue(id)
   const createFolderWorkspace = vi.fn(
@@ -175,7 +175,8 @@ describe('paired bot offer acceptance', () => {
     const { source, destination, reserve } = await pairedHosts()
     const [reservation, duplicate] = await Promise.all([reserve(template), reserve(template)])
     expect(duplicate).toEqual(reservation)
-    const savedProposer = readPersistedState(join(dirname(source.home), 'orca-data.json')).bots?.[0]
+    const savedProposer = readPersistedState(join(dirname(source.home), 'whale-data.json'))
+      .bots?.[0]
     expect(savedProposer?.acceptedOffers).toEqual([
       { offerId: offer.offerId, botId: reservation.attemptId }
     ])
@@ -193,7 +194,7 @@ describe('paired bot offer acceptance', () => {
         sessionId: 'first-run-home',
         agent: 'claude'
       })
-      const saved = readPersistedState(join(dirname(destination.home), 'orca-data.json'))
+      const saved = readPersistedState(join(dirname(destination.home), 'whale-data.json'))
       persistedHome.resolve(saved.bots?.find((bot) => bot.id === id)?.chatSessionId)
       return admitted
     })
@@ -342,7 +343,7 @@ describe('paired bot offer acceptance', () => {
     const markers: (string | undefined)[] = []
     const stop = source.runtime.onClientEvent((event) => {
       if (event.type === 'botsChanged' && event.botIds?.includes(offer.botId)) {
-        const saved = readPersistedState(join(dirname(source.home), 'orca-data.json'))
+        const saved = readPersistedState(join(dirname(source.home), 'whale-data.json'))
         const proposer = saved.bots?.find(({ id }) => id === offer.botId)
         markers.push(
           proposer?.acceptedOffers?.find(({ offerId }) => offerId === offer.offerId)?.botId
@@ -425,7 +426,7 @@ describe('paired bot offer acceptance', () => {
     const reservation = await reserve()
     const submit = { reservation, create }
     await expect(source.call('bots.offer.create', submit)).rejects.toThrow(
-      'different Orca installation'
+      'different Whale installation'
     )
     await expect(
       destination.call('bots.offer.create', { reservation, create: { ...create, name: 'Edited' } })

@@ -1,6 +1,6 @@
 // `send --to bot:<name> --item <n> --file`: files sent with mail about an item, admitted as its comments'
 // are into the chat the mail goes to (the item's, or Home). Images go with the mail as the chat's image
-// blocks; other files join the body as `@path`. A paired Orca's files arrive already uploaded to this store.
+// blocks; other files join the body as `@path`. A paired Whale's files arrive already uploaded to this store.
 import { isAgentInlineImagePath } from '../../../../../../shared/native-chat/input/composer/agent-inline-image-types'
 import { formatNativeChatFileReference } from '../../../../../../shared/native-chat/input/composer/agent-image-paste'
 import { parseBotAddress, botOfAddress } from '../../../../../../shared/bot-roster'
@@ -12,7 +12,7 @@ import {
   getAgentSessionAttachmentStore
 } from '../../../../../native-chat/agent-session-attachments/agent-session-attachment-store-registry'
 import { OrchestrationError } from '../../../../orchestration/orchestration-error'
-import type { OrcaRuntimeService } from '../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../whale-runtime'
 import { botChatTakingMail } from '../../bots-chats'
 
 type ItemMail = {
@@ -25,7 +25,7 @@ type ItemMail = {
 /** `chat` is the item's chat `routeBotMail` chose, or undefined for Home; the files are claimed for
  *  that same chat, so they never land in one chat while the mail goes to another. */
 export async function withItemMailFiles<T extends ItemMail>(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   mail: T,
   chat: string | undefined
 ): Promise<T> {

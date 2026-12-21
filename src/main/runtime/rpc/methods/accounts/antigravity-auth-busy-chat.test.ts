@@ -126,7 +126,7 @@ async function openAntigravityRpcHarness(options: HarnessOptions) {
     AGY_HOST_SELECTION.note({ selectedAccountId: null, accounts: [] })
   }
 
-  const appDataDir = await mkdtemp(join(tmpdir(), 'orca-agy-auth-busy-'))
+  const appDataDir = await mkdtemp(join(tmpdir(), 'whale-agy-auth-busy-'))
   disposals.push(() => rm(appDataDir, { recursive: true, force: true }))
 
   const spec = {
@@ -150,7 +150,7 @@ async function openAntigravityRpcHarness(options: HarnessOptions) {
     const auth = settings.antigravityChatAuth
     const env: Record<string, string> = {
       ANTIGRAVITY_APP_DATA_DIR: appDataDir,
-      ORCA_TEST_AUTH_METHOD: auth.method,
+      WHALE_TEST_AUTH_METHOD: auth.method,
       ...(auth.method === 'gemini-api-key' && apiKeyStore.value !== null
         ? { GEMINI_API_KEY: apiKeyStore.value }
         : {})
@@ -442,7 +442,7 @@ describe('Antigravity key and auth changes let busy chats finish', () => {
     await eventually(async () => {
       expect(await chat.turns()).toMatchObject([{ state: 'running' }])
     })
-    expect(chat.spawnedEnvs[0]?.ORCA_TEST_AUTH_METHOD).toBe('oauth-personal')
+    expect(chat.spawnedEnvs[0]?.WHALE_TEST_AUTH_METHOD).toBe('oauth-personal')
 
     const applying = applyChatAuthMethod.handler({ method: 'gemini-api-key' }, chat.rpcContext)
     try {
@@ -467,7 +467,7 @@ describe('Antigravity key and auth changes let busy chats finish', () => {
     expect(
       afterSwitch.ok &&
         afterSwitch.page.items.some(
-          (item) => item.body.kind === 'status' && item.body.providerFrame?.provider === 'orca'
+          (item) => item.body.kind === 'status' && item.body.providerFrame?.provider === 'whale'
         )
     ).toBe(false)
 
@@ -477,7 +477,7 @@ describe('Antigravity key and auth changes let busy chats finish', () => {
     expect(await chat.sendMessage('Second task.')).toMatchObject({ ok: true })
     const secondPrompt = await chat.waitForPrompt(1)
     expect(chat.children[0]?.closed).toBe(true)
-    expect(chat.spawnedEnvs[1]?.ORCA_TEST_AUTH_METHOD).toBe('gemini-api-key')
+    expect(chat.spawnedEnvs[1]?.WHALE_TEST_AUTH_METHOD).toBe('gemini-api-key')
     expect(chat.spawnedEnvs[1]?.GEMINI_API_KEY).toBe('sample-key-switched')
 
     chat.agents[1]!.reply(secondPrompt, { stopReason: 'end_turn' })
@@ -622,7 +622,7 @@ describe('Antigravity key and auth changes let busy chats finish', () => {
       expect(await chat.turns()).toMatchObject([{ state: 'running' }])
     })
     expect(chat.rig.host.reads.childAccountKey(HOST_TEST_SESSION)).toBe('sample-account-a')
-    expect(chat.spawnedEnvs[0]?.ORCA_TEST_AUTH_METHOD).toBe('oauth-personal')
+    expect(chat.spawnedEnvs[0]?.WHALE_TEST_AUTH_METHOD).toBe('oauth-personal')
 
     // Switch to account B while busy and mark the switch stuck so target() returns null.
     AGY_HOST_SELECTION.note({
@@ -655,7 +655,7 @@ describe('Antigravity key and auth changes let busy chats finish', () => {
     expect(await chat.sendMessage('Google auth task 2.')).toMatchObject({ ok: true })
     const secondPrompt = await chat.waitForPrompt(1)
     expect(chat.children[0]?.closed).toBe(true)
-    expect(chat.spawnedEnvs[1]?.ORCA_TEST_AUTH_METHOD).toBe('gemini-api-key')
+    expect(chat.spawnedEnvs[1]?.WHALE_TEST_AUTH_METHOD).toBe('gemini-api-key')
     expect(chat.spawnedEnvs[1]?.GEMINI_API_KEY).toBe('sample-key-stuck-auth')
     chat.agents[1]!.reply(secondPrompt, { stopReason: 'end_turn' })
     await chat.waitForCompletedTurns(2)

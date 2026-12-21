@@ -67,7 +67,7 @@ describe('bots.telegram.* RPCs', () => {
 
   beforeEach(async () => {
     clearActiveTelegramPairings()
-    dir = await mkdtemp(join(tmpdir(), 'orca-tg-rpc-'))
+    dir = await mkdtemp(join(tmpdir(), 'whale-tg-rpc-'))
     fake = new FakeTelegramServer()
     fake.registerBot(TOKEN, {
       id: 777001,
@@ -79,7 +79,7 @@ describe('bots.telegram.* RPCs', () => {
       supports_inline_queries: false
     })
     await fake.start()
-    process.env.ORCA_TELEGRAM_API_BASE_URL = fake.baseUrl
+    process.env.WHALE_TELEGRAM_API_BASE_URL = fake.baseUrl
     bot = BotSchema.parse({
       id: 'bot-scout',
       name: 'Scout',
@@ -114,7 +114,7 @@ describe('bots.telegram.* RPCs', () => {
   afterEach(async () => {
     host.stop()
     await fake.close()
-    delete process.env.ORCA_TELEGRAM_API_BASE_URL
+    delete process.env.WHALE_TELEGRAM_API_BASE_URL
     await rm(dir, { recursive: true, force: true })
   })
 

@@ -17,7 +17,7 @@ import {
   GmailSearchParams
 } from '../../../../shared/rpc-contract/google-read-params'
 import { defineMethod } from '../core'
-import { googleApiForCaller } from '../google-caller-api'
+import { googleApiFWhaleller } from '../google-caller-api'
 
 export const GOOGLE_READ_METHODS = [
   defineMethod({
@@ -26,7 +26,7 @@ export const GOOGLE_READ_METHODS = [
     share: 'not-shared',
     params: GmailSearchParams,
     handler: async (params, context) =>
-      searchGmail(await googleApiForCaller(params, context), params)
+      searchGmail(await googleApiFWhaleller(params, context), params)
   }),
   defineMethod({
     name: 'google.gmail.read',
@@ -34,7 +34,7 @@ export const GOOGLE_READ_METHODS = [
     share: 'not-shared',
     params: GmailReadParams,
     handler: async (params, context) =>
-      readGmail(await googleApiForCaller(params, context, [params.ref]), params)
+      readGmail(await googleApiFWhaleller(params, context, [params.ref]), params)
   }),
   defineMethod({
     name: 'google.gmail.attachment',
@@ -42,7 +42,7 @@ export const GOOGLE_READ_METHODS = [
     share: 'not-shared',
     params: GmailAttachmentParams,
     handler: async (params, context) =>
-      downloadGmailAttachment(await googleApiForCaller(params, context), params.ref)
+      downloadGmailAttachment(await googleApiFWhaleller(params, context), params.ref)
   }),
   defineMethod({
     name: 'google.calendar.list',
@@ -50,7 +50,7 @@ export const GOOGLE_READ_METHODS = [
     share: 'not-shared',
     params: CalendarListParams,
     handler: async (params, context) =>
-      listCalendarEvents(await googleApiForCaller(params, context), { ...params, now: Date.now() })
+      listCalendarEvents(await googleApiFWhaleller(params, context), { ...params, now: Date.now() })
   }),
   defineMethod({
     name: 'google.calendar.calendars',
@@ -58,7 +58,7 @@ export const GOOGLE_READ_METHODS = [
     share: 'not-shared',
     params: CalendarCalendarsParams,
     handler: async (params, context) =>
-      listCalendars(await googleApiForCaller(params, context), Date.now())
+      listCalendars(await googleApiFWhaleller(params, context), Date.now())
   }),
   defineMethod({
     name: 'google.calendar.get',
@@ -66,7 +66,7 @@ export const GOOGLE_READ_METHODS = [
     share: 'not-shared',
     params: CalendarGetParams,
     handler: async (params, context) =>
-      getCalendarEvent(await googleApiForCaller(params, context), { ...params, now: Date.now() })
+      getCalendarEvent(await googleApiFWhaleller(params, context), { ...params, now: Date.now() })
   }),
   defineMethod({
     name: 'google.contacts.find',
@@ -74,6 +74,6 @@ export const GOOGLE_READ_METHODS = [
     share: 'not-shared',
     params: ContactsFindParams,
     handler: async (params, context) =>
-      findContacts(await googleApiForCaller(params, context), params.query)
+      findContacts(await googleApiFWhaleller(params, context), params.query)
   })
 ] as const

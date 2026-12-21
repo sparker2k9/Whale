@@ -8,7 +8,7 @@ import type {
 } from '../core'
 import { reportAgentShareFailure } from '../../../telemetry/agent-share-failure'
 import { errorResponse } from '../responses/rpc-response'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 import { orchestrationMigrationFence } from '../orchestration/compatibility/orchestration-contract-fence'
 import { managedAuthRpcFence } from './managed-auth-rpc-fence'
 import { runtimeSourceFence } from './runtime-source-admission'
@@ -16,7 +16,7 @@ import type { RpcDispatchStreamingOptions } from './dispatcher-stream-options'
 import { mapDispatcherError } from '../responses/dispatcher-error-response'
 import { parseRpcRequestParams } from './dispatcher-request-parsing'
 import {
-  denyRpcMethodForCaller,
+  denyRpcMethodFWhaleller,
   OWNER_RPC_CALLER_SCOPE,
   type RpcCallerScope
 } from '../callers/rpc-caller-scope'
@@ -46,7 +46,7 @@ const HOST_WINDOW_REFUSAL =
   "A teammate's pages and navigation stay on their own computer, never on the host's window."
 
 type RpcRequestAdmissionDeps = {
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
   registry: RpcRegistry
   meta: RpcEnvelopeMeta
   pinnedCallerScope?: RpcCallerScope
@@ -62,7 +62,7 @@ export function admitRpcRequest<M extends RpcMethod | RpcStreamingMethod>(
   const reject = (rejected: RpcResponse) => ({ rejected })
   const method = registry.get(rawRequest.method)
   const callerScope = pinnedCallerScope ?? options?.callerScope ?? OWNER_RPC_CALLER_SCOPE
-  const denial = denyRpcMethodForCaller(
+  const denial = denyRpcMethodFWhaleller(
     callerScope,
     rawRequest.method,
     method?.permission,

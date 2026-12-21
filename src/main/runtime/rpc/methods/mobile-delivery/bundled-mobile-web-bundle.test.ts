@@ -15,7 +15,7 @@ import {
 let scratch: string
 
 beforeEach(() => {
-  scratch = mkdtempSync(join(tmpdir(), 'orca-bundled-mobile-web-bundle-'))
+  scratch = mkdtempSync(join(tmpdir(), 'whale-bundled-mobile-web-bundle-'))
   installMobileWebBundleAppPath(scratch)
   vi.spyOn(console, 'warn').mockImplementation(() => {})
 })

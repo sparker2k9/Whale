@@ -134,7 +134,7 @@ describe('agentLaunchSurfaceFactory structured model seeding', () => {
 })
 
 describe('executeAgentLaunch draft prompt delivery for task worktrees', () => {
-  const TASK_URL = 'https://github.com/stablyai/orca/issues/57398'
+  const TASK_URL = 'https://github.com/sparker2k9/Whale/issues/57398'
   const structuredReceipt = {
     mode: 'structured' as const,
     preferred: 'structured' as const,

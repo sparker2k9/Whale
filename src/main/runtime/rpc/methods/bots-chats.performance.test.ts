@@ -1,6 +1,6 @@
 import { join } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
-import { testOrcaSessionId } from '../../../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { testWhaleSessionId } from '../../../../shared/agent-session/identity/whale-session-address-test-fixture'
 import { folderWorkspaceKey } from '../../../../shared/workspace/identity/workspace-scope'
 import { openTestAgentSessionRecordStore } from '../../agent-session/records/agent-session-record-store-test-harness'
 import {
@@ -21,7 +21,7 @@ import {
 import { botChatsSummary, listBotChats } from './bots-chats'
 import { BOT_METHODS } from './bots'
 import { RpcDispatcher } from '../dispatcher'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 import { makeTestBot } from '../../../bots/bot.test-fixture'
 import { runtimeTidyUpRunner } from '../../../bots/bot-memory-tidy-up-runtime'
 import { botTurns } from '../../../bots/bot-automation-sessions'
@@ -86,7 +86,7 @@ describe('bots.chats at fleet scale', () => {
     const store = conversationRecordReader(hostStore)
     const db = new OrchestrationDb(join(root, 'orchestration.db'))
     // A worker a Dispatch recorded whose identity this host no longer has.
-    const worker = testOrcaSessionId(id(107))
+    const worker = testWhaleSessionId(id(107))
     db.createDispatchContext({
       taskId: db.createTask({ runId: 'run_legacy_local', spec: 'work' }).id,
       assigneeHandle: mintStructuredWorkerHandle(),
@@ -128,7 +128,7 @@ describe('bots.chats at fleet scale', () => {
           agent: 'codex'
         })
       )
-      const runtime = new OrcaRuntimeService(null)
+      const runtime = new WhaleRuntimeService(null)
       runtime.setOrchestrationDb(db)
       const ensureHost = vi
         .spyOn(runtime, 'ensureStructuredAgentSessionHost')

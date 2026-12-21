@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { AgentPermissionChoice } from '../../../../../../../shared/agent-launch/permissions/tui-agent-permission-choice'
 import * as appEnvironment from '../../../../../../../shared/app-lifecycle/app-environment'
 import { windowsSandboxCliEscalationRule } from '../../../../../../../shared/cli/windows-sandbox-cli-escalation'
-import { OrcaRuntimeService } from '../../../../../orca-runtime'
+import { WhaleRuntimeService } from '../../../../../whale-runtime'
 import { OrchestrationDb } from '../../../../../orchestration/db/orchestration-db'
 import { deliverWorkerDispatchPreamble } from './readiness/deliver-worker-dispatch-preamble'
 
@@ -58,10 +58,10 @@ describe('Windows worker brief pointer sandbox hint (STA-22777)', () => {
         terminalOwnership: 'created'
       })
 
-      const runtime = new OrcaRuntimeService(null)
+      const runtime = new WhaleRuntimeService(null)
       vi.spyOn(runtime, 'requireStore').mockReturnValue(
         // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: test fixture supplies only the store methods read by brief pointer delivery.
-        makeWindowsStore(permission) as unknown as ReturnType<OrcaRuntimeService['requireStore']>
+        makeWindowsStore(permission) as unknown as ReturnType<WhaleRuntimeService['requireStore']>
       )
       runtime.setOrchestrationDb(db)
       const sent: string[] = []
@@ -70,7 +70,7 @@ describe('Windows worker brief pointer sandbox hint (STA-22777)', () => {
         return { handle, accepted: true, bytesWritten: prompt.length }
       })
       vi.spyOn(runtime, 'getTerminalOrchestrationCliTarget').mockReturnValue({
-        cliCommand: 'orca',
+        cliCommand: 'whale',
         runsOnNativeWindows: true,
         runsInAntigravity: false,
         agent: 'codex'
@@ -91,9 +91,9 @@ describe('Windows worker brief pointer sandbox hint (STA-22777)', () => {
         requestId: `req_win_codex_${permission}`,
         launchedAgent: 'codex'
       })
-      const pointer = `You are a worker started by Orca, the multi-agent IDE you are running in. Get your task from Orca by running \`orca orchestration brief --dispatch ${dispatch.id}\`, then follow it.`
+      const pointer = `You are a worker started by Whale, the multi-agent IDE you are running in. Get your task from Whale by running \`whale orchestration brief --dispatch ${dispatch.id}\`, then follow it.`
       expect(sent).toEqual([
-        hinted ? `${pointer} ${windowsSandboxCliEscalationRule('orca', 'worker_done')}` : pointer
+        hinted ? `${pointer} ${windowsSandboxCliEscalationRule('whale', 'worker_done')}` : pointer
       ])
     }
   )

@@ -1,6 +1,6 @@
-// `send --on <server> --to bot:<name> --item <n> --file`: each file is copied to the paired Orca's
+// `send --on <server> --to bot:<name> --item <n> --file`: each file is copied to the paired Whale's
 // attachment store first, with the upload calls a desktop uses to paste into a server's chat; the mail
-// then names the stored paths, and that Orca admits them into the item's chat.
+// then names the stored paths, and that Whale admits them into the item's chat.
 import { readFile, stat } from 'node:fs/promises'
 import { basename } from 'node:path'
 import { z } from 'zod'
@@ -17,7 +17,7 @@ import { parseBotAddress } from '../../../../../../shared/bot-roster'
 import { uploadBufferWith } from '../../../../../ipc/agent-attachments/agent-session-attachment-upload'
 import type { OrchestrationWorkerServer } from '../../../../orchestration/federation/environment-transport'
 import { OrchestrationError } from '../../../../orchestration/orchestration-error'
-import type { OrcaRuntimeService } from '../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../whale-runtime'
 
 const CALL_TIMEOUT_MS = 30_000
 const MB = 1024 * 1024
@@ -31,9 +31,9 @@ function refused(message: string): OrchestrationError {
   })
 }
 
-/** The paired Orca's store paths for `files`, in order; undefined when there are none. */
+/** The paired Whale's store paths for `files`, in order; undefined when there are none. */
 export async function uploadPeerMailFiles(
-  runtime: Pick<OrcaRuntimeService, 'callOrchestrationWorkerServer'>,
+  runtime: Pick<WhaleRuntimeService, 'callOrchestrationWorkerServer'>,
   server: OrchestrationWorkerServer,
   params: { to?: string; item?: string; files?: string[] }
 ): Promise<string[] | undefined> {
@@ -47,7 +47,7 @@ export async function uploadPeerMailFiles(
     )
   }
   // The limits a local `send --item --file` has, checked before anything is uploaded.
-  // The paired Orca classifies by the name it stores, so classify by that name too.
+  // The paired Whale classifies by the name it stores, so classify by that name too.
   const isImage = files.map((path) =>
     isAgentInlineImagePath(sanitizeAgentSessionAttachmentName(basename(path)))
   )

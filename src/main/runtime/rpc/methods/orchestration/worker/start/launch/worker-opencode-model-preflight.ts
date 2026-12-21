@@ -12,12 +12,12 @@ import {
   type WorkerStartSelectorLabel
 } from '../worker-start-selector-refusal'
 import type { WorkerStartInput } from '../worker-start-input'
-import type { OrcaRuntimeService } from '../../../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../../../whale-runtime'
 import { OrchestrationError } from '../../../../../../orchestration/orchestration-error'
 import { OPENCODE_RESUME_PREFERENCES_REFUSAL } from '../../../../../../../../shared/agent-session/lifecycle/operations/agent-session-host-authority'
 
 export async function probeWorkerOpenCodeModelLaunchSupport(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   params: { agent?: string; model?: string },
   target: { worktree?: string }
 ): Promise<boolean> {
@@ -35,7 +35,7 @@ export async function resolveLocalWorkerStartLaunch(args: {
   existingWorktree: string
   reopensTerminal?: true
   targetLabel: WorkerStartSelectorLabel
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
   resolveTarget: () => Promise<{ repo?: string; worktree?: string }>
 }) {
   const { createsWorktree, existingWorktree, targetLabel, runtime, resolveTarget } = args
