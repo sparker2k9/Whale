@@ -3,7 +3,7 @@ import {
   type SessionTabProps
 } from '../chat/structured-session-tab-rename'
 import { windowOwns } from '../person/person-workspace-target'
-import { OrcaRuntimeWithHeadlessPaneMoveToNewTab } from './headless-pane-move-to-new-tab'
+import { WhaleRuntimeWithHeadlessPaneMoveToNewTab } from './headless-pane-move-to-new-tab'
 import { botHomePinRefusal, tabListHomeSessionId } from '../chat/bot-home-snapshot'
 import type { WorkspaceSessionState } from '../../../../shared/workspace-session/workspace-session-state-types'
 import type { RuntimeMobileSessionTabsSnapshot } from '../../../../shared/remote-runtime/session-graph/runtime-session-contracts'
@@ -39,7 +39,7 @@ function paneLayoutEditIsNoOp(
   )
 }
 
-export abstract class RuntimeHeadlessTabProperties extends OrcaRuntimeWithHeadlessPaneMoveToNewTab {
+export abstract class RuntimeHeadlessTabProperties extends WhaleRuntimeWithHeadlessPaneMoveToNewTab {
   // Remote tab color/pin need persistence and live publication or the next snapshot reverts them.
   async setMobileSessionTabProps(
     worktreeSelector: string,
@@ -54,7 +54,7 @@ export abstract class RuntimeHeadlessTabProperties extends OrcaRuntimeWithHeadle
     const hostTabId = snapshot
       ? (this.resolveMobileSessionHostTabId(snapshot, args.tabId) ?? args.tabId)
       : args.tabId
-    // Every client, CLI and older Orca reaches this; Home stays pinned and side chats never pin.
+    // Every client, CLI and older Whale reaches this; Home stays pinned and side chats never pin.
     const pinRefusal = botHomePinRefusal(
       snapshot,
       tabListHomeSessionId(this.store, worktreeId),

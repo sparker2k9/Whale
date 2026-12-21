@@ -1,7 +1,7 @@
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../whale-runtime'
 
 type RegistrationRuntime = Pick<
-  OrcaRuntimeService,
+  WhaleRuntimeService,
   | 'registerOwnedSubscriptionCleanup'
   | 'subscribeToPtyExit'
   | 'handleMobileSubscribe'

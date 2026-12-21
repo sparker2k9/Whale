@@ -7,12 +7,12 @@ import { botOfHomeWorkspace } from '../../../../../../shared/bots/bot-homes'
 import { resolveBotMcpWorkspaceKey } from '../../../../../bots/bot-project-session-context'
 import { defineMethod } from '../../../core'
 import {
-  refuseRemovedOrcaReconnect,
-  withOrcaMcpChanges,
-  withOrcaMcpSource
+  refuseRemovedWhaleReconnect,
+  withWhaleMcpChanges,
+  withWhaleMcpSource
 } from '../../../../../mcp-servers/session-host-mcp-delivery'
 import {
-  readRunningOrcaMcpMeta,
+  readRunningWhaleMcpMeta,
   withKnownSessionMcpServers
 } from '../../../../../mcp-servers/session-mcp-at-rest'
 import { agentSessionPinnedLaunchDirectory } from '../../../../agent-session/records/agent-session-record-launch-directory'
@@ -31,28 +31,28 @@ export const STRUCTURED_AGENT_SESSION_MCP_METHODS = [
       const saved = host.deps.store.getRecord(sessionId)
       const manage = saved && host.deps.agents.registration(saved.provider)?.adapter.manageMcp
       const isBot = saved != null && host.deps.isBotHome?.(saved.location.workspaceId) === true
-      // Orca lists what it knows of a chat's servers where its agent can't; a bot's chat gets its
+      // Whale lists what it knows of a chat's servers where its agent can't; a bot's chat gets its
       // own tools too, which only its launch reads.
       const knows = saved != null && !isBot
       if (!saved || (!manage && !knows)) {
         return { status: 'unsupported' }
       }
-      // Read before the agent answers: one that starts meanwhile lists Orca's servers itself.
+      // Read before the agent answers: one that starts meanwhile lists Whale's servers itself.
       // While a start flight is still opening its process, don't probe cold (Codex would spawn a
-      // second app-server without the chat's Orca servers) — treat it as resting until it attaches.
+      // second app-server without the chat's Whale servers) — treat it as resting until it attaches.
       const starting = host.reads?.agentStarting(sessionId) === true
       const running = host.agentRunning(sessionId) && !starting
       // An agent at rest is managed on the account its next turn launches on, as /usage reads it.
       const accountHome = await host.deps.launchAccountHome?.(saved).catch(() => null)
       const record = accountHome ? { ...saved, accountHome } : saved
-      // Only a running chat keeps servers Orca changed since its launch (a bot's too, when it takes
+      // Only a running chat keeps servers Whale changed since its launch (a bot's too, when it takes
       // the host's list); one at rest reads the list.
       const changes = running
         ? ((await host.deps.launchTools?.hostChanges?.(sessionId).catch(() => null)) ?? undefined)
         : undefined
       const refused =
         operation.action === 'reconnect' && changes
-          ? refuseRemovedOrcaReconnect(sessionId, operation.server, changes)
+          ? refuseRemovedWhaleReconnect(sessionId, operation.server, changes)
           : null
       const workspaceKey = isBot
         ? resolveBotMcpWorkspaceKey(
@@ -67,13 +67,13 @@ export const STRUCTURED_AGENT_SESSION_MCP_METHODS = [
           : manage
             ? await manage(record, operation).then(
                 async (result) => {
-                  const orcaMeta = await readRunningOrcaMcpMeta(
+                  const whaleMeta = await readRunningWhaleMcpMeta(
                     sessionId,
                     saved.provider,
                     workspaceKey,
                     result
                   ).catch(() => undefined)
-                  return withOrcaMcpSource(sessionId, result, orcaMeta)
+                  return withWhaleMcpSource(sessionId, result, whaleMeta)
                 },
                 (error: unknown) => ({
                   status: 'failed',
@@ -82,7 +82,7 @@ export const STRUCTURED_AGENT_SESSION_MCP_METHODS = [
               )
             : { status: 'unsupported' }
       if (!knows) {
-        return withOrcaMcpChanges(answer, changes)
+        return withWhaleMcpChanges(answer, changes)
       }
       const known = await withKnownSessionMcpServers(answer, {
         sessionId,
@@ -96,7 +96,7 @@ export const STRUCTURED_AGENT_SESSION_MCP_METHODS = [
         running,
         manages: manage !== undefined
       })
-      return withOrcaMcpChanges(known, changes)
+      return withWhaleMcpChanges(known, changes)
     }
   })
 ]

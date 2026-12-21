@@ -11,8 +11,8 @@ import { open as fsOpen } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { isMovedPaneHistorySessionId } from '../../../../shared/orcad-migration/orcad-migration-terminal-history'
-import { getDefaultWorkspaceSession } from '../../../../shared/orca-profiles/constants'
+import { isMovedPaneHistorySessionId } from '../../../../shared/whaled-migration/whaled-migration-terminal-history'
+import { getDefaultWorkspaceSession } from '../../../../shared/whale-profiles/constants'
 import {
   TerminalStreamOpcode,
   decodeTerminalStreamText
@@ -28,7 +28,7 @@ import { DegradedDaemonPtyProvider } from '../../../daemon/providers/routing/deg
 import { adoptStablePane } from '../../../ipc/pty/pane/adopt-stable'
 import { seedHeadlessTerminalFromSpawnResult } from '../../../ipc/pty/pane/terminal-spawn-restore'
 import { getLocalPtyProvider, setLocalPtyProvider } from '../../../ipc/pty/provider/registry'
-import { movedPaneHistorySessionId } from '../../../persistence/migrating-orcad-catalog/terminal-history/orcad-terminal-history-installer'
+import { movedPaneHistorySessionId } from '../../../persistence/migrating-whaled-catalog/terminal-history/whaled-terminal-history-installer'
 import {
   closeTestStores,
   createStore,
@@ -36,7 +36,7 @@ import {
 } from '../../../persistence/persistence-test-harness'
 import { writeTerminalScrollbackSnapshotSync } from '../../../pty/scrollback/terminal-scrollback-snapshots'
 import type { IPtyProvider, PtySpawnOptions } from '../../../providers/pty/provider-contract'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 import type { TerminalMultiplexConnection } from '../../rpc/methods/terminal/terminal-multiplex-connection'
 import { publishMultiplexInitialSnapshot } from '../../rpc/methods/terminal/terminal-multiplex-initial-snapshot'
 import { serializeBudgetedMobileSnapshot } from '../../rpc/methods/terminal/terminal-snapshot-publication'
@@ -119,7 +119,7 @@ describe('parked terminal history restoration through the terminal host', () => 
   const priorLocalProvider = getLocalPtyProvider()
 
   beforeEach(() => {
-    tempDir = mkdtempSync(join(tmpdir(), 'orca-parked-history-'))
+    tempDir = mkdtempSync(join(tmpdir(), 'whale-parked-history-'))
     testState.dir = join(tempDir, 'user-data')
     mkdirSync(testState.dir, { recursive: true })
     historyDir = join(testState.dir, 'terminal-history')
@@ -179,7 +179,7 @@ describe('parked terminal history restoration through the terminal host', () => 
     workspaces: Record<string, { repoId: string; path: string; connectionId?: string | null }>,
     options: { failSpawnOnce?: boolean } = {}
   ) {
-    const runtime = new OrcaRuntimeService(store)
+    const runtime = new WhaleRuntimeService(store)
     const spawnedCalls: { sessionId?: string; tabId?: string; leafId?: string }[] = []
     const daemonSeededBySessionId = new Map<string, string>()
     let minted = 0

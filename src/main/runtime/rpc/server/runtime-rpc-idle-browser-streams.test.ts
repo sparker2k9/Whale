@@ -6,13 +6,13 @@ import { join } from 'node:path'
 import { afterEach, expect, it, vi } from 'vitest'
 import { parsePairingCode } from '../../../../shared/remote-runtime/pairing/pairing'
 import { pairedRuntimeConnectionFromOffer } from '../../../../shared/remote-runtime/pairing/paired-runtime-connection'
-import { IDLE_PASSIVE_CONTROL_CLIENT_CAPABILITY } from '../../../../shared/remote-runtime/protocol/orcad-runtime-capabilities'
+import { IDLE_PASSIVE_CONTROL_CLIENT_CAPABILITY } from '../../../../shared/remote-runtime/protocol/whaled-runtime-capabilities'
 import { subscribeRemoteRuntimeTransport } from '../../../../shared/remote-runtime/requests/remote-runtime-subscription-transport'
 import type { RemoteRuntimeTransportSubscription } from '../../../../shared/remote-runtime/requests/remote-runtime-subscription-contract'
 import { defineMethod, defineStreamingMethod } from '../core'
 import { STATUS_METHODS } from '../methods/host-management/status'
-import { OrcaRuntimeService } from '../../orca-runtime'
-import { OrcaRuntimeRpcServer } from './runtime-rpc'
+import { WhaleRuntimeService } from '../../whale-runtime'
+import { WhaleRuntimeRpcServer } from './runtime-rpc'
 import { browserHostLeaseIdleCapabilities } from '../../../browser/client-hosts/leases/browser-host-lease-idle-stop'
 
 const stream = (name: string) =>
@@ -49,9 +49,9 @@ afterEach(async () => {
 })
 
 async function startHost() {
-  const userDataPath = mkdtempSync(join(tmpdir(), 'orca-idle-browser-streams-'))
-  const server = new OrcaRuntimeRpcServer({
-    runtime: new OrcaRuntimeService(),
+  const userDataPath = mkdtempSync(join(tmpdir(), 'whale-idle-browser-streams-'))
+  const server = new WhaleRuntimeRpcServer({
+    runtime: new WhaleRuntimeService(),
     userDataPath,
     enableWebSocket: true,
     wsPort: 0,

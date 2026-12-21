@@ -1,4 +1,4 @@
-import type { OrcaRuntimeService } from '../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../whale-runtime'
 import { defineOrchestrationMethod } from '../access/orchestration-method-access'
 import { OrchestrationError } from '../../../../orchestration/orchestration-error'
 import type { WorkerTerminalReleaseRuntime } from '../../../../orchestration/terminal-authority/release/worker-terminal-release-runtime'
@@ -87,7 +87,7 @@ export const ORCHESTRATION_WORKER_KEEP_OPEN_METHODS = [
 
 // Structured workers are named by session; their pane key is a credential the owning runtime resolves.
 function resolveWorkerPaneKey(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   params: { paneKey?: string; sessionId?: string; terminal?: string }
 ): string | null | undefined {
   if (params.sessionId) {

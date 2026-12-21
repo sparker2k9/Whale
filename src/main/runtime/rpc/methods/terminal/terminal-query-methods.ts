@@ -8,9 +8,9 @@ import { remoteFileContentBudget } from '../files/files-remote-content-budget'
 import { remoteRpcResultExceedsContentBudget } from '../../../../../shared/remote-runtime/rpc/remote-rpc-content-budget'
 import { agentHookServer } from '../../../../agent-hooks/server/agent-hook-server'
 import {
-  formatOrcaSessionAddress,
-  type OrcaSessionAddress
-} from '../../../../../shared/agent-session/identity/orca-session-address'
+  formatWhaleSessionAddress,
+  type WhaleSessionAddress
+} from '../../../../../shared/agent-session/identity/whale-session-address'
 import {
   TerminalAgentId,
   TerminalHandle,
@@ -91,7 +91,7 @@ export const TERMINAL_QUERY_METHODS = [
     handler: async (
       params,
       { runtime, callerScope }
-    ): Promise<{ orcaSessionId: OrcaSessionAddress | null }> => {
+    ): Promise<{ whaleSessionId: WhaleSessionAddress | null }> => {
       // The caller's own list in the workspace: a teammate's sleeping pane is saved in theirs.
       const { list } = resolveTabListTarget(runtime.bots.list(), params.worktreeId, callerScope)
       // Re-read on each look: the pane may wake or sleep while the worker answers.
@@ -102,7 +102,7 @@ export const TERMINAL_QUERY_METHODS = [
             params.paneKey
           ]
       )
-      return { orcaSessionId: id ? formatOrcaSessionAddress(id) : null }
+      return { whaleSessionId: id ? formatWhaleSessionAddress(id) : null }
     }
   }),
   defineMethod({

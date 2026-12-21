@@ -1,4 +1,4 @@
-import { OrcaRuntimeWithCloseMobileSessionTab } from '../../session-lifecycle/close/close-mobile-session-tab'
+import { WhaleRuntimeWithCloseMobileSessionTab } from '../../session-lifecycle/close/close-mobile-session-tab'
 import { getStructuredAgentSessionHost } from '../../../native-chat/agent-session-wire/host/structured-agent-session-registry'
 import type { RuntimeMobileSessionTabsSnapshot } from '../../../../shared/remote-runtime/session-graph/runtime-session-contracts'
 import type { RuntimeMobileSessionSnapshotTab } from '../../../../shared/remote-runtime/session-graph/runtime-mobile-session-tab-contracts'
@@ -34,7 +34,7 @@ export function restoredChatTabChanges(
         tabId: chatTabId(session.sessionId)
       }
     })),
-    // A chat a newer Orca wrote is only unreadable here, so it keeps its tab.
+    // A chat a newer Whale wrote is only unreadable here, so it keeps its tab.
     (sessionId) =>
       !!host &&
       structuredSessionTabRetired(host, sessionId) &&
@@ -43,7 +43,7 @@ export function restoredChatTabChanges(
   )
 }
 
-export abstract class OrcaRuntimeWithStructuredSessionTabProjection extends OrcaRuntimeWithCloseMobileSessionTab {
+export abstract class WhaleRuntimeWithStructuredSessionTabProjection extends WhaleRuntimeWithCloseMobileSessionTab {
   protected passiveStructuredSessionTabChangeEligible(change: ChatTabChange): boolean {
     const host = getStructuredAgentSessionHost()
     if ('open' in change) {

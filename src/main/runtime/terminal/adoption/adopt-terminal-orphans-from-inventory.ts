@@ -7,7 +7,7 @@ import type {
   RuntimeLeafRecord,
   RuntimePtyWorktreeRecord
 } from '../records/runtime-terminal-state-records'
-import { OrcaRuntimeWithSubscribeToTerminalResize } from '../layout/terminal-resize-listeners'
+import { WhaleRuntimeWithSubscribeToTerminalResize } from '../layout/terminal-resize-listeners'
 import type { RuntimeMobileSessionTabsResult } from '../../../../shared/remote-runtime/session-graph/runtime-session-contracts'
 import type {
   RuntimeMobileSessionClientTab,
@@ -26,7 +26,7 @@ import { getRepoIdFromWorktreeId } from '../../../../shared/worktree/id'
 import { getLatestPtyTitle } from '../../workspaces/process-listing/runtime-worktree-status-projection'
 import type { PtyLivenessVerdict } from '../../../../shared/terminal/pty/lifecycle/pty-liveness-verdict'
 
-export abstract class OrcaRuntimeWithAdoptTerminalOrphansFromInventory extends OrcaRuntimeWithSubscribeToTerminalResize {
+export abstract class WhaleRuntimeWithAdoptTerminalOrphansFromInventory extends WhaleRuntimeWithSubscribeToTerminalResize {
   protected abstract getMobileSessionProjectionHost(): RuntimeMobileSessionProjectionHost
 
   protected abstract issueHandle(
@@ -224,7 +224,7 @@ export abstract class OrcaRuntimeWithAdoptTerminalOrphansFromInventory extends O
     }
 
     // An arbitrary identity guess can attribute worker_done to a sibling and settle its tokenless dispatch.
-    // Worker children carry ORCA_TERMINAL_HANDLE; ordinary structured chats instead use ORCA_STRUCTURED_SESSION so the CLI refuses guesses even with one pane.
+    // Worker children carry WHALE_TERMINAL_HANDLE; ordinary structured chats instead use WHALE_STRUCTURED_SESSION so the CLI refuses guesses even with one pane.
     const candidates: RuntimeLeafRecord[] = []
     for (const leaf of this.leaves.values()) {
       if (targetWorktreeId && leaf.worktreeId !== targetWorktreeId) {

@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import type { LegacyCoordinatorAuthorityProof, RpcRequest } from '../../core'
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../whale-runtime'
 import type { OrchestrationCompatibilityCallerAuthority } from '../../../orchestration/terminal-authority/orchestration-compatibility-authority'
 import '../../../orchestration/db/orchestration-db'
 import '../../../orchestration/db/contract-constants'
@@ -58,7 +58,7 @@ export class OrchestrationLegacyCompatibility {
   private readonly authority: LegacyCompatibilityAuthority
   private readonly coordinatorAuthority: LegacyCoordinatorAuthority
 
-  constructor(private readonly runtime: OrcaRuntimeService) {
+  constructor(private readonly runtime: WhaleRuntimeService) {
     this.authority = new LegacyCompatibilityAuthority(runtime)
     this.coordinatorAuthority = new LegacyCoordinatorAuthority(runtime)
   }
@@ -179,7 +179,7 @@ export class OrchestrationLegacyCompatibility {
     }
     const legacyCandidate =
       boundRun.id === adoption.adopted_run_id
-        ? db.resolveLegacyCoordinatorCandidate({
+        ? db.resolveLegacyCoordinatWhalendidate({
             runId: adoption.adopted_run_id,
             terminalHandle: evidence.terminalHandle,
             paneKey: evidence.paneKey
@@ -199,7 +199,7 @@ export class OrchestrationLegacyCompatibility {
     if (boundRun.id !== adoption.adopted_run_id) {
       return caller
     }
-    return !db.resolveLegacyCoordinatorCandidate({
+    return !db.resolveLegacyCoordinatWhalendidate({
       runId: adoption.adopted_run_id,
       terminalHandle: caller.terminalHandle,
       paneKey: caller.paneKey

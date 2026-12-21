@@ -180,7 +180,7 @@ async function resolveAndCommitStructuredAgentSessionCreate(
         : {})
     })
     if (!selects && created.ok && workspaceId && ctx.pairedDeviceId) {
-      await pickForCaller(ctx, workspaceId, created.value.sessionId)
+      await pickFWhaleller(ctx, workspaceId, created.value.sessionId)
     }
     return projectReceiptDeviceAttach(created, ctx)
   } finally {
@@ -189,7 +189,7 @@ async function resolveAndCommitStructuredAgentSessionCreate(
 }
 
 /** The new chat, picked on the creator's own device alone (`selectsInList`). */
-async function pickForCaller(
+async function pickFWhaleller(
   ctx: RpcContext,
   workspaceId: string,
   sessionId: string

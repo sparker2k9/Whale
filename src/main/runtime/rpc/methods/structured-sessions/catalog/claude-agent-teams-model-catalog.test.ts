@@ -1,13 +1,13 @@
 import { expect, it } from 'vitest'
 import { harness } from '../../../../../native-chat/agent-model-catalog/agent-model-catalog-account-list-test-support'
 import { partialRuntimeStore } from '../../../../construction/test-context/runtime-store-partial-fixture'
-import { OrcaRuntimeService } from '../../../../orca-runtime'
+import { WhaleRuntimeService } from '../../../../whale-runtime'
 import { RpcDispatcher } from '../../../dispatcher'
 import { STRUCTURED_AGENT_SESSION_OPTIONS_READ_METHODS } from './structured-agent-session-options-read'
 
 it('serves Claude host models for claude-agent-teams via agentSession.modelCatalog', async () => {
   const { service } = harness('claude')
-  const runtime = new OrcaRuntimeService(partialRuntimeStore())
+  const runtime = new WhaleRuntimeService(partialRuntimeStore())
   runtime.structuredAgentModelCatalog = async () => service
   const dispatcher = new RpcDispatcher({
     runtime,

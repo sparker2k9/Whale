@@ -8,7 +8,7 @@ import type {
   RuntimeAgentPromptWriteOptions
 } from './agent-prompt-write-options'
 import { assertAgentPromptRequestActive, waitForAgentPromptPromise } from './agent-prompt-signals'
-import { OrcaRuntimeWithResubmitHeldAgentPrompt } from './terminal-agent-prompt-resubmit'
+import { WhaleRuntimeWithResubmitHeldAgentPrompt } from './terminal-agent-prompt-resubmit'
 import { detectTerminalWaitBlockedReason } from '../wait/terminal-wait-detection'
 import { isHeadlessScreenLagging } from '../wait/blocked-tail-screen-clear'
 import {
@@ -40,7 +40,7 @@ function readSubmitHoldOnScreen(
 }
 
 /** Checks a prompt write runs before it types or submits. */
-export abstract class OrcaRuntimeWithAgentPromptWriteGuards extends OrcaRuntimeWithResubmitHeldAgentPrompt {
+export abstract class WhaleRuntimeWithAgentPromptWriteGuards extends WhaleRuntimeWithResubmitHeldAgentPrompt {
   protected createAgentPromptWritabilityGuard(
     handle: string,
     ptyId: string,

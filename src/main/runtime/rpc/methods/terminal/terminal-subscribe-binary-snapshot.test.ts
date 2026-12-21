@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { HeadlessEmulator } from '../../../../daemon/emulation/headless-emulator'
-import { OrcaRuntimeService } from '../../../orca-runtime'
+import { WhaleRuntimeService } from '../../../whale-runtime'
 import {
   TerminalStreamOpcode,
   decodeTerminalStreamText
@@ -97,7 +97,7 @@ async function publishToPhone({
       }
     }
   }
-  const runtime = new OrcaRuntimeService()
+  const runtime = new WhaleRuntimeService()
   vi.spyOn(runtime, 'serializeTerminalBuffer').mockResolvedValue({
     data: snapshot.rehydrateSequences + snapshot.snapshotAnsi,
     scrollbackAnsi: snapshot.scrollbackAnsi,

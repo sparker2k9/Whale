@@ -5,11 +5,11 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, expect, it, vi } from 'vitest'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 import {
   getDefaultSettings,
   getDefaultWorkspaceSession
-} from '../../../../shared/orca-profiles/constants'
+} from '../../../../shared/whale-profiles/constants'
 import type { TerminalTab } from '../../../../shared/workspace-layout/terminal-tab-types'
 import type { WorkspaceSessionState } from '../../../../shared/workspace-session/workspace-session-state-types'
 import type { AgentProviderSessionMetadata } from '../../../../shared/agent-session/lifecycle/agent-session-resume'
@@ -80,7 +80,7 @@ function savedLayout(savedPtyId: string, savedTabs: TerminalTab[]): WorkspaceSes
 
 /** The agent's terminal starts bound to its pane, then the saved layout changes under it. */
 function runtimeWithSavedLayout(savedPtyId: string, savedTabs: TerminalTab[]) {
-  folder = mkdtempSync(join(tmpdir(), 'orca-restart-in-place-'))
+  folder = mkdtempSync(join(tmpdir(), 'whale-restart-in-place-'))
   let session = savedLayout(RUNNING, [{ ...savedTab, ptyId: RUNNING }])
   const workspace = storeFolderWorkspace({
     id: 'ws',
@@ -97,7 +97,7 @@ function runtimeWithSavedLayout(savedPtyId: string, savedTabs: TerminalTab[]) {
       }
     })
   )
-  const runtime = new OrcaRuntimeService(store)
+  const runtime = new WhaleRuntimeService(store)
   const stopped: string[] = []
   runtime.setPtyController({
     write: () => true,

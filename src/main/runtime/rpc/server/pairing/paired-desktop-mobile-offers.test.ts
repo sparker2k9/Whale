@@ -17,13 +17,13 @@ import {
   parsePairingCode
 } from '../../../../../shared/remote-runtime/pairing/pairing'
 import { pairedRuntimeConnectionFromOffer } from '../../../../../shared/remote-runtime/pairing/paired-runtime-connection'
-import { OrcaRuntimeService } from '../../../orca-runtime'
+import { WhaleRuntimeService } from '../../../whale-runtime'
 import type { RpcRequest } from '../../core'
 import type { RpcDispatchStreamingOptions } from '../../dispatch/dispatcher-stream-options'
-import { OrcaRuntimeRpcServer } from '../runtime-rpc'
+import { WhaleRuntimeRpcServer } from '../runtime-rpc'
 import type { DeviceEntry } from './device-entry'
 
-class TestRpcServer extends OrcaRuntimeRpcServer {
+class TestRpcServer extends WhaleRuntimeRpcServer {
   inspectPairedDesktopGate(device: DeviceEntry) {
     return this.pairedDesktopMobileOffers(device, undefined)
   }
@@ -41,7 +41,7 @@ function mockRelayProvider(mode: 'ok' | 'signed-out') {
   return {
     createPairingRelay: async (relayDeviceId: string) => {
       if (mode === 'signed-out') {
-        throw Object.assign(new Error('Sign in to Orca to use Relay.'), {
+        throw Object.assign(new Error('Sign in to Whale to use Relay.'), {
           code: 'relay_signed_out'
         })
       }
@@ -82,9 +82,9 @@ describe('paired desktop mobile offers security boundary', () => {
   it('allows only top-level runtime pairings and isolates own-added mobile devices', async () => {
     vi.useFakeTimers({ toFake: ['Date'] })
     vi.setSystemTime(NOW)
-    const userDataPath = mkdtempSync(join(tmpdir(), 'orca-paired-desktop-mobile-offer-'))
+    const userDataPath = mkdtempSync(join(tmpdir(), 'whale-paired-desktop-mobile-offer-'))
     const server = new TestRpcServer({
-      runtime: new OrcaRuntimeService(),
+      runtime: new WhaleRuntimeService(),
       userDataPath,
       enableWebSocket: true,
       wsPort: 0

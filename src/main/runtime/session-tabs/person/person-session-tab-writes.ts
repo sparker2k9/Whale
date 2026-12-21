@@ -24,15 +24,15 @@ import { TEAMMATE_HOMES_SESSION_PARTITION } from '../../../../shared/workspace-s
 import { PersonChatTabs } from './person-chat-tabs'
 import { randomUUID } from 'node:crypto'
 import type { RuntimeEdgeCommandSurface } from '../../construction/runtime-edge-command-controller'
-import { OrcaRuntimeWithPersonSessionTabs } from './person-session-tab-publication'
+import { WhaleRuntimeWithPersonSessionTabs } from './person-session-tab-publication'
 import { holderOfTabList, personTabListOf } from './person-workspace-target'
-import type { OrcaRuntimeWithPerformMobileSessionPtyRecordsRefresh as ActivationMethods } from '../../session-lifecycle/projection/perform-mobile-session-pty-records-refresh'
-import type { OrcaRuntimeWithHydrateHeadlessMobileSessionTabsFromWorkspaceSession as HydrationMethods } from '../restoration/mobile-session-hydration'
+import type { WhaleRuntimeWithPerformMobileSessionPtyRecordsRefresh as ActivationMethods } from '../../session-lifecycle/projection/perform-mobile-session-pty-records-refresh'
+import type { WhaleRuntimeWithHydrateHeadlessMobileSessionTabsFromWorkspaceSession as HydrationMethods } from '../restoration/mobile-session-hydration'
 
 /** A chat tab write: the publication, and the person it is for. */
 export type PersonChatTabPublication = StructuredSessionTabPublicationInput & { person: TabPerson }
 
-export abstract class OrcaRuntimeWithPersonSessionTabWrites extends OrcaRuntimeWithPersonSessionTabs {
+export abstract class WhaleRuntimeWithPersonSessionTabWrites extends WhaleRuntimeWithPersonSessionTabs {
   abstract listAutomationRuns(): readonly ReadonlyAutomationRun[]
   abstract showAutomation(id: string): Automation
   abstract restoreStructuredAgentSessionTabs(): Promise<void>

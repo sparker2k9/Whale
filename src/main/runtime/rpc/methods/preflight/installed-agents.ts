@@ -1,7 +1,7 @@
 import type { z } from 'zod'
 import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
 import { AGENT_MODEL_CATALOG_REQUEST_TIMEOUT_MS } from '../../../../../shared/agent-session/options/model-catalog/agent-model-catalog-request-timeout'
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../whale-runtime'
 import { parseRoutableExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import type { PreflightAgentDetection } from '../../../../../shared/rpc-contract/preflight/preflight-params'
 import { getSshHostServerStatus } from '../../../../ssh/host-server/ssh-host-server-status'
@@ -20,7 +20,7 @@ import { isTuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent
 import { installedStructuredChatAgents } from '../../../agent-session/launch/structured-agent-availability'
 
 type InstalledAgentsRuntime = Pick<
-  OrcaRuntimeService,
+  WhaleRuntimeService,
   | 'showManagedWorktree'
   | 'resolveManagedFolderWorkspace'
   | 'requireStore'
@@ -96,8 +96,8 @@ export async function readOnWorkspaceAgentHost(
           throw new OrchestrationError(
             'incompatible_runtime',
             read.method === 'preflight.agentModels'
-              ? 'Update Orca on the workspace host to list its agent models.'
-              : 'Update Orca on the workspace host to list its installed agents.'
+              ? 'Update Whale on the workspace host to list its agent models.'
+              : 'Update Whale on the workspace host to list its installed agents.'
           )
         }
         if (

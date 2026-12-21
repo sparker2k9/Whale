@@ -33,7 +33,7 @@ import {
   type ResolvedSkillDiscoveryTarget
 } from '../../../../skills/discovery/skill-discovery-target'
 import { SKILL_INSTALL_RESULT_V2_CAPABILITY } from '../../../../../shared/skills/capabilities/skill-install-capability'
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../whale-runtime'
 import { parseExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import {
   SkillsCancelInstallParams,
@@ -45,7 +45,7 @@ import { unavailableWhileWslDistroStopped } from '../../../../skills/discovery/s
 // A caller naming only the workspace gets its folder from the host, which refuses SSH workspaces like desktop.
 async function withWorkspaceCwd(
   params: z.infer<typeof SkillsDiscoverParams>,
-  runtime: Pick<OrcaRuntimeService, 'resolveRuntimeFileTarget'>
+  runtime: Pick<WhaleRuntimeService, 'resolveRuntimeFileTarget'>
 ): Promise<z.infer<typeof SkillsDiscoverParams>> {
   if (params.cwd?.trim() || !params.worktreeId) {
     return params
@@ -68,7 +68,7 @@ function withBotLinkedSkills(
 }
 
 function skillDeleteDependencies(
-  runtime: Pick<OrcaRuntimeService, 'listRepos' | 'resolveSkillDiscoveryProviderRoots'>
+  runtime: Pick<WhaleRuntimeService, 'listRepos' | 'resolveSkillDiscoveryProviderRoots'>
 ): SkillDeleteRequestDependencies {
   return {
     repos: () => runtime.listRepos(),
@@ -138,23 +138,23 @@ export const SKILL_METHODS = [
         skillDeleteDependencies(runtime)
       )
   }),
-  // The host plans Orca's skills on its own disk; a paired client never sends a WSL target.
+  // The host plans Whale's skills on its own disk; a paired client never sends a WSL target.
   defineMethod({
-    name: 'skills.planBundledOrca',
+    name: 'skills.planBundledWhale',
     permission: 'workspace',
     share: 'not-shared',
     params: BundledSkillPlanRequestSchema,
     handler: (params, { runtime }) => runtime.planLocalBundledSkills(params)
   }),
   defineMethod({
-    name: 'skills.executeBundledOrca',
+    name: 'skills.executeBundledWhale',
     permission: 'skills-admin',
     share: 'not-shared',
     params: BundledSkillExecuteRequestSchema,
     handler: (params, { runtime }) => runtime.executeLocalBundledSkills(params)
   }),
   defineMethod({
-    name: 'skills.autoUpdateBundledOrca',
+    name: 'skills.autoUpdateBundledWhale',
     permission: 'skills-admin',
     share: 'not-shared',
     params: BundledSkillAutoUpdateRequestSchema,
@@ -175,7 +175,7 @@ export const SKILL_METHODS = [
         return {
           ...result,
           status: 'failed' as const,
-          errorCategory: result.failure?.code ?? 'skill-install-cancelled',
+          errWhaletegory: result.failure?.code ?? 'skill-install-cancelled',
           failure: undefined
         }
       }

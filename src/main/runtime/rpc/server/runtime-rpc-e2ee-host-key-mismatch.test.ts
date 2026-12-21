@@ -27,8 +27,8 @@ import { DesktopMobileE2EEV2Session } from '../mobile/e2ee/mobile-e2ee-v2-deskto
 import { writeNewE2EEKeypair } from './pairing/e2ee-keypair'
 import { defineStreamingMethod } from '../core'
 import { STATUS_METHODS } from '../methods/host-management/status'
-import { OrcaRuntimeService } from '../../orca-runtime'
-import { OrcaRuntimeRpcServer } from './runtime-rpc'
+import { WhaleRuntimeService } from '../../whale-runtime'
+import { WhaleRuntimeRpcServer } from './runtime-rpc'
 
 const METHODS = [
   ...STATUS_METHODS,
@@ -63,11 +63,11 @@ function expectHostKeyMismatch(error: unknown): void {
 }
 
 it('classifies a rotated host key as host_key_mismatch across direct transports while keeping unauthorized distinct', async () => {
-  const userDataPath = mkdtempSync(join(tmpdir(), 'orca-host-key-mismatch-'))
+  const userDataPath = mkdtempSync(join(tmpdir(), 'whale-host-key-mismatch-'))
   cleanups.push(() => rmSync(userDataPath, { recursive: true, force: true }))
 
-  const server1 = new OrcaRuntimeRpcServer({
-    runtime: new OrcaRuntimeService(),
+  const server1 = new WhaleRuntimeRpcServer({
+    runtime: new WhaleRuntimeService(),
     userDataPath,
     enableWebSocket: true,
     wsPort: 0,
@@ -92,10 +92,10 @@ it('classifies a rotated host key as host_key_mismatch across direct transports 
   expect(initialReply.ok).toBe(true)
   await server1.stop()
 
-  // Simulate server identity regeneration (fresh orca-e2ee-keypair.json) on an ephemeral port.
+  // Simulate server identity regeneration (fresh whale-e2ee-keypair.json) on an ephemeral port.
   writeNewE2EEKeypair(userDataPath)
-  const server2 = new OrcaRuntimeRpcServer({
-    runtime: new OrcaRuntimeService(),
+  const server2 = new WhaleRuntimeRpcServer({
+    runtime: new WhaleRuntimeService(),
     userDataPath,
     enableWebSocket: true,
     wsPort: 0,
@@ -115,7 +115,7 @@ it('classifies a rotated host key as host_key_mismatch across direct transports 
   const freshConnection = pairedRuntimeConnectionFromOffer(parsePairingCode(freshOffer.pairingUrl)!)
   const stalePinnedConnection = { ...savedConnection, endpoint: freshConnection.endpoint }
 
-  // 1. Latched client dialing rotated server via own-socket request (`orca status`).
+  // 1. Latched client dialing rotated server via own-socket request (`whale status`).
   expectHostKeyMismatch(
     await sendRemoteRuntimeRequestOnOwnSocket(
       stalePinnedConnection,

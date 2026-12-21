@@ -6,7 +6,7 @@ import {
   TerminalStreamOpcode
 } from '../../../../../shared/terminal/stream/terminal-stream-protocol'
 import * as emulatorLoader from '../../../../daemon/emulation/headless-emulator-loader'
-import { OrcaRuntimeService } from '../../../orca-runtime'
+import { WhaleRuntimeService } from '../../../whale-runtime'
 import { TERMINAL_SUBSCRIBE_METHODS } from './terminal-subscribe-method'
 
 // Give the runtime a fresh loader, separate from the one Vitest preloads for direct PTY tests.
@@ -15,7 +15,7 @@ vi.hoisted(() => {
 })
 
 function createMobileSubscription(pty: (handle: string) => string) {
-  const runtime = new OrcaRuntimeService()
+  const runtime = new WhaleRuntimeService()
   const grid = { cols: 50, rows: 18 }
   let mounted = false
   vi.spyOn(runtime, 'resolveLeafForHandle').mockImplementation((handle) => ({ ptyId: pty(handle) }))

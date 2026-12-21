@@ -1,4 +1,4 @@
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../whale-runtime'
 import type { RpcRequest } from '../../core'
 import type { OrchestrationCallerField } from '../../methods/orchestration/access/orchestration-method-access'
 import { isDispatchMutationMessageType } from '../../../../../shared/rpc-contract/orchestration/orchestration-params'
@@ -11,12 +11,12 @@ const WORKER_REPORT_METHODS: ReadonlySet<string> = new Set([
 ])
 
 /**
- * While Orca restarts, a worker's terminal reads as an unknown pane and process until the startup
+ * While Whale restarts, a worker's terminal reads as an unknown pane and process until the startup
  * restore rebinds it; wait for that before the handler runs the unchanged identity check. Null when
  * nothing needs to wait, so ordinary admission stays synchronous.
  */
 export function waitForRestoredWorkerCallerIdentity(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   request: RpcRequest,
   callerField: OrchestrationCallerField | undefined,
   signals: readonly (AbortSignal | undefined)[]

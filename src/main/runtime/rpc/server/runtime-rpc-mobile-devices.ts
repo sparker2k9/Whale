@@ -6,7 +6,7 @@ import {
   isPairedMobileDevice,
   isSupersededMobileTokenRow,
   type DeviceEntry,
-  type DeviceOrcaAccount,
+  type DeviceWhaleAccount,
   type PairedDeviceTypist
 } from './pairing/device-entry'
 import type { PairedDevicesChange } from './pairing/device-registry-store'
@@ -24,7 +24,7 @@ import type {
 } from '../../../../shared/remote-runtime/pairing/pairing-device-admin-contract'
 import { RuntimeRpcRequestAdmission } from './runtime-rpc-request-admission'
 import { droppedDelegatedPhones, mayMintDelegatedDevices } from './pairing/delegated-mobile-devices'
-import { hostsRuntimeChildren } from './pairing/wsl-orcad-runtime-children'
+import { hostsRuntimeChildren } from './pairing/wsl-whaled-runtime-children'
 import { settleRemovedPairedClient } from '../../orchestration/federation/client-asks/client-ask-queue'
 import { sharedHostPhoneGrants } from '../../../ipc/runtime-environments/requests/runtime-environment-shared-hosts'
 import { forgetPairedDeviceBrowserTabs } from '../../browser/client-pages/client-hosted-browser-tab-records'
@@ -182,7 +182,7 @@ export class RuntimeRpcMobileDevices extends RuntimeRpcRequestAdmission {
       }
       this.runtime.forgetClientNavigationState(deviceId)
       if (device.scope === 'runtime') {
-        // Asks this Orca's agents sent that computer under this pairing will not be answered.
+        // Asks this Whale's agents sent that computer under this pairing will not be answered.
         settleRemovedPairedClient(this.runtime, device)
         forgetPairedDeviceBrowserTabs(this.runtime, deviceId)
       }
@@ -203,7 +203,7 @@ export class RuntimeRpcMobileDevices extends RuntimeRpcRequestAdmission {
   /** Who typed a paired device's message; see `pairedDeviceTypistOf`. */
   pairedDeviceTypist(
     deviceId: string,
-    connectionClaim?: DeviceOrcaAccount | null
+    connectionClaim?: DeviceWhaleAccount | null
   ): PairedDeviceTypist | null {
     // A shared agent's teammate (their desktop or its phone) types as the account the share names,
     // in another teammate's workspace too.
@@ -227,10 +227,10 @@ export class RuntimeRpcMobileDevices extends RuntimeRpcRequestAdmission {
   protected desktopAccountSelf(
     device: Pick<DeviceEntry, 'deviceId' | 'scope'>,
     connectionId: string
-  ): Pick<DeviceSelfRpcContext, 'declareOrcaAccount' | 'orcaAccount' | 'clientInstanceId'> {
+  ): Pick<DeviceSelfRpcContext, 'declareWhaleAccount' | 'whaleAccount' | 'clientInstanceId'> {
     return {
-      declareOrcaAccount: (account, clientInstanceId) => {
-        this.deviceRegistry?.setOrcaAccount(device.deviceId, account)
+      declareWhaleAccount: (account, clientInstanceId) => {
+        this.deviceRegistry?.setWhaleAccount(device.deviceId, account)
         if (device.scope === 'runtime') {
           this.declaredDesktopClients.declareAccount(connectionId, {
             deviceId: device.deviceId,
@@ -239,7 +239,7 @@ export class RuntimeRpcMobileDevices extends RuntimeRpcRequestAdmission {
           })
         }
       },
-      orcaAccount: () => this.declaredDesktopClients.accountOf(connectionId),
+      whaleAccount: () => this.declaredDesktopClients.accountOf(connectionId),
       clientInstanceId: () => this.declaredDesktopClients.instanceOf(connectionId)
     }
   }
@@ -262,7 +262,7 @@ export class RuntimeRpcMobileDevices extends RuntimeRpcRequestAdmission {
     if (!registry || !parent || !mayMintDelegatedDevices(parent)) {
       throw new Error('delegated_device_parent_unavailable')
     }
-    // Runtime children only on a desktop's own WSL orcad; elsewhere they are dropped, never minted.
+    // Runtime children only on a desktop's own WSL whaled; elsewhere they are dropped, never minted.
     const wanted = hostsRuntimeChildren() ? phones : phones.filter((p) => p.scope !== 'runtime')
     const dropped = droppedDelegatedPhones(
       registry.listDevices(),

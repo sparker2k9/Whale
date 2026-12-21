@@ -1,7 +1,7 @@
 import type { StructuredAgentSessionHostRequest as ChatHostRequest } from '../../agent-session/installation/structured-agent-session-runtime'
 import type { RuntimeServiceCommandSurface } from '../../construction/runtime-service-command-surface'
 import type { WorkspaceSessionPartitionId } from '../../../../shared/workspace-session/teammate-homes-session-partition'
-import type { OrcaRuntimeWithCloseStructuredAgentSessionTab as ChatPresentation } from '../../session-tabs/chat/structured-session-tab-close'
+import type { WhaleRuntimeWithCloseStructuredAgentSessionTab as ChatPresentation } from '../../session-tabs/chat/structured-session-tab-close'
 import type { ResolvedWorktree } from '../../workspaces/catalog/runtime-worktree-path-identity'
 import type { WorkspaceSessionState } from '../../../../shared/workspace-session/workspace-session-state-types'
 import type { RuntimeAccountController } from '../../agent-session/environment/runtime-account-controller'
@@ -16,7 +16,7 @@ import type {
 } from '../../../../shared/terminal/runtime/runtime-terminal-contracts'
 import type { ExactWorkerProviderSession } from '../../../../shared/orchestration/workers/orchestration-worker-output'
 import type { RuntimeProviderSnapshotReadOptions } from '../output/provider-snapshot-read-options'
-import { OrcaRuntimeWithFitOverrideListeners } from '../lifecycle/terminal-view-resources'
+import { WhaleRuntimeWithFitOverrideListeners } from '../lifecycle/terminal-view-resources'
 import {
   HEADLESS_RUNTIME_WINDOW_ID,
   type RuntimeTerminalDriverState
@@ -57,7 +57,7 @@ import type { LayoutCommand } from '../../../../shared/workspace-layout/workspac
 import type { EmulatorBridge } from '../../../emulator/emulator-bridge'
 import { createRuntimeEmulatorCommandHost } from '../../emulator/runtime-emulator-command-host'
 
-export abstract class OrcaRuntimeWithTerminalDrivers extends OrcaRuntimeWithFitOverrideListeners {
+export abstract class WhaleRuntimeWithTerminalDrivers extends WhaleRuntimeWithFitOverrideListeners {
   abstract ensureEmulatorBridge(): Promise<EmulatorBridge | null>
   abstract currentLocalStructuredSessionPresentation(
     ...args: Parameters<ChatPresentation['currentLocalStructuredSessionPresentation']>

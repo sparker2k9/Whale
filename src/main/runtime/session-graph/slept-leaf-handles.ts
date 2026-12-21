@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { OrcaRuntimeWithAdmitWindowPublisher } from './session-window-publisher'
+import { WhaleRuntimeWithAdmitWindowPublisher } from './session-window-publisher'
 import {
   isTerminalLeafId,
   makePaneKey,
@@ -19,7 +19,7 @@ import {
 } from './incremental-window-graph-leaves'
 
 /** An Agent-slept pane keeps its handle while it has no process, so its resume answers to the same name. */
-export abstract class OrcaRuntimeWithSleptLeafHandles extends OrcaRuntimeWithAdmitWindowPublisher {
+export abstract class WhaleRuntimeWithSleptLeafHandles extends WhaleRuntimeWithAdmitWindowPublisher {
   protected abstract sleepingMailRecord(paneKey: string): SleepingAgentSessionRecord | null
   protected abstract watchSleepingMail(): void
   protected abstract continueHandleLineCursors(handle: string, ptyId: string): void

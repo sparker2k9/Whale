@@ -3,16 +3,16 @@ import type { RuntimeMobileSessionTabsSnapshot } from '../../../../shared/remote
 import { projectAgentSessionTabsSnapshot } from '../../../../shared/remote-runtime/session-graph/agent-session-tabs-projection'
 import type { Repo } from '../../../../shared/repository/repo-types'
 import { partialRuntimeStore } from '../../construction/test-context/runtime-store-partial-fixture'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 
 const WORKTREE = 'repo-1::/wt/app'
 const LEAF = '11111111-1111-4111-8111-111111111111'
 const TERMINAL_TAB = `term-1::${LEAF}`
 const [A, B, FORK] = ['chat-a', 'chat-b', 'chat-fork'].map((id) => `agent-session:${id}`)
 
-function createRuntime(): OrcaRuntimeService {
+function createRuntime(): WhaleRuntimeService {
   const repo: Repo = { id: 'repo-1', path: '/wt', displayName: 'wt', badgeColor: '', addedAt: 0 }
-  const runtime = new OrcaRuntimeService(
+  const runtime = new WhaleRuntimeService(
     partialRuntimeStore({
       getRepo: (id) => (id === repo.id ? repo : undefined),
       getRepos: () => [repo]
@@ -25,7 +25,7 @@ function createRuntime(): OrcaRuntimeService {
 /** The window's own publication: its terminal plus the group order it shows, and its active tab.
  *  The window lists no chat rows, so an active chat leaves no row active. */
 async function publishWindowOrder(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   tabOrder: string[],
   snapshotVersion: number,
   activeTab = 'term-1'
@@ -70,7 +70,7 @@ async function publishWindowOrder(
 }
 
 function openChat(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   sessionId: string,
   placement?: { afterTabId: string }
 ): void {
@@ -83,7 +83,7 @@ function openChat(
   })
 }
 
-function stored(runtime: OrcaRuntimeService) {
+function stored(runtime: WhaleRuntimeService) {
   const snapshot = runtime.mobileSessionTabsByWorktree.get(WORKTREE)
   const appended = snapshot?.tabs.flatMap((tab) =>
     tab.type === 'agent-session' && tab.appendToGroup ? [tab.id] : []

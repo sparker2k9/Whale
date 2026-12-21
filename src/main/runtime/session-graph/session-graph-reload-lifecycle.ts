@@ -1,12 +1,12 @@
-import type { OrcaRuntimeWithTransitionGraphReloadToTerminalState as TransitionGraphReloadToTerminalStateMethods } from './session-graph-authority'
-import { OrcaRuntimeWithSessionTitleAuthority } from '../session-tabs/publication/session-title-publisher'
+import type { WhaleRuntimeWithTransitionGraphReloadToTerminalState as TransitionGraphReloadToTerminalStateMethods } from './session-graph-authority'
+import { WhaleRuntimeWithSessionTitleAuthority } from '../session-tabs/publication/session-title-publisher'
 import type { RuntimeRendererReloadFence } from './renderer-reload-fence'
 import { HEADLESS_RUNTIME_WINDOW_ID } from '../../../shared/remote-runtime/session-graph/runtime-session-contracts'
 import type { AttachedWindowPublisher } from './attached-window-publishers'
 import { startedMainTerminalSurfaces } from '../terminal/surface/main-terminal-surfaces'
 import { windowStatusReplicaPool } from './window-status-replica-pool'
 
-export abstract class OrcaRuntimeWithHasTerminalsForWorktree extends OrcaRuntimeWithSessionTitleAuthority {
+export abstract class WhaleRuntimeWithHasTerminalsForWorktree extends WhaleRuntimeWithSessionTitleAuthority {
   /** Phone frames held for an unseeded renderer's snapshot are owed once it loses authority. */
   protected releaseUnseededPhoneFrames(): void {
     for (const worktreeId of windowStatusReplicaPool(this).unseededWorktrees()) {

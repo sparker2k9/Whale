@@ -11,17 +11,17 @@ import {
 } from '../../../../shared/remote-runtime/control/remote-runtime-one-link'
 import type { RpcAnyMethodDeclaration } from '../core'
 import { STATUS_METHODS } from '../methods/host-management/status'
-import { OrcaRuntimeService } from '../../orca-runtime'
-import { OrcaRuntimeRpcServer } from '../server/runtime-rpc'
+import { WhaleRuntimeService } from '../../whale-runtime'
+import { WhaleRuntimeRpcServer } from '../server/runtime-rpc'
 import { startRelayCellStandIn } from './relay-cell-stand-in'
 
 export async function startOneLinkHostBehindCell(
   methods: readonly RpcAnyMethodDeclaration[],
   cleanups: (() => Promise<void> | void)[]
 ) {
-  const userDataPath = await mkdtemp(join(tmpdir(), 'orca-one-link-'))
-  const server = new OrcaRuntimeRpcServer({
-    runtime: new OrcaRuntimeService(),
+  const userDataPath = await mkdtemp(join(tmpdir(), 'whale-one-link-'))
+  const server = new WhaleRuntimeRpcServer({
+    runtime: new WhaleRuntimeService(),
     userDataPath,
     enableWebSocket: true,
     wsPort: 0,

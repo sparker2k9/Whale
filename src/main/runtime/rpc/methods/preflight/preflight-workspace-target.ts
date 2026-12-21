@@ -1,4 +1,4 @@
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../whale-runtime'
 import { parseWorkspaceKey } from '../../../../../shared/workspace/identity/workspace-scope'
 import type { ExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import { resolveQualifiedFolderWorkspace } from '../../../../../shared/folder-workspaces/folder-workspace-execution-host'
@@ -10,7 +10,7 @@ import { resolveWorktreeHostRouting } from '../../../workspaces/catalog/worktree
 
 export async function resolveQualifiedAgentDetectionHost(
   runtime: Pick<
-    OrcaRuntimeService,
+    WhaleRuntimeService,
     'requireStore' | 'resolveAgentDetectionHost' | 'showManagedWorktree'
   >,
   params: {
@@ -19,8 +19,8 @@ export async function resolveQualifiedAgentDetectionHost(
     repoId?: string
     configuredWindowsRuntime?: true
   },
-  selectedWorktree?: Awaited<ReturnType<OrcaRuntimeService['showManagedWorktree']>>,
-  selectedFolder?: NonNullable<ReturnType<OrcaRuntimeService['resolveManagedFolderWorkspace']>>
+  selectedWorktree?: Awaited<ReturnType<WhaleRuntimeService['showManagedWorktree']>>,
+  selectedFolder?: NonNullable<ReturnType<WhaleRuntimeService['resolveManagedFolderWorkspace']>>
 ) {
   if (params.configuredWindowsRuntime) {
     return resolveConfiguredWindowsAgentDetectionHost(runtime.requireStore())

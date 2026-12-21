@@ -24,8 +24,8 @@ import {
 import { openRemoteRuntimeWebSocket } from '../../../../shared/remote-runtime/requests/remote-runtime-request-websocket'
 import { defineStreamingMethod } from '../core'
 import { STATUS_METHODS } from '../methods/host-management/status'
-import { OrcaRuntimeService } from '../../orca-runtime'
-import { OrcaRuntimeRpcServer } from './runtime-rpc'
+import { WhaleRuntimeService } from '../../whale-runtime'
+import { WhaleRuntimeRpcServer } from './runtime-rpc'
 
 // Echoes each binary frame back with its own tag, until its connection goes away.
 const echo = defineStreamingMethod({
@@ -87,9 +87,9 @@ afterEach(async () => {
 })
 
 async function connect(clientCapabilities: string[]) {
-  const userDataPath = mkdtempSync(join(tmpdir(), 'orca-binary-channels-'))
-  const server = new OrcaRuntimeRpcServer({
-    runtime: new OrcaRuntimeService(),
+  const userDataPath = mkdtempSync(join(tmpdir(), 'whale-binary-channels-'))
+  const server = new WhaleRuntimeRpcServer({
+    runtime: new WhaleRuntimeService(),
     userDataPath,
     enableWebSocket: true,
     wsPort: 0,

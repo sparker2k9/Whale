@@ -1,10 +1,10 @@
 import type { StructuredAgentId } from '../../../../shared/agent-session/lifecycle/provider-handles/agent-session-provider-handle'
 import { structuredAgentRuntimeMetadata } from '../../agent-session/installation/structured-agent-runtime-metadata'
-import { getProfileUserDataPath } from '../../../orca-profiles/profile-storage-paths'
+import { getProfileUserDataPath } from '../../../whale-profiles/profile-storage-paths'
 import { resolveHostStructuredAgentLaunchEnvironment } from '../../agent-session/launch/structured-agent-launch-support'
 import { structuredAgentConfiguredArgs } from '../../../native-chat/agent-launch/structured-agent-configured-args'
 import { structuredChatWorkspaceTrustDecision } from '../../../agent-launch/trust/agent-workspace-trust-spawn'
-import { OrcaRuntimeWithStructuredSessionCliWriterHost } from './structured-session-cli-writer-host'
+import { WhaleRuntimeWithStructuredSessionCliWriterHost } from './structured-session-cli-writer-host'
 import {
   isLegacyAgentSessionAccountHome,
   type AgentSessionAccountHome
@@ -19,7 +19,7 @@ import { normalizeCodexRuntimeSelection } from '../../../codex-accounts/account-
 import { getCompatibleSelectedCodexHomePath } from '../../../ipc/pty/host-env/codex-home'
 import { agentSessionRefusalError } from '../../../../shared/agent-session/failures/agent-session-wire-refusals'
 
-export abstract class OrcaRuntimeWithStructuredSessionAccountHome extends OrcaRuntimeWithStructuredSessionCliWriterHost {
+export abstract class WhaleRuntimeWithStructuredSessionAccountHome extends WhaleRuntimeWithStructuredSessionCliWriterHost {
   // Single-flight and memoized per host Codex selection so concurrent/repeated non-Codex spawns prepare once.
   private preparedNonCodexChatCodexHome: {
     key: string

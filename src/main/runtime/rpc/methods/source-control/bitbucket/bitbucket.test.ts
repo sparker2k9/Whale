@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { RpcContext } from '../../../core'
-import type { OrcaRuntimeService } from '../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../whale-runtime'
 import { RpcDispatcher } from '../../../dispatcher'
 import { DESKTOP_RPC_CALLER } from '../../../callers/rpc-caller-identity'
 import type { RpcDispatchStreamingOptions } from '../../../dispatch/dispatcher-stream-options'
@@ -69,7 +69,7 @@ describe('bitbucket credential RPCs', () => {
     mocks.connect.mockResolvedValue({ ok: true, account: 'dev' })
     const dispatcher = new RpcDispatcher({
       // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the dispatcher reads the runtime ID; the handlers use the credential store.
-      runtime: { getRuntimeId: () => 'runtime-test' } as OrcaRuntimeService,
+      runtime: { getRuntimeId: () => 'runtime-test' } as WhaleRuntimeService,
       methods: BITBUCKET_METHODS
     })
     const paired = {

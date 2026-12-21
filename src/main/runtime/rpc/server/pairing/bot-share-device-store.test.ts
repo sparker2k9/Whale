@@ -10,7 +10,7 @@ const key = () => Buffer.from(nacl.sign.keyPair().publicKey).toString('base64')
 
 describe('the share device file', () => {
   it('writes back rows it could not read, so a save never revokes them', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-share-store-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-share-store-'))
     const path = join(dir, BOT_SHARE_DEVICES_FILENAME)
     // A newer build's row: unreadable here, but maybe a teammate's working device.
     const unknown = { deviceId: 'newer', botId: 'bot-1', kind: 'from-the-future' }

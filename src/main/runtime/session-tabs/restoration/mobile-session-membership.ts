@@ -1,10 +1,10 @@
 import { tabListOfPty, toWireTabList } from '../person/person-workspace-target'
 import type { SessionTabListName } from '../../client/navigation/client-session-tab-selection'
 import type { MobileSessionTabSubscription } from '../../construction/runtime-identity-state'
-import type { OrcaRuntimeWithScheduleMobileSessionTabsChanged as SessionTabsPublication } from '../publication/session-tabs-change-publication'
-import type { OrcaRuntimeWithPruneMobileSessionTabGroupLayout as SessionTabsProjection } from '../../session-lifecycle/projection/prune-mobile-session-tab-group-layout'
-import type { OrcaRuntimeWithGetTerminalInteractiveWait as GetTerminalInteractiveWaitMethods } from '../../terminal/wait/terminal-interactive-wait'
-import { OrcaRuntimeWithPublishPtyBackedMobileSessionTerminal } from '../publication/pty-backed-session-publication'
+import type { WhaleRuntimeWithScheduleMobileSessionTabsChanged as SessionTabsPublication } from '../publication/session-tabs-change-publication'
+import type { WhaleRuntimeWithPruneMobileSessionTabGroupLayout as SessionTabsProjection } from '../../session-lifecycle/projection/prune-mobile-session-tab-group-layout'
+import type { WhaleRuntimeWithGetTerminalInteractiveWait as GetTerminalInteractiveWaitMethods } from '../../terminal/wait/terminal-interactive-wait'
+import { WhaleRuntimeWithPublishPtyBackedMobileSessionTerminal } from '../publication/pty-backed-session-publication'
 import { getRepoIdFromWorktreeId } from '../../../../shared/worktree/id'
 import { parsePaneKey } from '../../../../shared/workspace-layout/stable-pane-id'
 import { hasHostAuthoritativeTerminalMembership } from '../../../persistence/terminal-topology/pane-ownership/terminal-topology-membership'
@@ -28,7 +28,7 @@ import {
 } from '../../terminal/records/runtime-terminal-state-records'
 import { touchMobileSessionStatus } from './mobile-session-status-touch'
 
-export abstract class OrcaRuntimeWithTouchMobileSessionTabsForWorktree extends OrcaRuntimeWithPublishPtyBackedMobileSessionTerminal {
+export abstract class WhaleRuntimeWithTouchMobileSessionTabsForWorktree extends WhaleRuntimeWithPublishPtyBackedMobileSessionTerminal {
   protected abstract createMobileSessionTabsDelivery(): ReturnType<
     SessionTabsPublication['createMobileSessionTabsDelivery']
   >

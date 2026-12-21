@@ -1,5 +1,5 @@
 import { access } from 'node:fs/promises'
-import { OrcaRuntimeWithAntigravityRunningPaneAccountMove } from './antigravity-running-pane-account-move'
+import { WhaleRuntimeWithAntigravityRunningPaneAccountMove } from './antigravity-running-pane-account-move'
 import { isRemoteRuntimePtyId } from '../../../../shared/remote-runtime/remote-runtime-pty-id'
 import {
   isResumableTuiAgent,
@@ -28,7 +28,7 @@ const RESTARTS_AT_ONCE = 3
 
 /** This host's own agent terminals still on an older MCP server list than the host's now, and
  *  restarting them in place, their conversation resumed. Chats pick a change up on their next turn. */
-export abstract class OrcaRuntimeWithMcpStaleTerminals extends OrcaRuntimeWithAntigravityRunningPaneAccountMove {
+export abstract class WhaleRuntimeWithMcpStaleTerminals extends WhaleRuntimeWithAntigravityRunningPaneAccountMove {
   private async staleMcpTerminals(): Promise<StaleTerminal[]> {
     const live: { pty: RuntimePtyWorktreeRecord; pane: TerminalMcpPaneLaunch }[] = []
     const exited: string[] = []
@@ -248,7 +248,7 @@ export abstract class OrcaRuntimeWithMcpStaleTerminals extends OrcaRuntimeWithAn
   }
 
   /** mcpServers.sessions.stale: how many terminals still use an older list, how many idle ones
-   *  Orca can restart in place, and how many are currently busy. */
+   *  Whale can restart in place, and how many are currently busy. */
   async countMcpStaleTerminals(): Promise<{ count: number; restartable: number; busy: number }> {
     const stale = await this.staleMcpTerminals()
     return {

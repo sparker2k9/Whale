@@ -122,7 +122,7 @@ function harness(
 }
 
 function freshRegistry(): DeviceRegistry {
-  return new DeviceRegistry(mkdtempSync(join(tmpdir(), 'orca-device-key-')))
+  return new DeviceRegistry(mkdtempSync(join(tmpdir(), 'whale-device-key-')))
 }
 
 describe('device-key authentication (host)', () => {
@@ -136,7 +136,7 @@ describe('device-key authentication (host)', () => {
   ])(
     'refreshes only its own generic mobile label (%s) monotonically without altering credentials',
     (label) => {
-      const dir = mkdtempSync(join(tmpdir(), 'orca-device-label-'))
+      const dir = mkdtempSync(join(tmpdir(), 'whale-device-label-'))
       const registry = new DeviceRegistry(dir)
       const ticket = registry.addDevice(label, 'mobile')
       const key = nacl.sign.keyPair()
@@ -167,7 +167,7 @@ describe('device-key authentication (host)', () => {
       expect(registry.getDevice(fork.deviceId)?.name).toBe(label)
 
       const before = new DeviceRegistry(dir).getDevice(fork.deviceId)
-      submit(key, 'Orca Mobile')
+      submit(key, 'Whale Mobile')
       expect(registry.getDevice(fork.deviceId)?.name).toBe(label)
       expect(onPairedDevicesChanged).not.toHaveBeenCalled()
 
@@ -255,7 +255,7 @@ describe('device-key authentication (host)', () => {
 
   it('forks a pre-ticket token row per installation, then authenticates the key and keeps the token working', () => {
     // Rows paired before single-use tickets may be shared by several installations.
-    const dir = mkdtempSync(join(tmpdir(), 'orca-device-key-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-device-key-'))
     const legacy = {
       deviceId: 'legacy-phone',
       name: 'Phone',
@@ -443,7 +443,7 @@ describe('device-key authentication (host)', () => {
       new BotShareDeviceStore(dir, (grant) => botSharedWithAccount(bots(), grant))
 
     it('signs in as its one-bot grant, never as a paired device, and is cut off once removed', async () => {
-      const dir = mkdtempSync(join(tmpdir(), 'orca-share-key-'))
+      const dir = mkdtempSync(join(tmpdir(), 'whale-share-key-'))
       const registry = new DeviceRegistry(dir)
       const shares = shareStore(dir, sharedWithAlice)
       const key = nacl.sign.keyPair()
@@ -478,7 +478,7 @@ describe('device-key authentication (host)', () => {
     })
 
     it('refuses a removed teammate whose device row is still on disk, every frame and every reconnect', async () => {
-      const dir = mkdtempSync(join(tmpdir(), 'orca-share-key-'))
+      const dir = mkdtempSync(join(tmpdir(), 'whale-share-key-'))
       const registry = new DeviceRegistry(dir)
       let bots = sharedWithAlice()
       const shares = shareStore(dir, () => bots)
@@ -509,7 +509,7 @@ describe('device-key authentication (host)', () => {
     })
 
     it('names another teammate’s workspace from a share device by person alone, and closes when that view ends', async () => {
-      const dir = mkdtempSync(join(tmpdir(), 'orca-share-key-'))
+      const dir = mkdtempSync(join(tmpdir(), 'whale-share-key-'))
       const registry = new DeviceRegistry(dir)
       const shares = shareStore(dir, sharedWithAlice)
       const key = nacl.sign.keyPair()
@@ -563,7 +563,7 @@ describe('device-key authentication (host)', () => {
     })
 
     it('lets the owner’s own paired devices name a teammate’s workspace with its agent, and no one else', async () => {
-      const dir = mkdtempSync(join(tmpdir(), 'orca-owner-view-'))
+      const dir = mkdtempSync(join(tmpdir(), 'whale-owner-view-'))
       const registry = new DeviceRegistry(dir)
       const shares = shareStore(dir, sharedWithAlice)
       const { connect } = harness(registry, undefined, shares)
@@ -621,7 +621,7 @@ describe('device-key authentication (host)', () => {
     })
 
     it('signs a teammate’s computer in to another teammate’s workspace through its kept share', async () => {
-      const dir = mkdtempSync(join(tmpdir(), 'orca-share-key-'))
+      const dir = mkdtempSync(join(tmpdir(), 'whale-share-key-'))
       const shares = shareStore(dir, sharedWithAlice)
       const key = nacl.sign.keyPair()
       const device = await shares.add({
@@ -709,7 +709,7 @@ describe('device-key authentication (host)', () => {
     })
 
     it('refuses a malformed row without telling the client its key is gone', () => {
-      const dir = mkdtempSync(join(tmpdir(), 'orca-share-key-'))
+      const dir = mkdtempSync(join(tmpdir(), 'whale-share-key-'))
       const key = nacl.sign.keyPair()
       const row = {
         deviceId: 'share-1',
@@ -803,7 +803,7 @@ describe('device-key authentication (host)', () => {
 
     const devices = new TestMobileDevices(
       registry,
-      mkdtempSync(join(tmpdir(), 'orca-device-key-revoke-'))
+      mkdtempSync(join(tmpdir(), 'whale-device-key-revoke-'))
     )
     const listed = devices.listPublic().devices.filter((d) => d.scope === 'mobile')
     expect(listed.map((d) => d.deviceId).sort()).toEqual([forkA.deviceId, forkB.deviceId].sort())
@@ -854,7 +854,7 @@ describe('device-key authentication (host)', () => {
       }
     }
 
-    const pairing = new TestPairing(registry, mkdtempSync(join(tmpdir(), 'orca-relay-roster-')))
+    const pairing = new TestPairing(registry, mkdtempSync(join(tmpdir(), 'whale-relay-roster-')))
 
     // Immediately after registering the fork, the phone still uses its bearer socket so both IDs stay relayed.
     expect(pairing.relayedKeys()).toEqual([fork.deviceId, legacy.deviceId].sort())

@@ -1,6 +1,6 @@
 import { randomBytes } from 'node:crypto'
 import type { RuntimeTransportMetadata } from '../../../../shared/remote-runtime/bootstrap/runtime-bootstrap'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 import { RpcDispatcher } from '../dispatcher'
 import {
   DEFAULT_LAZY_RPC_METHOD_GROUPS,
@@ -33,7 +33,7 @@ import { errorResponse } from '../responses/rpc-response'
 import {
   RUNTIME_IDLE_STOPPED_ERROR_CODE,
   RUNTIME_IDLE_STOPPED_MESSAGE
-} from '../../../../shared/remote-runtime/orcad-lifecycle/orcad-idle-stop-signal'
+} from '../../../../shared/remote-runtime/whaled-lifecycle/whaled-idle-stop-signal'
 
 import {
   type RuntimeMetadataOwnershipWatch,
@@ -51,7 +51,7 @@ import {
 import {
   type MobileRelayPairingOfferInFlight,
   type MobileRelayPairingProvider,
-  type OrcaRuntimeRpcServerOptions,
+  type WhaleRuntimeRpcServerOptions,
   type PairingOfferUnavailable,
   DEFAULT_WS_PORT
 } from './runtime-rpc-pairing-types'
@@ -62,7 +62,7 @@ import type { ServeNetworkSourceOptions } from './serve-network-source-policy'
 import type { WebSocketSourceGuard } from '../transports/websocket/source-admission/ws-network-source-guard'
 
 export class RuntimeRpcState {
-  protected readonly runtime: OrcaRuntimeService
+  protected readonly runtime: WhaleRuntimeService
   protected readonly dispatcher: RpcDispatcher
   protected readonly streamingMethods: ReadonlySet<string>
   protected readonly userDataPath: string
@@ -75,7 +75,7 @@ export class RuntimeRpcState {
   protected readonly exposeNetworkByDefault: boolean
   protected readonly pinnedBindHost: string | null
   protected readonly serveNetworkSources: ServeNetworkSourceOptions | null
-  protected readonly onRemoteRuntimeClientReady: OrcaRuntimeRpcServerOptions['onRemoteRuntimeClientReady']
+  protected readonly onRemoteRuntimeClientReady: WhaleRuntimeRpcServerOptions['onRemoteRuntimeClientReady']
   protected webSocketSourceGuard: WebSocketSourceGuard | null = null
   protected readonly webClientRoot: string | undefined
   // Track actual WS bind host for pairing exposure transitions (STA-2370).
@@ -174,7 +174,7 @@ export class RuntimeRpcState {
     metadataOwnershipPollMs = RUNTIME_METADATA_OWNERSHIP_POLL_MS,
     fenceUntilCommitted = false,
     methods
-  }: OrcaRuntimeRpcServerOptions) {
+  }: WhaleRuntimeRpcServerOptions) {
     this.runtime = runtime
     const registeredMethods = methods ?? EAGER_RPC_METHODS
     const lazyGroups = methods ? [] : DEFAULT_LAZY_RPC_METHOD_GROUPS

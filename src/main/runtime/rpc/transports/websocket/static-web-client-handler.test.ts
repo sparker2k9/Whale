@@ -45,13 +45,13 @@ describe('static web client gzip negotiation', () => {
   let server: Server
   let port: number
   const largeScript = Buffer.from(
-    `export const payload = ${JSON.stringify('orca-'.repeat(4000))};\n`
+    `export const payload = ${JSON.stringify('whale-'.repeat(4000))};\n`
   )
   const smallScript = Buffer.from('export const tiny = 1;\n')
   const pngBytes = Buffer.alloc(4096, 0x89)
 
   beforeAll(async () => {
-    root = await mkdtemp(join(tmpdir(), 'orca-static-web-client-'))
+    root = await mkdtemp(join(tmpdir(), 'whale-static-web-client-'))
     await mkdir(join(root, 'assets'), { recursive: true })
     await writeFile(join(root, 'assets', 'app.js'), largeScript)
     await writeFile(join(root, 'assets', 'small.js'), smallScript)

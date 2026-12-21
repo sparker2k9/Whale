@@ -16,7 +16,7 @@ export function corruptRegistryCopyExists(registryPath: string): boolean {
 }
 
 /** Saves a backup copy without removing the canonical file, so a failed or interrupted
- *  rewrite never leaves `orca-devices.json` missing. True when copied; false when absent. */
+ *  rewrite never leaves `whale-devices.json` missing. True when copied; false when absent. */
 export function quarantineCorruptRegistry(registryPath: string): boolean {
   const target = join(dirname(registryPath), `${corruptCopyPrefix(registryPath)}${Date.now()}`)
   try {

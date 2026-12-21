@@ -16,7 +16,7 @@ import { clearAppendToGroup } from '../../session-lifecycle/projection/mobile-se
 import { savedTabGroupsFromLive } from './headless-chat-tab-group-ids'
 import type { TabGroupLayoutNode } from '../../../../shared/workspace-layout/tab-groups/tab-types'
 import type { RuntimeMobileSessionTabOrder } from './mobile-session-tab-order'
-import type { OrcaRuntimeWithPruneMobileSessionTabGroupLayout } from '../../session-lifecycle/projection/prune-mobile-session-tab-group-layout'
+import type { WhaleRuntimeWithPruneMobileSessionTabGroupLayout } from '../../session-lifecycle/projection/prune-mobile-session-tab-group-layout'
 
 export abstract class RuntimeHeadlessTabGroups extends RuntimeHeadlessTabProperties {
   protected abstract resolveMobileSessionHostTabId(
@@ -29,9 +29,9 @@ export abstract class RuntimeHeadlessTabGroups extends RuntimeHeadlessTabPropert
 
   protected abstract toMobileSessionTabsResult(
     ...args: Parameters<
-      OrcaRuntimeWithPruneMobileSessionTabGroupLayout['toMobileSessionTabsResult']
+      WhaleRuntimeWithPruneMobileSessionTabGroupLayout['toMobileSessionTabsResult']
     >
-  ): ReturnType<OrcaRuntimeWithPruneMobileSessionTabGroupLayout['toMobileSessionTabsResult']>
+  ): ReturnType<WhaleRuntimeWithPruneMobileSessionTabGroupLayout['toMobileSessionTabsResult']>
 
   protected moveHeadlessMobileSessionTab(
     worktreeId: string,

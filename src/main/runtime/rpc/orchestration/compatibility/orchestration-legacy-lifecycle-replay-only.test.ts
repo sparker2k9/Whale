@@ -3,7 +3,7 @@ import {
   ORCHESTRATION_CONTRACT_VERSION,
   ORCHESTRATION_REPLAY_ONLY_CONTRACT_VERSION
 } from '../../../../../shared/orchestration/orchestration-runtime-capabilities'
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../whale-runtime'
 import type { RpcRequest } from '../../core'
 import type { LegacyCompatibilityAuthority } from './orchestration-legacy-authority'
 import { handleLegacyLifecycleSend } from './orchestration-legacy-lifecycle'
@@ -25,7 +25,7 @@ function send(contractVersion: number) {
     orchestrationRequestId: 'mutation_1'
   }
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the refusal comes before any runtime use.
-  const runtime = {} as OrcaRuntimeService
+  const runtime = {} as WhaleRuntimeService
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: only the Dispatch lookup is read before the refusal.
   const authority = {
     resolveWorkerDispatch: () => ({ id: 'ctx_legacy', run_id: 'run_legacy' })

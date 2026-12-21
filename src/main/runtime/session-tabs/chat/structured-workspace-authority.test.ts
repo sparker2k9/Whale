@@ -162,7 +162,7 @@ describe('prepareStructuredWorkspaceAuthority', () => {
   })
 
   it('admits a folder-upgraded git repo whose workspace id retains the pre-upgrade symlink path', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'orca-folder-upgrade-auth-'))
+    const root = mkdtempSync(join(tmpdir(), 'whale-folder-upgrade-auth-'))
     tempDirs.push(root)
     const gitRoot = join(root, 'real-repo')
     const linkPath = join(root, 'folder-link')

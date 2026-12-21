@@ -1,4 +1,4 @@
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 import type { RpcAnyMethodDeclaration } from '../core'
 import type { DeviceRegistry } from './pairing/device-registry'
 import type { BotShareDeviceStore } from './pairing/bot-share-device-store'
@@ -19,7 +19,7 @@ import type {
   RelayDeviceBinding,
   RelayRevokeOutboxItem
 } from '../../mobile-cloud-relay/pairing/relay-revoke-outbox'
-import type { PairingOfferUnavailableReason } from '../../../../shared/remote-runtime/orcad-distribution/orcad-health-types'
+import type { PairingOfferUnavailableReason } from '../../../../shared/remote-runtime/whaled-distribution/whaled-health-types'
 
 export const DEFAULT_WS_PORT = 6768
 
@@ -32,8 +32,8 @@ export function formatWsEndpoint(host: string, port: number): string {
   return `ws://${host.includes(':') ? `[${host}]` : host}:${port}`
 }
 
-export type OrcaRuntimeRpcServerOptions = {
-  runtime: OrcaRuntimeService
+export type WhaleRuntimeRpcServerOptions = {
+  runtime: WhaleRuntimeService
   userDataPath: string
   pid?: number
   platform?: NodeJS.Platform
@@ -47,7 +47,7 @@ export type OrcaRuntimeRpcServerOptions = {
   exposeNetworkByDefault?: boolean
   /** Explicit address pins govern the whole process: override startup exposure and reconnect defaults, and refuse pairing-time widening. Loopback must survive pairing and restart. */
   pinnedBindHost?: string
-  // `orca serve` only: refuse public source addresses unless allowed (desktop listeners never filter).
+  // `whale serve` only: refuse public source addresses unless allowed (desktop listeners never filter).
   serveNetworkSources?: ServeNetworkSourceOptions
   onRemoteRuntimeClientReady?: {
     notify: () => void
@@ -138,9 +138,9 @@ export function pairingUnavailable(
 }
 
 export const DEVICE_REGISTRY_UNAVAILABLE_GUIDANCE =
-  'The pairing registry is unavailable. Verify that the Orca data directory is writable.'
+  'The pairing registry is unavailable. Verify that the Whale data directory is writable.'
 export const E2EE_KEY_UNAVAILABLE_GUIDANCE =
-  'The E2EE identity is unavailable. Verify that the Orca data directory is writable.'
+  'The E2EE identity is unavailable. Verify that the Whale data directory is writable.'
 
 export type MobileRelayPairingProvider = {
   createPairingRelay(

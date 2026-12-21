@@ -1,4 +1,4 @@
-import { OrcaRuntimeWithMcpStaleTerminals } from '../projection/mcp-stale-terminal-restart'
+import { WhaleRuntimeWithMcpStaleTerminals } from '../projection/mcp-stale-terminal-restart'
 import { isTeammateTabList, type TabPerson } from '../../../bots/team-share/teammate-rules'
 import type {
   RuntimeMobileSessionTabCloseResult,
@@ -15,7 +15,7 @@ export type SessionTabCloseTarget = {
   list: () => Promise<RuntimeMobileSessionTabsResult>
 }
 
-export abstract class OrcaRuntimeWithRefuseUnattributedMobileSessionTabClose extends OrcaRuntimeWithMcpStaleTerminals {
+export abstract class WhaleRuntimeWithRefuseUnattributedMobileSessionTabClose extends WhaleRuntimeWithMcpStaleTerminals {
   async refuseUnattributedMobileSessionTabClose(
     tabId: string,
     caller: SessionTabCloseTarget

@@ -16,7 +16,7 @@ import { syncDirectory, writeFileDurable } from '../../../filesystem/durable-fil
 import {
   paneHistorySessionDir,
   paneHistorySessionId
-} from '../../../persistence/migrating-orcad-catalog/terminal-history/orcad-terminal-history-installer'
+} from '../../../persistence/migrating-whaled-catalog/terminal-history/whaled-terminal-history-installer'
 
 const installingByDir = new Map<string, Promise<string | null>>()
 

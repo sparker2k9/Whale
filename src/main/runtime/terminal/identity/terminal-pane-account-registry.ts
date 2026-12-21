@@ -7,7 +7,7 @@ import {
   readOptional,
   writePaneAccountSnapshot
 } from './terminal-pane-account-storage'
-import { getOrcaUserDataPath } from '../../../codex/configuration/homes/codex-home-paths'
+import { getWhaleUserDataPath } from '../../../codex/configuration/homes/codex-home-paths'
 
 export type TerminalPaneAccountProvider = 'claude' | 'antigravity' | 'codex'
 
@@ -39,9 +39,9 @@ const pending = new Map<string, TerminalPaneAccountRecord | null>()
 // A failed append may still have committed its bytes, so the cache cannot vouch for these IDs.
 const uncertain = new Set<string>()
 
-const registryPath = (): string => join(getOrcaUserDataPath(), 'terminal-pane-accounts.json')
+const registryPath = (): string => join(getWhaleUserDataPath(), 'terminal-pane-accounts.json')
 
-const journalPath = (): string => join(getOrcaUserDataPath(), 'terminal-pane-accounts.jsonl')
+const journalPath = (): string => join(getWhaleUserDataPath(), 'terminal-pane-accounts.jsonl')
 
 const isProvider = (v: unknown): v is TerminalPaneAccountProvider =>
   v === 'claude' || v === 'antigravity' || v === 'codex'

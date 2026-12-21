@@ -5,7 +5,7 @@ import type { OrchestrationDb } from '../../../../orchestration/db/orchestration
 import { orchestrationReader } from '../../../../orchestration/db/reader-worker/orchestration-reader-client'
 import type { WorkerTerminalInventorySummary } from '../../../../orchestration/db/worker-terminal/worker-terminal-list-page-read'
 import { OrchestrationError } from '../../../../orchestration/orchestration-error'
-import type { OrcaRuntimeService } from '../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../whale-runtime'
 import { defineOrchestrationMethod } from '../access/orchestration-method-access'
 import {
   decodeWorkerListCursor,
@@ -51,7 +51,7 @@ export const ORCHESTRATION_WORKER_LIST_METHOD = defineOrchestrationMethod({
 })
 
 async function listLocalWorkerPage(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   params: z.infer<typeof WorkerListParams>
 ) {
   const db = runtime.getOrchestrationDb()
@@ -171,7 +171,7 @@ async function readSnapshotRows(
 }
 
 type WorkerListPageArgs = {
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
   params: WorkerListPageParams
   limit: number
   rows: ReturnType<OrchestrationDb['listWorkerTerminalResources']>

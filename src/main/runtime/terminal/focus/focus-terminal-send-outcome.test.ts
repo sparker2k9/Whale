@@ -3,7 +3,7 @@ import { afterEach, expect, it } from 'vitest'
 import { setRuntimeDesktopSurface } from '../../construction/runtime-desktop-surface'
 import { partialRuntimeStore } from '../../construction/test-context/runtime-store-partial-fixture'
 import type { RuntimeNotifier } from '../../client/events/runtime-notifier-contract'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 import { RpcDispatcher } from '../../rpc/dispatcher'
 import { TERMINAL_LIFECYCLE_METHODS } from '../../rpc/methods/terminal/terminal-lifecycle-methods'
 
@@ -11,7 +11,7 @@ const WORKTREE_ID = 'repo::/scan'
 const WINDOW_ID = 7
 const LEAF = { tabId: 'tab', worktreeId: WORKTREE_ID, leafId: 'leaf' }
 
-function focusRuntime(notifier: Partial<RuntimeNotifier>, livePty = false): OrcaRuntimeService {
+function focusRuntime(notifier: Partial<RuntimeNotifier>, livePty = false): WhaleRuntimeService {
   setRuntimeDesktopSurface({
     showNotification: () => false,
     hasWindow: (id) => id === WINDOW_ID,
@@ -19,7 +19,7 @@ function focusRuntime(notifier: Partial<RuntimeNotifier>, livePty = false): Orca
     sendToWindow: () => true,
     requestRenderer: () => Promise.reject(new Error('unexpected renderer request'))
   })
-  const runtime = new OrcaRuntimeService(partialRuntimeStore())
+  const runtime = new WhaleRuntimeService(partialRuntimeStore())
   // Only the terminal lookups and the mail database are stubbed; the focus runs for real.
   Object.assign(runtime, {
     getExistingOrchestrationDb: () => null,
@@ -41,7 +41,7 @@ function focusRuntime(notifier: Partial<RuntimeNotifier>, livePty = false): Orca
   return runtime
 }
 
-function focus(runtime: OrcaRuntimeService) {
+function focus(runtime: WhaleRuntimeService) {
   return new RpcDispatcher({ runtime, methods: TERMINAL_LIFECYCLE_METHODS }).dispatch({
     id: 'focus',
     authToken: 'local',

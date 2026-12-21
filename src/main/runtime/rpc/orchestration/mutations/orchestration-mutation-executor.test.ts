@@ -18,7 +18,7 @@ import {
 } from './orchestration-mutation-executor'
 
 async function livePrompt() {
-  const db = createDatabase('orca-prompt-refusal-')
+  const db = createDatabase('whale-prompt-refusal-')
   const { runtime, write } = await createRuntime(db)
   await driveToLiveIdle(runtime)
   const terminal = runtime.getTerminalHandleForPaneKey(PANE_KEY)

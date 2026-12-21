@@ -139,7 +139,7 @@ export const REPO_METHODS = [
         context
       )
   }),
-  // Older hosts answer method_not_found; clients then fall back to <host home>/orca/projects.
+  // Older hosts answer method_not_found; clients then fall back to <host home>/whale/projects.
   defineMethod({
     name: 'repo.defaultCreateParent',
     ...notShared('workspace'),

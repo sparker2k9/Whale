@@ -5,7 +5,7 @@ import {
 } from '../../../ipc/agent-hooks/agent-status-ipc-boundary'
 import type { EnrichedAgentHookEventPayload } from '../../../agent-hooks/server/server-types'
 import type { AgentStatusClearIpcPayload } from '../../../../shared/agent-status/contracts/agent-status-ipc-payload'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 import {
   activeResumableConnectionId,
   canCoalesceStatus,
@@ -16,7 +16,7 @@ import {
 } from './agent-status-startup-buffer'
 
 type ObservedStatusRuntime = AgentStatusRuntimeEnrichment &
-  Partial<Pick<OrcaRuntimeService, 'clearSavedTerminalLaunchOnAgentHook'>>
+  Partial<Pick<WhaleRuntimeService, 'clearSavedTerminalLaunchOnAgentHook'>>
 
 type StartupStatusHookSource = {
   subscribeEnrichedStatus: (

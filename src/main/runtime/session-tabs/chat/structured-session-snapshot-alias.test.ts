@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { PersistedMobileClientTabSelections } from '../../../../shared/orca-profiles/persisted-state-types'
+import type { PersistedMobileClientTabSelections } from '../../../../shared/whale-profiles/persisted-state-types'
 import type { RuntimeMobileSessionTabsSnapshot } from '../../../../shared/remote-runtime/session-graph/runtime-session-contracts'
 import type { RuntimeWorktreePsSummary } from '../../../../shared/worktree/catalog/runtime-worktree-contracts'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 import {
   buildRuntimeWorktreeSummaryPathIndex,
   createRuntimeWorktreePsSummaryLookup
@@ -54,7 +54,7 @@ function rendererSnapshot(worktree: string): RuntimeMobileSessionTabsSnapshot {
   }
 }
 
-function publishRendererGraph(runtime: OrcaRuntimeService, worktree: string): void {
+function publishRendererGraph(runtime: WhaleRuntimeService, worktree: string): void {
   runtime.syncWindowGraph(1, {
     tabs: [
       {
@@ -83,7 +83,7 @@ function createRuntime(
   connectionId?: string,
   initialPersistedSelections: PersistedMobileClientTabSelections = {},
   onPersistSelections?: (state: PersistedMobileClientTabSelections) => void
-): OrcaRuntimeService {
+): WhaleRuntimeService {
   const repo = {
     id: 'repo-1',
     path: `/v/${NFC_DIR}`,
@@ -93,7 +93,7 @@ function createRuntime(
     ...(connectionId ? { connectionId } : {})
   }
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: only repo lookup and mobile selection persistence methods are read by session-tab snapshot alias routing.
-  const runtime = new OrcaRuntimeService({
+  const runtime = new WhaleRuntimeService({
     getRepo: (id: string) => (id === repo.id ? repo : undefined),
     getRepos: () => [repo],
     getMobileClientTabSelections: () => initialPersistedSelections,
@@ -115,7 +115,7 @@ describe('structured session snapshot worktree alias unification', () => {
 
   it('keeps NFD and NFC worktrees as separate snapshots on linux, where they are different directories', () => {
     Object.defineProperty(process, 'platform', { configurable: true, value: 'linux' })
-    const projectNfdChat = (runtime: OrcaRuntimeService): void =>
+    const projectNfdChat = (runtime: WhaleRuntimeService): void =>
       projectStructuredSessionTab(
         runtime,
         { workspaceId: NFD_WORKTREE, sessionId: SESSION_ID, agent: 'claude', activate: false },
@@ -401,7 +401,7 @@ describe('structured session snapshot worktree alias unification', () => {
       }
     ]
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: only repo lookup methods are read by snapshot alias resolution.
-    const runtime = new OrcaRuntimeService({
+    const runtime = new WhaleRuntimeService({
       getRepo: (id: string) => repos.find((repo) => repo.id === id),
       getRepos: () => repos
     } as never)
@@ -529,7 +529,7 @@ describe('structured session snapshot worktree alias unification', () => {
           customLabel: 'Old Alias'
         } as never
       ]
-      // Before user rename, the retained desktop alias still outranks Orca's auto-generated name.
+      // Before user rename, the retained desktop alias still outranks Whale's auto-generated name.
       expect(structuredConversationTabNamer(NFC_WORKTREE, savedTabs)(SESSION_ID)).toBe('Old Alias')
       // After a phone/host user rename, the host name wins even while the legacy alias remains on disk.
       record = {

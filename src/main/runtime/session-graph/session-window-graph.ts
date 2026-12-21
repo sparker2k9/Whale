@@ -1,4 +1,4 @@
-import { OrcaRuntimeWithIncrementalWindowGraph } from './session-window-graph-incremental'
+import { WhaleRuntimeWithIncrementalWindowGraph } from './session-window-graph-incremental'
 import {
   HEADLESS_RUNTIME_WINDOW_ID,
   type RuntimeRendererSyncWindowGraph,
@@ -18,7 +18,7 @@ import * as windowGraphLeaves from './window-graph-stale-leaves'
 
 type Graph = RuntimeSyncWindowGraph
 
-export abstract class OrcaRuntimeWithSyncWindowGraph extends OrcaRuntimeWithIncrementalWindowGraph {
+export abstract class WhaleRuntimeWithSyncWindowGraph extends WhaleRuntimeWithIncrementalWindowGraph {
   /** Layout-owner builds: main's panes in place of the window's (session-tabs-inventory.ts). */
   protected abstract withMainSurfaces(
     windowId: number,
@@ -28,7 +28,7 @@ export abstract class OrcaRuntimeWithSyncWindowGraph extends OrcaRuntimeWithIncr
   declare protected terminalGroupGridSizes?: RuntimeSyncWindowGraph['terminalGroupGridSizes']
   declare protected singleGroupWorkspaceGridSize?: RuntimeSyncWindowGraph['singleGroupWorkspaceGridSize']
 
-  /** A serve or orcad host: no owner window here ever answers a card. */
+  /** A serve or whaled host: no owner window here ever answers a card. */
   servesWithoutWindow = (): boolean => this.servesHeadlessGraph
 
   async syncWindowGraph(

@@ -1,10 +1,10 @@
 import { normalizeMobileSessionTabSelection } from '../layout/mobile-session-tab-selection'
-import type { OrcaRuntimeWithTouchMobileSessionTabsForWorktree as TouchMobileSessionTabsForWorktreeMethods } from '../restoration/mobile-session-membership'
-import { OrcaRuntimeWithHasLiveOrPersistedServeOrSshOwnedPtyBinding } from '../../session-lifecycle/close/has-live-or-persisted-serve-or-ssh-owned-pty-binding'
+import type { WhaleRuntimeWithTouchMobileSessionTabsForWorktree as TouchMobileSessionTabsForWorktreeMethods } from '../restoration/mobile-session-membership'
+import { WhaleRuntimeWithHasLiveOrPersistedServeOrSshOwnedPtyBinding } from '../../session-lifecycle/close/has-live-or-persisted-serve-or-ssh-owned-pty-binding'
 import type { RuntimePtyWorktreeRecord } from '../../terminal/records/runtime-terminal-state-records'
 import { normalizeCompatibleAgentTitleForOwner } from '../../../../shared/agent-status/title/agent-title-owner'
 import { getLatestPtyTitle } from '../../workspaces/process-listing/runtime-worktree-status-projection'
-import type { OrcaRuntimeWithBuildPtyTerminalSummary as PtyTerminalSummaryMethods } from '../../terminal/query/pty-terminal-summary'
+import type { WhaleRuntimeWithBuildPtyTerminalSummary as PtyTerminalSummaryMethods } from '../../terminal/query/pty-terminal-summary'
 import type { RuntimeMobileSessionTabsSnapshot } from '../../../../shared/remote-runtime/session-graph/runtime-session-contracts'
 import type { RuntimeMobileSessionTerminalTab } from '../../../../shared/remote-runtime/session-graph/runtime-mobile-session-tab-contracts'
 import {
@@ -17,7 +17,7 @@ import {
   mergeMobileSessionTabGroups
 } from '../../session-lifecycle/projection/mobile-session-tab-merge'
 
-export abstract class OrcaRuntimeWithPublishPtyBackedMobileSessionTerminal extends OrcaRuntimeWithHasLiveOrPersistedServeOrSshOwnedPtyBinding {
+export abstract class WhaleRuntimeWithPublishPtyBackedMobileSessionTerminal extends WhaleRuntimeWithHasLiveOrPersistedServeOrSshOwnedPtyBinding {
   /** `ref` is the terminal whose title changed or the pane key whose start facts did. */
   protected abstract markPaneLiveTitlesDirty(ref: string): void
   protected abstract getPtyManualTitle(

@@ -7,7 +7,7 @@ import {
   REPO,
   setupLayoutOwnerRuntime,
   WORKTREE_ID
-} from '../../terminal/layout/orca-runtime-layout-owner-start-fixture'
+} from '../../terminal/layout/whale-runtime-layout-owner-start-fixture'
 import { committingSpawn } from '../../terminal/layout/bind-first-pane.test-fixture'
 
 const SESSION_ID = '0bc9e9f8-192c-4bd4-beb8-8b745c59c8b0'

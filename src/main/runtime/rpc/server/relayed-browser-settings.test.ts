@@ -14,7 +14,7 @@ import {
   closeTestStores,
   createSqliteTestStore
 } from '../../../persistence/persistence-test-harness'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 import { RpcDispatcher } from '../dispatcher'
 import { CLIENT_UI_METHODS } from '../methods/client-state/client-ui'
 import { callerScopeOf } from './pairing/device-principal'
@@ -33,7 +33,7 @@ vi.mock('../../../claude/agent-view/agent-view-service', () => ({
 
 let directory: string
 beforeEach(() => {
-  directory = mkdtempSync(join(tmpdir(), 'orca-relayed-browser-settings-'))
+  directory = mkdtempSync(join(tmpdir(), 'whale-relayed-browser-settings-'))
 })
 afterEach(async () => {
   await closeTestStores()
@@ -77,7 +77,7 @@ it('refuses a relayed browser’s desktop-only settings on the host, and lets th
   const windows = host.addDevice('Windows desktop', 'runtime')
   const [browserChild, appChild] = host.upsertDelegatedMobileDevices(windows, entries)
   const store = createSqliteTestStore(Store, { dataFile: join(directory, 'state.json') })
-  const runtime = new OrcaRuntimeService(store)
+  const runtime = new WhaleRuntimeService(store)
   runtime.setArtifactService(new ArtifactCloudService(directory, () => true))
   runtime.setSkillCloudService(new SkillCloudService(directory))
   const dispatcher = new RpcDispatcher({ runtime, methods: CLIENT_UI_METHODS })

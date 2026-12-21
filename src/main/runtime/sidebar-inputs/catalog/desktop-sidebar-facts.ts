@@ -13,7 +13,7 @@ import type { GlobalSettings } from '../../../../shared/settings/global-settings
 import { getHostDisplayLabelOverrides } from '../../../../shared/execution-host/host-setting-overrides'
 import type { SshConnectionState, SshTarget } from '../../../../shared/remote-runtime/ssh/ssh-types'
 import type { WslHostStatus } from '../../../../shared/remote-runtime/wsl-hosts/wsl-host-types'
-import type { PersistedUIState } from '../../../../shared/orca-profiles/persisted-ui-state-types'
+import type { PersistedUIState } from '../../../../shared/whale-profiles/persisted-ui-state-types'
 import type { WorkspaceSessionState } from '../../../../shared/workspace-session/workspace-session-state-types'
 import { folderWorkspaceKey } from '../../../../shared/workspace/identity/workspace-scope'
 import { readAllWorktreeMetaForHost } from '../../../persistence/host-qualified-worktree-meta'

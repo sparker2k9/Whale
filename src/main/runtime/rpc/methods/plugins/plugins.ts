@@ -225,7 +225,7 @@ export const PLUGIN_METHODS = [
       await service.whenReady()
       const openFrameDevTools = getPluginServiceWritesForRpc()?.openFrameDevTools
       if (!openFrameDevTools) {
-        throw new Error('Plugin frame DevTools are only available in the Orca desktop app')
+        throw new Error('Plugin frame DevTools are only available in the Whale desktop app')
       }
       return { pluginKey: params.pluginKey, opened: await openFrameDevTools(params.pluginKey) }
     }
@@ -267,7 +267,7 @@ export const PLUGIN_METHODS = [
     handler: async (params) => {
       const service = await requirePluginServiceReady()
       await service.whenReady()
-      // Why `cursor` even without `after`: `orca plugin dev watch` takes a baseline, then follows.
+      // Why `cursor` even without `after`: `whale plugin dev watch` takes a baseline, then follows.
       const { lines, cursor } = service.getLogsSince(params.pluginKey, params.after)
       return { pluginKey: params.pluginKey, lines, cursor }
     }

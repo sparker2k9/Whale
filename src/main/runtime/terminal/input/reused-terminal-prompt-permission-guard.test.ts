@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 import type { AgentStatusIpcPayload } from '../../../../shared/agent-status/contracts/agent-status-ipc-payload'
 
 const FIXED_NOW = 1_796_000_000_000
@@ -40,10 +40,10 @@ function makeHookRow(
   }
 }
 
-async function createRuntime(deps: ConstructorParameters<typeof OrcaRuntimeService>[2]) {
+async function createRuntime(deps: ConstructorParameters<typeof WhaleRuntimeService>[2]) {
   let now = FIXED_NOW - 20_000
   const size = { cols: 120, rows: 40 }
-  const runtime = new OrcaRuntimeService(undefined, undefined, deps)
+  const runtime = new WhaleRuntimeService(undefined, undefined, deps)
   const writes: string[] = []
   runtime.setPtyController({
     write: (_ptyId: string, data: string) => {

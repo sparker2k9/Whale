@@ -1,5 +1,5 @@
 import type { RpcCallerScope } from '../../../../callers/rpc-caller-scope'
-import type { OrcaRuntimeService } from '../../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../../whale-runtime'
 import type { OrchestrationDb } from '../../../../../orchestration/db/orchestration-db'
 import type {
   DispatchContextRow,
@@ -24,7 +24,7 @@ export type WorkerStartInput = z.infer<typeof WorkerStartParams> & {
 
 export type LocalWorkerStartRequest = {
   params: WorkerStartInput
-  runtime: OrcaRuntimeService
+  runtime: WhaleRuntimeService
   db: OrchestrationDb
   /** Called only once effect-free validation passes, so a refused start binds no new Run. */
   bindRun: () => RunRow

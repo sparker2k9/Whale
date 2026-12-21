@@ -6,7 +6,7 @@ import type { AgentStatusIpcPayload } from '../../../../shared/agent-status/cont
 import * as eventLoopYield from '../../../../shared/concurrency/event-loop-yield'
 import type { RuntimeMobileSessionTabsSnapshot } from '../../../../shared/remote-runtime/session-graph/runtime-session-contracts'
 import type { PtyControllerInventory } from '../../terminal/lifecycle/runtime-pty-controller-contract'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 import {
   listSessionTabsInventory,
   subscribeSessionTabsInventory
@@ -16,7 +16,7 @@ import {
   MAX_SYNC_TAIL_REPROJECTS
 } from './collect-session-tabs-frames'
 
-class SlicedCollectionRuntime extends OrcaRuntimeService {
+class SlicedCollectionRuntime extends WhaleRuntimeService {
   projectedCount = 0
 
   protected override toMobileSessionTabsResult(snapshot: RuntimeMobileSessionTabsSnapshot) {
@@ -282,8 +282,8 @@ describe('sliced session-tabs frame collection', () => {
   })
 
   it('reuses unchanged frames across sequential initial subscribers and invalidates only updated worktrees', async () => {
-    const prevOracle = process.env.ORCA_LAYOUT_CACHE_ORACLE
-    process.env.ORCA_LAYOUT_CACHE_ORACLE = '1'
+    const prevOracle = process.env.WHALE_LAYOUT_CACHE_ORACLE
+    process.env.WHALE_LAYOUT_CACHE_ORACLE = '1'
     try {
       const runtime = await createRuntime()
       const events1: StreamEvent[] = []
@@ -335,9 +335,9 @@ describe('sliced session-tabs frame collection', () => {
       runtime.cleanupSubscription('session.tabs:conn-2:*:req-sub-2')
     } finally {
       if (prevOracle === undefined) {
-        delete process.env.ORCA_LAYOUT_CACHE_ORACLE
+        delete process.env.WHALE_LAYOUT_CACHE_ORACLE
       } else {
-        process.env.ORCA_LAYOUT_CACHE_ORACLE = prevOracle
+        process.env.WHALE_LAYOUT_CACHE_ORACLE = prevOracle
       }
     }
   })
@@ -510,7 +510,7 @@ describe('sliced session-tabs frame collection', () => {
     const chatStatusByPane = new Map<string, AgentStatusIpcPayload[]>([
       [chatPane, [makeChatRow(chatPane, 'repo::/wt-1', 'working', 100)]]
     ])
-    const runtime = new OrcaRuntimeService(null, undefined, {
+    const runtime = new WhaleRuntimeService(null, undefined, {
       getAgentProviderSessionRowsForPane: (paneKey) => chatStatusByPane.get(paneKey) ?? [],
       getPublicAgentStatusSnapshotForPane: (paneKey) => chatStatusByPane.get(paneKey) ?? []
     })
@@ -640,15 +640,15 @@ describe('sliced session-tabs frame collection', () => {
   })
 
   it('uses chatPaneKey with its leaf suffix so active chat hook status changes never serve stale cached frames under oracle', async () => {
-    const prevOracle = process.env.ORCA_LAYOUT_CACHE_ORACLE
-    process.env.ORCA_LAYOUT_CACHE_ORACLE = '1'
+    const prevOracle = process.env.WHALE_LAYOUT_CACHE_ORACLE
+    process.env.WHALE_LAYOUT_CACHE_ORACLE = '1'
     try {
       const chatPane = chatPaneKey('chat-active')
       const chatStatusByPane = new Map<string, AgentStatusIpcPayload[]>([
         [chatPane, [makeChatRow(chatPane, 'repo::/wt-chat', 'working', 100)]]
       ])
       // Do NOT override toMobileSessionTabsResult so the real layout-cache oracle runs.
-      const runtime = new OrcaRuntimeService(null, undefined, {
+      const runtime = new WhaleRuntimeService(null, undefined, {
         getAgentProviderSessionRowsForPane: (paneKey) => chatStatusByPane.get(paneKey) ?? [],
         getPublicAgentStatusSnapshotForPane: (paneKey) => chatStatusByPane.get(paneKey) ?? []
       })
@@ -686,9 +686,9 @@ describe('sliced session-tabs frame collection', () => {
       ).toBe('done')
     } finally {
       if (prevOracle === undefined) {
-        delete process.env.ORCA_LAYOUT_CACHE_ORACLE
+        delete process.env.WHALE_LAYOUT_CACHE_ORACLE
       } else {
-        process.env.ORCA_LAYOUT_CACHE_ORACLE = prevOracle
+        process.env.WHALE_LAYOUT_CACHE_ORACLE = prevOracle
       }
     }
   })

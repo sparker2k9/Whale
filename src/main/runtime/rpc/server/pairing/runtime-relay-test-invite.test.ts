@@ -57,7 +57,7 @@ it('leaves the offer as is unless the test pairing is on', async () => {
 })
 
 it('adds a bound Relay invite, and says so when minting or binding it fails', async () => {
-  vi.stubEnv('ORCA_TEST_RUNTIME_RELAY_PAIRING', '1')
+  vi.stubEnv('WHALE_TEST_RUNTIME_RELAY_PAIRING', '1')
   vi.useFakeTimers({ now: NOW })
   const added = await withTestRelayInvite(
     offer,

@@ -1,15 +1,15 @@
-import type { OrcadPeerDesktopsResult } from '../../../../../shared/remote-runtime/orcad-lifecycle/orcad-peer-desktops-contract'
+import type { WhaledPeerDesktopsResult } from '../../../../../shared/remote-runtime/whaled-lifecycle/whaled-peer-desktops-contract'
 import { sanitizeDeviceLabel } from '../../../../../shared/remote-runtime/pairing/device-key-proof'
-import type { DeviceEntry, DeviceOrcaAccount } from './device-entry'
+import type { DeviceEntry, DeviceWhaleAccount } from './device-entry'
 
-const UNNAMED_DESKTOP = 'another Orca'
-// Lost contact isn't proof an Orca left: a closed control socket still counts while it reconnects.
+const UNNAMED_DESKTOP = 'another Whale'
+// Lost contact isn't proof an Whale left: a closed control socket still counts while it reconnects.
 export const DECLARED_CLIENT_RECONNECT_GRACE_MS = 60_000
 
 type Declaration = { clientInstanceId: string; deviceId: string }
 type AccountDeclaration = {
   deviceId: string
-  account: DeviceOrcaAccount | null
+  account: DeviceWhaleAccount | null
   clientInstanceId?: string
 }
 
@@ -20,7 +20,7 @@ type AccountDeclaration = {
  */
 export class DeclaredDesktopClients {
   private readonly byConnection = new Map<string, Declaration>()
-  // The Orca account each desktop socket last declared (null: none), with its row and installation.
+  // The Whale account each desktop socket last declared (null: none), with its row and installation.
   private readonly accounts = new Map<string, AccountDeclaration>()
   // Installations whose last declared socket closed recently, by id, until their grace ends.
   private readonly reconnecting = new Map<string, { deviceId: string; until: number }>()
@@ -37,7 +37,7 @@ export class DeclaredDesktopClients {
     this.accounts.set(connectionId, declaration)
   }
 
-  accountOf(connectionId: string): DeviceOrcaAccount | null {
+  accountOf(connectionId: string): DeviceWhaleAccount | null {
     return this.accounts.get(connectionId)?.account ?? null
   }
 
@@ -50,7 +50,7 @@ export class DeclaredDesktopClients {
 
   /** What an installation on this paired row declares now: how a phone it relays or paired is
    *  named. Scoped to the row, so installations elsewhere that chose the same id never match. */
-  accountOfInstance(deviceId: string, clientInstanceId: string): DeviceOrcaAccount | null {
+  accountOfInstance(deviceId: string, clientInstanceId: string): DeviceWhaleAccount | null {
     for (const declaration of this.accounts.values()) {
       if (
         declaration.deviceId === deviceId &&
@@ -84,7 +84,7 @@ export class DeclaredDesktopClients {
   peers(
     caller: { connectionId: string; clientInstanceId?: string },
     getDevice: (deviceId: string) => DeviceEntry | null
-  ): OrcadPeerDesktopsResult {
+  ): WhaledPeerDesktopsResult {
     const callerInstance =
       caller.clientInstanceId ?? this.byConnection.get(caller.connectionId)?.clientInstanceId
     const names = new Map<string, string>()

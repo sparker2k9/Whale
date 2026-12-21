@@ -1,10 +1,10 @@
-// A server pinned to loopback (SSH-managed orcad) must pair phones through Relay without ever widening its bind (STA-2370).
+// A server pinned to loopback (SSH-managed whaled) must pair phones through Relay without ever widening its bind (STA-2370).
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { OrcaRuntimeService } from '../../../orca-runtime'
-import { OrcaRuntimeRpcServer } from '../runtime-rpc'
+import { WhaleRuntimeService } from '../../../whale-runtime'
+import { WhaleRuntimeRpcServer } from '../runtime-rpc'
 import { createOwnerPairingOffer } from './pairing-offer-requests'
 
 const RELAY_HOST_ID = 'relayHostId00001'
@@ -20,9 +20,9 @@ describe('pairing a loopback-pinned server', () => {
     // Only Date: the offer schema checks invite expiry against now; server timers stay real.
     vi.useFakeTimers({ toFake: ['Date'] })
     vi.setSystemTime(NOW)
-    const userDataPath = mkdtempSync(join(tmpdir(), 'orca-loopback-pinned-pairing-'))
-    const server = new OrcaRuntimeRpcServer({
-      runtime: new OrcaRuntimeService(),
+    const userDataPath = mkdtempSync(join(tmpdir(), 'whale-loopback-pinned-pairing-'))
+    const server = new WhaleRuntimeRpcServer({
+      runtime: new WhaleRuntimeService(),
       userDataPath,
       enableWebSocket: true,
       wsPort: 0,

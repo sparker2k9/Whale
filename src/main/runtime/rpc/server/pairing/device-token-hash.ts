@@ -79,7 +79,7 @@ export function hasPlaintextTokens(devices: readonly DeviceEntry[]): boolean {
   return devices.some((device) => device.token !== undefined || device.exchangeToken !== undefined)
 }
 
-/** Ensures no bearer token or exchange token is persisted in plaintext to orca-devices.json. */
+/** Ensures no bearer token or exchange token is persisted in plaintext to whale-devices.json. */
 export function stripPlaintextTokensForDisk(device: DeviceEntry): DeviceEntry {
   if (device.token === undefined && device.exchangeToken === undefined) {
     return device

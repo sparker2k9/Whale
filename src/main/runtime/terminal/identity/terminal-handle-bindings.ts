@@ -1,5 +1,5 @@
 import type { TerminalIdentityReadContext } from '../query/terminal-identity-read-context'
-import { OrcaRuntimeWithBuildPtyTerminalSummary } from '../query/pty-terminal-summary'
+import { WhaleRuntimeWithBuildPtyTerminalSummary } from '../query/pty-terminal-summary'
 import {
   buildLeafTerminalHandleRecord,
   type PtyIncarnationHandleRecord
@@ -13,7 +13,7 @@ import { startedMainTerminalSurfaces } from '../surface/main-terminal-surfaces'
 import type { TerminalHandleAccess } from '../../agent-senders/runtime-agent-sender-associations'
 import { readIssuedTerminalHandlesFromIdentity } from './terminal-issued-handle-reader'
 
-export abstract class OrcaRuntimeWithBindPtyIncarnationHandle extends OrcaRuntimeWithBuildPtyTerminalSummary {
+export abstract class WhaleRuntimeWithBindPtyIncarnationHandle extends WhaleRuntimeWithBuildPtyTerminalSummary {
   protected bindPtyIncarnationHandle(
     retained: PtyIncarnationHandleRecord,
     leaf: RuntimeLeafRecord
@@ -265,7 +265,7 @@ export abstract class OrcaRuntimeWithBindPtyIncarnationHandle extends OrcaRuntim
   protected rememberDetachedPreAllocatedLeaves(): void {
     for (const leaf of this.leaves.values()) {
       if (leaf.ptyId && this.handleByPtyId.has(leaf.ptyId)) {
-        // Agent identity via ORCA_TERMINAL_HANDLE must survive renderer graph loss while the PTY lives.
+        // Agent identity via WHALE_TERMINAL_HANDLE must survive renderer graph loss while the PTY lives.
         this.detachedPreAllocatedLeaves.set(leaf.ptyId, leaf)
       }
     }

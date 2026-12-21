@@ -1,4 +1,4 @@
-import { OrcaRuntimeWithSubmitTerminalAgentPrompt } from './terminal-agent-prompt-submit'
+import { WhaleRuntimeWithSubmitTerminalAgentPrompt } from './terminal-agent-prompt-submit'
 import type {
   RuntimeTerminalWait,
   RuntimeTerminalWaitCondition
@@ -27,7 +27,7 @@ const CLAUDE_COMPOSER_WRAP_INSET_COLUMNS = 4
 
 type AgentPromptRenderWaitEnd = NonNullable<RuntimeTerminalPromptSubmit['renderWait']>
 
-export abstract class OrcaRuntimeWithCreateAgentPromptRenderGate extends OrcaRuntimeWithSubmitTerminalAgentPrompt {
+export abstract class WhaleRuntimeWithCreateAgentPromptRenderGate extends WhaleRuntimeWithSubmitTerminalAgentPrompt {
   /** A wait on an Agent-slept pane, answered as for an idle agent; null when the handle isn't slept. */
   protected abstract waitForSleptAgent(
     handle: string,

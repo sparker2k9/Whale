@@ -27,7 +27,7 @@ type CachedSnapshot = {
   sources?: readonly unknown[]
 }
 
-function cloneForCache<T>(value: T): { ok: true; value: T } | { ok: false } {
+function cloneFWhaleche<T>(value: T): { ok: true; value: T } | { ok: false } {
   if (typeof value !== 'object' || value === null) {
     return { ok: true, value }
   }
@@ -46,7 +46,7 @@ function cloneEnvelope(
     if (key === 'worktrees') {
       continue
     }
-    const cloned = cloneForCache(value)
+    const cloned = cloneFWhaleche(value)
     if (!cloned.ok) {
       return cloned
     }
@@ -159,7 +159,7 @@ export class WorktreeCatalogRowHashes {
         return last.hash
       }
       const hash = contentSnapshotId(JSON.stringify(row))
-      const cloned = cloneForCache(row)
+      const cloned = cloneFWhaleche(row)
       if (cloned.ok) {
         cachedRows[index] = cloned.value
         if (typeof id === 'string' && !next.has(id)) {

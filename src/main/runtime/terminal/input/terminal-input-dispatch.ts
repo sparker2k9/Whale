@@ -6,7 +6,7 @@ import type {
   RuntimeTerminalPromptDelivery,
   RuntimeTerminalSend
 } from '../../../../shared/terminal/runtime/runtime-terminal-send-contract'
-import { OrcaRuntimeWithRecoverTerminalPane } from '../recovery/recover-terminal-pane'
+import { WhaleRuntimeWithRecoverTerminalPane } from '../recovery/recover-terminal-pane'
 import { wrapTerminalBracketedPasteText } from '../../../../shared/terminal/input/terminal-bracketed-paste-text'
 import { PROVEN_ABSENT_LEAF_PTY_TTL_MS } from './proven-absent-leaf-pty'
 import { pruneExpiredProvenAbsentLeafPtyVerdicts } from './proven-absent-leaf-pty-verdicts'
@@ -22,7 +22,7 @@ import {
 } from '../../../../shared/agent-launch/startup/agent-prompt-injection'
 import { isShellInFront } from './terminal-command-paint-record'
 
-export abstract class OrcaRuntimeWithControllerKnowsPtyIsLive extends OrcaRuntimeWithRecoverTerminalPane {
+export abstract class WhaleRuntimeWithControllerKnowsPtyIsLive extends WhaleRuntimeWithRecoverTerminalPane {
   protected abstract writeTerminalAction(
     ptyId: string,
     action: { text?: string; enter?: boolean; interrupt?: boolean },

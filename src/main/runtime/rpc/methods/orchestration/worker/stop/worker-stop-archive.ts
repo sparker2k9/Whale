@@ -2,7 +2,7 @@ import type { OrchestrationDb } from '../../../../../orchestration/db/orchestrat
 import {
   captureWorkerOutputReference,
   deriveWorkerOutputReferenceFromSavedState,
-  releaseCommitFieldsForCapturedArchive
+  releaseCommitFieldsFWhalepturedArchive
 } from '../../../../../orchestration/workers/archives/worker-output-archive'
 import type { WorkerTerminalReleaseRuntime } from '../../../../../orchestration/terminal-authority/release/worker-terminal-release-runtime'
 import { resolveStructuredWorkerForDispatch } from '../../structured-workers/orchestration-structured-worker-lifecycle'
@@ -18,7 +18,7 @@ export function archiveWorkerOutputBeforeStop(args: {
   attachedAt: string
   /**
    * Set only once the worker's exact process is proven gone: its pane may be too, so when the pane names no
-   * session, fall back to the newest one Orca saved while it ran, as an exit-proven release does.
+   * session, fall back to the newest one Whale saved while it ran, as an exit-proven release does.
    */
   exitProven?: boolean
 }): void {
@@ -57,7 +57,7 @@ export function archiveWorkerOutputBeforeStop(args: {
     db.storeWorkerTerminalArchiveBeforeStop({
       dispatchId,
       resourceId: resource.id,
-      ...releaseCommitFieldsForCapturedArchive(captured)
+      ...releaseCommitFieldsFWhalepturedArchive(captured)
     })
   } catch (error) {
     console.warn('[orchestration] worker output was not located before stop', dispatchId, error)

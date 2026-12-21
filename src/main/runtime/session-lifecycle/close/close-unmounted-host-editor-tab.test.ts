@@ -14,7 +14,7 @@ import {
   openTopologyStore
 } from '../../../persistence/terminal-topology/testing/terminal-topology-profile-fixture'
 import type { RuntimeNotifier } from '../../client/events/runtime-notifier-contract'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 import { HEADLESS_EDITOR_UNSAVED_DRAFT_ERROR } from '../../session-tabs/restoration/headless-editor-tabs'
 
 const HOST_WINDOW_ID = 1
@@ -32,7 +32,7 @@ describe('closing unmounted host editor tabs (#72360)', () => {
   async function createHostRuntime(
     closeSessionTab: NonNullable<RuntimeNotifier['closeSessionTab']>
   ) {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-host-editor-close-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-host-editor-close-'))
     tempDirs.push(dir)
     const store = await openTopologyStore(dir)
     const repo = {
@@ -45,7 +45,7 @@ describe('closing unmounted host editor tabs (#72360)', () => {
     }
     store.addRepo(repo)
     const wt = `${repo.id}::${dir}`
-    const runtime = new OrcaRuntimeService(store)
+    const runtime = new WhaleRuntimeService(store)
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: closeMobileSessionTab calls only closeSessionTab on notifier for editor rows.
     runtime.setNotifier({ closeSessionTab } as RuntimeNotifier)
     await runtime.syncWindowGraph(HOST_WINDOW_ID, { tabs: [], leaves: [] })

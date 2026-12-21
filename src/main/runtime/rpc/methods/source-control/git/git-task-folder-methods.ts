@@ -8,7 +8,7 @@ import {
   GitTaskFolderMember,
   GitTaskFolderMemberDiff
 } from '../../../../../../shared/rpc-contract/source-control/git-task-folder-params'
-import type { OrcaRuntimeService } from '../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../whale-runtime'
 import { collectAuthorizedMultiRepoStatus } from '../../../../workspaces/source-control/task-folder-workspace-status'
 import {
   commitCompanionMember,
@@ -19,7 +19,7 @@ import { defineMethod } from '../../../core'
 
 /** The Task Folder this host runs itself; members of an SSH workspace it relays are not on this disk. */
 async function resolveLocalTaskFolderWorktreeId(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   selector: string
 ): Promise<string> {
   // Require this host's own row: an id shared with an SSH twin must not resolve to the twin.

@@ -256,7 +256,7 @@ export class RuntimeRpcPairing extends RuntimeRpcNetworkExposure {
     offerTtlMs?: number
     // The paired client whose terminal asked; revoking it revokes the offer and whoever paired with it.
     createdByDeviceId?: string
-    // Pre-allocated id for automatic Relay offers whose invite mints before persisting to orca-devices.json.
+    // Pre-allocated id for automatic Relay offers whose invite mints before persisting to whale-devices.json.
     deviceId?: string
   }):
     | PairingOfferUnavailable

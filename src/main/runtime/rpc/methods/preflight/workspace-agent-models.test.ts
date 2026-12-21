@@ -5,7 +5,7 @@ import {
   partialRuntimeStore,
   storeFolderWorkspace
 } from '../../../construction/test-context/runtime-store-partial-fixture'
-import { OrcaRuntimeService } from '../../../orca-runtime'
+import { WhaleRuntimeService } from '../../../whale-runtime'
 import { RpcDispatcher } from '../../dispatcher'
 import { PREFLIGHT_METHODS } from './preflight'
 
@@ -20,7 +20,7 @@ function notes(host: ExecutionHostId, folderPath: string) {
 
 it('reads a mirrored folder only from its owner, even when the caller has the same folder ID', async () => {
   const folders = [notes('local', '/restricted')]
-  const owner = new OrcaRuntimeService(
+  const owner = new WhaleRuntimeService(
     partialRuntimeStore({
       getFolderWorkspaces: () => folders,
       getSettings: () => ({ agentCmdOverrides: { codex: 'node' } })
@@ -29,7 +29,7 @@ it('reads a mirrored folder only from its owner, even when the caller has the sa
   const { service } = harness('codex')
   vi.spyOn(owner, 'structuredAgentModelCatalog').mockResolvedValue(service)
   const peer = new RpcDispatcher({ runtime: owner, methods: PREFLIGHT_METHODS })
-  const caller = new OrcaRuntimeService(
+  const caller = new WhaleRuntimeService(
     partialRuntimeStore({
       getFolderWorkspaces: () => [
         notes('local', '/project-a'),

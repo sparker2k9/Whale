@@ -1,4 +1,4 @@
-import { OrcaRuntimeWithTeammateWorkspaceFrame } from '../person/teammate-workspace-frame'
+import { WhaleRuntimeWithTeammateWorkspaceFrame } from '../person/teammate-workspace-frame'
 import type { WorkspaceSessionPartitionId } from '../../../../shared/workspace-session/teammate-homes-session-partition'
 import { StructuredConversationLabelChanges } from './structured-conversation-label-changes'
 import { retitleStructuredConversationTabs } from './structured-conversation-tab-title'
@@ -9,7 +9,7 @@ import { agentSessionRecordShownNameIn } from '../../agent-session/records/agent
 import type { RuntimeMobileSessionTabsSnapshot } from '../../../../shared/remote-runtime/session-graph/runtime-session-contracts'
 import type { MainSessionTabRows } from '../layout/main-session-tab-rows'
 
-export abstract class OrcaRuntimeWithSavedConversationTitlePublication extends OrcaRuntimeWithTeammateWorkspaceFrame {
+export abstract class WhaleRuntimeWithSavedConversationTitlePublication extends WhaleRuntimeWithTeammateWorkspaceFrame {
   private labelChangesTracker?: StructuredConversationLabelChanges
   private titleRoutesDirty = false
   private titleWorktrees?: WeakRef<object>
@@ -22,7 +22,7 @@ export abstract class OrcaRuntimeWithSavedConversationTitlePublication extends O
     ))
   }
 
-  constructor(...args: ConstructorParameters<typeof OrcaRuntimeWithTeammateWorkspaceFrame>) {
+  constructor(...args: ConstructorParameters<typeof WhaleRuntimeWithTeammateWorkspaceFrame>) {
     super(...args)
     const worktrees = this.resolvedWorktrees.peek()?.worktrees
     if (worktrees) {

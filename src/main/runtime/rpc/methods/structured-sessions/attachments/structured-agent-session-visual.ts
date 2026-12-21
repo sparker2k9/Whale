@@ -11,7 +11,7 @@ import {
 } from '../../../../../../shared/rpc-contract/structured-agent-session/agent-session-visual-params'
 import { remoteRpcContentBudget } from '../../../../../../shared/remote-runtime/rpc/remote-rpc-content-budget'
 import { nativeChatScratchFolderFor } from '../../../../../native-chat/conversation-files/native-chat-scratch-folder'
-import { getProfileUserDataPath } from '../../../../../orca-profiles/profile-storage-paths'
+import { getProfileUserDataPath } from '../../../../../whale-profiles/profile-storage-paths'
 import { readNativeChatVisualFile } from '../../../../../native-chat/conversation-files/native-chat-visual-file-read'
 import { readNativeChatVisualImageFile } from '../../../../../native-chat/conversation-files/native-chat-visual-image-read'
 import { defineMethod, type RpcContext } from '../../../core'

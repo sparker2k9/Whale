@@ -3,7 +3,7 @@ import type * as FsPromises from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../whale-runtime'
 import { simulateWslHostDrive } from '../../../terminal/launch/wsl-host-drive-test-harness'
 import { RpcDispatcher } from '../../dispatcher'
 import { PROJECT_RUNTIME_METHODS } from './project-runtime-rpc-methods'
@@ -23,7 +23,7 @@ describe('project.update members on a WSL host', () => {
   let sandbox: string
   let restore: () => void
   beforeEach(async () => {
-    sandbox = await realpath(await mkdtemp(join(tmpdir(), 'orca-drive-members-')))
+    sandbox = await realpath(await mkdtemp(join(tmpdir(), 'whale-drive-members-')))
     await mkdir(join(sandbox, 'mnt-c', 'api'), { recursive: true })
     restore = simulateWslHostDrive(join(sandbox, 'mnt-c'))
   })
@@ -44,7 +44,7 @@ describe('project.update members on a WSL host', () => {
         updateProject,
         requireStore: () => store,
         getRuntimeId: () => 'runtime-test'
-      } as unknown as OrcaRuntimeService,
+      } as unknown as WhaleRuntimeService,
       methods: PROJECT_RUNTIME_METHODS
     })
     const response = await dispatcher.dispatch(

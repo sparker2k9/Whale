@@ -158,7 +158,7 @@ describe('OMP composer draft (#64743)', () => {
       verifyDeferredPointerOnProviderScreen({ lines, draft: pointer }, pointer, 'omp', false)
     ).toBe('matched')
     const first = 'You have 1 orchestration message. Run'
-    const last = '`orca orchestration check --run run_1 --terminal term_1`.'
+    const last = '`whale orchestration check --run run_1 --terminal term_1`.'
     expect(
       verifyDeferredPointerOnProviderScreen(
         {

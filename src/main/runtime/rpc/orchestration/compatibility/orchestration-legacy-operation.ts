@@ -34,7 +34,7 @@ export type LegacyCheckParams = {
   timeoutMs?: number
   compatibilityAck?: string
   compatibilityQuestionAck?: string
-  compatibilityCliCommand?: 'orca' | 'orca-ide' | 'orca-dev'
+  compatibilityCliCommand?: 'whale' | 'whale-ide' | 'whale-dev'
 }
 
 export type LegacyAskParams = {
@@ -45,8 +45,8 @@ export type LegacyAskParams = {
   resume?: string
   options?: string
   timeoutMs?: number
-  compatibilityCliCommand?: 'orca' | 'orca-ide' | 'orca-dev'
-  compatibilityWindowsCommand?: 'orca' | 'orca-ide'
+  compatibilityCliCommand?: 'whale' | 'whale-ide' | 'whale-dev'
+  compatibilityWindowsCommand?: 'whale' | 'whale-ide'
 }
 
 export type LegacyReplyParams = {
@@ -166,7 +166,7 @@ export function parseLegacyOptions(raw: string | undefined): string[] {
 export function supportedLegacyHints(
   message: MessageRow,
   principal: LegacyCompatibilityPrincipalRow,
-  cliCommand: 'orca' | 'orca-ide' | 'orca-dev'
+  cliCommand: 'whale' | 'whale-ide' | 'whale-dev'
 ): string[] {
   if (
     principal.role !== 'coordinator' ||

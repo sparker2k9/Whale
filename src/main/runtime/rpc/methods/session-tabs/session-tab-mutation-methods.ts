@@ -2,7 +2,7 @@ import { assertBotLinkOpenAuthority } from '../../../../bots/bot-link-open-autho
 import { resolveRuntimeNavigationTarget } from '../../../../../shared/remote-runtime/session-graph/runtime-navigation'
 import { resolveChatTabActivation } from '../../../session-tabs/chat/agent-session-tab-identity'
 import { commitLeafMoveAndRekey } from '../../../../ipc/pty/ipc/leaf-move'
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../whale-runtime'
 import type { MovedPanePlacement } from '../../../session-tabs/layout/headless-pane-move-to-new-tab'
 import { defineLayoutWriteMethod } from '../../layout-write-method'
 import {
@@ -223,7 +223,7 @@ export const SESSION_TAB_MUTATION_METHODS = [
  * `session.tabs.move` translates it. A group the client cannot name leaves the tab appended.
  */
 async function resolveMovedPanePlacement(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   tabTarget: SessionTabTarget,
   params: { worktree: string; sourceTabId: string; targetGroupId?: string; index?: number },
   clientKind: 'mobile' | 'runtime' | undefined,
@@ -261,7 +261,7 @@ async function resolveMovedPanePlacement(
 const projectSessionTabsForMutationClient = projectSessionTabsForClient
 
 async function assertVisibleMutationTab(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   tabTarget: SessionTabTarget,
   tabId: string,
   clientKind: 'mobile' | 'runtime' | undefined,

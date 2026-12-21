@@ -66,10 +66,10 @@ import { STATS_METHODS } from './host-management/stats'
 import { USAGE_ANALYTICS_METHODS } from './host-management/usage-analytics'
 import { ACCOUNT_METHODS } from './accounts/accounts'
 import { ANTIGRAVITY_ACCOUNT_METHODS } from './accounts/antigravity-accounts'
-import { ORCA_ACCOUNT_METHODS } from './orca-account'
+import { WHALE_ACCOUNT_METHODS } from './whale-account'
 import { USAGE_CREDENTIAL_METHODS } from './accounts/usage-credentials'
 import { GITHUB_METHODS } from './source-control/github/github'
-import { ORCAD_MIGRATION_METHODS } from './orcad/orcad-migration'
+import { WHALED_MIGRATION_METHODS } from './whaled/whaled-migration'
 import { WORKSPACE_CLEANUP_RUNNER_METHODS } from './workspaces/workspace-cleanup-runner-methods'
 import { WORKSPACE_CLEANUP_SCAN_METHODS } from './workspaces/workspace-cleanup-scan-method'
 import { WORKSPACE_SPACE_METHODS } from './workspaces/workspace-space-methods'
@@ -80,7 +80,7 @@ import { SESSION_TAB_OPEN_FILE_METHOD } from './session-tabs/session-tab-open-fi
 import { FILE_METHODS } from './files/files'
 import { GIT_METHODS } from './source-control/git/git'
 import { CLIPBOARD_METHODS } from './clipboard/clipboard'
-import { ORCAD_TERMINAL_CENSUS_METHODS } from './orcad/orcad-terminal-census'
+import { WHALED_TERMINAL_CENSUS_METHODS } from './whaled/whaled-terminal-census'
 import { SESSION_TERMINAL_SCROLLBACK_METHODS } from './terminal/session-terminal-scrollback'
 import { WORKTREE_AUTO_NAME_METHODS } from './workspaces/worktree-auto-name-methods'
 import { TERMINAL_ORPHAN_METHODS } from './terminal/terminal-orphan'
@@ -112,13 +112,13 @@ const CORE_RPC_METHODS = [
   ...AGENT_CLI_UPDATE_METHODS,
   ...PAIRED_SERVER_ASKS_METHODS,
   ...REFERENCE_METHODS,
-  ...ORCAD_MIGRATION_METHODS,
+  ...WHALED_MIGRATION_METHODS,
   ...WORKSPACE_CLEANUP_RUNNER_METHODS,
   ...WORKSPACE_CLEANUP_SCAN_METHODS,
   ...WORKSPACE_SPACE_METHODS,
   ...WORKTREE_ARCHIVE_METHODS,
   ...AGENT_CONVERSATION_METHODS,
-  ...ORCAD_TERMINAL_CENSUS_METHODS,
+  ...WHALED_TERMINAL_CENSUS_METHODS,
   ...SESSION_TERMINAL_SCROLLBACK_METHODS,
   ...WORKTREE_AUTO_NAME_METHODS,
   ...AGENT_SESSION_METHODS,
@@ -185,7 +185,7 @@ const SERVICE_RPC_METHODS = [
   ...USAGE_ANALYTICS_METHODS,
   ...ACCOUNT_METHODS,
   ...ANTIGRAVITY_ACCOUNT_METHODS,
-  ...ORCA_ACCOUNT_METHODS,
+  ...WHALE_ACCOUNT_METHODS,
   ...USAGE_CREDENTIAL_METHODS,
   SESSION_TAB_OPEN_FILE_METHOD,
   ...GITHUB_METHODS,

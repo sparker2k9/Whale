@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it, vi } from 'vitest'
-import { getDefaultSettings } from '../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../shared/whale-profiles/constants'
 import { ClaudeAccountService } from '../../../claude-accounts/service'
 import { claudeStateFile } from '../../../claude-accounts/sign-in/claude-account-folder'
 import {
@@ -30,7 +30,7 @@ vi.mock('node:fs', async (importOriginal) => {
 })
 
 it.each([10, 100])('attributes cold Claude panes without login I/O across %i homes', (count) => {
-  const root = mkdtempSync(join(tmpdir(), 'orca-pane-homes-'))
+  const root = mkdtempSync(join(tmpdir(), 'whale-pane-homes-'))
   try {
     const accountHome = (id: string) => join(root, id)
     const systemDefaultHome = () => join(root, 'system')

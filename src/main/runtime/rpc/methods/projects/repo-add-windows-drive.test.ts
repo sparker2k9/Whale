@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../whale-runtime'
 import { RpcDispatcher } from '../../dispatcher'
 import { REPO_METHODS } from './repo'
 
@@ -7,7 +7,7 @@ function dispatcherWith(addRepo: ReturnType<typeof vi.fn>) {
   const runtime = { addRepo, getRuntimeId: () => 'runtime-test' }
   return new RpcDispatcher({
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: repo.add reaches only addRepo for a folder row.
-    runtime: runtime as unknown as OrcaRuntimeService,
+    runtime: runtime as unknown as WhaleRuntimeService,
     methods: REPO_METHODS
   })
 }

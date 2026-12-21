@@ -14,14 +14,14 @@ import {
   encodeDeviceProofMessage,
   type DeviceProofPurpose
 } from '../../../../shared/remote-runtime/pairing/device-key-proof'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 import { SimulatedMobileE2EEV2Peer } from '../../mobile-cloud-relay/testing/simulated-mobile-e2ee-v2-peer'
 import type { MobileDesktopRelayHosts } from '../../mobile-desktop-relay/mobile-desktop-relay-hosts'
 import { RelayedPhoneServers } from '../../mobile-desktop-relay/relayed-phone-servers'
 import { PAIRING_METHODS } from '../methods/pairing/pairing'
 import { DeviceRegistry } from '../server/pairing/device-registry'
 import { DeviceRegistryWriter } from '../server/pairing/device-registry-disk-merge'
-import { OrcaRuntimeRpcServer } from '../server/runtime-rpc'
+import { WhaleRuntimeRpcServer } from '../server/runtime-rpc'
 
 const tempDirs: string[] = []
 
@@ -145,7 +145,7 @@ async function openKeyedPhoneSocket(args: {
 
 describe('phone reconnect label refresh performance contract', () => {
   it('defers registry disk I/O and skips browser-row and relay-roster fan-out on label-only refresh', async () => {
-    const userDataPath = mkdtempSync(join(tmpdir(), 'orca-label-refresh-perf-'))
+    const userDataPath = mkdtempSync(join(tmpdir(), 'whale-label-refresh-perf-'))
     tempDirs.push(userDataPath)
 
     // Pre-seed a keyed mobile device with a legacy date-shaped label and a recorded relayed server.
@@ -156,8 +156,8 @@ describe('phone reconnect label refresh performance contract', () => {
     const fork = seedRegistry.forkDeviceKey(offer.deviceId, publicKeyB64, 'Mobile 10/28/2026')
     await new RelayedPhoneServers(userDataPath).set('env-1', true)
 
-    const runtime = new OrcaRuntimeService()
-    const server = new OrcaRuntimeRpcServer({
+    const runtime = new WhaleRuntimeService()
+    const server = new WhaleRuntimeRpcServer({
       runtime,
       methods: [...PAIRING_METHODS],
       userDataPath,

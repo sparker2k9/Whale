@@ -71,7 +71,7 @@ export function createRuntimeMobileTerminalSurfaceTitles(
         folderPath: tab.startupCwd ?? splitWorktreeIdForFilesystem(pane.worktreeId)?.worktreePath
       }).title
     },
-    /** Apply display-only per-worktree disambiguation ("orca", "orca · 2", …) to unsplit plain-shell tabs. */
+    /** Apply display-only per-worktree disambiguation ("whale", "whale · 2", …) to unsplit plain-shell tabs. */
     disambiguate: (
       worktreeId: string,
       projectedTabs: RuntimeMobileSessionClientTab[],

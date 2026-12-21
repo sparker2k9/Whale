@@ -1,33 +1,33 @@
 /** Resolve session identity before params, compatibility, receipts and dispatch branching; ids identify same-user callers, not credentials.
  * Refuse paired/SSH/WSL claims, provider ids that rotate on /clear, and non-live leases; a released (sleeping) one may act except as NEEDS_RUNNING_AGENT lists. Session identity overrides declarations and maps workers to minted handles/panes.
- * Without session evidence, a declared orca_session_id: may resolve a worker handle; a chat address alone identifies no caller. */
+ * Without session evidence, a declared whale_session_id: may resolve a worker handle; a chat address alone identifies no caller. */
 import {
   agentSessionLeaseAdmitsWriter,
   agentSessionLeaseIsReleased
 } from '../../../../../shared/agent-session/lifecycle/leases/agent-session-lease-adjudication'
 import type { AgentSessionRecord } from '../../../../../shared/agent-session/lifecycle/agent-session-record'
-import { ORCA_AGENT_SESSION_ID_ENV } from '../../../../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
+import { WHALE_AGENT_SESSION_ID_ENV } from '../../../../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
 import {
-  isOrcaSessionId,
-  type OrcaSessionId,
-  parseOrcaSessionAddress
-} from '../../../../../shared/agent-session/identity/orca-session-address'
-import { ORCA_SESSION_ADDRESS_PREFIX } from '../../../../../shared/agent-session/identity/orca-session-address-prefix'
+  isWhaleSessionId,
+  type WhaleSessionId,
+  parseWhaleSessionAddress
+} from '../../../../../shared/agent-session/identity/whale-session-address'
+import { WHALE_SESSION_ADDRESS_PREFIX } from '../../../../../shared/agent-session/identity/whale-session-address-prefix'
 import { ORCHESTRATION_SESSION_CALLER_ERROR_CODES as CODES } from '../../../../../shared/orchestration/orchestration-session-caller-codes'
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../whale-runtime'
 import type {
   OrchestrationEntryCaller,
   OrchestrationSessionCaller
 } from '../../../orchestration/addressing/orchestration-caller-identity'
 import { OrchestrationError } from '../../../orchestration/orchestration-error'
-import { canonicalOrcaSessionId } from '../../../orchestration/addressing/session-lineage/canonical-orca-session-id'
+import { canonicalWhaleSessionId } from '../../../orchestration/addressing/session-lineage/canonical-whale-session-id'
 import type { OrchestrationDb } from '../../../orchestration/db/orchestration-db'
 import {
   resolveDeclaredCallerParty,
-  resolveOrcaSessionParty,
+  resolveWhaleSessionParty,
   resolveOrchestrationParty
 } from '../../../orchestration/addressing/orchestration-party'
-import { lookupOrcaAgentSession } from '../../../orchestration/mailbox/routing/structured-session-mail-address'
+import { lookupWhaleAgentSession } from '../../../orchestration/mailbox/routing/structured-session-mail-address'
 import { conversationRecordReader } from '../../../orchestration/addressing/session-lineage/structured-session-lineage'
 import type { AgentSessionRecordStore } from '../../../agent-session/records/agent-session-record-store'
 import { getStructuredAgentSessionHost } from '../../../../native-chat/agent-session-wire/host/structured-agent-session-registry'
@@ -101,12 +101,12 @@ function declaredSessionAddress(
   }
   const values: Record<string, unknown> = { ...params }
   const declared = values[name]
-  return typeof declared === 'string' && parseOrcaSessionAddress(declared) ? declared : undefined
+  return typeof declared === 'string' && parseWhaleSessionAddress(declared) ? declared : undefined
 }
 
 /** Only for a request `needsOrchestrationCallerResolution` accepts. Throws the refusal, if any. */
 export async function resolveOrchestrationSessionCaller(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   request: RpcRequest,
   route: OrchestrationRequestRoute | undefined,
   /** The method's declared caller field (its access declaration), if it reads one. */
@@ -126,18 +126,18 @@ export async function resolveOrchestrationSessionCaller(
   const claimed: unknown = evidence?.agentSessionId
   if (route?.pairedDeviceId !== undefined) {
     throw hostBoundary(
-      'This request reached Orca from a paired client, and an Orca session ID identifies a caller only on the host that runs that session.'
+      'This request reached Whale from a paired client, and an Whale session ID identifies a caller only on the host that runs that session.'
     )
   }
   if (evidence?.host) {
     throw hostBoundary(
-      `This command ran in ${evidence.host.kind === 'ssh' ? 'an SSH' : 'a WSL'} environment, and an Orca session ID identifies a caller only on the host that runs that session.`
+      `This command ran in ${evidence.host.kind === 'ssh' ? 'an SSH' : 'a WSL'} environment, and an Whale session ID identifies a caller only on the host that runs that session.`
     )
   }
   const { sessionId, record } = await readActingSessionRecord(runtime, claimed, request.method)
   const db = runtime.getOrchestrationDb()
   const caller: OrchestrationSessionCaller = Object.freeze({
-    ...resolveOrcaSessionParty(sessionId, db),
+    ...resolveWhaleSessionParty(sessionId, db),
     sessionId,
     workspaceId: record.location.workspaceId
   })
@@ -154,14 +154,14 @@ export async function resolveOrchestrationSessionCaller(
 
 /** The record of the session an id names, refused unless that session runs on this host and may act now. */
 export async function readActingSessionRecord(
-  runtime: Pick<OrcaRuntimeService, 'ensureStructuredAgentSessionHost'>,
+  runtime: Pick<WhaleRuntimeService, 'ensureStructuredAgentSessionHost'>,
   claimed: unknown,
   method: string
-): Promise<{ sessionId: OrcaSessionId; record: AgentSessionRecord }> {
-  if (typeof claimed !== 'string' || !isOrcaSessionId(claimed)) {
+): Promise<{ sessionId: WhaleSessionId; record: AgentSessionRecord }> {
+  if (typeof claimed !== 'string' || !isWhaleSessionId(claimed)) {
     throw new OrchestrationError(
       CODES.unknown,
-      'The caller named an ID that is not an Orca session ID. No effects were applied.',
+      'The caller named an ID that is not an Whale session ID. No effects were applied.',
       NO_EFFECTS
     )
   }
@@ -172,7 +172,7 @@ export async function readActingSessionRecord(
 
 /** The workspace an acting session runs in, refused like readActingSessionRecord. */
 export async function readActingSessionWorkspaceKey(
-  runtime: Pick<OrcaRuntimeService, 'ensureStructuredAgentSessionHost'>,
+  runtime: Pick<WhaleRuntimeService, 'ensureStructuredAgentSessionHost'>,
   sessionId: string,
   method: string
 ): Promise<string> {
@@ -180,7 +180,7 @@ export async function readActingSessionWorkspaceKey(
 }
 
 async function readSessionRecord(
-  runtime: Pick<OrcaRuntimeService, 'ensureStructuredAgentSessionHost'>,
+  runtime: Pick<WhaleRuntimeService, 'ensureStructuredAgentSessionHost'>,
   sessionId: string
 ): Promise<AgentSessionRecord> {
   let store: AgentSessionRecordStore | null
@@ -193,24 +193,24 @@ async function readSessionRecord(
   if (!store) {
     throw new OrchestrationError(
       CODES.notLive,
-      `Agent session ${sessionId} cannot be verified: this Orca is not running its agent-session host. No effects were applied.`,
+      `Agent session ${sessionId} cannot be verified: this Whale is not running its agent-session host. No effects were applied.`,
       NO_EFFECTS
     )
   }
-  const found = lookupOrcaAgentSession(conversationRecordReader(store), sessionId)
+  const found = lookupWhaleAgentSession(conversationRecordReader(store), sessionId)
   if (found.kind === 'found') {
     return store.requireWritableRecord(found.record.sessionId)
   }
   if (found.kind === 'provider-id') {
     throw new OrchestrationError(
       CODES.providerId,
-      `${sessionId} is the provider's own session id, which changes on /clear. This session's Orca session ID is ${ORCA_SESSION_ADDRESS_PREFIX}${found.orcaSessionId}; set ${ORCA_AGENT_SESSION_ID_ENV}=${found.orcaSessionId} instead. No effects were applied.`,
-      { ...NO_EFFECTS, orcaSessionId: found.orcaSessionId }
+      `${sessionId} is the provider's own session id, which changes on /clear. This session's Whale session ID is ${WHALE_SESSION_ADDRESS_PREFIX}${found.whaleSessionId}; set ${WHALE_AGENT_SESSION_ID_ENV}=${found.whaleSessionId} instead. No effects were applied.`,
+      { ...NO_EFFECTS, whaleSessionId: found.whaleSessionId }
     )
   }
   throw new OrchestrationError(
     CODES.unknown,
-    `No Orca agent session ${sessionId} exists on this host. No effects were applied.`,
+    `No Whale agent session ${sessionId} exists on this host. No effects were applied.`,
     NO_EFFECTS
   )
 }
@@ -218,7 +218,7 @@ async function readSessionRecord(
 function assertSessionCanAct(sessionId: string, record: AgentSessionRecord, method: string): void {
   if (!structuredWorkerHostScope(record.location)) {
     throw hostBoundary(
-      `Agent session ${sessionId} runs on another host, and an Orca session ID identifies a caller only on the host that runs that session.`
+      `Agent session ${sessionId} runs on another host, and an Whale session ID identifies a caller only on the host that runs that session.`
     )
   }
   const { lease } = record
@@ -240,7 +240,7 @@ function assertSessionCanAct(sessionId: string, record: AgentSessionRecord, meth
   )
 }
 
-/** A request with no session id that declares an `orca_session_id:` caller: a worker's is its handle. */
+/** A request with no session id that declares an `whale_session_id:` caller: a worker's is its handle. */
 function bindDeclaredSessionAddress(
   db: OrchestrationDb,
   request: RpcRequest,
@@ -264,8 +264,8 @@ function declaredNamesCaller(
   if (typeof declared !== 'string') {
     return false
   }
-  if (isOrcaSessionId(declared)) {
-    return canonicalOrcaSessionId(declared) === caller.orcaSessionId
+  if (isWhaleSessionId(declared)) {
+    return canonicalWhaleSessionId(declared) === caller.whaleSessionId
   }
   try {
     return resolveOrchestrationParty(declared, db).address === caller.address
@@ -286,7 +286,7 @@ function bindDeclaredCaller(
   }
   const values: Record<string, unknown> = { ...params }
   const declared = values[name]
-  // The session's own background job waking it: still this caller, but sent as Orca's wake.
+  // The session's own background job waking it: still this caller, but sent as Whale's wake.
   if (method === 'orchestration.send' && isOwnBackgroundWakeSend(values, caller, db)) {
     values[name] = BACKGROUND_WAKE_SENDER
     return values

@@ -17,7 +17,7 @@ import type { RuntimeMobileSessionProjectionHost } from './runtime-mobile-sessio
 
 // Why a fixed clock: the projection compares status ages against the current time.
 const NOW = Date.UTC(2026, 0, 15, 12, 0, 0)
-const WORKTREE = 'repo-1::/work/orca'
+const WORKTREE = 'repo-1::/work/whale'
 const LEAVES = [
   '11111111-1111-4111-8111-111111111111',
   '22222222-2222-4222-8222-222222222222',
@@ -164,7 +164,7 @@ describe('phone terminal surface titles', () => {
       'Fix git fetch maintenance lock',
       'Review PR #55199 CI failures',
       'pnpm dev',
-      'orca',
+      'whale',
       'Solo renamed'
     ])
   })
@@ -192,7 +192,7 @@ describe('phone terminal surface titles', () => {
         id: `shell-3::${LEAVES[2]}`,
         parentTabId: 'shell-3',
         leafId: LEAVES[2],
-        title: 'orca · 3',
+        title: 'whale · 3',
         isActive: false
       },
       {
@@ -201,7 +201,7 @@ describe('phone terminal surface titles', () => {
         parentTabId: 'shell-web',
         leafId: LEAVES[3],
         title: 'zsh',
-        startupCwd: '/work/orca/apps/web',
+        startupCwd: '/work/whale/apps/web',
         isActive: false
       },
       {
@@ -212,7 +212,7 @@ describe('phone terminal surface titles', () => {
         title: 'pnpm dev',
         isActive: false
       },
-      // Split tab panes stay plain "orca" rather than taking a tab-level suffix.
+      // Split tab panes stay plain "whale" rather than taking a tab-level suffix.
       {
         type: 'terminal',
         id: `split-plain::${LEAVES[0]}`,
@@ -232,7 +232,7 @@ describe('phone terminal surface titles', () => {
         isActive: false
       }
     ])
-    expect(titles).toEqual(['orca', 'orca · 2', 'orca · 3', 'web', 'pnpm dev', 'orca', 'orca'])
+    expect(titles).toEqual(['whale', 'whale · 2', 'whale · 3', 'web', 'pnpm dev', 'whale', 'whale'])
   })
 
   it('never stamps the tab name or default title on headless split leaves', () => {

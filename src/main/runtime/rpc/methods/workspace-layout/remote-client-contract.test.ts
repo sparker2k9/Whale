@@ -208,7 +208,7 @@ describe('layout.remoteClient.v1 server contract', () => {
         }
       }
     }
-    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: windowPublishers is a protected field on OrcaRuntimeService's base class used here to assert view-report storage.
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: windowPublishers is a protected field on WhaleRuntimeService's base class used here to assert view-report storage.
     const runtimeWithViews = fixture.runtime as unknown as RuntimeWithViews
     const { views } = runtimeWithViews.windowPublishers
 
@@ -634,7 +634,7 @@ describe('layout.remoteClient.v1 server contract', () => {
     ac.abort()
     await subDone
 
-    // S1: real OrcaRuntimeWithWindowOwnership.applyLayoutCommand routes S4 group commands to remoteServerLayouts.applyDirect
+    // S1: real WhaleRuntimeWithWindowOwnership.applyLayoutCommand routes S4 group commands to remoteServerLayouts.applyDirect
     // and lets non-S4 desktop-main commands fall through to applyRoutedLayoutCommand instead of turning them into workspace_not_found.
     const directCalls: unknown[] = []
     const routedCalls: unknown[] = []

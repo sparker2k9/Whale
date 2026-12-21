@@ -3,7 +3,7 @@ import { getAppEnvironment } from '../../../../shared/app-lifecycle/app-environm
 import { makePaneKey } from '../../../../shared/workspace-layout/stable-pane-id'
 import type { WorkspaceSessionState } from '../../../../shared/workspace-session/workspace-session-state-types'
 import { HistoryReader } from '../../../daemon/history/restoration/history-reader'
-import { paneHistorySessionId } from '../../../persistence/migrating-orcad-catalog/terminal-history/orcad-terminal-history-installer'
+import { paneHistorySessionId } from '../../../persistence/migrating-whaled-catalog/terminal-history/whaled-terminal-history-installer'
 import { snapshotReadPaths } from '../../../pty/scrollback/terminal-scrollback-snapshots'
 import type { RuntimeStore } from '../../construction/runtime-store-contract'
 import { installParkedTabHistory } from './parked-pane-history-installer'
@@ -11,7 +11,7 @@ import { installParkedTabHistory } from './parked-pane-history-installer'
 type LaunchScope = { connectionId: string | null; path?: string }
 type ClaimStore = Pick<
   RuntimeStore,
-  'getTerminalScrollbackSnapshotReadPaths' | 'whenOrcadMigrationTerminalHistoryInstalled'
+  'getTerminalScrollbackSnapshotReadPaths' | 'whenWhaledMigrationTerminalHistoryInstalled'
 > | null
 type SessionEditCommit = (
   edit: (session: WorkspaceSessionState) => WorkspaceSessionState | null
@@ -45,7 +45,7 @@ export async function claimMovedPaneHistorySession(input: {
   // Why: a WSL move installs terminal history off the event loop into the same deterministic dir;
   // wait before inspecting or installing parked leaves so neither outruns nor races the other.
   try {
-    await input.store?.whenOrcadMigrationTerminalHistoryInstalled?.()
+    await input.store?.whenWhaledMigrationTerminalHistoryInstalled?.()
   } catch {
     // Best-effort wait; migration installs log their own failures and must not block parked restore.
   }

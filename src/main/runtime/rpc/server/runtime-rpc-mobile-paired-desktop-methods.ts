@@ -4,7 +4,7 @@ import {
   SHARED_BOTS_PHONE_LIST_METHOD,
   SHARED_BOTS_PHONE_PROVISION_METHOD
 } from '../../../../shared/bots/bot-share-phone'
-import { ORCA_SIDEBAR_INPUTS_IS_MAIN } from '../../../../shared/sidebar-list/feed/sidebar-inputs-switch'
+import { WHALE_SIDEBAR_INPUTS_IS_MAIN } from '../../../../shared/sidebar-list/feed/sidebar-inputs-switch'
 import { MOBILE_MANAGED_SERVER_RPC_METHODS } from './runtime-rpc-mobile-host-update-methods'
 
 /** Phone methods the relaying Mac always answers itself, even when the call names a server. */
@@ -106,6 +106,6 @@ export const PAIRED_DESKTOP_METHODS = [
   // The desktop's own repo icons, as small data URLs.
   'sidebarInputs.repoIcons',
   ...MOBILE_MANAGED_SERVER_RPC_METHODS,
-  // Per-section collapse and the sidebar feed exist only with ORCA_SIDEBAR_INPUTS=main.
-  ...(ORCA_SIDEBAR_INPUTS_IS_MAIN ? (['ui.setCollapsed', 'sidebarInputs.read'] as const) : [])
+  // Per-section collapse and the sidebar feed exist only with WHALE_SIDEBAR_INPUTS=main.
+  ...(WHALE_SIDEBAR_INPUTS_IS_MAIN ? (['ui.setCollapsed', 'sidebarInputs.read'] as const) : [])
 ] as const

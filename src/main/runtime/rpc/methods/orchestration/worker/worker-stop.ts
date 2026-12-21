@@ -3,7 +3,7 @@ import { isWorkerAwaitingAgent } from '../../../../orchestration/db/worker-dispa
 import { OrchestrationError } from '../../../../orchestration/orchestration-error'
 import { defineOrchestrationMethod } from '../access/orchestration-method-access'
 import { mapWithConcurrency } from '../../../../../../shared/concurrency/map-with-concurrency'
-import type { OrcaRuntimeService } from '../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../whale-runtime'
 import type { OrchestrationDb } from '../../../../orchestration/db/orchestration-db'
 import { WORKER_SETTLED_STATES } from '../../../../orchestration/terminal-authority/release/worker-terminal-ownership'
 import { WorkerDispatchParams } from '../../../../../../shared/rpc-contract/orchestration/orchestration-worker-stop-params'
@@ -29,7 +29,7 @@ export const ORCHESTRATION_WORKER_STOP_METHODS = [
 
 /** Stopping a worker stops every helper under it; a kept-open helper is reported, not refused. */
 export function stopWorkerAndHelpers(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   dispatchId: string,
   mutation: StopMutation
 ): Promise<WorkerStopReceipt> {
@@ -44,7 +44,7 @@ export function stopWorkerAndHelpers(
 
 /** Runs after the creator's fence commits, so a helper started later was refused, or is stopped when its start finishes. */
 export async function withStoppedHelpers(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   creatorDispatchId: string,
   mutation: StopMutation,
   receipt: WorkerStopReceipt
@@ -57,7 +57,7 @@ export async function withStoppedHelpers(
 }
 
 async function stopHelpers(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   creatorDispatchId: string,
   mutation: StopMutation
 ): Promise<HelperStopOutcome[]> {
@@ -138,7 +138,7 @@ function helperMutation(mutation: StopMutation, dispatchId: string): StopMutatio
 
 /** Stops a helper whose start ended after worker-stop fenced its creator, which listed it as starting. */
 export async function stopHelperAfterStart(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   startReceipt: unknown,
   mutation: StopMutation
 ): Promise<void> {
@@ -188,13 +188,13 @@ export async function stopHelperAfterStart(
 }
 
 const activeStopByRuntime = new WeakMap<
-  OrcaRuntimeService,
+  WhaleRuntimeService,
   Map<string, Promise<WorkerStopReceipt>>
 >()
 
 /** Coalesce same-runtime stops so only one closes; beginWorkerStop admits this epoch only to recover a row stranded by a dead runtime. */
 function dedupeWorkerStop(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   dispatchId: string,
   stop: () => Promise<WorkerStopReceipt>
 ): Promise<WorkerStopReceipt> {

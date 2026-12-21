@@ -93,7 +93,7 @@ describe('pairing durability and async sighting flush invariants', () => {
   let dir: string
 
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), 'orca-pairing-durability-'))
+    dir = mkdtempSync(join(tmpdir(), 'whale-pairing-durability-'))
     __resetSecureFileHardenedPathsForTests()
     fsMocks.fsyncSync = fsMocks.renameSync = fsMocks.openAsync = null
   })

@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, expect, it, vi } from 'vitest'
 import type { FolderWorkspace } from '../../../../shared/folder-workspaces/folder-workspace-types'
-import type { PersistedState } from '../../../../shared/orca-profiles/persisted-state-types'
+import type { PersistedState } from '../../../../shared/whale-profiles/persisted-state-types'
 import { WorktreeSet } from '../../../../shared/rpc-contract/workspaces/worktree-params'
 import {
   MOVED_REPO_PATH,
@@ -17,9 +17,9 @@ import {
   openTopologyStore
 } from '../../../persistence/terminal-topology/testing/terminal-topology-profile-fixture'
 import { WORKTREE_SET_METHOD } from '../../rpc/methods/workspaces/worktree-set-method'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 
-class LocationProbe extends OrcaRuntimeService {
+class LocationProbe extends WhaleRuntimeService {
   location(selector: string) {
     return this.resolveStructuredAgentSessionLocation(selector)
   }
@@ -35,7 +35,7 @@ afterEach(async () => {
 
 async function movedRuntime(project?: Parameters<typeof seedRecordedWslMove>[0]) {
   cleanups.push((await seedRecordedWslMove(project)).cleanup)
-  const dir = mkdtempSync(join(tmpdir(), 'orca-moved-location-'))
+  const dir = mkdtempSync(join(tmpdir(), 'whale-moved-location-'))
   cleanups.push(() => rmSync(dir, { recursive: true, force: true }))
   cleanups.push(closeTrackedTopologyStores)
   const store = await openTopologyStore(dir)

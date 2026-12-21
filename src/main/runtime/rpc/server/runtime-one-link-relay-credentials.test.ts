@@ -96,7 +96,7 @@ describe('a desktop paired over Relay only', () => {
   it(
     'when its host revokes it: Relay forgets its credential, and the desktop stops and says so',
     async () => {
-      const userDataPath = mkdtempSync(join(tmpdir(), 'orca-relay-refused-'))
+      const userDataPath = mkdtempSync(join(tmpdir(), 'whale-relay-refused-'))
       cleanups.push(() => rmSync(userDataPath, { recursive: true, force: true }))
       let environmentId = ''
       const outcomes: unknown[] = []
@@ -142,9 +142,9 @@ describe('a desktop paired over Relay only', () => {
   )
 
   it(
-    'when Orca Cloud turns one link off: the live link is cut, and its streams and calls hear why',
+    'when Whale Cloud turns one link off: the live link is cut, and its streams and calls hear why',
     async () => {
-      vi.stubEnv('ORCA_TEST_REMOTE_RUNTIME_ONE_LINK', '1')
+      vi.stubEnv('WHALE_TEST_REMOTE_RUNTIME_ONE_LINK', '1')
       const host = await startHostOverRelay(cleanups, { mainOpener: true })
       expect((await host.link.request('status.get', { probe: true }, 15_000)).ok).toBe(true)
       const errors: string[] = []
@@ -152,7 +152,7 @@ describe('a desktop paired over Relay only', () => {
         onResponse: () => {},
         onError: (error) => void errors.push(error.code)
       })
-      vi.stubEnv('ORCA_TEST_REMOTE_RUNTIME_ONE_LINK', '')
+      vi.stubEnv('WHALE_TEST_REMOTE_RUNTIME_ONE_LINK', '')
       cutRelayLinksTurnedOff()
       await expect(host.link.request('status.get', { probe: true }, 5_000)).rejects.toMatchObject({
         code: 'relay_one_link_off'

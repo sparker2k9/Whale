@@ -4,16 +4,16 @@ import {
   AGENT_PROMPT_SUBMIT,
   buildAgentPromptPasteBytes
 } from '../../../../shared/agent-launch/startup/agent-prompt-injection'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 import type { AgentPromptActivity } from './agent-prompt-submission-verification'
 import type { RuntimeAgentPromptWriteOptions } from './agent-prompt-write-options'
 
 const PTY_ID = 'pty_resubmit'
 const HANDLE = 'term_resubmit'
 const PROMPT =
-  'You are a worker started by Orca, the multi-agent IDE you are running in. Get your task from Orca by running `orca orchestration brief --dispatch ctx_7a1e3c9b4d2f`, then follow it.'
+  'You are a worker started by Whale, the multi-agent IDE you are running in. Get your task from Whale by running `whale orchestration brief --dispatch ctx_7a1e3c9b4d2f`, then follow it.'
 
-class ResubmitTestRuntime extends OrcaRuntimeService {
+class ResubmitTestRuntime extends WhaleRuntimeService {
   draftReads: (string | undefined)[] = []
   renderGateCalls: { pasteIngestMs: number; prompt: string | undefined }[] = []
   hostPlatform: NodeJS.Platform = 'win32'

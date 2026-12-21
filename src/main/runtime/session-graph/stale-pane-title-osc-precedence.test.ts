@@ -3,7 +3,7 @@ import { setRuntimeDesktopSurface } from '../construction/runtime-desktop-surfac
 import {
   setupLayoutOwnerRuntime,
   WORKTREE_ID
-} from '../terminal/layout/orca-runtime-layout-owner-start-fixture'
+} from '../terminal/layout/whale-runtime-layout-owner-start-fixture'
 import { registerBoundPty } from '../terminal/layout/bind-first-pane.test-fixture'
 import { getLeafWorktreeStatus } from '../workspaces/process-listing/runtime-worktree-status-projection'
 

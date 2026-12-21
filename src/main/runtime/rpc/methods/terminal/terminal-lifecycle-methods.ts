@@ -7,7 +7,7 @@ import { bindTerminalToCallingWorker } from '../../../orchestration/workers/life
 import { terminalCreateFeatureRequirement } from '../../startup/agent-launch-feature-requirement'
 import { terminalImageViewerSupported } from '../../../terminal/launch/terminal-image-viewer-env'
 import { TERMINAL_WORKSPACE_STOP_METHODS } from './terminal-workspace-stop-methods'
-import { ORCA_SIDEBAR_INPUTS_IS_MAIN } from '../../../../../shared/sidebar-list/feed/sidebar-inputs-switch'
+import { WHALE_SIDEBAR_INPUTS_IS_MAIN } from '../../../../../shared/sidebar-list/feed/sidebar-inputs-switch'
 import { notShared, defineMethod } from '../../core'
 import { defineLayoutWriteMethod } from '../../layout-write-method'
 import {
@@ -140,7 +140,7 @@ export const TERMINAL_LIFECYCLE_METHODS = [
       )
       // Switch point. A CLI start is work in the workspace; a window or phone tab is a person opening one.
       if (
-        ORCA_SIDEBAR_INPUTS_IS_MAIN &&
+        WHALE_SIDEBAR_INPUTS_IS_MAIN &&
         context.caller?.kind === 'local-cli' &&
         !terminal.isReattach
       ) {

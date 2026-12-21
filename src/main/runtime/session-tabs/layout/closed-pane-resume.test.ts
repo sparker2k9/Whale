@@ -4,7 +4,7 @@ import { AgentHookServer } from '../../../agent-hooks/server/agent-hook-server'
 import {
   setupTerminals,
   WORKTREE_ID
-} from '../../terminal/layout/orca-runtime-layout-owner-start-fixture'
+} from '../../terminal/layout/whale-runtime-layout-owner-start-fixture'
 
 /** A tab split in two, each pane running its own codex conversation. */
 async function splitAgentPanes() {

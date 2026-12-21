@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { testOrcaSessionId } from '../../../../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { testWhaleSessionId } from '../../../../../shared/agent-session/identity/whale-session-address-test-fixture'
 import { makeTestBot } from '../../../../bots/bot.test-fixture'
 import { sessionsOf } from '../../methods/orchestration/messaging/bot-recipient.test-fixture'
 import {
@@ -46,7 +46,7 @@ vi.mock(
       .botChatStatusLineMock
 )
 
-const SENDER = testOrcaSessionId('2d9e4b71-5a3c-4f08-b6e2-8c1d7a9f0e53')
+const SENDER = testWhaleSessionId('2d9e4b71-5a3c-4f08-b6e2-8c1d7a9f0e53')
 
 describe('mail to a chat whose Run another chat took over', () => {
   const openTabs = new Set([SESSION_X, SESSION_Y, SENDER])
@@ -84,7 +84,7 @@ describe('mail to a chat whose Run another chat took over', () => {
     h.dispatch(
       orchestrationRequest(
         'orchestration.send',
-        { from: `orca_session_id:${from}`, to: ADDRESS_X, subject: 'Status', body: 'Done' },
+        { from: `whale_session_id:${from}`, to: ADDRESS_X, subject: 'Status', body: 'Done' },
         { sessionId: from }
       )
     )
@@ -114,7 +114,7 @@ describe('mail to a chat whose Run another chat took over', () => {
         orchestrationRequest(
           'orchestration.send',
           {
-            from: `orca_session_id:${SESSION_Y}`,
+            from: `whale_session_id:${SESSION_Y}`,
             to: 'bot:Docs',
             chat: SESSION_X,
             subject: 'Status',

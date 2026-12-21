@@ -16,7 +16,7 @@ import {
   seedTestAgentSessionStoreFromNewerBuild
 } from '../../agent-session/records/agent-session-record-store-test-harness'
 import { partialRuntimeStore } from '../../construction/test-context/runtime-store-partial-fixture'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 import {
   assertPersistedAgentSessionStoreWritable,
   collectMigratedFolderWorktreePairs
@@ -112,7 +112,7 @@ function makeUpgradedStore(onFlush?: () => void) {
 
 describe('migrated folder workspace startup reconciliation', () => {
   it('heals orphaned local folder sessions from real SQLite and stays idle on clean startups', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-rekey-reconcile-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-rekey-reconcile-'))
     tempDirs.push(dir)
     const seeded = await openTestAgentSessionRecordStore(dir)
     await seeded.reserveOwner({
@@ -137,7 +137,7 @@ describe('migrated folder workspace startup reconciliation', () => {
     // A remote folder twin with the same id must not hide the retired local folder pair.
     expect(collectMigratedFolderWorktreePairs(store)).toEqual([[OLD_ID, NEW_ID]])
 
-    const runtime = new OrcaRuntimeService(store)
+    const runtime = new WhaleRuntimeService(store)
     // With no opened store in the process slot, reconciliation stays idle.
     await runtime.reconcileMigratedFolderWorkspaceSessions()
     expect(flushed).toBe(false)
@@ -167,7 +167,7 @@ describe('migrated folder workspace startup reconciliation', () => {
   })
 
   it('blocks upgrade pre-check when the persisted SQLite store is from a newer build', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-rekey-ro-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-rekey-ro-'))
     tempDirs.push(dir)
     const seeded = await openTestAgentSessionRecordStore(dir)
     await seeded.reserveOwner({

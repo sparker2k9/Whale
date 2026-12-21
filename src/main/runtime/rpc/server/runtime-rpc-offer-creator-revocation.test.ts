@@ -5,19 +5,19 @@ import { describe, expect, it, vi } from 'vitest'
 import { RemoteRuntimeSharedControlConnection } from '../../../../shared/remote-runtime/control/remote-runtime-shared-control-connection'
 import { parsePairingCode } from '../../../../shared/remote-runtime/pairing/pairing'
 import { pairedRuntimeConnectionFromOffer } from '../../../../shared/remote-runtime/pairing/paired-runtime-connection'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 import { runWithActiveRpcCaller } from '../callers/active-call'
 import { noteCallerOpenedTerminal } from './pairing/paired-terminal-creators'
 import { DeviceRegistry } from './pairing/device-registry'
-import { OrcaRuntimeRpcServer } from './runtime-rpc'
+import { WhaleRuntimeRpcServer } from './runtime-rpc'
 import { readRuntimeMetadata } from './runtime-metadata'
 import { sendRequest } from './runtime-rpc-test-harness'
 
 describe('revoking a paired client', () => {
   it('reports an unavailable pairing registry without implying access was removed', async () => {
-    const userDataPath = mkdtempSync(join(tmpdir(), 'orca-unavailable-pairings-'))
-    const server = new OrcaRuntimeRpcServer({
-      runtime: new OrcaRuntimeService(),
+    const userDataPath = mkdtempSync(join(tmpdir(), 'whale-unavailable-pairings-'))
+    const server = new WhaleRuntimeRpcServer({
+      runtime: new WhaleRuntimeService(),
       userDataPath,
       enableWebSocket: false
     })
@@ -47,9 +47,9 @@ describe('revoking a paired client', () => {
   })
 
   it('allows only the owner to list safe metadata and revoke a client and the links it minted', async () => {
-    const userDataPath = mkdtempSync(join(tmpdir(), 'orca-offer-creator-revoke-'))
-    const server = new OrcaRuntimeRpcServer({
-      runtime: new OrcaRuntimeService(),
+    const userDataPath = mkdtempSync(join(tmpdir(), 'whale-offer-creator-revoke-'))
+    const server = new WhaleRuntimeRpcServer({
+      runtime: new WhaleRuntimeService(),
       userDataPath,
       enableWebSocket: true,
       wsPort: 0

@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { lazyZodSchema } from '../../../../shared/schema/lazy-zod-schema'
 import { parseExecutionHostId } from '../../../../shared/execution-host/execution-host'
 import type { RpcMethodShare } from '../../../../shared/bots/bot-share-rpc-methods'
-import { denyRpcMethodForCaller, type RpcCallerScope } from '../callers/rpc-caller-scope'
+import { denyRpcMethodFWhaleller, type RpcCallerScope } from '../callers/rpc-caller-scope'
 import type { RpcMethodPermission } from '../callers/rpc-method-permission'
 import type { RpcRequest } from '../core'
 import type { DeviceEntry } from './pairing/device-entry'
@@ -84,13 +84,13 @@ export async function admitRuntimeClientRelay(
   if (PERMISSIONS_NEVER_RELAYED.has(policy.permission)) {
     return forbidden(`Method '${method}' needs '${policy.permission}', which is never relayed`)
   }
-  const denial = denyRpcMethodForCaller(input.callerScope, method, policy.permission, policy.share)
+  const denial = denyRpcMethodFWhaleller(input.callerScope, method, policy.permission, policy.share)
   if (denial) {
     return forbidden(denial)
   }
   // Defence in depth: the host refuses these from a relayed browser too (its child is browser-marked).
   if (isBrowserOnlyRefusal(input.callerScope, method, request.params)) {
-    return forbidden('Change this setting from the Orca desktop app.')
+    return forbidden('Change this setting from the Whale desktop app.')
   }
   // Last, after every cheap check: only this computer's own WSL hosts, never another server.
   if (!(await input.isOwnWslHost(target.environmentId).catch(() => false))) {

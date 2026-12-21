@@ -3,8 +3,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { decodePairingOffer } from '../../../../../shared/remote-runtime/pairing/pairing'
-import { OrcaRuntimeService } from '../../../orca-runtime'
-import { OrcaRuntimeRpcServer } from '../runtime-rpc'
+import { WhaleRuntimeService } from '../../../whale-runtime'
+import { WhaleRuntimeRpcServer } from '../runtime-rpc'
 import { DEVICE_REGISTRY_FILENAME } from './mobile-pairing-files'
 import { createOwnerPairingOffer } from './pairing-offer-requests'
 
@@ -43,12 +43,12 @@ describe('automatic mobile Relay pairing persistence', () => {
     vi.useRealTimers()
   })
 
-  it('writes no pending device to orca-devices.json while Relay minting is in flight or fails, and persists the minted deviceId once Relay succeeds', async () => {
+  it('writes no pending device to whale-devices.json while Relay minting is in flight or fails, and persists the minted deviceId once Relay succeeds', async () => {
     vi.useFakeTimers({ toFake: ['Date'] })
     vi.setSystemTime(NOW)
-    const userDataPath = mkdtempSync(join(tmpdir(), 'orca-relay-pairing-persistence-'))
-    const server = new OrcaRuntimeRpcServer({
-      runtime: new OrcaRuntimeService(),
+    const userDataPath = mkdtempSync(join(tmpdir(), 'whale-relay-pairing-persistence-'))
+    const server = new WhaleRuntimeRpcServer({
+      runtime: new WhaleRuntimeService(),
       userDataPath,
       enableWebSocket: true,
       wsPort: 0,
@@ -60,7 +60,7 @@ describe('automatic mobile Relay pairing persistence', () => {
       let mintError = new Error('relay_signed_out')
       server.setMobileRelayPairingProvider({
         createPairingRelay: async () => {
-          // Simulates inspecting orca-devices.json or quitting mid-wait before Relay rejects.
+          // Simulates inspecting whale-devices.json or quitting mid-wait before Relay rejects.
           observedDevicesDuringFailure = readRegistryFile(userDataPath)
           throw mintError
         },
@@ -106,7 +106,7 @@ describe('automatic mobile Relay pairing persistence', () => {
           .map((d) => d.deviceId)
       ).toEqual([localDeviceId])
 
-      // `orca pair --mobile --relay --rotate` keeps the LAN offer too and names the real cause.
+      // `whale pair --mobile --relay --rotate` keeps the LAN offer too and names the real cause.
       mintError = new Error('relay_control_closed_4409')
       const ownerOffer = await createOwnerPairingOffer(
         server,
@@ -163,9 +163,9 @@ describe('automatic mobile Relay pairing persistence', () => {
   it('keeps a reused Relay offer across the reuse margin and never revokes a phone that pairs mid-mint', async () => {
     vi.useFakeTimers({ toFake: ['Date'] })
     vi.setSystemTime(NOW)
-    const userDataPath = mkdtempSync(join(tmpdir(), 'orca-relay-pairing-reuse-'))
-    const server = new OrcaRuntimeRpcServer({
-      runtime: new OrcaRuntimeService(),
+    const userDataPath = mkdtempSync(join(tmpdir(), 'whale-relay-pairing-reuse-'))
+    const server = new WhaleRuntimeRpcServer({
+      runtime: new WhaleRuntimeService(),
       userDataPath,
       enableWebSocket: true,
       wsPort: 0,

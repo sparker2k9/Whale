@@ -11,7 +11,7 @@ import { DEVICE_REGISTRY_FILENAME } from './mobile-pairing-files'
 let dir: string
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'orca-device-registry-parent-'))
+  dir = mkdtempSync(join(tmpdir(), 'whale-device-registry-parent-'))
   vi.useFakeTimers({ toFake: ['performance'] })
 })
 

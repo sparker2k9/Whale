@@ -15,7 +15,7 @@ const REPLACEMENT_TOKEN = '1'.repeat(48)
 let dir: string
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'orca-device-token-hash-'))
+  dir = mkdtempSync(join(tmpdir(), 'whale-device-token-hash-'))
 })
 
 afterEach(() => {
@@ -27,7 +27,7 @@ function readRawRegistry(): string {
   return readFileSync(join(dir, DEVICE_REGISTRY_FILENAME), 'utf8')
 }
 
-describe('hashed bearer tokens in orca-devices.json', () => {
+describe('hashed bearer tokens in whale-devices.json', () => {
   it('stores only SHA-256 hashes on disk while authenticating across restarts', () => {
     const registry = new DeviceRegistry(dir)
     const paired = registry.addDevice('Phone', 'mobile')
@@ -172,7 +172,7 @@ describe('hashed bearer tokens in orca-devices.json', () => {
     expect(thirdBoot.validateToken(offer3.token)?.deviceId).toBe(offer3.deviceId)
   })
 
-  it('keeps orca-devices.json intact when startup hash migration fails on a partially corrupt registry', () => {
+  it('keeps whale-devices.json intact when startup hash migration fails on a partially corrupt registry', () => {
     const legacyToken = 'legacy-paired-phone-token-0123456789abcdef'
     writeFileSync(
       join(dir, DEVICE_REGISTRY_FILENAME),

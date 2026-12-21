@@ -6,18 +6,18 @@ import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 import { callerScopeOf } from './pairing/device-principal'
 import { droppedDelegatedPhones } from './pairing/delegated-mobile-devices'
 import { EPHEMERAL_DEVICE_IDLE_MS } from './pairing/ephemeral-device-rows'
-import { OrcaRuntimeRpcServer } from './runtime-rpc'
+import { WhaleRuntimeRpcServer } from './runtime-rpc'
 
-const wslOrcad = vi.hoisted(() => ({ is: true }))
-vi.mock('./pairing/wsl-orcad-runtime-children', () => ({
-  hostsRuntimeChildren: () => wslOrcad.is
+const wslWhaled = vi.hoisted(() => ({ is: true }))
+vi.mock('./pairing/wsl-whaled-runtime-children', () => ({
+  hostsRuntimeChildren: () => wslWhaled.is
 }))
 beforeEach(() => {
-  wslOrcad.is = true
+  wslWhaled.is = true
 })
 
 const client = {
@@ -28,8 +28,8 @@ const client = {
 const phone = { phoneKey: 'phone-on-windows', name: 'Pixel via Windows' }
 
 function wslHost() {
-  const server = new OrcaRuntimeRpcServer({
-    runtime: new OrcaRuntimeService(),
+  const server = new WhaleRuntimeRpcServer({
+    runtime: new WhaleRuntimeService(),
     methods: [],
     userDataPath: mkdtempSync(join(tmpdir(), 'delegated-runtime-devices-'))
   })
@@ -110,10 +110,10 @@ describe('a relayed desktop/web client on the WSL host', () => {
     ).toEqual([asPhone!.deviceId])
   })
 
-  it('is minted only by an orcad deployed in WSL; any other host drops it', () => {
+  it('is minted only by an whaled deployed in WSL; any other host drops it', () => {
     const { registry, windows, sync } = wslHost()
     const [child] = sync(windows.deviceId, [client]).devices
-    wslOrcad.is = false
+    wslWhaled.is = false
     const { devices } = sync(windows.deviceId, [phone, client])
     expect(devices.map((device) => device.phoneKey)).toEqual([phone.phoneKey])
     expect(registry.getDevice(child!.deviceId)).toBeNull()

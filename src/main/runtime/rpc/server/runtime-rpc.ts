@@ -1,15 +1,15 @@
 // Why: the single security boundary for the bundled CLI — auth-token enforcement, metadata publication, transport orchestration.
 import { RuntimeRpcMobilePairing } from './runtime-rpc-mobile-pairing'
 import { publishHostDescriptor } from '../../hosts/platform-probe/host-descriptor'
-import type { OrcaRuntimeRpcServerOptions } from './runtime-rpc-pairing-types'
+import type { WhaleRuntimeRpcServerOptions } from './runtime-rpc-pairing-types'
 import { peerViewEnded } from '../../../bots/team-share/teammate-peer-view-request'
 import { onTeamSharingSwitched } from '../../../bots/team-share/team-sharing-switch'
 import {
-  ORCAD_IDLE_STOP_CLOSE_CODE,
-  ORCAD_STOPPING_CLOSE_CODE,
-  ORCAD_STOPPING_CLOSE_REASON,
-  ORCAD_IDLE_STOP_CLOSE_REASON
-} from '../../../../shared/remote-runtime/orcad-lifecycle/orcad-idle-stop-signal'
+  WHALED_IDLE_STOP_CLOSE_CODE,
+  WHALED_STOPPING_CLOSE_CODE,
+  WHALED_STOPPING_CLOSE_REASON,
+  WHALED_IDLE_STOP_CLOSE_REASON
+} from '../../../../shared/remote-runtime/whaled-lifecycle/whaled-idle-stop-signal'
 
 export type RuntimeRpcClientActivity = {
   openConnections: number
@@ -17,10 +17,10 @@ export type RuntimeRpcClientActivity = {
   lastRequestAt: number
 }
 
-export class OrcaRuntimeRpcServer extends RuntimeRpcMobilePairing {
+export class WhaleRuntimeRpcServer extends RuntimeRpcMobilePairing {
   private readonly stopFollowingSharing: () => void
 
-  constructor(options: OrcaRuntimeRpcServerOptions) {
+  constructor(options: WhaleRuntimeRpcServerOptions) {
     super(options)
     // Its share device store owns teammates' devices; the share list and connector reach them here.
     this.runtime.botShareDevices = this
@@ -82,8 +82,8 @@ export class OrcaRuntimeRpcServer extends RuntimeRpcMobilePairing {
     this.idleStopFenced = true
     const clean = this.clientRequestsInFlight === 0
     this.mobileSocketWiring?.closeAllConnections(
-      clean ? ORCAD_IDLE_STOP_CLOSE_CODE : ORCAD_STOPPING_CLOSE_CODE,
-      clean ? ORCAD_IDLE_STOP_CLOSE_REASON : ORCAD_STOPPING_CLOSE_REASON
+      clean ? WHALED_IDLE_STOP_CLOSE_CODE : WHALED_STOPPING_CLOSE_CODE,
+      clean ? WHALED_IDLE_STOP_CLOSE_REASON : WHALED_STOPPING_CLOSE_REASON
     )
   }
 

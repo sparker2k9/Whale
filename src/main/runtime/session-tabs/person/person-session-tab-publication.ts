@@ -5,7 +5,7 @@ import type {
   RuntimeMobileSessionTabsResult,
   RuntimeMobileSessionTabsSnapshot
 } from '../../../../shared/remote-runtime/session-graph/runtime-session-contracts'
-import type { PersistedMobileClientTabSelections } from '../../../../shared/orca-profiles/persisted-state-types'
+import type { PersistedMobileClientTabSelections } from '../../../../shared/whale-profiles/persisted-state-types'
 import { folderWorkspaceKey } from '../../../../shared/workspace/identity/workspace-scope'
 import type { BotShareDevices } from '../../../bots/team-share/bot-share-access'
 import {
@@ -29,7 +29,7 @@ import {
   sessionTabListName,
   type SessionTabListName
 } from '../../client/navigation/client-session-tab-selection'
-import { OrcaRuntimeWithRuntimeId } from '../../construction/runtime-identity-state'
+import { WhaleRuntimeWithRuntimeId } from '../../construction/runtime-identity-state'
 import { getRuntimeBrowserPageRegistry } from '../../browser/client-pages/runtime-browser-page-registry'
 import {
   readerOfTabList,
@@ -50,13 +50,13 @@ import type { RuntimeMobileSessionProjectionHost } from '../../session-lifecycle
 import { projectTabsWithBotHomePins } from '../../session-lifecycle/projection/bot-home-pinned-projection'
 import { withTeammateTabListChangedAt } from '../../../persistence/loading-store/workspace-sessions/teammate-tab-list-stamp'
 import { TEAMMATE_HOMES_SESSION_PARTITION } from '../../../../shared/workspace-session/teammate-homes-session-partition'
-import type { OrcaRuntimeWithPruneMobileSessionTabGroupLayout as Projection } from '../../session-lifecycle/projection/prune-mobile-session-tab-group-layout'
-import type { OrcaRuntimeWithScheduleMobileSessionTabsChanged as Publication } from '../publication/session-tabs-change-publication'
+import type { WhaleRuntimeWithPruneMobileSessionTabGroupLayout as Projection } from '../../session-lifecycle/projection/prune-mobile-session-tab-group-layout'
+import type { WhaleRuntimeWithScheduleMobileSessionTabsChanged as Publication } from '../publication/session-tabs-change-publication'
 
 type OwnList = { person: TeammateTabListKey; worktreeId: string }
 
-export abstract class OrcaRuntimeWithPersonSessionTabs extends OrcaRuntimeWithRuntimeId {
-  /** Set by the RPC server once it starts (`OrcaRuntimeWithBots`). */
+export abstract class WhaleRuntimeWithPersonSessionTabs extends WhaleRuntimeWithRuntimeId {
+  /** Set by the RPC server once it starts (`WhaleRuntimeWithBots`). */
   declare botShareDevices: BotShareDevices | null
 
   protected abstract createMobileSessionTabsDelivery(

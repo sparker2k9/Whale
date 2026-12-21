@@ -1,7 +1,7 @@
 // COMPAT(session-tabs-clients): translates session.tabs renames and tab props into layout commands; remove once no supported client (phone or older desktop) speaks session.tabs.
 // Main-owned terminal names/props use layout commands for every view; null/false retains legacy routing for other workspaces.
 import type { RuntimeHeadlessTerminalTabTitles as PersistHeadlessTerminalTitleMethods } from '../publication/headless-terminal-tab-titles'
-import { OrcaRuntimeWithMainLayoutAgentLaunchTabs } from './main-layout-agent-launch-tabs'
+import { WhaleRuntimeWithMainLayoutAgentLaunchTabs } from './main-layout-agent-launch-tabs'
 import type {
   RuntimeTerminalRename,
   RuntimeTerminalSetPaneTitle
@@ -30,7 +30,7 @@ export type PaneLayoutEdit = {
   renamedLeafIds?: string[]
 }
 
-export abstract class OrcaRuntimeWithMainLayoutRenames extends OrcaRuntimeWithMainLayoutAgentLaunchTabs {
+export abstract class WhaleRuntimeWithMainLayoutRenames extends WhaleRuntimeWithMainLayoutAgentLaunchTabs {
   protected abstract persistHeadlessTerminalTitle(
     ...args: Parameters<PersistHeadlessTerminalTitleMethods['persistHeadlessTerminalTitle']>
   ): ReturnType<PersistHeadlessTerminalTitleMethods['persistHeadlessTerminalTitle']>

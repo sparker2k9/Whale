@@ -7,20 +7,20 @@ import type { RuntimeDeviceGrant } from '../../callers/rpc-method-permission'
 import type { NetworkSourceClass } from '../../transports/websocket/source-admission/network-source-class'
 import { createPairingTokenMatcher, hasDeviceTokenCredential } from './device-token-hash'
 
-export type DeviceOrcaAccount = { id: string; name: string; computer?: string }
+export type DeviceWhaleAccount = { id: string; name: string; computer?: string }
 
 /** Who typed a device's messages: the account claim, its computer, and the relayed phone if any. */
-export type PairedDeviceTypist = DeviceOrcaAccount & { phone?: string }
+export type PairedDeviceTypist = DeviceWhaleAccount & { phone?: string }
 
 export type PairedDeviceAccountLookup = (
   pairedDeviceId: string,
-  connectionClaim?: DeviceOrcaAccount | null
+  connectionClaim?: DeviceWhaleAccount | null
 ) => PairedDeviceTypist | null
 
 export type DeviceEntry = {
   deviceId: string
   name: string
-  // Legacy plaintext bearer read from older orca-devices.json files; never written back to disk.
+  // Legacy plaintext bearer read from older whale-devices.json files; never written back to disk.
   token?: string
   // SHA-256 hex digest of the bearer token; keyed rows have neither token nor tokenHash.
   tokenHash?: string
@@ -39,9 +39,9 @@ export type DeviceEntry = {
   hasRegisteredOwnPush?: true
   // Relayed phones lose access with their parent desktop grant.
   parentDeviceId?: string
-  // The Orca account a paired desktop says it is signed in to (a plain claim, set on each connect);
+  // The Whale account a paired desktop says it is signed in to (a plain claim, set on each connect);
   // names who typed its messages in a bot's Slack thread. A relayed phone reads its parent's.
-  orcaAccount?: DeviceOrcaAccount
+  whaleAccount?: DeviceWhaleAccount
   phoneKey?: string
   // Grant only at pairing; absent on older rows means no administrative powers.
   grants?: RuntimeDeviceGrant[]
@@ -73,7 +73,7 @@ export type DeviceEntry = {
   ticketFirstSeenAt?: number
   // A plain-http browser re-registers a session-only key from this link on each page load.
   servesSessionBrowsers?: true
-  // Minted by `orca pair` in a terminal this paired client opened; revoking that client revokes this.
+  // Minted by `whale pair` in a terminal this paired client opened; revoking that client revokes this.
   createdByDeviceId?: string
   // A phone's desktop installation (the one relaying it, or whose terminal minted its offer), whose
   // current account claim names its messages; a shared parent row's last claim may be another's.
@@ -84,7 +84,7 @@ export type PendingOfferOptions = {
   // Desktop UI only; absent keeps headless offers valid until scanned.
   offerTtlMs?: number
   createdByDeviceId?: string
-  // Caller-chosen id so Relay invites can mint before any pending row touches orca-devices.json.
+  // Caller-chosen id so Relay invites can mint before any pending row touches whale-devices.json.
   deviceId?: string
 }
 

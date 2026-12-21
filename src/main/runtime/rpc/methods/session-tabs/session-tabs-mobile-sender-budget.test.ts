@@ -21,9 +21,9 @@ import {
   RUNTIME_RPC_STAGED_REPLY_CLIENT_CAPABILITY
 } from '../../../../../shared/remote-runtime/rpc/runtime-rpc-staged-reply'
 import type { RuntimeMobileSessionTabsResult } from '../../../../../shared/remote-runtime/session-graph/runtime-session-contracts'
-import { OrcaRuntimeService } from '../../../orca-runtime'
+import { WhaleRuntimeService } from '../../../whale-runtime'
 import { defineMethod, type RpcContext } from '../../core'
-import { OrcaRuntimeRpcServer } from '../../server/runtime-rpc'
+import { WhaleRuntimeRpcServer } from '../../server/runtime-rpc'
 import { SESSION_TAB_METHODS } from './session-tabs'
 import { subscribeSessionTabsInventory } from './session-tabs-inventory'
 import {
@@ -31,7 +31,7 @@ import {
   stripAgentSenderAssociations
 } from './session-tabs-mobile-sender-budget'
 
-const WORKTREE = 'repo::/Users/alice/dev/orca/worktree-fleet'
+const WORKTREE = 'repo::/Users/alice/dev/whale/worktree-fleet'
 const BRIDGE_ID = 'a'.repeat(22)
 
 type StreamEventRecord = {
@@ -64,7 +64,7 @@ function buildSenderPublication(
   for (let i = 0; i < rowCount; i += 1) {
     const id = String(i).padStart(6, '0')
     associations.push({
-      identity: `orca_session_id:session-${id}-4111-8111-111111111111`,
+      identity: `whale_session_id:session-${id}-4111-8111-111111111111`,
       paneKey: `structured-agent-session-session-${id}-4111-8111-111111111111:leaf-${id}`,
       worktreeId,
       sessionId: `session-${id}-4111-8111-111111111111`
@@ -154,7 +154,7 @@ function getActivateMethod() {
   return method
 }
 
-class BudgetTestRuntime extends OrcaRuntimeService {
+class BudgetTestRuntime extends WhaleRuntimeService {
   private currentSnapshots: RuntimeMobileSessionTabsResult[]
   private listener: ((snapshot: RuntimeMobileSessionTabsResult, seq: number) => void) | undefined
   private sequence = 1
@@ -551,7 +551,7 @@ describe('mobile session.tabs agentSenderAssociations frame budget', () => {
       remoteRpcContentBudget('req-relayed')
     )
     const runtime = new BudgetTestRuntime([buildTabsSnapshot(1, stagedSenders)])
-    const userDataPath = mkdtempSync(join(tmpdir(), 'orca-relayed-staged-'))
+    const userDataPath = mkdtempSync(join(tmpdir(), 'whale-relayed-staged-'))
     const oversizedMethod = defineMethod({
       name: 'worktree.list',
       permission: 'workspace',
@@ -559,7 +559,7 @@ describe('mobile session.tabs agentSenderAssociations frame budget', () => {
       params: null,
       handler: async () => ({ blob: 'x'.repeat(4.5 * 1024 * 1024) })
     })
-    class RelayedTestServer extends OrcaRuntimeRpcServer {
+    class RelayedTestServer extends WhaleRuntimeRpcServer {
       syncDelegated(parentDeviceId: string, phones: readonly { phoneKey: string; name: string }[]) {
         return this.syncDelegatedMobileDevices(parentDeviceId, phones)
       }

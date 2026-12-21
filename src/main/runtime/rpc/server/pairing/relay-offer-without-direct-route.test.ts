@@ -3,8 +3,8 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { OrcaRuntimeService } from '../../../orca-runtime'
-import { OrcaRuntimeRpcServer } from '../runtime-rpc'
+import { WhaleRuntimeService } from '../../../whale-runtime'
+import { WhaleRuntimeRpcServer } from '../runtime-rpc'
 import { createOwnerPairingOffer } from './pairing-offer-requests'
 import type * as PairingNetworkInterfaces from './network/pairing-network-interfaces'
 
@@ -27,9 +27,9 @@ describe('a Relay offer with no direct route', () => {
     // Only Date: the offer schema checks invite expiry against now; server timers stay real.
     vi.useFakeTimers({ toFake: ['Date'] })
     vi.setSystemTime(NOW)
-    const userDataPath = mkdtempSync(join(tmpdir(), 'orca-relay-offer-no-route-'))
-    const server = new OrcaRuntimeRpcServer({
-      runtime: new OrcaRuntimeService(),
+    const userDataPath = mkdtempSync(join(tmpdir(), 'whale-relay-offer-no-route-'))
+    const server = new WhaleRuntimeRpcServer({
+      runtime: new WhaleRuntimeService(),
       userDataPath,
       enableWebSocket: true,
       wsPort: 0
@@ -84,8 +84,8 @@ describe('a Relay offer with no direct route', () => {
       expect(phone?.pairingReach).toBe('relay')
       registry.updateLastSeen(phone!.deviceId)
       await server.stop()
-      const restarted = new OrcaRuntimeRpcServer({
-        runtime: new OrcaRuntimeService(),
+      const restarted = new WhaleRuntimeRpcServer({
+        runtime: new WhaleRuntimeService(),
         userDataPath,
         enableWebSocket: true,
         wsPort: 0
@@ -99,8 +99,8 @@ describe('a Relay offer with no direct route', () => {
       }
 
       // A network pairing of the same phone widens it, and a launch after that binds every interface.
-      const reopened = new OrcaRuntimeRpcServer({
-        runtime: new OrcaRuntimeService(),
+      const reopened = new WhaleRuntimeRpcServer({
+        runtime: new WhaleRuntimeService(),
         userDataPath,
         enableWebSocket: true,
         wsPort: 0
@@ -114,8 +114,8 @@ describe('a Relay offer with no direct route', () => {
       } finally {
         await reopened.stop()
       }
-      const widened = new OrcaRuntimeRpcServer({
-        runtime: new OrcaRuntimeService(),
+      const widened = new WhaleRuntimeRpcServer({
+        runtime: new WhaleRuntimeService(),
         userDataPath,
         enableWebSocket: true,
         wsPort: 0

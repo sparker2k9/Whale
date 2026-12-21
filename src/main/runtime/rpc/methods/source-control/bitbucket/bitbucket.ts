@@ -11,7 +11,7 @@ import { assertIntegrationCredentialCaller } from '../../../callers/integration-
 const CREDENTIAL_WRITE_REFUSAL =
   'Change Bitbucket credentials in Settings > Integrations or with the CLI on this host.'
 
-// Why on the host: its preflight and Bitbucket client read ~/.orca/bitbucket-credential.* there.
+// Why on the host: its preflight and Bitbucket client read ~/.whale/bitbucket-credential.* there.
 export const BITBUCKET_METHODS = [
   defineMethod({
     name: 'bitbucket.connect',

@@ -1,6 +1,6 @@
 import type { z } from 'zod'
 import { agentHookServer } from '../../../../agent-hooks/server/agent-hook-server'
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../whale-runtime'
 import type { TerminalSend } from '../../../../../shared/rpc-contract/terminal/terminal-unary-params'
 import {
   isAskUserQuestionTool,
@@ -78,7 +78,7 @@ function baselineOf(
 /** Claude sends no hook once a question is answered or a permission approved, so an accepted send of its submit key clears the wait. */
 export function observeQuestionAnswerSend(
   params: z.infer<typeof TerminalSend>,
-  runtime: Pick<OrcaRuntimeService, 'getLiveTerminalPaneKey'>
+  runtime: Pick<WhaleRuntimeService, 'getLiveTerminalPaneKey'>
 ): <T extends { accepted?: boolean }>(result: T) => T {
   // Desktop renderers infer answers from their own input; other writers rely on the host.
   const baseline =

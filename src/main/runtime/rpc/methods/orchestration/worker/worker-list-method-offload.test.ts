@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { OrchestrationDb } from '../../../../orchestration/db/orchestration-db'
 import { orchestrationReader } from '../../../../orchestration/db/reader-worker/orchestration-reader-client'
-import type { OrcaRuntimeService } from '../../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../../whale-runtime'
 import { ORCHESTRATION_WORKER_LIST_METHOD } from './worker-list-method'
 import { encodeWorkerListCursor } from './fleet/worker-list-cursor'
 import { createWorkerListSnapshot } from './fleet/worker-list-snapshot-store'
@@ -32,7 +32,7 @@ function addActiveWorker(handle: string): string {
   return dispatch.id
 }
 
-function makeRuntimeStub(): OrcaRuntimeService {
+function makeRuntimeStub(): WhaleRuntimeService {
   const stub = {
     getOrchestrationDb: () => db,
     getOrchestrationFleetAgentStatusSnapshot: () => [],
@@ -41,7 +41,7 @@ function makeRuntimeStub(): OrcaRuntimeService {
     listAgentTerminals: async () => []
   }
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: workerList local path only accesses orchestration DB and fleet status helpers on runtime.
-  return stub as unknown as OrcaRuntimeService
+  return stub as unknown as WhaleRuntimeService
 }
 
 describe('orchestration.workerList v3 snapshot pinning across the reader await', () => {

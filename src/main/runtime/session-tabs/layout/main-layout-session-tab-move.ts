@@ -1,6 +1,6 @@
 // COMPAT(session-tabs-clients): translates session.tabs moves into layout commands; remove once no supported client (phone or older desktop) speaks session.tabs.
 // Move main-owned tabs through layout commands so every view follows main without a window relay.
-import type { OrcaRuntimeWithPruneMobileSessionTabGroupLayout } from '../../session-lifecycle/projection/prune-mobile-session-tab-group-layout'
+import type { WhaleRuntimeWithPruneMobileSessionTabGroupLayout } from '../../session-lifecycle/projection/prune-mobile-session-tab-group-layout'
 import type {
   RuntimeMobileSessionTabMove,
   RuntimeMobileSessionTabMoveResult,
@@ -14,19 +14,19 @@ import {
   type ProjectedSessionTabs
 } from '../../../../shared/workspace-layout/old-client/old-client-session-tabs-projection'
 import { startedMainTerminalSurfaces } from '../../terminal/surface/main-terminal-surfaces'
-import { OrcaRuntimeWithMainLayoutRenames } from './main-layout-renames'
+import { WhaleRuntimeWithMainLayoutRenames } from './main-layout-renames'
 import { liveTerminalsOfTab } from '../../session-lifecycle/close/closed-tab-terminal'
 import type { WorkspaceLayout } from '../../../../shared/workspace-layout/workspace-layout-model'
 import type { CommandOf } from '../../../../shared/workspace-layout/workspace-layout-command-types'
 import { isPaneColumnSplitDropNoOp } from '../../../../shared/workspace-layout/tab-groups/pane-column-split-drop-no-op'
 import { selectMobileSessionTab } from './mobile-session-tab-selection'
 
-export abstract class OrcaRuntimeWithMainLayoutTabMoves extends OrcaRuntimeWithMainLayoutRenames {
+export abstract class WhaleRuntimeWithMainLayoutTabMoves extends WhaleRuntimeWithMainLayoutRenames {
   protected abstract toMobileSessionTabsResult(
     ...args: Parameters<
-      OrcaRuntimeWithPruneMobileSessionTabGroupLayout['toMobileSessionTabsResult']
+      WhaleRuntimeWithPruneMobileSessionTabGroupLayout['toMobileSessionTabsResult']
     >
-  ): ReturnType<OrcaRuntimeWithPruneMobileSessionTabGroupLayout['toMobileSessionTabsResult']>
+  ): ReturnType<WhaleRuntimeWithPruneMobileSessionTabGroupLayout['toMobileSessionTabsResult']>
 
   /** A closed tab's rows' live terminals, read before main's close drops their panes. */
   protected liveTerminalsOfClosedTab(

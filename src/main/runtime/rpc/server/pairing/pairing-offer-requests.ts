@@ -1,4 +1,4 @@
-/** Pairing offers requested by this host's owner: the desktop's Settings and `orca pair` mint the same offers. */
+/** Pairing offers requested by this host's owner: the desktop's Settings and `whale pair` mint the same offers. */
 import type { MobilePairingConnectionMode } from '../../../../../shared/remote-runtime/pairing/mobile-pairing-connection-mode'
 import type { MobileRelayMintFailure } from '../../../../../shared/remote-runtime/relay/mobile-relay-mint-failure'
 import type { PairingAdminRpcContext } from '../../core'
@@ -40,7 +40,7 @@ const NO_PAIRING_ADDRESS_GUIDANCE =
   'No reachable network address is available for pairing. Connect to Wi‑Fi or Tailscale, or pick an address manually.'
 
 const LOOPBACK_PINNED_GUIDANCE =
-  'This Orca listens only on loopback, so nothing can dial it directly. Give an address that forwards to it, such as a tunnel or SSH port-forward.'
+  'This Whale listens only on loopback, so nothing can dial it directly. Give an address that forwards to it, such as a tunnel or SSH port-forward.'
 
 function isLoopbackPinned(server: PairingOfferServer): boolean {
   return pinnedListenerAddress(server.getNetworkExposureBindHost()) === null
@@ -56,7 +56,7 @@ function noPairingAddress(
   return pairingUnavailable(
     'invalid_advertised_endpoint',
     scope === 'mobile'
-      ? `${LOOPBACK_PINNED_GUIDANCE} Or pair the phone through Orca Relay.`
+      ? `${LOOPBACK_PINNED_GUIDANCE} Or pair the phone through Whale Relay.`
       : LOOPBACK_PINNED_GUIDANCE
   )
 }
@@ -86,7 +86,7 @@ export async function requestMobilePairingOffer(
     connectionMode?: MobilePairingConnectionMode
     localPath?: boolean
     rotate?: boolean
-    // Unset leaves the offer without an expiry, as headless serve/orcad mint today.
+    // Unset leaves the offer without an expiry, as headless serve/whaled mint today.
     offerTtlMs?: number
     createdByDeviceId?: string
   },
@@ -172,15 +172,15 @@ function ownerRelayGuidance(
     return null
   }
   if (failure.code === 'relay_signed_out') {
-    return 'Orca Relay needs this host signed in to Orca. Run `orca auth login` here, then retry.'
+    return 'Whale Relay needs this host signed in to Whale. Run `whale auth login` here, then retry.'
   }
   if (failure.code === 'relay_not_entitled') {
-    return 'Orca Relay isn’t included with the Orca account this host is signed in to.'
+    return 'Whale Relay isn’t included with the Whale account this host is signed in to.'
   }
   if (failure.stage === 'provider_missing') {
-    return 'Orca Relay isn’t running on this host yet. Retry in a moment; `orca auth status` shows whether this host is signed in.'
+    return 'Whale Relay isn’t running on this host yet. Retry in a moment; `whale auth status` shows whether this host is signed in.'
   }
-  return loopbackPinned ? 'Orca Relay could not create a pairing invite. Retry.' : null
+  return loopbackPinned ? 'Whale Relay could not create a pairing invite. Retry.' : null
 }
 
 export async function createOwnerPairingOffer(

@@ -6,15 +6,15 @@ import { beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { pairedRuntimeConnectionFromOffer } from '../../../../shared/remote-runtime/pairing/paired-runtime-connection'
 import { parsePairingCode } from '../../../../shared/remote-runtime/pairing/pairing'
 import { sendRemoteRuntimeRequestOnSocket } from '../../../../shared/remote-runtime/requests/remote-runtime-request-socket'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 import { STATUS_METHODS } from '../methods/host-management/status'
 import { requestMobilePairingOffer } from './pairing/pairing-offer-requests'
-import { OrcaRuntimeRpcServer } from './runtime-rpc'
+import { WhaleRuntimeRpcServer } from './runtime-rpc'
 
-function createRelayServer(userDataPath: string): OrcaRuntimeRpcServer {
-  const server = new OrcaRuntimeRpcServer({
+function createRelayServer(userDataPath: string): WhaleRuntimeRpcServer {
+  const server = new WhaleRuntimeRpcServer({
     methods: STATUS_METHODS,
-    runtime: new OrcaRuntimeService(),
+    runtime: new WhaleRuntimeService(),
     userDataPath,
     enableWebSocket: true,
     wsPort: 0
@@ -54,7 +54,7 @@ describe('Relay pairing without a direct address', () => {
   })
 
   it('keeps the listener on loopback through pairing, authentication and relaunch', async () => {
-    const userDataPath = mkdtempSync(join(tmpdir(), 'orca-runtime-rpc-'))
+    const userDataPath = mkdtempSync(join(tmpdir(), 'whale-runtime-rpc-'))
     onTestFinished(() => rmSync(userDataPath, { recursive: true, force: true }))
     const server = createRelayServer(userDataPath)
     await server.start()
@@ -99,7 +99,7 @@ describe('Relay pairing without a direct address', () => {
   })
 
   it('revokes a network-reach code across expiry policies while preserving LAN-only pairing', async () => {
-    const userDataPath = mkdtempSync(join(tmpdir(), 'orca-runtime-rpc-'))
+    const userDataPath = mkdtempSync(join(tmpdir(), 'whale-runtime-rpc-'))
     onTestFinished(() => rmSync(userDataPath, { recursive: true, force: true }))
     const server = createRelayServer(userDataPath)
     await server.start()
@@ -150,7 +150,7 @@ describe('Relay pairing without a direct address', () => {
   })
 
   it('only revokes the delegated caller’s stale invite on a reach change', async () => {
-    const userDataPath = mkdtempSync(join(tmpdir(), 'orca-runtime-rpc-'))
+    const userDataPath = mkdtempSync(join(tmpdir(), 'whale-runtime-rpc-'))
     onTestFinished(() => rmSync(userDataPath, { recursive: true, force: true }))
     const server = createRelayServer(userDataPath)
     await server.start()

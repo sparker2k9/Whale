@@ -29,7 +29,7 @@ export type TabListTarget = { home: string; list: string }
 
 /** Whether this workspace's tabs are the owner's window's to show and write, if the host has a window;
  *  false for a teammate's own list, which is the host's alone. It never checks for a window: on a
- *  host without one (orcad, headless) every workspace still takes the headless path. */
+ *  host without one (whaled, headless) every workspace still takes the headless path. */
 export function windowOwns(worktreeId: string): boolean {
   return !isPersonWorkspaceKey(worktreeId)
 }

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { getDefaultVoiceSettings } from '../../../shared/orca-profiles/constants'
+import { getDefaultVoiceSettings } from '../../../shared/whale-profiles/constants'
 import type { VoiceSettings } from '../../../shared/speech/speech-types'
 import { partialRuntimeStore } from '../construction/test-context/runtime-store-partial-fixture'
 import { RuntimeMobileSpeechCatalog } from './runtime-mobile-speech-catalog'

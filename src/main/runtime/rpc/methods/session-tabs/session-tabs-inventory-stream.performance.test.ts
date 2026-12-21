@@ -7,7 +7,7 @@ import {
 import type { RuntimeMobileSessionTabsSnapshot } from '../../../../../shared/remote-runtime/session-graph/runtime-session-contracts'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../../shared/execution-host/execution-host'
 import type { PtyControllerInventory } from '../../../terminal/lifecycle/runtime-pty-controller-contract'
-import { OrcaRuntimeService } from '../../../orca-runtime'
+import { WhaleRuntimeService } from '../../../whale-runtime'
 import { listSessionTabsInventory, subscribeSessionTabsInventory } from './session-tabs-inventory'
 import { SESSION_TABS_INVENTORY_COALESCE_INTERVAL_MS } from './session-tabs-inventory-coalescer'
 import * as agentSessionProjection from '../../../../../shared/remote-runtime/session-graph/agent-session-tabs-projection'
@@ -47,7 +47,7 @@ function readSnapshots(value: unknown): StreamEventRecord[] {
   return value.map(asEventRecord)
 }
 
-class StreamingChatTabsRuntime extends OrcaRuntimeService {
+class StreamingChatTabsRuntime extends WhaleRuntimeService {
   chatStatusStamp = 1_000
   ptyTitleOverrideByTabId = new Map<string, string>()
 

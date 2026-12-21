@@ -124,7 +124,7 @@ describe('a desktop paired over Relay only, when its cell stops answering', () =
   it(
     'an explicit Connect lifts the hold: the host back online is dialed at once',
     async () => {
-      vi.stubEnv('ORCA_TEST_REMOTE_RUNTIME_ONE_LINK', '1')
+      vi.stubEnv('WHALE_TEST_REMOTE_RUNTIME_ONE_LINK', '1')
       const parked = parkedRelayDials()
       const host = await startHostOverRelay(cleanups, { mainOpener: true })
       expect((await host.link.request('status.get', { probe: true }, 15_000)).ok).toBe(true)

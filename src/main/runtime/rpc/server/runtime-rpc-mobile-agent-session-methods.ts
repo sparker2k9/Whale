@@ -8,7 +8,7 @@ export const MOBILE_AGENT_SESSION_RPC_METHODS = [
   'agentSession.reveal',
   'agentSession.send',
   'agentSession.cancel',
-  // Continue a turn Orca's own stop cut off; phones gate on agent-session.continue-interrupted.phone.v1.
+  // Continue a turn Whale's own stop cut off; phones gate on agent-session.continue-interrupted.phone.v1.
   'agentSession.continueInterrupted',
   'agentSession.queuedMessageSend',
   'agentSession.queuedMessageDelete',
@@ -47,7 +47,7 @@ export const MOBILE_AGENT_SESSION_RPC_METHODS = [
   'agentSession.subscribeStatus',
   // Cached chat-program availability on one stream; gated on agent-session.availability.phone.v1.
   'agentSession.subscribeAvailability',
-  // One visual from the chat's own scratch folder, for the transcript's `::orca-visual` lines.
+  // One visual from the chat's own scratch folder, for the transcript's `::whale-visual` lines.
   'agentSession.readVisual',
   // An image that visual names by path, inlined by the phone.
   'agentSession.readVisualImage',

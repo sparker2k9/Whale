@@ -3,7 +3,7 @@ import {
   sanitizeMobileSessionTabGroups
 } from '../../session-tabs/publication/returned-session-tab-groups'
 import { selectFreshAgentRowForMobileTab } from '../../workspaces/process-listing/runtime-hook-agent-row-selection'
-import { OrcaRuntimeWithSavedConversationTitlePublication } from '../../session-tabs/chat/saved-conversation-title-publication'
+import { WhaleRuntimeWithSavedConversationTitlePublication } from '../../session-tabs/chat/saved-conversation-title-publication'
 import type { TabGroupLayoutNode } from '../../../../shared/workspace-layout/tab-groups/tab-types'
 import type {
   RuntimeMobileSessionSnapshotTab,
@@ -45,7 +45,7 @@ import {
 } from './host-mobile-terminal-theme'
 import { createLazyRuntimeBrowserEngineSessionTabsReader } from '../../browser/installation/runtime-browser-commands-factory'
 
-export abstract class OrcaRuntimeWithPruneMobileSessionTabGroupLayout extends OrcaRuntimeWithSavedConversationTitlePublication {
+export abstract class WhaleRuntimeWithPruneMobileSessionTabGroupLayout extends WhaleRuntimeWithSavedConversationTitlePublication {
   private readonly hostMobileTerminalTheme = hostMobileTerminalTheme(this.store, () =>
     notifyHostMobileTerminalThemeSnapshots(
       this.mobileSessionTabListeners.size > 0,
@@ -116,7 +116,7 @@ export abstract class OrcaRuntimeWithPruneMobileSessionTabGroupLayout extends Or
       canVerifyOracle:
         (import.meta.env.MODE === 'e2e' || import.meta.env.MODE === 'test') &&
         this.toMobileSessionTabsResult ===
-          OrcaRuntimeWithPruneMobileSessionTabGroupLayout.prototype.toMobileSessionTabsResult
+          WhaleRuntimeWithPruneMobileSessionTabGroupLayout.prototype.toMobileSessionTabsResult
     }
   }
 

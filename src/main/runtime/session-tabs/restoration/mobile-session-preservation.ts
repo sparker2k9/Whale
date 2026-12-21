@@ -4,8 +4,8 @@ import {
   preserveLegacyPendingNavigation,
   resolveMobileSessionActiveTab
 } from '../layout/mobile-session-tab-selection'
-import type { OrcaRuntimeWithStoredMobileSnapshotHasStalePreservedTab as StoredMobileSnapshotHasStalePreservedTabMethods } from './mobile-session-publication-preservation'
-import { OrcaRuntimeWithSyncMobileSessionTabs } from './mobile-session-reconciliation'
+import type { WhaleRuntimeWithStoredMobileSnapshotHasStalePreservedTab as StoredMobileSnapshotHasStalePreservedTabMethods } from './mobile-session-publication-preservation'
+import { WhaleRuntimeWithSyncMobileSessionTabs } from './mobile-session-reconciliation'
 import { resolveRuntimeLocalStructuredSessionSnapshotDestination } from './mobile-session-structured-alias-merge'
 import type { RuntimeMobileSessionTabsSnapshot } from '../../../../shared/remote-runtime/session-graph/runtime-session-contracts'
 import type { RuntimeMobileSessionTerminalTab } from '../../../../shared/remote-runtime/session-graph/runtime-mobile-session-tab-contracts'
@@ -24,7 +24,7 @@ import {
   collectBrowserGroupAssignment
 } from '../../session-lifecycle/projection/mobile-session-browser-group-projection'
 
-export abstract class OrcaRuntimeWithMergePreservedHeadlessMobileSessionTabs extends OrcaRuntimeWithSyncMobileSessionTabs {
+export abstract class WhaleRuntimeWithMergePreservedHeadlessMobileSessionTabs extends WhaleRuntimeWithSyncMobileSessionTabs {
   resolveLocalStructuredSessionSnapshotWorktreeId(worktreeId: string): string {
     return this.mobileSessionTabsByWorktree.has(worktreeId)
       ? worktreeId

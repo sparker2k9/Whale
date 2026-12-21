@@ -23,7 +23,7 @@ import {
 let tempDir: string | null = null
 
 vi.mock('../../../codex/configuration/homes/codex-home-paths', () => ({
-  getOrcaUserDataPath: () => tempDir ?? tmpdir()
+  getWhaleUserDataPath: () => tempDir ?? tmpdir()
 }))
 
 vi.mock('./terminal-pane-account-storage', async (importOriginal) => {
@@ -44,7 +44,7 @@ afterEach(() => {
 
 describe('terminal pane account registry and replay dedupe (D5)', () => {
   it('persists account identity across restart, preserves null vs unknown, and rejects reused PTY or foreign invocation', async () => {
-    tempDir = mkdtempSync(join(tmpdir(), 'orca-d5-pane-'))
+    tempDir = mkdtempSync(join(tmpdir(), 'whale-d5-pane-'))
     recordTerminalPaneAccount('pty-1', {
       provider: 'claude',
       paneKey: 'pane-a',
@@ -105,7 +105,7 @@ describe('terminal pane account registry and replay dedupe (D5)', () => {
   })
 
   it('recovers legacy bindings and later changes across an interrupted append', async () => {
-    tempDir = mkdtempSync(join(tmpdir(), 'orca-pane-upgrade-'))
+    tempDir = mkdtempSync(join(tmpdir(), 'whale-pane-upgrade-'))
     const path = join(tempDir, 'terminal-pane-accounts.json')
     const old = { provider: 'codex', paneKey: 'a', incarnationId: 'one', accountId: null }
     writeFileSync(path, JSON.stringify({ version: 1, panes: { old, exited: old } }))
@@ -128,7 +128,7 @@ describe('terminal pane account registry and replay dedupe (D5)', () => {
   })
 
   it('leaves a readable v1 checkpoint and ignores stale journal rows after rollback', async () => {
-    tempDir = mkdtempSync(join(tmpdir(), 'orca-pane-rollback-'))
+    tempDir = mkdtempSync(join(tmpdir(), 'whale-pane-rollback-'))
     const path = join(tempDir, 'terminal-pane-accounts.json')
     const journal = join(tempDir, 'terminal-pane-accounts.jsonl')
     const row = { provider: 'codex' as const, paneKey: 'a', incarnationId: 'one', accountId: null }
@@ -154,7 +154,7 @@ describe('terminal pane account registry and replay dedupe (D5)', () => {
   })
 
   it('persists a forget after an append that committed its bytes but reported failure', async () => {
-    tempDir = mkdtempSync(join(tmpdir(), 'orca-pane-eio-'))
+    tempDir = mkdtempSync(join(tmpdir(), 'whale-pane-eio-'))
     // Fail the flush and its retry so the bind stays out of the cache.
     vi.mocked(appendBatch).mockImplementation(async (...args) => {
       await realAppendBatch(...args)

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 
 const WORKTREE_ID = 'repo::/tmp/wt-18191'
 const TAB_ID = 'tab-lost-18191'
@@ -41,8 +41,8 @@ type TestRuntimeInternals = {
   issuePtyHandle: (pty: unknown) => string
 }
 
-function asInternals(runtime: OrcaRuntimeService): TestRuntimeInternals {
-  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: tests exercise OrcaRuntimeService.closeTerminal against real runtime state.
+function asInternals(runtime: WhaleRuntimeService): TestRuntimeInternals {
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: tests exercise WhaleRuntimeService.closeTerminal against real runtime state.
   return runtime as unknown as TestRuntimeInternals
 }
 
@@ -52,7 +52,7 @@ async function createPtyRuntime(options: {
   siblingPtyIds?: string[]
   tabPinned?: boolean
 }) {
-  const runtime = new OrcaRuntimeService()
+  const runtime = new WhaleRuntimeService()
   const internals = asInternals(runtime)
   const stoppedPtyIds: string[] = []
   internals.ptyController = {
@@ -108,7 +108,7 @@ async function createPtyRuntime(options: {
   return { runtime, handle, stoppedPtyIds, closeTerminal }
 }
 
-describe('OrcaRuntimeService.closeTerminalTab missing-tab verdict (#18191)', () => {
+describe('WhaleRuntimeService.closeTerminalTab missing-tab verdict (#18191)', () => {
   it('returns the PTY stop verdict when the tab is already missing from the host session', async () => {
     for (const code of ['terminal_handle_stale', 'tab_not_found'] as const) {
       const { runtime, handle, stoppedPtyIds, closeTerminal } = await createPtyRuntime({
@@ -157,7 +157,7 @@ describe('OrcaRuntimeService.closeTerminalTab missing-tab verdict (#18191)', () 
   })
 })
 
-describe('OrcaRuntimeService.closeTerminalTab stale authority while the window shows the tab', () => {
+describe('WhaleRuntimeService.closeTerminalTab stale authority while the window shows the tab', () => {
   it('rethrows terminal_handle_stale and stops nothing', async () => {
     const { runtime, handle, stoppedPtyIds } = await createPtyRuntime({
       windowHasTab: true,
@@ -169,7 +169,7 @@ describe('OrcaRuntimeService.closeTerminalTab stale authority while the window s
   })
 })
 
-describe('OrcaRuntimeService.closeTerminalTab leaf whose tab the host session lost', () => {
+describe('WhaleRuntimeService.closeTerminalTab leaf whose tab the host session lost', () => {
   async function createLeafRuntime(windowCloseError: Error | null) {
     const created = await createPtyRuntime({
       windowHasTab: true,
@@ -229,7 +229,7 @@ describe('OrcaRuntimeService.closeTerminalTab leaf whose tab the host session lo
   })
 })
 
-describe('OrcaRuntimeService.closeTerminal tab_not_found verdict (#18191)', () => {
+describe('WhaleRuntimeService.closeTerminal tab_not_found verdict (#18191)', () => {
   it('returns the PTY stop verdict and spares siblings (and skips tab-wide window close when siblings exist)', async () => {
     const withSibling = await createPtyRuntime({
       windowHasTab: true,

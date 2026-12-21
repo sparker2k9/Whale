@@ -49,14 +49,14 @@ function hello(transport: 'relay' | 'direct' = 'relay'): MobileE2EEV2Hello {
     context:
       transport === 'relay'
         ? {
-            protocol: 'orca-mobile-e2ee',
+            protocol: 'whale-mobile-e2ee',
             initiator: 'mobile',
             responder: 'desktop',
             transport: 'relay',
             relayHostId: 'AbCdEf0123_-xyZ9'
           }
         : {
-            protocol: 'orca-mobile-e2ee',
+            protocol: 'whale-mobile-e2ee',
             initiator: 'mobile',
             responder: 'desktop',
             transport: 'direct'

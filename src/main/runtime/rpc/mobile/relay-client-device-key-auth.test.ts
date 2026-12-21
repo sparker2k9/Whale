@@ -103,7 +103,7 @@ function relayToHost(
 
 describe('relay client authentication against the host', () => {
   it('signs in with a device key and sends no token; a phone token still signs in and stamps it', async () => {
-    const registry = new DeviceRegistry(mkdtempSync(join(tmpdir(), 'orca-relay-client-')))
+    const registry = new DeviceRegistry(mkdtempSync(join(tmpdir(), 'whale-relay-client-')))
     const phone = registry.addDevice('Phone', 'mobile')
     const key = nacl.sign.keyPair()
     const keyed = registry.forkDeviceKey(
@@ -149,7 +149,7 @@ describe('relay client authentication against the host', () => {
     phoneClient.close()
   })
   it('declares the shared-host client’s capabilities to the host, which gates every chat call on them', async () => {
-    const registry = new DeviceRegistry(mkdtempSync(join(tmpdir(), 'orca-relay-client-')))
+    const registry = new DeviceRegistry(mkdtempSync(join(tmpdir(), 'whale-relay-client-')))
     const phone = registry.addDevice('Phone', 'mobile')
     const key = nacl.sign.keyPair()
     const keyed = registry.forkDeviceKey(
@@ -175,7 +175,7 @@ describe('relay client authentication against the host', () => {
     client.close()
   })
   it('never sends a request that timed out before the host authenticated', async () => {
-    const registry = new DeviceRegistry(mkdtempSync(join(tmpdir(), 'orca-relay-client-')))
+    const registry = new DeviceRegistry(mkdtempSync(join(tmpdir(), 'whale-relay-client-')))
     const phone = registry.addDevice('Phone', 'mobile')
     let accept!: () => void
     const cell = relayToHost(registry, phone.deviceId, new Promise((resolve) => (accept = resolve)))

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { OrcaRuntimeService } from '../../../orca-runtime'
+import { WhaleRuntimeService } from '../../../whale-runtime'
 import { RpcDispatcher } from '../../dispatcher'
 import { TERMINAL_SEND_METHODS } from './terminal-send-method'
 import { TERMINAL_VIEWPORT_METHODS_BEFORE_STREAMS } from './terminal-viewport-methods'
@@ -8,7 +8,7 @@ const SECRET_BEARER_TOKEN = 'secret-bearer-token-do-not-leak-0123456789abcdef'
 
 describe('mobile terminal driver identity boundary', () => {
   it('replaces mobile bearer-token client.id with pairedDeviceId before publishing driver state', async () => {
-    const runtime = new OrcaRuntimeService()
+    const runtime = new WhaleRuntimeService()
     runtime.setPtyController({
       write: () => true,
       kill: () => true,

@@ -1,25 +1,25 @@
 import { createHash } from 'node:crypto'
 import { isTerminalPromptMutation } from '../../../../../shared/orchestration/orchestration-rpc-contract'
 import { parsePaneKey } from '../../../../../shared/workspace-layout/stable-pane-id'
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { WhaleRuntimeService } from '../../../whale-runtime'
 import type { OrchestrationEntryCaller } from '../../../orchestration/addressing/orchestration-caller-identity'
 
 export const EFFECT_FREE_WORKER_DONE_CHECKPOINT = JSON.stringify({
   pending: { effectFree: 'worker_done' }
 })
 
-const REPLAY_NUDGE_KEY = '__orcaReplayNudge'
+const REPLAY_NUDGE_KEY = '__whaleReplayNudge'
 
 export type MutationReplayNudge =
   | { kind: 'messages'; targets: { to: string; type: string }[] }
   | { kind: 'federation'; runId?: string; environmentId?: string }
 
-const CALLER_ORCA_SESSION_ID_KEY = '__orcaCallerOrcaSessionId'
-// A paired Orca's address names its conversation, so one Run's receipt never answers another's.
-const PEER_CALLER_KEY = '__orcaPeerCaller'
+const CALLER_WHALE_SESSION_ID_KEY = '__whaleCallerWhaleSessionId'
+// A paired Whale's address names its conversation, so one Run's receipt never answers another's.
+const PEER_CALLER_KEY = '__whalePeerCaller'
 
 export function replayStableCallerParams(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   params: unknown,
   caller?: OrchestrationEntryCaller,
   method?: string
@@ -32,8 +32,8 @@ export function replayStableCallerParams(
   const result: Record<string, unknown> =
     caller?.kind === 'peer'
       ? { ...source, [PEER_CALLER_KEY]: caller.address }
-      : caller?.orcaSessionId
-        ? { ...source, [CALLER_ORCA_SESSION_ID_KEY]: caller.orcaSessionId }
+      : caller?.whaleSessionId
+        ? { ...source, [CALLER_WHALE_SESSION_ID_KEY]: caller.whaleSessionId }
         : { ...source }
   if (method === 'orchestration.federationImport' && Array.isArray(result.items)) {
     result.items = result.items.map((item: Record<string, unknown>) => {
@@ -77,7 +77,7 @@ export function readPromptBindingPayloadHash(payloadHash: string): string | null
 
 /** Gone or unreadable prompt terminals count as changed bindings. */
 export function readTerminalPromptBindingHash(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   handle: string
 ): string | null {
   try {

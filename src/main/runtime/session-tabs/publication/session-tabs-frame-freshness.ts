@@ -21,7 +21,7 @@ import {
 import type { AgentStatusIpcPayload } from '../../../../shared/agent-status/contracts/agent-status-ipc-payload'
 import { endedByUser } from '../../../agent-hooks/server/pane-agent-identity'
 import { windowStatusReplicaPool } from '../../session-graph/window-status-replica-pool'
-import type { OrcaRuntimeWithRuntimeId } from '../../construction/runtime-identity-state'
+import type { WhaleRuntimeWithRuntimeId } from '../../construction/runtime-identity-state'
 import type {
   RuntimeLeafRecord,
   RuntimePtyWorktreeRecord
@@ -83,7 +83,7 @@ export type SessionTabsFrameFreshnessDeps = {
 }
 
 export type SessionTabsFreshnessHost = {
-  readonly runtime: OrcaRuntimeWithRuntimeId
+  readonly runtime: WhaleRuntimeWithRuntimeId
   readonly tabs: ReadonlyMap<string, RuntimeSyncedTab>
   readonly leaves: ReadonlyMap<string, RuntimeLeafRecord>
   readonly ptysById: ReadonlyMap<string, RuntimePtyWorktreeRecord>
@@ -276,7 +276,7 @@ export function computeSessionTabsFreshnessToken(
   return token
 }
 
-/** Verify a cached session-tabs base frame against a full recompute under `ORCA_LAYOUT_CACHE_ORACLE=1`. */
+/** Verify a cached session-tabs base frame against a full recompute under `WHALE_LAYOUT_CACHE_ORACLE=1`. */
 export function verifySessionTabsFrameCacheOracle(args: {
   worktreeId: string
   totalWorktrees: number

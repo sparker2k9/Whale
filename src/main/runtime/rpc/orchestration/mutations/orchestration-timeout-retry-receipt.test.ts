@@ -282,7 +282,7 @@ describe('worker_done retry after a possibly delivered timeout', () => {
         from: 'term_worker',
         to: 'term_coord',
         question: 'Which option?',
-        compatibilityWindowsCommand: 'orca'
+        compatibilityWindowsCommand: 'whale'
       },
       orchestrationRequestId: 'mutation_legacy_ask'
     }

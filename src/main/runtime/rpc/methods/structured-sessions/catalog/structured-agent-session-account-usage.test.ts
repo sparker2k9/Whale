@@ -54,7 +54,7 @@ const discovery = vi.hoisted(() => ({
   }))
 }))
 vi.mock('../../../../../wsl/filesystem/wsl-guest-windows-drive-path', () => ({
-  isWslHostOrcadProcessAsync: async () => route.guest
+  isWslHostWhaledProcessAsync: async () => route.guest
 }))
 vi.mock(
   '../../../../../rate-limits/providers/antigravity/antigravity-usage-host-program',

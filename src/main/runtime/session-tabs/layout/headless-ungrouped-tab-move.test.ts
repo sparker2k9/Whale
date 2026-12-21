@@ -4,7 +4,7 @@ import type { RuntimeMobileSessionTabsSnapshot } from '../../../../shared/remote
 import type { Repo } from '../../../../shared/repository/repo-types'
 import type { RuntimeNotifier } from '../../client/events/runtime-notifier-contract'
 import { partialRuntimeStore } from '../../construction/test-context/runtime-store-partial-fixture'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 
 const WORKTREE = 'repo-1::/wt/app'
 const LEAF_1 = '11111111-1111-4111-8111-111111111111'
@@ -13,9 +13,9 @@ const LEAF_2 = '22222222-2222-4222-8222-222222222222'
 async function createRuntime(
   tabGroups: RuntimeMobileSessionTabsSnapshot['tabGroups'],
   withNotifier = false
-): Promise<OrcaRuntimeService> {
+): Promise<WhaleRuntimeService> {
   const repo: Repo = { id: 'repo-1', path: '/wt', displayName: 'wt', badgeColor: '', addedAt: 0 }
-  const runtime = new OrcaRuntimeService(
+  const runtime = new WhaleRuntimeService(
     partialRuntimeStore({
       getRepo: (id) => (id === repo.id ? repo : undefined),
       getRepos: () => [repo]

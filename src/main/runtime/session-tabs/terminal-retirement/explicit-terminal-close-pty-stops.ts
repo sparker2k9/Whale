@@ -4,7 +4,7 @@ import type {
   MobileSessionTabCloseOptions,
   MobileSessionTabCloseOutcome
 } from '../../session-lifecycle/close/mobile-session-tab-close-outcome'
-import { OrcaRuntimeWithFocusTerminal } from '../../terminal/focus/focus-terminal'
+import { WhaleRuntimeWithFocusTerminal } from '../../terminal/focus/focus-terminal'
 
 import { SSH_PROVIDER_UNREGISTERED_REASON } from '../../../../shared/terminal/pty/lifecycle/pty-liveness-verdict'
 import { errorMessage } from '../../../../shared/errors/error-message'
@@ -33,7 +33,7 @@ function isSuccessor(
   return expected != null && current != null && current !== expected
 }
 
-export abstract class OrcaRuntimeWithExplicitCloseTabPtyStops extends OrcaRuntimeWithFocusTerminal {
+export abstract class WhaleRuntimeWithExplicitCloseTabPtyStops extends WhaleRuntimeWithFocusTerminal {
   /** The host closing its own terminal's tab (its PTY exited or was stopped): the host's write. */
   protected closeHostTerminalTab(
     worktreeSelector: string,

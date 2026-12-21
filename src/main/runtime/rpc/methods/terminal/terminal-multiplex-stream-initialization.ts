@@ -30,7 +30,7 @@ export async function initializeMultiplexStream(
   const supportsOutputCadence =
     request.capabilities?.outputCadence === 1 &&
     // Field rollback without a release: clients then see a host without the capability.
-    process.env.ORCA_DISABLE_TERMINAL_OUTPUT_CADENCE !== '1'
+    process.env.WHALE_DISABLE_TERMINAL_OUTPUT_CADENCE !== '1'
   const stream: TerminalMultiplexStream = {
     streamId: request.streamId,
     terminal: request.terminal,

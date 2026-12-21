@@ -1,6 +1,6 @@
 import { isDurableMutation } from '../../../../shared/orchestration/orchestration-rpc-contract'
 import { ORCHESTRATION_REPLAY_ONLY_CONTRACT_VERSION } from '../../../../shared/orchestration/orchestration-runtime-capabilities'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 import type { OrchestrationEntryCaller } from '../../orchestration/addressing/orchestration-caller-identity'
 import type { RpcContext, RpcMethod, RpcRequest } from '../core'
 import type {
@@ -21,7 +21,7 @@ export class OrchestrationDispatchRouting {
   private mutationsPromise: Promise<OrchestrationMutationExecutor> | null = null
   private legacyPromise: Promise<OrchestrationLegacyCompatibility> | null = null
 
-  constructor(private readonly runtime: OrcaRuntimeService) {}
+  constructor(private readonly runtime: WhaleRuntimeService) {}
 
   async resolveLegacy(
     request: RpcRequest,

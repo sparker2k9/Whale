@@ -28,7 +28,7 @@ type ServerBrowserTabBridge = {
   getPageRowFields(pageId: string): Partial<RuntimeMobileSessionBrowserTab> | null | undefined
 }
 
-/** orcad's out-of-process engine pages, listed like bridge pages so client projection keeps their rows. */
+/** whaled's out-of-process engine pages, listed like bridge pages so client projection keeps their rows. */
 export function listEngineBrowserTabs(
   worktreeId: string,
   readEngineTabs: RuntimeBrowserEngineSessionTabsReader = runtimeBrowserEngineSessionTabs

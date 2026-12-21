@@ -3,7 +3,7 @@ import type { SleepingAgentSessionRecord } from '../../../../shared/agent-sessio
 import {
   setupLayoutOwnerRuntime,
   WORKTREE_ID
-} from '../../terminal/layout/orca-runtime-layout-owner-start-fixture'
+} from '../../terminal/layout/whale-runtime-layout-owner-start-fixture'
 import { committingSpawn } from '../../terminal/layout/bind-first-pane.test-fixture'
 import { sleptPaneAwaitsWake } from './slept-workspace-wake'
 

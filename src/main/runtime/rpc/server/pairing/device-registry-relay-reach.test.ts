@@ -10,7 +10,7 @@ import { DeviceRegistry } from './device-registry'
 let dir: string
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'orca-device-registry-relay-reach-'))
+  dir = mkdtempSync(join(tmpdir(), 'whale-device-registry-relay-reach-'))
 })
 
 afterEach(() => {
