@@ -87,7 +87,7 @@ function runtimeWslDistro(resolution: ProjectExecutionRuntimeResolution | undefi
 
 /** A project on this machine: in a distro when its path is a `\\wsl$` share, else a Windows drive run through WSL. */
 export function classifyLocalWslProject(
-  repo: Pick<Repo, 'id' | 'path' | 'kind' | 'orcadRetained'>,
+  repo: Pick<Repo, 'id' | 'path' | 'kind' | 'whaledRetained'>,
   resolution: ProjectExecutionRuntimeResolution | undefined
 ): WslUsageProject | null {
   const kind = repo.kind === 'folder' ? 'folder' : 'git'
@@ -99,7 +99,7 @@ export function classifyLocalWslProject(
     }
     // Moved per the journal (as the orchestrator's in-use check reads it), or its retained source row.
     const moved =
-      repo.orcadRetained !== undefined || wslMoveHostDistro({ repoId: repo.id }) !== null
+      repo.whaledRetained !== undefined || wslMoveHostDistro({ repoId: repo.id }) !== null
     return { location: 'distro_fs', kind, distro: unc.distro, bridge: moved ? 'moved' : 'unmoved' }
   }
   const runtime = runtimeWslDistro(resolution)

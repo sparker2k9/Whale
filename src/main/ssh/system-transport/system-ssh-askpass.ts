@@ -73,7 +73,7 @@ function writeJsonReply(
   socket.end(`${JSON.stringify(payload)}\n`)
 }
 
-/** Ephemeral loopback SSH_ASKPASS bridge so POSIX system OpenSSH can prompt through Orca's credential UI. */
+/** Ephemeral loopback SSH_ASKPASS bridge so POSIX system OpenSSH can prompt through Whale's credential UI. */
 export async function createSystemSshAskpassBridge(
   options: CreateSystemSshAskpassBridgeOptions
 ): Promise<SystemSshAskpassBridge | null> {
@@ -82,7 +82,7 @@ export async function createSystemSshAskpassBridge(
     return null
   }
   const execPath = options.execPath ?? process.execPath
-  const tempDir = await mkdtemp(join(tmpdir(), 'orca-ssh-askpass-'))
+  const tempDir = await mkdtemp(join(tmpdir(), 'whale-ssh-askpass-'))
   const cleanupFiles = (): Promise<void> =>
     rm(tempDir, { recursive: true, force: true }).catch(() => undefined)
 
@@ -285,10 +285,10 @@ export async function createSystemSshAskpassBridge(
   const env: NodeJS.ProcessEnv = {
     SSH_ASKPASS: wrapperPath,
     SSH_ASKPASS_REQUIRE: 'force',
-    ORCA_SSH_ASKPASS_PORT: String(port),
-    ORCA_SSH_ASKPASS_TOKEN: token,
-    ORCA_SSH_ASKPASS_EXEC: execPath,
-    ORCA_SSH_ASKPASS_SCRIPT: clientScriptPath
+    WHALE_SSH_ASKPASS_PORT: String(port),
+    WHALE_SSH_ASKPASS_TOKEN: token,
+    WHALE_SSH_ASKPASS_EXEC: execPath,
+    WHALE_SSH_ASKPASS_SCRIPT: clientScriptPath
   }
 
   return {

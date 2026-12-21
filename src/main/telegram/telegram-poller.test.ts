@@ -44,8 +44,8 @@ describe('TelegramPollerManager', () => {
       stateStore,
       onUpdate: async () => undefined
     })
-    const prev = process.env.ORCA_TELEGRAM_CONNECTOR
-    process.env.ORCA_TELEGRAM_CONNECTOR = '0'
+    const prev = process.env.WHALE_TELEGRAM_CONNECTOR
+    process.env.WHALE_TELEGRAM_CONNECTOR = '0'
     try {
       expect(
         poller.startBot({
@@ -57,9 +57,9 @@ describe('TelegramPollerManager', () => {
       ).toBe(false)
     } finally {
       if (prev !== undefined) {
-        process.env.ORCA_TELEGRAM_CONNECTOR = prev
+        process.env.WHALE_TELEGRAM_CONNECTOR = prev
       } else {
-        delete process.env.ORCA_TELEGRAM_CONNECTOR
+        delete process.env.WHALE_TELEGRAM_CONNECTOR
       }
     }
   })

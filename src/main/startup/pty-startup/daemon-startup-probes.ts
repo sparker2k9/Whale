@@ -55,7 +55,7 @@ export function hasPersistedLocalPtys(store: Store): boolean {
 
 /**
  * Desktop boots with zero live/unproven daemon sockets, zero persisted local PTYs, zero retained
- * Codex panes, and zero lazy-relay daemons can defer spawning `orcad` until first demand.
+ * Codex panes, and zero lazy-relay daemons can defer spawning `whaled` until first demand.
  */
 export async function shouldDeferDesktopDaemonStartup(args: {
   isServeMode: boolean
@@ -68,7 +68,7 @@ export async function shouldDeferDesktopDaemonStartup(args: {
   if (hasPendingElevatedTerminalRestart()) {
     return false
   }
-  const e2eInitDelayMs = Number(process.env.ORCA_E2E_DAEMON_INIT_DELAY_MS)
+  const e2eInitDelayMs = Number(process.env.WHALE_E2E_DAEMON_INIT_DELAY_MS)
   if (Number.isFinite(e2eInitDelayMs) && e2eInitDelayMs > 0) {
     return false
   }

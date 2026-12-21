@@ -7,8 +7,8 @@ import { handleElectronProxyLogin } from '../network/electron-proxy-credentials'
 import { setNodeDistMirrorSettingReader } from '../node-runtime/node-dist-mirror-setting'
 import { installMainThreadHangWatchdog } from '../hang-watchdog/main-thread-hang-watchdog'
 import { preservePreviousHangDetection } from '../hang-watchdog/previous-hang-detection'
-import { ensureActiveOrcaProfile } from '../orca-profiles/profile-index-store'
-import { initializeTeamCapabilities } from '../orca-profiles/cloud-auth/initialize-team-capabilities'
+import { ensureActiveWhaleProfile } from '../whale-profiles/profile-index-store'
+import { initializeTeamCapabilities } from '../whale-profiles/cloud-auth/initialize-team-capabilities'
 import { getCanonicalUserDataPath } from '../persistence/loading-store/user-data-path'
 import { prepareFirstRunEducationState } from './profile-startup/onboarding-settlement'
 import { getAppEnvironment } from '../../shared/app-lifecycle/app-environment'
@@ -16,12 +16,12 @@ import { loadWslMoveFenceAndMovedChats } from '../persistence/moving-wsl-project
 import { mayHaveWslDriveUncConversions } from '../wsl/filesystem/wsl-drive-unc-conversion-journal'
 import { wslHostsGateOpen, wslHostsServing } from '../wsl/host-lifecycle/wsl-host-gate'
 import { createProfileStateStoreForStartup } from '../persistence/profile-state/startup/profile-state-startup-authority'
-import { getProfileUserDataPath } from '../orca-profiles/profile-storage-paths'
+import { getProfileUserDataPath } from '../whale-profiles/profile-storage-paths'
 import { initializeBrowserClientHostId } from '../browser/client-hosts/lifecycle/browser-client-host-id'
 import { scheduleSecretProtectionGapReport } from '../host/deferred-secret-protection-report'
 import { scheduleWindowsToastActivatorRegistration } from '../ipc/notifications/windows-toast-activator-registration'
 import { initSshHostKeyStoreFile } from '../ssh/host-keys/ssh-host-key-store'
-import { initOrcadHeldFenceTokenFile } from '../managed-server/activation/orcad-held-fence-tokens'
+import { initWhaledHeldFenceTokenFile } from '../managed-server/activation/whaled-held-fence-tokens'
 import { neutralizeLegacyTerminalShimDir } from '../pty/shell-startup/legacy-terminal-shim-dir'
 import { configureWindowsHostGitEnvironmentReadiness } from '../git/command-runner/host-routing/windows-host-git-environment'
 import { setDefaultWslDistroOverride } from '../git/command-runner/host-routing/wsl-command-resolution'
@@ -144,8 +144,8 @@ export async function initializeReadyFoundation(): Promise<void> {
     state.managedWslCliReconciliationReady = Promise.resolve()
     state.managedWslCliStartupBarrierReady = Promise.resolve()
   }
-  const profile = ensureActiveOrcaProfile()
-  state.activeOrcaProfile = profile
+  const profile = ensureActiveWhaleProfile()
+  state.activeWhaleProfile = profile
   await initializeTeamCapabilities(getProfileUserDataPath(), profile.profile)
   // Read durable browser hosting ID before window argv stamps it or renderer and lease ownership diverge.
   initializeBrowserClientHostId(profile.profileDirectory)
@@ -225,13 +225,13 @@ export async function initializeReadyFoundation(): Promise<void> {
   // Wait for profile-sidecar location, then defer potentially blocking OS-keyring probes past first paint (STA-5765).
   scheduleSecretProtectionGapReport({
     dataFile: profile.dataFile,
-    force: process.env.ORCA_ALWAYS_REPORT_SECRET_PROTECTION === '1',
+    force: process.env.WHALE_ALWAYS_REPORT_SECRET_PROTECTION === '1',
     deferUntilFirstWindow: !state.isServeMode,
     skipInDevelopment: !app.isPackaged
   })
   // Bind the profile host-key sidecar before connects or accepted trust records silently vanish each launch.
   initSshHostKeyStoreFile(profile.dataFile)
-  initOrcadHeldFenceTokenFile(profile.dataFile)
+  initWhaledHeldFenceTokenFile(profile.dataFile)
   // Neutralize legacy shims before PTY handlers, including headless serve which never opens a main window.
   neutralizeLegacyTerminalShimDir(app.getPath('userData'))
   const applyWindowsShellPath = (settings: ReturnType<typeof store.getSettings>): void => {
@@ -306,7 +306,7 @@ export async function initializeReadyFoundation(): Promise<void> {
     savedBrowserTabs: store
   })
   await startDesktopBrowserHub({
-    orcaProfileId: profile.profile.id,
+    whaleProfileId: profile.profile.id,
     profileDirectory: profile.profileDirectory,
     nativeSettings,
     store

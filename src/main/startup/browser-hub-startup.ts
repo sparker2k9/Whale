@@ -10,26 +10,26 @@ import {
 } from '../browser/hub/browser-hub-loader'
 import { hasBrowserRoutePartitionMaintenance } from '../browser/routing/partitions/browser-route-partition-files'
 import type { NativeSettingsProjection } from '../core-desktop/native-settings-projection'
-import { getOrcaProfileBrowserSessionMetaFile } from '../orca-profiles/profile-storage-paths'
+import { getWhaleProfileBrowserSessionMetaFile } from '../whale-profiles/profile-storage-paths'
 import type { Store } from '../persistence/loading-store/store'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../runtime/whale-runtime'
 import { mainProcessState as state } from './main-process-state'
 
 /** Configures the hub's profile setup and loads it now only when saved browser state needs it. */
 export async function startDesktopBrowserHub(options: {
-  orcaProfileId: string
+  whaleProfileId: string
   profileDirectory: string
   nativeSettings: NativeSettingsProjection
   store: Store
 }): Promise<void> {
-  const { orcaProfileId, profileDirectory, nativeSettings, store } = options
+  const { whaleProfileId, profileDirectory, nativeSettings, store } = options
   const routeMaintenance = hasBrowserRoutePartitionMaintenance(profileDirectory)
   configureBrowserHubStartup({
-    orcaProfileId,
+    whaleProfileId,
     start: async (hub) => {
       // Desktop webviews and runtime commands share sessions; initialize before either may use them.
       await hub.initializeBrowserSessionsForApp({
-        orcaProfileId,
+        whaleProfileId,
         profileDirectory,
         routeMaintenance: await routeMaintenance,
         // Sweep against current SSH targets or live target cookie jars look orphaned.
@@ -51,7 +51,7 @@ export async function startDesktopBrowserHub(options: {
     await browserHubNeededAtStartup({
       savedBrowserTabs: store,
       routeMaintenance,
-      browserSessionMetaFile: getOrcaProfileBrowserSessionMetaFile(orcaProfileId),
+      browserSessionMetaFile: getWhaleProfileBrowserSessionMetaFile(whaleProfileId),
       isServeMode: state.isServeMode
     })
   ) {
@@ -65,7 +65,7 @@ function liveBrowserGuest(hub: BrowserHub, browserPageId: string): Electron.WebC
 }
 
 /** Before the hub loads there are no browser guests, rows or profiles to report. */
-export function attachRuntimeBrowserHost(runtime: OrcaRuntimeService): void {
+export function attachRuntimeBrowserHost(runtime: WhaleRuntimeService): void {
   whenBrowserHubLoaded((hub) => {
     const { browserManager, browserSessionRegistry } = hub
     browserManager.setBrowserGuestStateChangedListener((worktreeId) => {

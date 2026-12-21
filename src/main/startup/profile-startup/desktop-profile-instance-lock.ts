@@ -1,25 +1,25 @@
-/** Share orcad's profile lock to prevent concurrent desktop/serve writers; Electron's own instance lock cannot fence plain Node. */
+/** Share whaled's profile lock to prevent concurrent desktop/serve writers; Electron's own instance lock cannot fence plain Node. */
 import {
   ownProfileIndexInThisProcess,
   releaseProfileIndexInThisProcess
-} from '../../orca-profiles/profile-index-store'
-import { acquireOrcadInstanceLock } from '../../orcad/instance-lock/orcad-instance-lock'
-import type { OrcadInstanceLock } from '../../orcad/instance-lock/orcad-instance-lock-hold'
-import { OrcadInstanceLockError } from '../../orcad/instance-lock/orcad-data-root-privacy'
+} from '../../whale-profiles/profile-index-store'
+import { acquireWhaledInstanceLock } from '../../whaled/instance-lock/whaled-instance-lock'
+import type { WhaledInstanceLock } from '../../whaled/instance-lock/whaled-instance-lock-hold'
+import { WhaledInstanceLockError } from '../../whaled/instance-lock/whaled-data-root-privacy'
 import {
   writeStartupDiagnosticLine,
   type StartupDiagnosticSink
 } from '../diagnostics/startup-diagnostics'
 
 export type DesktopProfileLockResult =
-  | { state: 'acquired'; lock: OrcadInstanceLock }
+  | { state: 'acquired'; lock: WhaledInstanceLock }
   | { state: 'held'; message: string }
   /** Unrelated lock failures preserve legacy desktop startup. */
   | { state: 'unavailable' }
 
 export function acquireDesktopProfileInstanceLock(
   userDataPath: string,
-  acquire: typeof acquireOrcadInstanceLock = acquireOrcadInstanceLock,
+  acquire: typeof acquireWhaledInstanceLock = acquireWhaledInstanceLock,
   write?: StartupDiagnosticSink
 ): DesktopProfileLockResult {
   try {
@@ -34,9 +34,9 @@ export function acquireDesktopProfileInstanceLock(
   } catch (error) {
     // A holder this machine cannot judge may still be running: refusing keeps one writer.
     if (
-      error instanceof OrcadInstanceLockError &&
-      (error.code === 'orcad_instance_lock_held' ||
-        error.code === 'orcad_instance_lock_holder_unverifiable')
+      error instanceof WhaledInstanceLockError &&
+      (error.code === 'whaled_instance_lock_held' ||
+        error.code === 'whaled_instance_lock_holder_unverifiable')
     ) {
       writeStartupDiagnosticLine(`[single-instance] ${error.message}`, write)
       return { state: 'held', message: error.message }

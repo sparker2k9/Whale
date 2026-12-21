@@ -1,10 +1,10 @@
 import { delimiter } from 'node:path'
 /** A detached login-shell probe gets no terminal signals, so its owner ends it: on timeout and when the owner exits. */
 import type { ChildProcess } from 'node:child_process'
-import { signalProcessTree } from '@orca/process-host/process-tree-termination'
+import { signalProcessTree } from '@whale/process-host/process-tree-termination'
 import type { WorkerThreadChildProcess } from '../../worker-thread-child-process/worker-thread-child-stdin'
 import { windowsDiscovery } from '../../worker-thread-child-process/windows-discovery'
-import { spawnProcess } from '@orca/process-host'
+import { spawnProcess } from '@whale/process-host'
 
 export function spawnShellProbe(
   program: string,
@@ -66,11 +66,11 @@ export function bindShellProbeLifetime(
   return { kill, release: () => process.off('exit', kill) }
 }
 
-/** Shell PATH order first, then Orca's own entries the shell lacks, so nothing reachable before goes missing. */
-export function keepOrcaPathEntries(
+/** Shell PATH order first, then Whale's own entries the shell lacks, so nothing reachable before goes missing. */
+export function keepWhalePathEntries(
   captured: NodeJS.ProcessEnv,
-  orcaEnv: NodeJS.ProcessEnv
+  whaleEnv: NodeJS.ProcessEnv
 ): NodeJS.ProcessEnv {
-  const segments = [captured.PATH, orcaEnv.PATH].flatMap((value) => value?.split(delimiter) ?? [])
+  const segments = [captured.PATH, whaleEnv.PATH].flatMap((value) => value?.split(delimiter) ?? [])
   return { ...captured, PATH: [...new Set(segments.filter(Boolean))].join(delimiter) }
 }

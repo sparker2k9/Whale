@@ -42,7 +42,7 @@ function isGitHubRestrictedShellProbeSuccess(
 
   // GitHub appends git:// advisory lines after the invalid-command line (issue #6988), so match the first line only.
   const firstLine = stderr.split('\n', 1)[0]?.trim()
-  if (firstLine !== 'Invalid command: echo ORCA-SYSTEM-SSH-OK') {
+  if (firstLine !== 'Invalid command: echo WHALE-SYSTEM-SSH-OK') {
     return false
   }
 
@@ -131,7 +131,7 @@ export function waitForSystemSshProbe(
           return
         }
         if (
-          (code === 0 && stdout.includes('ORCA-SYSTEM-SSH-OK')) ||
+          (code === 0 && stdout.includes('WHALE-SYSTEM-SSH-OK')) ||
           isGitHubRestrictedShellProbeSuccess(host.target, host.resolvedConfig(), code, stderr)
         ) {
           host.onConnected()

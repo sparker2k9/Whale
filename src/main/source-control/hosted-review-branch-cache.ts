@@ -284,7 +284,7 @@ export async function readHostedReviewBranchCache(
   // Stale reviews still block duplicates; stale absence cannot authorize creation.
   const canServeStale = (entry: CacheEntry): boolean =>
     !(options.requireFreshAbsence === true && entry.review === null)
-  const settleForCaller = async (promise: Promise<HostedReviewForBranchOutcome>) => {
+  const settleFWhaleller = async (promise: Promise<HostedReviewForBranchOutcome>) => {
     try {
       return await promise
     } catch (error) {
@@ -298,7 +298,7 @@ export async function readHostedReviewBranchCache(
   const pending = getInflightLookup(key)
   if (pending) {
     // The owner began before this caller asked, so its answer can't prove a read after this caller's failure.
-    return settleForCaller(pending.promise.then(({ review }) => cachedHostedReviewOutcome(review)))
+    return settleFWhaleller(pending.promise.then(({ review }) => cachedHostedReviewOutcome(review)))
   }
 
   const refusal = options.userRefresh ? null : lookupUnavailableReason(key)
@@ -309,7 +309,7 @@ export async function readHostedReviewBranchCache(
     throw new Error(refusal)
   }
 
-  return settleForCaller(
+  return settleFWhaleller(
     startLookup(
       key,
       hostedReviewRepoScope(identity.repoPath, identity.executionHostId),

@@ -1,14 +1,14 @@
 import { expect, it, vi } from 'vitest'
 
 // Main starts the usage backend only when it owns the core itself (serve mode included); with
-// ORCA_DESKTOP_CORE_OWNER=backend set, a role-less child would boot a second runtime core.
+// WHALE_DESKTOP_CORE_OWNER=backend set, a role-less child would boot a second runtime core.
 const { roles } = vi.hoisted(() => {
   const roles: (string | undefined)[] = []
   return { roles }
 })
 
 vi.mock('../../shared/backend/desktop-core-owner-switch', () => ({
-  ORCA_DESKTOP_CORE_OWNER_IS_BACKEND: true
+  WHALE_DESKTOP_CORE_OWNER_IS_BACKEND: true
 }))
 vi.mock('../backend-desktop/backend-supervisor', () => ({
   BackendSupervisor: class {

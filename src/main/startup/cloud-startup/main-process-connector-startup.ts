@@ -8,7 +8,7 @@ import type { ConnectorHost } from '../../connector-cloud/connector-host-install
 import { registerSharedBotHostsHandlers } from '../../ipc/shared-bot-hosts'
 import { getLoadedBrowserHub, whenBrowserHubLoaded } from '../../browser/hub/browser-hub-loader'
 import { installGoogleSetupHostWatch } from '../../google/google-setup-host-watch'
-import { getProfileUserDataPath } from '../../orca-profiles/profile-storage-paths'
+import { getProfileUserDataPath } from '../../whale-profiles/profile-storage-paths'
 import { onSystemResume } from '../../power/system-power-lifecycle'
 import { whenBotSubsystemsLoaded } from '../../runtime/construction/bot-subsystems-slot'
 import { mainProcessState as state } from '../main-process-state'
@@ -20,7 +20,7 @@ import {
 } from './cloud-lifecycle'
 
 /**
- * The desktop's or Electron `orca serve`'s connector, as this process's own Orca account.
+ * The desktop's or Electron `whale serve`'s connector, as this process's own Whale account.
  * Created before the window exists, so its sign-in and sign-out hooks always find it.
  */
 export function installMainProcessConnectorCloud(serve: boolean): void {
@@ -49,7 +49,7 @@ export function installMainProcessConnectorCloud(serve: boolean): void {
       refreshSharedBotHosts()
     }
   })
-  // `orca serve` runs agents too, with its own offscreen browser or a paired desktop's.
+  // `whale serve` runs agents too, with its own offscreen browser or a paired desktop's.
   installGoogleSetupHostWatch(runtime, {
     setStandingDownloadClaim: (resolver) =>
       whenBrowserHubLoaded(({ browserManager }) =>

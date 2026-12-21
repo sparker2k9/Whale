@@ -1,5 +1,5 @@
 import { readFile } from 'node:fs/promises'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { loadWindowsNativeRegistry } from '../windows/windows-native-registry'
 
 let bootId: string | null | undefined

@@ -53,7 +53,7 @@ export function resolveExternalPaletteCandidates(
   const configHome = resolveXdgDir(env.XDG_CONFIG_HOME, join(home, '.config'))
   const stateHome = resolveXdgDir(env.XDG_STATE_HOME, join(home, '.local', 'state'))
 
-  const genericFile = join(configHome, 'orca', 'theme.toml')
+  const genericFile = join(configHome, 'whale', 'theme.toml')
   const omarchyFile = join(stateHome, 'omarchy', 'current', 'theme', 'colors.toml')
   const omarchyThemeDir = dirname(omarchyFile)
   const omarchyCurrentDir = dirname(omarchyThemeDir)

@@ -182,7 +182,7 @@ export function showMessageBoxOnMainWindow(
 
 // The renderer retires tabs along with their sessions so they won't reopen on the next launch.
 export function quitAndStopAllSessionsFromUserCommand(): void {
-  // Why: under orca serve a user Quit only closes the windows (#15537), so this would never quit.
+  // Why: under whale serve a user Quit only closes the windows (#15537), so this would never quit.
   if (state.isServeMode || quitAndStopAllSessionsConfirming || isWindowRevealBlocked()) {
     return
   }

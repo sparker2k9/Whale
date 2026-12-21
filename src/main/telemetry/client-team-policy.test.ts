@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { GlobalSettings } from '../../shared/settings/global-settings-types'
-import { getDefaultSettings } from '../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../shared/whale-profiles/constants'
 import type { Store } from '../persistence/loading-store/store'
 
 const fakeInstances: FakePostHog[] = []
@@ -69,7 +69,7 @@ vi.mock('../network/http-client', () => ({
   getMainHttpClient: () => ({ fetch: vi.fn() })
 }))
 
-const TEAM_ROOT = '/tmp/orca-telemetry-team-policy-test'
+const TEAM_ROOT = '/tmp/whale-telemetry-team-policy-test'
 const PROFILE = {
   id: 'profile-1',
   name: 'Work',
@@ -141,7 +141,7 @@ describe('telemetry client live teamPolicy.disableTelemetry sync', () => {
     fakeInstances.length = 0
     for (const envVar of [
       'DO_NOT_TRACK',
-      'ORCA_TELEMETRY_DISABLED',
+      'WHALE_TELEMETRY_DISABLED',
       'CI',
       'GITHUB_ACTIONS',
       'GITLAB_CI',
@@ -153,8 +153,8 @@ describe('telemetry client live teamPolicy.disableTelemetry sync', () => {
     ]) {
       vi.stubEnv(envVar, '')
     }
-    vi.stubGlobal('ORCA_BUILD_IDENTITY', 'stable')
-    vi.stubGlobal('ORCA_POSTHOG_WRITE_KEY', 'phc_test_write_key')
+    vi.stubGlobal('WHALE_BUILD_IDENTITY', 'stable')
+    vi.stubGlobal('WHALE_POSTHOG_WRITE_KEY', 'phc_test_write_key')
   })
 
   afterEach(() => {
@@ -164,7 +164,7 @@ describe('telemetry client live teamPolicy.disableTelemetry sync', () => {
 
   it('opts PostHog back in when a live cloud disableTelemetry veto is lifted, and opts out when re-enabled', async () => {
     const { initializeActiveTeamProfile, observeActiveTeamSession } =
-      await import('../orca-profiles/cloud-auth/active-team-capabilities')
+      await import('../whale-profiles/cloud-auth/active-team-capabilities')
     const applyInitialSession = initializeActiveTeamProfile(TEAM_ROOT, PROFILE)
     applyInitialSession(makeTeamSession(true))
     await flushMicrotasks()
@@ -243,7 +243,7 @@ describe('telemetry client live teamPolicy.disableTelemetry sync', () => {
 
   it('re-admits listeners once when the veto lifts before the SDK starts, not on every session refresh', async () => {
     const { initializeActiveTeamProfile, observeActiveTeamSession } =
-      await import('../orca-profiles/cloud-auth/active-team-capabilities')
+      await import('../whale-profiles/cloud-auth/active-team-capabilities')
     initializeActiveTeamProfile(TEAM_ROOT, PROFILE)(makeTeamSession(true))
     await flushMicrotasks()
 

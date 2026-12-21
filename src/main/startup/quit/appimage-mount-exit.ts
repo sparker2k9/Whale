@@ -6,7 +6,7 @@ import { readdirSync, readFileSync, readlinkSync, statSync } from 'node:fs'
 import { readdir, readFile, readlink, realpath, stat } from 'node:fs/promises'
 // posix: /proc paths are Linux-only, and tests run this matcher on every host.
 import { posix } from 'node:path'
-import { spawnProcess } from '@orca/process-host'
+import { spawnProcess } from '@whale/process-host'
 import {
   FD_CLOSING_EXEC_ARGS,
   resolveLinuxFdClosingExec
@@ -218,7 +218,7 @@ export function installAppImageMountExit(): Promise<void> {
         sessionId !== null &&
         pid !== process.pid &&
         executable?.startsWith(`${runtimeRoot}/`) &&
-        // Detached processes Orca keeps past quit (daemon, provider supervisors) run in their own session.
+        // Detached processes Whale keeps past quit (daemon, provider supervisors) run in their own session.
         readSessionIdSync(pid) === sessionId
       ) {
         helpers.push(`${pid}=${executable}`)
@@ -235,7 +235,7 @@ export function installAppImageMountExit(): Promise<void> {
       const shArgs = [
         '-c',
         script,
-        'orca-appimage-mount-keepalive',
+        'whale-appimage-mount-keepalive',
         String(HELPER_EXIT_DEADLINE_TICKS),
         ...helpers
       ]

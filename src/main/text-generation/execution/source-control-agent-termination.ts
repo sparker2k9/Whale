@@ -1,4 +1,4 @@
-import { childProcessHasExited } from '@orca/process-host/process-tree-termination'
+import { childProcessHasExited } from '@whale/process-host/process-tree-termination'
 import { stopSupervisedChildProcess } from '../../provider-process/supervised-child-process-stop'
 import { terminateWindowsProcessTree } from '../../pty/process-retirement/windows-process-tree-kill'
 import type { SpawnedSourceControlAgentProcess } from '../source-control-text-generation-types'

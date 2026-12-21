@@ -9,8 +9,8 @@ const roots: string[] = []
 function installLayout(directory: string): string {
   mkdirSync(join(directory, 'locales'), { recursive: true })
   mkdirSync(join(directory, 'resources'), { recursive: true })
-  writeFileSync(join(directory, 'Orca.exe'), '')
-  writeFileSync(join(directory, 'Uninstall Orca.exe'), '')
+  writeFileSync(join(directory, 'Whale.exe'), '')
+  writeFileSync(join(directory, 'Uninstall Whale.exe'), '')
   return directory
 }
 
@@ -23,12 +23,12 @@ describe('resolveWindowsUpdateInstallDirectory', () => {
 
   // Pinning the uninstaller's staging copy registers a Temp folder as InstallLocation (#54220).
   it('pins a moved install but not the uninstaller staging copy', () => {
-    const root = mkdtempSync(join(tmpdir(), 'orca-install-directory-'))
+    const root = mkdtempSync(join(tmpdir(), 'whale-install-directory-'))
     roots.push(root)
     expect(
       resolveWindowsUpdateInstallDirectory(
         'win32',
-        join(installLayout(join(root, 'moved')), 'Orca.exe')
+        join(installLayout(join(root, 'moved')), 'Whale.exe')
       )
     ).toBe(join(root, 'moved'))
     // GetTempFileName does not zero-pad its hex counter, so $PLUGINSDIR can be nsk1D.tmp.
@@ -36,7 +36,7 @@ describe('resolveWindowsUpdateInstallDirectory', () => {
       expect(
         resolveWindowsUpdateInstallDirectory(
           'win32',
-          join(installLayout(join(root, pluginsDirectory, 'old-install')), 'Orca.exe')
+          join(installLayout(join(root, pluginsDirectory, 'old-install')), 'Whale.exe')
         )
       ).toBeUndefined()
     }
@@ -46,12 +46,12 @@ describe('resolveWindowsUpdateInstallDirectory', () => {
   it.skipIf(process.platform === 'win32')(
     'pins a moved install matching ns*.tmp/old-install when outside Windows Temp roots',
     () => {
-      const root = mkdtempSync(join(tmpdir(), 'orca-install-directory-'))
+      const root = mkdtempSync(join(tmpdir(), 'whale-install-directory-'))
       roots.push(root)
       const movedInstall = installLayout(join(root, 'nsa98FB.tmp', 'old-install'))
       // Simulate Windows Temp pointing elsewhere so this directory represents a non-Temp moved install.
       expect(
-        resolveWindowsUpdateInstallDirectory('win32', join(movedInstall, 'Orca.exe'), [
+        resolveWindowsUpdateInstallDirectory('win32', join(movedInstall, 'Whale.exe'), [
           'C:\\Users\\alice\\AppData\\Local\\Temp',
           'C:\\'
         ])
@@ -60,7 +60,7 @@ describe('resolveWindowsUpdateInstallDirectory', () => {
   )
 
   it('rejects staging copies under well-known Windows Temp paths even without matching env roots', () => {
-    const root = mkdtempSync(join(tmpdir(), 'orca-install-directory-'))
+    const root = mkdtempSync(join(tmpdir(), 'whale-install-directory-'))
     roots.push(root)
     for (const segments of [
       ['AppData', 'Local', 'Temp', 'nsa98FB.tmp', 'old-install'],
@@ -68,7 +68,7 @@ describe('resolveWindowsUpdateInstallDirectory', () => {
     ]) {
       const staged = installLayout(join(root, ...segments))
       expect(
-        resolveWindowsUpdateInstallDirectory('win32', join(staged, 'Orca.exe'), [])
+        resolveWindowsUpdateInstallDirectory('win32', join(staged, 'Whale.exe'), [])
       ).toBeUndefined()
     }
   })

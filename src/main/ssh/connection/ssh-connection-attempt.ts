@@ -189,7 +189,7 @@ export abstract class SshConnectionAttempt extends SshConnectionSystemTransport 
       connect: (config) => this.doSsh2Connect(config, connectGeneration),
       respawnProxy: (config, proxy) => this.respawnProxy(config, proxy, connectGeneration),
       killProxyIfCurrent: () => this.killProxyIfCurrent(connectGeneration),
-      isPinnedByOrcaHostKeyStore: () => this.orcaStorePinnedGeneration === connectGeneration,
+      isPinnedByWhaleHostKeyStore: () => this.whaleStorePinnedGeneration === connectGeneration,
       probeSystemSsh: (resolved, gssapiOnly) =>
         this.doSystemSshProbeWithControlMasterRetry(connectGeneration, resolved, gssapiOnly),
       resetSystemTransportIfCurrent: () => this.resetSystemTransportIfCurrent(connectGeneration),
@@ -224,8 +224,8 @@ export abstract class SshConnectionAttempt extends SshConnectionSystemTransport 
         this.hostKeyFingerprint = fingerprint
       }
     })
-    if (verdict.pinnedByOrcaStore && isCurrentAttempt()) {
-      this.orcaStorePinnedGeneration = connectGeneration
+    if (verdict.pinnedByWhaleStore && isCurrentAttempt()) {
+      this.whaleStorePinnedGeneration = connectGeneration
     }
     return runSsh2Handshake(config, {
       label: this.target.label,

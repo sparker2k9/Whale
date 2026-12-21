@@ -35,7 +35,7 @@ vi.mock('node:fs', async (importOriginal) => {
 const describePosix = describe.skipIf(process.platform === 'win32')
 
 const VERSION = '1.2.3'
-const PAYLOAD = 'orca package payload'
+const PAYLOAD = 'whale package payload'
 const SHA512 = createHash('sha512').update(PAYLOAD).digest('base64')
 
 let recovery: typeof RecoveryModule
@@ -65,7 +65,7 @@ function capture(overrides: Record<string, unknown> = {}): LinuxPackageArtifact 
   const downloadedFile =
     typeof overrides.downloadedFile === 'string'
       ? overrides.downloadedFile
-      : path.join(downloadDir, 'orca.deb')
+      : path.join(downloadDir, 'whale.deb')
   return recovery.captureLinuxPackageArtifact({
     version: VERSION,
     files: [{ url: path.basename(downloadedFile), sha512: SHA512 }],
@@ -79,9 +79,9 @@ beforeEach(async () => {
   hashPasses.count = 0
   getPackageTypeMock.mockReset().mockReturnValue('deb')
   buildCommandMock.mockReset().mockReturnValue({ ok: true, command: 'installed command' })
-  tempRoot = await fsp.mkdtemp(path.join(os.tmpdir(), 'orca-recovery-'))
+  tempRoot = await fsp.mkdtemp(path.join(os.tmpdir(), 'whale-recovery-'))
   cacheRoot = path.join(tempRoot, 'cache')
-  updaterDir = path.join(cacheRoot, 'orca-updater')
+  updaterDir = path.join(cacheRoot, 'whale-updater')
   downloadDir = path.join(updaterDir, 'pending')
   outsideDir = path.join(tempRoot, 'outside')
   await fsp.mkdir(downloadDir, { recursive: true })
@@ -98,16 +98,16 @@ afterEach(async () => {
 
 describe('captureLinuxPackageArtifact', () => {
   it('matches a percent-encoded relative URL against the decoded basename', () => {
-    const downloadedFile = path.join(downloadDir, 'Orca Setup 1.2.3.deb')
-    capture({ downloadedFile, files: [{ url: 'Orca%20Setup%201.2.3.deb', sha512: SHA512 }] })
+    const downloadedFile = path.join(downloadDir, 'Whale Setup 1.2.3.deb')
+    capture({ downloadedFile, files: [{ url: 'Whale%20Setup%201.2.3.deb', sha512: SHA512 }] })
     expect(recovery.getTrackedLinuxPackageArtifact()?.path).toBe(downloadedFile)
   })
 
   it('refuses an ambiguous basename with two different digests', () => {
     capture({
       files: [
-        { url: 'orca.deb', sha512: SHA512 },
-        { url: 'https://mirror.example.com/orca.deb', sha512: 'conflicting-digest' }
+        { url: 'whale.deb', sha512: SHA512 },
+        { url: 'https://mirror.example.com/whale.deb', sha512: 'conflicting-digest' }
       ]
     })
     expect(recovery.getTrackedLinuxPackageArtifact()).toBeNull()
@@ -116,27 +116,27 @@ describe('captureLinuxPackageArtifact', () => {
   it('refuses a digest that cannot decode to 64 bytes', () => {
     // Invalid release metadata must not arm recovery that blames the downloaded file.
     capture({
-      files: [{ url: 'orca.deb', sha512: createHash('sha256').update(PAYLOAD).digest('base64') }]
+      files: [{ url: 'whale.deb', sha512: createHash('sha256').update(PAYLOAD).digest('base64') }]
     })
     expect(recovery.getTrackedLinuxPackageArtifact()).toBeNull()
   })
 
   it('refuses a digest with characters outside the base64 alphabet', () => {
     // Buffer.from silently drops invalid characters unless checked by a round trip.
-    capture({ files: [{ url: 'orca.deb', sha512: `${SHA512.slice(0, 4)}!${SHA512.slice(4)}` }] })
+    capture({ files: [{ url: 'whale.deb', sha512: `${SHA512.slice(0, 4)}!${SHA512.slice(4)}` }] })
     expect(recovery.getTrackedLinuxPackageArtifact()).toBeNull()
   })
 
   it('keeps a retained artifact when a later event carries a malformed digest', () => {
     capture()
-    expect(capture({ files: [{ url: 'orca.deb', sha512: 'not-a-digest' }] })).toBeNull()
+    expect(capture({ files: [{ url: 'whale.deb', sha512: 'not-a-digest' }] })).toBeNull()
     expect(recovery.getTrackedLinuxPackageArtifact()?.sha512).toBe(SHA512)
   })
 })
 
 describePosix('resolveLinuxPackageInstallInstructions', () => {
   it('reports missing when the package was deleted', async () => {
-    const filePath = await writePackage('orca.deb')
+    const filePath = await writePackage('whale.deb')
     capture()
     await fsp.rm(filePath)
     await expect(recovery.resolveLinuxPackageInstallInstructions(recoveryFor())).resolves.toEqual({
@@ -148,7 +148,7 @@ describePosix('resolveLinuxPackageInstallInstructions', () => {
 
 describePosix('digest validation', () => {
   it('rejects a package whose contents changed', async () => {
-    const filePath = await writePackage('orca.deb')
+    const filePath = await writePackage('whale.deb')
     capture()
     await fsp.writeFile(filePath, 'tampered payload')
     await expect(recovery.resolveLinuxPackageInstallInstructions(recoveryFor())).resolves.toEqual({
@@ -160,7 +160,7 @@ describePosix('digest validation', () => {
 
 describePosix('cache containment', () => {
   it('rejects a directory in place of the package', async () => {
-    await fsp.mkdir(path.join(downloadDir, 'orca.deb'))
+    await fsp.mkdir(path.join(downloadDir, 'whale.deb'))
     capture()
     await expect(recovery.resolveLinuxPackageInstallInstructions(recoveryFor())).resolves.toEqual({
       ok: false,
@@ -170,7 +170,7 @@ describePosix('cache containment', () => {
 
   it('rejects a symlink to a real package inside the cache', async () => {
     await writePackage('real.deb')
-    const linkPath = path.join(downloadDir, 'orca.deb')
+    const linkPath = path.join(downloadDir, 'whale.deb')
     await fsp.symlink(path.join(downloadDir, 'real.deb'), linkPath)
     capture()
     await expect(recovery.resolveLinuxPackageInstallInstructions(recoveryFor())).resolves.toEqual({
@@ -185,7 +185,7 @@ describePosix('pending-directory anchoring', () => {
   it('rejects a pending directory buried deeper than one level under the cache root', async () => {
     const deepPending = path.join(cacheRoot, 'evil', 'nested', 'pending')
     await fsp.mkdir(deepPending, { recursive: true })
-    const filePath = path.join(deepPending, 'orca.deb')
+    const filePath = path.join(deepPending, 'whale.deb')
     await fsp.writeFile(filePath, PAYLOAD)
     capture({ downloadedFile: filePath })
     await expect(recovery.resolveLinuxPackageInstallInstructions(recoveryFor())).resolves.toEqual({
@@ -195,13 +195,13 @@ describePosix('pending-directory anchoring', () => {
   })
 
   it('accepts a pending directory reached through a symlink that stays in the cache', async () => {
-    await writePackage('orca.deb')
+    await writePackage('whale.deb')
     await fsp.symlink(updaterDir, path.join(cacheRoot, 'link-to-updater'))
-    capture({ downloadedFile: path.join(cacheRoot, 'link-to-updater', 'pending', 'orca.deb') })
+    capture({ downloadedFile: path.join(cacheRoot, 'link-to-updater', 'pending', 'whale.deb') })
     await expect(recovery.resolveLinuxPackageInstallInstructions(recoveryFor())).resolves.toEqual({
       ok: true,
       command: 'installed command',
-      packageFileName: 'orca.deb'
+      packageFileName: 'whale.deb'
     })
   })
 })

@@ -2,7 +2,7 @@ import { delimiter, win32 as pathWin32 } from 'node:path'
 import { resolveWindowsShellStartupFamily } from '../../../shared/shell/launch/windows-terminal-shell'
 import { stripAnsiEscapeSequences } from '../../../shared/terminal/protocol/escape/ansi-escape-sequences'
 
-export const SHELL_PATH_DELIMITER = '__ORCA_SHELL_PATH__'
+export const SHELL_PATH_DELIMITER = '__WHALE_SHELL_PATH__'
 
 export function parseCapturedPath(stdout: string, pathDelimiter: string): string[] {
   // Why: rc-file banners and colored prompts can leak escapes into the captured output.

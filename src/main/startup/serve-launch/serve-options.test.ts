@@ -16,7 +16,7 @@ describe('getServeOptions json', () => {
     [['--json=0'], true],
     [['--serve-json=yes'], true]
   ])('reads %j as json %s', (flags, json) => {
-    expect(getServeOptions(['orca', '--serve', ...flags]).json).toBe(json)
+    expect(getServeOptions(['whale', '--serve', ...flags]).json).toBe(json)
   })
 })
 

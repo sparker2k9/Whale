@@ -20,23 +20,23 @@ export function powerShellCommand(
 ): string {
   const inline = encodedPowerShellCommand(script, executable)
   if (inline.length > WINDOWS_REMOTE_COMMAND_LINE_BUDGET_CHARS) {
-    // Deliver longer scripts with runWindowsScriptFile; a decompress-and-run bootstrap gets the Orca install quarantined (#23999).
+    // Deliver longer scripts with runWindowsScriptFile; a decompress-and-run bootstrap gets the Whale install quarantined (#23999).
     throw new Error(
-      `Remote Windows command needs ${inline.length} characters; Orca budgets ${WINDOWS_REMOTE_COMMAND_LINE_BUDGET_CHARS} for a line sshd hands to cmd.exe, which itself refuses more than ${CMD_EXE_COMMAND_LINE_MAX_CHARS}.`
+      `Remote Windows command needs ${inline.length} characters; Whale budgets ${WINDOWS_REMOTE_COMMAND_LINE_BUDGET_CHARS} for a line sshd hands to cmd.exe, which itself refuses more than ${CMD_EXE_COMMAND_LINE_MAX_CHARS}.`
     )
   }
   return inline
 }
 
-/** Runs a script Orca uploaded as plain text. Reading the text is not a script-file load, so execution policy does not gate it. */
+/** Runs a script Whale uploaded as plain text. Reading the text is not a script-file load, so execution policy does not gate it. */
 export function powerShellScriptFileCommand(scriptPath: string): string {
   return powerShellCommand(
     [
-      `$orcaScriptFile = ${quotePowerShellLiteral(scriptPath)}`,
-      'try { $orcaScriptText = [System.IO.File]::ReadAllText($orcaScriptFile) } catch { [Console]::Error.WriteLine($_.Exception.Message); exit 1 }',
-      'Remove-Item -LiteralPath $orcaScriptFile -Force -ErrorAction SilentlyContinue',
+      `$whaleScriptFile = ${quotePowerShellLiteral(scriptPath)}`,
+      'try { $whaleScriptText = [System.IO.File]::ReadAllText($whaleScriptFile) } catch { [Console]::Error.WriteLine($_.Exception.Message); exit 1 }',
+      'Remove-Item -LiteralPath $whaleScriptFile -Force -ErrorAction SilentlyContinue',
       // Dot-source so the script keeps top-level scope and `exit` semantics.
-      '. ([scriptblock]::Create($orcaScriptText))'
+      '. ([scriptblock]::Create($whaleScriptText))'
     ].join('; ')
   )
 }

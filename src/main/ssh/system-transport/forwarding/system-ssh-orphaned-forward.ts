@@ -1,5 +1,5 @@
-/** Recover fixed ports only from parentless processes with the exact same Orca forward/host argv; user SSH and live Orca tunnels are excluded. */
-import { parseWindowsCommandLine } from '@orca/process-host/windows-command-line'
+/** Recover fixed ports only from parentless processes with the exact same Whale forward/host argv; user SSH and live Whale tunnels are excluded. */
+import { parseWindowsCommandLine } from '@whale/process-host/windows-command-line'
 import { getFreshShellForegroundSnapshot } from '../../../../shared/process-observation/tables/process-table-snapshot-reader'
 import { readWindowsProcessTableFresh } from '../../../windows/windows-process-table'
 import {
@@ -55,7 +55,7 @@ function executableName(command: string): string {
   return splitExecutable(command).name
 }
 
-// Orca's own options that older builds omitted: LogLevel=INFO (pre #24863), `-S none`, and forward keepalives.
+// Whale's own options that older builds omitted: LogLevel=INFO (pre #24863), `-S none`, and forward keepalives.
 const LATER_ADDED_FORWARD_ARG_PAIRS: readonly (readonly [string, string])[] = [
   ['-o', 'LogLevel=INFO'],
   ['-S', 'none'],
@@ -69,8 +69,8 @@ function laterAddedForwardArgPairIndex(args: readonly string[], index: number): 
   )
 }
 
-/** Orca's leading options end after `-T` and its trailing later-added pairs; routing such as a ProxyCommand follows. */
-function orcaLeadingOptionsEnd(args: readonly string[]): number {
+/** Whale's leading options end after `-T` and its trailing later-added pairs; routing such as a ProxyCommand follows. */
+function whaleLeadingOptionsEnd(args: readonly string[]): number {
   let end = args.indexOf('-T')
   if (end === -1) {
     return 0
@@ -82,11 +82,11 @@ function orcaLeadingOptionsEnd(args: readonly string[]): number {
   return end
 }
 
-// Accept historical Orca argv: ExitOnForwardFailure=yes (pre STA-10471) or missing later-added leading pairs.
+// Accept historical Whale argv: ExitOnForwardFailure=yes (pre STA-10471) or missing later-added leading pairs.
 function normalizeForwardArgv(args: readonly string[]): string[] {
   const normalized: string[] = []
-  const leadingEnd = orcaLeadingOptionsEnd(args)
-  // Why once per pair: a duplicated pair is not argv Orca ever produced, so it must still mismatch.
+  const leadingEnd = whaleLeadingOptionsEnd(args)
+  // Why once per pair: a duplicated pair is not argv Whale ever produced, so it must still mismatch.
   const droppedPairs = new Set<number>()
   for (let index = 0; index < args.length; index += 1) {
     const pairIndex = index < leadingEnd ? laterAddedForwardArgPairIndex(args, index) : -1
@@ -112,8 +112,8 @@ function sshArgv(command: string, platform: NodeJS.Platform): string[] | null {
   return name === 'ssh' || name === 'ssh.exe' ? rest.split(' ') : null
 }
 
-/** Extra argv belongs to another SSH invocation; require the complete Orca forward. */
-function isOrcaForward(
+/** Extra argv belongs to another SSH invocation; require the complete Whale forward. */
+function isWhaleForward(
   command: string,
   expectedArgs: readonly string[],
   platform: NodeJS.Platform
@@ -147,7 +147,7 @@ function parentIsGone(
   return row.ppid <= 1 || !parent || REAPER_NAMES.has(executableName(parent.command))
 }
 
-export function findOrphanedOrcaSshForward(
+export function findOrphanedWhaleSshForward(
   rows: readonly SshForwardProcessRow[],
   expectedArgs: readonly string[],
   platform: NodeJS.Platform
@@ -156,7 +156,7 @@ export function findOrphanedOrcaSshForward(
   return (
     rows.find(
       (row) =>
-        isOrcaForward(row.command, expectedArgs, platform) && parentIsGone(row, byPid, platform)
+        isWhaleForward(row.command, expectedArgs, platform) && parentIsGone(row, byPid, platform)
     ) ?? null
   )
 }
@@ -184,15 +184,15 @@ async function waitUntilGone(
   return isGone(pid, kill)
 }
 
-/** True when an orphaned Orca forward was signalled; false means nothing was touched. */
-export async function stopOrphanedOrcaSshForward(
+/** True when an orphaned Whale forward was signalled; false means nothing was touched. */
+export async function stopOrphanedWhaleSshForward(
   localPort: number,
   expectedArgs: readonly string[],
   deps: OrphanedForwardDeps = DEFAULT_DEPS
 ): Promise<boolean> {
   const find = async (): Promise<SshForwardProcessRow | null> => {
     try {
-      return findOrphanedOrcaSshForward(await deps.listProcesses(), expectedArgs, deps.platform)
+      return findOrphanedWhaleSshForward(await deps.listProcesses(), expectedArgs, deps.platform)
     } catch {
       return null
     }
@@ -202,7 +202,7 @@ export async function stopOrphanedOrcaSshForward(
     return false
   }
   console.warn(
-    `[ssh] Stopping a forward a previous Orca left on 127.0.0.1:${localPort} (pid ${orphan.pid})`
+    `[ssh] Stopping a forward a previous Whale left on 127.0.0.1:${localPort} (pid ${orphan.pid})`
   )
   const startedAtMs = await deps.readStartTimeMs(orphan.pid)
   try {

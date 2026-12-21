@@ -34,15 +34,15 @@ afterEach(() => {
 it.skipIf(process.platform === 'win32')(
   'runs the profile on the launch PATH, so profile entries appear once',
   async () => {
-    dir = mkdtempSync(join(tmpdir(), 'orca-login-shell-'))
+    dir = mkdtempSync(join(tmpdir(), 'whale-login-shell-'))
     const rcBin = join(dir, 'rc-bin')
-    const orcaSeeded = join(dir, 'orca-seeded-bin')
+    const whaleSeeded = join(dir, 'whale-seeded-bin')
     const shell = join(dir, 'fake-shell')
     // Stands in for `zsh -ilc`: the "rc file" prepends rcBin, then the command runs.
     writeFileSync(shell, `#!/bin/sh\nexport PATH="${rcBin}:$PATH"\nexec /bin/sh -c "$2"\n`)
     chmodSync(shell, 0o755)
-    // Startup hydration already merged the profile's entries and Orca's seeded dirs into process.env.
-    process.env.PATH = [rcBin, launchPath, orcaSeeded].join(delimiter)
+    // Startup hydration already merged the profile's entries and Whale's seeded dirs into process.env.
+    process.env.PATH = [rcBin, launchPath, whaleSeeded].join(delimiter)
 
     const capture = await captureLoginShellEnvironment({ shellOverride: shell })
 
@@ -50,7 +50,7 @@ it.skipIf(process.platform === 'win32')(
     const segments = capture.env.PATH!.split(delimiter)
     expect(segments.filter((segment) => segment === rcBin)).toHaveLength(1)
     expect(segments[0]).toBe(rcBin)
-    expect(segments).toContain(orcaSeeded)
+    expect(segments).toContain(whaleSeeded)
   }
 )
 
@@ -70,9 +70,9 @@ it.skipIf(process.platform === 'win32')('a cached read builds no probe env', asy
 function fallbackShellSpawner(fallbackShell: string, primaryWorks: () => boolean) {
   return vi.fn(async (shell: string) => {
     if (shell === fallbackShell) {
-      return { ORCA_PROBE: 'fallback-shell' }
+      return { WHALE_PROBE: 'fallback-shell' }
     }
-    return primaryWorks() ? { ORCA_PROBE: 'primary' } : null
+    return primaryWorks() ? { WHALE_PROBE: 'primary' } : null
   })
 }
 
@@ -81,7 +81,7 @@ it('a fallback-shell probe never replaces a primary capture', async () => {
   configureWindowsShellPathHydration('pwsh.exe', null, fallbackShell)
   let primaryWorks = true
   const spawner = fallbackShellSpawner(fallbackShell, () => primaryWorks)
-  expect((await captureLoginShellEnvironment({ spawner })).env.ORCA_PROBE).toBe('primary')
+  expect((await captureLoginShellEnvironment({ spawner })).env.WHALE_PROBE).toBe('primary')
   const revision = loginShellEnvironmentRevision()
 
   primaryWorks = false
@@ -89,7 +89,7 @@ it('a fallback-shell probe never replaces a primary capture', async () => {
 
   expect(spawner.mock.calls.map(([shell]) => shell)).toContain(fallbackShell)
   const cached = await captureLoginShellEnvironment({ spawner, cachedOnly: true })
-  expect(cached.env.ORCA_PROBE).toBe('primary')
+  expect(cached.env.WHALE_PROBE).toBe('primary')
   expect(loginShellEnvironmentRevision()).toBe(revision)
 })
 
@@ -97,7 +97,7 @@ it('keepCaptured never reprobes a fallback-shell capture on a polling schedule',
   const fallbackShell = 'C:\\fallback-b\\powershell.exe'
   configureWindowsShellPathHydration('pwsh.exe', null, fallbackShell)
   const spawner = fallbackShellSpawner(fallbackShell, () => false)
-  expect((await captureLoginShellEnvironment({ spawner })).env.ORCA_PROBE).toBe('fallback-shell')
+  expect((await captureLoginShellEnvironment({ spawner })).env.WHALE_PROBE).toBe('fallback-shell')
   const probesAtStartup = spawner.mock.calls.length
 
   let now = Date.now()
@@ -131,5 +131,5 @@ it('recaptures while the primary shell keeps failing reuse the newest attempt wi
   // One run per 10 s window (12), each spawning the failing primary shell and the fallback shell.
   expect(spawner).toHaveBeenCalledTimes(24)
   const cached = await captureLoginShellEnvironment({ spawner, cachedOnly: true })
-  expect(cached.env.ORCA_PROBE).toBe('primary')
+  expect(cached.env.WHALE_PROBE).toBe('primary')
 })

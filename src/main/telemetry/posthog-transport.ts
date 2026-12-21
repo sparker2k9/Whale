@@ -1,11 +1,10 @@
 import { arch as osArch, platform as osPlatform, release as osRelease } from 'node:os'
 import type * as PostHogSdk from 'posthog-node'
 import { getAppEnvironment } from '../../shared/app-lifecycle/app-environment'
-import { getMainHttpClient } from '../network/http-client'
 import type { CommonProps, EventName } from '../../shared/telemetry/telemetry-event-classification'
 import { recordSharingAtLaunch, resolveConsent, type ConsentState } from './consent'
 import type { Store } from '../persistence/loading-store/store'
-import { onTeamCapabilitiesInvalidated } from '../orca-profiles/cloud-auth/active-team-capabilities'
+import { onTeamCapabilitiesInvalidated } from '../whale-profiles/cloud-auth/active-team-capabilities'
 
 const OPT_OUT_CAPTURE_ENQUEUE_TIMEOUT_MS = 1_000
 export const POSTHOG_FLUSH_AT = 20
@@ -24,11 +23,11 @@ export function buildCommonProps(
     os_release: osRelease(),
     install_id: installId,
     session_id: sid,
-    orca_channel: channel
+    whale_channel: channel
   }
 }
 
-export function waitForCaptureEnqueue(
+export function waitFWhaleptureEnqueue(
   client: PostHogSdk.PostHog,
   event: EventName,
   uuid: string
@@ -87,32 +86,10 @@ export function loadPostHogSdk(): Promise<void> {
 export const isPostHogSdkLoaded = (): boolean => sdk !== null
 
 export function createPostHogClient(writeKey: string, consent: ConsentState): PostHogSdk.PostHog {
-  if (!sdk) {
-    throw new Error('PostHog SDK is not loaded')
-  }
-  const optOutAtInit = shouldOptOutSdkAtInit(consent)
-  const client = new sdk.PostHog(writeKey, {
-    host: 'https://us.i.posthog.com',
-    isServer: false,
-    defaultOptIn: !optOutAtInit,
-    flushAt: POSTHOG_FLUSH_AT,
-    flushInterval: POSTHOG_FLUSH_INTERVAL_MS,
-    // Disable SDK GeoIP/IP enrichment to keep the wire inside the declared allow-list.
-    disableGeoip: true,
-    // Increase offline buffer from 1000 to 5000; overflow drops oldest events.
-    maxQueueSize: 5000,
-    // The SDK's default global fetch skips the desktop session's proxy; resolved per send.
-    // Omit credentials so the desktop session never attaches its cookies to telemetry.
-    fetch: (url, options) => getMainHttpClient().fetch(url, { ...options, credentials: 'omit' })
-  })
-  client.on('error', (error: unknown) => {
-    console.warn('[telemetry] PostHog client error:', error)
-  })
-
-  if (optOutAtInit) {
-    client.optOut()
-  }
-  return client
+  // Fork: telemetry removed entirely; no PostHog client is ever constructed, so nothing transmits.
+  void writeKey
+  void consent
+  throw new Error('PostHog telemetry is removed in this build')
 }
 
 /** Keeps an initialized PostHog client's opt-state aligned with live cloud teamPolicy.disableTelemetry updates. */

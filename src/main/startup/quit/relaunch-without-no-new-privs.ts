@@ -1,4 +1,4 @@
-import { spawnProcess } from '@orca/process-host'
+import { spawnProcess } from '@whale/process-host'
 import { app } from 'electron'
 import { appImageEphemeralRootOf } from '../../../shared/desktop-distribution/appimage/appimage-ephemeral-root'
 import {
@@ -10,7 +10,7 @@ import { envWithoutAppImageRuntime } from '../../pty/shell-startup/appimage-term
 
 // stdin reaches EOF when Electron tears down Node during quit, but Chromium may still hold profile
 // files such as the LevelDB and Cookies locks. So, like Electron's relauncher, also wait for this
-// process ($1) to die: the helper is its direct child (orca-provider-exec execs in place) and is
+// process ($1) to die: the helper is its direct child (whale-provider-exec execs in place) and is
 // reparented only after its last thread exits and its fds are released, whether or not it is reaped.
 const EXEC_AFTER_PARENT_DEATH = [
   'read -r _',
@@ -29,7 +29,7 @@ export function relaunchWithoutNoNewPrivs(options?: Electron.RelaunchOptions): b
   if (process.platform !== 'linux') {
     return electronRelaunch(options)
   }
-  // Electron's relauncher helper sets NO_NEW_PRIVS, which the relaunched Orca would pass to its
+  // Electron's relauncher helper sets NO_NEW_PRIVS, which the relaunched Whale would pass to its
   // daemon and every terminal, breaking sudo and rootless podman (#66269). It would also rerun a
   // FUSE-mounted AppImage's binary after the mount is torn down, and the AppImage file could not
   // mount again through setuid fusermount under NO_NEW_PRIVS.
@@ -40,7 +40,7 @@ export function relaunchWithoutNoNewPrivs(options?: Electron.RelaunchOptions): b
     [appImagePath ?? options?.execPath ?? process.execPath, ...args],
     appImagePath ? envWithoutAppImageRuntime(process.env) : process.env
   )
-  // Falls back when the helper cannot start (dev builds lack orca-provider-exec); a mount's own
+  // Falls back when the helper cannot start (dev builds lack whale-provider-exec); a mount's own
   // binary would not survive to relaunch.
   return started || (!appImagePath && electronRelaunch(options))
 }
@@ -53,7 +53,7 @@ function electronRelaunch(options?: Electron.RelaunchOptions): boolean {
 
 function spawnRelaunchHelper(command: string[], env: NodeJS.ProcessEnv): boolean {
   try {
-    // Outermost so the relaunched Orca holds no Chromium IPC socket of this process and, for a
+    // Outermost so the relaunched Whale holds no Chromium IPC socket of this process and, for a
     // mounted AppImage, no keepalive pipe that would hold the old mount and its FUSE server.
     const helper = spawnProcess({
       program: packagedLinuxProviderExecPath(),
@@ -62,7 +62,7 @@ function spawnRelaunchHelper(command: string[], env: NodeJS.ProcessEnv): boolean
         '/bin/sh',
         '-c',
         EXEC_AFTER_PARENT_DEATH,
-        'orca-relaunch',
+        'whale-relaunch',
         String(process.pid),
         ...command
       ],

@@ -1,11 +1,11 @@
-import { getOrcaPushGatewayUrl } from '../../orca-profiles/cloud-auth/profile-cloud-auth-config'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
-import type { OrcaRuntimeRpcServer } from '../../runtime/rpc/server/runtime-rpc'
+import { getWhalePushGatewayUrl } from '../../whale-profiles/cloud-auth/profile-cloud-auth-config'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
+import type { WhaleRuntimeRpcServer } from '../../runtime/rpc/server/runtime-rpc'
 import { mainProcessState as state } from '../main-process-state'
 
 // Push authenticates by host keypair, so accountless hosts must register phones too; shared startup state supplies the runtime in both modes.
-export function startDesktopPushService(runtimeRpc: OrcaRuntimeRpcServer): void {
-  const runtime: OrcaRuntimeService | null = state.core.runtime
+export function startDesktopPushService(runtimeRpc: WhaleRuntimeRpcServer): void {
+  const runtime: WhaleRuntimeService | null = state.core.runtime
   if (!runtime) {
     console.warn('[push] Background push startup skipped: runtime not started')
     return
@@ -21,7 +21,7 @@ export function startDesktopPushService(runtimeRpc: OrcaRuntimeRpcServer): void 
       const pushService = DesktopPushService.create({
         runtime,
         runtimeRpc,
-        gatewayUrl: getOrcaPushGatewayUrl(),
+        gatewayUrl: getWhalePushGatewayUrl(),
         coverage: executionHostPushCoverage
       })
       pushService?.start()

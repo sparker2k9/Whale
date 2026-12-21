@@ -59,7 +59,7 @@ await import('./updater-setup')
 
 beforeEach(() => {
   vi.useFakeTimers({ now: NOW })
-  root = mkdtempSync(join(tmpdir(), 'orca-appimage-target-'))
+  root = mkdtempSync(join(tmpdir(), 'whale-appimage-target-'))
   defineProcessValue('platform', 'linux')
   jsUpdater.checkForUpdates.mockClear()
 })
@@ -94,7 +94,7 @@ it('reports a manual update for an AppImage-marked copy launched without $APPIMA
 })
 
 it('keeps automatic remote updates for a copy launched from its AppImage', async () => {
-  const updater = await createUpdater(join(root, 'orca-linux.AppImage'))
+  const updater = await createUpdater(join(root, 'whale-linux.AppImage'))
 
   expect(updater.getRemoteServerUpdateSupport()).toEqual({
     installMode: 'interactive',

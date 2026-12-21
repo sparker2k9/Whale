@@ -16,7 +16,7 @@ let remotePath: string
 let submissions: unknown[]
 
 beforeAll(() => {
-  root = mkdtempSync(join(tmpdir(), 'orca-review-refs-'))
+  root = mkdtempSync(join(tmpdir(), 'whale-review-refs-'))
   repoPath = join(root, 'worktree')
   remotePath = join(root, 'published.git')
   const hooks = join(root, 'empty-hooks')
@@ -70,8 +70,8 @@ afterAll(() => rmSync(root, { recursive: true, force: true }))
 
 beforeEach(() => {
   submissions = []
-  vi.stubEnv('ORCA_GITEA_TOKEN', 'fixture-token')
-  vi.stubEnv('ORCA_GITEA_API_BASE_URL', 'https://codeberg.org')
+  vi.stubEnv('WHALE_GITEA_TOKEN', 'fixture-token')
+  vi.stubEnv('WHALE_GITEA_API_BASE_URL', 'https://codeberg.org')
   setMainHttpClient({
     fetch: async (_url: string | URL, init?: RequestInit) => {
       if (init?.method !== 'POST') {

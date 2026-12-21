@@ -3,7 +3,7 @@ import type { PostHog } from 'posthog-node'
 import type { CommonProps } from '../../shared/telemetry/telemetry-event-classification'
 import type { OptInVia } from '../../shared/telemetry/schemas/telemetry-property-schemas'
 import { consumeBurstToken } from './burst-cap'
-import { waitForCaptureEnqueue } from './posthog-transport'
+import { waitFWhaleptureEnqueue } from './posthog-transport'
 import { validate } from './validator'
 
 /** Enqueue opt-out directly before disabling the SDK; track would reject it under the newly stored preference. */
@@ -20,7 +20,7 @@ export async function captureOptOutBeforeSdkOptOut(
     return
   }
   const uuid = randomUUID()
-  const enqueued = waitForCaptureEnqueue(client, 'telemetry_opted_out', uuid)
+  const enqueued = waitFWhaleptureEnqueue(client, 'telemetry_opted_out', uuid)
   client.capture({
     distinctId: common.install_id,
     event: 'telemetry_opted_out',

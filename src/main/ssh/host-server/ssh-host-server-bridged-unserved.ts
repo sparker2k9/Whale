@@ -4,7 +4,7 @@ import type {
   HostServerOnConnectResult,
   HostServerTerminalVerdict
 } from './ssh-host-server-on-connect'
-import { isBridgedTerminalLinkConflict } from '../../managed-server/migration/cutover/orcad-migration-conflict-guidance'
+import { isBridgedTerminalLinkConflict } from '../../managed-server/migration/cutover/whaled-migration-conflict-guidance'
 
 export function relayTerminalReason(verdict: 'live' | 'unverifiable'): SshManagedServerRelayReason {
   return verdict === 'live' ? 'relay_terminals_live' : 'relay_terminals_unverifiable'

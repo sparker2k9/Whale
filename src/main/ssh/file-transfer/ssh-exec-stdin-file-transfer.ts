@@ -12,7 +12,7 @@ import type { RemoteHostPlatform } from '../remote-host/ssh-remote-platform'
 import { makePosixWriteFileCommand } from '../system-transport/file-transfer/system-ssh-file-binary-transfer'
 import { collectLocalUploadPlan } from '../system-transport/file-transfer/system-ssh-file-transfer'
 
-export const EXEC_STDIN_WRITE_DONE = 'ORCA_EXEC_STDIN_WRITE_DONE'
+export const EXEC_STDIN_WRITE_DONE = 'WHALE_EXEC_STDIN_WRITE_DONE'
 
 type ExecStdinOptions = { signal?: AbortSignal }
 
@@ -24,7 +24,7 @@ export function makeExecStdinWriteFileCommand(
   if (!Number.isSafeInteger(byteLength) || byteLength < 0) {
     throw new Error(`Invalid upload size: ${byteLength}`)
   }
-  const part = `${remotePath}.orca-part-${options.token}`
+  const part = `${remotePath}.whale-part-${options.token}`
   const escapedPart = quotePosixShell(part)
   const steps = [
     `mkdir -p ${quotePosixShell(posix.dirname(remotePath))}`,

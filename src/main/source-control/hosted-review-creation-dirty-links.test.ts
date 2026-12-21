@@ -20,7 +20,7 @@ describe('hasUncommittedChanges with shared links', () => {
   let worktree: string
 
   beforeEach(() => {
-    root = mkdtempSync(join(tmpdir(), 'orca-review-dirty-links-'))
+    root = mkdtempSync(join(tmpdir(), 'whale-review-dirty-links-'))
     worktree = join(root, 'worktree')
     const target = join(root, 'target')
     mkdirSync(worktree)

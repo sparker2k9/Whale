@@ -109,7 +109,7 @@ export abstract class SshChannelMultiplexerCore {
     if (this.disposed) {
       return
     }
-    if (process.env.ORCA_SSH_MUX_DEBUG === '1') {
+    if (process.env.WHALE_SSH_MUX_DEBUG === '1') {
       console.warn(
         `[ssh-mux] Disposing multiplexer (reason: ${reason})`,
         new Error('dispose trace').stack

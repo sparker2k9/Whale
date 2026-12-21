@@ -1,12 +1,12 @@
 import { dirname } from 'node:path'
-import { spawnProcess } from '@orca/process-host'
-import { forkProcess } from '@orca/process-host/fork-process'
+import { spawnProcess } from '@whale/process-host'
+import { forkProcess } from '@whale/process-host/fork-process'
 import {
   isBunAotExecutable,
   isBunStandaloneRuntime
 } from '../../shared/runtime/bun-compiled-executable'
 import { nodeModeEnv } from '../../shared/runtime/install-sibling-require'
-import { buildOrcaInternalChildArgs } from '../../shared/runtime/orcad-internal-child'
+import { buildWhaleInternalChildArgs } from '../../shared/runtime/whaled-internal-child'
 import { getSttWorkerPath } from './stt-worker-paths'
 import {
   logSttWorkerStderr,
@@ -15,13 +15,13 @@ import {
   type SttWorkerProcess
 } from './stt-worker-process'
 
-/** For orcad, which has no Electron utility processes. */
+/** For whaled, which has no Electron utility processes. */
 export function spawnSttForkedProcess(options: { cpuOnly: boolean }): SttWorkerProcess {
   const modulePath = getSttWorkerPath()
   const child = isBunAotExecutable()
     ? spawnProcess({
         program: process.execPath,
-        args: buildOrcaInternalChildArgs('run-script', [modulePath]),
+        args: buildWhaleInternalChildArgs('run-script', [modulePath]),
         cwd: dirname(process.execPath),
         serialization: 'advanced',
         stdio: ['ignore', 'ignore', 'pipe', 'ipc'],
@@ -44,7 +44,7 @@ export function spawnSttForkedProcess(options: { cpuOnly: boolean }): SttWorkerP
     send: (message) => child.connected && child.send(message, () => undefined),
     kill
   })
-  // A child stuck in native code can't hear the IPC disconnect, so orcad's exit takes it down.
+  // A child stuck in native code can't hear the IPC disconnect, so whaled's exit takes it down.
   process.once('exit', kill)
   child.once('close', () => process.off('exit', kill))
   logSttWorkerStderr(child.stderr)

@@ -2,8 +2,8 @@ import { launchProcessSpecOnWindowsWorker } from '../git/command-runner/process-
 import { buildLocalPreflightEnv } from '../ipc/preflight/preflight-local-env'
 import { EventEmitter } from 'node:events'
 import { afterEach, assert, beforeEach, expect, it, vi } from 'vitest'
-import { setSyncSpawnBoundary } from '@orca/process-host/spawn-observer'
-import { setDefaultWindowsTaskkillLauncher } from '@orca/process-host/windows-tree-kill'
+import { setSyncSpawnBoundary } from '@whale/process-host/spawn-observer'
+import { setDefaultWindowsTaskkillLauncher } from '@whale/process-host/windows-tree-kill'
 import { readAgentCliVersion } from '../agent-launch/preflight/agent-cli-version-probe'
 import { setWindowsDiscovery } from '../worker-thread-child-process/windows-discovery'
 import { queryWindowsDiscovery } from '../worker-thread-child-process/worker-thread-child-process'
@@ -37,8 +37,8 @@ function latest<T extends protocol.WorkerThreadChildRequest['type']>(type: T) {
   return message
 }
 const loginOutput = (value: string) =>
-  `__ORCA_LOGIN_SHELL_ENV_START__{"V":"${value}"}__ORCA_LOGIN_SHELL_ENV_END__`
-const pathOutput = (path: string) => `__ORCA_SHELL_PATH__${path}__ORCA_SHELL_PATH__`
+  `__WHALE_LOGIN_SHELL_ENV_START__{"V":"${value}"}__WHALE_LOGIN_SHELL_ENV_END__`
+const pathOutput = (path: string) => `__WHALE_SHELL_PATH__${path}__WHALE_SHELL_PATH__`
 function close(id: number, stdout = ''): void {
   if (stdout) {
     send({ type: 'stdout', id, chunk: Buffer.from(stdout) })
@@ -49,7 +49,7 @@ function close(id: number, stdout = ''): void {
 beforeEach(() => {
   vi.useFakeTimers()
   Object.defineProperty(process, 'platform', { value: 'win32' })
-  vi.stubEnv('ORCA_CHILD_PROCESS_WORKER_DISABLED', '0')
+  vi.stubEnv('WHALE_CHILD_PROCESS_WORKER_DISABLED', '0')
   installMainProcessLaunchers()
   messages.length = 0
 })
@@ -96,13 +96,13 @@ it('keeps an unavailable worker distinct from proven absence without a local ret
   const read = readAgentCliVersion({ program })
   await tick()
   send({ type: 'ready' })
-  vi.stubEnv('ORCA_CHILD_PROCESS_WORKER_DISABLED', '1')
+  vi.stubEnv('WHALE_CHILD_PROCESS_WORKER_DISABLED', '1')
   await expect(queryWindowsDiscovery({ kind: 'registry' })).rejects.toThrow()
   expect(await read).toEqual({ version: null })
   expect(messages).toEqual([])
   const git = { program: 'git.exe', args: ['status'] }
   for (const flag of ['1', '0']) {
-    vi.stubEnv('ORCA_CHILD_PROCESS_WORKER_DISABLED', flag)
+    vi.stubEnv('WHALE_CHILD_PROCESS_WORKER_DISABLED', flag)
     expect(launchProcessSpecOnWindowsWorker(git, undefined, () => {})).toBeTruthy()
     expect(latest('spawn').spec.program).toBe('git.exe')
     close(latest('spawn').id)
@@ -186,8 +186,8 @@ it('gates probes on selection alone and drops a late configuration', async () =>
   expect(spawned).toHaveLength(2)
   for (const { id, spec } of spawned) {
     expect(spec.program).toBe('C:\\new\\pwsh.exe')
-    expect(spec.env?.ORCA_SHELL_PATH_PROBE).toBe('1')
-    const pathProbe = spec.args.join(' ').includes('__ORCA_SHELL_PATH__')
+    expect(spec.env?.WHALE_SHELL_PATH_PROBE).toBe('1')
+    const pathProbe = spec.args.join(' ').includes('__WHALE_SHELL_PATH__')
     close(id, pathProbe ? pathOutput('new') : loginOutput('1'))
   }
   await path

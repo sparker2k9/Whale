@@ -166,7 +166,7 @@ describe('createSystemSshAskpassBridge', () => {
 
       try {
         // Invalid token over loopback TCP must be rejected without invoking requestCredential.
-        const port = Number(bridge.env.ORCA_SSH_ASKPASS_PORT)
+        const port = Number(bridge.env.WHALE_SSH_ASKPASS_PORT)
         const invalidClosed = await new Promise<string>((resolve) => {
           const sock = createConnection({ host: '127.0.0.1', port })
           let data = ''
@@ -292,10 +292,10 @@ describe('SshConnection system SSH askpass integration', () => {
   it.skipIf(process.platform === 'win32' || !findSystemSsh())(
     'authenticates real OpenSSH probe and follow-up exec without ControlMaster, and fails closed on cancel',
     async () => {
-      const dir = makeTempDir('orca-askpass-real-ssh-')
+      const dir = makeTempDir('whale-askpass-real-ssh-')
       const hostKeyPath = join(dir, 'host_key')
       const clientKeyPath = join(dir, 'client_key')
-      const secret = 'orca-pin-44129'
+      const secret = 'whale-pin-44129'
       execFileSync('ssh-keygen', ['-t', 'ed25519', '-N', '', '-f', hostKeyPath, '-q'])
       execFileSync('ssh-keygen', ['-t', 'ed25519', '-N', secret, '-f', clientKeyPath, '-q'])
       const clientPub = ssh2.utils.parseKey(readFileSync(`${clientKeyPath}.pub`))
@@ -331,7 +331,7 @@ describe('SshConnection system SSH askpass integration', () => {
               if (info.command.includes('FOLLOWUP-OK')) {
                 stream.write('FOLLOWUP-OK\n')
               } else {
-                stream.write('ORCA-SYSTEM-SSH-OK\n')
+                stream.write('WHALE-SYSTEM-SSH-OK\n')
               }
               stream.exit(0)
               stream.end()
@@ -347,7 +347,7 @@ describe('SshConnection system SSH askpass integration', () => {
         throw new Error('Expected TCP address for mock SSH server')
       }
 
-      vi.stubEnv('ORCA_SSH_FORCE_SYSTEM_TRANSPORT', '1')
+      vi.stubEnv('WHALE_SSH_FORCE_SYSTEM_TRANSPORT', '1')
       vi.stubEnv('SSH_AUTH_SOCK', '')
 
       const sshConfigPath = join(dir, 'ssh_config')
@@ -372,7 +372,7 @@ describe('SshConnection system SSH askpass integration', () => {
         mode: 0o700
       })
       chmodSync(sshWrapper, 0o700)
-      vi.stubEnv('ORCA_SYSTEM_SSH_PATH', sshWrapper)
+      vi.stubEnv('WHALE_SYSTEM_SSH_PATH', sshWrapper)
 
       const configTarget: SshTarget = {
         id: 'askpass-real-test',
@@ -451,7 +451,7 @@ describe('SshConnection system SSH askpass integration', () => {
   it.skipIf(process.platform === 'win32')(
     'answers OpenSSH FIDO2 verify-required PIN and handles presence notice during system SSH probe',
     async () => {
-      const dir = makeTempDir('orca-askpass-fido2-stub-')
+      const dir = makeTempDir('whale-askpass-fido2-stub-')
       const stubSsh = join(dir, 'fake-fido2-ssh.sh')
       writeFileSync(
         stubSsh,
@@ -468,7 +468,7 @@ describe('SshConnection system SSH askpass integration', () => {
           '  exit 255',
           'fi',
           'SSH_ASKPASS_PROMPT=none "$SSH_ASKPASS" "Confirm user presence for key ED25519-SK SHA256:abc" >/dev/null || exit 255',
-          'echo "ORCA-SYSTEM-SSH-OK"',
+          'echo "WHALE-SYSTEM-SSH-OK"',
           'exit 0',
           ''
         ].join('\n'),
@@ -476,8 +476,8 @@ describe('SshConnection system SSH askpass integration', () => {
       )
       chmodSync(stubSsh, 0o700)
 
-      vi.stubEnv('ORCA_SSH_FORCE_SYSTEM_TRANSPORT', '1')
-      vi.stubEnv('ORCA_SYSTEM_SSH_PATH', stubSsh)
+      vi.stubEnv('WHALE_SSH_FORCE_SYSTEM_TRANSPORT', '1')
+      vi.stubEnv('WHALE_SYSTEM_SSH_PATH', stubSsh)
 
       const prompts: { kind: SshCredentialKind; detail: string; echo: boolean | undefined }[] = []
       const target: SshTarget = {

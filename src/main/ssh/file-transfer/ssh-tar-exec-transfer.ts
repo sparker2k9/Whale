@@ -18,8 +18,8 @@ import { buildPaxProbeTarArchive, ZERO_EOF_BLOCKS } from './ssh-tar-ustar-format
 
 export { TarExecUnavailableError }
 
-export const TAR_EXEC_DONE = 'ORCA_TAR_EXEC_DONE'
-export const TAR_EXEC_UNAVAILABLE = 'ORCA_TAR_EXEC_UNAVAILABLE'
+export const TAR_EXEC_DONE = 'WHALE_TAR_EXEC_DONE'
+export const TAR_EXEC_UNAVAILABLE = 'WHALE_TAR_EXEC_UNAVAILABLE'
 const TAR_EXEC_UNAVAILABLE_EXIT = 127
 
 export type Ssh2TarExecHost = {
@@ -27,7 +27,7 @@ export type Ssh2TarExecHost = {
   usesSystemSshTransport: () => boolean
 }
 
-const PAX_PROBE_NAME = 'orca-pax-ok'
+const PAX_PROBE_NAME = 'whale-pax-ok'
 
 /** Encode a small binary buffer into a portable POSIX `sh` byte emitter with compact zero-run encoding. */
 function encodePosixByteEmitter(buf: Buffer): string {

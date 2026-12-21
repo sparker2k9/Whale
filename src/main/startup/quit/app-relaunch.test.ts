@@ -80,7 +80,7 @@ it('runs the committed teardown before exit after the paint delay', async () => 
 })
 
 it('persists settings accepted after relaunch preflight before forcing exit', async () => {
-  const appDir = mkdtempSync(join(tmpdir(), 'orca-relaunch-'))
+  const appDir = mkdtempSync(join(tmpdir(), 'whale-relaunch-'))
   installFakeAppEnvironment({ getPath: () => appDir })
   try {
     const { store, authority, readState } = await fixture()

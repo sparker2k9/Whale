@@ -6,7 +6,7 @@ import type {
   SshConnectionStatus
 } from '../../../shared/remote-runtime/ssh/ssh-types'
 import {
-  getOrcaControlSocketPath,
+  getWhaleControlSocketPath,
   hasPersistentUserConfiguredControlMaster,
   type SystemSshBuildArgsOptions
 } from '../system-transport/system-ssh-args'
@@ -39,8 +39,8 @@ export abstract class SshConnectionBase {
     generation: number
     sources: Promise<HostKeyTrustSources>
   } | null = null
-  /** Generation whose ssh2 attempt found an Orca-stored key for this endpoint. */
-  protected orcaStorePinnedGeneration: number | null = null
+  /** Generation whose ssh2 attempt found an Whale-stored key for this endpoint. */
+  protected whaleStorePinnedGeneration: number | null = null
   protected systemSshControlMasterDisabledForSession = false
   protected systemSshGssapiOnlyForSession = false
   protected systemSshPath: string | null = null
@@ -118,7 +118,7 @@ export abstract class SshConnectionBase {
     if (!this.useSystemSshTransport) {
       return true
     }
-    return getOrcaControlSocketPath(this.target, this.controlMasterOptions()) !== null
+    return getWhaleControlSocketPath(this.target, this.controlMasterOptions()) !== null
   }
   private controlMasterOptions(): SystemSshBuildArgsOptions {
     return {

@@ -48,11 +48,11 @@ function extractWaitForOldProcessScript(): string {
 // Both suites run POSIX shell scripts that only ever execute on Linux installs.
 describe.skipIf(process.platform === 'win32')('Linux AppImage relaunch helper patch', () => {
   it('relaunches once the old process is gone, including without procfs', () => {
-    // The outer shell plays the old Orca process: it starts the helper with its own pid and exits,
+    // The outer shell plays the old Whale process: it starts the helper with its own pid and exits,
     // so Linux reparents the helper; macOS has no /proc and must relaunch straight away.
     const output = execFileSync(
       '/bin/sh',
-      ['-c', '/bin/sh -c "$HELPER" orca-appimage-update "$$" /bin/echo relaunched &'],
+      ['-c', '/bin/sh -c "$HELPER" whale-appimage-update "$$" /bin/echo relaunched &'],
       {
         encoding: 'utf8',
         env: { ...process.env, HELPER: extractWaitForOldProcessScript() },
@@ -63,9 +63,9 @@ describe.skipIf(process.platform === 'win32')('Linux AppImage relaunch helper pa
   })
 
   it.skipIf(process.platform !== 'linux')(
-    'closes inherited non-CLOEXEC descriptors without aborting on multi-digit fds when orca-provider-exec is absent',
+    'closes inherited non-CLOEXEC descriptors without aborting on multi-digit fds when whale-provider-exec is absent',
     () => {
-      const root = mkdtempSync(join(tmpdir(), 'orca-appimage-shell-fd-'))
+      const root = mkdtempSync(join(tmpdir(), 'whale-appimage-shell-fd-'))
       tempRoots.push(root)
       const leakedLow = join(root, 'profile-lock-low.db')
       const leakedHigh = join(root, 'profile-lock-high.db')
@@ -99,7 +99,7 @@ describe.skipIf(process.platform === 'win32')('Linux AppImage relaunch helper pa
             [
               '-c',
               extractWaitForOldProcessScript(),
-              'orca-appimage-update',
+              'whale-appimage-update',
               '99999999',
               process.execPath,
               '-e',
@@ -133,11 +133,11 @@ describe.skipIf(process.platform === 'win32')('Linux AppImage relaunch helper pa
   it.skipIf(process.platform !== 'linux')(
     'keeps descriptor counts bounded and releases keepalive pipes across repeated AppImageUpdater relaunches',
     () => {
-      const root = mkdtempSync(join(tmpdir(), 'orca-appimage-relaunch-loop-'))
+      const root = mkdtempSync(join(tmpdir(), 'whale-appimage-relaunch-loop-'))
       tempRoots.push(root)
       const resourcesDir = join(root, 'resources')
       mkdirSync(join(resourcesDir, 'bin'), { recursive: true })
-      const providerExec = join(resourcesDir, 'bin', 'orca-provider-exec')
+      const providerExec = join(resourcesDir, 'bin', 'whale-provider-exec')
       execFileSync('cc', [
         '-std=c11',
         '-O2',
@@ -147,7 +147,7 @@ describe.skipIf(process.platform === 'win32')('Linux AppImage relaunch helper pa
       ])
 
       const logFile = join(root, 'generations.jsonl')
-      const appImage = join(root, 'Orca.AppImage')
+      const appImage = join(root, 'Whale.AppImage')
       const updaterModule = resolve(
         REPO_ROOT,
         'node_modules/electron-updater/out/AppImageUpdater.js'
@@ -192,10 +192,10 @@ fs.appendFileSync(logFile, JSON.stringify({
   appimage: process.env.APPIMAGE ?? null,
   argv0: process.env.ARGV0 ?? null,
   owd: process.env.OWD ?? null,
-  pathHasOldMount: (process.env.PATH || '').includes('/tmp/.mount_orca_old_')
+  pathHasOldMount: (process.env.PATH || '').includes('/tmp/.mount_whale_old_')
 }) + '\\n')
 if (gen >= 3) process.exit(0)
-const nextInstaller = path.join(root, 'Orca-next-' + gen + '.AppImage')
+const nextInstaller = path.join(root, 'Whale-next-' + gen + '.AppImage')
 fs.copyFileSync(appImage, nextInstaller)
 fs.chmodSync(nextInstaller, 0o755)
 const origLoad = Module._load
@@ -205,10 +205,10 @@ Module._load = function(req, parent, isMain) {
 }
 process.resourcesPath = resourcesDir
 process.env.APPIMAGE = appImage
-process.env.APPDIR = '/tmp/.mount_orca_old_' + gen
+process.env.APPDIR = '/tmp/.mount_whale_old_' + gen
 process.env.ARGV0 = appImage
 process.env.OWD = root
-process.env.PATH = '/tmp/.mount_orca_old_' + gen + '/usr/bin:' + (process.env.PATH || '')
+process.env.PATH = '/tmp/.mount_whale_old_' + gen + '/usr/bin:' + (process.env.PATH || '')
 process.env.NODE_CHANNEL_FD = '999'
 process.env.NEXT_GEN = String(gen + 1)
 const { AppImageUpdater } = require(${JSON.stringify(updaterModule)})
@@ -316,7 +316,7 @@ function runAfterInstall(root: string): void {
     'utf8'
   )
     .replaceAll('/opt/', `${root}/opt/`)
-    .replaceAll('/usr/bin/orca-ide', `${root}/usr/bin/orca-ide`)
+    .replaceAll('/usr/bin/whale-ide', `${root}/usr/bin/whale-ide`)
   execFileSync('bash', ['-c', script], { encoding: 'utf8', stdio: 'pipe' })
 }
 
@@ -324,12 +324,12 @@ function installTree(directory: string): void {
   mkdirSync(join(directory, 'resources', 'bin'), { recursive: true })
   writeFileSync(join(directory, 'chrome-sandbox'), '')
   chmodSync(join(directory, 'chrome-sandbox'), 0o755)
-  writeFileSync(join(directory, 'resources', 'bin', 'orca-ide'), '#!/bin/sh\n')
-  chmodSync(join(directory, 'resources', 'bin', 'orca-ide'), 0o755)
+  writeFileSync(join(directory, 'resources', 'bin', 'whale-ide'), '#!/bin/sh\n')
+  chmodSync(join(directory, 'resources', 'bin', 'whale-ide'), 0o755)
 }
 
 function scratchRoot(): string {
-  const root = mkdtempSync(join(tmpdir(), 'orca-after-install-'))
+  const root = mkdtempSync(join(tmpdir(), 'whale-after-install-'))
   tempRoots.push(root)
   mkdirSync(join(root, 'opt'), { recursive: true })
   mkdirSync(join(root, 'usr', 'bin'), { recursive: true })
@@ -341,24 +341,24 @@ describe.skipIf(process.platform === 'win32')('Linux after-install.sh packaging 
     const root = scratchRoot()
     const outside = join(root, 'outside')
     installTree(outside)
-    symlinkSync(outside, join(root, 'opt', 'Orca'))
+    symlinkSync(outside, join(root, 'opt', 'Whale'))
 
     runAfterInstall(root)
 
     expect(statSync(join(outside, 'chrome-sandbox')).mode & 0o7777).toBe(0o755)
-    expect(existsSync(join(root, 'usr', 'bin', 'orca-ide'))).toBe(false)
+    expect(existsSync(join(root, 'usr', 'bin', 'whale-ide'))).toBe(false)
   })
 
   it('never registers the CLI through a symlinked resources directory', () => {
     const root = scratchRoot()
     const outside = join(root, 'outside')
     installTree(outside)
-    const install = join(root, 'opt', 'Orca')
+    const install = join(root, 'opt', 'Whale')
     mkdirSync(install)
     symlinkSync(join(outside, 'resources'), join(install, 'resources'))
 
     runAfterInstall(root)
 
-    expect(existsSync(join(root, 'usr', 'bin', 'orca-ide'))).toBe(false)
+    expect(existsSync(join(root, 'usr', 'bin', 'whale-ide'))).toBe(false)
   })
 })

@@ -16,12 +16,12 @@ import { windowsRelayConnectCommand } from './ssh-relay-windows-launch-command'
 import { listRemoteInstallBaseDirsCommand } from '../../../managed-server/install/remote-install-gc-listing-command'
 import { joinRemotePath, type RemoteHostPlatform } from '../../remote-host/ssh-remote-platform'
 import { isNodeRuntimeTarget } from '../../../../shared/node-runtime/node-runtime-pin'
-import { orcadNodeRuntimeExecutable } from '../../../../shared/remote-runtime/orcad-distribution/orcad-artifacts'
+import { whaledNodeRuntimeExecutable } from '../../../../shared/remote-runtime/whaled-distribution/whaled-artifacts'
 import {
   nodeRuntimeStoreDir,
   remoteNodeRuntimePresentCommand
-} from '../../../managed-server/install/orcad-remote-node-runtime'
-import { REMOTE_NODE_RUNTIME_READY } from '../../../managed-server/install/orcad-remote-node-runtime-report'
+} from '../../../managed-server/install/whaled-remote-node-runtime'
+import { REMOTE_NODE_RUNTIME_READY } from '../../../managed-server/install/whaled-remote-node-runtime-report'
 import { resolveRemoteNodePath } from '../../remote-host/node-toolchain/ssh-remote-node-resolution'
 
 const MAX_CENSUS_PIPES = 32
@@ -129,7 +129,7 @@ export async function windowsCensusNodePath(
       signal
     }).catch(() => '')
     if (present.trim() === REMOTE_NODE_RUNTIME_READY) {
-      return joinRemotePath(host, runtimeDir, orcadNodeRuntimeExecutable(target))
+      return joinRemotePath(host, runtimeDir, whaledNodeRuntimeExecutable(target))
     }
   }
   return resolveRemoteNodePath(conn, host, { signal }).catch(() => null)

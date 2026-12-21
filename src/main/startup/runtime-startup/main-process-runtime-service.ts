@@ -15,12 +15,12 @@ import {
 import { LOCAL_EXECUTION_HOST_ID } from '../../../shared/execution-host/execution-host'
 import { sessionSearchScopeCatalogFromStore } from '../../ai-vault-search/scope/session-search-store-scope-catalog'
 import { getCanonicalUserDataPath } from '../../persistence/loading-store/user-data-path'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { setWindowOwnershipReader } from '../../runtime/window-ownership/window-ownership-reader'
 import { clearProviderPtyState } from '../../ipc/pty/provider/state-cleanup'
 import { agentHookServer } from '../../agent-hooks/server/agent-hook-server'
 import { loadAgentSessionClaimSigner } from '../../runtime/agent-session/ownership/agent-session-claim-identity'
-import { getProfileUserDataPath } from '../../orca-profiles/profile-storage-paths'
+import { getProfileUserDataPath } from '../../whale-profiles/profile-storage-paths'
 import type { Store } from '../../persistence/loading-store/store'
 import type { StatsCollector } from '../../stats/collector'
 import type { DesktopCore } from '../../core-desktop/desktop-core'
@@ -33,7 +33,7 @@ import { createOrchestrationEnvironmentTransport } from '../../ipc/runtime-envir
 import { createRemoteServerLayoutTransport } from '../../ipc/runtime-environments/workspace-layout/remote-server-layout-transport'
 import { trackRuntimeEnvironmentVerifiedTransitions } from '../../ipc/runtime-environments/status/runtime-environment-verified-transitions'
 import { onRuntimeEnvironmentStatusPublished } from '../../ipc/runtime-environments/status/runtime-environment-status-owner'
-import { installWslOrcadAccountShim } from '../wsl-startup/wsl-orcad-account-env-wiring'
+import { installWslWhaledAccountShim } from '../wsl-startup/wsl-whaled-account-env-wiring'
 import { codexStructuredLaunchHomeResolvers } from '../agent-accounts/codex-launch-preparation'
 import { recordObservedAgentStatusPaneIdentity } from '../../runtime/terminal/identity/agent-status-observed-pane-identity'
 import { bindTerminalPaneStatusLifecycle } from '../../ipc/pty/pane/terminal-pane-status-lifecycle'
@@ -47,7 +47,7 @@ import {
   attachSharedRuntimeHostPorts,
   bindSharedRuntimeAgentHooks,
   configureSharedCloudServices,
-  createSharedOrcaRuntime
+  createSharedWhaleRuntime
 } from '../../backend/shared-runtime-construction'
 
 export type DesktopRuntimeServiceDeps = {
@@ -55,7 +55,7 @@ export type DesktopRuntimeServiceDeps = {
   stats: StatsCollector
   userDataPath: string
   isPackaged: boolean
-  servedOrcaProfileId: string | undefined
+  servedWhaleProfileId: string | undefined
   desktopHost: RuntimeDesktopHostPorts
   awaitLocalPtyProviderStartup?: () => Promise<void>
   registerCleanup: (cleanup: () => void) => void
@@ -64,12 +64,12 @@ export type DesktopRuntimeServiceDeps = {
 export function initializeMainProcessRuntime(
   core: DesktopCore,
   deps: DesktopRuntimeServiceDeps
-): OrcaRuntimeService {
+): WhaleRuntimeService {
   const { store, stats, userDataPath } = deps
   // Desktop and headless serve alike: whichever runs the profile's cleanup reports through here.
   installLegacyJournalRetirementReporting()
   // Process-scope subscription covers desktop, headless serve and fleet status.
-  const { runtime, observedPaneIdentities } = createSharedOrcaRuntime({
+  const { runtime, observedPaneIdentities } = createSharedWhaleRuntime({
     store,
     stats,
     agentSessionClaimSigner: loadAgentSessionClaimSigner(
@@ -78,7 +78,7 @@ export function initializeMainProcessRuntime(
     ),
     agentHookServer,
     attestAgentHookCompatibilityAuthority: true,
-    servedOrcaProfileId: deps.servedOrcaProfileId,
+    servedWhaleProfileId: deps.servedWhaleProfileId,
     skillTransactionRecovery: core.skillTransactionRecovery,
     // Paired/local settings writes must reconcile the scanner child through the same path.
     applySessionSearchSettings: applySessionSearchSettingsChange,
@@ -216,7 +216,7 @@ export function initializeMainProcessRuntime(
 
 export function configureRuntimeServices(
   core: DesktopCore,
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   {
     store,
     userDataPath,
@@ -235,7 +235,7 @@ export function configureRuntimeServices(
     getSettings: () => store.getSettings()
   })
   runtime.setAccountServices({ claudeAccounts, codexAccounts, rateLimits })
-  installWslOrcadAccountShim(store)
+  installWslWhaledAccountShim(store)
   runtime.setCommitMessageAgentEnvironmentResolvers({
     // Resolve every Codex launch through runtime-home, including default-account hooks/auth.
     prepareForCodexLaunch: async (target) => {

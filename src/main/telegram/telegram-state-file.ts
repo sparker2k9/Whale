@@ -1,4 +1,4 @@
-// Atomic private-mode file writer for ~/.orca/telegram/state.json.
+// Atomic private-mode file writer for ~/.whale/telegram/state.json.
 import { randomBytes } from 'node:crypto'
 import { chmod, mkdir, open, rename, rm } from 'node:fs/promises'
 import { dirname } from 'node:path'

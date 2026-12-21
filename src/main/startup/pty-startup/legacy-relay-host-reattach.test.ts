@@ -85,7 +85,7 @@ describeUnix(
 
     it('finds an older-version relay host holding an agent, reattaches without returning unknown, and retires it once drained', async () => {
       vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'], shouldAdvanceTime: true })
-      const userDataDir = await mkdtemp(join(os.tmpdir(), 'orca-legacy-relay-wire-'))
+      const userDataDir = await mkdtemp(join(os.tmpdir(), 'whale-legacy-relay-wire-'))
       tempDirs.push(userDataDir)
       setAppEnvironment({
         isPackaged: () => false,
@@ -260,7 +260,7 @@ describeUnix(
     })
 
     it('preserves disconnected relay-capable adapter clients in route.all() and reconnects them in route.current()', async () => {
-      const userDataDir = await mkdtemp(join(os.tmpdir(), 'orca-disconnected-relay-route-'))
+      const userDataDir = await mkdtemp(join(os.tmpdir(), 'whale-disconnected-relay-route-'))
       tempDirs.push(userDataDir)
       setAppEnvironment({
         isPackaged: () => false,

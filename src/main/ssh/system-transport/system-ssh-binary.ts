@@ -1,7 +1,7 @@
 import { accessSync, constants, existsSync, statSync } from 'node:fs'
 import { access, stat } from 'node:fs/promises'
 import { posix, win32 } from 'node:path'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 
 const SECURITY_KEY_PROBE_TIMEOUT_MS = 3_000
 const SECURITY_KEY_PROVIDER_CACHE_MAX = 64
@@ -157,8 +157,8 @@ function probeBinarySecurityKeyProvider(sshPath: string, host: string): Promise<
 }
 
 export function findSystemSsh(): string | null {
-  if (process.env.ORCA_SYSTEM_SSH_PATH) {
-    return process.env.ORCA_SYSTEM_SSH_PATH
+  if (process.env.WHALE_SYSTEM_SSH_PATH) {
+    return process.env.WHALE_SYSTEM_SSH_PATH
   }
   for (const candidate of systemSshPaths(process.platform)) {
     if (existsSync(candidate)) {
@@ -174,8 +174,8 @@ export async function findSystemSshForSecurityKey(options?: {
   candidates?: readonly string[]
   probe?: (sshPath: string) => Promise<boolean>
 }): Promise<string | null> {
-  if (!options?.candidates && process.env.ORCA_SYSTEM_SSH_PATH) {
-    return process.env.ORCA_SYSTEM_SSH_PATH
+  if (!options?.candidates && process.env.WHALE_SYSTEM_SSH_PATH) {
+    return process.env.WHALE_SYSTEM_SSH_PATH
   }
   const candidates = options?.candidates ?? (await listSystemSshCandidatesAsync(process.platform))
   if (candidates.length === 0) {

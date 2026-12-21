@@ -208,7 +208,7 @@ export function startTerminalRuntimeStartupServices(): WindowsDesktopStartupServ
   logStartupMilestone('first-window-startup-services-start')
   const startupServices = startFirstWindowStartupServices({
     // Desktop/serve must adopt existing persistent providers before terminals or renderers exist;
-    // clean idle desktop profiles defer spawning `orcad` until first local PTY or relay demand.
+    // clean idle desktop profiles defer spawning `whaled` until first local PTY or relay demand.
     startDaemonPtyProvider: async (signal) => {
       const startupEpoch = getDaemonLifecycleEpoch()
       const launchSignal = getHostDaemonLaunchSignal()
@@ -262,7 +262,7 @@ export function startTerminalRuntimeStartupServices(): WindowsDesktopStartupServ
         armDeferredStartup()
       }
     },
-    // Restored PTYs need live ORCA_AGENT_HOOK_* endpoint state before reconnecting.
+    // Restored PTYs need live WHALE_AGENT_HOOK_* endpoint state before reconnecting.
     startAgentHookServer: async () => {
       const settings = state.store?.getSettings()
       logStartupMilestone('startup-service-start', { service: 'agent-hook-server' })
@@ -273,7 +273,7 @@ export function startTerminalRuntimeStartupServices(): WindowsDesktopStartupServ
       await agentHookServer.start({
         statusHooksEnabled: isAgentStatusHooksEnabled(settings),
         env: app.isPackaged ? 'production' : 'development',
-        // Hooks read this file at invocation to reach the new process after restart; namespace dev worktrees sharing orca-dev.
+        // Hooks read this file at invocation to reach the new process after restart; namespace dev worktrees sharing whale-dev.
         userDataPath: app.getPath('userData'),
         endpointNamespace: state.devAgentHookEndpointNamespace
       })

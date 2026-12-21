@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { IpcMainInvokeEvent } from 'electron'
-import type { PersistedUIState } from '../../shared/orca-profiles/persisted-ui-state-types'
+import type { PersistedUIState } from '../../shared/whale-profiles/persisted-ui-state-types'
 import type { IpcHandleListener } from '../ipc/lazy-ipc-handle-group'
 import type { Store } from '../persistence/loading-store/store'
 import type { StatsCollector } from '../stats/collector'
@@ -14,12 +14,12 @@ const mocks = vi.hoisted(() => {
   const state: {
     windows: MockWindow[]
     mainWin: MockWindow | null
-    checkOrcaStarred: ReturnType<typeof vi.fn<() => Promise<boolean | null>>>
+    checkWhaleStarred: ReturnType<typeof vi.fn<() => Promise<boolean | null>>>
     runStarNagDirectStarAttempt: ReturnType<typeof vi.fn<() => Promise<boolean>>>
   } = {
     windows: [],
     mainWin: null,
-    checkOrcaStarred: vi.fn<() => Promise<boolean | null>>(async () => null),
+    checkWhaleStarred: vi.fn<() => Promise<boolean | null>>(async () => null),
     runStarNagDirectStarAttempt: vi.fn<() => Promise<boolean>>(async () => true)
   }
   return state
@@ -39,8 +39,8 @@ vi.mock('../window/app-window-registry', () => ({
   isAppWindowRendererCrashed: () => false
 }))
 
-vi.mock('../github/client/fetch/orca-star', () => ({
-  checkOrcaStarred: () => mocks.checkOrcaStarred()
+vi.mock('../github/client/fetch/whale-star', () => ({
+  checkWhaleStarred: () => mocks.checkWhaleStarred()
 }))
 
 vi.mock('./direct-star-attempt', () => ({
@@ -117,7 +117,7 @@ function createHarness(initialUI: Partial<PersistedUIState> = {}) {
 
 describe('StarNagService hide broadcasts', () => {
   beforeEach(() => {
-    mocks.checkOrcaStarred.mockReset()
+    mocks.checkWhaleStarred.mockReset()
     mocks.runStarNagDirectStarAttempt.mockReset()
   })
 
@@ -153,8 +153,8 @@ describe('StarNagService hide broadcasts', () => {
 
 describe('StarNagService agent value moment', () => {
   beforeEach(() => {
-    mocks.checkOrcaStarred.mockReset()
-    mocks.checkOrcaStarred.mockResolvedValue(false)
+    mocks.checkWhaleStarred.mockReset()
+    mocks.checkWhaleStarred.mockResolvedValue(false)
     mocks.mainWin = makeWindow(1)
     mocks.windows = [mocks.mainWin]
   })
@@ -230,7 +230,7 @@ describe('StarNagService agent value moment', () => {
 
   it('returns busy rather than skipped when another star-nag evaluation is already running', async () => {
     const firstCheck = Promise.withResolvers<boolean | null>()
-    mocks.checkOrcaStarred.mockReturnValueOnce(firstCheck.promise)
+    mocks.checkWhaleStarred.mockReturnValueOnce(firstCheck.promise)
     const { invoke, getUI } = createHarness({ onboardingSettled: true, starNagCleanAgentRuns: 2 })
 
     const first = invoke('star-nag:agentValueMoment', 1)

@@ -4,12 +4,12 @@ import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { BotSchema, type Bot } from '../../shared/bot-types'
 import { BOT_TELEGRAM_OFF } from '../../shared/connector-bot-telegram-contract'
-import { ORCA_CLOUD_TELEGRAM_CONNECTOR_FLAG } from '../../shared/orca-profiles/orca-cloud-capabilities'
-import { createDefaultLocalOrcaProfile } from '../../shared/orca-profiles/orca-profiles'
+import { WHALE_CLOUD_TELEGRAM_CONNECTOR_FLAG } from '../../shared/whale-profiles/whale-cloud-capabilities'
+import { createDefaultLocalWhaleProfile } from '../../shared/whale-profiles/whale-profiles'
 import {
   initializeActiveTeamProfile,
   observeActiveTeamSession
-} from '../orca-profiles/cloud-auth/active-team-capabilities'
+} from '../whale-profiles/cloud-auth/active-team-capabilities'
 import type { ExternalConversationSeam } from '../external-conversations/external-conversation-seam'
 import type { RpcContext } from '../runtime/rpc/core'
 import { BOT_TELEGRAM_METHODS } from '../runtime/rpc/methods/bots-telegram'
@@ -136,7 +136,7 @@ describe('installTelegramHost', () => {
   })
 
   it('is ON by default with zero startup load when unconfigured, and stays OFF when explicitly disabled', async () => {
-    const prev = process.env.ORCA_TELEGRAM_CONNECTOR
+    const prev = process.env.WHALE_TELEGRAM_CONNECTOR
     const stateRpc = BOT_TELEGRAM_METHODS.find((m) => m.name === 'bots.telegram.state')!
     const runState = (lifecycle: ReturnType<typeof installTelegramHost>) =>
       stateRpc.handler(
@@ -149,7 +149,7 @@ describe('installTelegramHost', () => {
       )
 
     try {
-      delete process.env.ORCA_TELEGRAM_CONNECTOR
+      delete process.env.WHALE_TELEGRAM_CONNECTOR
       const defaultLoad = vi.fn()
       const defaultInstalled = installTelegramHost({
         deps: {
@@ -166,7 +166,7 @@ describe('installTelegramHost', () => {
       defaultInstalled.stop()
 
       for (const offValue of ['0', 'false']) {
-        process.env.ORCA_TELEGRAM_CONNECTOR = offValue
+        process.env.WHALE_TELEGRAM_CONNECTOR = offValue
         const offLoad = vi.fn()
         const offInstalled = installTelegramHost({
           deps: {
@@ -184,25 +184,25 @@ describe('installTelegramHost', () => {
       }
     } finally {
       if (prev !== undefined) {
-        process.env.ORCA_TELEGRAM_CONNECTOR = prev
+        process.env.WHALE_TELEGRAM_CONNECTOR = prev
       } else {
-        delete process.env.ORCA_TELEGRAM_CONNECTOR
+        delete process.env.WHALE_TELEGRAM_CONNECTOR
       }
     }
   })
 
   it('closes a running Telegram host when the cloud off-switch flips to false', async () => {
-    const prev = process.env.ORCA_TELEGRAM_CONNECTOR
+    const prev = process.env.WHALE_TELEGRAM_CONNECTOR
     const identity = {
       userId: 'user_test_tg_flip',
       cloudProfileId: 'cloud_test_tg_flip',
       email: 'tester@example.test',
       linkedAt: 1
     }
-    const profile = { ...createDefaultLocalOrcaProfile(1), cloud: identity }
+    const profile = { ...createDefaultLocalWhaleProfile(1), cloud: identity }
     const setFlag = async (flagValue: boolean | null): Promise<void> => {
       observeActiveTeamSession(
-        '/orca',
+        '/whale',
         profile.id,
         flagValue === null
           ? undefined
@@ -212,7 +212,7 @@ describe('installTelegramHost', () => {
               expiresAt: 2,
               identity,
               capabilities: {
-                flags: { [ORCA_CLOUD_TELEGRAM_CONNECTOR_FLAG]: flagValue },
+                flags: { [WHALE_CLOUD_TELEGRAM_CONNECTOR_FLAG]: flagValue },
                 refreshedAt: 1
               }
             }
@@ -231,8 +231,8 @@ describe('installTelegramHost', () => {
     const onInstance = vi.fn()
     const stateRpc = BOT_TELEGRAM_METHODS.find((m) => m.name === 'bots.telegram.state')!
 
-    delete process.env.ORCA_TELEGRAM_CONNECTOR
-    initializeActiveTeamProfile('/orca', profile)
+    delete process.env.WHALE_TELEGRAM_CONNECTOR
+    initializeActiveTeamProfile('/whale', profile)
     await setFlag(null)
     const installed = installTelegramHost({
       deps: {
@@ -271,25 +271,25 @@ describe('installTelegramHost', () => {
       installed.stop()
       await setFlag(null)
       if (prev !== undefined) {
-        process.env.ORCA_TELEGRAM_CONNECTOR = prev
+        process.env.WHALE_TELEGRAM_CONNECTOR = prev
       } else {
-        delete process.env.ORCA_TELEGRAM_CONNECTOR
+        delete process.env.WHALE_TELEGRAM_CONNECTOR
       }
     }
   })
 
   it('fences an in-flight token setup when the cloud off-switch retires the host', async () => {
-    const prev = process.env.ORCA_TELEGRAM_CONNECTOR
+    const prev = process.env.WHALE_TELEGRAM_CONNECTOR
     const identity = {
       userId: 'user_test_tg_fence',
       cloudProfileId: 'cloud_test_tg_fence',
       email: 'tester@example.test',
       linkedAt: 1
     }
-    const profile = { ...createDefaultLocalOrcaProfile(1), cloud: identity }
+    const profile = { ...createDefaultLocalWhaleProfile(1), cloud: identity }
     const setFlag = async (flagValue: boolean | null): Promise<void> => {
       observeActiveTeamSession(
-        '/orca',
+        '/whale',
         profile.id,
         flagValue === null
           ? undefined
@@ -299,7 +299,7 @@ describe('installTelegramHost', () => {
               expiresAt: 2,
               identity,
               capabilities: {
-                flags: { [ORCA_CLOUD_TELEGRAM_CONNECTOR_FLAG]: flagValue },
+                flags: { [WHALE_CLOUD_TELEGRAM_CONNECTOR_FLAG]: flagValue },
                 refreshedAt: 1
               }
             }
@@ -344,8 +344,8 @@ describe('installTelegramHost', () => {
       })
     }
 
-    delete process.env.ORCA_TELEGRAM_CONNECTOR
-    initializeActiveTeamProfile('/orca', profile)
+    delete process.env.WHALE_TELEGRAM_CONNECTOR
+    initializeActiveTeamProfile('/whale', profile)
     await setFlag(null)
     const installed = installTelegramHost({
       deps: {
@@ -388,9 +388,9 @@ describe('installTelegramHost', () => {
       installed.stop()
       await setFlag(null)
       if (prev !== undefined) {
-        process.env.ORCA_TELEGRAM_CONNECTOR = prev
+        process.env.WHALE_TELEGRAM_CONNECTOR = prev
       } else {
-        delete process.env.ORCA_TELEGRAM_CONNECTOR
+        delete process.env.WHALE_TELEGRAM_CONNECTOR
       }
     }
   })

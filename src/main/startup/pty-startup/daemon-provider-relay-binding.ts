@@ -159,7 +159,7 @@ export function installDesktopDaemonProviderRoutes(): void {
       },
       appVersion: app.getVersion(),
       idleStopMs: () => nativeChatIdleStopMs(state.store?.getSettings()),
-      heldByNewerOrca: (instance) => newerDaemonUnreachable(instance)
+      heldByNewerWhale: (instance) => newerDaemonUnreachable(instance)
     })
     // Bots' tool grants kept by the daemon for agents that outlive the app; deleted bots' are dropped.
     configureKeptToolGrants({ bots: () => state.store?.getBots() ?? null })

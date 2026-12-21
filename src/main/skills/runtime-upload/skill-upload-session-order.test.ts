@@ -6,7 +6,7 @@ import { expect, it } from 'vitest'
 import { SkillUploadSessionService } from './skill-upload-session-service'
 
 it('commits exact bytes when a chunk and its retry reach one upload together', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-upload-order-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-upload-order-'))
   const service = new SkillUploadSessionService(root)
   try {
     const bytes = Buffer.from('compressed archive bytes')

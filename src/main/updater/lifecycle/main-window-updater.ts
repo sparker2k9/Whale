@@ -11,8 +11,8 @@ import {
   getActiveTeamCapabilities,
   getActiveTeamProfileScope,
   onTeamCapabilitiesInvalidated
-} from '../../orca-profiles/cloud-auth/active-team-capabilities'
-import { getOrcaProfileDirectory } from '../../orca-profiles/profile-storage-paths'
+} from '../../whale-profiles/cloud-auth/active-team-capabilities'
+import { getWhaleProfileDirectory } from '../../whale-profiles/profile-storage-paths'
 import { loadUpdaterService } from '../updater-service-slot'
 import {
   markUpdaterSetupRegistered,
@@ -21,7 +21,7 @@ import {
 import { memoizeSuccessfulLoad } from '../../../shared/concurrency/memoize-successful-load'
 import type { PreQuitCleanupFailureMode, UpdateInstallMode } from './updater-state'
 import type { UpdaterSetupOptions } from './updater-setup'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { hasWorkingUpdateAgents } from './update-agent-activity'
 import type {
   getEmergencyUpdateFloor,
@@ -128,8 +128,8 @@ function buildUpdaterSetupOptions(
         return (
           scope && {
             file: join(
-              getOrcaProfileDirectory(scope.profileId, scope.root),
-              'required-orca-update.json'
+              getWhaleProfileDirectory(scope.profileId, scope.root),
+              'required-whale-update.json'
             ),
             accountId: scope.userId
           }
@@ -185,7 +185,7 @@ async function setupAutoUpdaterWithAppProxy(
 /** Headless serve has no window-driven setup; defer the slow require past readiness so remote updater support becomes available (#22261). */
 export function setupHeadlessServeAutoUpdater(
   nativeSettings: NativeSettingsProjection,
-  runtime: Pick<OrcaRuntimeService, 'getAgentStatusSnapshotFn'>,
+  runtime: Pick<WhaleRuntimeService, 'getAgentStatusSnapshotFn'>,
   options: UpdaterSetupHooks
 ): void {
   setImmediate(() => {

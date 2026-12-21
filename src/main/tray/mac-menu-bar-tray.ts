@@ -28,7 +28,7 @@ export class MacMenuBarTray {
   private encoded: { image: NativeImage; images: MenuBarSnapshot['images'] } | null = null
   private readonly suspend = (): void => this.owner.deadline.suspend()
   private readonly resume = (): void => this.owner.deadline.resume()
-  // Liveness is checked only when the user comes back to Orca, never on a timer.
+  // Liveness is checked only when the user comes back to Whale, never on a timer.
   private readonly probe = (): void => this.owner.probe()
 
   constructor(
@@ -40,8 +40,8 @@ export class MacMenuBarTray {
   ) {
     this.image = image
     this.owner = new MacMenuBarProcess({
-      qa: process.env.ORCA_E2E_MENU_BAR === '1' && Boolean(process.env.ORCA_E2E_USER_DATA_DIR),
-      executable: app.isPackaged ? undefined : process.env.ORCA_DEV_MENU_BAR_EXECUTABLE,
+      qa: process.env.WHALE_E2E_MENU_BAR === '1' && Boolean(process.env.WHALE_E2E_USER_DATA_DIR),
+      executable: app.isPackaged ? undefined : process.env.WHALE_DEV_MENU_BAR_EXECUTABLE,
       ...callbacks,
       onAction: (action: MenuBarAction) => this.menu.find((item) => item.id === action)?.click?.()
     })

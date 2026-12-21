@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { GlobalSettings } from '../../shared/settings/global-settings-types'
-import { getDefaultSettings } from '../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../shared/whale-profiles/constants'
 import { appOpenedSchema } from '../../shared/telemetry/schemas/telemetry-app-event-schemas'
 import {
   AUTOMATIC_ACCOUNT_SWITCH_CONTINUED_RESULTS,
@@ -370,7 +370,7 @@ describe('automatic account switch telemetry schemas', () => {
 
 describe('automatic account switch telemetry end-to-end client behavior', () => {
   const CLEAR_ENV_VARS = [
-    'ORCA_TELEMETRY_DISABLED',
+    'WHALE_TELEMETRY_DISABLED',
     'DO_NOT_TRACK',
     'CI',
     'GITHUB_ACTIONS',
@@ -385,8 +385,8 @@ describe('automatic account switch telemetry end-to-end client behavior', () => 
   beforeEach(() => {
     vi.resetModules()
     fakeInstances.length = 0
-    vi.stubGlobal('ORCA_BUILD_IDENTITY', 'stable')
-    vi.stubGlobal('ORCA_POSTHOG_WRITE_KEY', 'phc_test_key')
+    vi.stubGlobal('WHALE_BUILD_IDENTITY', 'stable')
+    vi.stubGlobal('WHALE_POSTHOG_WRITE_KEY', 'phc_test_key')
     for (const envVar of CLEAR_ENV_VARS) {
       vi.stubEnv(envVar, '')
     }

@@ -9,7 +9,7 @@ import {
 } from './telegram-api-types'
 
 export const DEFAULT_TELEGRAM_API_BASE_URL = 'https://api.telegram.org'
-export const TELEGRAM_API_BASE_URL_ENV = 'ORCA_TELEGRAM_API_BASE_URL'
+export const TELEGRAM_API_BASE_URL_ENV = 'WHALE_TELEGRAM_API_BASE_URL'
 export const TELEGRAM_MAX_INBOUND_FILE_BYTES = 20 * 1024 * 1024
 export const DEFAULT_TELEGRAM_REQUEST_TIMEOUT_MS = 30_000
 export const TELEGRAM_UPLOAD_TIMEOUT_MS = 120_000

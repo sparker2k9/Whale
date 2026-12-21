@@ -1,13 +1,13 @@
 import { app } from 'electron'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../runtime/whale-runtime'
 import { agentSessionRecordStoreHostServing } from '../../runtime/agent-session/records/agent-session-record-store-serving'
 import { isHostShuttingDown } from '../quit/host-shutdown-state'
 import { mainProcessState as state } from '../main-process-state'
 import { provideManagedAgentDetection } from '../../runtime/rpc/methods/host-management/managed-copy-detection'
 import {
-  admitOrcadProviderRelaySpawn,
-  bindOrcadStopTerminalAdmission
-} from '../../orcad/host-lifecycle/managed-stop/orcad-stop-terminal-admission'
+  admitWhaledProviderRelaySpawn,
+  bindWhaledStopTerminalAdmission
+} from '../../whaled/host-lifecycle/managed-stop/whaled-stop-terminal-admission'
 import { installHostDaemonProviderRelayRoute } from '../../provider-relay/host-daemon-provider-relay-route'
 
 // Background chat-journal maintenance waits for this Electron host's serving milestone.
@@ -18,22 +18,22 @@ let windowFence: Promise<unknown> = Promise.resolve()
 /** Serve boots the saved-chat writer now; desktop waits for the first-window fence, so window creation keeps the disk. */
 export function beginChatJournalStartup(
   runtime: Pick<
-    OrcaRuntimeService,
+    WhaleRuntimeService,
     'beginStructuredAgentSessionStartupOpen' | 'terminalUpdateAdmission'
   >,
   serveMode: boolean
 ): void {
-  // Detection counts Orca's copies from launch, before the release reclaim in chatJournalHostServing.
+  // Detection counts Whale's copies from launch, before the release reclaim in chatJournalHostServing.
   provideManagedAgentDetection()
   if (serveMode) {
-    bindOrcadStopTerminalAdmission(runtime.terminalUpdateAdmission)
+    bindWhaledStopTerminalAdmission(runtime.terminalUpdateAdmission)
     // Before the journal opens: kept chats are judged against the daemon from their first read.
     installHostDaemonProviderRelayRoute({
       daemonReady: () => state.localPtyProviderStartupReady,
       appVersion: app.getVersion(),
       settings: () => state.store?.getSettings(),
       bots: () => state.store?.getBots() ?? null,
-      admitSpawn: admitOrcadProviderRelaySpawn
+      admitSpawn: admitWhaledProviderRelaySpawn
     })
     runtime.beginStructuredAgentSessionStartupOpen(serving.promise)
     return

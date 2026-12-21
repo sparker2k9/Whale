@@ -3,7 +3,7 @@ import {
   getActiveTeamCapabilities,
   getActiveTeamProfileScope,
   onTeamCapabilitiesInvalidated
-} from '../../orca-profiles/cloud-auth/active-team-capabilities'
+} from '../../whale-profiles/cloud-auth/active-team-capabilities'
 import type { PluginService } from '../../plugins/plugin-service'
 import type { PluginLockEntry } from '../../../shared/plugins/installation/plugin-install-lockfile'
 import type {
@@ -14,7 +14,7 @@ import { BrowserWindow } from 'electron'
 import { recordRequiredPluginFailures } from '../../plugins/catalog/required-plugin-failures'
 import * as teamPolicy from '../../plugins/installation/plugin-team-install-policy'
 import type { Store } from '../../persistence/loading-store/store'
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS as flags } from '../../../shared/orca-profiles/orca-cloud-team-policy'
+import { WHALE_CLOUD_TEAM_POLICY_FLAGS as flags } from '../../../shared/whale-profiles/whale-cloud-team-policy'
 import { isPluginSystemEffectivelyEnabled } from './idle-plugin-inventory'
 import type { PluginMarketplaceServicesPair } from './lazy-plugin-marketplace-services'
 

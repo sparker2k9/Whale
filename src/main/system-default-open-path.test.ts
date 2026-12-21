@@ -7,7 +7,7 @@ const { openPathMock, spawnProcessMock } = vi.hoisted(() => ({
 }))
 
 vi.mock('electron', () => ({ shell: { openPath: openPathMock } }))
-vi.mock('@orca/process-host', () => ({ spawnProcess: spawnProcessMock }))
+vi.mock('@whale/process-host', () => ({ spawnProcess: spawnProcessMock }))
 
 import {
   LINUX_OPEN_PATH_SETTLE_BOUND_MS,

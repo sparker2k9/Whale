@@ -1,5 +1,5 @@
 import type { ChildProcessWithoutNullStreams } from 'node:child_process'
-import type { spawnProcess } from '@orca/process-host'
+import type { spawnProcess } from '@whale/process-host'
 export type MenuBarAction = 'open' | 'settings' | 'updates' | 'quit-completely' | 'quit'
 export type MenuBarItem = {
   id?: MenuBarAction

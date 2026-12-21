@@ -51,7 +51,7 @@ describe.skipIf(process.platform === 'win32')('terminateSystemSsh', () => {
   })
 
   function makeTempDir(): string {
-    dir = mkdtempSync(join(tmpdir(), 'orca-ssh-termination-'))
+    dir = mkdtempSync(join(tmpdir(), 'whale-ssh-termination-'))
     return dir
   }
 
@@ -100,9 +100,9 @@ describe.skipIf(process.platform === 'win32')('terminateSystemSsh', () => {
           id: 'proxy-target',
           label: 'proxy-target',
           source: 'manual',
-          host: 'orca-unreachable.invalid',
+          host: 'whale-unreachable.invalid',
           port: 22,
-          username: 'orca',
+          username: 'whale',
           systemSshConnectionReuse: false,
           // Never answers the SSH banner, so ssh stays in its pre-session connect phase.
           proxyCommand: `/bin/sh -c 'echo $$ > "${pidFile}"; exec sleep 300'`

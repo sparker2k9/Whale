@@ -20,7 +20,7 @@ export type ChatHistoryCleanupTelemetry = {
   nestedParents: number
   outOfScope: number
   agents: {
-    orcaChats: ChatHistoryCleanupAgentTotals
+    whaleChats: ChatHistoryCleanupAgentTotals
     claude: ChatHistoryCleanupAgentTotals
     codex: ChatHistoryCleanupAgentTotals
     otherAgents: ChatHistoryCleanupAgentTotals
@@ -83,26 +83,26 @@ function cleanupBytesBucket(bytes: number): CleanupBytesBucket {
 export function reportChatHistoryCleanupRun(run: {
   trigger: WorkspaceCleanupRunTrigger | 'retry'
   outcome: ChatHistoryCleanupOutcome
-  orcaChatsOn: boolean
+  whaleChatsOn: boolean
   transcriptsOn: boolean
   telemetry?: ChatHistoryCleanupTelemetry
   elapsedMs: number
 }): void {
   const agents = run.telemetry?.agents
-  const orcaChats = agents?.orcaChats ?? EMPTY_AGENT_TOTALS
+  const whaleChats = agents?.whaleChats ?? EMPTY_AGENT_TOTALS
   const claude = agents?.claude ?? EMPTY_AGENT_TOTALS
   const codex = agents?.codex ?? EMPTY_AGENT_TOTALS
   const otherAgents = agents?.otherAgents ?? EMPTY_AGENT_TOTALS
   track('chat_history_cleanup_run', {
     trigger: run.trigger,
     outcome: run.outcome,
-    orca_chats_on: run.orcaChatsOn,
+    whale_chats_on: run.whaleChatsOn,
     transcripts_on: run.transcriptsOn,
     nested_parents_bucket: countBucket(run.telemetry?.nestedParents ?? 0),
-    orca_chats_deleted_bucket: countBucket(orcaChats.deleted),
-    orca_chats_bytes_bucket: cleanupBytesBucket(orcaChats.bytes),
-    orca_chats_kept_bucket: countBucket(orcaChats.kept),
-    orca_chats_failed_bucket: countBucket(orcaChats.failed),
+    whale_chats_deleted_bucket: countBucket(whaleChats.deleted),
+    whale_chats_bytes_bucket: cleanupBytesBucket(whaleChats.bytes),
+    whale_chats_kept_bucket: countBucket(whaleChats.kept),
+    whale_chats_failed_bucket: countBucket(whaleChats.failed),
     claude_deleted_bucket: countBucket(claude.deleted),
     claude_bytes_bucket: cleanupBytesBucket(claude.bytes),
     claude_kept_bucket: countBucket(claude.kept),

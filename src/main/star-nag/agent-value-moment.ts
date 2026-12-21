@@ -1,5 +1,5 @@
 import { app } from 'electron'
-import { checkOrcaStarred } from '../github/client/fetch/orca-star'
+import { checkWhaleStarred } from '../github/client/fetch/whale-star'
 import type { Store } from '../persistence/loading-store/store'
 import type { StarNagPromptMode } from '../../shared/telemetry/star-nag-telemetry'
 import { STAR_NAG_VALUE_MOMENT_MIN_CLEAN_RUNS } from '../../shared/feature-education/star-nag/star-nag-threshold'
@@ -74,7 +74,7 @@ export class StarNagAgentValueMoment {
     }
     this.deps.setEvaluating(true)
     try {
-      const starred = await checkOrcaStarred()
+      const starred = await checkWhaleStarred()
       if (this.deps.store.getOnboardingProgress().starNagCompleted) {
         this.consumeMoment()
         return { status: 'skipped' }

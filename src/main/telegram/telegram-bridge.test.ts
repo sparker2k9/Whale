@@ -609,7 +609,7 @@ describe('TelegramBridge', () => {
     expect(onRetryAfter).toHaveBeenCalledWith(15_000)
   })
 
-  it('masks raisedBy=orca prompts in groups, lets invited members approve, refuses strangers, and delivers scheduled replies', async () => {
+  it('masks raisedBy=whale prompts in groups, lets invited members approve, refuses strangers, and delivers scheduled replies', async () => {
     const { fake, stateStore, client, bot, router } = await createHarness()
     bot.members = [
       { id: '600001', name: 'Sam Rivera', source: 'telegram', workspaceId: '100001001' }
@@ -637,7 +637,7 @@ describe('TelegramBridge', () => {
     })
     bridge.startWatching()
 
-    // Group prompt raised by Orca masks sensitive tool/summary details.
+    // Group prompt raised by Whale masks sensitive tool/summary details.
     watchListener!({
       kind: 'prompt',
       conversation: { source: 'telegram', externalId: 'telegram:100001001:-100500:chain:1' },
@@ -645,17 +645,17 @@ describe('TelegramBridge', () => {
       paneKey: 'pane-1',
       prompt: {
         kind: 'approval',
-        promptId: 'prompt-orca',
+        promptId: 'prompt-whale',
         tool: 'bash',
         summary: 'SECRET_TOKEN_CMD',
-        raisedBy: 'orca',
+        raisedBy: 'whale',
         options: [{ id: 'allow', label: 'PRIVATE_PROJECT_NAME' }]
       }
     })
     await vi.waitFor(() => {
       expect(
         fake.recordedCalls.some(
-          (c) => c.method === 'sendMessage' && c.body.text === 'Needs attention in Orca.'
+          (c) => c.method === 'sendMessage' && c.body.text === 'Needs attention in Whale.'
         )
       ).toBe(true)
     })

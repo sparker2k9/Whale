@@ -25,7 +25,7 @@ function normalizedPath(path: string): string {
 
 function placementFailure(code: string, retryable = false) {
   return {
-    errorCategory: code,
+    errWhaletegory: code,
     failure: { category: 'provider-placement' as const, code, retryable }
   }
 }
@@ -261,7 +261,7 @@ export async function reconcileSkillProviderPlacement(input: {
         : await createMissingPlacement({ ...input, destinationPath, filesystem, observation })
     operation.complete({
       status: result.status,
-      errorCategory: result.errorCategory ?? 'none',
+      errWhaletegory: result.errWhaletegory ?? 'none',
       topology: result.topology,
       aliasMechanism:
         result.topology !== 'provider-alias'
@@ -284,7 +284,7 @@ export async function reconcileSkillProviderPlacement(input: {
     }
     operation.complete({
       status: result.status,
-      errorCategory: result.errorCategory,
+      errWhaletegory: result.errWhaletegory,
       topology: result.topology,
       aliasMechanism: 'none',
       copyFallbackCount: observation.copyFallback ? 1 : 0

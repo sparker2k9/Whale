@@ -1,5 +1,5 @@
 import { beforeEach, expect, it, vi } from 'vitest'
-import { getDefaultSettings } from '../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../shared/whale-profiles/constants'
 import type { GlobalSettings } from '../../shared/settings/global-settings-types'
 import type { TerminalColorOverrides } from '../../shared/terminal-themes/terminal-color-overrides'
 import { previewTerminalConfigImport, type TerminalConfigImporter } from './preview'

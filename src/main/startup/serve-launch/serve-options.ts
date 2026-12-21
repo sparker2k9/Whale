@@ -2,7 +2,7 @@ import {
   getServeFlagTypoError,
   getServeOptionValidationError
 } from '../../../shared/remote-runtime/serve-supervisor/serve-option-validation'
-import { resolveOrcadBindHost } from '../../../shared/remote-runtime/orcad-lifecycle/orcad-bind-address'
+import { resolveWhaledBindHost } from '../../../shared/remote-runtime/whaled-lifecycle/whaled-bind-address'
 import { isCliSwitchValueOn } from '../../../shared/cli/cli-argument-boundary'
 
 export type ServeOptions = {
@@ -113,7 +113,7 @@ export function getServeOptions(argv: readonly string[]): ServeOptions {
   }
 
   const rawBind = valueAfter(optionsArgv, ['--serve-bind', '--bind'], true, '--serve-bind')
-  const bind = rawBind === null ? undefined : resolveOrcadBindHost(rawBind)
+  const bind = rawBind === null ? undefined : resolveWhaledBindHost(rawBind)
 
   const options: ServeOptions = {
     // Read like the CLI's global switches, so `--json=false` is off.

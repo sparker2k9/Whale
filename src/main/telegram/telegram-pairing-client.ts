@@ -1,4 +1,4 @@
-// Client for orca-cloud one-tap Managed Bots pairing handoff (POST /v1/telegram/pairings, GET /v1/telegram/pairings/:id).
+// Client for whale-cloud one-tap Managed Bots pairing handoff (POST /v1/telegram/pairings, GET /v1/telegram/pairings/:id).
 import * as z from 'zod'
 import type {
   TelegramPairingPollResponse,

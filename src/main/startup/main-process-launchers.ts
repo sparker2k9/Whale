@@ -1,12 +1,12 @@
-import { runProcess, setDefaultProcessLauncher } from '@orca/process-host'
+import { runProcess, setDefaultProcessLauncher } from '@whale/process-host'
 import {
   DEFAULT_PROCESS_TIMEOUT_MS,
   type ProcessSpec,
   type ProcessResult
-} from '@orca/process-host/process-spec'
-import { setSyncSpawnBoundary } from '@orca/process-host/spawn-observer'
-import { setDefaultWindowsTaskkillLauncher } from '@orca/process-host/windows-tree-kill'
-import { windowsSystem32Binary } from '@orca/process-host/windows-system-binary'
+} from '@whale/process-host/process-spec'
+import { setSyncSpawnBoundary } from '@whale/process-host/spawn-observer'
+import { setDefaultWindowsTaskkillLauncher } from '@whale/process-host/windows-tree-kill'
+import { windowsSystem32Binary } from '@whale/process-host/windows-system-binary'
 import { enterSyncCall, exitSyncCall } from '../diagnostics/main-sync-calls'
 import {
   launchPlainProcessSpecOnPosixWorker,
@@ -68,7 +68,7 @@ export function installMainProcessLaunchers(): void {
   setWindowsDiscovery({
     abandoned: (error) =>
       isAbandonedWorkerChildError(error) ||
-      (error instanceof Error && 'code' in error && error.code === 'ERR_ORCA_WORKER_UNAVAILABLE'),
+      (error instanceof Error && 'code' in error && error.code === 'ERR_WHALE_WORKER_UNAVAILABLE'),
     runVersion,
     query: queryWindowsDiscovery,
     spawnShell(spec) {

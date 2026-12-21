@@ -5,7 +5,7 @@ import { expect, it } from 'vitest'
 import { writeSkillTarGzip } from './skill-package-tar'
 
 it('rejects an output failure while the source is still streaming', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-skill-tar-write-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-skill-tar-write-'))
   try {
     const source = join(root, 'source.txt')
     const destination = join(root, 'existing.tar.gz')

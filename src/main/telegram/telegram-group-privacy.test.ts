@@ -88,7 +88,7 @@ describe('Telegram Group Privacy auto-disable', () => {
 
   beforeEach(async () => {
     clearActiveTelegramPairings()
-    dir = await mkdtemp(join(tmpdir(), 'orca-tg-privacy-'))
+    dir = await mkdtemp(join(tmpdir(), 'whale-tg-privacy-'))
     fake = new FakeTelegramServer()
     await fake.start()
     bots = [makeBot()]

@@ -65,8 +65,8 @@ export function hasWslMoveJournalFiles(userDataPath: string): Promise<boolean> {
 /** True when WSL move startup has retained rows, journals, or slept spools to process. */
 export async function hasWslMoveStartupWork(userDataPath: string, store: Store): Promise<boolean> {
   if (
-    store.getRepos().some((repo) => Boolean(repo.orcadRetained)) ||
-    store.getFolderWorkspaces().some((workspace) => Boolean(workspace.orcadRetained))
+    store.getRepos().some((repo) => Boolean(repo.whaledRetained)) ||
+    store.getFolderWorkspaces().some((workspace) => Boolean(workspace.whaledRetained))
   ) {
     return true
   }

@@ -9,12 +9,12 @@ afterEach(() => {
 describe('redactLinuxPackageInstallText', () => {
   it('removes CSI sequences that use colon subparameters', () => {
     // Pin the redacted identity so the host username or home cannot rewrite the fixture.
-    const homedir = '/home/orca-test-user'
+    const homedir = '/home/whale-test-user'
     vi.spyOn(os, 'homedir').mockReturnValue(homedir)
     vi.spyOn(os, 'userInfo').mockReturnValue({
       uid: 1000,
       gid: 1000,
-      username: 'orca-test-user',
+      username: 'whale-test-user',
       homedir,
       shell: null
     })

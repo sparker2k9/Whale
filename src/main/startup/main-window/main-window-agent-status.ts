@@ -1,4 +1,4 @@
-import { publishedOrcaSessionId } from '../../agent-hooks/identity/pane-agent-identities'
+import { publishedWhaleSessionId } from '../../agent-hooks/identity/pane-agent-identities'
 import { agentHookServer } from '../../agent-hooks/server/agent-hook-server'
 import { setMigrationUnsupportedPtyListener } from '../../agent-hooks/observations/migration-unsupported-pty-state'
 import {
@@ -9,7 +9,7 @@ import {
 } from '../../window/app-window-registry'
 import { ownerOfTab, sendToAllFullWindows, sendToMainWindow } from '../../window/app-window-routing'
 import { mainProcessState as state } from '../main-process-state'
-import { ORCA_DESKTOP_CORE_OWNER_IS_BACKEND } from '../../../shared/backend/desktop-core-owner-switch'
+import { WHALE_DESKTOP_CORE_OWNER_IS_BACKEND } from '../../../shared/backend/desktop-core-owner-switch'
 import { pickHostTurnEnd } from '../../../shared/agent-status/contracts/agent-status-types'
 import { MAIN_WINDOW_KEY } from '../../../shared/window-ownership/window-claims'
 import { getWindowOwnershipReader } from '../../runtime/window-ownership/window-ownership-reader'
@@ -139,7 +139,7 @@ export function installMainWindowAgentStatusListeners(
   options: ProcessAgentStatusListenerOptions
 ): void {
   // Backend-owned desktop routes hook rows through backend-core-ipc-forwarding instead.
-  if (ORCA_DESKTOP_CORE_OWNER_IS_BACKEND && !state.isServeMode) {
+  if (WHALE_DESKTOP_CORE_OWNER_IS_BACKEND && !state.isServeMode) {
     return
   }
   recordAgentStateCallback = options.onRecordAgentState
@@ -257,8 +257,8 @@ export function installMainWindowAgentStatusListeners(
       ...(turnStartedAt !== undefined ? { turnStartedAt } : {}),
       ...pickHostTurnEnd({ turnEndedAt, turnEndDisposition }),
       ...(providerSession ? { providerSession } : {}),
-      ...(publishedOrcaSessionId(agentIdentity) !== undefined
-        ? { orcaSessionId: publishedOrcaSessionId(agentIdentity) }
+      ...(publishedWhaleSessionId(agentIdentity) !== undefined
+        ? { whaleSessionId: publishedWhaleSessionId(agentIdentity) }
         : {}),
       ...(promptInteractionKey ? { promptInteractionKey } : {}),
       ...(restoredUnconfirmed ? { restoredUnconfirmed: true } : {}),

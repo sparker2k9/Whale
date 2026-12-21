@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { GlobalSettings } from '../../shared/settings/global-settings-types'
-import { getDefaultSettings } from '../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../shared/whale-profiles/constants'
 import { telemetryAtLaunch, telemetryWithOptIn } from './consent'
 
 const ENV = [
   'DO_NOT_TRACK',
-  'ORCA_TELEMETRY_DISABLED',
+  'WHALE_TELEMETRY_DISABLED',
   'CI',
   'GITHUB_ACTIONS',
   'GITLAB_CI',

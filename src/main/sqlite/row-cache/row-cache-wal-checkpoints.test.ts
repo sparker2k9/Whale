@@ -45,7 +45,7 @@ afterEach(async () => {
 })
 
 function tempPath(): string {
-  const directory = mkdtempSync(join(tmpdir(), 'orca-row-cache-checkpoints-'))
+  const directory = mkdtempSync(join(tmpdir(), 'whale-row-cache-checkpoints-'))
   cleanups.push(() => rmSync(directory, { recursive: true, force: true }))
   return join(directory, 'cache.db')
 }

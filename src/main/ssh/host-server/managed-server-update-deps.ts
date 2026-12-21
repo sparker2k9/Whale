@@ -1,20 +1,20 @@
 import { getAppEnvironment } from '../../../shared/app-lifecycle/app-environment'
 import type { ManagedServerUpdateDeps } from './managed-server-update-check'
-import { requireManagedOrcadTargetStore } from '../../managed-server/lifecycle/orcad-managed-runtime-context'
+import { requireManagedWhaledTargetStore } from '../../managed-server/lifecycle/whaled-managed-runtime-context'
 import {
-  orcadUpdateFailedThisLaunch,
-  recordOrcadUpdateFailedThisLaunch
-} from '../../managed-server/lifecycle/orcad-managed-update-failure-memory'
+  whaledUpdateFailedThisLaunch,
+  recordWhaledUpdateFailedThisLaunch
+} from '../../managed-server/lifecycle/whaled-managed-update-failure-memory'
 
 export function managedServerUpdateDeps(userDataPath: string): ManagedServerUpdateDeps {
-  const registry = requireManagedOrcadTargetStore()
+  const registry = requireManagedWhaledTargetStore()
   const appVersion = getAppEnvironment().getVersion()
   return {
-    // Only managed orcad hosts update; keep the deploy/install stack out of eager main.
+    // Only managed whaled hosts update; keep the deploy/install stack out of eager main.
     autoUpdate: async (environmentId, options) => {
-      const { autoUpdateManagedOrcadEnvironment } =
-        await import('../../managed-server/lifecycle/orcad-managed-auto-update')
-      return await autoUpdateManagedOrcadEnvironment(userDataPath, {
+      const { autoUpdateManagedWhaledEnvironment } =
+        await import('../../managed-server/lifecycle/whaled-managed-auto-update')
+      return await autoUpdateManagedWhaledEnvironment(userDataPath, {
         environmentId,
         appVersion,
         ...options
@@ -26,11 +26,11 @@ export function managedServerUpdateDeps(userDataPath: string): ManagedServerUpda
       return failure?.appVersion === appVersion ? failure.reason : null
     },
     // Only attempted failures suppress retry; keep launch-only state out of peer-published SshTarget.
-    failedThisLaunch: (target) => orcadUpdateFailedThisLaunch({ kind: 'ssh', id: target.id }),
+    failedThisLaunch: (target) => whaledUpdateFailedThisLaunch({ kind: 'ssh', id: target.id }),
     recordUpdateFailure: (target, reason) => {
-      recordOrcadUpdateFailedThisLaunch(
+      recordWhaledUpdateFailedThisLaunch(
         { kind: 'ssh', id: target.id },
-        { code: 'orcad_update_failed', reason }
+        { code: 'whaled_update_failed', reason }
       )
       registry.updateTarget(target.id, { managedServerUpdateFailure: { reason, appVersion } })
     },

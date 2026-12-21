@@ -5,12 +5,12 @@ import module, { createRequire } from 'node:module'
 import { homedir } from 'node:os'
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { crc32 } from 'node:zlib'
-import { ORCA_APP_ID } from '../../shared/remote-runtime/orcad-distribution/local-build-compatibility'
+import { WHALE_APP_ID } from '../../shared/remote-runtime/whaled-distribution/local-build-compatibility'
 import { enableLinearRegexpFallback } from './chromium-policy/linear-regexp-fallback'
 import { runAfterFirstWindowShown } from './main-window/first-window-deferral'
 
 export const MAIN_COMPILE_CACHE_DIRNAME = 'node-compile-cache'
-export const MAIN_COMPILE_CACHE_GENERATE_ENV = 'ORCA_GENERATE_COMPILE_CACHE'
+export const MAIN_COMPILE_CACHE_GENERATE_ENV = 'WHALE_GENERATE_COMPILE_CACHE'
 export const MAIN_COMPILE_CACHE_READY_MARKER = '.ready'
 export const MAIN_COMPILE_CACHE_LAZY_PREFIX = 'main-lazy-'
 const MAIN_COMPILE_CACHE_GENERATE_TIMEOUT_MS = 60_000
@@ -27,7 +27,7 @@ export function resolvePackagedMainCompileCacheDir(mainDir: string): string {
 }
 
 export function resolveMacMainCompileCacheRoot(homeDir: string = homedir()): string {
-  return join(homeDir, 'Library', 'Caches', ORCA_APP_ID, MAIN_COMPILE_CACHE_DIRNAME)
+  return join(homeDir, 'Library', 'Caches', WHALE_APP_ID, MAIN_COMPILE_CACHE_DIRNAME)
 }
 
 function isSafeVersionSegment(version: string): boolean {
@@ -93,7 +93,7 @@ export async function pruneStaleMacMainCompileCaches(
       }
       await rm(target, { recursive: true, force: true })
     } catch {
-      // Another Orca instance may hold or have already removed the stale entry.
+      // Another Whale instance may hold or have already removed the stale entry.
     }
   }
 }
@@ -232,11 +232,11 @@ export function runMainCompileCacheGenerationPreflight(
   // Only the entry shim can authorize a macOS generation launch from the staging marker.
   if (
     (options.platform ?? process.platform) === 'darwin' &&
-    Reflect.get(globalThis, Symbol.for('orca.mainCompileCacheBuild')) !== true
+    Reflect.get(globalThis, Symbol.for('whale.mainCompileCacheBuild')) !== true
   ) {
     return false
   }
-  env.ORCA_BACKGROUND_LAUNCH = '1'
+  env.WHALE_BACKGROUND_LAUNCH = '1'
   const hideDock = options.hideDock ?? (() => app.dock?.hide())
   try {
     hideDock()

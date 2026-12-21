@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import type { BackendServiceCleanup } from '../backend/service-composition'
 import { runHostedPRRead } from '../github/pull-requests/refresh/pr-refresh-coordinator'
-import { startOrcadStats } from '../orcad/host-runtime/orcad-stats'
+import { startWhaledStats } from '../whaled/host-runtime/whaled-stats'
 
 describe('headless PR refresh stats feed', () => {
   const dirs: string[] = []
@@ -20,7 +20,7 @@ describe('headless PR refresh stats feed', () => {
   })
 
   it('counts registered background PR discoveries once per URL on headless hosts and unsubscribes on cleanup', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-orcad-stats-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-whaled-stats-'))
     dirs.push(dir)
     const repos = [
       {
@@ -31,7 +31,7 @@ describe('headless PR refresh stats feed', () => {
         addedAt: 1
       }
     ]
-    const stats = startOrcadStats(
+    const stats = startWhaledStats(
       dir,
       {
         subscribeEnrichedStatus: () => () => {},
@@ -45,7 +45,7 @@ describe('headless PR refresh stats feed', () => {
       number: 42,
       title: 'Fix stats',
       state: 'open' as const,
-      url: 'https://github.com/stablyai/orca/pull/42',
+      url: 'https://github.com/sparker2k9/Whale/pull/42',
       checksStatus: 'pending' as const,
       headBranch: 'fix-stats',
       baseBranch: 'main',
@@ -70,7 +70,7 @@ describe('headless PR refresh stats feed', () => {
       { ...candidate, repoId: 'other', repoPath: join(dir, 'unregistered') },
       async () => ({
         kind: 'found',
-        pr: { ...pr, number: 43, url: 'https://github.com/stablyai/orca/pull/43' },
+        pr: { ...pr, number: 43, url: 'https://github.com/sparker2k9/Whale/pull/43' },
         fetchedAt: 3
       })
     )
@@ -81,7 +81,7 @@ describe('headless PR refresh stats feed', () => {
     }
     await runHostedPRRead(candidate, async () => ({
       kind: 'found',
-      pr: { ...pr, number: 44, url: 'https://github.com/stablyai/orca/pull/44' },
+      pr: { ...pr, number: 44, url: 'https://github.com/sparker2k9/Whale/pull/44' },
       fetchedAt: 4
     }))
     expect(stats.getSummary().totalPRsCreated).toBe(1)

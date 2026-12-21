@@ -36,7 +36,7 @@ const repos: Repo[] = [
   repo('\\\\wsl.localhost\\Ubuntu\\mnt\\c\\src\\f'),
   // The retained source row of a project a move took to its host.
   repo('\\\\wsl.localhost\\Ubuntu\\home\\dev\\g', {
-    orcadRetained: { migrationId: 'm1', environmentId: 'wsl:Ubuntu' }
+    whaledRetained: { migrationId: 'm1', environmentId: 'wsl:Ubuntu' }
   })
 ]
 

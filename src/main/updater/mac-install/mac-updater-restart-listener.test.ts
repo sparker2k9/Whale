@@ -54,8 +54,8 @@ async function finishDownload({ prepareNow }: { prepareNow: boolean }): Promise<
   updater.autoInstallOnAppQuit = prepareNow
   const announced = once(updater, 'update-downloaded')
   void updater.updateDownloaded(
-    { url: new URL('https://example.invalid/Orca.zip'), info: { size: 1 } },
-    { downloadedFile: 'Orca.zip' }
+    { url: new URL('https://example.invalid/Whale.zip'), info: { size: 1 } },
+    { downloadedFile: 'Whale.zip' }
   )
   await announced
 }

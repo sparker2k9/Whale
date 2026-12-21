@@ -1,4 +1,4 @@
-import { ORCA_DESKTOP_CORE_OWNER_IS_BACKEND } from '../../shared/backend/desktop-core-owner-switch'
+import { WHALE_DESKTOP_CORE_OWNER_IS_BACKEND } from '../../shared/backend/desktop-core-owner-switch'
 import { BrowserHubClosedError } from '../browser/hub/browser-hub-loader'
 import { mainProcessState as state } from './main-process-state'
 import { markHostShuttingDown } from './quit/host-shutdown-state'
@@ -17,7 +17,7 @@ export async function initializeMainProcessReady(
     )
   }
   try {
-    if (ORCA_DESKTOP_CORE_OWNER_IS_BACKEND && !state.isServeMode) {
+    if (WHALE_DESKTOP_CORE_OWNER_IS_BACKEND && !state.isServeMode) {
       const { initializeBackendOwnedMainProcessReady } =
         await import('./main-process-ready-backend')
       await initializeBackendOwnedMainProcessReady(options)
@@ -37,7 +37,7 @@ export async function initializeMainProcessReady(
     await initializeReadyFoundation()
     await state.wslMoveStartupRewriteReady
     // COMPAT(win-onehop-bridge): remove once SignPath->Azure switch completes and bridge release B is retired.
-    // Note: ORCA_DESKTOP_CORE_OWNER=backend returns above; mirror this hook there if backend mode becomes default before B.
+    // Note: WHALE_DESKTOP_CORE_OWNER=backend returns above; mirror this hook there if backend mode becomes default before B.
     if (process.platform === 'win32' && !state.isServeMode) {
       try {
         const { app } = await import('electron')

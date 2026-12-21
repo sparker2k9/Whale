@@ -65,8 +65,8 @@ export function classifySystemSshAskpassPrompt(
 
 export const ASKPASS_CLIENT_SCRIPT = `'use strict'
 const net = require('node:net')
-const port = Number(process.env.ORCA_SSH_ASKPASS_PORT || '')
-const token = process.env.ORCA_SSH_ASKPASS_TOKEN || ''
+const port = Number(process.env.WHALE_SSH_ASKPASS_PORT || '')
+const token = process.env.WHALE_SSH_ASKPASS_TOKEN || ''
 if (!Number.isInteger(port) || port <= 0 || !token) process.exit(1)
 const prompt = process.argv.slice(2).join(' ')
 const promptType = process.env.SSH_ASKPASS_PROMPT || ''
@@ -107,6 +107,6 @@ socket.on('close', fail)
 export const POSIX_ASKPASS_WRAPPER = [
   '#!/bin/sh',
   'unset BUN_BE_BUN BUN_OPTIONS NODE_OPTIONS',
-  'ELECTRON_RUN_AS_NODE=1 exec "$ORCA_SSH_ASKPASS_EXEC" "$ORCA_SSH_ASKPASS_SCRIPT" "$@"',
+  'ELECTRON_RUN_AS_NODE=1 exec "$WHALE_SSH_ASKPASS_EXEC" "$WHALE_SSH_ASKPASS_SCRIPT" "$@"',
   ''
 ].join('\n')

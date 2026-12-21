@@ -14,7 +14,7 @@ import {
 // URL, model and key are sealed together so a key can never be sent to a host it wasn't saved for.
 const store = createEncryptedApiKeyFileStore({
   fileName: 'openai-compatible-speech-provider.enc',
-  envelopePrefix: 'orca-openai-compatible-speech:v1:',
+  envelopePrefix: 'whale-openai-compatible-speech:v1:',
   providerLabel: 'OpenAI-compatible speech provider',
   logScope: 'speech'
 })
@@ -33,7 +33,7 @@ const providerSchema = lazyZodSchema(
 )
 
 export async function readOpenAiCompatibleSpeechProvider(): Promise<OpenAiCompatibleSpeechProvider | null> {
-  // The store caches what it read; another process (desktop vs orca serve) may have removed the file since.
+  // The store caches what it read; another process (desktop vs whale serve) may have removed the file since.
   const raw = (await store.has()) ? await store.read() : null
   if (raw === null) {
     return null

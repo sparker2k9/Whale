@@ -2,7 +2,7 @@ import { spawn as nodeSpawn, spawnSync } from 'node:child_process'
 import type * as fs from 'node:fs'
 import type * as fsPromises from 'node:fs/promises'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { spawnProcess } from '@orca/process-host'
+import { spawnProcess } from '@whale/process-host'
 import type * as DaemonFdClosingExec from '../../daemon/launch/daemon-fd-closing-exec'
 import {
   FD_CLOSING_EXEC_ARGS,
@@ -20,12 +20,12 @@ vi.mock('../../updater/linux-package/appimage-runtime-identity', () => ({
   resolveAppImageRuntimeIdentity: vi.fn()
 }))
 
-vi.mock('@orca/process-host', () => ({
+vi.mock('@whale/process-host', () => ({
   spawnProcess: vi.fn(() => ({ once: vi.fn(), unref: vi.fn() }))
 }))
 
-const MOUNT = '/tmp/.mount_Orca-abc123'
-const APPIMAGE = '/home/u/orca-linux.AppImage'
+const MOUNT = '/tmp/.mount_Whale-abc123'
+const APPIMAGE = '/home/u/whale-linux.AppImage'
 const SESSION = '700'
 type FakeProc = {
   exe?: string
@@ -53,10 +53,10 @@ function defaultProcs(): Record<string, FakeProc> {
       }
     },
     '40': { exe: `${MOUNT}/chrome_crashpad_handler` },
-    '41': { exe: '/tmp/.mount_Orca-zzz999/chrome_crashpad_handler' },
-    '42': { exe: `${MOUNT}/orca-ide`, session: SESSION },
+    '41': { exe: '/tmp/.mount_Whale-zzz999/chrome_crashpad_handler' },
+    '42': { exe: `${MOUNT}/whale-ide`, session: SESSION },
     // Detached from main's session, like the mount-fallback daemon and provider supervisors.
-    '43': { exe: `${MOUNT}/orca-ide`, session: '900' },
+    '43': { exe: `${MOUNT}/whale-ide`, session: '900' },
     '44': { exe: '/usr/bin/bash', session: SESSION },
     // Sibling AppImage process without /dev/fuse must not be mistaken for the FUSE server.
     '49': {
@@ -102,7 +102,7 @@ function readProcFile(path: string): string {
   const [, , pid, kind, fd] = path.split('/')
   const proc = procs[pid] ?? enoent()
   if (kind === 'stat') {
-    return `${pid} (orca ide) S 1 1 ${proc.session ?? enoent()} 0`
+    return `${pid} (whale ide) S 1 1 ${proc.session ?? enoent()} 0`
   }
   return `pos:\t0\nflags:\t${proc.fds?.[fd]?.[1] ?? enoent()}\n`
 }
@@ -148,7 +148,7 @@ describe('installAppImageMountExit', () => {
 
   async function installExitHook(
     isAppImage: boolean,
-    execPath = `${MOUNT}/orca-ide`
+    execPath = `${MOUNT}/whale-ide`
   ): Promise<(() => void) | undefined> {
     procs = defaultProcs()
     process.execPath = execPath
@@ -175,7 +175,7 @@ describe('installAppImageMountExit', () => {
 
   it('SIGKILLs Crashpad even if preflight exits synchronously before async discovery finishes', async () => {
     procs = defaultProcs()
-    process.execPath = `${MOUNT}/orca-ide`
+    process.execPath = `${MOUNT}/whale-ide`
     vi.mocked(resolveAppImageRuntimeIdentity).mockReturnValue({ appImagePath: APPIMAGE })
     const kill = vi.spyOn(process, 'kill').mockReturnValue(true)
     const once = vi.spyOn(process, 'once').mockReturnValue(process)
@@ -192,7 +192,7 @@ describe('installAppImageMountExit', () => {
 
   it('does not SIGKILL Crashpad on early synchronous exit under extract-and-run', async () => {
     procs = defaultProcs()
-    process.execPath = '/tmp/appimage_extracted_0123abcd/orca-ide'
+    process.execPath = '/tmp/appimage_extracted_0123abcd/whale-ide'
     vi.mocked(resolveAppImageRuntimeIdentity).mockReturnValue({ appImagePath: APPIMAGE })
     const kill = vi.spyOn(process, 'kill').mockReturnValue(true)
     const once = vi.spyOn(process, 'once').mockReturnValue(process)
@@ -213,21 +213,21 @@ describe('installAppImageMountExit', () => {
     ;(await installExitHook(true))?.()
 
     const [spec] = vi.mocked(spawnProcess).mock.calls[0]
-    expect(spec.args?.slice(4)).toEqual([`42=${MOUNT}/orca-ide`])
+    expect(spec.args?.slice(4)).toEqual([`42=${MOUNT}/whale-ide`])
     expect(spec.stdio).toEqual(['ignore', 'ignore', 'ignore', 6])
   })
 
-  it('closes unrelated descriptors through orca-provider-exec while keeping the keepalive pipe off stdin', async () => {
+  it('closes unrelated descriptors through whale-provider-exec while keeping the keepalive pipe off stdin', async () => {
     vi.spyOn(process, 'kill').mockReturnValue(true)
-    vi.mocked(resolveLinuxFdClosingExec).mockResolvedValueOnce('/opt/orca/bin/orca-provider-exec')
+    vi.mocked(resolveLinuxFdClosingExec).mockResolvedValueOnce('/opt/whale/bin/whale-provider-exec')
 
     ;(await installExitHook(true))?.()
 
     const [spec] = vi.mocked(spawnProcess).mock.calls[0]
-    expect(spec.program).toBe('/opt/orca/bin/orca-provider-exec')
+    expect(spec.program).toBe('/opt/whale/bin/whale-provider-exec')
     expect(spec.args?.slice(0, 3)).toEqual([...FD_CLOSING_EXEC_ARGS, '/bin/sh'])
     expect(spec.args?.[4]).toBe(`exec 3<&0 </dev/null\n${MOUNT_KEEPALIVE_SCRIPT}`)
-    expect(spec.args?.slice(7)).toEqual([`42=${MOUNT}/orca-ide`])
+    expect(spec.args?.slice(7)).toEqual([`42=${MOUNT}/whale-ide`])
     expect(spec.stdio).toEqual([6, 'ignore', 'ignore'])
   })
 
@@ -237,7 +237,9 @@ describe('installAppImageMountExit', () => {
   })
 
   it('does not hook exit under extract-and-run, whose dir is shared across launches', async () => {
-    expect(await installExitHook(true, '/tmp/appimage_extracted_0123abcd/orca-ide')).toBeUndefined()
+    expect(
+      await installExitHook(true, '/tmp/appimage_extracted_0123abcd/whale-ide')
+    ).toBeUndefined()
   })
 })
 

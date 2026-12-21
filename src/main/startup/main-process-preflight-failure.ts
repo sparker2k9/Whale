@@ -7,7 +7,7 @@ import { SINGLE_INSTANCE_ALREADY_RUNNING_EXIT_CODE } from '../../shared/app-life
 import { setJournalRetirementDesktop } from '../native-chat/agent-session-journal/journal-legacy-retirement-desktop'
 import { acquireDesktopProfileInstanceLock } from './profile-startup/desktop-profile-instance-lock'
 
-/** False when orcad holds the profile; unlike a second desktop, nothing else would say why. */
+/** False when whaled holds the profile; unlike a second desktop, nothing else would say why. */
 export function acquireDesktopProfileLockOrExplain(userDataPath: string): boolean {
   const profileLock = acquireDesktopProfileInstanceLock(userDataPath)
   if (profileLock.state === 'acquired') {
@@ -44,7 +44,7 @@ export function handleMainProcessPreflightFailure(error: unknown, exitCode = 1):
       const message =
         formatProfileStateStartupFailure(error, translateMain) ??
         (error instanceof Error ? error.message : String(error))
-      dialog.showErrorBox(translateMain('startupFailure.title', 'Orca could not start'), message)
+      dialog.showErrorBox(translateMain('startupFailure.title', 'Whale could not start'), message)
     } catch (dialogError) {
       console.warn('[startup] Could not show startup failure:', dialogError)
     } finally {

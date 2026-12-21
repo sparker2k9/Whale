@@ -3,7 +3,7 @@ import type { DesktopCore } from '../../core-desktop/desktop-core'
 import type { Store } from '../../persistence/loading-store/store'
 import type { PluginService } from '../../plugins/plugin-service'
 import type { GlobalSettings } from '../../../shared/settings/global-settings-types'
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../shared/orca-profiles/orca-cloud-team-policy'
+import { WHALE_CLOUD_TEAM_POLICY_FLAGS } from '../../../shared/whale-profiles/whale-cloud-team-policy'
 import {
   getAppEnvironment,
   hasAppEnvironment,
@@ -88,7 +88,7 @@ vi.mock('./idle-plugin-inventory', async (actual) => {
   }
 })
 
-vi.mock('../../orca-profiles/cloud-auth/active-team-capabilities', () => ({
+vi.mock('../../whale-profiles/cloud-auth/active-team-capabilities', () => ({
   getActiveTeamCapabilities: () => mocks.activeTeamCapabilities.current,
   getActiveTeamProfileScope: () => undefined,
   onTeamCapabilitiesInvalidated: (listener: () => void) => {
@@ -478,7 +478,7 @@ describe('lazy main-process plugin startup invariants', () => {
     })
     await core.pendingPluginInitialization
     mocks.activeTeamCapabilities.current = {
-      flags: { [ORCA_CLOUD_TEAM_POLICY_FLAGS.plugins]: false }
+      flags: { [WHALE_CLOUD_TEAM_POLICY_FLAGS.plugins]: false }
     }
     init.resolve()
     await expect(enable).rejects.toThrow(/team policy/i)
@@ -520,7 +520,7 @@ describe('lazy main-process plugin startup invariants', () => {
       await pending.promise
       const joined = enable()
       mocks.activeTeamCapabilities.current = {
-        flags: { [ORCA_CLOUD_TEAM_POLICY_FLAGS.plugins]: false }
+        flags: { [WHALE_CLOUD_TEAM_POLICY_FLAGS.plugins]: false }
       }
       resume.resolve()
       await expect(first).rejects.toThrow(/team policy/i)
@@ -714,7 +714,7 @@ describe('lazy main-process plugin startup invariants', () => {
   })
 
   it('rejects a cold enable superseded by a concurrent disable while cold import is pending', async () => {
-    setAppEnvironment(createStubAppEnvironment('/tmp/orca-test-userdata', '1.0.0'))
+    setAppEnvironment(createStubAppEnvironment('/tmp/whale-test-userdata', '1.0.0'))
     const core = createTestCore()
     const store = createTestStore()
     const initGate = Promise.withResolvers<void>()
@@ -723,7 +723,7 @@ describe('lazy main-process plugin startup invariants', () => {
       const service = createStubPluginService({
         options: {
           isPluginSystemEnabled: () => s.getSettings().pluginSystemEnabled === true,
-          userDataPath: '/tmp/orca-test-userdata',
+          userDataPath: '/tmp/whale-test-userdata',
           hostVersion: '1.0.0',
           getDevPluginPaths: () => [],
           getPluginConsents: () => ({}),
@@ -757,7 +757,7 @@ describe('lazy main-process plugin startup invariants', () => {
     const core = createTestCore()
     const store = createTestStore()
     mocks.activeTeamCapabilities.current = {
-      flags: { [ORCA_CLOUD_TEAM_POLICY_FLAGS.plugins]: false }
+      flags: { [WHALE_CLOUD_TEAM_POLICY_FLAGS.plugins]: false }
     }
 
     await setupMainProcessPlugins(core, store)
@@ -770,7 +770,7 @@ describe('lazy main-process plugin startup invariants', () => {
   })
 
   it('serves disabled plugins.list via idle inventory and enables cold plugins with one refresh', async () => {
-    setAppEnvironment(createStubAppEnvironment('/tmp/orca-test-userdata', '1.0.0'))
+    setAppEnvironment(createStubAppEnvironment('/tmp/whale-test-userdata', '1.0.0'))
     const core = createTestCore()
     const store = createTestStore()
     mocks.listIdlePluginsWhileDisabled.mockResolvedValueOnce([])
@@ -789,7 +789,7 @@ describe('lazy main-process plugin startup invariants', () => {
       const service = createStubPluginService({
         options: {
           isPluginSystemEnabled: () => true,
-          userDataPath: '/tmp/orca-test-userdata',
+          userDataPath: '/tmp/whale-test-userdata',
           hostVersion: '1.0.0',
           getDevPluginPaths: () => [],
           getPluginConsents: () => ({}),

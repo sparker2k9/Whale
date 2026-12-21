@@ -50,7 +50,7 @@ function markReadOnly(target: string): void {
 }
 
 function makeTempAppTree(): { root: string; mainDir: string; cacheDir: string } {
-  const root = mkdtempSync(join(tmpdir(), 'orca-compile-cache-'))
+  const root = mkdtempSync(join(tmpdir(), 'whale-compile-cache-'))
   tempDirs.push(root)
   const mainDir = join(root, 'app.asar', 'out', 'main')
   mkdirSync(join(mainDir, 'chunks'), { recursive: true })
@@ -134,7 +134,7 @@ function runShimBanner(options: {
 
 afterEach(() => {
   vi.useRealTimers()
-  Reflect.deleteProperty(globalThis, Symbol.for('orca.mainCompileCacheBuild'))
+  Reflect.deleteProperty(globalThis, Symbol.for('whale.mainCompileCacheBuild'))
   while (readOnlyPaths.length > 0) {
     try {
       chmodSync(readOnlyPaths.pop()!, 0o755)
@@ -319,13 +319,13 @@ describe('main-cjs-entry-shim compile cache banner', () => {
 })
 
 describe('pruneStaleMacMainCompileCaches', () => {
-  it('prunes only expired versions, preserves concurrent active versions, and never deletes outside Orca cache root', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'orca-mac-compile-cache-'))
+  it('prunes only expired versions, preserves concurrent active versions, and never deletes outside Whale cache root', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'whale-mac-compile-cache-'))
     tempDirs.push(root)
     const homeDir = join(root, 'home')
     const cacheRoot = resolveMacMainCompileCacheRoot(homeDir)
     const outsideDir = join(root, 'outside-keep')
-    const siblingAppDir = join(homeDir, 'Library', 'Caches', 'com.stablyai.orca', 'ShipIt')
+    const siblingAppDir = join(homeDir, 'Library', 'Caches', 'com.sparker2k9.whale', 'ShipIt')
     mkdirSync(join(cacheRoot, '1.4.287'), { recursive: true })
     mkdirSync(join(cacheRoot, '1.4.288'), { recursive: true })
     mkdirSync(join(cacheRoot, '1.4.289'), { recursive: true })
@@ -370,10 +370,10 @@ describe('pruneStaleMacMainCompileCaches', () => {
     })
     expect(existsSync(join(cacheRoot, '1.4.288', 'cafebabe'))).toBe(true)
 
-    // Refuses to follow a symlinked cache root pointing outside Orca's cache folder.
+    // Refuses to follow a symlinked cache root pointing outside Whale's cache folder.
     if (process.platform !== 'win32') {
       const symlinkHome = join(root, 'symlink-home')
-      const symlinkAppDir = join(symlinkHome, 'Library', 'Caches', 'com.stablyai.orca')
+      const symlinkAppDir = join(symlinkHome, 'Library', 'Caches', 'com.sparker2k9.whale')
       mkdirSync(symlinkAppDir, { recursive: true })
       symlinkSync(outsideDir, join(symlinkAppDir, MAIN_COMPILE_CACHE_DIRNAME))
       await pruneStaleMacMainCompileCaches({
@@ -485,7 +485,7 @@ describe('generateMainCompileCache', () => {
 })
 
 describe('runMainCompileCacheGenerationPreflight', () => {
-  it('is inert unless packaged and ORCA_GENERATE_COMPILE_CACHE=1', () => {
+  it('is inert unless packaged and WHALE_GENERATE_COMPILE_CACHE=1', () => {
     const { mainDir } = makeTempAppTree()
     expect(runMainCompileCacheGenerationPreflight(mainDir, { env: {}, isPackaged: true })).toBe(
       false

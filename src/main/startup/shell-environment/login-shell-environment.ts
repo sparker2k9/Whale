@@ -14,13 +14,13 @@ import {
 } from './hydrate-shell-path'
 import { shellProbeDetached } from './shell-path-probe'
 import {
-  keepOrcaPathEntries,
+  keepWhalePathEntries,
   bindShellProbeLifetime,
   spawnShellProbe
 } from './shell-probe-lifetime'
 
-const START_MARKER = '__ORCA_LOGIN_SHELL_ENV_START__'
-const END_MARKER = '__ORCA_LOGIN_SHELL_ENV_END__'
+const START_MARKER = '__WHALE_LOGIN_SHELL_ENV_START__'
+const END_MARKER = '__WHALE_LOGIN_SHELL_ENV_END__'
 
 const SPAWN_TIMEOUT_MS = 5000
 
@@ -259,7 +259,7 @@ export function captureLoginShellEnvironment(
         fromFallbackShell = !environment
         return {
           status: 'captured',
-          env: fromLaunchPath ? keepOrcaPathEntries(captured, env) : captured
+          env: fromLaunchPath ? keepWhalePathEntries(captured, env) : captured
         }
       })
       .catch(() => {

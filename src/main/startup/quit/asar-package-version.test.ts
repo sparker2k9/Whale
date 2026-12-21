@@ -35,7 +35,7 @@ function buildAsar(files: Record<string, string>): Buffer {
 }
 
 it('reads the version from the archive bytes, not from a cached header', async () => {
-  dir = await mkdtemp(join(tmpdir(), 'orca-asar-version-'))
+  dir = await mkdtemp(join(tmpdir(), 'whale-asar-version-'))
   const archive = join(dir, 'app.asar')
   await writeFile(archive, buildAsar({ 'package.json': '{"version":"1.4.255"}' }))
   expect(await readAsarPackageVersion(archive)).toBe('1.4.255')
@@ -43,13 +43,13 @@ it('reads the version from the archive bytes, not from a cached header', async (
   // Same path, new contents at new offsets: the file on disk decides, as after a package upgrade.
   await writeFile(
     archive,
-    buildAsar({ LICENSE: 'x'.repeat(300), 'package.json': '{"name":"orca","version":"1.4.256"}' })
+    buildAsar({ LICENSE: 'x'.repeat(300), 'package.json': '{"name":"whale","version":"1.4.256"}' })
   )
   expect(await readAsarPackageVersion(archive)).toBe('1.4.256')
 })
 
 it('returns null for a missing archive, non-asar path, or invalid archive', async () => {
-  dir = await mkdtemp(join(tmpdir(), 'orca-asar-version-'))
+  dir = await mkdtemp(join(tmpdir(), 'whale-asar-version-'))
   expect(await readAsarPackageVersion(join(dir, 'absent.asar'))).toBeNull()
   expect(await readAsarPackageVersion(join(dir, 'unpacked-app'))).toBeNull()
   const archive = join(dir, 'app.asar')

@@ -1,6 +1,6 @@
 import { EventEmitter } from 'node:events'
 import { PassThrough } from 'node:stream'
-import type { spawnProcess } from '@orca/process-host'
+import type { spawnProcess } from '@whale/process-host'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { MacMenuBarProcess } from './mac-menu-bar-process'
 import type { MenuBarSnapshot } from './mac-menu-bar-protocol'

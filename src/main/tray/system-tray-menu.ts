@@ -26,7 +26,7 @@ export function buildTrayMenu(opts: SystemTrayOptions, devLabel: string | null):
       : []),
     {
       id: 'open',
-      label: translateMain('tray.openOrca', 'Open Orca'),
+      label: translateMain('tray.openWhale', 'Open Whale'),
       click: safeMenuAction(() => opts.onOpen())
     },
     { type: 'separator' },

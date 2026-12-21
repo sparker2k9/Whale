@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import type { PersistedUIState } from '../../../shared/orca-profiles/persisted-ui-state-types'
-import { getDefaultPersistedState } from '../../../shared/orca-profiles/constants'
+import type { PersistedUIState } from '../../../shared/whale-profiles/persisted-ui-state-types'
+import { getDefaultPersistedState } from '../../../shared/whale-profiles/constants'
 import { getDefaultOnboardingState } from '../../../shared/onboarding/onboarding-defaults'
 import { advanceOnboardingSettlement, ONBOARDING_SETTLE_MS } from './onboarding-settlement'
 

@@ -2,7 +2,7 @@ import type { DesktopCore } from '../../core-desktop/desktop-core'
 import type { Store } from '../../persistence/loading-store/store'
 import type { PluginService } from '../../plugins/plugin-service'
 import { getAppEnvironment } from '../../../shared/app-lifecycle/app-environment'
-import { onTeamCapabilitiesInvalidated } from '../../orca-profiles/cloud-auth/active-team-capabilities'
+import { onTeamCapabilitiesInvalidated } from '../../whale-profiles/cloud-auth/active-team-capabilities'
 import {
   setIdlePluginListForRpc,
   setPluginRuntimeLoaderForRpc,

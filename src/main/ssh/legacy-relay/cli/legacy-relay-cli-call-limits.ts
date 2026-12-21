@@ -5,7 +5,7 @@
  */
 import { ORCHESTRATION_ASK_MAX_TIMEOUT_MS } from '../../../../shared/orchestration/mailbox/orchestration-ask-timeout'
 import { isDurableMutation } from '../../../../shared/orchestration/orchestration-rpc-contract'
-import type { OrcaRuntimeService } from '../../../runtime/orca-runtime'
+import type { WhaleRuntimeService } from '../../../runtime/whale-runtime'
 import type { RpcAnyMethodDeclaration } from '../../../runtime/rpc/core'
 import { RpcDispatcher } from '../../../runtime/rpc/dispatcher'
 import {
@@ -38,7 +38,7 @@ export function cappedInboxLimit(limit: number | undefined): number | undefined 
 }
 
 export const LEGACY_RELAY_CLI_BUSY =
-  'This host already has too many older-terminal orca commands waiting on this desktop. ' +
+  'This host already has too many older-terminal whale commands waiting on this desktop. ' +
   'Let some finish, then try again.'
 
 /** Bound calls per host and abort on disconnect or switch-off; polling covers every settings writer. */
@@ -79,7 +79,7 @@ export async function runLegacyRelayCliCall<T>(
 }
 
 let orchestrationMethodsPromise: Promise<readonly RpcAnyMethodDeclaration[]> | null = null
-const legacyRelayDispatchers = new WeakMap<OrcaRuntimeService, RpcDispatcher>()
+const legacyRelayDispatchers = new WeakMap<WhaleRuntimeService, RpcDispatcher>()
 
 export function loadLegacyRelayOrchestrationMethods(): Promise<readonly RpcAnyMethodDeclaration[]> {
   return (orchestrationMethodsPromise ??=
@@ -92,7 +92,7 @@ export function loadLegacyRelayOrchestrationMethods(): Promise<readonly RpcAnyMe
 }
 
 export function legacyRelayCliDispatcherFor(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   methods: readonly RpcAnyMethodDeclaration[],
   allowedMethods: ReadonlySet<string>
 ): RpcDispatcher {
@@ -111,7 +111,7 @@ export function legacyRelayCliDispatcherFor(
 
 /** Exact method/principal/payload receipts may replay. Check while caller identity is registered because hashing reads its pane. */
 export function isExactLegacyRelayCliReplay(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   fingerprint: string,
   requestId: string,
   call: LegacyRelayCliCall,

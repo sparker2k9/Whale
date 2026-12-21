@@ -55,7 +55,7 @@ describe('Telegram outbound files (RPC -> shared owner -> Telegram Bot API)', ()
   let replySeq: number
 
   beforeEach(async () => {
-    dir = mkdtempSync(join(tmpdir(), 'orca-tg-outbound-files-'))
+    dir = mkdtempSync(join(tmpdir(), 'whale-tg-outbound-files-'))
     db = new Database(join(dir, 'journal.db'))
     migrateJournalDomainSchema(db)
     replySeq = 0

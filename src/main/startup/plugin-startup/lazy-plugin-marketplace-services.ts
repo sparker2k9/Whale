@@ -4,7 +4,7 @@ import type { PluginImageCache } from '../../plugins/media/plugin-image-cache'
 import type { PluginKillListEntry } from '../../../shared/plugins/catalog/plugin-kill-list'
 import type { PluginMarketplaceService } from '../../plugins/catalog/plugin-marketplace-service'
 import type { PluginMarketplaceInstaller } from '../../plugins/catalog/plugin-marketplace-installer'
-import { getActiveTeamCapabilities } from '../../orca-profiles/cloud-auth/active-team-capabilities'
+import { getActiveTeamCapabilities } from '../../whale-profiles/cloud-auth/active-team-capabilities'
 
 export type PluginMarketplaceServicesPair = {
   marketplace: PluginMarketplaceService

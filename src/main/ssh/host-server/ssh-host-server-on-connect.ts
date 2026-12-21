@@ -1,8 +1,8 @@
 /** Deploy empty hosts, migrate source state, or connect/update managed hosts when terminal safety permits. Publish explicit unserved reasons on refusal; use stdio when sshd blocks forwarding. */
 import type {
-  OrcadManagedConversionResult,
-  OrcadManagedDeployResult
-} from '../../../shared/remote-runtime/orcad-lifecycle/orcad-managed-runtime'
+  WhaledManagedConversionResult,
+  WhaledManagedDeployResult
+} from '../../../shared/remote-runtime/whaled-lifecycle/whaled-managed-runtime'
 import type {
   SshManagedServerRelayReason,
   SshManagedServerLinkedProject,
@@ -11,7 +11,7 @@ import type {
   SshManagedServerUpdateNote,
   SshTarget
 } from '../../../shared/remote-runtime/ssh/ssh-types'
-import type { OrcadManagedServing } from '../../managed-server/lifecycle/orcad-managed-serving'
+import type { WhaledManagedServing } from '../../managed-server/lifecycle/whaled-managed-serving'
 import {
   checkManagedServerUpdate,
   type ManagedServerUpdateDeps
@@ -20,9 +20,9 @@ import { managedResultAfterUpdate, unservedManagedResult } from './managed-serve
 import { keptForBridgedTerminals, relayTerminalReason } from './ssh-host-server-bridged-unserved'
 import { deferred, setupFailed } from './ssh-host-server-setup-outcome'
 import {
-  classifyOrcadHostUnavailable,
-  ORCAD_TUNNEL_UNAVAILABLE_REASON
-} from '../../orcad/diagnostics/orcad-host-unavailable'
+  classifyWhaledHostUnavailable,
+  WHALED_TUNNEL_UNAVAILABLE_REASON
+} from '../../whaled/diagnostics/whaled-host-unavailable'
 import {
   decidedEvent,
   reportHostServerConversion,
@@ -76,7 +76,7 @@ export type HostServerOnConnectDeps = {
   managedEnvironmentId: (target: SshTarget) => string | null | Promise<string | null>
   ensureTunnel: (environmentId: string) => Promise<void>
   /** Wake only on proven stopped activation, then verify serving behind the tunnel. */
-  ensureServing: (environmentId: string) => Promise<OrcadManagedServing>
+  ensureServing: (environmentId: string) => Promise<WhaledManagedServing>
   /** Finish retained-source bookkeeping after late commit replies without deleting source rows; resolves how many moved automations the server kept off. */
   retainCommittedSource: (target: SshTarget) => Promise<number>
   hasTemplate: () => boolean
@@ -84,12 +84,12 @@ export type HostServerOnConnectDeps = {
   recordUnavailable: (target: SshTarget, reason: string) => void
   isEmptyHost: (target: SshTarget) => boolean
   relayTerminals: (target: SshTarget) => Promise<HostServerTerminalVerdict>
-  deploy: (target: SshTarget) => Promise<OrcadManagedDeployResult>
+  deploy: (target: SshTarget) => Promise<WhaledManagedDeployResult>
   /** Reuse the connect's pre-session terminal proof when available. */
   convert: (
     target: SshTarget,
     hostProof: HostServerTerminalVerdict | null
-  ) => Promise<OrcadManagedConversionResult>
+  ) => Promise<WhaledManagedConversionResult>
   hasUnfinishedConversion: (target: SshTarget) => boolean
   /** Releases a conversion fence once its server provably holds nothing. */
   abandonConversion: (target: SshTarget) => Promise<void>
@@ -122,7 +122,7 @@ async function decide(
   deps: HostServerOnConnectDeps,
   trace: HostServerDecisionTrace
 ): Promise<HostServerOnConnectResult> {
-  if (target.orcadFence?.sourceChangedAt) {
+  if (target.whaledFence?.sourceChangedAt) {
     return { route: 'unserved', reason: 'source_changed' }
   }
   const existing = await deps.managedEnvironmentId(target)
@@ -134,15 +134,15 @@ async function decide(
     } catch (error) {
       // Before staging only: once remote state exists, destination evidence must resolve it.
       if (
-        classifyOrcadHostUnavailable(error) === ORCAD_TUNNEL_UNAVAILABLE_REASON &&
+        classifyWhaledHostUnavailable(error) === WHALED_TUNNEL_UNAVAILABLE_REASON &&
         deps.isFencedBeforeStaging(target)
       ) {
         await deps.releaseUnreachableSetup(target)
-        deps.recordUnavailable(target, ORCAD_TUNNEL_UNAVAILABLE_REASON)
+        deps.recordUnavailable(target, WHALED_TUNNEL_UNAVAILABLE_REASON)
         return {
           route: 'unserved',
-          reason: 'orcad_unavailable',
-          detail: ORCAD_TUNNEL_UNAVAILABLE_REASON
+          reason: 'whaled_unavailable',
+          detail: WHALED_TUNNEL_UNAVAILABLE_REASON
         }
       }
       throw error
@@ -175,10 +175,10 @@ async function decide(
   const recorded = deps.recordedUnavailable(target)
   if (recorded) {
     trace.recorded = true
-    return { route: 'unserved', reason: 'orcad_unavailable', detail: recorded }
+    return { route: 'unserved', reason: 'whaled_unavailable', detail: recorded }
   }
   if (!deps.hasTemplate()) {
-    return { route: 'unserved', reason: 'orcad_unavailable', detail: 'artifacts_unavailable' }
+    return { route: 'unserved', reason: 'whaled_unavailable', detail: 'artifacts_unavailable' }
   }
   if (deps.isEmptyHost(target)) {
     try {
@@ -233,7 +233,7 @@ async function afterDeploy(
   target: SshTarget,
   deps: HostServerOnConnectDeps,
   trace: HostServerDecisionTrace,
-  result: OrcadManagedDeployResult
+  result: WhaledManagedDeployResult
 ): Promise<HostServerOnConnectResult> {
   if (result.outcome === 'deferred') {
     return deferred(target, deps, result, true)
@@ -242,7 +242,7 @@ async function afterDeploy(
   if (result.outcome !== 'already-current') {
     return { route: 'managed', environmentId }
   }
-  // Another Orca version may serve it; only the now-paired server can say whether it may update.
+  // Another Whale version may serve it; only the now-paired server can say whether it may update.
   const update = await checkManagedServerUpdate(target, environmentId, deps, () =>
     deps.progress(target, 'updating')
   )
@@ -254,7 +254,7 @@ async function afterDeploy(
 async function afterConversion(
   target: SshTarget,
   deps: HostServerOnConnectDeps,
-  result: OrcadManagedConversionResult
+  result: WhaledManagedConversionResult
 ): Promise<HostServerOnConnectResult> {
   switch (result.outcome) {
     case 'converted':
@@ -269,7 +269,7 @@ async function afterConversion(
     case 'deferred':
       return deferred(target, deps, result, false)
     case 'refused':
-      if (result.code === 'orcad_migration_terminals') {
+      if (result.code === 'whaled_migration_terminals') {
         return { route: 'unserved', reason: relayTerminalReason(result.verdict) }
       }
       return {

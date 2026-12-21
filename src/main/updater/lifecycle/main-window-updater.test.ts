@@ -11,8 +11,8 @@ const fromPartition = vi.fn()
 vi.mock('electron', () => ({ app: electronApp, session: { fromPartition } }))
 vi.mock('../../window/app-window-registry', () => ({ mainWindow: () => null }))
 vi.mock('../../startup/diagnostics/startup-diagnostics', () => ({ logStartupMilestone: vi.fn() }))
-vi.mock('../../orca-profiles/cloud-auth/active-team-capabilities', () => ({}))
-vi.mock('../../orca-profiles/profile-storage-paths', () => ({}))
+vi.mock('../../whale-profiles/cloud-auth/active-team-capabilities', () => ({}))
+vi.mock('../../whale-profiles/profile-storage-paths', () => ({}))
 vi.mock('../updater-service-slot', () => ({ loadUpdaterService }))
 vi.mock('../releases/updater-emergency-policy', () => ({
   getEmergencyUpdateFloor: () => null,

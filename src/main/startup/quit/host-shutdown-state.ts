@@ -1,4 +1,4 @@
-// Set synchronously once the host commits to shutting down (Electron will-quit, orcad shutdown admission).
+// Set synchronously once the host commits to shutting down (Electron will-quit, whaled shutdown admission).
 let hostShuttingDown = false
 const shutdownListeners = new Set<() => void>()
 // Reversible quit fence held during vetoable Electron before-quit until quit commits or aborts.
