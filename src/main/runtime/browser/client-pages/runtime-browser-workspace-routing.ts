@@ -29,7 +29,7 @@ import { runtimeBrowserCommandsFactoryIsAvailable } from '../installation/runtim
 import { canPlacePairedPage } from './browser-client-page-opening'
 import { resolveRemoteCliBrowserScopeSelector } from '../../desktop-browser-bridge/remote-cli-browser-scope'
 import type { RpcContext } from '../../rpc/core'
-import { OrcaRuntimeWithTransitionGraphReloadToTerminalState } from '../../session-graph/session-graph-authority'
+import { WhaleRuntimeWithTransitionGraphReloadToTerminalState } from '../../session-graph/session-graph-authority'
 import {
   ownsBrowserTabBarWorkspace,
   resolveBrowserHostWorkspaceSelector
@@ -37,7 +37,7 @@ import {
 import { resolveBrowserPageReference } from '../tabs/browser-page-alias'
 import { readBrowserTabBar } from '../tabs/browser-tab-listing'
 
-export abstract class OrcaRuntimeWithBrowserWorkspaceRouting extends OrcaRuntimeWithTransitionGraphReloadToTerminalState {
+export abstract class WhaleRuntimeWithBrowserWorkspaceRouting extends WhaleRuntimeWithTransitionGraphReloadToTerminalState {
   async actOnClientPageInitialization(
     params: z.infer<typeof BrowserPageInitializationActionParams>
   ): Promise<void> {
@@ -142,7 +142,7 @@ export abstract class OrcaRuntimeWithBrowserWorkspaceRouting extends OrcaRuntime
     })
   }
 
-  /** On orcad, sends this host's CLI browser commands to the desktop that opted in to serve them. */
+  /** On whaled, sends this host's CLI browser commands to the desktop that opted in to serve them. */
   routeDesktopBrowserBridgeRpc(
     method: string,
     params: unknown,

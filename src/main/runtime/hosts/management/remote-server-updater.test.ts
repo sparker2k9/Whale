@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { parseRawManagedPolicy } from '../../../../shared/orca-profiles/orca-managed-policy'
+import { parseRawManagedPolicy } from '../../../../shared/whale-profiles/whale-managed-policy'
 import {
   resetManagedPolicyStateForTests,
   setManagedPolicyStateForTests
-} from '../../../orca-profiles/managed-policy/managed-policy-state'
+} from '../../../whale-profiles/managed-policy/managed-policy-state'
 import {
   checkRemoteServerUpdater,
   configureRemoteServerUpdater,
@@ -23,7 +23,7 @@ describe('getRemoteServerUpdaterSnapshot', () => {
   })
 
   it('reports a desktop host updater as unavailable when its service cannot load', async () => {
-    vi.stubEnv('ORCA_APP_VERSION', '1.4.282')
+    vi.stubEnv('WHALE_APP_VERSION', '1.4.282')
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
     const missingChunk = (): never => {
       throw new Error("Cannot find module './updater-service-BMknU-zq.js'")

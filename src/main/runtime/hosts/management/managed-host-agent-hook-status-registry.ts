@@ -1,4 +1,4 @@
-/** Desktop main registers a managed-host hook status reader for runtime RPC; standalone orcad leaves it unset. */
+/** Desktop main registers a managed-host hook status reader for runtime RPC; standalone whaled leaves it unset. */
 import type { ManagedHostAgentHookStatus } from '../../../../shared/agent-hook-listener/configuration/agent-hook-types'
 
 export type ManagedHostAgentHookStatusReader = () => Promise<ManagedHostAgentHookStatus[]>

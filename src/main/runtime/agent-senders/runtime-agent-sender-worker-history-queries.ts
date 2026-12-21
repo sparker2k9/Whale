@@ -15,7 +15,7 @@ export type WorkerHistoryDispatchRow = Pick<
   | 'status'
   | 'assignee_handle'
   | 'assignee_pane_key'
-  | 'assignee_orca_session_id'
+  | 'assignee_whale_session_id'
   | 'follow_up_of_dispatch_id'
   | 'process_incarnation'
   | 'host_scope'
@@ -52,7 +52,7 @@ export type PaneSlice = {
 }
 
 const LINEAGE_DISPATCH_COLUMNS =
-  'id, status, assignee_handle, assignee_pane_key, assignee_orca_session_id, follow_up_of_dispatch_id, process_incarnation, host_scope, launch_token_hash'
+  'id, status, assignee_handle, assignee_pane_key, assignee_whale_session_id, follow_up_of_dispatch_id, process_incarnation, host_scope, launch_token_hash'
 const OWNED_RESOURCE_COLUMNS =
   'owner_dispatch_id, pane_key, process_incarnation, host_scope, ownership_state, release_state, retained_reason'
 const PANE_RESOURCE_COLUMNS = `${OWNED_RESOURCE_COLUMNS}, origin_dispatch_id, prior_owner_dispatch_ids`

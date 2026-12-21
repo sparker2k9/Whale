@@ -10,7 +10,7 @@ import { RuntimeFileMutations } from './file-mutations'
 const authorize = vi.hoisted(() => vi.fn(async (path: string) => path))
 vi.mock('./chat-scratch-file-root', () => ({ resolveRuntimeAuthorizedPath: authorize }))
 
-const dir = mkdtempSync(join(tmpdir(), 'orca-editor-save-'))
+const dir = mkdtempSync(join(tmpdir(), 'whale-editor-save-'))
 afterAll(() => rmSync(dir, { recursive: true, force: true }))
 
 it('hands a save to what records it only once the write lands', async () => {

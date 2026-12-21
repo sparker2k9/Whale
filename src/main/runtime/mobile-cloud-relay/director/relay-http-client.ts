@@ -62,7 +62,7 @@ const AssignmentResponseSchema = lazyZodSchema(() =>
 // RELAY_HOST_CAPABILITY_FRONT_DOOR_AUTH. A header, not a body key, so an older director ignores it;
 // a director sends alternateCellUrls / authOrigin only when it sees the matching capability.
 export const RELAY_ASSIGN_CAPABILITY_HEADERS = {
-  'x-orca-host-capabilities': 'origin-alternates-v1, front-door-auth-v1'
+  'x-whale-host-capabilities': 'origin-alternates-v1, front-door-auth-v1'
 } as const
 
 export type RelayAuthorization = z.infer<typeof RelayTokenResponseSchema>

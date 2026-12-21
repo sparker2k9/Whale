@@ -5,7 +5,7 @@ import type {
   MessageDeliveryContract,
   MessageRow
 } from '../orchestration-records'
-import { parseOrcaSessionAddress } from '../../../../../shared/agent-session/identity/orca-session-address'
+import { parseWhaleSessionAddress } from '../../../../../shared/agent-session/identity/whale-session-address'
 import { isStructuredWorkerHandle } from '../../../../../shared/orchestration/workers/structured-worker-handle'
 import { generateId } from '../generated-id'
 import { exposeMessageTimestamps } from '../utc-timestamp'
@@ -14,7 +14,7 @@ import { runLifecycleWriteTransaction } from '../lifecycle-write-transaction-run
 import { notifyPeerMailQueued } from '../../federation/peer-mail/peer-mail-waiters'
 import { ORCHESTRATION_UNBOUND_RUN_ID as UNBOUND_RUN_ID } from '../../../../../shared/orchestration/orchestration-rpc-contract'
 import { MESSAGE_COLUMN_LIST } from '../row-column-lists'
-import { callerMailProvenance, type OrcaAuthoredMail } from './message-orca-provenance'
+import { callerMailProvenance, type WhaleAuthoredMail } from './message-whale-provenance'
 import { BACKGROUND_WAKE_SENDER } from '../../../../../shared/orchestration/mailbox/background-wake-sender'
 import {
   clearWorkerMailCutoff,
@@ -48,8 +48,8 @@ export type MessageInsert = {
   deliveryContract?: MessageDeliveryContract
   /** The Dispatch whose worker sent this, as the sender's own check found it; names it on every card. */
   senderDispatchId?: string
-  /** Orca wrote this mail itself, so its payload (and for item mail its sender) stands. */
-  orcaAuthored?: OrcaAuthoredMail
+  /** Whale wrote this mail itself, so its payload (and for item mail its sender) stands. */
+  whaleAuthored?: WhaleAuthoredMail
   /** The chat the sender addressed (bare session id), before routing rewrote `to` to its mailbox. */
   addressedSession?: string
   /** False for a group send's fan-out: it never records a handoff to one chat. */
@@ -64,7 +64,7 @@ export function insertMessage(this: OrchestrationDb, msg: MessageInsert): Messag
   const outboundDispatch =
     msg.senderDispatchId &&
     type !== 'heartbeat' &&
-    (isStructuredWorkerHandle(msg.from) || parseOrcaSessionAddress(msg.from))
+    (isStructuredWorkerHandle(msg.from) || parseWhaleSessionAddress(msg.from))
       ? msg.senderDispatchId
       : undefined
   // A handoff, its Run and sender rows, and the relation it records commit together: one savepoint around all.

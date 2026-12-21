@@ -8,7 +8,7 @@ import {
 } from '../orchestration/db/cache-revisions/orchestration-cache-revisions'
 import { tolerant } from './agent-sender-row-decoding'
 
-const GENERATION_NOTICE_FUNCTION = 'orca_agent_sender_generation_changed'
+const GENERATION_NOTICE_FUNCTION = 'whale_agent_sender_generation_changed'
 
 const dirtyRow = lazyZodSchema(() =>
   z.object({ kind: z.enum(['pane', 'dispatch']), key: z.string() })
@@ -20,7 +20,7 @@ const HISTORY_TRIGGERS = [
   {
     table: 'dispatch_contexts',
     columns:
-      'status, assignee_handle, assignee_pane_key, assignee_orca_session_id, follow_up_of_dispatch_id, process_incarnation, host_scope, launch_token_hash',
+      'status, assignee_handle, assignee_pane_key, assignee_whale_session_id, follow_up_of_dispatch_id, process_incarnation, host_scope, launch_token_hash',
     panes: ['assignee_pane_key'],
     // Its own row, and its parent's follow-up lookup.
     dispatches: ['id', 'follow_up_of_dispatch_id']

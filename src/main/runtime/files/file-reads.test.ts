@@ -26,7 +26,7 @@ afterEach(async () => {
 
 it.skipIf(process.platform === 'win32')('rejects a FIFO without waiting for a writer', async () => {
   invalidateAuthorizedRootsCache()
-  base = await realpath(await mkdtemp(join(tmpdir(), 'orca-runtime-fifo-')))
+  base = await realpath(await mkdtemp(join(tmpdir(), 'whale-runtime-fifo-')))
   const root = join(base, 'project')
   await mkdir(root)
   installFakeAppEnvironment({ getPath: (name) => join(base, name) })
@@ -51,7 +51,7 @@ it.skipIf(process.platform === 'win32')('rejects a FIFO without waiting for a wr
 
 it('reads and lists through a symlinked folder in a registered folder workspace while keeping writes and floating links confined', async () => {
   invalidateAuthorizedRootsCache()
-  base = await realpath(await mkdtemp(join(tmpdir(), 'orca-runtime-symlink-')))
+  base = await realpath(await mkdtemp(join(tmpdir(), 'whale-runtime-symlink-')))
   installFakeAppEnvironment({ getPath: (name) => join(base, name) })
 
   const botHome = join(base, 'bot-home')

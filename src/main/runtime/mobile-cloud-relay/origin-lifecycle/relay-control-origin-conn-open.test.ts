@@ -102,7 +102,7 @@ function challenge(origin: string, resumeFrom?: number): Record<string, unknown>
   const expiresAt = issuedAt + 10_000
   const challengeId = 'challenge-1'
   const transcript = concat([
-    field('protocol', encoder.encode('orca-relay-host-proof/v1')),
+    field('protocol', encoder.encode('whale-relay-host-proof/v1')),
     field('version', new Uint8Array([1])),
     field('relayOrigin', encoder.encode(origin)),
     field('relayEphemeralPublicKey', relayKeys.publicKey),
@@ -120,7 +120,7 @@ function challenge(origin: string, resumeFrom?: number): Record<string, unknown>
     field('resumeRequested', new Uint8Array([resumeFrom === undefined ? 0 : 1]))
   ])
   const plaintext = concat([
-    encoder.encode('orca-relay-host-challenge/v1\0'),
+    encoder.encode('whale-relay-host-challenge/v1\0'),
     uint32(transcript.byteLength),
     transcript,
     randomBytes(32)

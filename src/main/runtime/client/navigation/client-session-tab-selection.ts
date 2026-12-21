@@ -3,7 +3,7 @@ import {
   CLIENT_NAVIGATION_PUBLICATION_EPOCH_SUFFIX,
   type RuntimeMobileSessionTabsResult
 } from '../../../../shared/remote-runtime/session-graph/runtime-session-contracts'
-import type { PersistedMobileClientTabSelections } from '../../../../shared/orca-profiles/persisted-state-types'
+import type { PersistedMobileClientTabSelections } from '../../../../shared/whale-profiles/persisted-state-types'
 import {
   clearClosedClientIndexForClient,
   createClosedClientWorktreeIndex,

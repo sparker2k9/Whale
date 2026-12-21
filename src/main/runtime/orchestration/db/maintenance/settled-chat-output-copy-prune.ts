@@ -1,6 +1,6 @@
 import type { OrchestrationDb } from '../orchestration-db'
 import type { AgentType } from '../../../../../shared/agent-status/contracts/agent-status-types'
-import { releaseCommitFieldsForCapturedArchive } from '../../workers/archives/worker-output-archive'
+import { releaseCommitFieldsFWhalepturedArchive } from '../../workers/archives/worker-output-archive'
 
 // Rows examined per page, eligible or not, so one page never scans the whole table.
 const PAGE_ROWS = 32
@@ -72,7 +72,7 @@ export function pruneSettledChatOutputCopies(
         continue
       }
       const copy = locator.get(row.dispatch_id)
-      const { content } = releaseCommitFieldsForCapturedArchive({
+      const { content } = releaseCommitFieldsFWhalepturedArchive({
         kind: 'structured_journal',
         status: 'captured',
         content: {

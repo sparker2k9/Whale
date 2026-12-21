@@ -1,47 +1,47 @@
 import type { RunRow } from '../db/orchestration-records'
 import type { PeerRunRow } from '../db/peer-runs/peer-run-store'
 import { isEquivalentPaneKey } from '../db/pane-key-match'
-import { currentRunCoordinatorOrcaSessionId } from '../db/runs/run-coordinator-orca-session'
+import { currentRunCoordinatorWhaleSessionId } from '../db/runs/run-coordinator-whale-session'
 import {
-  formatOrcaSessionAddress,
-  type OrcaSessionId
-} from '../../../../shared/agent-session/identity/orca-session-address'
+  formatWhaleSessionAddress,
+  type WhaleSessionId
+} from '../../../../shared/agent-session/identity/whale-session-address'
 import type { OrchestrationPartyIdentity as OrchestrationCallerIdentity } from '../../../../shared/orchestration/mailbox/orchestration-party-identity'
 
 /** The part of a caller a Run binding stores and matches. */
 export type OrchestrationCoordinatorKey = Pick<
   OrchestrationCallerIdentity,
-  'terminalHandle' | 'paneKey' | 'orcaSessionId'
+  'terminalHandle' | 'paneKey' | 'whaleSessionId'
 >
 
-/** A caller the dispatch entry resolved from the Orca session id in its injected environment. */
+/** A caller the dispatch entry resolved from the Whale session id in its injected environment. */
 export type OrchestrationSessionCaller = OrchestrationCallerIdentity &
   Readonly<{
     kind?: undefined
-    orcaSessionId: OrcaSessionId
+    whaleSessionId: WhaleSessionId
     /** The session record the request came from. */
-    sessionId: OrcaSessionId
+    sessionId: WhaleSessionId
     /** Where the session runs, from its record; `worker-start --worktree current` places here. */
     workspaceId: string
   }>
 
-/** A paired Orca acting as the coordinator of its Run here, as its authenticated frame names it.
+/** A paired Whale acting as the coordinator of its Run here, as its authenticated frame names it.
  *  Its handle and binding key are its address, which no terminal or session here can have. */
 export type OrchestrationPeerCaller = OrchestrationCallerIdentity &
   Readonly<{
     kind: 'peer'
     terminalHandle: string
     paneKey: string
-    orcaSessionId: null
+    whaleSessionId: null
     peerRun: PeerRunRow
     coordinatorApprovalsEnabled?: boolean
   }>
 
 /** The caller the dispatch entry resolved, which wins over any declared handle: a session from
- *  its environment, or a paired Orca from its pairing. */
+ *  its environment, or a paired Whale from its pairing. */
 export type OrchestrationEntryCaller = OrchestrationSessionCaller | OrchestrationPeerCaller
 
-/** The address, and Run binding key, of the paired Orca coordinating a conversation's Run here. */
+/** The address, and Run binding key, of the paired Whale coordinating a conversation's Run here. */
 export function peerCoordinatorAddress(conversationId: string): string {
   return `${PEER_ADDRESS_PREFIX}${conversationId}`
 }
@@ -52,7 +52,7 @@ export function isPeerCoordinatorAddress(value: string | null | undefined): bool
   return !!value?.startsWith(PEER_ADDRESS_PREFIX)
 }
 
-export function peerCoordinatorCaller(
+export function peerCoordinatWhaleller(
   peerRun: PeerRunRow,
   coordinatorApprovalsEnabled = false
 ): OrchestrationPeerCaller {
@@ -62,7 +62,7 @@ export function peerCoordinatorCaller(
     address,
     terminalHandle: address,
     paneKey: address,
-    orcaSessionId: null,
+    whaleSessionId: null,
     peerRun,
     ...(coordinatorApprovalsEnabled ? { coordinatorApprovalsEnabled: true } : {})
   })
@@ -74,35 +74,35 @@ export function isPeerCaller(
   return !!caller && 'kind' in caller && caller.kind === 'peer'
 }
 
-/** The chat session behind a caller; a paired Orca has none here. */
+/** The chat session behind a caller; a paired Whale has none here. */
 export function sessionCallerOf(
   caller: OrchestrationEntryCaller | undefined
 ): OrchestrationSessionCaller | undefined {
   return caller?.kind === 'peer' ? undefined : caller
 }
 
-/** A caller with neither a pane nor an Orca session id can never be bound to a Run. */
+/** A caller with neither a pane nor an Whale session id can never be bound to a Run. */
 export function hasRunBindingKey(caller: OrchestrationCoordinatorKey): boolean {
-  return caller.paneKey !== null || caller.orcaSessionId !== null
+  return caller.paneKey !== null || caller.whaleSessionId !== null
 }
 
 /** The one address a party reads mail at and is sent mail at; null for a key naming nobody. */
 export function mailboxAddressOf(
-  party: Pick<OrchestrationCoordinatorKey, 'terminalHandle' | 'orcaSessionId'>
+  party: Pick<OrchestrationCoordinatorKey, 'terminalHandle' | 'whaleSessionId'>
 ): string | null {
   // Workers read mail at their handles, so prefer that address when both identities exist.
   if (party.terminalHandle !== null) {
     return party.terminalHandle
   }
-  return party.orcaSessionId === null ? null : formatOrcaSessionAddress(party.orcaSessionId)
+  return party.whaleSessionId === null ? null : formatWhaleSessionAddress(party.whaleSessionId)
 }
 
-/** Who a Run's binding names now; an Orca session id an older binding left behind is not part of it. */
+/** Who a Run's binding names now; an Whale session id an older binding left behind is not part of it. */
 export function runCoordinatorKey(run: RunRow): OrchestrationCoordinatorKey {
   return {
     terminalHandle: run.coordinator_handle,
     paneKey: run.coordinator_pane_key,
-    orcaSessionId: currentRunCoordinatorOrcaSessionId(run)
+    whaleSessionId: currentRunCoordinatorWhaleSessionId(run)
   }
 }
 
@@ -110,8 +110,8 @@ export function runBoundToCoordinator(
   run: Pick<
     RunRow,
     | 'coordinator_pane_key'
-    | 'coordinator_orca_session_id'
-    | 'coordinator_orca_session_id_generation'
+    | 'coordinator_whale_session_id'
+    | 'coordinator_whale_session_id_generation'
     | 'consumer_generation'
   >,
   caller: OrchestrationCoordinatorKey
@@ -124,7 +124,7 @@ export function runBoundToCoordinator(
     return true
   }
   return (
-    caller.orcaSessionId !== null &&
-    currentRunCoordinatorOrcaSessionId(run) === caller.orcaSessionId
+    caller.whaleSessionId !== null &&
+    currentRunCoordinatorWhaleSessionId(run) === caller.whaleSessionId
   )
 }

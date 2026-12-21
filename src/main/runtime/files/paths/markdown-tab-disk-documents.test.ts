@@ -23,7 +23,7 @@ afterEach(async () => {
 async function saveEditedFile(
   original: Buffer
 ): Promise<{ outcome: Promise<unknown>; filePath: string }> {
-  dir = await mkdtemp(join(tmpdir(), 'orca-markdown-tab-'))
+  dir = await mkdtemp(join(tmpdir(), 'whale-markdown-tab-'))
   const filePath = join(dir, 'notes.md')
   await writeFile(filePath, original)
   const io: MarkdownFileIo = {

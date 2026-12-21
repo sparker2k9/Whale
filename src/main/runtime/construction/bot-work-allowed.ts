@@ -1,15 +1,15 @@
 import { isHostShuttingDown, pendingHostQuitVeto } from '../../startup/quit/host-shutdown-state'
-import type { OrcaRuntimeService } from '../orca-runtime'
+import type { WhaleRuntimeService } from '../whale-runtime'
 import { pendingWindowOwnershipResume } from '../window-ownership/window-ownership-resume'
 
 /** Installer staging can freeze ownership before the host starts a quit attempt. */
-export function pendingBotWorkResume(runtime: OrcaRuntimeService): Promise<void> | undefined {
+export function pendingBotWorkResume(runtime: WhaleRuntimeService): Promise<void> | undefined {
   return pendingHostQuitVeto() ?? pendingWindowOwnershipResume(runtime)
 }
 
 /** Several recovery steps can hit the same quit fence. Resume once, only on a veto. */
 export function botWorkAllowed(
-  runtime: OrcaRuntimeService,
+  runtime: WhaleRuntimeService,
   retry: () => void | Promise<void>
 ): () => boolean {
   let waiting = false

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { createOrcaSessionId } from '../../../../../shared/agent-session/identity/orca-session-address'
+import { createWhaleSessionId } from '../../../../../shared/agent-session/identity/whale-session-address'
 import { OrchestrationDb } from '../orchestration-db'
 import {
   settleWorkerRestUnreported,
@@ -225,8 +225,8 @@ describe('settled Run retention', () => {
     expect(db!.getRun(run.id)).toBeDefined()
 
     // Even if the Run row is remembered again before a later pass deletes it, the deleted Dispatch stays gone.
-    const reboundSession = createOrcaSessionId(() => '22222222-2222-4222-8222-222222222222')
-    sources.rememberRun({ ...db!.getRun(run.id)!, coordinator_orca_session_id: reboundSession })
+    const reboundSession = createWhaleSessionId(() => '22222222-2222-4222-8222-222222222222')
+    sources.rememberRun({ ...db!.getRun(run.id)!, coordinator_whale_session_id: reboundSession })
     expect(deleteRetiredRun(db!, run.id, nobodyIsLive)).toBe(true)
 
     const versionBefore = sources.version('session_interrupted')

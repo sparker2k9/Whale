@@ -8,17 +8,17 @@ import {
 import { DESKTOP_BROWSER_BRIDGE_RUNTIME_CAPABILITY } from '../../../shared/browser/client-hosting/desktop-browser-bridge-protocol'
 import { MCP_SERVERS_RUNTIME_CAPABILITY } from '../../../shared/mcp-servers/mcp-servers'
 import { GOOGLE_CONNECT_RUNTIME_CAPABILITY } from '../../../shared/google/google-connect-types'
-import { ORCA_ACCOUNT_SERVER_SIGN_IN_RUNTIME_CAPABILITY } from '../../../shared/orca-account-runtime-capabilities'
+import { WHALE_ACCOUNT_SERVER_SIGN_IN_RUNTIME_CAPABILITY } from '../../../shared/whale-account-runtime-capabilities'
 import { REMOTE_RUNTIME_SHARED_CONTROL_CAPABILITY } from '../../../shared/remote-runtime/protocol/host-runtime-capabilities'
 import { installGoogleConnect } from '../../google/google-connect-slot'
-import { installOrcaServerSignIn } from '../../orca-profiles/orca-server-sign-in-slot'
+import { installWhaleServerSignIn } from '../../whale-profiles/whale-server-sign-in-slot'
 import { setRuntimeBrowserCommandsFactory } from '../browser/installation/runtime-browser-commands-factory'
 import { setRuntimeDesktopSurface } from '../construction/runtime-desktop-surface'
 import { setDesktopBrowserBridgeHostEnabled } from '../desktop-browser-bridge/desktop-browser-bridge-registry'
-import { OrcaRuntimeService } from '../orca-runtime'
+import { WhaleRuntimeService } from '../whale-runtime'
 
 const savedEnv = {
-  ORCA_E2E_DISABLE_RUNTIME_SHARED_CONTROL: process.env.ORCA_E2E_DISABLE_RUNTIME_SHARED_CONTROL
+  WHALE_E2E_DISABLE_RUNTIME_SHARED_CONTROL: process.env.WHALE_E2E_DISABLE_RUNTIME_SHARED_CONTROL
 }
 
 const originalPlatform = process.platform
@@ -29,23 +29,23 @@ afterEach(() => {
   vi.restoreAllMocks()
   setRuntimeBrowserCommandsFactory(null)
   setRuntimeDesktopSurface(null)
-  installOrcaServerSignIn(null)
+  installWhaleServerSignIn(null)
   installGoogleConnect(null)
   setDesktopBrowserBridgeHostEnabled(false)
-  if (savedEnv.ORCA_E2E_DISABLE_RUNTIME_SHARED_CONTROL === undefined) {
-    delete process.env.ORCA_E2E_DISABLE_RUNTIME_SHARED_CONTROL
+  if (savedEnv.WHALE_E2E_DISABLE_RUNTIME_SHARED_CONTROL === undefined) {
+    delete process.env.WHALE_E2E_DISABLE_RUNTIME_SHARED_CONTROL
   } else {
-    process.env.ORCA_E2E_DISABLE_RUNTIME_SHARED_CONTROL =
-      savedEnv.ORCA_E2E_DISABLE_RUNTIME_SHARED_CONTROL
+    process.env.WHALE_E2E_DISABLE_RUNTIME_SHARED_CONTROL =
+      savedEnv.WHALE_E2E_DISABLE_RUNTIME_SHARED_CONTROL
   }
 })
 
-describe('OrcaRuntimeWithGetStatus capability cache', () => {
+describe('WhaleRuntimeWithGetStatus capability cache', () => {
   it('reuses cached capabilities when unchanged and matches a fresh runtime across capability toggles', () => {
-    const runtime = new OrcaRuntimeService(null)
+    const runtime = new WhaleRuntimeService(null)
 
     const assertMatchesFresh = () => {
-      const fresh = new OrcaRuntimeService(null)
+      const fresh = new WhaleRuntimeService(null)
       expect(runtime.getStatus().capabilities).toEqual(fresh.getStatus().capabilities)
     }
 
@@ -56,7 +56,7 @@ describe('OrcaRuntimeWithGetStatus capability cache', () => {
     expect(first).toContain(MCP_SERVERS_RUNTIME_CAPABILITY)
     assertMatchesFresh()
 
-    process.env.ORCA_E2E_DISABLE_RUNTIME_SHARED_CONTROL = '1'
+    process.env.WHALE_E2E_DISABLE_RUNTIME_SHARED_CONTROL = '1'
     expect(runtime.getStatus().capabilities).not.toContain(REMOTE_RUNTIME_SHARED_CONTROL_CAPABILITY)
     assertMatchesFresh()
 
@@ -81,9 +81,9 @@ describe('OrcaRuntimeWithGetStatus capability cache', () => {
     expect(runtime.getStatus().capabilities).toContain(BROWSER_GOOGLE_COOKIE_CLEAR_CAPABILITY)
     assertMatchesFresh()
 
-    installOrcaServerSignIn(() => Promise.reject(new Error('unused')))
+    installWhaleServerSignIn(() => Promise.reject(new Error('unused')))
     expect(runtime.getStatus().capabilities).toContain(
-      ORCA_ACCOUNT_SERVER_SIGN_IN_RUNTIME_CAPABILITY
+      WHALE_ACCOUNT_SERVER_SIGN_IN_RUNTIME_CAPABILITY
     )
     assertMatchesFresh()
 
@@ -99,7 +99,7 @@ describe('OrcaRuntimeWithGetStatus capability cache', () => {
     )
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: only capability flags are queried via getStatus().
     const commands = proxy as never
-    const runtime = new OrcaRuntimeService(null)
+    const runtime = new WhaleRuntimeService(null)
 
     // A plain desktop can host pages in any of its own profiles, so it still advertises the switch.
     setRuntimeBrowserCommandsFactory(() => commands, { clientHosting: true })
@@ -107,7 +107,7 @@ describe('OrcaRuntimeWithGetStatus capability cache', () => {
       BROWSER_CLIENT_PROFILE_SWITCH_RUNTIME_CAPABILITY
     )
 
-    // orcad lists its engine's profiles but refuses every non-Default one for a desktop-hosted page.
+    // whaled lists its engine's profiles but refuses every non-Default one for a desktop-hosted page.
     setRuntimeBrowserCommandsFactory(() => commands, {
       headless: true,
       clientHostingWithoutEngine: true,
@@ -117,7 +117,7 @@ describe('OrcaRuntimeWithGetStatus capability cache', () => {
     expect(status.capabilities).toContain('browser.clientHost.v1')
     expect(status.capabilities).toContain(BROWSER_FLOATING_WORKSPACE_RUNTIME_CAPABILITY)
     expect(status.capabilities).not.toContain(BROWSER_CLIENT_PROFILE_SWITCH_RUNTIME_CAPABILITY)
-    expect(new OrcaRuntimeService(null).getStatus().capabilities).toEqual(status.capabilities)
+    expect(new WhaleRuntimeService(null).getStatus().capabilities).toEqual(status.capabilities)
 
     // The engine can still be starting when status is read; client hosting stays static, so the switch must too.
     setRuntimeBrowserCommandsFactory(() => commands, {
@@ -140,7 +140,7 @@ describe('OrcaRuntimeWithGetStatus capability cache', () => {
       getSettings: () => ({ terminalWindowsShell: 'git-bash' }) as never
     }
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: getStatus() only calls store.getSettings() on the injected RuntimeStore.
-    const runtime = new OrcaRuntimeService(store as never)
+    const runtime = new WhaleRuntimeService(store as never)
 
     const status = runtime.getStatus()
     expect(status.terminalWindowsShell).toBe('powershell.exe')
@@ -161,7 +161,7 @@ describe('OrcaRuntimeWithGetStatus capability cache', () => {
       getSettings: () => ({ floatingTerminalEnabled }) as never
     }
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: getStatus() only calls store.getSettings() on the injected RuntimeStore.
-    const runtime = new OrcaRuntimeService(store as never)
+    const runtime = new WhaleRuntimeService(store as never)
     runtime.attachWindow(1)
 
     expect(runtime.getStatus().capabilities).not.toContain(
@@ -175,16 +175,16 @@ describe('OrcaRuntimeWithGetStatus capability cache', () => {
 })
 
 it('shares a lazy update service and advertises only supported host owners', () => {
-  const runtime = new OrcaRuntimeService(null)
+  const runtime = new WhaleRuntimeService(null)
   expect(runtime.agentCliAutoUpdate()).toBe(runtime.agentCliAutoUpdate())
   const advertised = () => runtime.getStatus().capabilities?.includes('agent-cli-auto-update.v1')
   try {
-    vi.stubEnv('ORCA_DESKTOP_CORE_OWNER', 'main')
+    vi.stubEnv('WHALE_DESKTOP_CORE_OWNER', 'main')
     for (const platform of ['win32', 'linux', 'darwin']) {
       Object.defineProperty(process, 'platform', { value: platform, configurable: true })
       expect(advertised()).toBe(platform !== 'win32')
     }
-    vi.stubEnv('ORCA_DESKTOP_CORE_OWNER', 'backend')
+    vi.stubEnv('WHALE_DESKTOP_CORE_OWNER', 'backend')
     expect(advertised()).toBe(false)
   } finally {
     vi.unstubAllEnvs()

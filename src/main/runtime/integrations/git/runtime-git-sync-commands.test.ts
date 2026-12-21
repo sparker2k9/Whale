@@ -30,7 +30,7 @@ describe('RuntimeGitSyncCommands default pushTarget (real Git)', () => {
   })
 
   function setupForkPrWorktree() {
-    const root = mkdtempSync(join(tmpdir(), 'orca-runtime-fork-sync-'))
+    const root = mkdtempSync(join(tmpdir(), 'whale-runtime-fork-sync-'))
     roots.push(root)
     const envVars: Record<string, string> = {
       GIT_CONFIG_GLOBAL: join(root, 'no-global'),

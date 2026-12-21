@@ -37,7 +37,7 @@ const ConnectionKindSchema = lazyZodSchema(() => z.enum(['invite', 'resume']))
 
 // Strict deployed cells reject new hello keys; mirror contract capabilities in upgrade headers.
 export const RELAY_HOST_CAPABILITY_HEADERS = {
-  'x-orca-host-capabilities':
+  'x-whale-host-capabilities':
     'pending-conn-details,idle-regional-rehome-v1,client-keepalive-v1,early-e2ee-hello-v1'
 } as const
 

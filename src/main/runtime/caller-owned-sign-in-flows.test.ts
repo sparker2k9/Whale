@@ -100,15 +100,15 @@ describe('CallerOwnedSignInFlows host copy failures', () => {
     await vi.waitFor(() => expect(flows.activeFlow()).toBeNull())
     return flows.wait('owner', started.flowId, 0)
   }
-  const coded = () => new HostCopyError('skillSourceRepo', { name: 'orca' })
+  const coded = () => new HostCopyError('skillSourceRepo', { name: 'whale' })
 
-  it("sends Orca's own copy with its code and params when the policy passes it through", async () => {
+  it("sends Whale's own copy with its code and params when the policy passes it through", async () => {
     const status = await failedWith(coded(), (error) => ({ error }))
     expect(status).toMatchObject({
       phase: 'failed',
-      error: 'Repo orca',
+      error: 'Repo whale',
       errorCode: 'skillSourceRepo',
-      errorParams: { name: 'orca' }
+      errorParams: { name: 'whale' }
     })
   })
 
@@ -120,7 +120,7 @@ describe('CallerOwnedSignInFlows host copy failures', () => {
     const own = await failedWith(coded(), () => ({ error: 'Stopped', errorCode: 'superseded' }))
     expect(own).toMatchObject({ error: 'Stopped', errorCode: 'superseded' })
     expect(own).not.toHaveProperty('errorParams')
-    const plain = await failedWith(new Error('Repo orca'), (error) => ({ error }))
+    const plain = await failedWith(new Error('Repo whale'), (error) => ({ error }))
     expect(plain).not.toHaveProperty('errorCode')
   })
 })

@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, vi } from 'vitest'
 import { folderWorkspaceKey } from '../../../../shared/workspace/identity/workspace-scope'
-import { getDefaultWorkspaceSession } from '../../../../shared/orca-profiles/constants'
+import { getDefaultWorkspaceSession } from '../../../../shared/whale-profiles/constants'
 import { structuredAgentSessionTabId } from '../../../../shared/agent-session/view/structured-agent-session-projection'
 import {
   agentSessionLeaseFixture,
@@ -19,7 +19,7 @@ import {
   closeTestStores,
   testState
 } from '../../../persistence/persistence-test-harness'
-import { initOrcaProfilePaths } from '../../../orca-profiles/profile-storage-paths'
+import { initWhaleProfilePaths } from '../../../whale-profiles/profile-storage-paths'
 import { closeTestJournalHostDatabases } from '../../../native-chat/agent-session-journal/store-lifecycle/journal-host-database-test-support'
 import { getStructuredAgentSessionHost } from '../../../native-chat/agent-session-wire/host/structured-agent-session-registry'
 import {
@@ -29,7 +29,7 @@ import {
 import { openTestAgentSessionRecordStoreSlot } from '../records/agent-session-record-store-test-harness'
 import { seedTestAgentSessionRecordStore } from '../records/agent-session-record-store-persistence.test-fixture'
 import { createStructuredAgentSessionLogger } from '../../../native-chat/agent-session-wire/host/structured-agent-session-logger'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 import { withChatTabChanges } from '../../session-tabs/chat/agent-session-tab-layout'
 import { collectSavedStructuredAgentSessionIds } from './saved-structured-agent-session-restoration'
 import { chatTabCommandsSettled } from '../../terminal/layout/session-layout-apply.test-fixture'
@@ -50,7 +50,7 @@ async function launchContinuationsSettled(): Promise<void> {
 }
 
 beforeEach(async () => {
-  root = await mkdtemp(join(tmpdir(), 'orca-tab-authority-'))
+  root = await mkdtemp(join(tmpdir(), 'whale-tab-authority-'))
   testState.dir = root
   vi.spyOn(console, 'warn').mockImplementation(() => undefined)
 })
@@ -74,8 +74,8 @@ afterEach(async () => {
   await rm(root, { recursive: true, force: true, maxRetries: 5 })
 })
 
-export class AuthorityRuntime extends OrcaRuntimeService {
-  constructor(...args: ConstructorParameters<typeof OrcaRuntimeService>) {
+export class AuthorityRuntime extends WhaleRuntimeService {
+  constructor(...args: ConstructorParameters<typeof WhaleRuntimeService>) {
     super(...args)
     runtimes.add(this)
   }
@@ -128,7 +128,7 @@ export async function authorityProfile(
   } = {},
   profile = createStore()
 ) {
-  initOrcaProfilePaths()
+  initWhaleProfilePaths()
   const group = profile.createProjectGroup({
     name: 'Chats',
     parentPath: root,

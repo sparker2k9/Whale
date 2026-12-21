@@ -29,7 +29,7 @@ function storeWithFloatingCwd(cwd: string, trusted: string[]): RuntimeStore {
 
 beforeEach(async () => {
   invalidateAuthorizedRootsCache()
-  base = await realpath(await mkdtemp(join(tmpdir(), 'orca-runtime-floating-root-')))
+  base = await realpath(await mkdtemp(join(tmpdir(), 'whale-runtime-floating-root-')))
   home = join(base, 'home')
   project = join(base, 'project')
   await mkdir(home)
@@ -53,7 +53,7 @@ describe('runtime file authorization for the floating workspace', () => {
     )
   })
 
-  // #36950 as reported: `orca serve` with the floating cwd at a trusted project under home.
+  // #36950 as reported: `whale serve` with the floating cwd at a trusted project under home.
   it('authorizes a file in a trusted cwd spelled from home', async () => {
     const app = join(home, 'projects', 'my-app')
     await mkdir(app, { recursive: true })

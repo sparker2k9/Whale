@@ -4,9 +4,9 @@
   "command": [
     "qodercli",
     "--config-dir",
-    "/tmp/orca-qoder-probe/config",
+    "/tmp/whale-qoder-probe/config",
     "--cwd",
-    "/tmp/orca-qoder-probe/workspace"
+    "/tmp/whale-qoder-probe/workspace"
   ],
   "cols": 100,
   "rows": 32,

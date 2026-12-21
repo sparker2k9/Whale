@@ -21,7 +21,7 @@ export type RunMailboxAudienceCache = {
   typedScannedThrough: Map<MessageType, number>
   hasTypedAhead: boolean
   conversation: AudienceBucket
-  orca: AudienceBucket
+  whale: AudienceBucket
   pendingRoutedIds: Set<string>
 }
 
@@ -47,7 +47,7 @@ function createEmptyCache(mailboxHandle: string, generationKey: string): RunMail
     typedScannedThrough: new Map(),
     hasTypedAhead: false,
     conversation: createEmptyBucket(),
-    orca: createEmptyBucket(),
+    whale: createEmptyBucket(),
     pendingRoutedIds: new Set()
   }
 }
@@ -81,11 +81,11 @@ function untrackOwner(state: DbAudienceCacheState, mailboxHandle: string, id: st
   }
 }
 
-function untrackAllForCache(state: DbAudienceCacheState, cache: RunMailboxAudienceCache): void {
+function untrackAllFWhaleche(state: DbAudienceCacheState, cache: RunMailboxAudienceCache): void {
   for (const id of cache.conversation.entries.keys()) {
     untrackOwner(state, cache.mailboxHandle, id)
   }
-  for (const id of cache.orca.entries.keys()) {
+  for (const id of cache.whale.entries.keys()) {
     untrackOwner(state, cache.mailboxHandle, id)
   }
   for (const id of cache.pendingRoutedIds) {
@@ -107,7 +107,7 @@ export function getRunMailboxAudienceCache(
     return existing
   }
   if (existing) {
-    untrackAllForCache(state, existing)
+    untrackAllFWhaleche(state, existing)
   }
   const fresh = createEmptyCache(mailboxHandle, generationKey)
   byMailbox.delete(mailboxHandle)
@@ -115,7 +115,7 @@ export function getRunMailboxAudienceCache(
   if (byMailbox.size > MAX_CACHED_MAILBOXES_PER_DB) {
     const oldest = byMailbox.entries().next().value
     if (oldest) {
-      untrackAllForCache(state, oldest[1])
+      untrackAllFWhaleche(state, oldest[1])
       byMailbox.delete(oldest[0])
     }
   }
@@ -149,12 +149,12 @@ export function resetRunMailboxAudienceCache(db: OrchestrationDb, mailboxHandle:
   if (!state || !cache) {
     return
   }
-  untrackAllForCache(state, cache)
+  untrackAllFWhaleche(state, cache)
   cache.scannedThroughSequence = -1
   cache.typedScannedThrough.clear()
   cache.hasTypedAhead = false
   cache.conversation = createEmptyBucket()
-  cache.orca = createEmptyBucket()
+  cache.whale = createEmptyBucket()
   cache.pendingRoutedIds.clear()
 }
 
@@ -184,7 +184,7 @@ export function deleteAudienceCacheEntry(
   if (
     state &&
     !cache.conversation.entries.has(id) &&
-    !cache.orca.entries.has(id) &&
+    !cache.whale.entries.has(id) &&
     !cache.pendingRoutedIds.has(id)
   ) {
     untrackOwner(state, cache.mailboxHandle, id)
@@ -217,7 +217,7 @@ export function pruneReadMessagesFromAudienceCache(
       }
       cache.pendingRoutedIds.delete(id)
       deleteAudienceCacheEntry(db, cache, cache.conversation, id)
-      deleteAudienceCacheEntry(db, cache, cache.orca, id)
+      deleteAudienceCacheEntry(db, cache, cache.whale, id)
       untrackOwner(state, mailboxHandle, id)
       touched.add(mailboxHandle)
     }
@@ -227,7 +227,7 @@ export function pruneReadMessagesFromAudienceCache(
     if (
       cache &&
       cache.conversation.entries.size === 0 &&
-      cache.orca.entries.size === 0 &&
+      cache.whale.entries.size === 0 &&
       cache.pendingRoutedIds.size === 0
     ) {
       state.byMailbox.delete(mailboxHandle)

@@ -31,7 +31,7 @@ afterEach(() => {
 function associationsFor(count: number, mutatingSession: string): AgentSenderAssociation[] {
   const rows: AgentSenderAssociation[] = [
     {
-      identity: `orca_session_id:${mutatingSession}`,
+      identity: `whale_session_id:${mutatingSession}`,
       paneKey: `chat:${mutatingSession}`,
       worktreeId: 'wt-0',
       sessionId: mutatingSession
@@ -39,7 +39,7 @@ function associationsFor(count: number, mutatingSession: string): AgentSenderAss
   ]
   for (let i = 1; i < count; i += 1) {
     rows.push({
-      identity: `orca_session_id:s-${i}`,
+      identity: `whale_session_id:s-${i}`,
       paneKey: `chat:s-${i}`,
       worktreeId: `wt-${i}`,
       sessionId: `s-${i}`

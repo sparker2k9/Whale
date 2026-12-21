@@ -48,13 +48,13 @@ describe('pruneBunAotRuntimes', () => {
     ]) {
       await mkdir(dir, { recursive: true })
     }
-    await writeFile(join(oldDeadDir, 'orca-runtime'), 'old-dead')
-    await writeFile(join(oldTerminalPinnedDir, 'orca-runtime'), 'old-terminal-pinned')
-    await writeFile(join(oldRelayPinnedDir, 'orca-runtime'), 'old-relay-pinned')
-    await writeFile(join(activeDir, 'orca-runtime'), 'active')
-    await writeFile(join(activeDir, 'orca-runtime.download.tmp'), 'partial')
-    await writeFile(join(olderStagedDir, 'orca-runtime'), 'older-staged')
-    await writeFile(join(newestStagedDir, 'orca-runtime'), 'newest-staged')
+    await writeFile(join(oldDeadDir, 'whale-runtime'), 'old-dead')
+    await writeFile(join(oldTerminalPinnedDir, 'whale-runtime'), 'old-terminal-pinned')
+    await writeFile(join(oldRelayPinnedDir, 'whale-runtime'), 'old-relay-pinned')
+    await writeFile(join(activeDir, 'whale-runtime'), 'active')
+    await writeFile(join(activeDir, 'whale-runtime.download.tmp'), 'partial')
+    await writeFile(join(olderStagedDir, 'whale-runtime'), 'older-staged')
+    await writeFile(join(newestStagedDir, 'whale-runtime'), 'newest-staged')
     await writeFile(
       join(daemonDir, 'daemon-v74.pid'),
       JSON.stringify({ pid: 424242, appVersion: '1.4.302' })
@@ -73,12 +73,12 @@ describe('pruneBunAotRuntimes', () => {
     })
 
     expect(await exists(oldDeadDir)).toBe(false)
-    expect(await exists(join(oldTerminalPinnedDir, 'orca-runtime'))).toBe(true)
-    expect(await exists(join(oldRelayPinnedDir, 'orca-runtime'))).toBe(true)
-    expect(await exists(join(activeDir, 'orca-runtime'))).toBe(true)
-    expect(await exists(join(activeDir, 'orca-runtime.download.tmp'))).toBe(false)
+    expect(await exists(join(oldTerminalPinnedDir, 'whale-runtime'))).toBe(true)
+    expect(await exists(join(oldRelayPinnedDir, 'whale-runtime'))).toBe(true)
+    expect(await exists(join(activeDir, 'whale-runtime'))).toBe(true)
+    expect(await exists(join(activeDir, 'whale-runtime.download.tmp'))).toBe(false)
     expect(await exists(olderStagedDir)).toBe(false)
-    expect(await exists(join(newestStagedDir, 'orca-runtime'))).toBe(true)
+    expect(await exists(join(newestStagedDir, 'whale-runtime'))).toBe(true)
 
     // Opting out preserves live daemon/relay pinned versions, then reclaims root once both exit.
     await pruneBunAotRuntimes({
@@ -87,7 +87,7 @@ describe('pruneBunAotRuntimes', () => {
       isPidAlive: (pid) => pid === 434343
     })
     expect(await exists(oldTerminalPinnedDir)).toBe(false)
-    expect(await exists(join(oldRelayPinnedDir, 'orca-runtime'))).toBe(true)
+    expect(await exists(join(oldRelayPinnedDir, 'whale-runtime'))).toBe(true)
     expect(await exists(activeDir)).toBe(false)
 
     await pruneBunAotRuntimes({

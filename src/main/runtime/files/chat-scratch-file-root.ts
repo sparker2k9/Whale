@@ -7,7 +7,7 @@ import {
 } from '../../ipc/filesystem/access/filesystem-auth'
 import { isENOENT } from '../../filesystem/local-file-io/filesystem-path-containment'
 import { nativeChatScratchRootFor } from '../../native-chat/conversation-files/native-chat-scratch-folder'
-import { getProfileUserDataPath } from '../../orca-profiles/profile-storage-paths'
+import { getProfileUserDataPath } from '../../whale-profiles/profile-storage-paths'
 import { getFloatingWorkspaceFileRoots } from '../../ipc/worktrees/floating-workspace-directory'
 
 const PATH_SELECTOR_PREFIX = 'path:'

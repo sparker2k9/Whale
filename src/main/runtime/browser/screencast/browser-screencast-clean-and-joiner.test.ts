@@ -18,7 +18,7 @@ vi.mock('electron', () => ({
 
 vi.mock('../../../browser/guest-lifecycle/manager/browser-manager', () => ({
   browserManager: {
-    holdPaintForCapture: () => () => {}
+    holdPaintFWhalepture: () => () => {}
   }
 }))
 

@@ -1,19 +1,19 @@
-import { ORCA_SESSION_ADDRESS_PREFIX } from '../../../shared/agent-session/identity/orca-session-address-prefix'
+import { WHALE_SESSION_ADDRESS_PREFIX } from '../../../shared/agent-session/identity/whale-session-address-prefix'
 import {
-  isOrcaSessionId,
-  parseOrcaSessionAddress,
-  type OrcaSessionId
-} from '../../../shared/agent-session/identity/orca-session-address'
+  isWhaleSessionId,
+  parseWhaleSessionAddress,
+  type WhaleSessionId
+} from '../../../shared/agent-session/identity/whale-session-address'
 import { isTerminalHandle } from '../../../shared/terminal/terminal-handle-prefix'
 import type { AgentSessionConversationView } from '../../../shared/agent-session/lifecycle/leases/agent-session-conversation-view'
 import { AGENT_CONVERSATION_REFUSAL_CODES as CODES } from '../../../shared/agent-conversations/agent-conversation-contracts'
-import { lookupOrcaAgentSession } from '../orchestration/mailbox/routing/structured-session-mail-address'
+import { lookupWhaleAgentSession } from '../orchestration/mailbox/routing/structured-session-mail-address'
 import {
   conversationRecordReader,
   readAgentSessionRecordStore,
   type AgentSessionRecordReader
 } from '../orchestration/addressing/session-lineage/structured-session-lineage'
-import { canonicalOrcaSessionId } from '../orchestration/addressing/session-lineage/canonical-orca-session-id'
+import { canonicalWhaleSessionId } from '../orchestration/addressing/session-lineage/canonical-whale-session-id'
 import { agentHookServer } from '../../agent-hooks/server/agent-hook-server'
 import type { AgentSessionRecordStore } from '../agent-session/records/agent-session-record-store'
 import { AgentConversationRefusal } from './agent-conversation-refusal'
@@ -22,14 +22,14 @@ import { isReverseLookupUnavailable } from '../../agent-hooks/identity/agent-ide
 export type ResolvedAgentConversation =
   | {
       kind: 'chat'
-      /** The conversation's /clear root, the ID Copy Orca Session ID copies. */
-      orcaSessionId: OrcaSessionId
+      /** The conversation's /clear root, the ID Copy Whale Session ID copies. */
+      whaleSessionId: WhaleSessionId
       record: AgentSessionConversationView
       store: AgentSessionRecordReader
     }
-  | { kind: 'terminal'; orcaSessionId: OrcaSessionId }
+  | { kind: 'terminal'; whaleSessionId: WhaleSessionId }
 
-/** One Orca session ID to the conversation it names on this host: chats first, from the chat
+/** One Whale session ID to the conversation it names on this host: chats first, from the chat
  *  store alone, then this host's terminal agent ids. Resolution reads records only; it never
  *  needs, starts or wakes a running agent. */
 export async function resolveAgentConversation(
@@ -40,26 +40,26 @@ export async function resolveAgentConversation(
   if (isTerminalHandle(text)) {
     throw new AgentConversationRefusal(
       CODES.terminalHandle,
-      `${text} is a terminal handle, which changes when the terminal restarts. Use \`orca terminal …\` for it, or the agent's \`orca_session_id:\` from \`orca agent list\`.`
+      `${text} is a terminal handle, which changes when the terminal restarts. Use \`whale terminal …\` for it, or the agent's \`whale_session_id:\` from \`whale agent list\`.`
     )
   }
-  const id = orcaSessionIdOf(text)
+  const id = whaleSessionIdOf(text)
   const store =
     readAgentSessionRecordStore() ??
     (await runtime
       .openAgentSessionRecordStore()
       .then(conversationRecordReader)
       .catch(() => null))
-  // A provider's own id is matched as typed; only Orca IDs are respelled.
-  const asTyped = store ? lookupOrcaAgentSession(store, text) : null
+  // A provider's own id is matched as typed; only Whale IDs are respelled.
+  const asTyped = store ? lookupWhaleAgentSession(store, text) : null
   if (asTyped?.kind === 'provider-id') {
-    throw providerIdRefusal(text, [asTyped.orcaSessionId], store)
+    throw providerIdRefusal(text, [asTyped.whaleSessionId], store)
   }
-  const found = store && id ? (id === text ? asTyped : lookupOrcaAgentSession(store, id)) : null
+  const found = store && id ? (id === text ? asTyped : lookupWhaleAgentSession(store, id)) : null
   if (found?.kind === 'found' && store && id) {
     return {
       kind: 'chat',
-      orcaSessionId: canonicalOrcaSessionId(id, store),
+      whaleSessionId: canonicalWhaleSessionId(id, store),
       record: found.record,
       store
     }
@@ -67,21 +67,21 @@ export async function resolveAgentConversation(
   if (id) {
     const known = await agentHookServer.isTerminalAgentId(id)
     if (known === true) {
-      return { kind: 'terminal', orcaSessionId: id }
+      return { kind: 'terminal', whaleSessionId: id }
     }
     if (known === undefined) {
       throw new AgentConversationRefusal(
         CODES.unavailable,
-        `Orca can't look up terminal agent IDs right now, so it can't tell whether agent ${id} runs here. Try again in a moment.`
+        `Whale can't look up terminal agent IDs right now, so it can't tell whether agent ${id} runs here. Try again in a moment.`
       )
     }
   }
-  // A provider's own id (a bare UUID can also pass as an Orca ID) gets the ID to use instead.
+  // A provider's own id (a bare UUID can also pass as an Whale ID) gets the ID to use instead.
   const linked = text ? await agentHookServer.terminalAgentIdsOfProviderSession(text) : []
   if (linked === undefined) {
     throw new AgentConversationRefusal(
       CODES.unavailable,
-      `Orca can't look up agent IDs right now, so it can't tell whether ${text} names an agent here. Try again in a moment.`
+      `Whale can't look up agent IDs right now, so it can't tell whether ${text} names an agent here. Try again in a moment.`
     )
   }
   if (isReverseLookupUnavailable(linked)) {
@@ -89,7 +89,7 @@ export async function resolveAgentConversation(
     // says nothing about whether the agent exists or where.
     throw new AgentConversationRefusal(
       CODES.unavailable,
-      `Orca can't tell what ${text} names: no agent here has that ID, and this identity file can't look up provider conversation ids in the current version. Copy the agent's ID with Copy Orca Session ID, or find it with \`orca agent list\`.`
+      `Whale can't tell what ${text} names: no agent here has that ID, and this identity file can't look up provider conversation ids in the current version. Copy the agent's ID with Copy Whale Session ID, or find it with \`whale agent list\`.`
     )
   }
   if (Array.isArray(linked) && linked.length > 0) {
@@ -98,43 +98,43 @@ export async function resolveAgentConversation(
   throw id
     ? new AgentConversationRefusal(
         CODES.unknown,
-        `No agent ${text} on this Orca. If it runs on another host, run this there or add \`--environment <host>\`.`
+        `No agent ${text} on this Whale. If it runs on another host, run this there or add \`--environment <host>\`.`
       )
     : new AgentConversationRefusal(
         CODES.invalidId,
-        `${text || 'That'} is not an Orca session ID. Find agents' IDs with \`orca agent list\`, or copy one with Copy Orca Session ID.`
+        `${text || 'That'} is not an Whale session ID. Find agents' IDs with \`whale agent list\`, or copy one with Copy Whale Session ID.`
       )
 }
 
-/** The Orca ID `text` spells: an `orca_session_id:` address or a bare ID. Older IDs spell their
+/** The Whale ID `text` spells: an `whale_session_id:` address or a bare ID. Older IDs spell their
  *  UUID with underscores, so a hyphenated legacy `<agent>_<uuid>` is respelled to match. */
-function orcaSessionIdOf(text: string): OrcaSessionId | null {
+function whaleSessionIdOf(text: string): WhaleSessionId | null {
   const bare = (
-    text.startsWith(ORCA_SESSION_ADDRESS_PREFIX)
-      ? text.slice(ORCA_SESSION_ADDRESS_PREFIX.length)
+    text.startsWith(WHALE_SESSION_ADDRESS_PREFIX)
+      ? text.slice(WHALE_SESSION_ADDRESS_PREFIX.length)
       : text
   ).replace(
     /_([0-9a-f]{8})-([0-9a-f]{4})-([0-9a-f]{4})-([0-9a-f]{4})-([0-9a-f]{12})$/i,
     '_$1_$2_$3_$4_$5'
   )
-  return text.startsWith(ORCA_SESSION_ADDRESS_PREFIX)
-    ? parseOrcaSessionAddress(`${ORCA_SESSION_ADDRESS_PREFIX}${bare}`)
-    : isOrcaSessionId(bare)
+  return text.startsWith(WHALE_SESSION_ADDRESS_PREFIX)
+    ? parseWhaleSessionAddress(`${WHALE_SESSION_ADDRESS_PREFIX}${bare}`)
+    : isWhaleSessionId(bare)
       ? bare
       : null
 }
 
 function providerIdRefusal(
   given: string,
-  orcaSessionIds: readonly string[],
+  whaleSessionIds: readonly string[],
   store: AgentSessionRecordReader | null
 ): AgentConversationRefusal {
-  const addresses = orcaSessionIds.map(
+  const addresses = whaleSessionIds.map(
     (id) =>
-      `${ORCA_SESSION_ADDRESS_PREFIX}${isOrcaSessionId(id) ? canonicalOrcaSessionId(id, store) : id}`
+      `${WHALE_SESSION_ADDRESS_PREFIX}${isWhaleSessionId(id) ? canonicalWhaleSessionId(id, store) : id}`
   )
   return new AgentConversationRefusal(
     CODES.providerId,
-    `${given} is the agent's own conversation id, not its Orca session ID. Address it as ${addresses.join(' or ')}.`
+    `${given} is the agent's own conversation id, not its Whale session ID. Address it as ${addresses.join(' or ')}.`
   )
 }

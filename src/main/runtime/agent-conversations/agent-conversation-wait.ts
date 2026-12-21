@@ -36,7 +36,7 @@ export type AgentSendWaitHost = StructuredSendObservationHost &
 
 const JOURNAL_WAKE = { flushMs: 300, maxWaitMs: 2_000 }
 
-/** `orca agent wait`: whether the turn that took one `agent send` ended, judged from this host's
+/** `whale agent wait`: whether the turn that took one `agent send` ended, judged from this host's
  *  stored receipt for this caller and the accepting chat's own journal, never a later one. */
 export async function waitForAgentSend(
   ctx: RpcContext,
@@ -71,10 +71,10 @@ export async function waitForAgentSend(
   if (stored.data.status === 'refused') {
     return { requestId, status: 'refused', reason: 'send_refused', message: stored.data.message }
   }
-  const { orcaSessionId, chat } = stored.data.receipt
+  const { whaleSessionId, chat } = stored.data.receipt
   const host = await requireInstalledStructuredHost(ctx, chat.sessionId)
   if (ctx.signal?.aborted) {
-    return { requestId, orcaSessionId, status: 'unproven', reason: 'unread' }
+    return { requestId, whaleSessionId, status: 'unproven', reason: 'unread' }
   }
   const verdict = await watchAgentSend(
     host,
@@ -83,7 +83,7 @@ export async function waitForAgentSend(
     Math.max(0, deadline - Date.now()),
     ctx.signal
   )
-  return { requestId, orcaSessionId, ...verdict }
+  return { requestId, whaleSessionId, ...verdict }
 }
 
 /** Listens before the first read, so an end between a read and the wait still wakes it. Every

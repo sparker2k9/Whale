@@ -1,5 +1,5 @@
 import type { TerminalExitCause } from '../../../../shared/terminal/pty/lifecycle/terminal-exit-cause'
-import type { OrcaSessionId } from '../../../../shared/agent-session/identity/orca-session-address'
+import type { WhaleSessionId } from '../../../../shared/agent-session/identity/whale-session-address'
 import type { WorkerDispatchState } from './worker-dispatch/worker-dispatch-state'
 import type { DispatchBriefRowFields } from './dispatch-context/dispatch-brief-record'
 
@@ -51,9 +51,9 @@ export type RunRow = {
   coordinator_handle: string | null
   coordinator_pane_key: string | null
   /** Bare coordinator session id; cleared chats use their lineage root. */
-  coordinator_orca_session_id: OrcaSessionId | null
-  /** The consumer_generation the id was written at; see currentRunCoordinatorOrcaSessionId. */
-  coordinator_orca_session_id_generation: number | null
+  coordinator_whale_session_id: WhaleSessionId | null
+  /** The consumer_generation the id was written at; see currentRunCoordinatorWhaleSessionId. */
+  coordinator_whale_session_id_generation: number | null
   consumer_generation: number
   legacy: number
   created_at: string
@@ -290,7 +290,7 @@ export type DispatchContextRow = DispatchBriefRowFields & {
   assignee_handle: string | null
   assignee_pane_key: string | null
   /** Bare assignee session id; cleared chats use their lineage root. */
-  assignee_orca_session_id: OrcaSessionId | null
+  assignee_whale_session_id: WhaleSessionId | null
   /** Written only by hosts that minted a per-Dispatch capability; never read for authority. */
   capability_hash: string | null
   process_incarnation: string | null
@@ -303,7 +303,7 @@ export type DispatchContextRow = DispatchBriefRowFields & {
   creator_handle: string | null
   creator_pane_key: string | null
   /** Bare creator session id; cleared chats use their lineage root. */
-  creator_orca_session_id: OrcaSessionId | null
+  creator_whale_session_id: WhaleSessionId | null
   host_scope: string | null
   status: DispatchStatus
   failure_count: number

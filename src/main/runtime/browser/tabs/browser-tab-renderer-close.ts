@@ -4,7 +4,7 @@ import { captureRemoteCliBrowserRevocation } from '../../desktop-browser-bridge/
 
 const TAB_CLOSE_TIMEOUT_MS = 10_000
 
-/** Asks the renderer, which owns Orca's tab model, to close one browser page. */
+/** Asks the renderer, which owns Whale's tab model, to close one browser page. */
 export async function closeBrowserTabInRenderer(
   windowId: number,
   tabId: string | null,

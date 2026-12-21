@@ -75,7 +75,7 @@ export function readAgentSenderSessions(
     }
     if (resolved) {
       associations.push({
-        identity: `orca_session_id:${sessionId}`,
+        identity: `whale_session_id:${sessionId}`,
         paneKey: resolved.paneKey,
         worktreeId: resolved.worktreeId,
         sessionId: destinationId

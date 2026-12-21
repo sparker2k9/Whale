@@ -1,4 +1,4 @@
-// @orca-isolated-worker -- Suite opens real SQLite journal workers in temporary state dirs.
+// @whale-isolated-worker -- Suite opens real SQLite journal workers in temporary state dirs.
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -44,7 +44,7 @@ let counter = 0
 const openDatabases = new Set<JournalSqlDatabase>()
 
 beforeEach(async () => {
-  root = await mkdtemp(join(tmpdir(), 'orca-runtime-teardown-drain-'))
+  root = await mkdtemp(join(tmpdir(), 'whale-runtime-teardown-drain-'))
 })
 
 afterEach(async () => {

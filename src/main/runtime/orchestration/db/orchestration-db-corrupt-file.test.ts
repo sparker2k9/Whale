@@ -54,7 +54,7 @@ function corruptAsideNames(directory: string): string[] {
 
 it('opens a new database and keeps the bytes of an unreadable one', () => {
   vi.spyOn(console, 'warn').mockImplementation(() => {})
-  directory = mkdtempSync(join(tmpdir(), 'orca-orchestration-corrupt-'))
+  directory = mkdtempSync(join(tmpdir(), 'whale-orchestration-corrupt-'))
   const dbPath = join(directory, 'orchestration.db')
   writeFileSync(dbPath, 'not a sqlite file '.repeat(64))
 
@@ -68,7 +68,7 @@ it('opens a new database and keeps the bytes of an unreadable one', () => {
 
 it('keeps the WAL of an unreadable database byte for byte', () => {
   vi.spyOn(console, 'warn').mockImplementation(() => {})
-  directory = mkdtempSync(join(tmpdir(), 'orca-orchestration-corrupt-wal-'))
+  directory = mkdtempSync(join(tmpdir(), 'whale-orchestration-corrupt-wal-'))
   const dbPath = join(directory, 'orchestration.db')
   const source = new Database(join(directory, 'source.db'))
   source.exec(`
@@ -101,7 +101,7 @@ it.each([
   })
 ])('sets aside a database whose migration fails with $message', (failure) => {
   const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
-  directory = mkdtempSync(join(tmpdir(), 'orca-orchestration-malformed-'))
+  directory = mkdtempSync(join(tmpdir(), 'whale-orchestration-malformed-'))
   const dbPath = join(directory, 'orchestration.db')
   migration.failures.push(failure)
 
@@ -120,7 +120,7 @@ it.each([
   Object.assign(new Error('database is locked'), { code: 'SQLITE_BUSY' }),
   Object.assign(new Error('EACCES: permission denied'), { code: 'EACCES' })
 ])('rethrows $message and leaves the database in place', (failure) => {
-  directory = mkdtempSync(join(tmpdir(), 'orca-orchestration-busy-'))
+  directory = mkdtempSync(join(tmpdir(), 'whale-orchestration-busy-'))
   const dbPath = join(directory, 'orchestration.db')
   const existing = new OrchestrationDb(dbPath)
   existing.db.exec(`CREATE TABLE kept(v TEXT); INSERT INTO kept VALUES ('kept')`)

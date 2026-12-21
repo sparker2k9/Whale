@@ -1,5 +1,5 @@
 // E9: a request its client tagged a poll (a catalog load, a status sync) opens its link without
-// waking a WSL host Orca stopped idle; a person's own request through the same relay still may.
+// waking a WSL host Whale stopped idle; a person's own request through the same relay still may.
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -18,7 +18,7 @@ afterEach(() => {
 })
 
 function relayWithResolve(resolveImpl?: MobileDesktopRelayHosts['resolve']) {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-relay-background-open-'))
+  const dir = mkdtempSync(join(tmpdir(), 'whale-relay-background-open-'))
   dirs.push(dir)
   // No host: only how the link asked to prepare it matters here.
   const resolve = vi.fn<MobileDesktopRelayHosts['resolve']>(resolveImpl ?? (async () => null))
@@ -159,7 +159,7 @@ describe('a relayed request opening a link to a WSL host', () => {
 })
 
 describe('how long a link’s open waits on a waking WSL host', () => {
-  // The host's wake (a distro boot plus Orca's start) takes 20-25 s; here it ends after 30 s.
+  // The host's wake (a distro boot plus Whale's start) takes 20-25 s; here it ends after 30 s.
   async function openWhileWaking(
     request: { id: string; method: string; idlePassive?: boolean },
     scope: RelayedPhone['delegatedScope']

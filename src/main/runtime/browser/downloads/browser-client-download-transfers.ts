@@ -9,7 +9,7 @@ import type { RuntimeFileMutationExpectation } from '../../files/file-mutation-e
 import { workspaceDownloadCandidateNamer } from './workspace-download-filename'
 
 // Remote downloads need an in-workspace home reachable through containment-checked transfers.
-export const BROWSER_CLIENT_DOWNLOAD_WORKSPACE_DIRECTORY = '.orca/browser-downloads'
+export const BROWSER_CLIENT_DOWNLOAD_WORKSPACE_DIRECTORY = '.whale/browser-downloads'
 
 type TransferMutation = { workspaceId: string; expectation: RuntimeFileMutationExpectation }
 export type BrowserClientDownloadTransferDependencies = {

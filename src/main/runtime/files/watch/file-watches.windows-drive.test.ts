@@ -47,7 +47,7 @@ describe('RuntimeFileWatches on a WSL host', () => {
   let sandbox: string
   let restore: () => void
   beforeEach(async () => {
-    sandbox = await realpath(await mkdtemp(join(tmpdir(), 'orca-drvfs-watch-')))
+    sandbox = await realpath(await mkdtemp(join(tmpdir(), 'whale-drvfs-watch-')))
     await mkdir(join(sandbox, 'mnt-c', 'app'), { recursive: true })
     await mkdir(join(sandbox, 'home', 'app'), { recursive: true })
     restore = simulateWslHostDrive(join(sandbox, 'mnt-c'))

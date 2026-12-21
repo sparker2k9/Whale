@@ -8,7 +8,7 @@ import { hostedReviewSshConnectionId } from '../../../source-control/hosted-revi
 import type { ProjectRuntimeResolutionStore } from '../../../workspaces/execution-host/local-project-runtime-resolution'
 import { getLocalProjectWorktreeGitOptions } from '../../../workspaces/execution-host/project-runtime-git-options'
 import { startPRWatchRuntime, type PRWatchRuntimeDeps } from './pr-watch-runtime'
-import { getProfileUserDataPath } from '../../../orca-profiles/profile-storage-paths'
+import { getProfileUserDataPath } from '../../../whale-profiles/profile-storage-paths'
 import {
   createStructuredAgentSessionLogger,
   neverThrowingStructuredAgentSessionLogger

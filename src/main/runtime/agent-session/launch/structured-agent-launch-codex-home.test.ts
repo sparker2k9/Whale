@@ -1,13 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { agentSessionAccountHome } from '../../../../shared/agent-session/lifecycle/accounts/agent-session-account-home'
 import { agentSessionRecordFixture } from '../../../../shared/agent-session/lifecycle/records/agent-session-record.test-fixture'
-import { getDefaultSettings } from '../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../shared/whale-profiles/constants'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 import { CLAUDE_STRUCTURED_AGENT } from '../../../claude/structured/claude-structured-agent-definition'
 import { CODEX_STRUCTURED_AGENT } from '../../../codex/structured/launch/codex-structured-agent-definition'
 import { resolveProviderChildEnv } from '../../../provider-process/provider-process-launch'
 import { partialRuntimeStore } from '../../construction/test-context/runtime-store-partial-fixture'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { WhaleRuntimeService } from '../../whale-runtime'
 import { structuredAgentLaunchEnv } from '../environment/structured-agent-launch-env'
 import {
   composeStructuredLaunch,
@@ -17,12 +17,12 @@ import {
 
 const HOST_CODEX_HOME_A =
   process.platform === 'win32'
-    ? 'C:\\orca\\codex-accounts\\acct-1\\home'
-    : '/orca/codex-accounts/acct-1/home'
+    ? 'C:\\whale\\codex-accounts\\acct-1\\home'
+    : '/whale/codex-accounts/acct-1/home'
 const HOST_CODEX_HOME_B =
   process.platform === 'win32'
-    ? 'C:\\orca\\codex-accounts\\acct-2\\home'
-    : '/orca/codex-accounts/acct-2/home'
+    ? 'C:\\whale\\codex-accounts\\acct-2\\home'
+    : '/whale/codex-accounts/acct-2/home'
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -70,7 +70,7 @@ describe('structured chat selected CODEX_HOME (#63518)', () => {
       env: {
         PATH: '/usr/bin',
         CODEX_HOME: '/inherited/shell-codex',
-        ORCA_CODEX_HOME: '/stale/pane-codex'
+        WHALE_CODEX_HOME: '/stale/pane-codex'
       },
       inheritedEnvToDelete: []
     })
@@ -83,7 +83,7 @@ describe('structured chat selected CODEX_HOME (#63518)', () => {
     )(base.identity)
     expect(read.env.CODEX_HOME).toBe('/inherited/shell-codex')
 
-    // Spawn overrides inherited shell CODEX_HOME and strips stale ORCA_CODEX_HOME.
+    // Spawn overrides inherited shell CODEX_HOME and strips stale WHALE_CODEX_HOME.
     const spawned = await composeStructuredLaunch(
       base.definition,
       base.sources,
@@ -94,10 +94,10 @@ describe('structured chat selected CODEX_HOME (#63518)', () => {
     })
     const childEnv = resolveProviderChildEnv(spawned, {
       CODEX_HOME: '/inherited/shell-codex',
-      ORCA_CODEX_HOME: '/stale/pane-codex'
+      WHALE_CODEX_HOME: '/stale/pane-codex'
     })
     expect(childEnv.CODEX_HOME).toBe(HOST_CODEX_HOME_A)
-    expect(childEnv.ORCA_CODEX_HOME).toBeUndefined()
+    expect(childEnv.WHALE_CODEX_HOME).toBeUndefined()
 
     // Explicit per-agent Settings env and surviving Bot/Project sessionEnv both win.
     const agentOverride = makeSources('claude', {
@@ -137,7 +137,7 @@ describe('structured chat selected CODEX_HOME (#63518)', () => {
     )({ identity: codex.identity, spawnToken: 'spawn-codex' })
     expect(codexLaunch.env.CODEX_HOME).toBe('/codex-own-home')
 
-    // System Default strips a matching PTY-inherited ORCA_CODEX_HOME pair, preserves custom CODEX_HOME, and prep errors fail open.
+    // System Default strips a matching PTY-inherited WHALE_CODEX_HOME pair, preserves custom CODEX_HOME, and prep errors fail open.
     const systemDefault = makeSources('claude', {
       prepareSelectedCodexHomeForChat: async () => null
     })
@@ -146,14 +146,14 @@ describe('structured chat selected CODEX_HOME (#63518)', () => {
       systemDefault.sources,
       async () => ({
         launch: {},
-        env: { CODEX_HOME: '/stale/pane', ORCA_CODEX_HOME: '/stale/pane' },
+        env: { CODEX_HOME: '/stale/pane', WHALE_CODEX_HOME: '/stale/pane' },
         inheritedEnvToDelete: []
       })
     )({ identity: systemDefault.identity, spawnToken: 'spawn-strip' })
     expect(
       resolveProviderChildEnv(strippedPair, {
         CODEX_HOME: '/stale/pane',
-        ORCA_CODEX_HOME: '/stale/pane'
+        WHALE_CODEX_HOME: '/stale/pane'
       })
     ).not.toHaveProperty('CODEX_HOME')
 
@@ -172,8 +172,8 @@ describe('structured chat selected CODEX_HOME (#63518)', () => {
 
   it('scopes desktop-pushed CODEX_HOME in structuredAgentLaunchEnv to codex only so WSL overrides win', () => {
     const pushed = {
-      CLAUDE_CONFIG_DIR: '/home/dev/.local/share/orca/claude-profiles/c1/home',
-      CODEX_HOME: '/home/dev/.local/share/orca/codex-accounts/x1/home'
+      CLAUDE_CONFIG_DIR: '/home/dev/.local/share/whale/claude-profiles/c1/home',
+      CODEX_HOME: '/home/dev/.local/share/whale/codex-accounts/x1/home'
     }
     const claudeEnv = structuredAgentLaunchEnv(
       'claude',
@@ -195,7 +195,7 @@ describe('structured chat selected CODEX_HOME (#63518)', () => {
     const store = partialRuntimeStore({ getSettings: () => settings })
     let prepareRuns = 0
     let preparedHome = HOST_CODEX_HOME_A
-    const desktopRuntime = new OrcaRuntimeService(store, undefined, {
+    const desktopRuntime = new WhaleRuntimeService(store, undefined, {
       prepareCodexStructuredLaunch: async () => {
         prepareRuns += 1
         return preparedHome
@@ -260,7 +260,7 @@ describe('structured chat selected CODEX_HOME (#63518)', () => {
     }
     // 1. Notified A -> System Default -> A (where first prep returns null) is caught by generation counter.
     let notifiedCall = 0
-    const notifiedRuntime = new OrcaRuntimeService(
+    const notifiedRuntime = new WhaleRuntimeService(
       partialRuntimeStore({
         getSettings: () => abaSettings,
         onSettingsChanged: (listener) => {
@@ -289,7 +289,7 @@ describe('structured chat selected CODEX_HOME (#63518)', () => {
 
     // 2. Silent A -> B -> A (no listener fired) returning B's home is caught by expected-home check.
     let silentCall = 0
-    const silentRuntime = new OrcaRuntimeService(
+    const silentRuntime = new WhaleRuntimeService(
       partialRuntimeStore({
         getSettings: () => ({
           activeCodexManagedAccountIdsByRuntime: { host: 'host-acct-1', wsl: {} },
@@ -312,33 +312,33 @@ describe('structured chat selected CODEX_HOME (#63518)', () => {
     // Cross-platform boundary: Windows host never receives a WSL UNC or Linux path.
     vi.spyOn(process, 'platform', 'get').mockReturnValue('win32')
     preparedHome =
-      '\\\\wsl.localhost\\Ubuntu\\home\\dev\\.local\\share\\orca\\codex-accounts\\a\\home'
+      '\\\\wsl.localhost\\Ubuntu\\home\\dev\\.local\\share\\whale\\codex-accounts\\a\\home'
     settings = {
       activeCodexManagedAccountIdsByRuntime: { host: 'host-acct-unc', wsl: {} }
     }
     await expect(desktopRuntime.prepareSelectedCodexHomeForChat()).resolves.toBeNull()
 
-    preparedHome = '/home/dev/.local/share/orca/codex-accounts/a/home'
+    preparedHome = '/home/dev/.local/share/whale/codex-accounts/a/home'
     settings = {
       activeCodexManagedAccountIdsByRuntime: { host: 'host-acct-posix', wsl: {} }
     }
     await expect(desktopRuntime.prepareSelectedCodexHomeForChat()).resolves.toBeNull()
 
-    // WSL guest orcad (Linux, no local account services) reads the desktop-pushed Linux path.
+    // WSL guest whaled (Linux, no local account services) reads the desktop-pushed Linux path.
     vi.spyOn(process, 'platform', 'get').mockReturnValue('linux')
-    const wslRuntime = new OrcaRuntimeService(store)
+    const wslRuntime = new WhaleRuntimeService(store)
     wslRuntime.setHostAccountLaunchEnv({
       wslDistro: 'Ubuntu',
       claude: {
-        CLAUDE_CONFIG_DIR: '/home/dev/.local/share/orca/claude-profiles/c1/home',
-        CODEX_HOME: '/home/dev/.local/share/orca/codex-accounts/wsl-1/home'
+        CLAUDE_CONFIG_DIR: '/home/dev/.local/share/whale/claude-profiles/c1/home',
+        CODEX_HOME: '/home/dev/.local/share/whale/codex-accounts/wsl-1/home'
       },
       terminal: {
-        CODEX_HOME: '/home/dev/.local/share/orca/codex-accounts/wsl-1/home'
+        CODEX_HOME: '/home/dev/.local/share/whale/codex-accounts/wsl-1/home'
       }
     })
     await expect(wslRuntime.prepareSelectedCodexHomeForChat()).resolves.toBe(
-      '/home/dev/.local/share/orca/codex-accounts/wsl-1/home'
+      '/home/dev/.local/share/whale/codex-accounts/wsl-1/home'
     )
   })
 })

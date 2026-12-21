@@ -23,7 +23,7 @@ import { RelayedPhoneServers } from './relayed-phone-servers'
 const dirs: string[] = []
 afterEach(() => dirs.splice(0).forEach((dir) => removeTreeSync(dir)))
 const tempDir = () => {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-relayed-runtime-clients-'))
+  const dir = mkdtempSync(join(tmpdir(), 'whale-relayed-runtime-clients-'))
   dirs.push(dir)
   return dir
 }
@@ -144,7 +144,7 @@ describe('relayed desktop/web client grants', () => {
         deviceId: desktop.laptop.deviceId,
         delegatedScope: 'runtime'
       })
-    ).toThrow('needs an Orca update')
+    ).toThrow('needs an Whale update')
     // Phones are unaffected.
     expect(relayedGrantOf(grants, { deviceId: desktop.phone.deviceId }).grant.token).toBe(
       `token-${desktop.phone.deviceId}`

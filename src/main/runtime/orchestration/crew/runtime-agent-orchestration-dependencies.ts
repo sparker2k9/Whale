@@ -6,7 +6,7 @@ import {
 } from '../../../ipc/agent-hooks/agent-status-ipc-boundary'
 import { readAgentOrchestrationProjectionRecords } from '../addressing/orchestration-fleet-agent-status-snapshot'
 import type { RuntimeAgentOrchestrationDependencies } from './runtime-agent-orchestration-projection'
-import { OrcaRuntimeWithPersonSessionTabWrites } from '../../session-tabs/person/person-session-tab-writes'
+import { WhaleRuntimeWithPersonSessionTabWrites } from '../../session-tabs/person/person-session-tab-writes'
 import type { ForegroundShellProbe } from '../mailbox/routing/mailbox-delivery-target'
 import type { AgentStatusOrchestrationContext } from '../../../../shared/agent-status/contracts/agent-status-types'
 import type {
@@ -14,7 +14,7 @@ import type {
   TerminalIdentityReadContext
 } from '../../terminal/query/terminal-identity-read-context'
 
-export abstract class OrcaRuntimeWithAgentOrchestrationDependencies extends OrcaRuntimeWithPersonSessionTabWrites {
+export abstract class WhaleRuntimeWithAgentOrchestrationDependencies extends WhaleRuntimeWithPersonSessionTabWrites {
   abstract retrySleptMailboxWakes(): void
   /** Whether a shell, not the pane's agent, is in front; see OrchestrationMailboxDeliveryTarget. */
   protected abstract mailForegroundShellProbe(ptyId: string): ForegroundShellProbe | null

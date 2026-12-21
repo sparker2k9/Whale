@@ -20,7 +20,7 @@ export type CrewInvalidation = ReadonlySet<CrewFacet> & {
   readonly trafficAddresses?: ReadonlySet<string>
   /** A status or name change about these panes only; panes no crew row shows are skipped. */
   readonly paneKeys?: ReadonlySet<string>
-  /** As `paneKeys`, for chats named by their Orca session. */
+  /** As `paneKeys`, for chats named by their Whale session. */
   readonly sessionIds?: ReadonlySet<string>
   /** A topology or assignments change about these dispatches only; dispatches no crew row shows are skipped. */
   readonly dispatchIds?: ReadonlySet<string>
@@ -94,12 +94,12 @@ export class CrewRelevance {
   /** A shown party, by every identity a new Dispatch or Run may name it by. */
   addParty(party: {
     paneKey?: string | null
-    orcaSessionId?: string | null
+    whaleSessionId?: string | null
     terminalHandle?: string | null
   }): void {
     this.addPane(party.paneKey)
-    if (party.orcaSessionId) {
-      this.sessions.add(party.orcaSessionId)
+    if (party.whaleSessionId) {
+      this.sessions.add(party.whaleSessionId)
     }
     if (party.terminalHandle) {
       this.handles.add(party.terminalHandle)

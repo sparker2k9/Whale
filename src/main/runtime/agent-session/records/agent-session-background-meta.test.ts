@@ -30,7 +30,7 @@ afterEach(() => {
 })
 
 function tempDir(): string {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-bg-rows-'))
+  const dir = mkdtempSync(join(tmpdir(), 'whale-bg-rows-'))
   cleanup.push(() => rmSync(dir, { recursive: true, force: true }))
   return dir
 }

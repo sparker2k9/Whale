@@ -2,7 +2,7 @@
 // Attribute only runtimes this host replaced; terminal claims and unknown owners provide no such evidence.
 
 import { providerRelayKeptFromLastRun } from '../../../provider-relay/app-provider-relays'
-import type { AgentSessionOrcaStopCause } from '../../../../shared/agent-session/lifecycle/stopping/agent-session-orca-stop'
+import type { AgentSessionWhaleStopCause } from '../../../../shared/agent-session/lifecycle/stopping/agent-session-whale-stop'
 import {
   listUncachedAgentSessionConversations,
   type AgentSessionStoreState
@@ -18,7 +18,7 @@ export type AgentSessionReplacedRuntime = {
   /** The last renewal of the owner loaded at `fence`, its last proof of life. */
   lastProvenAliveAt?: number
   /** How the runtime holding the owner loaded at `fence` ended, when its record says. */
-  runtimeEnd?: AgentSessionOrcaStopCause
+  runtimeEnd?: AgentSessionWhaleStopCause
 }
 
 /** A reattached kept writer is the replaced runtime's own agent, still running its turn. */

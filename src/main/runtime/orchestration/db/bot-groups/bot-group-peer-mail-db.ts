@@ -45,7 +45,7 @@ function retireDeletedBotGroupMail(this: OrchestrationDb, groupId: string): bool
   const rows = this.listUnreadBotGroupRoomMail(botGroupRoomMailAddress(groupId))
   this.markAsRead(
     rows.map((row) => row.id),
-    { kind: 'orca' }
+    { kind: 'whale' }
   )
   return true
 }

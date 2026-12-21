@@ -4,7 +4,7 @@ import {
 } from '../../../shared/execution-host/execution-host'
 import type { GitAdmissionTier } from '../../../shared/rpc-contract/source-control/git-admission-tier-params'
 import type { LocalProjectGhExecOptions } from '../../workspaces/execution-host/project-runtime-git-options'
-import { OrcaRuntimeWithPreservedBranchCleanup } from './runtime-host-services'
+import { WhaleRuntimeWithPreservedBranchCleanup } from './runtime-host-services'
 import { createRuntimeFileWatcherRemoval } from '../workspaces/removal/runtime-file-watcher-removal'
 import { resolveChatScratchSelectorFolder } from '../files/chat-scratch-file-root'
 import type { RuntimeStore } from './runtime-store-contract'
@@ -32,7 +32,7 @@ import { LazyRuntimeFileWatches } from '../files/watch/lazy-runtime-file-watches
 import type { RuntimeFileCommandHost } from '../files/file-command-host'
 import { WindowsAntigravityPromptFileTracker } from '../terminal/input/windows-antigravity-prompt-file-tracker'
 
-export abstract class OrcaRuntimeWithFileCommands extends OrcaRuntimeWithPreservedBranchCleanup {
+export abstract class WhaleRuntimeWithFileCommands extends WhaleRuntimeWithPreservedBranchCleanup {
   protected abstract hydrateHeadlessMobileSessionTabsFromWorkspaceSession(
     worktreeId?: string,
     options?: { force?: boolean }

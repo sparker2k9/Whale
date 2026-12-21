@@ -109,7 +109,7 @@ describe('toMobileRelayHost runtimeId', () => {
   })
 })
 
-describe('describeRelayHostListing for a WSL host Orca stopped idle', () => {
+describe('describeRelayHostListing for a WSL host Whale stopped idle', () => {
   // A phone's own call may wake it, so it stays listed; paired clients only follow it awake.
   it('tells paired clients it is idle, so their own streams and reads leave it asleep', () => {
     expect(describedWslHost({ idleOnDesktop: true })?.wsl).toEqual({

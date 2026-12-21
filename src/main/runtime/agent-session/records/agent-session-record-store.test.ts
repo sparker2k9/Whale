@@ -127,7 +127,7 @@ async function establishOwner(
 }
 
 beforeEach(async () => {
-  directory = await mkdtemp(join(tmpdir(), 'orca-agent-session-store-'))
+  directory = await mkdtemp(join(tmpdir(), 'whale-agent-session-store-'))
 })
 
 afterEach(async () => {

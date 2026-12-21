@@ -12,7 +12,7 @@ import {
 describe('streaming claimed client downloads', () => {
   let dir: string
   beforeEach(async () => {
-    dir = await mkdtemp(path.join(os.tmpdir(), 'orca-client-download-claims-'))
+    dir = await mkdtemp(path.join(os.tmpdir(), 'whale-client-download-claims-'))
   })
   afterEach(async () => {
     await rm(dir, { recursive: true, force: true })

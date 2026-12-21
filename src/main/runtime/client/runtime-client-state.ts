@@ -2,7 +2,7 @@ import { clientOnboardingUI } from './client-onboarding-ui'
 import type { RuntimeBrowserClientPage } from '../browser/client-pages/runtime-browser-client-page'
 import { TEAMMATE_HOMES_SESSION_PARTITION } from '../../../shared/workspace-session/teammate-homes-session-partition'
 import { toWireWorkspaceId } from '../session-tabs/person/person-workspace-target'
-import { OrcaRuntimeWithStateFields } from '../construction/runtime-construction'
+import { WhaleRuntimeWithStateFields } from '../construction/runtime-construction'
 import {
   persistClientHostedBrowserPages,
   rehydrateClientHostedBrowserPages
@@ -21,7 +21,7 @@ import type { IPtyProvider } from '../../providers/pty/provider-contract'
 import { killAllProcessesForWorktree } from '../workspaces/removal/lazy-worktree-teardown'
 import type { MemorySnapshot, StatsSummary } from '../../../shared/diagnostics/process-stats-types'
 import { collectMemorySnapshot } from '../../memory/collector'
-import type { PersistedUIState } from '../../../shared/orca-profiles/persisted-ui-state-types'
+import type { PersistedUIState } from '../../../shared/whale-profiles/persisted-ui-state-types'
 import type {
   AgentListPublication,
   AgentListVerdictUpdate,
@@ -47,7 +47,7 @@ import { bindCallerStop, type RemovalPtyStop } from '../workspaces/removal/reply
 import type { TerminalAgent } from '../../../shared/agent-status/identity/terminal-agent'
 import { GENERIC_PROCESS_NAME_AGENTS } from '../../../shared/agent-status/process/agent-process-recognition'
 
-export abstract class OrcaRuntimeWithPtyForegroundProcessReads extends OrcaRuntimeWithStateFields {
+export abstract class WhaleRuntimeWithPtyForegroundProcessReads extends WhaleRuntimeWithStateFields {
   abstract retireStructuredAgentSessionTabFromSnapshot(sessionId: string): boolean
 
   abstract getPtyLivenessVerdict(ptyId: string): PtyLivenessVerdict | null

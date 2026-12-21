@@ -6,14 +6,14 @@ import type {
   RuntimeConstructionBindings as Bindings,
   RuntimeConstructionDependencies
 } from './runtime-construction-dependencies'
-import type { OrcaRuntimeWithRuntimeId as IdentityState } from './runtime-identity-state'
-import type { OrcaRuntimeWithStopRequestedPtyIds as ServiceState } from './runtime-service-state'
-import type { OrcaRuntimeWithPreservedBranchCleanup as HostServices } from './runtime-host-services'
+import type { WhaleRuntimeWithRuntimeId as IdentityState } from './runtime-identity-state'
+import type { WhaleRuntimeWithStopRequestedPtyIds as ServiceState } from './runtime-service-state'
+import type { WhaleRuntimeWithPreservedBranchCleanup as HostServices } from './runtime-host-services'
 
 import type { RuntimeEdgeCommandSurface } from './runtime-edge-command-controller'
-import type { OrcaRuntimeWithListManagedWorktrees as ListManagedWorktrees } from '../workspaces/managed-workspace-operations'
+import type { WhaleRuntimeWithListManagedWorktrees as ListManagedWorktrees } from '../workspaces/managed-workspace-operations'
 import type { ProjectExecutionRuntimeResolution } from '../../../shared/execution-host/project-execution-runtime'
-import { OrcaRuntimeWithBotSessionHost } from '../orca-runtime-bot-session-host'
+import { WhaleRuntimeWithBotSessionHost } from '../whale-runtime-bot-session-host'
 
 import type { RuntimeStore } from './runtime-store-contract'
 import { installGitHubProjectAccounts } from '../../github/accounts/github-project-account'
@@ -62,7 +62,7 @@ import { setPRConflictSummaryRemoteFetches } from '../../github/pull-requests/co
 import { DESKTOP_TERMINAL_SCROLLBACK_ROWS_DEFAULT } from '../../../shared/terminal/replay/terminal-scrollback-policy'
 
 // oxlint-disable-next-line typescript/no-unsafe-declaration-merging -- SAFETY: The constructor installs every checked canonical surface.
-export abstract class OrcaRuntimeWithStateFields extends OrcaRuntimeWithBotSessionHost {
+export abstract class WhaleRuntimeWithStateFields extends WhaleRuntimeWithBotSessionHost {
   declare protected readonly getLocalProviderFn: HostServices['getLocalProviderFn']
   declare readonly onPtyStopped: HostServices['onPtyStopped']
   declare protected readonly onTerminalAgentStatus: HostServices['onTerminalAgentStatus']
@@ -316,7 +316,7 @@ export abstract class OrcaRuntimeWithStateFields extends OrcaRuntimeWithBotSessi
 }
 
 // oxlint-disable-next-line typescript/consistent-type-definitions, typescript/no-unsafe-declaration-merging -- SAFETY: This merge models the constructor-installed canonical methods.
-export interface OrcaRuntimeWithStateFields
+export interface WhaleRuntimeWithStateFields
   extends
     RuntimeFileCommandSurface,
     RuntimeGitCommandSurface,

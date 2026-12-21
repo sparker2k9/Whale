@@ -1,7 +1,7 @@
 import type { Bot } from '../../../../shared/bot-types'
 import { botHomeOfSession } from '../../../../shared/bots/bot-home-of'
 import { botOfHomeWorkspace } from '../../../../shared/bots/bot-homes'
-import { createChatOrcaSessionIdResolver } from '../../orchestration/addressing/session-lineage/canonical-orca-session-id'
+import { createChatWhaleSessionIdResolver } from '../../orchestration/addressing/session-lineage/canonical-whale-session-id'
 import { normalizeSourceControlAiSettings } from '../../../../shared/source-control/ai/settings/source-control-ai-settings'
 import { resolveSourceControlActionRecipe } from '../../../../shared/source-control/ai/source-control-ai-operation-policy'
 import { normalizeSourceControlActionRecipe } from '../../../../shared/source-control/ai/recipes/source-control-ai-actions'
@@ -67,7 +67,7 @@ export function structuredChatNamingDeps(
     isBotHomeChat: (record) => {
       const bot = botOfHomeWorkspace(getStore().getBots?.() ?? [], record.location.workspaceId)
       return bot
-        ? botHomeOfSession(bot, record.sessionId, createChatOrcaSessionIdResolver()) !== null
+        ? botHomeOfSession(bot, record.sessionId, createChatWhaleSessionIdResolver()) !== null
         : false
     },
     generate: async (record, firstPrompt, shouldExecute) => {
@@ -93,7 +93,7 @@ export function structuredChatNamingDeps(
       if (useChatAgent && !canChatAgentGenerateName(record.provider, current)) {
         return null
       }
-      // agy names a chat by sending Orca's prompt on the chat's sign-in, so only once opted in.
+      // agy names a chat by sending Whale's prompt on the chat's sign-in, so only once opted in.
       const agyNamingAllowed = (): boolean =>
         getStore().getSettings().antigravityChatNaming === true
       if (useChatAgent && (record.provider === 'grok' || record.provider === 'antigravity')) {

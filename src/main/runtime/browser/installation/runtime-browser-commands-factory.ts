@@ -51,7 +51,7 @@ export type RuntimeBrowserCommandsFactoryOptions = {
   }
   /** Capabilities only the browser engine can serve; absent means none. */
   supportsEngineCapability?: (capability: string) => boolean
-  /** Streamable engine pages in a workspace (e.g. orcad's Electron sidecar). */
+  /** Streamable engine pages in a workspace (e.g. whaled's Electron sidecar). */
   listEngineSessionTabs?: (worktreeId: string) => readonly RuntimeMobileSessionBrowserTab[]
   /** Single-probe reader for synchronous multi-workspace inventory passes. */
   createEngineSessionTabsReader?: () => RuntimeBrowserEngineSessionTabsReader
@@ -164,7 +164,7 @@ export function withRuntimeBrowserEngineSessionTabsPass<T>(
   }
 }
 
-/** Streamable engine tabs for a workspace when the host has an out-of-process browser engine (orcad sidecar). */
+/** Streamable engine tabs for a workspace when the host has an out-of-process browser engine (whaled sidecar). */
 export function runtimeBrowserEngineSessionTabs(
   worktreeId: string
 ): readonly RuntimeMobileSessionBrowserTab[] {
@@ -222,7 +222,7 @@ export async function tryCloseRuntimeBrowserEngineTab(
   return true
 }
 
-/** Hosts without their own identity store (orcad) serve the browser engine's. */
+/** Hosts without their own identity store (whaled) serve the browser engine's. */
 export function runtimeBrowserEngineIdentity(): RuntimeBrowserIdentity | null {
   return runtimeBrowserCommandsFactoryIsAvailable() ? (currentOptions.identity?.() ?? null) : null
 }
@@ -295,7 +295,7 @@ export function getRuntimeBrowserExtensions(): NonNullable<
   ) {
     throw new BrowserError(
       'browser_unavailable',
-      'Browser extension management requires the Orca desktop on this host; it is unavailable in headless or remote browser providers.'
+      'Browser extension management requires the Whale desktop on this host; it is unavailable in headless or remote browser providers.'
     )
   }
   return currentOptions.extensions

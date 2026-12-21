@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import type { OrcaCloudAuthConfig } from '../../../orca-profiles/cloud-auth/profile-cloud-auth-config'
-import { OrcaCloudRequestError } from '../../../orca-profiles/cloud-auth/profile-cloud-client'
+import type { WhaleCloudAuthConfig } from '../../../whale-profiles/cloud-auth/profile-cloud-auth-config'
+import { WhaleCloudRequestError } from '../../../whale-profiles/cloud-auth/profile-cloud-client'
 import type { E2EEKeypair } from '../../rpc/server/pairing/e2ee-keypair'
 import type { RelayAccessTokenRefresh } from './relay-session-broker-contract'
 import {
@@ -26,7 +26,7 @@ const authConfig = {
   relayDirectorUrl: 'https://director.example.test',
   clientId: 'client',
   scope: 'openid'
-} satisfies OrcaCloudAuthConfig
+} satisfies WhaleCloudAuthConfig
 
 const keypair: E2EEKeypair = {
   publicKey: new Uint8Array(32),
@@ -49,10 +49,10 @@ function fakeAuth(plan: { refresh?: Outcome[]; relayToken?: Outcome[] }) {
       throw new TypeError('fetch failed')
     }
     if (outcome === 'local') {
-      throw new Error('orca_cloud_refresh_replay_blocked')
+      throw new Error('whale_cloud_refresh_replay_blocked')
     }
     if (outcome !== 'ok') {
-      throw new OrcaCloudRequestError(outcome === 'malformed' ? 502 : outcome)
+      throw new WhaleCloudRequestError(outcome === 'malformed' ? 502 : outcome)
     }
     return { accessToken: 'access-token' }
   }

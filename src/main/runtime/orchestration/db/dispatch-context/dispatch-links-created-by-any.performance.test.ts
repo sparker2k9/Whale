@@ -3,9 +3,9 @@
 import { randomUUID } from 'node:crypto'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
-  createOrcaSessionId,
-  type OrcaSessionId
-} from '../../../../../shared/agent-session/identity/orca-session-address'
+  createWhaleSessionId,
+  type WhaleSessionId
+} from '../../../../../shared/agent-session/identity/whale-session-address'
 import { OrchestrationDb } from '../orchestration-db'
 import { DISPATCH_LINKS_CREATED_BY_ANY_SQL } from './dispatch-context-store'
 import {
@@ -21,8 +21,8 @@ describe('listDispatchLinksCreatedByAny performance contract', () => {
     const db = new OrchestrationDb(':memory:')
     dbs.push(db)
 
-    const session1 = createOrcaSessionId(randomUUID)
-    const sessionOther = createOrcaSessionId(randomUUID)
+    const session1 = createWhaleSessionId(randomUUID)
+    const sessionOther = createWhaleSessionId(randomUUID)
     const run = db.createRun({
       objective: 'perf-fixture',
       coordinatorHandle: 'coord',
@@ -30,7 +30,7 @@ describe('listDispatchLinksCreatedByAny performance contract', () => {
     })
     const makeDispatch = (
       idx: number,
-      creatorSession: OrcaSessionId | null,
+      creatorSession: WhaleSessionId | null,
       creatorPane: string | null,
       options?: {
         taskTitle?: string
@@ -55,7 +55,7 @@ describe('listDispatchLinksCreatedByAny performance contract', () => {
           kind: 'terminal',
           handle: 'coord',
           ...(creatorPane ? { paneKey: creatorPane } : {}),
-          ...(creatorSession ? { orcaSessionId: creatorSession } : {})
+          ...(creatorSession ? { whaleSessionId: creatorSession } : {})
         },
         maxDepth: 4
       })
@@ -95,7 +95,7 @@ describe('listDispatchLinksCreatedByAny performance contract', () => {
     db.db
       .prepare(
         `INSERT INTO remote_dispatches
-           (dispatch_id, conversation_id, run_id, environment_id, task_id, status, creator_orca_session_id, creator_pane_key)
+           (dispatch_id, conversation_id, run_id, environment_id, task_id, status, creator_whale_session_id, creator_pane_key)
          VALUES (?, 'conv-1', ?, 'env-1', ?, 'dispatched', ?, ?)`
       )
       .run(remoteBothId, run.id, remoteTask.id, session1, 'tab-1:leaf-1')
@@ -147,7 +147,7 @@ describe('listDispatchLinksCreatedByAny performance contract', () => {
 
     // Correctness control: returns each matching dispatch once (local + remote) and short-circuits empty inputs.
     const links = db.listDispatchLinksCreatedByAny({
-      orcaSessionIds: [session1],
+      whaleSessionIds: [session1],
       paneKeys: ['tab-1:leaf-1']
     })
     expect(links.map((link) => link.id).sort()).toEqual(
@@ -170,7 +170,7 @@ describe('listDispatchLinksCreatedByAny performance contract', () => {
     ).toBe(true)
 
     const sessionOnly = captureSql(() =>
-      db.listDispatchLinksCreatedByAny({ orcaSessionIds: [session1], paneKeys: [] })
+      db.listDispatchLinksCreatedByAny({ whaleSessionIds: [session1], paneKeys: [] })
     )
     expect(sessionOnly.result.map((link) => link.id).sort()).toEqual(
       [bothId, remoteBothId, sessionOnlyId].sort()
@@ -180,15 +180,15 @@ describe('listDispatchLinksCreatedByAny performance contract', () => {
     expect(sessionOnly.sql).not.toContain('d.creator_pane_key IN')
 
     const paneOnly = captureSql(() =>
-      db.listDispatchLinksCreatedByAny({ orcaSessionIds: [], paneKeys: ['tab-1:leaf-1'] })
+      db.listDispatchLinksCreatedByAny({ whaleSessionIds: [], paneKeys: ['tab-1:leaf-1'] })
     )
     expect(paneOnly.result.map((link) => link.id).sort()).toEqual(
       [bothId, paneOnlyId, remoteBothId].sort()
     )
     expect(paneOnly.sql.match(/UNION ALL/g)).toHaveLength(1)
     expect(paneOnly.sql).not.toContain('NOT IN (SELECT value FROM json_each')
-    expect(paneOnly.sql).not.toContain('d.creator_orca_session_id IN')
+    expect(paneOnly.sql).not.toContain('d.creator_whale_session_id IN')
 
-    expect(db.listDispatchLinksCreatedByAny({ orcaSessionIds: [], paneKeys: [] })).toEqual([])
+    expect(db.listDispatchLinksCreatedByAny({ whaleSessionIds: [], paneKeys: [] })).toEqual([])
   })
 })

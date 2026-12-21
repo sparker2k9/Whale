@@ -7,13 +7,13 @@ import {
 
 import type { RuntimeConstructionBindings as HostBindings } from './runtime-construction-dependencies'
 
-import { OrcaRuntimeWithTerminalDrivers } from '../terminal/driver/terminal-driver-resources'
+import { WhaleRuntimeWithTerminalDrivers } from '../terminal/driver/terminal-driver-resources'
 
 import type { AgentStatusIpcPayload } from '../../../shared/agent-status/contracts/agent-status-ipc-payload'
 import type { AgentStatusEntry } from '../../../shared/agent-status/contracts/agent-status-types'
 import { windowStatusReplicaPool } from '../session-graph/window-status-replica-pool'
 
-export abstract class RuntimeAgentStatusSources extends OrcaRuntimeWithTerminalDrivers {
+export abstract class RuntimeAgentStatusSources extends WhaleRuntimeWithTerminalDrivers {
   protected getPaneAgentIdentityFn: HostBindings['getPaneAgentIdentity'] | null = null
 
   readPaneAgentIdentity(

@@ -19,12 +19,12 @@ async function startFixtureServer(
   shaHandler: (res: ServerResponse) => void
 ): Promise<{ server: Server; url: string }> {
   const server = createServer((req, res) => {
-    if (req.url === '/orca-runtime') {
+    if (req.url === '/whale-runtime') {
       res.writeHead(200, { 'content-length': String(PAYLOAD.byteLength) })
       res.end(PAYLOAD)
       return
     }
-    if (req.url === '/orca-runtime.sha256') {
+    if (req.url === '/whale-runtime.sha256') {
       shaHandler(res)
       return
     }
@@ -36,7 +36,7 @@ async function startFixtureServer(
   if (!address || typeof address === 'string') {
     throw new Error('Failed to bind test server')
   }
-  return { server, url: `http://127.0.0.1:${String(address.port)}/orca-runtime` }
+  return { server, url: `http://127.0.0.1:${String(address.port)}/whale-runtime` }
 }
 
 async function exists(path: string): Promise<boolean> {
@@ -61,7 +61,7 @@ describe('downloadAndVerifyBunAotBinary fail-closed security boundary', () => {
   async function makeInstallPath(): Promise<string> {
     const dir = await mkdtemp(join(tmpdir(), 'bun-aot-dl-test-'))
     cleanups.push(() => rm(dir, { recursive: true, force: true }))
-    return join(dir, 'orca-runtime')
+    return join(dir, 'whale-runtime')
   }
 
   async function mountServer(shaHandler: (res: ServerResponse) => void): Promise<string> {
@@ -97,7 +97,7 @@ describe('downloadAndVerifyBunAotBinary fail-closed security boundary', () => {
         expectedCode: 'checksum_mismatch',
         handler: (res) => {
           res.writeHead(200)
-          res.end(`${'0'.repeat(64)}  orca-runtime\n`)
+          res.end(`${'0'.repeat(64)}  whale-runtime\n`)
         }
       }
     ]
@@ -130,7 +130,7 @@ describe('downloadAndVerifyBunAotBinary fail-closed security boundary', () => {
     const installPath = await makeInstallPath()
     const url = await mountServer((res) => {
       res.writeHead(200)
-      res.end(`${PAYLOAD_SHA256}  orca-runtime\n`)
+      res.end(`${PAYLOAD_SHA256}  whale-runtime\n`)
     })
     const controller = new AbortController()
     let caught: unknown
@@ -157,7 +157,7 @@ describe('downloadAndVerifyBunAotBinary fail-closed security boundary', () => {
     const installPath = await makeInstallPath()
     const url = await mountServer((res) => {
       res.writeHead(200)
-      res.end(`${PAYLOAD_SHA256}  orca-runtime\n`)
+      res.end(`${PAYLOAD_SHA256}  whale-runtime\n`)
     })
     const mainFetch = vi.fn(fetch)
     setMainHttpClient({ fetch: mainFetch, proxySession: () => null })
@@ -180,7 +180,7 @@ describe('downloadAndVerifyBunAotBinary fail-closed security boundary', () => {
     const splitAt = 7
     const seenRanges: (string | undefined)[] = []
     const server = createServer((req, res) => {
-      if (req.url === '/orca-runtime') {
+      if (req.url === '/whale-runtime') {
         const range = req.headers.range
         seenRanges.push(range)
         if (!range) {
@@ -202,9 +202,9 @@ describe('downloadAndVerifyBunAotBinary fail-closed security boundary', () => {
         res.end(rest)
         return
       }
-      if (req.url === '/orca-runtime.sha256') {
+      if (req.url === '/whale-runtime.sha256') {
         res.writeHead(200)
-        res.end(`${PAYLOAD_SHA256}  orca-runtime\n`)
+        res.end(`${PAYLOAD_SHA256}  whale-runtime\n`)
         return
       }
       res.writeHead(404)
@@ -216,7 +216,7 @@ describe('downloadAndVerifyBunAotBinary fail-closed security boundary', () => {
     if (!address || typeof address === 'string') {
       throw new Error('Failed to bind range test server')
     }
-    const url = `http://127.0.0.1:${String(address.port)}/orca-runtime`
+    const url = `http://127.0.0.1:${String(address.port)}/whale-runtime`
     const result = await downloadAndVerifyBunAotBinary({
       url,
       installPath,
@@ -233,7 +233,7 @@ describe('downloadAndVerifyBunAotBinary fail-closed security boundary', () => {
   it('classifies exhausted mid-stream drops as network_error without leaving partial files', async () => {
     const installPath = await makeInstallPath()
     const server = createServer((req, res) => {
-      if (req.url === '/orca-runtime') {
+      if (req.url === '/whale-runtime') {
         res.writeHead(200, { 'content-length': String(PAYLOAD.byteLength) })
         res.write(PAYLOAD.subarray(0, 4))
         res.destroy()
@@ -248,7 +248,7 @@ describe('downloadAndVerifyBunAotBinary fail-closed security boundary', () => {
     if (!address || typeof address === 'string') {
       throw new Error('Failed to bind drop test server')
     }
-    const url = `http://127.0.0.1:${String(address.port)}/orca-runtime`
+    const url = `http://127.0.0.1:${String(address.port)}/whale-runtime`
     let caught: unknown
     try {
       await downloadAndVerifyBunAotBinary({

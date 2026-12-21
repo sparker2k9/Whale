@@ -1,7 +1,7 @@
 import { pruneSharedCodexProofs } from '../../../codex/app-server/shared-servers/codex-shared-server-pool'
 // Loaded on first host install: the host, router and every provider adapter stay out of startup.
 
-import { writeStructuredAgentSessionOrcaNote } from '../../../native-chat/agent-session-wire/structured-agent-session-orca-note'
+import { writeStructuredAgentSessionWhaleNote } from '../../../native-chat/agent-session-wire/structured-agent-session-whale-note'
 import { subscribeTurnContextFeeds } from './structured-agent-session-turn-context-feeds'
 import { subscribeAccountRecoveryFeed } from './account-recovery-turn-feed'
 import { bindAtRestCommandContexts } from '../../../native-chat/agent-session-wire/options/at-rest-command-context'
@@ -199,7 +199,7 @@ export async function installOnJournal(
     turnContextHost,
     deps.turnContext,
     (sessionId, clientMessageId, body) =>
-      writeStructuredAgentSessionOrcaNote(turnContextHost, sessionId, clientMessageId, body),
+      writeStructuredAgentSessionWhaleNote(turnContextHost, sessionId, clientMessageId, body),
     (sessionId, keys) =>
       void store.updateRecord(sessionId, { kind: 'bot-context-keys', keys }).catch(() => {})
   )

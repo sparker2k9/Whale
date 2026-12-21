@@ -126,7 +126,7 @@ describe('desktop relay E2EE integration', () => {
       }
     })
 
-    const userDataPath = mkdtempSync(join(tmpdir(), 'orca-relay-e2ee-'))
+    const userDataPath = mkdtempSync(join(tmpdir(), 'whale-relay-e2ee-'))
     userDataPaths.push(userDataPath)
     const registry = new DeviceRegistry(userDataPath)
     const device = registry.addDevice('Phone', 'mobile')
@@ -265,7 +265,7 @@ describe('desktop relay E2EE integration', () => {
       throw new Error('expected local relay TCP address')
     }
 
-    const userDataPath = mkdtempSync(join(tmpdir(), 'orca-relay-e2ee-fast-'))
+    const userDataPath = mkdtempSync(join(tmpdir(), 'whale-relay-e2ee-fast-'))
     userDataPaths.push(userDataPath)
     const registry = new DeviceRegistry(userDataPath)
     const device = registry.addDevice('Phone', 'mobile')
@@ -289,7 +289,7 @@ describe('desktop relay E2EE integration', () => {
         expect(request.headers[RELAY_HOST_DATA_GENERATION_HEADER]).toBe('1')
         const encodedReady = request.headers[RELAY_HOST_DATA_E2EE_READY_HEADER]
         if (typeof encodedReady !== 'string') {
-          throw new Error('expected x-orca-e2ee-ready header')
+          throw new Error('expected x-whale-e2ee-ready header')
         }
         earlyReadyFromHost.resolve(Buffer.from(encodedReady, 'base64url').toString('utf8'))
         hostSocket = socket
@@ -391,7 +391,7 @@ describe('desktop relay E2EE integration', () => {
       throw new Error('expected local relay TCP address')
     }
 
-    const userDataPath = mkdtempSync(join(tmpdir(), 'orca-relay-e2ee-proxy-'))
+    const userDataPath = mkdtempSync(join(tmpdir(), 'whale-relay-e2ee-proxy-'))
     userDataPaths.push(userDataPath)
     const registry = new DeviceRegistry(userDataPath)
     const device = registry.addDevice('Phone', 'mobile')
@@ -408,7 +408,7 @@ describe('desktop relay E2EE integration', () => {
       if (request.url === '/v1/host/data/connection-stripped') {
         const encodedReady = request.headers[RELAY_HOST_DATA_E2EE_READY_HEADER]
         if (typeof encodedReady !== 'string') {
-          throw new Error('expected x-orca-e2ee-ready header')
+          throw new Error('expected x-whale-e2ee-ready header')
         }
         earlyReadyFromHost.resolve(Buffer.from(encodedReady, 'base64url').toString('utf8'))
         hostConnected.resolve(socket)

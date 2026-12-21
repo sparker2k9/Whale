@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { PersistedUIState } from '../../../../shared/orca-profiles/persisted-ui-state-types'
+import type { PersistedUIState } from '../../../../shared/whale-profiles/persisted-ui-state-types'
 import { ActivityMarkRegistry } from './activity-mark-registry'
 
 function fakeStore() {

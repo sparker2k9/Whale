@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises'
 import { performance } from 'node:perf_hooks'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 
 export type BunAotHealthRole = 'daemon' | 'backend' | 'scanner' | 'sidecar'
 export type BunAotHealthRuntimeMode = 'bun_aot' | 'electron_node'

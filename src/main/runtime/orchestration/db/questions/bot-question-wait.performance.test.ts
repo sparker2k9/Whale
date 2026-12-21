@@ -27,7 +27,7 @@ function seedWorker() {
     record: '{}',
     message: {
       from: 'w',
-      to: 'orca_session_id:docs',
+      to: 'whale_session_id:docs',
       subject: 'q',
       type: 'question',
       senderDispatchId: dispatch.id

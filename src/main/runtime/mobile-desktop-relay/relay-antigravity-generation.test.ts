@@ -346,7 +346,7 @@ describe('MobileDesktopRelay Antigravity generation gating', () => {
       sentToHost: Record<string, unknown>[]
     }) => RemoteRuntimePassthroughSocket
   ) {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-relay-antigravity-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-relay-antigravity-'))
     tempDirs.push(dir)
     const sentToHost: Record<string, unknown>[] = []
     const desktopHostCalls: { method: string; params: unknown; expected?: unknown }[] = []

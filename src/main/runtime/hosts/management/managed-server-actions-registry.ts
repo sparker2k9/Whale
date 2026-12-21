@@ -1,36 +1,36 @@
 /** Desktop main publishes managed-server actions for runtime RPC; headless hosts without a registry advertise none. */
 import type {
-  OrcadManagedPastLiveTerminals,
-  OrcadManagedCancelStopResult,
-  OrcadManagedDeployResult,
-  OrcadManagedForgetResult,
-  OrcadManagedRecoveryResult,
-  OrcadManagedRollbackResult,
-  OrcadManagedRuntimeStatus,
-  OrcadManagedStopResult
-} from '../../../../shared/remote-runtime/orcad-lifecycle/orcad-managed-runtime'
+  WhaledManagedPastLiveTerminals,
+  WhaledManagedCancelStopResult,
+  WhaledManagedDeployResult,
+  WhaledManagedForgetResult,
+  WhaledManagedRecoveryResult,
+  WhaledManagedRollbackResult,
+  WhaledManagedRuntimeStatus,
+  WhaledManagedStopResult
+} from '../../../../shared/remote-runtime/whaled-lifecycle/whaled-managed-runtime'
 
 export type ManagedServerActions = {
   /** `terminalCensus: false` reports terminals as uncounted instead of asking the server. */
   status: (
     selector: string,
     options?: { terminalCensus?: boolean }
-  ) => Promise<OrcadManagedRuntimeStatus>
+  ) => Promise<WhaledManagedRuntimeStatus>
   update: (
     selector: string,
     force: boolean,
-    pastLiveTerminals?: OrcadManagedPastLiveTerminals,
-    /** With force, accepts that terminals orcad runs itself end when the census cannot count them. */
+    pastLiveTerminals?: WhaledManagedPastLiveTerminals,
+    /** With force, accepts that terminals whaled runs itself end when the census cannot count them. */
     endInProcessTerminals?: boolean
-  ) => Promise<OrcadManagedDeployResult>
-  rollback: (selector: string) => Promise<OrcadManagedRollbackResult>
+  ) => Promise<WhaledManagedDeployResult>
+  rollback: (selector: string) => Promise<WhaledManagedRollbackResult>
   /** `acceptChangedState` restores the snapshot over state a rejected build changed. */
-  recover: (selector: string, acceptChangedState?: boolean) => Promise<OrcadManagedRecoveryResult>
-  stop: (selector: string) => Promise<OrcadManagedStopResult>
-  cancelStop: (selector: string) => Promise<OrcadManagedCancelStopResult>
-  forget: (selector: string) => Promise<OrcadManagedForgetResult>
+  recover: (selector: string, acceptChangedState?: boolean) => Promise<WhaledManagedRecoveryResult>
+  stop: (selector: string) => Promise<WhaledManagedStopResult>
+  cancelStop: (selector: string) => Promise<WhaledManagedCancelStopResult>
+  forget: (selector: string) => Promise<WhaledManagedForgetResult>
   /** Forget only while another saved entry still manages the same server. */
-  forgetRedundant: (selector: string) => Promise<OrcadManagedForgetResult>
+  forgetRedundant: (selector: string) => Promise<WhaledManagedForgetResult>
 }
 
 let registered: ManagedServerActions | null = null

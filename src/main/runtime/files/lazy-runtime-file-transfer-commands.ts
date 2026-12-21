@@ -1,6 +1,6 @@
 import { readdir } from 'node:fs/promises'
 import { join } from 'node:path'
-import { getProfileUserDataPath } from '../../orca-profiles/profile-storage-paths'
+import { getProfileUserDataPath } from '../../whale-profiles/profile-storage-paths'
 import type { RuntimeFileCommandHost } from './file-command-host'
 import type { RuntimeStagedFileSaves } from './staged-file-save-commands'
 import type { RuntimeTerminalArtifacts } from '../terminal/artifacts/terminal-artifacts'

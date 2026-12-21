@@ -9,8 +9,8 @@ import { botHomeName, botHomes, legacyTeammateHomeNames } from '../../../../shar
 
 type NamedRecord = { sessionId: string; conversationName?: string; conversationNameSource?: 'user' }
 
-/** A teammate Home's title, and the names Orca saved on one in older builds (not the owner's). */
-type TeammateHome = { name: string; orcaNames: ReadonlySet<string> }
+/** A teammate Home's title, and the names Whale saved on one in older builds (not the owner's). */
+type TeammateHome = { name: string; whaleNames: ReadonlySet<string> }
 
 /** The bots whose share rows title their teammates' Homes: the store's own dependency, handed to it
  *  by whoever opens it (agent-session-record-store-slot.ts). */
@@ -27,7 +27,7 @@ function teammateHomesByRoot(
       if (home.of !== 'owner') {
         homes.set(rootOf(home.sessionId), {
           name: botHomeName(bot, home.of),
-          orcaNames: new Set(legacyTeammateHomeNames(bot, home.of))
+          whaleNames: new Set(legacyTeammateHomeNames(bot, home.of))
         })
       }
     }
@@ -46,7 +46,8 @@ export function withTeammateHomeName<R extends NamedRecord>(
   if (
     !home ||
     (record.conversationNameSource === 'user' &&
-      (record.conversationName === home.name || !home.orcaNames.has(record.conversationName ?? '')))
+      (record.conversationName === home.name ||
+        !home.whaleNames.has(record.conversationName ?? '')))
   ) {
     return record
   }
@@ -109,7 +110,7 @@ export function recordHomeTitles(
     all,
     one: <R extends NamedRecord>(record: R | null): R | null =>
       record ? (all([record])[0] ?? null) : null,
-    /** Titled as a teammate's Home: Orca never names it from its content. */
+    /** Titled as a teammate's Home: Whale never names it from its content. */
     isHome: (sessionId: string): boolean => homes().has(cleared.rootOf(sessionId)),
     clearedFrom: cleared.clearedFrom
   }

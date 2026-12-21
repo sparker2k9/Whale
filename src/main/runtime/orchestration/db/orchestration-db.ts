@@ -22,7 +22,7 @@ import {
 import { createTables } from './schema/create-tables'
 import { createPeerRunQueueTriggers } from './peer-runs/peer-run-queue-sql'
 import { migrate } from './schema/migrate'
-import { backfillStructuredWorkerOrcaSessionIds } from './schema/structured-worker-orca-session-backfill'
+import { backfillStructuredWorkerWhaleSessionIds } from './schema/structured-worker-whale-session-backfill'
 import { reconcileSettledWorkerDispatches } from './worker-dispatch/worker-dispatch-settlement'
 import { installWorkerTerminalPriorOwnerIndex } from './worker-terminal/worker-terminal-prior-owner-index'
 import { installWorkerTerminalReleaseAttempts } from './worker-terminal/worker-terminal-release-attempt'
@@ -150,7 +150,7 @@ class OrchestrationDbCore {
     backfillFederatedStubHomeRuns(this.db)
     // After every open step that creates Runs, before any step that deletes work.
     installRemovedWorkCapture(this.db, removedWorkCaptureWasIntact)
-    backfillStructuredWorkerOrcaSessionIds(this.db)
+    backfillStructuredWorkerWhaleSessionIds(this.db)
     ensureRuntimeIndexesAndTriggers(this.db)
     installUnreadWorkerReportDispatchesSchema(this.db)
     installOpenBotRequestsSchema(this.db)
@@ -228,7 +228,7 @@ class OrchestrationDbCore {
       const db = this as unknown as OrchestrationDb
       const sessions = new Set<string>()
       for (const id of changed) {
-        const sessionId = db.getDispatchContextById(id)?.creator_orca_session_id
+        const sessionId = db.getDispatchContextById(id)?.creator_whale_session_id
         if (sessionId) {
           sessions.add(sessionId)
         }

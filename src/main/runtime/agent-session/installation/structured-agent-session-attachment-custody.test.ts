@@ -1,4 +1,4 @@
-// @orca-isolated-worker -- Suite hooks own the temporary SQL worker bundle.
+// @whale-isolated-worker -- Suite hooks own the temporary SQL worker bundle.
 import {
   existsSync,
   renameSync,
@@ -64,12 +64,12 @@ afterEach(() => {
 })
 
 function profile(): string {
-  const root = mkdtempSync(join(tmpdir(), 'orca-attachment-custody-'))
+  const root = mkdtempSync(join(tmpdir(), 'whale-attachment-custody-'))
   roots.push(root)
   return root
 }
 
-/** An older Orca's writable open of its own journal. */
+/** An older Whale's writable open of its own journal. */
 function original(root: string, write: (db: Database.Database) => void): void {
   const { db } = openJournalDatabase(journalDatabasePath(root))
   try {
@@ -202,7 +202,7 @@ it('touches nothing while the original cannot be read, then cancels a mark its c
   upload(root, OWNED)
   upload(root, ORPHAN)
   upload(root, PART, AGENT_SESSION_ATTACHMENT_PART_FILE)
-  // A sweep marked the upload, then the older Orca attached it before the removal ran.
+  // A sweep marked the upload, then the older Whale attached it before the removal ran.
   mark(root, OWNED)
   destination(root, (db) => {
     claim(db, OTHER, 'no-chat')
@@ -618,7 +618,7 @@ it('rechecks resumed marks after item retention while a migrated goal releases i
   })
   try {
     await Promise.race([listed.promise, sweep])
-    const identity = { provider: 'orca' as const, clientMessageId: 'thread-goal:failed-set' }
+    const identity = { provider: 'whale' as const, clientMessageId: 'thread-goal:failed-set' }
     const body = {
       kind: 'message' as const,
       role: 'user' as const,

@@ -13,7 +13,7 @@ export function settingsUpdateHookReconcile(
   updates: RuntimeClientSettingsUpdate
 ): 'all' | 'hermes' | null {
   if (
-    // An explicit enable while already enabled is a repair request (`orca agent hooks on`), so a wiped hook config reinstalls.
+    // An explicit enable while already enabled is a repair request (`whale agent hooks on`), so a wiped hook config reinstalls.
     updates.agentStatusHooksEnabled === true ||
     (typeof updates.agentStatusHooksEnabled === 'boolean' &&
       (before.agentStatusHooksEnabled !== false) !== updates.agentStatusHooksEnabled) ||

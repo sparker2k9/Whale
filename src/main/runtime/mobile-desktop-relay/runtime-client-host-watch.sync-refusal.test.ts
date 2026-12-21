@@ -39,7 +39,7 @@ const ON_DESKTOP =
   'The WSL host Ubuntu is stopped. To start it, click Start or open a new terminal in one of its projects on the computer it runs on.'
 
 async function openRefusal(delegatedScope?: 'runtime'): Promise<unknown> {
-  const userData = mkdtempSync(join(tmpdir(), 'orca-sync-refusal-'))
+  const userData = mkdtempSync(join(tmpdir(), 'whale-sync-refusal-'))
   dirs.push(userData)
   const hosts: MobileDesktopRelayHosts = {
     list: () => ({

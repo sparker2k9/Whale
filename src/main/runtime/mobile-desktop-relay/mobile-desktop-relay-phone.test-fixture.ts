@@ -13,13 +13,13 @@ import {
 } from '../../../shared/remote-runtime/e2ee/node/e2ee-crypto'
 import { parsePairingCode } from '../../../shared/remote-runtime/pairing/pairing'
 import type { PairingOffer } from '../../../shared/remote-runtime/pairing/mobile-relay-pairing-offer'
-import type { OrcaRuntimeRpcServer } from '../rpc/server/runtime-rpc'
+import type { WhaleRuntimeRpcServer } from '../rpc/server/runtime-rpc'
 
 export const TARGET = 'runtime:env-1'
 export type Frame = Record<string, unknown>
 
 export function pair(
-  server: OrcaRuntimeRpcServer,
+  server: WhaleRuntimeRpcServer,
   scope: 'mobile' | 'runtime',
   name: string
 ): PairingOffer {
@@ -31,7 +31,7 @@ export function pair(
 }
 
 export async function connectPhone(
-  desktop: OrcaRuntimeRpcServer,
+  desktop: WhaleRuntimeRpcServer,
   name: string,
   cleanups: (() => Promise<void> | void)[],
   // A paired desktop/web client signs in as `runtime` and declares its capabilities.

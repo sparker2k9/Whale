@@ -18,7 +18,7 @@ afterEach(() => {
 // The case the old rename swap failed: an outside connection that keeps the file open across quit and
 // relaunch must find every commit, its own after the conversion included, in one intact file.
 it('converts in place without losing an outside connection’s commits', async () => {
-  dir = mkdtempSync(join(tmpdir(), 'orca-conversion-'))
+  dir = mkdtempSync(join(tmpdir(), 'whale-conversion-'))
   const filename = join(dir, 'orchestration.db')
   const runtime = new DatabaseSync(filename)
   runtime.exec(`PRAGMA journal_mode = WAL; CREATE TABLE t (id INTEGER PRIMARY KEY, body BLOB)`)
@@ -47,7 +47,7 @@ it('converts in place without losing an outside connection’s commits', async (
 
 // A conversion stopped at the budget keeps its try; a file gets three, then quits stop paying for it.
 it('gives a legacy file three conversion tries across quits', async () => {
-  dir = mkdtempSync(join(tmpdir(), 'orca-conversion-'))
+  dir = mkdtempSync(join(tmpdir(), 'whale-conversion-'))
   const filename = join(dir, 'orchestration.db')
   const tries: boolean[] = []
   for (let i = 0; i < 4; i++) {

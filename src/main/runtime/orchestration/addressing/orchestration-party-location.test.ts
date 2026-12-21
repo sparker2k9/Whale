@@ -17,7 +17,7 @@ afterEach(() => {
 })
 
 it('locates a starting worker at its placed terminal before hand-over binds its assignee', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-party-location-'))
+  const dir = mkdtempSync(join(tmpdir(), 'whale-party-location-'))
   dirs.push(dir)
   const db = new OrchestrationDb(join(dir, 'orchestration.db'))
   const task = db.createTask({ runId: 'run_legacy_local', spec: 'slow start' })
@@ -71,7 +71,7 @@ it('routes federated chat and unlocated workers to their paired server while kee
         terminalHandleForPaneKey: () => null
       })
 
-    for (const handle of [null, 'structworker_exact', 'orca_session_id:session-exact']) {
+    for (const handle of [null, 'structworker_exact', 'whale_session_id:session-exact']) {
       db.db
         .prepare('UPDATE federated_dispatches SET remote_terminal_handle = ? WHERE dispatch_id = ?')
         .run(handle, dispatch.id)

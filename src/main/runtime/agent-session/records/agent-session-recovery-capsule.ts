@@ -299,7 +299,7 @@ export class AgentSessionRecoveryCapsule {
     })
   }
 
-  /** Preserve records unreadable to this host for a compatible Orca. */
+  /** Preserve records unreadable to this host for a compatible Whale. */
   clearAll(now: number, keep: KeepRecord = () => false): Promise<RecoveryDismissal> {
     return this.withLock(async () => {
       let state: Pick<RecoveryCapsuleState, 'entries' | 'failed'>

@@ -24,7 +24,7 @@ afterEach(() => {
 })
 
 it('ignores unrelated external commits and same-connection writes, invalidates on watched external writes, and falls back safely on missing/behind revision rows or dropped triggers', () => {
-  dir = mkdtempSync(join(tmpdir(), 'orca-cache-rev-'))
+  dir = mkdtempSync(join(tmpdir(), 'whale-cache-rev-'))
   const dbPath = join(dir, 'orchestration.db')
   const mainDb = new OrchestrationDb(dbPath)
   const external = new Database(dbPath)
@@ -215,7 +215,7 @@ it('ignores unrelated external commits and same-connection writes, invalidates o
 })
 
 it('refreshes completion membership after a watched write commits past the pinned snapshot', () => {
-  dir = mkdtempSync(join(tmpdir(), 'orca-cache-rev-'))
+  dir = mkdtempSync(join(tmpdir(), 'whale-cache-rev-'))
   const dbPath = join(dir, 'orchestration.db')
   const main = new OrchestrationDb(dbPath)
   const writer = new Database(dbPath)

@@ -56,7 +56,7 @@ export function bunAotRuntimeInstallPath(
   platform: NodeJS.Platform = process.platform
 ): string {
   const exeSuffix = platform === 'win32' ? '.exe' : ''
-  return join(userDataPath, 'runtime', 'bun-aot', appVersion, `orca-runtime${exeSuffix}`)
+  return join(userDataPath, 'runtime', 'bun-aot', appVersion, `whale-runtime${exeSuffix}`)
 }
 
 export function bunAotCliEnabledMarkerPath(userDataPath: string, appVersion: string): string {
@@ -111,7 +111,7 @@ export function bunAotRuntimeDownloadUrl(
   platform: SupportedBunAotPlatform,
   arch: SupportedBunAotArch
 ): string {
-  const override = process.env.ORCA_BUN_AOT_RUNTIME_URL?.trim()
+  const override = process.env.WHALE_BUN_AOT_RUNTIME_URL?.trim()
   if (override) {
     return override
   }
@@ -119,7 +119,7 @@ export function bunAotRuntimeDownloadUrl(
   const repo = channel ? getReleaseRepoForChannel(channel) : MAIN_RELEASE_REPO
   const normalizedVersion = normalizeTagToVersion(appVersion)
   const exeSuffix = platform === 'win32' ? '.exe' : ''
-  return `https://github.com/${repo}/releases/download/v${normalizedVersion}/orca-runtime-${platform}-${arch}${exeSuffix}`
+  return `https://github.com/${repo}/releases/download/v${normalizedVersion}/whale-runtime-${platform}-${arch}${exeSuffix}`
 }
 
 export async function downloadAndVerifyBunAotBinary(options: {

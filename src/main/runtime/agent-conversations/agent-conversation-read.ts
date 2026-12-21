@@ -46,7 +46,7 @@ export async function readAgentConversation(
   const limit = request.limit ?? AGENT_READ_DEFAULT_LIMIT
   return resolved.kind === 'chat'
     ? readChat(ctx, resolved, limit)
-    : readTerminalTranscript(ctx, resolved.orcaSessionId, limit)
+    : readTerminalTranscript(ctx, resolved.whaleSessionId, limit)
 }
 
 async function readChat(
@@ -54,27 +54,27 @@ async function readChat(
   resolved: Extract<ResolvedAgentConversation, { kind: 'chat' }>,
   limit: number
 ): Promise<AgentReadResult> {
-  const { record, store, orcaSessionId } = resolved
+  const { record, store, whaleSessionId } = resolved
   requireStructuredAgentAudience(ctx, record.provider)
   // The session that continues the conversation now: a /clear root reads its current chat.
   const running = resolveLineageRunningSession(store, record.sessionId)
   if (running.kind === 'other-host') {
     throw new AgentConversationRefusal(
       CODES.unavailable,
-      `Agent ${orcaSessionId} runs on another host. Read it there, or add \`--environment <host>\`.`
+      `Agent ${whaleSessionId} runs on another host. Read it there, or add \`--environment <host>\`.`
     )
   }
   if (running.kind === 'unverifiable') {
     throw new AgentConversationRefusal(
       CODES.unavailable,
-      `Orca can't verify agent ${orcaSessionId}'s current conversation after /clear. Open the agent in Orca and try reading it again.`
+      `Whale can't verify agent ${whaleSessionId}'s current conversation after /clear. Open the agent in Whale and try reading it again.`
     )
   }
   const sessionId = running.sessionId
   const host = await requireInstalledStructuredHost(ctx, sessionId)
   const page = await host.reads.agentReadPage(sessionId, limit)
   return {
-    orcaSessionId,
+    whaleSessionId,
     kind: 'chat',
     agent: record.provider,
     source: 'chat',
@@ -86,14 +86,14 @@ async function readChat(
 
 async function readTerminalTranscript(
   ctx: RpcContext,
-  orcaSessionId: string,
+  whaleSessionId: string,
   limit: number
 ): Promise<AgentReadResult> {
   const locate = (
     known?: TerminalAgentTranscriptSource
   ): Promise<TerminalAgentTranscriptSource | ReverseLookupUnavailable | null | undefined> =>
     agentHookServer.terminalAgentTranscriptSource(
-      orcaSessionId,
+      whaleSessionId,
       () => ctx.runtime.readLocalSleepingAgentSessions(),
       known
     )
@@ -101,21 +101,21 @@ async function readTerminalTranscript(
   if (source === undefined) {
     throw new AgentConversationRefusal(
       CODES.unavailable,
-      `Orca can't look up where agent ${orcaSessionId}'s transcript is right now. Try again in a moment.`
+      `Whale can't look up where agent ${whaleSessionId}'s transcript is right now. Try again in a moment.`
     )
   }
   if (isReverseLookupUnavailable(source)) {
     throw new AgentConversationRefusal(
       CODES.unavailable,
-      `Orca can't look up agent ${orcaSessionId}'s saved transcript with this identity file in the current version. Open it with the newer Orca version that wrote the file, or read an agent that's open now from \`orca agent list\`.`
+      `Whale can't look up agent ${whaleSessionId}'s saved transcript with this identity file in the current version. Open it with the newer Whale version that wrote the file, or read an agent that's open now from \`whale agent list\`.`
     )
   }
   if (source === null || !canReadWorkerTranscript(source.key.agent)) {
     throw new AgentConversationRefusal(
       CODES.noTranscript,
       source === null
-        ? `Orca has no transcript location for agent ${orcaSessionId} right now.`
-        : `Orca can't read ${source.key.agent} transcripts, so agent ${orcaSessionId} has nothing to read here.`
+        ? `Whale has no transcript location for agent ${whaleSessionId} right now.`
+        : `Whale can't read ${source.key.agent} transcripts, so agent ${whaleSessionId} has nothing to read here.`
     )
   }
   const { key, providerSession } = source
@@ -127,7 +127,7 @@ async function readTerminalTranscript(
     // A saved guest path with no distro names no file this host can open.
     throw new AgentConversationRefusal(
       CODES.noTranscript,
-      `Orca can't read ${tuiAgentDisplayName(key.agent) ?? key.agent} agent ${orcaSessionId}'s transcript because its saved location doesn't identify which WSL distro holds it. Run \`orca agent show ${orcaSessionId}\` to find any open terminal for this agent and view it there.`
+      `Whale can't read ${tuiAgentDisplayName(key.agent) ?? key.agent} agent ${whaleSessionId}'s transcript because its saved location doesn't identify which WSL distro holds it. Run \`whale agent show ${whaleSessionId}\` to find any open terminal for this agent and view it there.`
     )
   }
   const transcript = await readWorkerTranscript({
@@ -141,7 +141,7 @@ async function readTerminalTranscript(
   if (!transcript.ok) {
     throw new AgentConversationRefusal(
       CODES.noTranscript,
-      `Orca couldn't read agent ${orcaSessionId}'s transcript (${transcript.reason.replaceAll('_', ' ')}).`
+      `Whale couldn't read agent ${whaleSessionId}'s transcript (${transcript.reason.replaceAll('_', ' ')}).`
     )
   }
   // What vouched for the file may have ended, or the conversation moved to another file, meanwhile.
@@ -155,13 +155,13 @@ async function readTerminalTranscript(
   ) {
     throw new AgentConversationRefusal(
       CODES.unavailable,
-      `Agent ${orcaSessionId}'s transcript changed while Orca was reading it. Read it again.`
+      `Agent ${whaleSessionId}'s transcript changed while Whale was reading it. Read it again.`
     )
   }
   const entries = transcriptEntries(transcript.messages)
   const state = transcriptTurnState(transcript.turn, transcript.messages, entries)
   return {
-    orcaSessionId,
+    whaleSessionId,
     kind: 'terminal',
     agent: key.agent,
     source: 'transcript',

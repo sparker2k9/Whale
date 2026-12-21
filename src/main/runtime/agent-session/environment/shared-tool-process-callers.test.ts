@@ -4,13 +4,13 @@ import { pinProviderRelayFront } from '../../../provider-relay/provider-relay-fr
 
 const SEALED = {
   PATH: '/usr/bin',
-  ORCA_AGENT_SESSION_ID: 'chat-a',
-  ORCA_TERMINAL_HANDLE: 'structworker_a',
-  ORCA_BOT_TOOLS_TOKEN: 'bot-a-secret',
-  ORCA_STRUCTURED_SESSION: '1',
-  ORCA_USER_DATA_PATH: '/orca-data',
-  ORCA_CLI_COMMAND: '/orca-data/cli/bin/orca',
-  ORCA_ENVIRONMENT: ''
+  WHALE_AGENT_SESSION_ID: 'chat-a',
+  WHALE_TERMINAL_HANDLE: 'structworker_a',
+  WHALE_BOT_TOOLS_TOKEN: 'bot-a-secret',
+  WHALE_STRUCTURED_SESSION: '1',
+  WHALE_USER_DATA_PATH: '/whale-data',
+  WHALE_CLI_COMMAND: '/whale-data/cli/bin/whale',
+  WHALE_ENVIRONMENT: ''
 }
 
 function launched(sealed: Readonly<Record<string, string>> = SEALED, visualsPrompt?: string) {
@@ -41,21 +41,21 @@ describe('SharedToolProcessSession', () => {
     const tools = writes[0]
     // The shared process's own copy of any chat's identity is unset, and none reaches it.
     expect(tools).toMatchObject({
-      ORCA_AGENT_SESSION_ID: null,
-      ORCA_TERMINAL_HANDLE: null,
-      ORCA_BOT_TOOLS_TOKEN: null,
-      ORCA_STRUCTURED_SESSION: '1',
-      ORCA_USER_DATA_PATH: '/orca-data',
-      ORCA_CLI_COMMAND: '/orca-data/cli/bin/orca',
-      ORCA_ENVIRONMENT: ''
+      WHALE_AGENT_SESSION_ID: null,
+      WHALE_TERMINAL_HANDLE: null,
+      WHALE_BOT_TOOLS_TOKEN: null,
+      WHALE_STRUCTURED_SESSION: '1',
+      WHALE_USER_DATA_PATH: '/whale-data',
+      WHALE_CLI_COMMAND: '/whale-data/cli/bin/whale',
+      WHALE_ENVIRONMENT: ''
     })
     expect(Object.values(tools)).not.toContain('bot-a-secret')
     expect(tools.PATH).toBeUndefined()
-    const token = tools.ORCA_AGENT_SESSION_TOOL_TOKEN!
+    const token = tools.WHALE_AGENT_SESSION_TOOL_TOKEN!
     expect(sharedToolProcessCaller(token)).toEqual({
-      ORCA_AGENT_SESSION_ID: 'chat-a',
-      ORCA_TERMINAL_HANDLE: 'structworker_a',
-      ORCA_BOT_TOOLS_TOKEN: 'bot-a-secret'
+      WHALE_AGENT_SESSION_ID: 'chat-a',
+      WHALE_TERMINAL_HANDLE: 'structworker_a',
+      WHALE_BOT_TOOLS_TOKEN: 'bot-a-secret'
     })
     expect(sharedToolProcessCaller(`${token}x`)).toBeNull()
 
@@ -75,8 +75,8 @@ describe('SharedToolProcessSession', () => {
   })
 
   it('keeps an earlier overlapping launch caller until that launch ends', async () => {
-    const firstSealed = { ...SEALED, ORCA_AGENT_SESSION_SPAWN_TOKEN: 'spawn-1' }
-    const secondSealed = { ...SEALED, ORCA_AGENT_SESSION_SPAWN_TOKEN: 'spawn-2' }
+    const firstSealed = { ...SEALED, WHALE_AGENT_SESSION_SPAWN_TOKEN: 'spawn-1' }
+    const secondSealed = { ...SEALED, WHALE_AGENT_SESSION_SPAWN_TOKEN: 'spawn-2' }
     const first = launched(firstSealed)
     const second = launched(secondSealed)
     await first.session.publishFor({ link: { handle: { nativeId: 'first' } } })
@@ -87,29 +87,29 @@ describe('SharedToolProcessSession', () => {
     pinProviderRelayFront({ chatKey: 'chat-a', spawnToken: 'spawn-2' }, 'daemon-b')
     expect(second.session.keepWith('chat-a', 'owner')).toBe(true)
     second.session.started()
-    const firstToken = first.writes[0].ORCA_AGENT_SESSION_TOOL_TOKEN!
+    const firstToken = first.writes[0].WHALE_AGENT_SESSION_TOOL_TOKEN!
     expect(sharedToolProcessCaller(firstToken)).toMatchObject({
-      ORCA_AGENT_SESSION_ID: 'chat-a'
+      WHALE_AGENT_SESSION_ID: 'chat-a'
     })
     first.session.end()
     expect(sharedToolProcessCaller(firstToken)).toBeNull()
     second.session.end()
   })
 
-  it('publishes per-session ORCA_CHAT_SCRATCH_DIR and visuals prompt, or null when visuals are off', async () => {
-    const sealedWithVisuals = { ...SEALED, ORCA_CHAT_SCRATCH_DIR: '/orca-data/chat-scratch/abc' }
+  it('publishes per-session WHALE_CHAT_SCRATCH_DIR and visuals prompt, or null when visuals are off', async () => {
+    const sealedWithVisuals = { ...SEALED, WHALE_CHAT_SCRATCH_DIR: '/whale-data/chat-scratch/abc' }
     const { session, writes } = launched(sealedWithVisuals, '## Inline visuals\nRead SKILL.md')
     await session.publishFor({ link: { handle: { nativeId: 'hermes-visuals' } } })
     expect(writes[0]).toMatchObject({
-      ORCA_CHAT_SCRATCH_DIR: '/orca-data/chat-scratch/abc',
-      orcaVisualsPrompt: '## Inline visuals\nRead SKILL.md'
+      WHALE_CHAT_SCRATCH_DIR: '/whale-data/chat-scratch/abc',
+      whaleVisualsPrompt: '## Inline visuals\nRead SKILL.md'
     })
     session.end()
 
     const { session: noVisuals, writes: noVisualsWrites } = launched(SEALED)
     await noVisuals.publishFor({ link: { handle: { nativeId: 'hermes-no-visuals' } } })
-    expect(noVisualsWrites[0].ORCA_CHAT_SCRATCH_DIR).toBeNull()
-    expect(noVisualsWrites[0].orcaVisualsPrompt).toBeUndefined()
+    expect(noVisualsWrites[0].WHALE_CHAT_SCRATCH_DIR).toBeNull()
+    expect(noVisualsWrites[0].whaleVisualsPrompt).toBeUndefined()
     noVisuals.end()
   })
 })

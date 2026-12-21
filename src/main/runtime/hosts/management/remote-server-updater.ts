@@ -30,7 +30,7 @@ let unavailableReason: Exclude<RemoteServerUpdateSupport['reason'], 'available'>
 let unavailableManualOnly = false
 
 const unavailableSnapshot = (runtimeId: string): RemoteServerUpdaterSnapshot => ({
-  appVersion: process.env.ORCA_APP_VERSION ?? '0.0.0-dev',
+  appVersion: process.env.WHALE_APP_VERSION ?? '0.0.0-dev',
   runtimeId,
   support: {
     installMode: configuredInstallMode,

@@ -1,7 +1,7 @@
 import { readFile, rm, stat, statfs, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { nodeModeEnv } from '../../../../../shared/runtime/install-sibling-require'
-import { spawnProcess } from '@orca/process-host'
+import { spawnProcess } from '@whale/process-host'
 import type Database from '../../../../sqlite/sync-database'
 import { removeStaleDurableWriteTempFiles } from '../../../../filesystem/durable-file-write'
 import { settleWithinMs } from '../../../../startup/quit/quit-teardown-deadline'
@@ -104,7 +104,7 @@ parentPort.once('message', () => {
 
 const conversionChildSource = `
 const { Worker } = require('node:worker_threads');
-const { filename, budgetMs } = JSON.parse(process.env.ORCA_ORCHESTRATION_CONVERSION);
+const { filename, budgetMs } = JSON.parse(process.env.WHALE_ORCHESTRATION_CONVERSION);
 const stop = () => process.kill(process.pid, 'SIGKILL');
 setTimeout(stop, budgetMs);
 process.stdin.on('end', stop).on('error', stop);
@@ -166,7 +166,7 @@ async function runConversionChild(
       cwd: dirname(process.execPath),
       env: nodeModeEnv({
         ...process.env,
-        ORCA_ORCHESTRATION_CONVERSION: JSON.stringify({
+        WHALE_ORCHESTRATION_CONVERSION: JSON.stringify({
           filename,
           budgetMs: CONVERSION_BUDGET_MS
         })

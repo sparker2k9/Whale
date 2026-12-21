@@ -1,4 +1,4 @@
-// @orca-isolated-worker -- Suite hooks own the temporary SQL worker bundle.
+// @whale-isolated-worker -- Suite hooks own the temporary SQL worker bundle.
 import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -13,7 +13,7 @@ import {
   journalDomainDatabasePath
 } from '../../../native-chat/agent-session-journal/database/journal-host-database'
 import { openJournalDatabase } from '../../../native-chat/agent-session-journal/database/journal-database'
-import { acquireOrcadInstanceLock } from '../../../orcad/instance-lock/orcad-instance-lock'
+import { acquireWhaledInstanceLock } from '../../../whaled/instance-lock/whaled-instance-lock'
 import {
   setLegacyJournalRetirementHost,
   type LegacyJournalRetirementEvent
@@ -23,12 +23,12 @@ import { retireAgentSessionRecordStore } from './agent-session-record-store-slot
 import * as startupOpen from './local-agent-session-record-store-startup-open'
 import { chatJournalHostServing } from '../../../startup/runtime-startup/chat-journal-startup'
 import { mainProcessState } from '../../../startup/main-process-state'
-import { startOrcadAgentSessionRecordStoreOpen } from '../../../orcad/host-lifecycle/orcad-lifecycle'
+import { startWhaledAgentSessionRecordStoreOpen } from '../../../whaled/host-lifecycle/whaled-lifecycle'
 import { markHostShuttingDown } from '../../../startup/quit/host-shutdown-state'
-import { OrcaRuntimeWithGetWorktreePs } from '../../workspaces/process-listing/workspace-process-listing'
+import { WhaleRuntimeWithGetWorktreePs } from '../../workspaces/process-listing/workspace-process-listing'
 
 const profile = vi.hoisted(() => ({ directory: '' }))
-vi.mock('../../../orca-profiles/profile-storage-paths', () => ({
+vi.mock('../../../whale-profiles/profile-storage-paths', () => ({
   getProfileUserDataPath: () => profile.directory
 }))
 
@@ -46,7 +46,7 @@ afterEach(async () => {
 })
 
 it('does not migrate a legacy journal after its startup probe has been retired', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'orca-journal-probe-'))
+  const root = mkdtempSync(join(tmpdir(), 'whale-journal-probe-'))
   profile.directory = root
   try {
     openJournalDatabase(journalDatabasePath(root)).db.close()
@@ -74,7 +74,7 @@ it('does not migrate a legacy journal after its startup probe has been retired',
 })
 
 it('reaches old-history retirement at serving on empty profiles through both hosts, unless shutting down', async () => {
-  vi.stubEnv('ORCA_APP_VERSION', '1.0.1')
+  vi.stubEnv('WHALE_APP_VERSION', '1.0.1')
   const location = startupOpen.localAgentSessionRecordStoreLocation
   vi.spyOn(startupOpen, 'localAgentSessionRecordStoreLocation').mockImplementation((ids, bots) => ({
     ...location(ids, bots),
@@ -84,7 +84,8 @@ it('reaches old-history retirement at serving on empty profiles through both hos
   vi.spyOn(console, 'warn').mockImplementation(() => {})
   const runtime = {
     recordStoreLocation: () => startupOpen.localAgentSessionRecordStoreLocation([], () => []),
-    openAgentSessionRecordStore: OrcaRuntimeWithGetWorktreePs.prototype.openAgentSessionRecordStore,
+    openAgentSessionRecordStore:
+      WhaleRuntimeWithGetWorktreePs.prototype.openAgentSessionRecordStore,
     startPullRequestWatches: () => {},
     bots: { enabled: () => false, list: () => [] },
     listOrchestrationWorkerServers: async () => [],
@@ -95,14 +96,14 @@ it('reaches old-history retirement at serving on empty profiles through both hos
   const hosts = [
     async () => chatJournalHostServing(),
     async () => {
-      const handle = await startOrcadAgentSessionRecordStoreOpen(null)
+      const handle = await startWhaledAgentSessionRecordStoreOpen(null)
       handle.serving(runtime)
     }
   ]
   const withProfile = async (run: (filename: string) => Promise<void>) => {
-    const root = mkdtempSync(join(tmpdir(), 'orca-old-history-serving-'))
+    const root = mkdtempSync(join(tmpdir(), 'whale-old-history-serving-'))
     profile.directory = root
-    const lock = acquireOrcadInstanceLock(root, {
+    const lock = acquireWhaledInstanceLock(root, {
       machineIdentity: () => 'temporary-test-machine',
       startedAtMs: () => null,
       incarnation: () => null
@@ -173,7 +174,7 @@ it('reaches old-history retirement at serving on empty profiles through both hos
     expect(existsSync(filename)).toBe(true)
   })
 
-  const shutdownRoot = mkdtempSync(join(tmpdir(), 'orca-old-history-shutdown-'))
+  const shutdownRoot = mkdtempSync(join(tmpdir(), 'whale-old-history-shutdown-'))
   profile.directory = shutdownRoot
   try {
     markHostShuttingDown()

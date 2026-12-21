@@ -7,7 +7,7 @@ import {
   acpHostProgramTakesNewChats,
   resolveAcpLaunchCommandAsync,
   selectAcpHostAccountHome,
-  selectAcpHostAccountHomeForCatalog
+  selectAcpHostAccountHomeFWhaletalog
 } from '../../../acp/launch/acp-launch-command'
 import { CODEX_STRUCTURED_AGENT } from '../../../codex/structured/launch/codex-structured-agent-definition'
 import { CLAUDE_STRUCTURED_AGENT } from '../../../claude/structured/claude-structured-agent-definition'
@@ -28,7 +28,7 @@ import {
   codexModelCatalogDiscovery
 } from '../model-catalog/structured-agent-model-catalog-discovery'
 import { resolveStructuredAgentCommandAsync } from '../../../native-chat/agent-launch/structured-agent-command-resolution'
-import { getProfileUserDataPath } from '../../../orca-profiles/profile-storage-paths'
+import { getProfileUserDataPath } from '../../../whale-profiles/profile-storage-paths'
 import {
   isManagedAgentCli,
   managedAgentCli
@@ -44,7 +44,7 @@ export type StructuredAgentRuntimeCatalogEntry =
   | { kind: 'pi' | 'codex' | 'claude'; metadata: StructuredAgentRuntimeMetadata }
   | { kind: 'acp'; metadata: StructuredAgentRuntimeMetadata; spec: AcpLaunchSpec }
 
-// Why the host's data folder: a start runs Orca's installed release before PATH.
+// Why the host's data folder: a start runs Whale's installed release before PATH.
 function acpChatProgram(spec: AcpLaunchSpec): StructuredAgentChatProgram {
   const { agent, managedRuntime } = spec
   return {
@@ -54,7 +54,7 @@ function acpChatProgram(spec: AcpLaunchSpec): StructuredAgentChatProgram {
       return { ...(await resolveAcpLaunchCommandAsync(spec, env, options)), env }
     },
     ...(managedRuntime ? { installable: () => managedRuntime.pin() !== null } : {}),
-    // Hosts without the user's own install can install Orca's copy.
+    // Hosts without the user's own install can install Whale's copy.
     ...(isManagedAgentCli(agent) ? { installable: () => managedAgentCli(agent).available() } : {}),
     ...(spec.hostBackend
       ? {
@@ -74,7 +74,7 @@ function cliChatProgram(agent: 'claude' | 'codex'): StructuredAgentChatProgram {
       const options = { pathEnv, ...(homePath ? { homePath } : {}) }
       return { ...(await resolveStructuredAgentCommandAsync(agent, commandSettings, options)), env }
     },
-    // Hosts without the user's own install can install Orca's copy.
+    // Hosts without the user's own install can install Whale's copy.
     installable: () => managedAgentCli(agent).available()
   }
 }
@@ -114,7 +114,7 @@ function acpMetadata(spec: AcpLaunchSpec): StructuredAgentRuntimeMetadata {
         }
       : {}),
     // New chats and their model catalog prefer a compatible host program, which a chat's account
-    // home then pins; reads such as Orca's own sign-in keep the agent's account.
+    // home then pins; reads such as Whale's own sign-in keep the agent's account.
     resolveAccountHome: async (
       { launchEnv, purpose, permissionMode },
       { stateDirectory, hostLaunchEnvironment, hostSettings, launchArgs }
@@ -129,7 +129,7 @@ function acpMetadata(spec: AcpLaunchSpec): StructuredAgentRuntimeMetadata {
           ? await hostLaunchEnvironment(spec.agent)
               .then((env) =>
                 purpose === 'catalog'
-                  ? selectAcpHostAccountHomeForCatalog(spec, env, stateDirectory, hostSettings())
+                  ? selectAcpHostAccountHomeFWhaletalog(spec, env, stateDirectory, hostSettings())
                   : // A chat starting is someone using the agent, so its program may be asked.
                     selectAcpHostAccountHome(spec, env, stateDirectory, hostSettings(), {
                       startsProgram: true

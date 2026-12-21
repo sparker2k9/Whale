@@ -1,7 +1,7 @@
 import type { StructuredAgentSessionCloseWork } from '../../../native-chat/agent-session-wire/termination/structured-agent-session-close-work'
 import type { StructuredAgentSessionHost } from '../../../native-chat/agent-session-wire/host/structured-agent-session-host'
 import { getStructuredAgentSessionHost } from '../../../native-chat/agent-session-wire/host/structured-agent-session-registry'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { WhaleRuntimeService } from '../../whale-runtime'
 import { prepareClosingBotSideChatHandover } from '../../../bots/bot-side-chat-handover'
 import {
   observeStructuredSession,
@@ -21,7 +21,7 @@ export type StructuredAgentSessionCloseOutcome = {
 }
 
 export type StructuredSessionSurfaceRuntime = Pick<
-  OrcaRuntimeService,
+  WhaleRuntimeService,
   | 'currentLocalStructuredSessionPresentation'
   | 'captureStructuredAgentSessionPresentation'
   | 'retireStructuredAgentSessionTabFromSnapshot'
@@ -145,10 +145,10 @@ export async function closeStructuredAgentSessionChild(
 }
 
 export const STARTING_AGENT_STOPPED_REASON =
-  'Its agent was still starting; Orca cancelled the start.'
+  'Its agent was still starting; Whale cancelled the start.'
 
 export const STARTING_AGENT_STOPPING_REASON =
-  'Its agent was still starting; Orca will close it as soon as it comes up.'
+  'Its agent was still starting; Whale will close it as soon as it comes up.'
 
 async function settleCancelledStart(
   host: StructuredAgentSessionHost,

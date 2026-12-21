@@ -18,7 +18,7 @@ export class RuntimeLinearSaveFieldCommands extends RuntimeLinearTaskFieldComman
     if (fields.description === undefined || description === fields.description) {
       return true
     }
-    // Why dynamic: keeps the Markdown parser off startup while every bundle (Electron, orcad) inlines it.
+    // Why dynamic: keeps the Markdown parser off startup while every bundle (Electron, whaled) inlines it.
     const comparison = await import('./linear-issue-description-comparison')
     const keyOf =
       descriptionKey === 'source'

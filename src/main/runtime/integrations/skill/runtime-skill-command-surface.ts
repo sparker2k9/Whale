@@ -18,7 +18,7 @@ import { SharingUnavailableOnHostError } from '../../../../shared/remote-runtime
 import { SKILL_SHARE_NAME_TAKEN_ERROR } from '../../../../shared/skills/sharing/skill-sharing-contract'
 import { selectDiscoveredSkills } from '../../../skills/sharing/agent-skill-selection'
 import { SkillSharePreparationService } from '../../../skills/sharing/skill-share-preparation'
-import { readActiveProfileCloud } from '../../../orca-profiles/profile-index-store'
+import { readActiveProfileCloud } from '../../../whale-profiles/profile-index-store'
 import { RuntimeSkillInstallQueries } from './runtime-skill-install-queries'
 import type {
   RuntimeSkillCommandSurface,
@@ -86,7 +86,7 @@ export class RuntimeSkillCommands
       const assertWritable = async (): Promise<void> => {
         this.assertAgentSkillSharingAllowed()
         if ((await this.activeCloudAccount()) !== account) {
-          throw new Error('The signed-in Orca account changed during the skill request.')
+          throw new Error('The signed-in Whale account changed during the skill request.')
         }
       }
       const preparations = new SkillSharePreparationService(

@@ -18,11 +18,11 @@ const room: BotGroup = {
 }
 
 async function coldRuntime() {
-  const { OrcaRuntimeService } = await import('../orca-runtime')
+  const { WhaleRuntimeService } = await import('../whale-runtime')
   const slot = await import('./bot-subsystems-slot')
   const hosts = await import('./lazy-bot-runtime-hosts')
   const quit = await import('../../startup/quit/host-shutdown-state')
-  const runtime = new OrcaRuntimeService(null)
+  const runtime = new WhaleRuntimeService(null)
   const db = new OrchestrationDb(':memory:')
   runtime.setOrchestrationDb(db)
   onTestFinished(() => {

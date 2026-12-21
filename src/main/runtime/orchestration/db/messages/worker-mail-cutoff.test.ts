@@ -77,7 +77,7 @@ it('does not trust a worker-mail cutoff from a rolled-back transaction', () => {
 })
 
 it('opens a fresh quota cutoff after an older writer adds mail between database opens', () => {
-  const folder = mkdtempSync(join(tmpdir(), 'orca-worker-mail-cutoff-'))
+  const folder = mkdtempSync(join(tmpdir(), 'whale-worker-mail-cutoff-'))
   const filename = join(folder, 'orchestration.db')
   let db = new OrchestrationDb(filename)
   try {

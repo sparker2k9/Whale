@@ -5,7 +5,7 @@ import type { OrchestrationDb } from '../db/orchestration-db'
 import { buildWorkerAttentionContext } from '../workers/reports/worker-attention-context'
 import { worktreeIdsEqual } from '../../../../shared/worktree/id'
 import type { createOrchestrationProjectionScope } from './runtime-agent-orchestration-scope'
-import { currentRunCoordinatorOrcaSessionId } from '../db/runs/run-coordinator-orca-session'
+import { currentRunCoordinatorWhaleSessionId } from '../db/runs/run-coordinator-whale-session'
 import type { DispatchContextRow } from '../db/orchestration-records'
 import type {
   DispatchProjectionOptions,
@@ -84,10 +84,10 @@ export function composeOrchestrationDispatch(
     sameCreatorPane
       ? (creatorPaneHandle ?? undefined)
       : undefined
-  const selfSession = dispatch.assignee_orca_session_id
+  const selfSession = dispatch.assignee_whale_session_id
   const selfPane = selfSession ? scope.resolve(selfSession) : paneKey
   const coordinatorSession =
-    owningRun?.legacy === 0 ? currentRunCoordinatorOrcaSessionId(owningRun) : null
+    owningRun?.legacy === 0 ? currentRunCoordinatorWhaleSessionId(owningRun) : null
   // Why: a chat party nests by its visible row; its handle and minted pane key match no row.
   const coordinator: { handle?: string; paneKey?: string } = coordinatorSession
     ? { paneKey: scope.resolve(coordinatorSession) }
@@ -96,8 +96,8 @@ export function composeOrchestrationDispatch(
         owningRun?.legacy === 0 ? owningRun.coordinator_pane_key : null
       )
   const creatorSession =
-    dispatch.creator_orca_session_id && dispatch.creator_orca_session_id !== selfSession
-      ? dispatch.creator_orca_session_id
+    dispatch.creator_whale_session_id && dispatch.creator_whale_session_id !== selfSession
+      ? dispatch.creator_whale_session_id
       : null
   const creator: { handle?: string; paneKey?: string } | undefined = creatorSession
     ? { paneKey: scope.resolve(creatorSession) }

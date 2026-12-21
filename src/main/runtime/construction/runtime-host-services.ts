@@ -34,7 +34,7 @@ import * as Lazy from './lazy-runtime-host-controllers'
 import { teardownFolderWorkspacePtys } from '../workspaces/removal/folder-workspace-pty-teardown'
 import { countRepoTerminalsNotKnownExited } from '../workspaces/removal/project-removal-impact'
 
-export abstract class OrcaRuntimeWithPreservedBranchCleanup extends RuntimeAgentStatusSources {
+export abstract class WhaleRuntimeWithPreservedBranchCleanup extends RuntimeAgentStatusSources {
   protected abstract finishGroupFolderCreation: Calls.FinishGroupFolderCreation
   declare acquireFileWatcherRemoval: Calls.AcquireFileWatcherRemoval
   protected abstract tryGetWorkspaceSessionHostIdForWorktree(

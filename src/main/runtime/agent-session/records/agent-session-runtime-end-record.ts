@@ -1,6 +1,6 @@
 // One file per runtime avoids cross-process read/modify/write loss; record start plus graceful quit/update.
 // Only a recorded start without end implies crash; missing/unreadable/pruned records leave cause unknown.
-// A quit just before this boot was the OS restarting: its agents died in the reboot, not by Orca.
+// A quit just before this boot was the OS restarting: its agents died in the reboot, not by Whale.
 
 import { mkdirSync, readdirSync, rmSync, statSync } from 'node:fs'
 import { readdir, rm } from 'node:fs/promises'
@@ -15,7 +15,7 @@ import {
   readNodeFileSyncWithinLimit,
   readNodeFileWithinLimit
 } from '../../../../shared/file-content/node-bounded-file-reader'
-import type { AgentSessionOrcaStopCause } from '../../../../shared/agent-session/lifecycle/stopping/agent-session-orca-stop'
+import type { AgentSessionWhaleStopCause } from '../../../../shared/agent-session/lifecycle/stopping/agent-session-whale-stop'
 import {
   AGENT_SESSION_RESUME_TRIGGERS,
   type AgentSessionResumeTrigger
@@ -29,9 +29,9 @@ const MAX_RUNTIME_RECORD_BYTES = 4 * 1024
 const STALE_TEMP_FILE_MS = 60_000
 const RECORD_FILE = /^([A-Za-z0-9-]{1,64})\.json$/
 // Boot time from uptime drifts by the clock's resolution; a recorded quit is at most seconds from
-// its boot when the OS restart quit Orca.
+// its boot when the OS restart quit Whale.
 const QUIT_BOOT_TOLERANCE_MS = 5_000
-// A quit this close before the boot was the OS shutting Orca down on its way to restarting.
+// A quit this close before the boot was the OS shutting Whale down on its way to restarting.
 const SHUTDOWN_BEFORE_BOOT_MS = 10 * 60_000
 
 type RuntimeRecord = {
@@ -179,7 +179,7 @@ function readTrigger(value: unknown): AgentSessionResumeTrigger | undefined {
   return AGENT_SESSION_RESUME_TRIGGERS.find((trigger) => trigger === value)
 }
 
-type RecordedEnd = { cause: AgentSessionOrcaStopCause; at?: number }
+type RecordedEnd = { cause: AgentSessionWhaleStopCause; at?: number }
 type RecordReading = { startedAt: number; end: RecordedEnd | undefined }
 
 /** Windows Fast Startup keeps uptime across a shutdown, so there only a true restart reads as one. */
@@ -192,7 +192,7 @@ export function systemBootedAt(now = Date.now()): number {
 export function agentSessionRuntimeEndAcrossBoot(
   reading: RecordReading,
   bootedAt: number
-): AgentSessionOrcaStopCause | undefined {
+): AgentSessionWhaleStopCause | undefined {
   const { end } = reading
   if (
     end?.cause === 'quit' &&
@@ -234,7 +234,7 @@ function readRecordedEnd(
   path: string,
   runtime: string,
   bootedAt: number
-): AgentSessionOrcaStopCause | undefined {
+): AgentSessionWhaleStopCause | undefined {
   try {
     const reading = parseRecord(
       readNodeFileSyncWithinLimit(path, MAX_RUNTIME_RECORD_BYTES).buffer.toString('utf8'),
@@ -288,7 +288,7 @@ export async function previousAgentSessionRuntimeStartedAt(
 export function readAgentSessionRuntimeEnds(
   stateDirectory: string,
   bootedAt: number = systemBootedAt()
-): ReadonlyMap<string, AgentSessionOrcaStopCause> | null {
+): ReadonlyMap<string, AgentSessionWhaleStopCause> | null {
   const directory = join(stateDirectory, RUNTIMES_DIRECTORY)
   let names: string[]
   try {
@@ -296,7 +296,7 @@ export function readAgentSessionRuntimeEnds(
   } catch (error) {
     return error instanceof Error && 'code' in error && error.code === 'ENOENT' ? new Map() : null
   }
-  const ends = new Map<string, AgentSessionOrcaStopCause>()
+  const ends = new Map<string, AgentSessionWhaleStopCause>()
   for (const name of names) {
     const runtime = RECORD_FILE.exec(name)?.[1]
     const end = runtime ? readRecordedEnd(join(directory, name), runtime, bootedAt) : undefined

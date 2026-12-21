@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { getDefaultSettings } from '../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../shared/whale-profiles/constants'
 import { SettingsUpdate } from '../../../../shared/rpc-contract/client-ui/client-settings-params'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 import {

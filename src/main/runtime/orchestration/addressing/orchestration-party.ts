@@ -1,9 +1,9 @@
 import {
-  formatOrcaSessionAddress,
-  isOrcaSessionId,
-  parseOrcaSessionAddress,
-  type OrcaSessionId
-} from '../../../../shared/agent-session/identity/orca-session-address'
+  formatWhaleSessionAddress,
+  isWhaleSessionId,
+  parseWhaleSessionAddress,
+  type WhaleSessionId
+} from '../../../../shared/agent-session/identity/whale-session-address'
 import { ORCHESTRATION_SESSION_CALLER_ERROR_CODES as CODES } from '../../../../shared/orchestration/orchestration-session-caller-codes'
 import {
   isRecordedStructuredWorkerSession,
@@ -11,16 +11,16 @@ import {
   resolveStructuredWorkerIdentityForRoot
 } from '../terminal-authority/structured-sessions/structured-worker-authority'
 import type { StructuredWorkerIdentity } from '../terminal-authority/structured-sessions/structured-worker-identity'
-import { canonicalOrcaSessionId } from './session-lineage/canonical-orca-session-id'
+import { canonicalWhaleSessionId } from './session-lineage/canonical-whale-session-id'
 import type { OrchestrationDb } from '../db/orchestration-db'
 import type { SessionPartyReader } from './session-party-reader'
 import { mailboxAddressOf } from './orchestration-caller-identity'
 import type { OrchestrationPartyIdentity as OrchestrationParty } from '../../../../shared/orchestration/mailbox/orchestration-party-identity'
 import { OrchestrationError } from '../orchestration-error'
 
-/** A party named by an Orca session id: a structured worker, or a chat. */
+/** A party named by an Whale session id: a structured worker, or a chat. */
 export type OrchestrationSessionParty = OrchestrationParty &
-  Readonly<{ orcaSessionId: OrcaSessionId }>
+  Readonly<{ whaleSessionId: WhaleSessionId }>
 
 const NO_EFFECTS = { effectsApplied: false } as const
 
@@ -38,13 +38,13 @@ export const ORCHESTRATION_TARGET_PARAM: Readonly<
   'orchestration.workerStart': 'terminal'
 }
 
-/** The party an Orca session id names. Throws when it is a worker this host lost the identity of. */
-export function resolveOrcaSessionParty(
-  orcaSessionId: OrcaSessionId,
+/** The party an Whale session id names. Throws when it is a worker this host lost the identity of. */
+export function resolveWhaleSessionParty(
+  whaleSessionId: WhaleSessionId,
   db: SessionPartyReader | null | undefined,
-  store?: Parameters<typeof canonicalOrcaSessionId>[1]
+  store?: Parameters<typeof canonicalWhaleSessionId>[1]
 ): OrchestrationSessionParty {
-  const id = canonicalOrcaSessionId(orcaSessionId, store)
+  const id = canonicalWhaleSessionId(whaleSessionId, store)
   const worker = resolveStructuredWorkerIdentityForRoot(id, db)
   const party = sessionPartyFromWorkerIdentity(
     id,
@@ -63,17 +63,17 @@ export function resolveOrcaSessionParty(
 }
 
 export function sessionPartyFromWorkerIdentity(
-  id: OrcaSessionId,
+  id: WhaleSessionId,
   worker: Pick<StructuredWorkerIdentity, 'handle' | 'paneKey'> | null,
   recordedWorker: boolean
 ): OrchestrationSessionParty | undefined {
   if (!worker && recordedWorker) {
     return undefined
   }
-  const key = { terminalHandle: worker?.handle ?? null, orcaSessionId: id }
+  const key = { terminalHandle: worker?.handle ?? null, whaleSessionId: id }
   return {
     ...key,
-    address: mailboxAddressOf(key) ?? formatOrcaSessionAddress(id),
+    address: mailboxAddressOf(key) ?? formatWhaleSessionAddress(id),
     paneKey: worker?.paneKey ?? null
   }
 }
@@ -83,27 +83,29 @@ export function resolveOrchestrationParty(
   address: string,
   db: OrchestrationDb | null | undefined
 ): OrchestrationParty {
-  const orcaSessionId = parseOrcaSessionAddress(address)
-  if (orcaSessionId) {
-    return resolveOrcaSessionParty(orcaSessionId, db)
+  const whaleSessionId = parseWhaleSessionAddress(address)
+  if (whaleSessionId) {
+    return resolveWhaleSessionParty(whaleSessionId, db)
   }
   const worker = resolveStructuredWorkerIdentity(address, db)
   return {
     address,
     terminalHandle: address,
     paneKey: worker?.paneKey ?? null,
-    orcaSessionId:
-      worker && isOrcaSessionId(worker.sessionId) ? canonicalOrcaSessionId(worker.sessionId) : null
+    whaleSessionId:
+      worker && isWhaleSessionId(worker.sessionId)
+        ? canonicalWhaleSessionId(worker.sessionId)
+        : null
   }
 }
 
-/** How a preamble names a party: a session by its Orca session ID (its `/clear` root), else its handle. */
-export function orcaSessionIdOrHandle(
+/** How a preamble names a party: a session by its Whale session ID (its `/clear` root), else its handle. */
+export function whaleSessionIdOrHandle(
   address: string,
   db: OrchestrationDb | null | undefined
 ): string {
-  const { orcaSessionId } = resolveOrchestrationParty(address, db)
-  return orcaSessionId === null ? address : formatOrcaSessionAddress(orcaSessionId)
+  const { whaleSessionId } = resolveOrchestrationParty(address, db)
+  return whaleSessionId === null ? address : formatWhaleSessionAddress(whaleSessionId)
 }
 
 /** A caller named by a param: naming a chat's address proves nothing, unlike its own session id. */
@@ -115,7 +117,7 @@ export function resolveDeclaredCallerParty(
   if (party.terminalHandle === null) {
     throw new OrchestrationError(
       CODES.chatNotDeclarable,
-      `Agent session ${party.orcaSessionId} is a chat, and a chat is identified only by the Orca session ID its own environment sends, never by naming it. No effects were applied.`,
+      `Agent session ${party.whaleSessionId} is a chat, and a chat is identified only by the Whale session ID its own environment sends, never by naming it. No effects were applied.`,
       NO_EFFECTS
     )
   }

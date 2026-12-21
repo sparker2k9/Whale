@@ -17,7 +17,7 @@ describe('RuntimeFileAccess.hostPathsExistRuntimeFiles', () => {
   let missingFile: string
 
   beforeEach(async () => {
-    rootDir = await realpath(await mkdtemp(join(tmpdir(), 'orca-host-paths-exist-')))
+    rootDir = await realpath(await mkdtemp(join(tmpdir(), 'whale-host-paths-exist-')))
     workspaceDir = join(rootDir, 'workspace')
     outsideDir = join(rootDir, 'outside')
     outsideFile = join(outsideDir, 'report.html')

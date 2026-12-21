@@ -10,7 +10,7 @@ const TAB_ACTIVATE_READINESS_WAIT_MS = Math.min(
   TAB_ACTIVATE_TIMEOUT_MS - MIN_BROWSER_TAB_REPLY_TIMEOUT_MS
 )
 
-/** Asks the renderer, which owns Orca's tab model, to make one browser page the active tab. */
+/** Asks the renderer, which owns Whale's tab model, to make one browser page the active tab. */
 export async function activateBrowserTabInRenderer(
   windowId: number,
   browserPageId: string

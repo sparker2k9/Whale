@@ -42,7 +42,7 @@ const answer = (result: unknown): RuntimeRpcResponse<unknown> => ({
 
 /** A desktop relaying to one server; each `launch` is a fresh process over the same user data. */
 function relayingDesktop() {
-  const userData = mkdtempSync(join(tmpdir(), 'orca-relayed-phones-'))
+  const userData = mkdtempSync(join(tmpdir(), 'whale-relayed-phones-'))
   dirs.push(userData)
   const synced: string[][] = []
   let phones: DelegatedPhone[] | null = [kept, unpaired]

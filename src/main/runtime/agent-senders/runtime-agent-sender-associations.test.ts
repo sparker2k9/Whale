@@ -8,7 +8,7 @@ import type { AgentSenderPublication } from '../../../shared/orchestration/mailb
 import type { RuntimeMobileSessionTabsResult } from '../../../shared/remote-runtime/session-graph/runtime-session-contracts'
 import type { AgentSessionConversationView } from '../../../shared/agent-session/lifecycle/leases/agent-session-conversation-view'
 import type { AgentSessionRecordReader } from '../orchestration/addressing/session-lineage/structured-session-lineage'
-import { OrcaRuntimeService } from '../orca-runtime'
+import { WhaleRuntimeService } from '../whale-runtime'
 import { OrchestrationDb } from '../orchestration/db/orchestration-db'
 import { projectSessionTabsForClient } from '../rpc/methods/session-tabs/session-tabs-client-projection'
 import { createSessionTabsSenderDelta } from '../rpc/methods/session-tabs/session-tabs-sender-delta'
@@ -338,7 +338,7 @@ describe('RuntimeAgentSenderAssociations revision fast path', () => {
     expect(step1.current.associations).toEqual([
       { identity: HANDLE_A, paneKey: PANE_KEY_A, worktreeId: WORKTREE_A },
       {
-        identity: 'orca_session_id:chat-1',
+        identity: 'whale_session_id:chat-1',
         paneKey: 'structured-agent-session-chat-1:eaeb9111-b1c6-4442-a8e8-03977dbf25fb',
         worktreeId: WORKTREE_A,
         sessionId: 'chat-1'
@@ -415,16 +415,16 @@ describe('RuntimeAgentSenderAssociations revision fast path', () => {
     h.chats.upsert({ sessionId: 'chat-b', workspaceId: WORKTREE_B, visible: true })
     const step5 = await assertMatchesFresh('chat clear lineage and second worktree chat')
     const chat2Row = step5.byWorktree[WORKTREE_A].associations.find(
-      (row) => row.identity === 'orca_session_id:chat-1'
+      (row) => row.identity === 'whale_session_id:chat-1'
     )
     expect(chat2Row).toMatchObject({
-      identity: 'orca_session_id:chat-1',
+      identity: 'whale_session_id:chat-1',
       worktreeId: WORKTREE_A,
       sessionId: 'chat-2'
     })
     expect(step5.byWorktree[WORKTREE_B].associations).toHaveLength(1)
     expect(step5.byWorktree[WORKTREE_B].associations[0]).toMatchObject({
-      identity: 'orca_session_id:chat-b',
+      identity: 'whale_session_id:chat-b',
       worktreeId: WORKTREE_B,
       sessionId: 'chat-b'
     })
@@ -644,7 +644,7 @@ describe('RuntimeAgentSenderAssociations revision fast path', () => {
       rev(phoneFrames[3])
     ])
     expect(phoneWireFrames[3]?.agentSenderAssociations?.associations).toContainEqual({
-      identity: 'orca_session_id:chat-phone-only',
+      identity: 'whale_session_id:chat-phone-only',
       paneKey: 'structured-agent-session-chat-phone-only:d9baebe1-b1c3-4537-a968-4a95c98442fb',
       worktreeId: WORKTREE_A,
       sessionId: 'chat-phone-only'
@@ -669,7 +669,7 @@ describe('RuntimeAgentSenderAssociations revision fast path', () => {
       freshFinal.byWorktree[WORKTREE_A]
     )
     expect(desktopFrames[2]?.agentSenderAssociations?.associations).toContainEqual({
-      identity: 'orca_session_id:chat-live',
+      identity: 'whale_session_id:chat-live',
       paneKey: 'structured-agent-session-chat-live:45d9de08-db91-4cc8-a715-58515fd803b4',
       worktreeId: WORKTREE_A,
       sessionId: 'chat-live'
@@ -677,7 +677,7 @@ describe('RuntimeAgentSenderAssociations revision fast path', () => {
   })
 
   it('notices commits from a second SQLite connection while on the fast path', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-sender-ext-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-sender-ext-'))
     tempDirs.push(dir)
     const dbPath = join(dir, 'orchestration.db')
     const db1 = openDb(dbPath)
@@ -759,9 +759,9 @@ describe('RuntimeAgentSenderAssociations revision fast path', () => {
     ])
   })
 
-  it('publishes live terminal sender associations through a real OrcaRuntimeService across title updates', async () => {
+  it('publishes live terminal sender associations through a real WhaleRuntimeService across title updates', async () => {
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
-    const runtime = new OrcaRuntimeService(null)
+    const runtime = new WhaleRuntimeService(null)
     const deliveredFrames: RuntimeMobileSessionTabsResult[] = []
     const unsubscribe = runtime.onMobileSessionTabsChanged(
       (frame) => {

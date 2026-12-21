@@ -7,7 +7,7 @@ export type OrchestrationCacheRevisionScope =
 export const CACHE_REVISION_TRIGGER_PREFIX = 'orch_cache_rev_'
 
 const DISPATCH_SENDER_CHANGED = `OLD.status IS NOT NEW.status OR OLD.assignee_handle IS NOT NEW.assignee_handle
-  OR OLD.assignee_pane_key IS NOT NEW.assignee_pane_key OR OLD.assignee_orca_session_id IS NOT NEW.assignee_orca_session_id
+  OR OLD.assignee_pane_key IS NOT NEW.assignee_pane_key OR OLD.assignee_whale_session_id IS NOT NEW.assignee_whale_session_id
   OR OLD.follow_up_of_dispatch_id IS NOT NEW.follow_up_of_dispatch_id OR OLD.process_incarnation IS NOT NEW.process_incarnation
   OR OLD.host_scope IS NOT NEW.host_scope OR OLD.launch_token_hash IS NOT NEW.launch_token_hash`
 

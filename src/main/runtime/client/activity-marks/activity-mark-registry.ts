@@ -2,7 +2,7 @@
 // host applies them in arrival order, numbers each change and tells subscribers; a device reads what changed
 // since the revision it holds. Storage stays the three persisted UI fields, so existing readers are unchanged.
 import { randomUUID } from 'node:crypto'
-import type { PersistedUIState } from '../../../../shared/orca-profiles/persisted-ui-state-types'
+import type { PersistedUIState } from '../../../../shared/whale-profiles/persisted-ui-state-types'
 import {
   ACTIVITY_MARK_EVICT_TO,
   ACTIVITY_MARK_FIELDS,

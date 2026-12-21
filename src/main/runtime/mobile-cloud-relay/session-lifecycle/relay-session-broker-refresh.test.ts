@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { MobileSocketWiring } from '../../rpc/mobile/mobile-socket-wiring'
-import type { OrcaCloudAuthConfig } from '../../../orca-profiles/cloud-auth/profile-cloud-auth-config'
+import type { WhaleCloudAuthConfig } from '../../../whale-profiles/cloud-auth/profile-cloud-auth-config'
 import type { RelayOriginPoolOptions } from '../origin-lifecycle/relay-origin-pool-options'
 import type * as HttpClientModule from '../director/relay-http-client'
 import type * as RenewalOriginModule from './relay-renewal-origin'
@@ -51,7 +51,7 @@ async function connectBroker(): Promise<{
 }> {
   const broker = await RelaySessionBroker.connect({
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the mocked exchange and assignment never read the config.
-    authConfig: { relayDirectorUrl: 'https://director.example.test' } as OrcaCloudAuthConfig,
+    authConfig: { relayDirectorUrl: 'https://director.example.test' } as WhaleCloudAuthConfig,
     accessToken: 'access-token',
     identity: { userId: 'user-1', profileId: 'profile-1', organizationId: 'org-1' },
     keypair: { publicKey: new Uint8Array(32), secretKey: new Uint8Array(32), publicKeyB64: '' },

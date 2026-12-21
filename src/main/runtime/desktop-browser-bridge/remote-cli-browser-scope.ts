@@ -56,14 +56,14 @@ export function captureRemoteCliBrowserRevocation(): (webContentsId?: number) =>
     if (active?.revoked?.aborted) {
       throw new BrowserError(
         DESKTOP_BROWSER_BRIDGE_UNAVAILABLE_CODE,
-        'The Orca desktop stopped sharing its browser before this command ran.'
+        'The Whale desktop stopped sharing its browser before this command ran.'
       )
     }
     // Routing may be disabled and the guest remounted while this command queues.
     if (webContentsId !== undefined && active?.admitGuest && !active.admitGuest(webContentsId)) {
       throw new BrowserError(
         DESKTOP_BROWSER_BRIDGE_UNROUTED_CODE,
-        "This page is not browsing through the SSH host, so the host's orca CLI cannot use it."
+        "This page is not browsing through the SSH host, so the host's whale CLI cannot use it."
       )
     }
   }
@@ -149,7 +149,7 @@ export function boundRemoteCliBrowserWork<T>(
       interrupt(
         new BrowserError(
           DESKTOP_BROWSER_BRIDGE_UNAVAILABLE_CODE,
-          'The Orca desktop stopped sharing its browser while this command ran.'
+          'The Whale desktop stopped sharing its browser while this command ran.'
         )
       )
     timer = setTimeout(

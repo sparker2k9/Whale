@@ -75,7 +75,7 @@ void (384 * 1024)
 let root: string
 let staging: string
 beforeEach(() => {
-  root = mkdtempSync(join(tmpdir(), 'orca-staged-save-'))
+  root = mkdtempSync(join(tmpdir(), 'whale-staged-save-'))
   staging = join(root, 'profile', 'staged-saves')
   appendGate.hold = null
   createGate.hold = null
@@ -287,7 +287,7 @@ describe('a staged upload', () => {
     writeFileSync(taken, 'mine')
     await expect(staged.commitUpload('conn-1', late.saveId, same)).rejects.toThrow('already exists')
     expect(readFileSync(taken, 'utf8')).toBe('mine')
-    expect(readdirSync(root).filter((name) => name.startsWith('.orca-upload-'))).toEqual([])
+    expect(readdirSync(root).filter((name) => name.startsWith('.whale-upload-'))).toEqual([])
 
     const save = await staged.begin('conn-1', at(taken), 3)
     await staged.append('conn-1', save.saveId, 0, Buffer.from('new'))
