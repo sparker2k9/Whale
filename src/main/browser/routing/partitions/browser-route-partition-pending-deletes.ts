@@ -13,7 +13,7 @@ import {
 } from '../../../../shared/file-access/cross-platform-path'
 import { PENDING_DELETES_FILE_NAME } from './browser-route-partition-files'
 
-// Why per profile: Partitions is shared across Orca profiles but bindings are not, so only the
+// Why per profile: Partitions is shared across Whale profiles but bindings are not, so only the
 // profile that queued a folder can tell whether it was bound again.
 export function browserRoutePartitionPendingDeletesPath(bindingFilePath: string): string {
   return join(dirname(bindingFilePath), PENDING_DELETES_FILE_NAME)

@@ -35,7 +35,7 @@ import { createDeferredStructuredAgentSessionEventSink } from '../../native-chat
 import type { StructuredAgentRegistration } from '../../native-chat/agent-session-wire/providers/structured-agent-registry'
 
 vi.mock('node:fs/promises', { spy: true })
-// A Claude run kept by the terminal host while Orca was closed, then ended before Orca came back.
+// A Claude run kept by the terminal host while Whale was closed, then ended before Whale came back.
 // Its transcript decides the turn: finished there, it is not cut, offered or resumed.
 
 const PROVIDER = '7c0d3c55-1a2b-4c3d-8e9f-0a1b2c3d4e5f'
@@ -113,7 +113,7 @@ async function relaunchAfter(
   newerHelper = false
 ) {
   const { leafUuid = 'a0', savePartialReply = true, transcriptHome } = options
-  const root = await mkdtemp(join(tmpdir(), 'orca-claude-gone-run-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-claude-gone-run-'))
   roots.push(root)
   const configDir = join(root, 'claude')
   const writeHome = transcriptHome ?? configDir
@@ -141,7 +141,7 @@ async function relaunchAfter(
   const journalDatabase = await openTestAgentSessionDatabase(join(root, 'state'))
   const { logger, entries } = recordingStructuredAgentSessionLogger()
 
-  // The live run, as Orca saved it before quitting.
+  // The live run, as Whale saved it before quitting.
   const live = (
     await openStructuredAgentSessionConversationJournal({ journalDatabase, logger }, view, {
       acquisition: true
@@ -154,7 +154,7 @@ async function relaunchAfter(
     appendOptions
   )
   const turn = await live.appendItem(
-    { provider: 'orca', clientMessageId: 'turn-1' },
+    { provider: 'whale', clientMessageId: 'turn-1' },
     {
       kind: 'turn',
       turnId: 't1',
@@ -173,7 +173,7 @@ async function relaunchAfter(
   }
   if (newerHelper) {
     await live.appendItem(
-      { provider: 'orca', clientMessageId: 'new-helper' },
+      { provider: 'whale', clientMessageId: 'new-helper' },
       { kind: 'turn', turnId: 'helper', state: 'running', startedAt: NOW + 4_000 },
       { ...appendOptions, agentId: 'helper' }
     )
@@ -235,7 +235,7 @@ async function relaunchAfter(
   }
 }
 
-it('a turn Claude finished in its transcript after Orca quit settles as finished, not cut', async () => {
+it('a turn Claude finished in its transcript after Whale quit settles as finished, not cut', async () => {
   const relaunched = await relaunchAfter([
     ...before,
     asked,
@@ -339,7 +339,7 @@ it('a stalled transcript lookup aborts at its deadline, releases its permit, and
 
 it('probes known homes before enumerating profiles and discovers fallbacks asynchronously', async () => {
   const finished = [...before, asked, firstPart, lastPart, turnEnded('d1', 'a2', 7)]
-  const fallbackRoot = await mkdtemp(join(tmpdir(), 'orca-claude-fallback-'))
+  const fallbackRoot = await mkdtemp(join(tmpdir(), 'whale-claude-fallback-'))
   roots.push(fallbackRoot)
   const fallbackHome = join(fallbackRoot, 'profile-b')
   const syncHomes = vi.fn(() => [fallbackHome])
@@ -442,7 +442,7 @@ it('a task-notification or external follow-up prompt after a completed user turn
   expect(withWake.state).toBe('completed')
   expect(withWake.offer).toBeNull()
 
-  const followUp = prompt('u2', 'a2', 8, 'Follow-up outside Orca')
+  const followUp = prompt('u2', 'a2', 8, 'Follow-up outside Whale')
   const followUpReply = reply('a3', 'u2', 9, 'Follow-up answer', null)
   const withFollowUp = await relaunchAfter([
     ...before,
@@ -458,7 +458,7 @@ it('a task-notification or external follow-up prompt after a completed user turn
 })
 
 it('an external follow-up prompt that finishes does not complete an earlier interrupted user turn', async () => {
-  const followUp = prompt('u2', 'a1', 5, 'Follow-up outside Orca')
+  const followUp = prompt('u2', 'a1', 5, 'Follow-up outside Whale')
   const followUpReply = reply('a2', 'u2', 6, 'Follow-up answer', 'end_turn')
   const relaunched = await relaunchAfter([
     ...before,
@@ -475,7 +475,7 @@ it('an external follow-up prompt that finishes does not complete an earlier inte
 
 it('keeps catch-up SQL scans O(1) across N and 10N history turns and tail rows', async () => {
   async function measure(turns: number, tailPairs: number) {
-    const root = await mkdtemp(join(tmpdir(), 'orca-claude-catchup-bounds-'))
+    const root = await mkdtemp(join(tmpdir(), 'whale-claude-catchup-bounds-'))
     roots.push(root)
     const configDir = join(root, 'claude')
     await mkdir(join(configDir, 'projects', '-workspace'), { recursive: true })
@@ -507,12 +507,12 @@ it('keeps catch-up SQL scans O(1) across N and 10N history turns and tail rows',
     closers.push(() => journal.close())
     for (let index = 0; index < turns; index++) {
       const user = await journal.appendItem(
-        { provider: 'orca', clientMessageId: `seed-u-${index}` },
+        { provider: 'whale', clientMessageId: `seed-u-${index}` },
         { kind: 'message', role: 'user', blocks: [{ type: 'text', text: `seed ${index}` }] },
         { fence: 1, turnScope: AGENT_JOURNAL_THREAD_SCOPE }
       )
       await journal.appendItem(
-        { provider: 'orca', clientMessageId: `seed-t-${index}` },
+        { provider: 'whale', clientMessageId: `seed-t-${index}` },
         {
           kind: 'turn',
           turnId: `seed-turn-${index}`,
@@ -553,7 +553,7 @@ it('keeps catch-up SQL scans O(1) across N and 10N history turns and tail rows',
   expect(large.promptCalls).toBe(1)
 
   // Assistant-only tail (zero user/attachment rows) skips prompt scans completely.
-  const root = await mkdtemp(join(tmpdir(), 'orca-claude-catchup-assistant-only-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-claude-catchup-assistant-only-'))
   roots.push(root)
   const configDir = join(root, 'claude')
   await mkdir(join(configDir, 'projects', '-workspace'), { recursive: true })
@@ -598,7 +598,7 @@ it('keeps catch-up SQL scans O(1) across N and 10N history turns and tail rows',
 })
 
 it('cancels queued SQL reads before and during readInOrder without running further scans', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-claude-catchup-cancel-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-claude-catchup-cancel-'))
   roots.push(root)
   const configDir = join(root, 'claude')
   await mkdir(join(configDir, 'projects', '-workspace'), { recursive: true })
@@ -820,7 +820,7 @@ it('interrupts the running turn when Claude resumes work after a usage-limit ref
 })
 
 it('settles a refusal when later Claude output moves its status out of the history tail', async () => {
-  const followUp = prompt('u2', 'a-limit-err', 6, 'Follow-up outside Orca')
+  const followUp = prompt('u2', 'a-limit-err', 6, 'Follow-up outside Whale')
   const later = Array.from({ length: 1100 }, (_, index) =>
     reply(
       `follow-up-${index}`,

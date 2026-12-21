@@ -41,7 +41,7 @@ async function readKeychainAliasInOneProcess(
 ): Promise<string | null> {
   // Services are constants with hashed suffixes and account is allowlisted for the command input.
   const lookup = (name: string) => `find-generic-password -s "${name}" -a "${account}" -w\n`
-  const marker = 'orca-keychain-lookup-complete'
+  const marker = 'whale-keychain-lookup-complete'
   try {
     const { stdout } = await execSecurityCommand(['-i'], ({ stdin, stderr }) => {
       if (!stdin || !stderr) {

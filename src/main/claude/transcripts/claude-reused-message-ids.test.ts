@@ -100,12 +100,12 @@ it("restores a reused id's reply onto its own saved frame row, not the source bl
       historyItems: async (keys) => keys.flatMap((key) => saved.get(key) ?? []),
       claudeHistoryPrompts: async () => []
     },
-    'orca',
+    'whale',
     [],
     []
   )
   const plan = createClaudeTranscriptImportPlan({
-    sessionId: 'orca',
+    sessionId: 'whale',
     providerSessionId: 'session',
     epoch: 'epoch',
     items,

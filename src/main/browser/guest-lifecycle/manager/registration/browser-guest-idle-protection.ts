@@ -6,7 +6,7 @@ type IdleProtection = {
   backgroundActivity: boolean
 }
 const idleProtection = new WeakMap<Electron.WebContents, IdleProtection>()
-// Orca's page visibility, not the native window's: a page shown in a minimized window stays visible.
+// Whale's page visibility, not the native window's: a page shown in a minimized window stays visible.
 type HiddenEpisode = { retriedRefresh: boolean }
 const semanticVisibility = new WeakMap<Electron.WebContents, true | HiddenEpisode>()
 const notificationGrants = new WeakMap<Electron.Session, (pageUrl: string) => boolean>()
@@ -114,7 +114,7 @@ export function readBrowserGuestIdleProtection(
   if (owner.backgroundActivity) {
     return result('background-activity')
   }
-  // Partitions without Orca's permission handler deny notifications.
+  // Partitions without Whale's permission handler deny notifications.
   if (notificationGrants.get(guest.session)?.(url)) {
     return result('notifications')
   }

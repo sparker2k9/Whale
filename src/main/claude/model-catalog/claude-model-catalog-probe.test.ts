@@ -8,7 +8,7 @@ import { AgentModelCatalogStore } from '../../native-chat/agent-model-catalog/ag
 import { createClaudeModelCatalogProbe } from './claude-model-catalog-probe'
 
 it('re-stamps the Claude catalog when the gateway model cache changes', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-claude-catalog-stamp-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-claude-catalog-stamp-'))
   try {
     const executable = join(root, process.platform === 'win32' ? 'claude.cmd' : 'claude')
     await writeFile(executable, '', { mode: 0o755 })
@@ -48,7 +48,7 @@ it('re-stamps the Claude catalog when the gateway model cache changes', async ()
 })
 
 it('rediscovers after editing the Claude --settings file in place and when it is missing', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-claude-external-settings-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-claude-external-settings-'))
   let persistence: ReturnType<typeof createAgentModelCatalogFilePersistence> | undefined
   try {
     const executable = join(root, process.platform === 'win32' ? 'claude.cmd' : 'claude')

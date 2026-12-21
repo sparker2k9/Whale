@@ -1,4 +1,4 @@
-import { assertWslDistroAllowed } from '@orca/process-host/wsl-distro-allowlist'
+import { assertWslDistroAllowed } from '@whale/process-host/wsl-distro-allowlist'
 import { CODEX_LOGIN_CANCELLED_MESSAGE } from '../../../shared/agent-accounts/codex/codex-auth-errors'
 import type { WslUncPathInfo } from '../../../shared/file-access/wsl-paths'
 import { runCodexAppServerSession } from '../../codex/app-server/codex-app-server-session'

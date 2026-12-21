@@ -11,7 +11,7 @@ describe('claude-sideload-policy', () => {
   const temps: string[] = []
 
   async function makeTempDir(): Promise<string> {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-claude-policy-'))
+    const dir = await mkdtemp(join(tmpdir(), 'whale-claude-policy-'))
     temps.push(dir)
     return dir
   }

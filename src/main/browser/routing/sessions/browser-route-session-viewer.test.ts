@@ -35,7 +35,7 @@ it('refuses a page that asks for a teammate’s partition as one of your own com
   })
   const page = (browserPageId: string, viewer?: 'teammate' | 'own-computer') => ({
     identity: {
-      orcaProfileId: 'profile',
+      whaleProfileId: 'profile',
       browserProfileId: 'default',
       authorityConnectionIdentity: 'authority',
       executionHostIdentity: 'host'

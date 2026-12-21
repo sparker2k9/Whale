@@ -11,7 +11,7 @@ describe('shareClaudeProfileHistory', () => {
   let homeSessions: string
 
   beforeEach(() => {
-    root = mkdtempSync(join(tmpdir(), 'orca-claude-history-'))
+    root = mkdtempSync(join(tmpdir(), 'whale-claude-history-'))
     profileHome = join(root, 'profile')
     userHome = join(root, 'user')
     homeSessions = join(userHome, '.claude', 'sessions')
@@ -25,7 +25,7 @@ describe('shareClaudeProfileHistory', () => {
 
   it('keeps a user-created sessions symlink', async () => {
     const link = join(profileHome, 'sessions')
-    // A junction needs no symlink privilege on Windows and is what Orca creates there.
+    // A junction needs no symlink privilege on Windows and is what Whale creates there.
     symlinkSync(homeSessions, link, process.platform === 'win32' ? 'junction' : 'dir')
 
     await shareClaudeProfileHistory({ profileHome, userHome, platform: process.platform })

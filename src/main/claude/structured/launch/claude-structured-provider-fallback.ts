@@ -123,7 +123,7 @@ export function isModeledClaudeContent(value: unknown): boolean {
     if (source?.type === 'url') {
       return claudeText(source.url) !== null
     }
-    // Local attachments replay with the base64 or file source Orca sent.
+    // Local attachments replay with the base64 or file source Whale sent.
     return source?.type === 'base64' || source?.type === 'file'
   }
   if (isClaudeToolUseContent(part)) {
@@ -174,7 +174,7 @@ export function createClaudeProviderFrameFallback(
         beforeAppend?.()
         // Revise one row per retry run.
         const identity = {
-          provider: 'orca',
+          provider: 'whale',
           clientMessageId: `provider-retry:claude:${acquisitionId}:${retryRun(retrying)}`
         } as const
         const baseBody = claudeApiRetryRowBody(retrying)
@@ -196,7 +196,7 @@ export function createClaudeProviderFrameFallback(
         }
         beforeAppend?.()
         const identity = {
-          provider: 'orca',
+          provider: 'whale',
           clientMessageId: `provider-frame:claude:${acquisitionId}:${sequence}`
         } as const
         sink.appendItem(identity, body, stamp?.(identity, body) ?? { turnScope: turnScope() })
@@ -215,7 +215,7 @@ export function createClaudeProviderFrameFallback(
       }
       beforeAppend?.()
       const identity = {
-        provider: 'orca',
+        provider: 'whale',
         clientMessageId: `provider-frame:claude:${acquisitionId}:${sequence}`
       } as const
       const shown = (translatedBody: typeof translated.body): AgentJournalStatusItem =>

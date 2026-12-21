@@ -18,7 +18,7 @@ afterEach(() => {
 })
 
 it('preserves JSONC comments and trailing commas through install and removal', () => {
-  const root = mkdtempSync(join(tmpdir(), 'orca-agent-view-'))
+  const root = mkdtempSync(join(tmpdir(), 'whale-agent-view-'))
   roots.push(root)
   const path = join(root, 'keybindings.json')
   const original = `{
@@ -44,7 +44,7 @@ it('preserves JSONC comments and trailing commas through install and removal', (
 })
 
 it('installs into a keybindings.json saved with a UTF-8 BOM and keeps the BOM', () => {
-  const root = mkdtempSync(join(tmpdir(), 'orca-agent-view-'))
+  const root = mkdtempSync(join(tmpdir(), 'whale-agent-view-'))
   roots.push(root)
   const path = join(root, 'keybindings.json')
   const withoutBom = JSON.stringify({
@@ -63,9 +63,9 @@ it('installs into a keybindings.json saved with a UTF-8 BOM and keeps the BOM', 
 })
 
 it('never overwrites an unowned skill and removes only its own installation', () => {
-  const root = mkdtempSync(join(tmpdir(), 'orca-agent-view-'))
+  const root = mkdtempSync(join(tmpdir(), 'whale-agent-view-'))
   roots.push(root)
-  const folder = join(root, 'skills', 'orca-agent-view')
+  const folder = join(root, 'skills', 'whale-agent-view')
   mkdirSync(folder, { recursive: true })
   writeFileSync(join(folder, 'SKILL.md'), 'user-owned')
   installClaudeAgentView(join(root, 'settings.json'))
@@ -84,15 +84,15 @@ it('never overwrites an unowned skill and removes only its own installation', ()
 })
 
 it('removes only its recorded binding across reinstalls, preserving other contexts and chords', () => {
-  const root = mkdtempSync(join(tmpdir(), 'orca-agent-view-'))
+  const root = mkdtempSync(join(tmpdir(), 'whale-agent-view-'))
   roots.push(root)
   const settings = join(root, 'settings.json')
   const path = join(root, 'keybindings.json')
   installClaudeAgentView(settings)
   const config = JSON.parse(readFileSync(path, 'utf8'))
   const userBindings = [
-    { context: 'Global', bindings: { 'ctrl+alt+g': 'command:orca-agent-view' } },
-    { context: 'Chat', bindings: { 'ctrl+x': 'command:orca-agent-view' } }
+    { context: 'Global', bindings: { 'ctrl+alt+g': 'command:whale-agent-view' } },
+    { context: 'Chat', bindings: { 'ctrl+x': 'command:whale-agent-view' } }
   ]
   config.bindings.push(...userBindings)
   writeFileSync(path, JSON.stringify(config))
@@ -102,7 +102,7 @@ it('removes only its recorded binding across reinstalls, preserving other contex
 })
 
 it('remembers removed and edited bindings across launches', () => {
-  const root = mkdtempSync(join(tmpdir(), 'orca-agent-view-'))
+  const root = mkdtempSync(join(tmpdir(), 'whale-agent-view-'))
   roots.push(root)
   const settings = join(root, 'settings.json')
   const bindings = join(root, 'keybindings.json')
@@ -112,7 +112,7 @@ it('remembers removed and edited bindings across launches', () => {
   expect(readFileSync(bindings, 'utf8')).toBe('{"bindings": []}')
   writeFileSync(
     bindings,
-    '{"bindings": [{"context":"Chat","bindings":{"ctrl+x":"command:orca-agent-view"}}]}'
+    '{"bindings": [{"context":"Chat","bindings":{"ctrl+x":"command:whale-agent-view"}}]}'
   )
   expect(installClaudeAgentView(settings)).toBe(false)
   expect(claudeAgentViewChord(readFileSync(bindings, 'utf8'))).toBeUndefined()
@@ -121,15 +121,15 @@ it('remembers removed and edited bindings across launches', () => {
 it.each([false, true])(
   'retires the legacy auto-loaded mod while preserving opt-out memory (malformed: %s)',
   async (malformed) => {
-    const root = mkdtempSync(join(tmpdir(), 'orca-agent-view-'))
+    const root = mkdtempSync(join(tmpdir(), 'whale-agent-view-'))
     roots.push(root)
-    const legacy = join(root, 'skills', 'orca-agent-view')
+    const legacy = join(root, 'skills', 'whale-agent-view')
     mkdirSync(join(legacy, '.claude-plugin'), { recursive: true })
     mkdirSync(join(legacy, 'hooks'))
     writeFileSync(
-      join(legacy, '.claude-plugin', 'orca-managed.json'),
+      join(legacy, '.claude-plugin', 'whale-managed.json'),
       JSON.stringify({
-        owner: 'stablyai/orca/claude-agent-view',
+        owner: 'sparker2k9/Whale/claude-agent-view',
         binding: { context: 'Chat', chord: 'ctrl+alt+g' }
       })
     )
@@ -139,7 +139,7 @@ it.each([false, true])(
       bindings,
       malformed
         ? '{broken'
-        : '{"bindings":[{"context":"Chat","bindings":{"ctrl+alt+g":"command:orca-agent-view"}}]}'
+        : '{"bindings":[{"context":"Chat","bindings":{"ctrl+alt+g":"command:whale-agent-view"}}]}'
     )
     await refreshClaudeAgentView(join(root, 'settings.json'))
     expect(existsSync(join(legacy, 'hooks', 'register.js'))).toBe(false)
@@ -147,7 +147,7 @@ it.each([false, true])(
       expect(readFileSync(bindings, 'utf8')).toBe('{broken')
       writeFileSync(
         bindings,
-        '{"bindings":[{"context":"Chat","bindings":{"ctrl+alt+g":"command:orca-agent-view"}}]}'
+        '{"bindings":[{"context":"Chat","bindings":{"ctrl+alt+g":"command:whale-agent-view"}}]}'
       )
       await refreshClaudeAgentView(join(root, 'settings.json'))
     }
@@ -157,28 +157,28 @@ it.each([false, true])(
   }
 )
 
-it('retires Orca binding from minified and BOM-prefixed keybindings without corrupting user bindings', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'orca-agent-view-'))
+it('retires Whale binding from minified and BOM-prefixed keybindings without corrupting user bindings', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'whale-agent-view-'))
   roots.push(root)
   const settings = join(root, 'settings.json')
   const bindings = join(root, 'keybindings.json')
   const seedLegacy = (): void => {
-    const legacy = join(root, 'skills', 'orca-agent-view')
+    const legacy = join(root, 'skills', 'whale-agent-view')
     mkdirSync(join(legacy, '.claude-plugin'), { recursive: true })
     writeFileSync(
-      join(legacy, '.claude-plugin', 'orca-managed.json'),
+      join(legacy, '.claude-plugin', 'whale-managed.json'),
       JSON.stringify({
-        owner: 'stablyai/orca/claude-agent-view',
+        owner: 'sparker2k9/Whale/claude-agent-view',
         binding: { context: 'Chat', chord: 'ctrl+alt+g' }
       })
     )
   }
 
-  // Minified user block followed by Orca's appended block (last array element).
+  // Minified user block followed by Whale's appended block (last array element).
   seedLegacy()
   writeFileSync(
     bindings,
-    '{"bindings":[{"context":"Chat","bindings":{"ctrl+a":"user:action"}},{"context":"Chat","bindings":{"ctrl+alt+g":"command:orca-agent-view"}}]}'
+    '{"bindings":[{"context":"Chat","bindings":{"ctrl+a":"user:action"}},{"context":"Chat","bindings":{"ctrl+alt+g":"command:whale-agent-view"}}]}'
   )
   await refreshClaudeAgentView(settings)
   const minifiedRetired = readFileSync(bindings, 'utf8')
@@ -189,11 +189,11 @@ it('retires Orca binding from minified and BOM-prefixed keybindings without corr
     bindings: [{ context: 'Chat', bindings: { 'ctrl+a': 'user:action' } }]
   })
 
-  // Same-chord reversed pair: Orca's block precedes a user block that binds the same chord.
+  // Same-chord reversed pair: Whale's block precedes a user block that binds the same chord.
   seedLegacy()
   writeFileSync(
     bindings,
-    '{"bindings":[{"context":"Chat","bindings":{"ctrl+alt+g":"command:orca-agent-view"}},{"context":"Chat","bindings":{"ctrl+alt+g":"user:action"}}]}'
+    '{"bindings":[{"context":"Chat","bindings":{"ctrl+alt+g":"command:whale-agent-view"}},{"context":"Chat","bindings":{"ctrl+alt+g":"user:action"}}]}'
   )
   await refreshClaudeAgentView(settings)
   const reversedRetired = readFileSync(bindings, 'utf8')
@@ -209,7 +209,7 @@ it('retires Orca binding from minified and BOM-prefixed keybindings without corr
   const bom = String.fromCharCode(0xfeff)
   writeFileSync(
     bindings,
-    `${bom}{"bindings":[{"context":"Chat","extra":true,"bindings":{"ctrl+alt+g":"command:orca-agent-view",}}]}`
+    `${bom}{"bindings":[{"context":"Chat","extra":true,"bindings":{"ctrl+alt+g":"command:whale-agent-view",}}]}`
   )
   await refreshClaudeAgentView(settings)
   const sharedRetired = readFileSync(bindings, 'utf8')
@@ -222,7 +222,7 @@ it('retires Orca binding from minified and BOM-prefixed keybindings without corr
   seedLegacy()
   writeFileSync(
     bindings,
-    '{"bindings":[{"context":"Chat","bindings":{"ctrl+alt+g":"command:orca-agent-view"}} // keep\r,{"context":"Chat","bindings":{"ctrl+a":"user"}}]}'
+    '{"bindings":[{"context":"Chat","bindings":{"ctrl+alt+g":"command:whale-agent-view"}} // keep\r,{"context":"Chat","bindings":{"ctrl+a":"user"}}]}'
   )
   await refreshClaudeAgentView(settings)
   const bareCrRetired = readFileSync(bindings, 'utf8')

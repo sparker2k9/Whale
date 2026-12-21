@@ -4,7 +4,7 @@ import { createClaudeTranscriptImportPlan } from './claude-transcript-import-pla
 import { createClaudeTranscriptItemReader } from './claude-transcript-item-reader'
 import { parseJournalHistoryMutations } from '../../native-chat/agent-session-journal/writing/journal-writer-step'
 
-const SESSION = 'orca-chat'
+const SESSION = 'whale-chat'
 const PROVIDER = '5b0c3a52-8f43-4d0e-9f7e-2f0a3c1d6e41'
 
 // The CLI's own limit row as its transcript keeps it: typed fields are camelCase, so only the line

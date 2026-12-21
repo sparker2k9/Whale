@@ -93,7 +93,7 @@ describe('palette footprint ownership', () => {
         setWindowOpenHandler: () => {},
         setWebRTCIPHandlingPolicy: () => {},
         executeJavaScript: async (code: string): Promise<unknown> => {
-          if (code.includes('__orca-grab-host')) {
+          if (code.includes('__whale-grab-host')) {
             // Another script request queues behind the arm and holds the lane once it ends.
             hold = executeGrabScript(contents, 'hold')
             return (action: string, argument: unknown) => {

@@ -2,7 +2,7 @@ import { join } from 'node:path'
 import { existsSync } from 'node:fs'
 import { realpath, readdir, stat } from 'node:fs/promises'
 import {
-  getOrcaManagedCodexHomePath,
+  getWhaleManagedCodexHomePath,
   getSystemCodexHomePath
 } from '../codex/configuration/homes/codex-home-paths'
 import {
@@ -70,9 +70,9 @@ function appendDiscoveredFiles(target: string[], source: readonly string[]): voi
 export function getCodexSessionDirectories(): string[] {
   // Include runtime, system and account homes to avoid undercounting multi-account usage.
   // Archiving moves a rollout to archived_sessions, so both roots count toward usage.
-  // The primary runtime uses an Orca-owned home regardless of ambient CODEX_HOME.
+  // The primary runtime uses an Whale-owned home regardless of ambient CODEX_HOME.
   return [
-    ...[getOrcaManagedCodexHomePath(), getSystemCodexHomePath()].flatMap((home) =>
+    ...[getWhaleManagedCodexHomePath(), getSystemCodexHomePath()].flatMap((home) =>
       [...HISTORY_DIRECTORIES].map((name) => join(home, name))
     ),
     ...getCodexAccountHomeRolloutRoots(),
@@ -82,7 +82,7 @@ export function getCodexSessionDirectories(): string[] {
 }
 
 function hasLegacyCopiedSessionBridgeMarkers(): boolean {
-  return existsSync(join(getOrcaManagedCodexHomePath(), '.orca-session-copies'))
+  return existsSync(join(getWhaleManagedCodexHomePath(), '.whale-session-copies'))
 }
 
 export async function listCodexSessionFiles(): Promise<string[]> {

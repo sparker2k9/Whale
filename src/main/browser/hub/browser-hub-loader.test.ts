@@ -8,7 +8,7 @@ it('cancels a load waiting for its profile when quit starts', async () => {
   const pending = loader.loadBrowserHub()
   loader.closeBrowserHubLoader()
   loader.configureBrowserHubStartup({
-    orcaProfileId: 'test',
+    whaleProfileId: 'test',
     start: async () => {
       throw new Error('started after quit')
     }
@@ -22,7 +22,7 @@ it('drains a shared startup without publishing it once quit has started', async 
   const started = Promise.withResolvers<void>()
   const finish = Promise.withResolvers<void>()
   loader.configureBrowserHubStartup({
-    orcaProfileId: 'test',
+    whaleProfileId: 'test',
     start: () => {
       started.resolve()
       return finish.promise

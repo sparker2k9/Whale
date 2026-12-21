@@ -33,7 +33,7 @@ it('settles a follow-up cancelled by the automatic dead-login Stop as not run', 
     session,
     event: {
       type: 'message',
-      sessionId: 'orca-1',
+      sessionId: 'whale-1',
       observedAt: 1_000,
       message: {
         type: 'system',
@@ -51,7 +51,7 @@ it('settles a follow-up cancelled by the automatic dead-login Stop as not run', 
   expect(interrupt).toHaveBeenCalledWith(expect.objectContaining({ cancelQueued: true }))
   expect(onDispatchSettledLate).toHaveBeenCalledWith(
     expect.objectContaining({
-      sessionId: 'orca-1',
+      sessionId: 'whale-1',
       clientMessageId: 'client-b',
       state: 'rejected',
       unrun: true
@@ -75,7 +75,7 @@ it('publishes a mid-chat commands_changed skill straight into the slash menu pic
     session,
     event: {
       type: 'message',
-      sessionId: 'orca-1',
+      sessionId: 'whale-1',
       observedAt: 1_000,
       message: {
         type: 'system',
@@ -93,7 +93,7 @@ it('publishes a mid-chat commands_changed skill straight into the slash menu pic
     session,
     event: {
       type: 'message',
-      sessionId: 'orca-1',
+      sessionId: 'whale-1',
       observedAt: 2_000,
       message: {
         type: 'system',

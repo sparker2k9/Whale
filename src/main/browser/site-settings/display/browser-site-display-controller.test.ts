@@ -63,7 +63,7 @@ describe('BrowserSiteDisplayController local file isolation', () => {
   let controller: BrowserSiteDisplayController
 
   beforeEach(() => {
-    profileDir = mkdtempSync(join(tmpdir(), 'orca-site-display-test-'))
+    profileDir = mkdtempSync(join(tmpdir(), 'whale-site-display-test-'))
     configureBrowserSiteDisplayStore(profileDir)
     controller = new BrowserSiteDisplayController()
   })
@@ -190,7 +190,7 @@ describe('BrowserSiteDisplayController local file isolation', () => {
         requestAnimationFrame: () => 0,
         cancelAnimationFrame: () => {}
       })
-      return '__orcaFitWidth' in sandboxWindow
+      return '__whaleFitWidth' in sandboxWindow
     }
 
     expect(runAgainst('file:///Users/x/artifacts-design.html?q=1#top')).toBe(true)

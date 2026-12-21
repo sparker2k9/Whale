@@ -4,22 +4,22 @@ import {
   deriveLocalSshBrowserRoutePartitionStorageScope
 } from '../partitions/browser-route-identity'
 import {
-  activeBrowserRoutePartitionOrcaProfileId,
+  activeBrowserRoutePartitionWhaleProfileId,
   currentBrowserRoutePartitionBindingStore
 } from '../partitions/browser-route-partition-binding-runtime'
 import { isBrowserRoutePartitionRetainedByAnyOwner } from '../partitions/browser-route-partition-retention'
 import { releaseEvictedBrowserRoutePartitionStorage } from '../partitions/browser-route-partition-storage-dependencies'
 import { browserSessionRegistry } from '../../sessions/profiles/browser-session-registry'
 
-const AUTHORITY_CONNECTION_IDENTITY_TAG = 'orca-local-ssh-browser'
+const AUTHORITY_CONNECTION_IDENTITY_TAG = 'whale-local-ssh-browser'
 const AUTHORITY_CONNECTION_IDENTITY_VERSION = 1
 
 // Keep the identity stable across restarts to preserve cookies.
-export function localSshBrowserAuthorityConnectionIdentity(orcaProfileId: string): string {
+export function localSshBrowserAuthorityConnectionIdentity(whaleProfileId: string): string {
   return JSON.stringify([
     AUTHORITY_CONNECTION_IDENTITY_TAG,
     AUTHORITY_CONNECTION_IDENTITY_VERSION,
-    orcaProfileId
+    whaleProfileId
   ])
 }
 
@@ -28,11 +28,11 @@ export function boundLocalSshBrowserPartition(
   targetId: string,
   browserProfileId: string
 ): string | null {
-  const orcaProfileId = activeBrowserRoutePartitionOrcaProfileId()
-  if (!orcaProfileId) {
+  const whaleProfileId = activeBrowserRoutePartitionWhaleProfileId()
+  if (!whaleProfileId) {
     return null
   }
-  const derived = deriveLocalSshBrowserPartition(orcaProfileId, targetId, browserProfileId)
+  const derived = deriveLocalSshBrowserPartition(whaleProfileId, targetId, browserProfileId)
   const persisted = currentBrowserRoutePartitionBindingStore().get(derived.partition)
   if (persisted === null) {
     return null
@@ -48,13 +48,13 @@ export function boundLocalSshBrowserPartitionsForProfile(
   targetIds: readonly string[],
   browserProfileId: string
 ): string[] {
-  const orcaProfileId = activeBrowserRoutePartitionOrcaProfileId()
-  if (!orcaProfileId || targetIds.length === 0) {
+  const whaleProfileId = activeBrowserRoutePartitionWhaleProfileId()
+  if (!whaleProfileId || targetIds.length === 0) {
     return []
   }
   const bindings = currentBrowserRoutePartitionBindingStore().listBindings()
   return targetIds.flatMap((targetId) => {
-    const derived = deriveLocalSshBrowserPartition(orcaProfileId, targetId, browserProfileId)
+    const derived = deriveLocalSshBrowserPartition(whaleProfileId, targetId, browserProfileId)
     // A different fingerprint is another identity's jar.
     return bindings.get(derived.partition)?.fingerprint === derived.bindingFingerprint
       ? [derived.partition]
@@ -64,20 +64,20 @@ export function boundLocalSshBrowserPartitionsForProfile(
 
 /** Binds the jar this target's pages of this profile will use, so Settings can fill it before any page opens. */
 export function bindLocalSshBrowserPartition(targetId: string, browserProfileId: string): string {
-  const orcaProfileId = activeBrowserRoutePartitionOrcaProfileId()
-  if (!orcaProfileId) {
+  const whaleProfileId = activeBrowserRoutePartitionWhaleProfileId()
+  if (!whaleProfileId) {
     throw new Error('browser_local_route_profile_unavailable')
   }
   browserSessionRegistry.requireRouteBrowserProfile(browserProfileId)
-  return bindLocalSshBrowserPartitionFor(orcaProfileId, targetId, browserProfileId).partition
+  return bindLocalSshBrowserPartitionFor(whaleProfileId, targetId, browserProfileId).partition
 }
 
 export function bindLocalSshBrowserPartitionFor(
-  orcaProfileId: string,
+  whaleProfileId: string,
   targetId: string,
   browserProfileId: string
 ): ReturnType<typeof deriveBrowserRoutePartition> {
-  const derived = deriveLocalSshBrowserPartition(orcaProfileId, targetId, browserProfileId)
+  const derived = deriveLocalSshBrowserPartition(whaleProfileId, targetId, browserProfileId)
   const bindings = currentBrowserRoutePartitionBindingStore({
     isPartitionRetained: isBrowserRoutePartitionRetainedByAnyOwner
   })
@@ -86,7 +86,7 @@ export function bindLocalSshBrowserPartitionFor(
     const evicted = bindings.set(
       derived.partition,
       derived.bindingFingerprint,
-      deriveLocalSshBrowserRoutePartitionStorageScope({ orcaProfileId, targetId })
+      deriveLocalSshBrowserRoutePartitionStorageScope({ whaleProfileId, targetId })
     )
     if (evicted.length > 0) {
       void releaseEvictedBrowserRoutePartitionStorage(
@@ -103,14 +103,14 @@ export function bindLocalSshBrowserPartitionFor(
 }
 
 export function deriveLocalSshBrowserPartition(
-  orcaProfileId: string,
+  whaleProfileId: string,
   targetId: string,
   browserProfileId: string
 ): ReturnType<typeof deriveBrowserRoutePartition> {
   return deriveBrowserRoutePartition({
-    orcaProfileId,
+    whaleProfileId,
     browserProfileId,
-    authorityConnectionIdentity: localSshBrowserAuthorityConnectionIdentity(orcaProfileId),
+    authorityConnectionIdentity: localSshBrowserAuthorityConnectionIdentity(whaleProfileId),
     executionHostIdentity: sshExecutionHostStorageIdentity(targetId)
   })
 }

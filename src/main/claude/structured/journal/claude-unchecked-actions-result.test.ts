@@ -20,7 +20,7 @@ function runTurn(result: Record<string, unknown>) {
   const frame = (observedAt: number, message: Record<string, unknown>, startsTurn?: true) =>
     journal.handle({
       type: 'message',
-      sessionId: 'orca',
+      sessionId: 'whale',
       observedAt,
       message: { session_id: 'claude-session', parent_tool_use_id: null, ...message },
       ...(startsTurn ? { startsTurn } : {})

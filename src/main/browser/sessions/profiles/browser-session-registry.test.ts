@@ -4,9 +4,9 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it, vi } from 'vitest'
 import {
-  DEFAULT_LOCAL_ORCA_PROFILE_ID,
-  getOrcaProfileBrowserSessionPartition
-} from '../../../../shared/orca-profiles/orca-profiles'
+  DEFAULT_LOCAL_WHALE_PROFILE_ID,
+  getWhaleProfileBrowserSessionPartition
+} from '../../../../shared/whale-profiles/whale-profiles'
 import { BROWSER_SESSION_META_FILE_NAME } from './browser-session-meta-store'
 import { ensureManagedBrowserProfile } from './browser-managed-session-profiles'
 import { browserSessionRegistry } from './browser-session-registry'
@@ -34,12 +34,12 @@ vi.mock('../../../network/proxy-settings', () => ({}))
 vi.mock('../requests/browser-session-request-gate', () => ({}))
 
 it('merges a new profile with recovered metadata and preserves concurrent additions', async () => {
-  const profileDirectory = mkdtempSync(join(tmpdir(), 'orca-profile-recovery-'))
+  const profileDirectory = mkdtempSync(join(tmpdir(), 'whale-profile-recovery-'))
   const path = join(profileDirectory, BROWSER_SESSION_META_FILE_NAME)
-  const orcaProfileId = DEFAULT_LOCAL_ORCA_PROFILE_ID
+  const whaleProfileId = DEFAULT_LOCAL_WHALE_PROFILE_ID
   const profile = (id: string) => ({
     id,
-    partition: getOrcaProfileBrowserSessionPartition(orcaProfileId, id),
+    partition: getWhaleProfileBrowserSessionPartition(whaleProfileId, id),
     label: 'Existing',
     scope: 'isolated',
     source: null
@@ -49,7 +49,7 @@ it('merges a new profile with recovered metadata and preserves concurrent additi
   const second = profile('22222222-2222-2222-2222-222222222222')
   try {
     mkdirSync(path)
-    browserSessionRegistry.configureForOrcaProfile({ orcaProfileId, profileDirectory })
+    browserSessionRegistry.configureForWhaleProfile({ whaleProfileId, profileDirectory })
     expect(await browserSessionRegistry.initializeBrowserSessionsFromPersistedState()).toBe(false)
     rmSync(path, { recursive: true })
     writeFileSync(path, JSON.stringify({ profiles: [first] }))
@@ -67,11 +67,11 @@ it('merges a new profile with recovered metadata and preserves concurrent additi
 })
 
 it('keeps extensions disabled and unpinned when an older cookie cleanup read completes', async () => {
-  const profileDirectory = mkdtempSync(join(tmpdir(), 'orca-cookie-cleanup-'))
+  const profileDirectory = mkdtempSync(join(tmpdir(), 'whale-cookie-cleanup-'))
   const path = join(profileDirectory, BROWSER_SESSION_META_FILE_NAME)
   try {
-    browserSessionRegistry.configureForOrcaProfile({
-      orcaProfileId: DEFAULT_LOCAL_ORCA_PROFILE_ID,
+    browserSessionRegistry.configureForWhaleProfile({
+      whaleProfileId: DEFAULT_LOCAL_WHALE_PROFILE_ID,
       profileDirectory
     })
     browserSessionRegistry.updateEnabledExtensionIds(() => ({ default: ['extension'] }))
@@ -93,14 +93,14 @@ it('keeps extensions disabled and unpinned when an older cookie cleanup read com
 })
 
 it('clears both pending import references even if staging missed the metadata', async () => {
-  const profileDirectory = mkdtempSync(join(tmpdir(), 'orca-profile-clear-'))
+  const profileDirectory = mkdtempSync(join(tmpdir(), 'whale-profile-clear-'))
   const path = join(profileDirectory, BROWSER_SESSION_META_FILE_NAME)
   const staging = vi
     .spyOn(browserSessionRegistry, 'clearPendingCookieImport')
     .mockResolvedValueOnce()
   try {
-    browserSessionRegistry.configureForOrcaProfile({
-      orcaProfileId: DEFAULT_LOCAL_ORCA_PROFILE_ID,
+    browserSessionRegistry.configureForWhaleProfile({
+      whaleProfileId: DEFAULT_LOCAL_WHALE_PROFILE_ID,
       profileDirectory
     })
     const { partition } = browserSessionRegistry.getDefaultProfile()
@@ -122,18 +122,18 @@ it('clears both pending import references even if staging missed the metadata', 
 })
 
 it('persists defaultProfileId across reload, rejects unknown ids, and resets when deleted', async () => {
-  const profileDirectory = mkdtempSync(join(tmpdir(), 'orca-default-profile-'))
+  const profileDirectory = mkdtempSync(join(tmpdir(), 'whale-default-profile-'))
   const path = join(profileDirectory, BROWSER_SESSION_META_FILE_NAME)
-  const opts = { orcaProfileId: DEFAULT_LOCAL_ORCA_PROFILE_ID, profileDirectory }
+  const opts = { whaleProfileId: DEFAULT_LOCAL_WHALE_PROFILE_ID, profileDirectory }
   const readDefault = () => JSON.parse(readFileSync(path, 'utf8')).defaultProfileId
   try {
-    browserSessionRegistry.configureForOrcaProfile(opts)
+    browserSessionRegistry.configureForWhaleProfile(opts)
     const created = await browserSessionRegistry.createProfile('isolated', 'Agent')
     expect(browserSessionRegistry.setDefaultProfile('missing')).toBeNull()
     expect(browserSessionRegistry.getDefaultNewTabProfile().id).toBe('default')
     expect(browserSessionRegistry.setDefaultProfile(created!.id)?.id).toBe(created!.id)
     expect(readDefault()).toBe(created!.id)
-    browserSessionRegistry.configureForOrcaProfile(opts)
+    browserSessionRegistry.configureForWhaleProfile(opts)
     expect(await browserSessionRegistry.initializeBrowserSessionsFromPersistedState()).toBe(true)
     expect(browserSessionRegistry.getDefaultNewTabProfile().id).toBe(created!.id)
     expect(await browserSessionRegistry.deleteProfile(created!.id)).toBe(true)

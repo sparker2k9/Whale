@@ -12,7 +12,7 @@ import {
 import {
   MAX_CLAUDE_AGENT_VIEW_SESSIONS,
   ClaudeAgentViewRegistryFile,
-  pruneClaudeAgentViewsForCapacity,
+  pruneClaudeAgentViewsFWhalepacity,
   type RegisteredClaudeAgentView
 } from './agent-view-registry-file'
 import {
@@ -146,7 +146,7 @@ export class ClaudeAgentViewBridge {
         return { unbound: true }
       }
       if (!current && this.sessions.size >= MAX_CLAUDE_AGENT_VIEW_SESSIONS) {
-        if (pruneClaudeAgentViewsForCapacity(this.sessions, this.isLive)) {
+        if (pruneClaudeAgentViewsFWhalepacity(this.sessions, this.isLive)) {
           this.subagentViews.forEach((_sessionId, paneKey) => this.syncSubagentView(paneKey))
           this.publish()
           this.save()

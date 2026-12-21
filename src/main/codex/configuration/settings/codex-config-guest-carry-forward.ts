@@ -6,7 +6,7 @@ import {
   type CodexSettingsBaseline
 } from './config-settings-baseline'
 
-const CODEX_GUEST_CARRY_FORWARD_MARKER = '# orca: tab edit kept from before the update'
+const CODEX_GUEST_CARRY_FORWARD_MARKER = '# whale: tab edit kept from before the update'
 
 /**
  * Turn kept values back into ordinary pending tab edits: strip their marks from the managed copy,

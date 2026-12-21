@@ -22,7 +22,7 @@ afterEach(() => {
 
 describe('provisionClaudeProfile', () => {
   it('copies shared files but never saved copies or private state', async () => {
-    root = mkdtempSync(join(tmpdir(), 'orca-claude-provision-'))
+    root = mkdtempSync(join(tmpdir(), 'whale-claude-provision-'))
     const userHome = join(root, 'home')
     const defaultHome = join(userHome, '.claude')
     const profileHome = join(root, 'profile', 'config')
@@ -93,7 +93,7 @@ describe('provisionClaudeProfile', () => {
   })
 
   it('shares state from a user .claude.json that starts with a UTF-8 BOM', async () => {
-    root = mkdtempSync(join(tmpdir(), 'orca-claude-provision-'))
+    root = mkdtempSync(join(tmpdir(), 'whale-claude-provision-'))
     const userHome = join(root, 'home')
     const profileHome = join(root, 'profile', 'config')
     mkdirSync(userHome, { recursive: true })

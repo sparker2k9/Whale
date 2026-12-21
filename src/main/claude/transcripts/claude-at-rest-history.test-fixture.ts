@@ -108,7 +108,7 @@ export async function setupClaudeAtRestHarness(
     rewind?: AgentSessionRecord['rewind']
   } = {}
 ) {
-  const root = await mkdtemp(join(tmpdir(), 'orca-claude-at-rest-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-claude-at-rest-'))
   roots.push(root)
   const configDir = join(root, 'claude-profile-a')
   const launchDirectory = options.launchDirectory ?? join(root, 'repo-a')
@@ -163,7 +163,7 @@ export async function setupClaudeAtRestHarness(
   }
   if (options.withRunningTurn) {
     await journal.appendItem(
-      { provider: 'orca', clientMessageId: 'turn-running' },
+      { provider: 'whale', clientMessageId: 'turn-running' },
       { kind: 'turn', turnId: 't-running', state: 'running', startedAt: TEST_NOW + 5_000 },
       opts
     )

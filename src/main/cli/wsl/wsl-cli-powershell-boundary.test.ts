@@ -16,8 +16,8 @@ const FORWARDED_ARGS = [
   'tui-idle',
   '--wsl',
   'forwarded-wsl-value',
-  '--orca',
-  'forwarded-orca-value',
+  '--whale',
+  'forwarded-whale-value',
   '--debug',
   'forwarded-debug-value',
   '--deps',
@@ -36,9 +36,9 @@ describe('WSL CLI PowerShell boundary', () => {
   it.skipIf(process.platform !== 'win32')(
     'preserves native argv and exit status through Windows PowerShell 5.1',
     async () => {
-      const root = await mkdtemp(join(tmpdir(), 'orca-wsl-powershell-boundary-'))
+      const root = await mkdtemp(join(tmpdir(), 'whale-wsl-powershell-boundary-'))
       const fixtureDir = join(root, 'fixture with spaces')
-      const bridgePath = join(fixtureDir, 'orca-wsl-bridge.ps1')
+      const bridgePath = join(fixtureDir, 'whale-wsl-bridge.ps1')
       const targetPath = join(fixtureDir, 'argv-target.cjs')
       const wslCwd = join(root, 'WSL cwd with spaces')
 
@@ -47,7 +47,7 @@ describe('WSL CLI PowerShell boundary', () => {
         await writeFile(bridgePath, buildWslBridgeScript(), 'utf8')
         await writeFile(
           targetPath,
-          'process.stdout.write(JSON.stringify({ argv: process.argv.slice(2), cwd: process.env.ORCA_CLI_CWD ?? null, distro: process.env.ORCA_CLI_WSL_DISTRO ?? null }))\n',
+          'process.stdout.write(JSON.stringify({ argv: process.argv.slice(2), cwd: process.env.WHALE_CLI_CWD ?? null, distro: process.env.WHALE_CLI_WSL_DISTRO ?? null }))\n',
           'utf8'
         )
         const invocations = [
@@ -93,8 +93,8 @@ describe('WSL CLI PowerShell boundary', () => {
               windowsHide: true,
               env: {
                 ...process.env,
-                ORCA_CLI_CWD: 'stale',
-                ORCA_CLI_WSL_DISTRO: 'stale-distro',
+                WHALE_CLI_CWD: 'stale',
+                WHALE_CLI_WSL_DISTRO: 'stale-distro',
                 WSL_DISTRO_NAME: 'wrong-distro'
               }
             }
@@ -132,15 +132,15 @@ describe('WSL CLI PowerShell boundary', () => {
   it.skipIf(process.platform !== 'win32')(
     'pins a non-ASCII app identity and the dev launcher env through Windows PowerShell 5.1',
     async () => {
-      const root = await mkdtemp(join(tmpdir(), 'orca-wsl-managed-bridge-'))
-      const userDataPath = join(root, "张三's O\u2019Brien Orca")
+      const root = await mkdtemp(join(tmpdir(), 'whale-wsl-managed-bridge-'))
+      const userDataPath = join(root, "张三's O\u2019Brien Whale")
       const cliEntryPath = join(root, 'cli \u2018entry\u2019.cjs')
-      const bridgePath = join(root, 'orca-wsl-bridge.ps1')
+      const bridgePath = join(root, 'whale-wsl-bridge.ps1')
       try {
         await writeFile(bridgePath, buildWslBridgeScript({ userDataPath, cliEntryPath }), 'utf8')
         await writeFile(
           cliEntryPath,
-          'console.error("to stderr"); const e = process.env; console.log(JSON.stringify({ argv: process.argv.slice(2), owner: e.ORCA_USER_DATA_PATH, app: e.ORCA_APP_EXECUTABLE, nodeOptions: e.NODE_OPTIONS ?? null, stashed: e.ORCA_NODE_OPTIONS, cliDir: e.ORCA_WSL_CLI_DIR ?? null }))\n',
+          'console.error("to stderr"); const e = process.env; console.log(JSON.stringify({ argv: process.argv.slice(2), owner: e.WHALE_USER_DATA_PATH, app: e.WHALE_APP_EXECUTABLE, nodeOptions: e.NODE_OPTIONS ?? null, stashed: e.WHALE_NODE_OPTIONS, cliDir: e.WHALE_WSL_CLI_DIR ?? null }))\n',
           'utf8'
         )
         const result = spawnSync(
@@ -162,9 +162,9 @@ describe('WSL CLI PowerShell boundary', () => {
             windowsHide: true,
             env: {
               ...process.env,
-              ORCA_APP_EXECUTABLE: '',
+              WHALE_APP_EXECUTABLE: '',
               NODE_OPTIONS: '--max-old-space-size=4096',
-              ORCA_WSL_CLI_DIR: 'C:\\guest-only'
+              WHALE_WSL_CLI_DIR: 'C:\\guest-only'
             }
           }
         )

@@ -1,6 +1,6 @@
 import { lstat, rename, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { APPIMAGE_SOURCE_RECORD_NAME } from '../../../shared/desktop-distribution/appimage/appimage-cache-identity'
 import {
   openAppImageDescriptor,

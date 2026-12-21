@@ -10,7 +10,7 @@ import {
   BrowserTunnelDestinationBlockedError,
   browserTunnelTargetBlockReason,
   createBrowserTunnelGuardedLookup,
-  reserveBrowserTunnelOrcaListenerPort
+  reserveBrowserTunnelWhaleListenerPort
 } from './browser-network-tunnel-destination-policy'
 import type { BrowserNetworkTunnelSocket } from './browser-network-tunnel-stream-state'
 
@@ -52,8 +52,8 @@ describe('browser tunnel destination policy', () => {
     expect(browserTunnelTargetBlockReason(host, port)).toBe('link_local')
   })
 
-  it("blocks only the host's own reserved Orca listener ports, and only while reserved", () => {
-    const release = reserveBrowserTunnelOrcaListenerPort(6768)
+  it("blocks only the host's own reserved Whale listener ports, and only while reserved", () => {
+    const release = reserveBrowserTunnelWhaleListenerPort(6768)
     cleanups.push(release)
 
     for (const host of [
@@ -70,7 +70,7 @@ describe('browser tunnel destination policy', () => {
       '[::1]',
       '[::ffff:127.0.0.1]'
     ]) {
-      expect(browserTunnelTargetBlockReason(host, 6768)).toBe('orca_listener')
+      expect(browserTunnelTargetBlockReason(host, 6768)).toBe('whale_listener')
     }
     expect(browserTunnelTargetBlockReason('127.0.0.1', 6769)).toBeNull()
     expect(browserTunnelTargetBlockReason('203.0.113.9', 6768)).toBeNull()
@@ -111,9 +111,9 @@ describe('browser tunnel destination policy', () => {
 })
 
 describe('remote (SSH/WSL) browser tunnel routes', () => {
-  it("refuse the remote machine's metadata but keep its loopback and Orca-port-numbered servers", () => {
+  it("refuse the remote machine's metadata but keep its loopback and Whale-port-numbered servers", () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {})
-    cleanups.push(reserveBrowserTunnelOrcaListenerPort(6768))
+    cleanups.push(reserveBrowserTunnelWhaleListenerPort(6768))
     const dialed: string[] = []
     const connect = guardRemoteBrowserNetworkConnect((target) => {
       dialed.push(`${target.host}:${target.port}`)
@@ -187,13 +187,13 @@ describe('native browser tunnel dial', () => {
 
   it('restores unrestricted dialing when the host opts out', async () => {
     const port = await startServer()
-    cleanups.push(reserveBrowserTunnelOrcaListenerPort(port))
+    cleanups.push(reserveBrowserTunnelWhaleListenerPort(port))
 
     await expect(
       outcome(
         connectNativeBrowserNetworkTarget(
           { host: '127.0.0.1', port },
-          { ORCA_BROWSER_TUNNEL_ALLOW_ALL_DESTINATIONS: '1' }
+          { WHALE_BROWSER_TUNNEL_ALLOW_ALL_DESTINATIONS: '1' }
         )
       )
     ).resolves.toBe('connected')

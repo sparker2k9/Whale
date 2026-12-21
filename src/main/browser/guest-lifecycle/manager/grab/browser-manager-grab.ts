@@ -264,7 +264,7 @@ export abstract class BrowserManagerGrab extends BrowserManagerViewport {
     guest: Electron.WebContents
   ): Promise<BrowserGrabScreenshot | null> {
     return captureGrabSelectionScreenshot(rect, guest, selectionId, () =>
-      this.holdPaintForCapture(guest.id)
+      this.holdPaintFWhalepture(guest.id)
     )
   }
 
@@ -275,7 +275,7 @@ export abstract class BrowserManagerGrab extends BrowserManagerViewport {
     // A readback waiting for the lane must not submit after the page moved on to another document.
     const scope = grabDocumentScope(guest)
     const sameDocument = (): boolean => scope.current && grabDocumentScope(guest) === scope
-    const hold = (): (() => void) => this.holdPaintForCapture(guest.id)
+    const hold = (): (() => void) => this.holdPaintFWhalepture(guest.id)
     return captureCleanDocumentPage(guest, signal, hold, sameDocument)
   }
 

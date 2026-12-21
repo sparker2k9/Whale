@@ -12,7 +12,7 @@ vi.mock('./transcript-file-discovery', () => ({ listClaudeTranscriptFiles: vi.fn
 
 let directory: string
 beforeEach(async () => {
-  directory = await mkdtemp(join(tmpdir(), 'orca-claude-worktree-change-'))
+  directory = await mkdtemp(join(tmpdir(), 'whale-claude-worktree-change-'))
 })
 afterEach(async () => {
   vi.restoreAllMocks()

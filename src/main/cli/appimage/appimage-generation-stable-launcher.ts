@@ -7,7 +7,9 @@ import {
 
 // Generation services lack $APPIMAGE; register the stable launcher so later pruning cannot break it.
 export function resolveGenerationStableLauncherPath(resourcesPath: string): string | null {
-  const generation = resolveAppImageGenerationOfExecutable(join(dirname(resourcesPath), 'orca-ide'))
+  const generation = resolveAppImageGenerationOfExecutable(
+    join(dirname(resourcesPath), 'whale-ide')
+  )
   if (!generation || !isAppImageStableLauncherReady(generation.cacheRootPath)) {
     return null
   }

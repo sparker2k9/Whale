@@ -2,7 +2,7 @@ import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node
 import { readFile } from 'node:fs/promises'
 import { isDefinitiveAbsence } from '../../../../shared/errors/definitive-filesystem-absence'
 import { dirname, join } from 'node:path'
-import { getOrcaUserDataPath } from './codex-home-paths'
+import { getWhaleUserDataPath } from './codex-home-paths'
 import { CodexPaneAccountRegistryMutations } from './codex-pane-account-registry-mutations'
 import type {
   CodexPaneAccountRecord,
@@ -16,7 +16,7 @@ let cachedRegistry: CodexPaneAccountRegistryFile | null = null
 let cachedRegistryIsAuthoritative = true
 let registryReadInFlight: Promise<void> | null = null
 
-const getRegistryPath = (): string => join(getOrcaUserDataPath(), 'codex-pane-accounts.json')
+const getRegistryPath = (): string => join(getWhaleUserDataPath(), 'codex-pane-accounts.json')
 
 // Return uncached null on read errors; treating unreadable state as empty would erase attribution.
 function readRegistryOrNull(): CodexPaneAccountRegistryFile | null {

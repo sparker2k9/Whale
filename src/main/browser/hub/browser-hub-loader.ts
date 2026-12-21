@@ -2,7 +2,7 @@ import type { WebContents } from 'electron'
 import { access } from 'node:fs/promises'
 import type * as BrowserHubModule from './browser-hub'
 import type { BrowserSessionProfile } from '../../../shared/browser/workspaces/browser-workspace-types'
-import { getOrcaProfileBrowserDefaultPartition } from '../../../shared/orca-profiles/orca-profiles'
+import { getWhaleProfileBrowserDefaultPartition } from '../../../shared/whale-profiles/whale-profiles'
 import { hasPersistedBrowserExtensionFiles } from '../extensions/browser-extension-support'
 import type { SavedBrowserTabsSource } from '../extensions/tabs-and-windows/browser-extension-discarded-tabs'
 
@@ -15,7 +15,7 @@ export class BrowserHubClosedError extends Error {
 }
 
 type BrowserHubStartup = {
-  orcaProfileId: string
+  whaleProfileId: string
   /** Profile-scoped setup the hub needs before any page, IPC or command may use it. */
   start(hub: BrowserHub): Promise<void>
 }
@@ -26,11 +26,11 @@ let loaded: BrowserHub | null = null
 let loading: Promise<BrowserHub> | null = null
 let closed = false
 const startup = Promise.withResolvers<BrowserHubStartup | null>()
-let orcaProfileId: string | null = null
+let whaleProfileId: string | null = null
 const onLoaded = new Set<(hub: BrowserHub) => void>()
 
 export function configureBrowserHubStartup(config: BrowserHubStartup): void {
-  orcaProfileId = config.orcaProfileId
+  whaleProfileId = config.whaleProfileId
   startup.resolve(config)
 }
 
@@ -130,14 +130,14 @@ export function closeBrowserHubLoader(): Promise<BrowserHub> | null {
 
 /** What the session registry lists before it loads: startup loads it whenever saved profile metadata exists. */
 export function browserSessionProfilesBeforeHubLoad(): BrowserSessionProfile[] {
-  if (!orcaProfileId) {
+  if (!whaleProfileId) {
     return []
   }
   return [
     {
       id: 'default',
       scope: 'default',
-      partition: getOrcaProfileBrowserDefaultPartition(orcaProfileId),
+      partition: getWhaleProfileBrowserDefaultPartition(whaleProfileId),
       label: 'Default',
       source: null
     }

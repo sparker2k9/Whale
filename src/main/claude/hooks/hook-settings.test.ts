@@ -28,7 +28,7 @@ const PROFILES = [
   'C:\\Users\\Jane & Doe',
   'C:\\Users\\José'
 ]
-// Every Windows form Orca writes: exec form, Claude before exec form, no exe, PowerShell shell.
+// Every Windows form Whale writes: exec form, Claude before exec form, no exe, PowerShell shell.
 const FORMS = [
   { name: 'exec form', settings: CLAUDE_HOOK_SETTINGS, exe: true, execForm: true },
   { name: 'pre-exec-form Claude', settings: CLAUDE_HOOK_SETTINGS, exe: true, execForm: false },
@@ -41,17 +41,17 @@ describe('Windows Claude-compatible hook ownership', () => {
   afterEach(() => hostPlatform && Object.defineProperty(process, 'platform', hostPlatform))
 
   it.each(FORMS.flatMap((form) => PROFILES.map((profile) => ({ ...form, profile }))))(
-    'keeps one Orca entry per event across installs and removes it: $name, $profile',
+    'keeps one Whale entry per event across installs and removes it: $name, $profile',
     ({ settings, exe, execForm, profile }) => {
-      const agentHooks = win32.join(profile, '.orca', 'agent-hooks')
+      const agentHooks = win32.join(profile, '.whale', 'agent-hooks')
       const scriptFileName = `${settings.scriptBaseName}.cmd`
       const scriptPath = win32.join(agentHooks, scriptFileName)
-      const exePath = win32.join(agentHooks, 'orca-agent-hook.exe')
+      const exePath = win32.join(agentHooks, 'whale-agent-hook.exe')
       const hookFor = (eventName: string): HookCommandConfig =>
         getManagedEventHook(eventName, scriptPath, settings, exe ? exePath : null, { execForm })
       const install = (config: HooksConfig): HooksConfig =>
         applyManagedHooks(config, hookFor, scriptFileName, plan, false)
-      // Orca never writes these invocations of its exe, so they stay with the user.
+      // Whale never writes these invocations of its exe, so they stay with the user.
       const userHooks: HookCommandConfig[] = [
         { type: 'command', command: exePath, args: ['claude', scriptPath, '--log'] },
         { type: 'command', command: exePath, args: ['codex', scriptPath] },
@@ -89,7 +89,7 @@ describe('POSIX Claude-compatible async PermissionRequest ownership', () => {
     'keeps the async opt-in in one entry and removes it: $settings.scriptBaseName, remote=$remote',
     ({ settings, remote }) => {
       const scriptFileName = `${settings.scriptBaseName}.sh`
-      const scriptPath = `/home/dev/.orca/agent-hooks/${scriptFileName}`
+      const scriptPath = `/home/dev/.whale/agent-hooks/${scriptFileName}`
       const hookFor = (eventName: string): HookCommandConfig =>
         remote
           ? getPosixManagedEventHook(eventName, scriptPath)
@@ -109,7 +109,7 @@ describe('POSIX Claude-compatible async PermissionRequest ownership', () => {
       expect(hooks).toEqual([
         userDefinition.hooks[0],
         expect.objectContaining({
-          command: expect.stringMatching(/^export ORCA_HOOK_ASYNC=1; /),
+          command: expect.stringMatching(/^export WHALE_HOOK_ASYNC=1; /),
           async: true,
           timeout: 10
         })

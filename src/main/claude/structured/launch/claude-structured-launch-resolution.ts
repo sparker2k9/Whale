@@ -43,7 +43,7 @@ import {
   claudeLaunchResumesTranscript
 } from './claude-structured-launch-home'
 import type { StructuredAgentLaunchPartResolver } from '../../../runtime/agent-session/launch/structured-agent-launch-composition'
-import { claudeSessionIdForOrcaSession } from '../lifecycle/claude-structured-session-id'
+import { claudeSessionIdForWhaleSession } from '../lifecycle/claude-structured-session-id'
 import {
   pendingAgentSessionRewindFork,
   type AgentSessionRewindFork
@@ -138,7 +138,7 @@ export function claudeStructuredLaunchPart(
       ? fork.sessionId
       : head
         ? head.nativeId
-        : claudeSessionIdForOrcaSession(
+        : claudeSessionIdForWhaleSession(
             identity.sessionId,
             active.pendingClear ? record.providerContextBoundary?.operationId : undefined
           )
@@ -177,7 +177,7 @@ export function claudeStructuredLaunchPart(
     const flags = await launchFlags
     const { thinkingDisplayArgs, visuals, promptSuggestions, refused } = flags
     noteClaudeMcpConfigRefused(refused.mcpConfig)
-    // Refused, Orca's servers go nowhere this launch, so no list edit is this chat's.
+    // Refused, Whale's servers go nowhere this launch, so no list edit is this chat's.
     noteSessionIgnoresHostMcp(basis.record.sessionId, refused.mcpConfig)
     const linked = await basis.linkedSkills()
     const discovery = claudeDiscoveryOptions({
@@ -257,7 +257,7 @@ export function claudeStructuredLaunchPart(
         claudeConfigDir: launchHome
       })
     }
-    // Refused, no host server reaches Claude, so none is recorded as Orca's or leaks its token.
+    // Refused, no host server reaches Claude, so none is recorded as Whale's or leaks its token.
     const offered = refused.mcpConfig ? tools.beside(tools.hostNames).tools : tools
     // The host list's servers the launch account's own Claude config doesn't already name.
     const delivered = await deliverHostMcpServers(record.sessionId, 'Claude Code', offered, () =>
@@ -288,7 +288,7 @@ export function claudeStructuredLaunchPart(
             ...thinkingDisplayArgs,
             ...chromeArgs
           },
-          // Claude owns where a resumed conversation continues; the stored leaf is Orca's bookkeeping.
+          // Claude owns where a resumed conversation continues; the stored leaf is Whale's bookkeeping.
           ...(resumesTranscript
             ? { resume: providerSessionId }
             : { sessionId: providerSessionId, ...(fork ? claudeRewindForkOptions(fork) : {}) })
@@ -313,7 +313,7 @@ export function claudeStructuredLaunchPart(
       },
       env: withSessionMcpToolsEnv(baseEnv, delivered),
       inheritedEnvToDelete: refused.envToDelete,
-      // The agent runtime follows Orca's CLI directory on PATH so another orca cannot shadow it.
+      // The agent runtime follows Whale's CLI directory on PATH so another whale cannot shadow it.
       cliRuntimeCommand: command
     }
   }

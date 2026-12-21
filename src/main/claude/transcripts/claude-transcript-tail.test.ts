@@ -20,7 +20,7 @@ const row = (uuid: string, parentUuid: string | null, type: string, messageId?: 
 })
 
 async function transcript(): Promise<string> {
-  const root = await mkdtemp(join(tmpdir(), 'orca-claude-tail-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-claude-tail-'))
   roots.push(root)
   const path = join(root, 's.jsonl')
   const rows = [

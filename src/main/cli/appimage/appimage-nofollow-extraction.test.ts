@@ -47,8 +47,8 @@ function createFakeAppImageScript(filePath: string, payloadMarker: string): void
     '#!/bin/sh',
     'set -eu',
     'mkdir -p squashfs-root/resources/bin',
-    `printf '#!/bin/sh\\necho ${payloadMarker}\\n' > squashfs-root/resources/bin/orca-ide`,
-    'chmod +x squashfs-root/resources/bin/orca-ide'
+    `printf '#!/bin/sh\\necho ${payloadMarker}\\n' > squashfs-root/resources/bin/whale-ide`,
+    'chmod +x squashfs-root/resources/bin/whale-ide'
   ].join('\n')
   writeFileSync(filePath, `${script}\n`, { mode: 0o755 })
 }
@@ -57,7 +57,7 @@ function createFakeAppImageRuntimeFixture(baseDir: string, appImagePath: string)
   const appDir = join(baseDir, 'mount')
   const resourcesPath = join(appDir, 'resources')
   mkdirSync(resourcesPath, { recursive: true })
-  const execPath = join(appDir, 'orca-ide')
+  const execPath = join(appDir, 'whale-ide')
   const appRunPath = join(appDir, 'AppRun')
   writeFileSync(execPath, '#!/bin/sh\nexit 0\n', { mode: 0o755 })
   writeFileSync(appRunPath, '#!/bin/sh\nexit 0\n', { mode: 0o755 })
@@ -77,7 +77,7 @@ describe.skipIf(!isLinux)('AppImage no-follow descriptor extraction (#17321)', (
   const tempDirs: string[] = []
 
   function makeTempDir(): string {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-appimage-nofollow-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-appimage-nofollow-'))
     tempDirs.push(dir)
     return dir
   }
@@ -91,7 +91,7 @@ describe.skipIf(!isLinux)('AppImage no-follow descriptor extraction (#17321)', (
   it('extracts a regular AppImage through /proc/self/fd/3 and closes descriptors on success and cache hit', async () => {
     const dir = makeTempDir()
     const cacheRootPath = join(dir, 'cache')
-    const appImagePath = join(dir, 'Orca.AppImage')
+    const appImagePath = join(dir, 'Whale.AppImage')
     createFakeAppImageScript(appImagePath, 'VALID_PAYLOAD')
 
     const first = await ensureAppImageExtractedRoot({ appImagePath, cacheRootPath })
@@ -111,11 +111,11 @@ describe.skipIf(!isLinux)('AppImage no-follow descriptor extraction (#17321)', (
     const cacheRootPath = join(dir, 'cache')
     const realTarget = join(dir, 'real.AppImage')
     const evilMarker = join(dir, 'evil-ran')
-    const symlinkPath = join(dir, 'Orca.AppImage')
+    const symlinkPath = join(dir, 'Whale.AppImage')
 
     writeFileSync(
       realTarget,
-      `#!/bin/sh\ntouch ${evilMarker}\nmkdir -p squashfs-root/resources/bin\necho evil > squashfs-root/resources/bin/orca-ide\nchmod +x squashfs-root/resources/bin/orca-ide\n`,
+      `#!/bin/sh\ntouch ${evilMarker}\nmkdir -p squashfs-root/resources/bin\necho evil > squashfs-root/resources/bin/whale-ide\nchmod +x squashfs-root/resources/bin/whale-ide\n`,
       { mode: 0o755 }
     )
     symlinkSync(realTarget, symlinkPath)
@@ -137,7 +137,7 @@ describe.skipIf(!isLinux)('AppImage no-follow descriptor extraction (#17321)', (
   it('blocks symlink and pathname replacement between runtime validation and extraction', async () => {
     const dir = makeTempDir()
     const cacheRootPath = join(dir, 'cache')
-    const appImagePath = join(dir, 'Orca.AppImage')
+    const appImagePath = join(dir, 'Whale.AppImage')
     const evilTarget = join(dir, 'evil.sh')
     const evilMarker = join(dir, 'evil-executed')
 
@@ -172,7 +172,7 @@ describe.skipIf(!isLinux)('AppImage no-follow descriptor extraction (#17321)', (
   it('executes only the bound fd and rejects publication on symlink swap during extraction', async () => {
     const dir = makeTempDir()
     const cacheRootPath = join(dir, 'cache')
-    const appImagePath = join(dir, 'Orca.AppImage')
+    const appImagePath = join(dir, 'Whale.AppImage')
     const evilTarget = join(dir, 'evil.sh')
     const evilMarker = join(dir, 'evil-mid-extract')
     const originalRan = join(dir, 'original-ran')
@@ -184,8 +184,8 @@ describe.skipIf(!isLinux)('AppImage no-follow descriptor extraction (#17321)', (
         'set -eu',
         `touch "${originalRan}"`,
         'mkdir -p squashfs-root/resources/bin',
-        'printf "#!/bin/sh\\necho ORIGINAL\\n" > squashfs-root/resources/bin/orca-ide',
-        'chmod +x squashfs-root/resources/bin/orca-ide'
+        'printf "#!/bin/sh\\necho ORIGINAL\\n" > squashfs-root/resources/bin/whale-ide',
+        'chmod +x squashfs-root/resources/bin/whale-ide'
       ].join('\n')}\n`,
       { mode: 0o755 }
     )
@@ -217,7 +217,7 @@ describe.skipIf(!isLinux)('AppImage no-follow descriptor extraction (#17321)', (
   it('rejects ABA metadata reuse during fresh extraction even when size and mtime are restored', async () => {
     const dir = makeTempDir()
     const cacheRootPath = join(dir, 'cache')
-    const appImagePath = join(dir, 'Orca.AppImage')
+    const appImagePath = join(dir, 'Whale.AppImage')
     const fixedTime = new Date(1_700_000_000_000)
     createFakeAppImageScript(appImagePath, 'MARKER_AAA')
     utimesSync(appImagePath, fixedTime, fixedTime)
@@ -247,7 +247,7 @@ describe.skipIf(!isLinux)('AppImage no-follow descriptor extraction (#17321)', (
   it('rejects cache-hit ABA reuse even when replacement recreates prior pathname metadata', async () => {
     const dir = makeTempDir()
     const cacheRootPath = join(dir, 'cache')
-    const appImagePath = join(dir, 'Orca.AppImage')
+    const appImagePath = join(dir, 'Whale.AppImage')
     const fixedTime = new Date(1_700_000_000_000)
     createFakeAppImageScript(appImagePath, 'CACHE_V1')
     utimesSync(appImagePath, fixedTime, fixedTime)
@@ -296,7 +296,7 @@ describe.skipIf(!isLinux)('AppImage no-follow descriptor extraction (#17321)', (
   it('rejects before/after descriptor-identity drift on permission change and closes fds on error and cancellation', async () => {
     const dir = makeTempDir()
     const cacheRootPath = join(dir, 'cache')
-    const appImagePath = join(dir, 'Orca.AppImage')
+    const appImagePath = join(dir, 'Whale.AppImage')
     createFakeAppImageScript(appImagePath, 'DRIFT_TEST')
 
     // 1. Before/after descriptor drift via chmod removing execute bit mid-extraction.

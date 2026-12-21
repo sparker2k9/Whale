@@ -12,12 +12,12 @@ type HostCodexManagedHomeOwnershipOptions = {
 
 export const MISSING_MANAGED_HOME_MESSAGE = 'Managed Codex home directory does not exist on disk.'
 
-export const MANAGED_HOME_MARKER = '.orca-managed-home'
+export const MANAGED_HOME_MARKER = '.whale-managed-home'
 /**
  * Replaces the marker before a Windows home gets junctions: older builds refuse to use or delete
  * a home without the first one, and their recursive delete would follow a junction into ~/.codex.
  */
-export const LINKED_MANAGED_HOME_MARKER = '.orca-managed-home-linked'
+export const LINKED_MANAGED_HOME_MARKER = '.whale-managed-home-linked'
 
 // The linked marker is read second: a share pass renames the first into it, never back, so a
 // rename landing between the two reads still finds one of them.
@@ -163,7 +163,7 @@ function* evaluate({
   } catch (error) {
     // A missing ownership marker disproves trust; an unreadable one leaves it unknown.
     if (isDefinitiveAbsence(error)) {
-      return { kind: 'untrusted', reason: 'Managed Codex home is missing Orca ownership marker.' }
+      return { kind: 'untrusted', reason: 'Managed Codex home is missing Whale ownership marker.' }
     }
     return { kind: 'indeterminate', error }
   }
@@ -246,5 +246,5 @@ export function assertOwnedHostCodexManagedHomePath(
   throw new ManagedCodexHomeTemporarilyUnavailableError(undefined, { cause: verdict.error })
 }
 
-/** An account folder whose home may be Orca's, before ownership is checked. */
+/** An account folder whose home may be Whale's, before ownership is checked. */
 export type CodexAccountHomeCandidate = { accountsRoot: string; accountId: string }

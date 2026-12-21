@@ -23,7 +23,7 @@ describe('assertOwnedHostCodexManagedHomePath', () => {
   let systemHomePath: string
 
   beforeEach(() => {
-    rootDir = mkdtempSync(join(tmpdir(), 'orca-managed-home-ownership-'))
+    rootDir = mkdtempSync(join(tmpdir(), 'whale-managed-home-ownership-'))
     userDataDir = join(rootDir, 'user-data')
     systemHomePath = join(rootDir, 'home', '.codex')
     mkdirSync(join(userDataDir, 'codex-accounts'), { recursive: true })
@@ -37,7 +37,7 @@ describe('assertOwnedHostCodexManagedHomePath', () => {
   it('rejects an account path redirected into the sandboxed system Codex home', () => {
     const systemAccountHome = join(systemHomePath, 'account-1', 'home')
     mkdirSync(systemAccountHome, { recursive: true })
-    writeFileSync(join(systemAccountHome, '.orca-managed-home'), 'account-1\n', 'utf-8')
+    writeFileSync(join(systemAccountHome, '.whale-managed-home'), 'account-1\n', 'utf-8')
     const sentinelPath = join(systemHomePath, 'auth.json')
     writeFileSync(sentinelPath, 'system-auth\n', 'utf-8')
 
@@ -62,7 +62,7 @@ describe('assertOwnedHostCodexManagedHomePath', () => {
   it('owns a home whose marker was renamed when it got junctions', () => {
     const accountHome = join(userDataDir, 'codex-accounts', 'account-1', 'home')
     mkdirSync(accountHome, { recursive: true })
-    writeFileSync(join(accountHome, '.orca-managed-home-linked'), 'account-1\n', 'utf-8')
+    writeFileSync(join(accountHome, '.whale-managed-home-linked'), 'account-1\n', 'utf-8')
 
     expect(
       assertOwnedHostCodexManagedHomePath({
@@ -77,7 +77,7 @@ describe('assertOwnedHostCodexManagedHomePath', () => {
   it('rejects a persisted home or marker belonging to another account', () => {
     const accountHome = join(userDataDir, 'codex-accounts', 'account-2', 'home')
     mkdirSync(accountHome, { recursive: true })
-    writeFileSync(join(accountHome, '.orca-managed-home'), 'account-2\n', 'utf-8')
+    writeFileSync(join(accountHome, '.whale-managed-home'), 'account-2\n', 'utf-8')
 
     expect(() =>
       assertOwnedHostCodexManagedHomePath({
@@ -93,7 +93,7 @@ describe('assertOwnedHostCodexManagedHomePath', () => {
     const accountsRoot = join(userDataDir, 'codex-accounts')
     const accountHome = join(accountsRoot, 'account-1', 'home')
     mkdirSync(accountHome, { recursive: true })
-    const markerPath = join(accountHome, '.orca-managed-home')
+    const markerPath = join(accountHome, '.whale-managed-home')
     writeFileSync(markerPath, 'account-1\n', 'utf-8')
 
     const options = {

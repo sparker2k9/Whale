@@ -36,7 +36,7 @@ it('keeps a failed turn closed until the next provider cycle, whose wake-up turn
   const frame = (observedAt: number, message: Record<string, unknown>, startsTurn?: true) =>
     journal.handle({
       type: 'message',
-      sessionId: 'orca',
+      sessionId: 'whale',
       observedAt,
       message: { session_id: 'claude-session', parent_tool_use_id: null, ...message },
       ...(startsTurn ? { startsTurn } : {})

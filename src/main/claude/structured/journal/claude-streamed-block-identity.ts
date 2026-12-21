@@ -23,7 +23,7 @@ export type StreamedBlock = {
 }
 
 /** On a stream line, the relay continuation a cut replay moved its message to. */
-export const CLAUDE_RELAY_CONTINUATION_KEY = 'orca_relay_continuation'
+export const CLAUDE_RELAY_CONTINUATION_KEY = 'whale_relay_continuation'
 
 /** `blank` holds the tail of a text block's whitespace until visible text shows. */
 type OpenBlock = StreamedBlock & {

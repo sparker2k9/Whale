@@ -100,7 +100,7 @@ it('imports the unpinned Git worktree bucket only when its path is known', async
 
 it('preserves project and profile isolation', async () => {
   const reconciler = createClaudeAtRestHistoryReconciler()
-  const profile = await mkdtemp(join(tmpdir(), 'orca-claude-profile-b-'))
+  const profile = await mkdtemp(join(tmpdir(), 'whale-claude-profile-b-'))
   extraRoots.push(profile)
   for (const options of [
     { launchDirectory: '/tmp/repo-alpha', transcriptCwd: '/tmp/repo-beta' },
@@ -224,7 +224,7 @@ it('declines incomplete turns, partial JSONL, and auto compact_boundary; syncs o
   expect(await readTexts(journal)).toContain('Done before exit')
 })
 
-it('emits one divider across consecutive external turns or rewind+forward, and a fresh one after an Orca turn', async () => {
+it('emits one divider across consecutive external turns or rewind+forward, and a fresh one after an Whale turn', async () => {
   const rows1 = [...BASE_CLAUDE_ROWS, ...claudeTurn('1', 'd0', 10, 'Ext 1', 'Ext reply 1')]
   const { transcriptPath, record, view, journal, logger } = await setup({
     rows: rows1
@@ -236,7 +236,7 @@ it('emits one divider across consecutive external turns or rewind+forward, and a
   await reconciler.reconcile({ record: view, journal, logger })
   expect(await countStatuses(journal)).toBe(1)
 
-  const orcaView = agentSessionConversationView({
+  const whaleView = agentSessionConversationView({
     ...record,
     providerHandleChain: [
       {
@@ -252,7 +252,7 @@ it('emits one divider across consecutive external turns or rewind+forward, and a
     ...rows2,
     ...claudeTurn('3', 'd2', 20, 'Ext 3', 'Ext reply 3')
   ])
-  await reconciler.reconcile({ record: orcaView, journal, logger })
+  await reconciler.reconcile({ record: whaleView, journal, logger })
   expect(await countStatuses(journal)).toBe(2)
 
   const rw1 = [...BASE_CLAUDE_ROWS, ...claudeTurn('-rw1', 'u0', 10, 'Rewound 1', 'Rewound reply 1')]

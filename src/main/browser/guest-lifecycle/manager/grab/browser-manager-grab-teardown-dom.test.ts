@@ -17,7 +17,7 @@ vi.mock('electron', () => ({
   webContents: { fromId: () => null }
 }))
 
-const HOST_ID = '__orca-grab-host'
+const HOST_ID = '__whale-grab-host'
 
 afterEach(() => {
   vi.unstubAllGlobals()

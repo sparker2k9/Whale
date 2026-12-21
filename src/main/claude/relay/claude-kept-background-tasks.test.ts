@@ -12,7 +12,7 @@ describe('a kept Claude agent across a reattach', () => {
       background: (id) =>
         id === 'b1'
           ? {
-              identity: { provider: 'orca', clientMessageId: 'task:b1' },
+              identity: { provider: 'whale', clientMessageId: 'task:b1' },
               generation: 1,
               linkage: {}
             }

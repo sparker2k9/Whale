@@ -38,7 +38,7 @@ function row(type: 'user' | 'assistant', uuid: string, parentUuid: string | null
 }
 
 it('writes a rewind fork where the chat last launched, so its next launch can resume it', async () => {
-  root = await mkdtemp(join(tmpdir(), 'orca-claude-rewind-'))
+  root = await mkdtemp(join(tmpdir(), 'whale-claude-rewind-'))
   const startHome = join(root, 'claude-profiles', 'account', 'home')
   const systemHome = join(root, 'system-claude')
   await mkdir(join(startHome, 'projects'), { recursive: true })

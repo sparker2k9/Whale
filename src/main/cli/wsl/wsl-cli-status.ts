@@ -2,7 +2,7 @@ import type { CliInstallStatus } from '../../../shared/cli/cli-install-types'
 import { getBridgePathFromCommandPath, getPosixDirname } from './wsl-cli-scripts'
 import { quotePosixShellDoubleQuotedApostrophe } from '../../../shared/shell/launch/shell-argument-quoting'
 
-const WSL_COMMAND_NAME = 'orca-ide'
+const WSL_COMMAND_NAME = 'whale-ide'
 
 export type WslCliRunOptions = {
   /** Only the `$PATH` check needs it; everything else reads $HOME or absolute paths. */
@@ -49,21 +49,21 @@ export async function readWslCliCommandFile(
     distro,
     [
       `if [ -L ${quotePosixShellDoubleQuotedApostrophe(commandPath)} ]; then`,
-      '  printf __ORCA_NOT_FILE__',
+      '  printf __WHALE_NOT_FILE__',
       `elif [ ! -e ${quotePosixShellDoubleQuotedApostrophe(commandPath)} ]; then`,
-      '  printf __ORCA_MISSING__',
+      '  printf __WHALE_MISSING__',
       `elif [ ! -f ${quotePosixShellDoubleQuotedApostrophe(commandPath)} ]; then`,
-      '  printf __ORCA_NOT_FILE__',
+      '  printf __WHALE_NOT_FILE__',
       'else',
       `  cat ${quotePosixShellDoubleQuotedApostrophe(commandPath)}`,
       'fi'
     ].join('\n'),
     { loginPath: 'none' }
   )
-  if (output === '__ORCA_MISSING__') {
+  if (output === '__WHALE_MISSING__') {
     return null
   }
-  if (output === '__ORCA_NOT_FILE__') {
+  if (output === '__WHALE_NOT_FILE__') {
     return 'not_file'
   }
   return output
@@ -119,7 +119,7 @@ export function unsupportedWslCliStatus(
   }
 }
 
-/** The distro was deleted (`wsl --unregister`), so nothing of Orca's is left in it. */
+/** The distro was deleted (`wsl --unregister`), so nothing of Whale's is left in it. */
 export function deletedDistroWslCliStatus(distro: string): CliInstallStatus {
   return {
     platform: 'linux',
@@ -183,7 +183,7 @@ export async function resolveReadyWslCliState(args: {
     return {
       status: unsupportedWslCliStatus(
         hostStatus.unsupportedReason ?? 'launcher_missing',
-        hostStatus.detail ?? 'The Windows Orca CLI launcher is missing.'
+        hostStatus.detail ?? 'The Windows Whale CLI launcher is missing.'
       )
     }
   }
@@ -212,7 +212,7 @@ export async function resolveReadyWslCliState(args: {
     return {
       status: unsupportedWslCliStatus(
         'launcher_missing',
-        'WSL Windows interop is unavailable; Orca cannot launch the Windows CLI from WSL.'
+        'WSL Windows interop is unavailable; Whale cannot launch the Windows CLI from WSL.'
       )
     }
   }

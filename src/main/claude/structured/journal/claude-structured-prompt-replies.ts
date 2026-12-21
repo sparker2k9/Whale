@@ -24,7 +24,7 @@ export type ClaudeApprovalDecision = (typeof CLAUDE_APPROVAL_DECISIONS)[number]
 function isClaudeMcpElicitationItemId(sessionId: string, itemId: string): boolean {
   const identity = parseAgentJournalItemKey(itemId)
   return (
-    identity?.provider === 'orca' &&
+    identity?.provider === 'whale' &&
     identity.clientMessageId.startsWith(
       `claude-prompt:${sessionId}:${CLAUDE_MCP_ELICITATION_PROMPT_PREFIX}`
     )

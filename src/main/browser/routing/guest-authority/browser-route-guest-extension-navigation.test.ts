@@ -30,7 +30,7 @@ function makeRouteGuestState(options: {
       options.registered === false
         ? null
         : {
-            partition: 'persist:orca-browser-v1-abc123',
+            partition: 'persist:whale-browser-v1-abc123',
             browserPageId: 'page-1',
             pageHostGeneration: 1,
             rendererWebContentsId: 10,

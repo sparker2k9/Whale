@@ -58,11 +58,11 @@ export function getManagedScript(
       // Permission hooks fail closed on empty stdout, including skip paths.
       'echo {}',
       ...(skipExternal ? buildWindowsClaudeVSCodeHookGuardLines() : []),
-      // CLAUDE_CODE_SUBPROCESS_ENV_SCRUB drops ORCA_PANE_KEY; restore it before any guard reads it.
+      // CLAUDE_CODE_SUBPROCESS_ENV_SCRUB drops WHALE_PANE_KEY; restore it before any guard reads it.
       ...buildWindowsScrubSafeEnvRestoreLines(),
-      // Refresh endpoint coordinates for PTYs surviving an Orca restart.
+      // Refresh endpoint coordinates for PTYs surviving an Whale restart.
       WINDOWS_HOOK_ENDPOINT_LOAD_COMMAND,
-      // Outside an Orca pane the caller may abandon stdin; exit before owning it (#11549).
+      // Outside an Whale pane the caller may abandon stdin; exit before owning it (#11549).
       ...buildWindowsHookEnvironmentGuardLines(),
       WINDOWS_CLAUDE_BACKGROUND_JOB_GUARD,
       ...(skipExternal
@@ -85,10 +85,10 @@ export function getManagedScript(
     '#!/bin/sh',
     // Permission hooks fail closed on empty stdout, including skip paths.
     ...(decides ? buildPosixClaudeDecisionPreludeLines() : ['printf "{}\\n"']),
-    // CLAUDE_CODE_SUBPROCESS_ENV_SCRUB drops ORCA_PANE_KEY; restore it before any guard or spool reads it.
+    // CLAUDE_CODE_SUBPROCESS_ENV_SCRUB drops WHALE_PANE_KEY; restore it before any guard or spool reads it.
     ...buildPosixScrubSafeEnvRestoreLines(),
     ...buildPosixHookPayloadCapture('exit', POSIX_HOOK_STDIN_EXEC),
-    // A VS Code extension session can inherit the launching Orca pane's hook credentials.
+    // A VS Code extension session can inherit the launching Whale pane's hook credentials.
     ...(skipExternal ? buildPosixClaudeVSCodeHookGuardLines() : []),
     ...(decides ? buildPosixClaudeDecisionModeLines() : []),
     ...(skipExternal
@@ -109,11 +109,11 @@ export function getManagedScript(
     ...buildPosixHookMetadataCacheLines(),
     ...(source === 'claude' ? buildHookProcessCapture({ reuseOnToolEvents: decides }) : []),
     // Surviving PTYs need fresh endpoint coordinates; suppress errors and survive outer set -e.
-    'if [ -n "$ORCA_AGENT_HOOK_ENDPOINT" ] && [ -r "$ORCA_AGENT_HOOK_ENDPOINT" ]; then',
-    '  unset ORCA_AGENT_HOOK_TRANSPORT',
-    '  . "$ORCA_AGENT_HOOK_ENDPOINT" 2>/dev/null || :',
+    'if [ -n "$WHALE_AGENT_HOOK_ENDPOINT" ] && [ -r "$WHALE_AGENT_HOOK_ENDPOINT" ]; then',
+    '  unset WHALE_AGENT_HOOK_TRANSPORT',
+    '  . "$WHALE_AGENT_HOOK_ENDPOINT" 2>/dev/null || :',
     'fi',
-    'if [ -z "$ORCA_AGENT_HOOK_PORT" ] || [ -z "$ORCA_AGENT_HOOK_TOKEN" ] || [ -z "$ORCA_PANE_KEY" ]; then',
+    'if [ -z "$WHALE_AGENT_HOOK_PORT" ] || [ -z "$WHALE_AGENT_HOOK_TOKEN" ] || [ -z "$WHALE_PANE_KEY" ]; then',
     '  spool_hook_event',
     '  exit 0',
     'fi',
@@ -121,7 +121,7 @@ export function getManagedScript(
     ...(decides
       ? wrapPosixClaudeDecisionPost(
           buildPosixAgentHookPostCommand(source, {
-            decisionHeaderVar: 'orca_hook_decides',
+            decisionHeaderVar: 'whale_hook_decides',
             cachedMetadata: true
           })
         )

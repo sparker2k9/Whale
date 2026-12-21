@@ -16,7 +16,7 @@ const MAX_OPEN_ITEMS = 256
 /** A running command's row is saved at checkpoints, so its output is held like streamed text. */
 const HELD_ITEM_TYPES: ReadonlySet<string> = new Set([...CODEX_TEXT_ITEM_TYPES, 'commandExecution'])
 
-/** `turn` is absent on Orca's own continuation start, which a turn's end in its thread ends. */
+/** `turn` is absent on Whale's own continuation start, which a turn's end in its thread ends. */
 type TrackedItem = {
   /** Its own `id` and `threadId` fields, as they appear in its completion. */
   ends: readonly string[]
@@ -36,7 +36,7 @@ function itemKey(line: string): (TrackedItem & { key: string; running: boolean }
   const item = jsonProperty(params, 'item')
   const threadId = jsonProperty(params, 'threadId')
   const threadItem = readCodexThreadItem(item)
-  // Orca's cut marker names its item by `itemId`, as a delta does.
+  // Whale's cut marker names its item by `itemId`, as a delta does.
   const id = jsonProperty(item, 'id') ?? jsonProperty(params, 'itemId')
   const status = jsonProperty(item, 'status')
   const type = jsonProperty(item, 'type')

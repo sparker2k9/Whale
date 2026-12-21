@@ -46,7 +46,7 @@ afterEach(() => {
 })
 
 it('refuses to mirror over an existing runtime config edited between promotion and mirror reads', () => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'orca-mirror-fence-')))
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'whale-mirror-fence-')))
   try {
     const runtimeHomePath = join(root, 'managed')
     const systemHomePath = join(root, 'system')
@@ -92,7 +92,7 @@ it('refuses to mirror over an existing runtime config edited between promotion a
 })
 
 it('refuses to overwrite a runtime config created between promotion absent read and mirror read', () => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'orca-mirror-fence-create-')))
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'whale-mirror-fence-create-')))
   try {
     const runtimeHomePath = join(root, 'managed')
     const systemHomePath = join(root, 'system')
@@ -124,7 +124,7 @@ it('refuses to overwrite a runtime config created between promotion absent read 
 })
 
 it('retries promotion when system config symlink retargets before atomic publish', () => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'orca-promotion-retarget-')))
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'whale-promotion-retarget-')))
   try {
     const runtimeHomePath = join(root, 'managed')
     const systemHomePath = join(root, 'system')
@@ -164,7 +164,7 @@ it('retries promotion when system config symlink retargets before atomic publish
 })
 
 it('retries promotion when a newer runtime edit lands before canonical publish', () => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'orca-promotion-newer-runtime-')))
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'whale-promotion-newer-runtime-')))
   try {
     const runtimeHomePath = join(root, 'managed')
     const systemHomePath = join(root, 'system')

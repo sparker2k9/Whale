@@ -90,14 +90,14 @@ export class CodexManagedHomePath {
       })
     }
     if (
-      !wslInfo.linuxPath.includes('/.local/share/orca/codex-accounts/') ||
+      !wslInfo.linuxPath.includes('/.local/share/whale/codex-accounts/') ||
       !wslInfo.linuxPath.endsWith('/home')
     ) {
-      throw new Error('Managed WSL Codex home is outside Orca account storage.')
+      throw new Error('Managed WSL Codex home is outside Whale account storage.')
     }
     if (
       expectedAccountId !== undefined &&
-      !wslInfo.linuxPath.endsWith(`/.local/share/orca/codex-accounts/${expectedAccountId}/home`)
+      !wslInfo.linuxPath.endsWith(`/.local/share/whale/codex-accounts/${expectedAccountId}/home`)
     ) {
       throw new Error('Managed WSL Codex home does not match its persisted account ID.')
     }
@@ -115,9 +115,9 @@ export class CodexManagedHomePath {
     if (!this.pathsEqual(account.managedHomePath, expectedPath)) {
       throw originalError
     }
-    // Recreate missing homes only at this account's exact persisted Orca path.
+    // Recreate missing homes only at this account's exact persisted Whale path.
     mkdirSync(expectedPath, { recursive: true })
-    writeFileSync(join(expectedPath, '.orca-managed-home'), `${account.id}\n`, 'utf-8')
+    writeFileSync(join(expectedPath, '.whale-managed-home'), `${account.id}\n`, 'utf-8')
     return this.assert(expectedPath, account.id)
   }
 
@@ -129,7 +129,7 @@ export class CodexManagedHomePath {
       account.managedHomeRuntime !== 'wsl' ||
       account.wslDistro !== wslInfo.distro ||
       account.wslLinuxHomePath !== wslInfo.linuxPath ||
-      !wslInfo.linuxPath.endsWith(`/.local/share/orca/codex-accounts/${account.id}/home`)
+      !wslInfo.linuxPath.endsWith(`/.local/share/whale/codex-accounts/${account.id}/home`)
     ) {
       return
     }
@@ -140,7 +140,7 @@ export class CodexManagedHomePath {
         'set -euo pipefail',
         `candidate=${quotePosixShell(wslInfo.linuxPath)}`,
         `expected_marker=${quotePosixShell(account.id)}`,
-        'marker="$candidate/.orca-managed-home"',
+        'marker="$candidate/.whale-managed-home"',
         'if [ -e "$candidate" ] && [ ! -f "$marker" ]; then exit 41; fi',
         'if [ -f "$marker" ] && [ "$(cat "$marker")" != "$expected_marker" ]; then exit 42; fi',
         'mkdir -p -- "$candidate"',
@@ -168,10 +168,10 @@ export class CodexManagedHomePath {
           [
             'set -euo pipefail',
             `candidate=${quotePosixShell(wslInfo.linuxPath)}`,
-            'managed_root="${HOME%/}/.local/share/orca/codex-accounts"',
+            'managed_root="${HOME%/}/.local/share/whale/codex-accounts"',
             'candidate_real=$(readlink -f -- "$candidate")',
             'managed_root_real=$(readlink -f -- "$managed_root")',
-            'test -f "$candidate_real/.orca-managed-home"',
+            'test -f "$candidate_real/.whale-managed-home"',
             ...(expectedAccountId === undefined
               ? [
                   'case "$candidate_real" in "$managed_root_real"/*/home) printf "%s\\n" "$candidate_real" ;; *) exit 35 ;; esac'
@@ -179,7 +179,7 @@ export class CodexManagedHomePath {
               : [
                   `expected_marker=${quotePosixShell(expectedAccountId)}`,
                   'test "$candidate_real" = "$managed_root_real/$expected_marker/home"',
-                  'test "$(cat "$candidate_real/.orca-managed-home")" = "$expected_marker"',
+                  'test "$(cat "$candidate_real/.whale-managed-home")" = "$expected_marker"',
                   'printf "%s\\n" "$candidate_real"'
                 ])
           ].join('\n')
@@ -190,7 +190,7 @@ export class CodexManagedHomePath {
       }
       return toWindowsWslPath(canonicalLinuxPath, wslInfo.distro)
     } catch (error) {
-      throw new Error('Managed WSL Codex home is outside Orca account storage.', {
+      throw new Error('Managed WSL Codex home is outside Whale account storage.', {
         cause: error
       })
     }
@@ -202,14 +202,14 @@ export class CodexManagedHomePath {
     expectedAccountId?: string
   ): string {
     if (linuxPath.split('/').includes('..')) {
-      throw new Error('Managed WSL Codex home is outside Orca account storage.')
+      throw new Error('Managed WSL Codex home is outside Whale account storage.')
     }
     if (!existsSync(candidatePath)) {
       throw new Error('Managed Codex home directory does not exist on disk.')
     }
-    const markerPath = join(candidatePath, '.orca-managed-home')
+    const markerPath = join(candidatePath, '.whale-managed-home')
     if (!existsSync(markerPath)) {
-      throw new Error('Managed Codex home is missing Orca ownership marker.')
+      throw new Error('Managed Codex home is missing Whale ownership marker.')
     }
     if (
       expectedAccountId !== undefined &&

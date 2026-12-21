@@ -243,7 +243,7 @@ describe('codex rows across a reattach', () => {
         method: 'item/agentMessage/delta',
         params: { ...at, itemId: 'msg_0', delta: text }
       })
-    // The last run saved "Hello " before Orca quit.
+    // The last run saved "Hello " before Whale quit.
     const first = translatorFor()
     const send = (translator: typeof first, line: string) => {
       const { method, params }: { method: string; params: Record<string, unknown> } =

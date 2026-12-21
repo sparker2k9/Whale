@@ -1,7 +1,7 @@
 import { readdir, readFile, stat } from 'node:fs/promises'
 import { userInfo } from 'node:os'
 import { join } from 'node:path'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@whale/process-host'
 import { withTimeout } from '../../../shared/concurrency/promise-timeout-fallback'
 import { parseWslUncPath } from '../../../shared/file-access/wsl-paths'
 import {

@@ -33,13 +33,13 @@ it('keeps an account edit saved between the sync’s read and its write', () => 
   write(source, { model: 'opus', effort: 'low', theme: 'light' })
   expect(syncClaudeProfileSettings(source, target, record)).toBe('synced')
 
-  write(target, { model: 'sonnet', effort: 'low', theme: 'custom:orca' })
+  write(target, { model: 'sonnet', effort: 'low', theme: 'custom:whale' })
   write(source, { model: 'opus', effort: 'high', theme: 'dark' })
   let edited = false
   onRead.current = (file) => {
     if (file === target && !edited) {
       edited = true
-      write(target, { model: 'haiku', effort: 'low', theme: 'custom:orca' })
+      write(target, { model: 'haiku', effort: 'low', theme: 'custom:whale' })
     }
   }
   expect(syncClaudeProfileSettings(source, target, record)).toBe('synced')

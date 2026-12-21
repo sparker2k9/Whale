@@ -1,5 +1,5 @@
-import { spawnProcess } from '@orca/process-host'
-import { buildWindowsCmdShimCommandLine } from '@orca/process-host/windows-command-line'
+import { spawnProcess } from '@whale/process-host'
+import { buildWindowsCmdShimCommandLine } from '@whale/process-host/windows-command-line'
 import { withCliRuntimeOnPath } from '../../../shared/shell/command-resolution/node-cli-command-resolution'
 import {
   buildWindowsHostInteractiveLoginSpawn,

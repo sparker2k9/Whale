@@ -10,7 +10,7 @@ import {
 } from './claude-transcript-item-reader'
 import { parseJournalHistoryMutations } from '../../native-chat/agent-session-journal/writing/journal-writer-step'
 
-const SESSION = 'orca-chat'
+const SESSION = 'whale-chat'
 const PROVIDER = '2abbdce5-4589-40ed-b849-0cec8fcfda83'
 const at = (second: number) => `2026-11-25T10:00:${String(second).padStart(2, '0')}.000Z`
 
@@ -136,7 +136,7 @@ describe('Claude compaction rows on transcript catch-up', () => {
     expect(unseen.compactions.map((row) => agentJournalItemKey(row.identity))).toEqual([liveKey])
   })
 
-  it('leaves boundaries Orca already showed, or could have, to the live writer', async () => {
+  it('leaves boundaries Whale already showed, or could have, to the live writer', async () => {
     // Older builds saved /compact under the command's own key and no automatic row at all.
     const savedTurn = await catchUp(
       [prompt('u1', null, 1), boundary('b1', 'u1', 2)],
@@ -163,12 +163,12 @@ describe('Claude compaction rows on transcript catch-up', () => {
     )
     expect(beforeSaved.keys).not.toContain(liveKey)
 
-    // Orca's /compact wrote its own row live, which catch-up cannot see before the command row.
+    // Whale's /compact wrote its own row live, which catch-up cannot see before the command row.
     const manual = await catchUp([prompt('u1', null, 1), ...manualCompact('u1')], [])
     expect(manual.compactions).toEqual([])
   })
 
-  it("adds nothing for Orca's own /compact, including what its hooks printed", async () => {
+  it("adds nothing for Whale's own /compact, including what its hooks printed", async () => {
     const userRow = (text: string): AgentJournalItemBody => ({
       kind: 'message',
       role: 'user',

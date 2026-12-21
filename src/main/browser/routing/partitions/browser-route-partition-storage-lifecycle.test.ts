@@ -25,13 +25,13 @@ function deferred<T = void>() {
 }
 
 const IDENTITY = {
-  orcaProfileId: 'orca-profile-1',
+  whaleProfileId: 'whale-profile-1',
   browserProfileId: 'default',
   authorityConnectionIdentity: 'conn-1',
   executionHostIdentity: 'host-1'
 }
 const STORAGE_SCOPE = deriveBrowserRoutePartitionStorageScope({
-  orcaProfileId: 'orca-profile-1',
+  whaleProfileId: 'whale-profile-1',
   environmentId: 'env-1'
 })
 const PROXY = { host: '127.0.0.1' as const, port: 41001 }
@@ -43,7 +43,7 @@ describe('route partition storage retirement ownership', () => {
   let registry: BrowserRouteSessionRegistry
 
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), 'orca-route-retirement-'))
+    dir = mkdtempSync(join(tmpdir(), 'whale-route-retirement-'))
     storageData = new Map()
     let retainCheck = (_partition: string) => false
     bindingStore = new BrowserRoutePartitionBindingStore({

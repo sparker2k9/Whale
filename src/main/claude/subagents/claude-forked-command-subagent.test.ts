@@ -71,7 +71,7 @@ function run(frames: Record<string, unknown>[]) {
   const childWork = new ClaudeChildWorkDecoder(journal.taskInvocations)
   const evidence = frames.flatMap((message) => {
     childWork.observe(message)
-    journal.handle({ type: 'message', sessionId: 'orca', observedAt: 1_000, message })
+    journal.handle({ type: 'message', sessionId: 'whale', observedAt: 1_000, message })
     return childWork.drain(1_000)
   })
   return { items, evidence }

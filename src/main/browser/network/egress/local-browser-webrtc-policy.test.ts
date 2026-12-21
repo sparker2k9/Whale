@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { EventEmitter } from 'node:events'
 import { app, powerMonitor, session } from 'electron'
-import { ORCA_BROWSER_PARTITION } from '../../../../shared/browser/browser-session-partition'
+import { WHALE_BROWSER_PARTITION } from '../../../../shared/browser/browser-session-partition'
 import { PROXY_PROBE_URL } from '../../../network/proxy-policy-resolution'
 import { applyProxySettingsToSession } from '../../../network/proxy-settings'
 import {
@@ -131,20 +131,20 @@ describe('local browser WebRTC proxy policy hardening (STA-21528, STA-21529)', (
     for (const cleanup of cleanups.splice(0)) {
       cleanup()
     }
-    const localSession = getFakeSession(ORCA_BROWSER_PARTITION)
+    const localSession = getFakeSession(WHALE_BROWSER_PARTITION)
     localSession.setProxyMock.mockReset().mockResolvedValue(undefined)
     localSession.resolveProxyMock.mockReset().mockResolvedValue('DIRECT')
     await applyProxySettingsToSession(localSession, {}, { env: {} }).catch(() => {})
   })
 
   it('fails closed when a resolvable HTTP(S) subframe navigation lacks frameTreeNodeId until did-stop-loading (STA-21529)', async () => {
-    const localSession = getFakeSession(ORCA_BROWSER_PARTITION)
+    const localSession = getFakeSession(WHALE_BROWSER_PARTITION)
     localSession.resolveProxyMock.mockImplementation(async (url: string) =>
       url.startsWith('https://proxied-frame.example.com/') ? 'PROXY corp.example:8080' : 'DIRECT'
     )
     await applyProxySettingsToSession(localSession, {}, { env: {} })
 
-    const tab = attachGuest(ORCA_BROWSER_PARTITION, 'https://direct.example.com/app')
+    const tab = attachGuest(WHALE_BROWSER_PARTITION, 'https://direct.example.com/app')
     cleanups.push(() => tab.close())
     await vi.waitFor(() => expect(tab.getWebRTCIPHandlingPolicy()).toBe('default'))
 
@@ -184,12 +184,12 @@ describe('local browser WebRTC proxy policy hardening (STA-21528, STA-21529)', (
   })
 
   it('probes only the newly attached guest plus baseline without fencing direct siblings unless baseline turns proxied (STA-21528)', async () => {
-    const localSession = getFakeSession(ORCA_BROWSER_PARTITION)
+    const localSession = getFakeSession(WHALE_BROWSER_PARTITION)
     await applyProxySettingsToSession(localSession, {}, { env: {} })
 
-    const tab1 = attachGuest(ORCA_BROWSER_PARTITION, 'https://tab-1.example.com/call')
-    const tab2 = attachGuest(ORCA_BROWSER_PARTITION, 'https://tab-2.example.com/call')
-    const tab3 = attachGuest(ORCA_BROWSER_PARTITION, 'https://tab-3.example.com/call')
+    const tab1 = attachGuest(WHALE_BROWSER_PARTITION, 'https://tab-1.example.com/call')
+    const tab2 = attachGuest(WHALE_BROWSER_PARTITION, 'https://tab-2.example.com/call')
+    const tab3 = attachGuest(WHALE_BROWSER_PARTITION, 'https://tab-3.example.com/call')
     cleanups.push(
       () => tab1.close(),
       () => tab2.close(),
@@ -211,7 +211,7 @@ describe('local browser WebRTC proxy policy hardening (STA-21528, STA-21529)', (
         })
     )
 
-    const tab4 = attachGuest(ORCA_BROWSER_PARTITION, 'https://tab-4.example.com/new')
+    const tab4 = attachGuest(WHALE_BROWSER_PARTITION, 'https://tab-4.example.com/new')
     cleanups.push(() => tab4.close())
 
     expect(tab4.getWebRTCIPHandlingPolicy()).toBe('disable_non_proxied_udp')
@@ -233,7 +233,7 @@ describe('local browser WebRTC proxy policy hardening (STA-21528, STA-21529)', (
 
     // If PROXY_PROBE_URL turns proxied during a new tab attach, ALL tracked guests are fenced immediately.
     localSession.resolveProxyMock.mockResolvedValue('PROXY os-mid-session.example:8080')
-    const tab5 = attachGuest(ORCA_BROWSER_PARTITION, 'https://tab-5.example.com/new')
+    const tab5 = attachGuest(WHALE_BROWSER_PARTITION, 'https://tab-5.example.com/new')
     cleanups.push(() => tab5.close())
     await vi.waitFor(() => {
       expect(tab1.getWebRTCIPHandlingPolicy()).toBe('disable_non_proxied_udp')
@@ -247,7 +247,7 @@ describe('local browser WebRTC proxy policy hardening (STA-21528, STA-21529)', (
     const tab6PolicyCalls: WebRtcPolicy[] = []
     localSession.resolveProxyMock.mockResolvedValue('DIRECT')
     const tab6 = new FakeGuestWebContents(
-      session.fromPartition(ORCA_BROWSER_PARTITION),
+      session.fromPartition(WHALE_BROWSER_PARTITION),
       'https://tab-6.example.com/new'
     )
     const origSetPolicy = tab6.setWebRTCIPHandlingPolicy
@@ -273,13 +273,13 @@ describe('local browser WebRTC proxy policy hardening (STA-21528, STA-21529)', (
 
   it('coalesces focus bursts into one trailing check, deduplicates shared URLs, and keeps wake/unlock/online immediate (STA-21528)', async () => {
     vi.useFakeTimers()
-    const localSession = getFakeSession(ORCA_BROWSER_PARTITION)
+    const localSession = getFakeSession(WHALE_BROWSER_PARTITION)
     await applyProxySettingsToSession(localSession, {}, { env: {} })
 
     const sharedTabs = Array.from({ length: 5 }, (_, idx) =>
-      attachGuest(ORCA_BROWSER_PARTITION, `https://shared.example.com/room/${idx}`)
+      attachGuest(WHALE_BROWSER_PARTITION, `https://shared.example.com/room/${idx}`)
     )
-    const otherTab = attachGuest(ORCA_BROWSER_PARTITION, 'https://other.example.com/page')
+    const otherTab = attachGuest(WHALE_BROWSER_PARTITION, 'https://other.example.com/page')
     cleanups.push(...sharedTabs.map((tab) => () => tab.close()), () => otherTab.close())
     await vi.advanceTimersByTimeAsync(0)
     for (const tab of [...sharedTabs, otherTab]) {
@@ -356,10 +356,10 @@ describe('local browser WebRTC proxy policy hardening (STA-21528, STA-21529)', (
 
   it('re-verifies when focus lands during an in-flight session pass and verifies guests attached mid-pass (STA-21528)', async () => {
     vi.useFakeTimers()
-    const localSession = getFakeSession(ORCA_BROWSER_PARTITION)
+    const localSession = getFakeSession(WHALE_BROWSER_PARTITION)
     await applyProxySettingsToSession(localSession, {}, { env: {} })
 
-    const tab1 = attachGuest(ORCA_BROWSER_PARTITION, 'https://direct-1.example.com/call')
+    const tab1 = attachGuest(WHALE_BROWSER_PARTITION, 'https://direct-1.example.com/call')
     cleanups.push(() => tab1.close())
     await vi.advanceTimersByTimeAsync(0)
     expect(tab1.getWebRTCIPHandlingPolicy()).toBe('default')
@@ -379,7 +379,7 @@ describe('local browser WebRTC proxy policy hardening (STA-21528, STA-21529)', (
     expect(pending.map((entry) => entry.url)).toEqual(['https://direct-1.example.com/'])
 
     // Attach tab2 while the session pass is still in flight; tab2 stays fenced until finally runs its probe.
-    const tab2 = attachGuest(ORCA_BROWSER_PARTITION, 'https://direct-2.example.com/new')
+    const tab2 = attachGuest(WHALE_BROWSER_PARTITION, 'https://direct-2.example.com/new')
     cleanups.push(() => tab2.close())
     expect(tab2.getWebRTCIPHandlingPolicy()).toBe('disable_non_proxied_udp')
 
@@ -407,7 +407,7 @@ describe('local browser WebRTC proxy policy hardening (STA-21528, STA-21529)', (
     pending.shift()!.resolve('DIRECT')
     await vi.advanceTimersByTimeAsync(0)
 
-    const tab3 = attachGuest(ORCA_BROWSER_PARTITION, 'https://direct-3.example.com/mid-pass')
+    const tab3 = attachGuest(WHALE_BROWSER_PARTITION, 'https://direct-3.example.com/mid-pass')
     cleanups.push(() => tab3.close())
     expect(tab3.getWebRTCIPHandlingPolicy()).toBe('disable_non_proxied_udp')
 
@@ -425,10 +425,10 @@ describe('local browser WebRTC proxy policy hardening (STA-21528, STA-21529)', (
 
   it('fences verified siblings on 5s attach baseline timeout and recovers when stalled baseline settles direct (STA-21631)', async () => {
     vi.useFakeTimers()
-    const localSession = getFakeSession(ORCA_BROWSER_PARTITION)
+    const localSession = getFakeSession(WHALE_BROWSER_PARTITION)
     await applyProxySettingsToSession(localSession, {}, { env: {} })
 
-    const siblingTab = attachGuest(ORCA_BROWSER_PARTITION, 'https://sibling.example.com/call')
+    const siblingTab = attachGuest(WHALE_BROWSER_PARTITION, 'https://sibling.example.com/call')
     cleanups.push(() => siblingTab.close())
     await vi.advanceTimersByTimeAsync(0)
     expect(siblingTab.getWebRTCIPHandlingPolicy()).toBe('default')
@@ -442,7 +442,7 @@ describe('local browser WebRTC proxy policy hardening (STA-21528, STA-21529)', (
           resolveHungBaseline = resolve
         })
     )
-    const hungAttachTab = attachGuest(ORCA_BROWSER_PARTITION, 'https://hung-attach.example.com/')
+    const hungAttachTab = attachGuest(WHALE_BROWSER_PARTITION, 'https://hung-attach.example.com/')
     cleanups.push(() => hungAttachTab.close())
     expect(hungAttachTab.getWebRTCIPHandlingPolicy()).toBe('disable_non_proxied_udp')
     expect(siblingTab.getWebRTCIPHandlingPolicy()).toBe('default')
@@ -468,7 +468,7 @@ describe('local browser WebRTC proxy policy hardening (STA-21528, STA-21529)', (
         })
     )
     const proxiedAttachTab = attachGuest(
-      ORCA_BROWSER_PARTITION,
+      WHALE_BROWSER_PARTITION,
       'https://proxied-attach.example.com/'
     )
     cleanups.push(() => proxiedAttachTab.close())
@@ -486,7 +486,7 @@ describe('local browser WebRTC proxy policy hardening (STA-21528, STA-21529)', (
 
   it('caps native baseline admissions, frees active URL slots past timeout while bounding total unsettled calls, and keeps generations monotonic across empty-session prune (STA-21637)', async () => {
     vi.useFakeTimers()
-    const localSession = getFakeSession(ORCA_BROWSER_PARTITION)
+    const localSession = getFakeSession(WHALE_BROWSER_PARTITION)
     await applyProxySettingsToSession(localSession, {}, { env: {} })
 
     // 1. Native baseline admissions are capped at 2 unsettled calls even across repeated timeouts and generations.
@@ -501,7 +501,7 @@ describe('local browser WebRTC proxy policy hardening (STA-21528, STA-21529)', (
       return Promise.resolve('DIRECT')
     })
 
-    const baselineTab = attachGuest(ORCA_BROWSER_PARTITION, 'https://baseline-cap.example.com/')
+    const baselineTab = attachGuest(WHALE_BROWSER_PARTITION, 'https://baseline-cap.example.com/')
     cleanups.push(() => baselineTab.close())
     for (let i = 0; i < 6; i++) {
       await vi.advanceTimersByTimeAsync(RESOLVE_PROXY_TIMEOUT_MS)
@@ -523,7 +523,7 @@ describe('local browser WebRTC proxy policy hardening (STA-21528, STA-21529)', (
     // 2. 8 hung non-baseline URL probes release active slots past caller timeout so healthy URLs still succeed,
     // while total unsettled native URL calls remain capped at 16 across passes.
     const eightHungTabs = Array.from({ length: 8 }, (_, idx) =>
-      attachGuest(ORCA_BROWSER_PARTITION, `https://hung-wave-${idx}.example.com/page`)
+      attachGuest(WHALE_BROWSER_PARTITION, `https://hung-wave-${idx}.example.com/page`)
     )
     cleanups.push(...eightHungTabs.map((tab) => () => tab.close()))
     await vi.advanceTimersByTimeAsync(0)
@@ -545,7 +545,7 @@ describe('local browser WebRTC proxy policy hardening (STA-21528, STA-21529)', (
 
     // Healthy tab opens while the 8 hung URL probes are still unsettled past caller timeout: MUST succeed!
     const healthyTab = attachGuest(
-      ORCA_BROWSER_PARTITION,
+      WHALE_BROWSER_PARTITION,
       'https://healthy-after-timeout.example.com/call'
     )
     cleanups.push(() => healthyTab.close())
@@ -554,7 +554,7 @@ describe('local browser WebRTC proxy policy hardening (STA-21528, STA-21529)', (
 
     // Total unsettled native non-baseline URL calls remain hard-capped at 16 even under 20 more hung URLs + repeat passes.
     const extraHungTabs = Array.from({ length: 20 }, (_, idx) =>
-      attachGuest(ORCA_BROWSER_PARTITION, `https://extra-hung-${idx}.example.com/page`)
+      attachGuest(WHALE_BROWSER_PARTITION, `https://extra-hung-${idx}.example.com/page`)
     )
     cleanups.push(...extraHungTabs.map((tab) => () => tab.close()))
     await vi.advanceTimersByTimeAsync(RESOLVE_PROXY_PASS_TIMEOUT_MS)
@@ -589,7 +589,7 @@ describe('local browser WebRTC proxy policy hardening (STA-21528, STA-21529)', (
       }
       return Promise.resolve('DIRECT')
     })
-    const repeatHungTab = attachGuest(ORCA_BROWSER_PARTITION, 'https://repeat-hung.example.com/a')
+    const repeatHungTab = attachGuest(WHALE_BROWSER_PARTITION, 'https://repeat-hung.example.com/a')
     cleanups.push(() => repeatHungTab.close())
     for (let i = 0; i < 5; i++) {
       await vi.advanceTimersByTimeAsync(RESOLVE_PROXY_TIMEOUT_MS)
@@ -600,7 +600,7 @@ describe('local browser WebRTC proxy policy hardening (STA-21528, STA-21529)', (
     expect(repeatHungTab.getWebRTCIPHandlingPolicy()).toBe('disable_non_proxied_udp')
 
     const healthyAlongsideRepeatTab = attachGuest(
-      ORCA_BROWSER_PARTITION,
+      WHALE_BROWSER_PARTITION,
       'https://healthy-alongside.example.com/call'
     )
     cleanups.push(() => healthyAlongsideRepeatTab.close())
@@ -626,7 +626,7 @@ describe('local browser WebRTC proxy policy hardening (STA-21528, STA-21529)', (
         })
     )
     const closingOnlyTab = attachGuest(
-      ORCA_BROWSER_PARTITION,
+      WHALE_BROWSER_PARTITION,
       'https://reused-session.example.com/'
     )
     expect(resolveStalePreCloseBaseline).toBeTypeOf('function')
@@ -634,7 +634,7 @@ describe('local browser WebRTC proxy policy hardening (STA-21528, STA-21529)', (
 
     // OS proxy turns on while session has 0 guests, then a new tab attaches on the same Session.
     localSession.resolveProxyMock.mockResolvedValue('PROXY post-close-os-proxy.example:8080')
-    const freshTab = attachGuest(ORCA_BROWSER_PARTITION, 'https://reused-session.example.com/')
+    const freshTab = attachGuest(WHALE_BROWSER_PARTITION, 'https://reused-session.example.com/')
     cleanups.push(() => freshTab.close())
 
     // Resolving the stale pre-close promise as DIRECT must NOT coalesce with or unlock freshTab.
@@ -657,14 +657,14 @@ describe('local browser WebRTC proxy policy hardening (STA-21528, STA-21529)', (
       return Promise.resolve('DIRECT')
     })
 
-    const oldTab = attachGuest(ORCA_BROWSER_PARTITION, 'https://old-entry.example.com/')
+    const oldTab = attachGuest(WHALE_BROWSER_PARTITION, 'https://old-entry.example.com/')
     await vi.advanceTimersByTimeAsync(RESOLVE_PROXY_TIMEOUT_MS)
     reverifyLocalBrowserWebRtcPolicies()
     expect(stalledBaselines).toHaveLength(2)
 
     // Close oldTab (prunes entry E1 while E1's session pass is still awaiting), then attach newTab (creates E2).
     oldTab.close()
-    const newTab = attachGuest(ORCA_BROWSER_PARTITION, 'https://new-entry.example.com/')
+    const newTab = attachGuest(WHALE_BROWSER_PARTITION, 'https://new-entry.example.com/')
     cleanups.push(() => newTab.close())
     expect(newTab.getWebRTCIPHandlingPolicy()).toBe('disable_non_proxied_udp')
 
@@ -681,7 +681,7 @@ describe('local browser WebRTC proxy policy hardening (STA-21528, STA-21529)', (
 
   it('does not join a retired non-baseline probe after waiter timeout, replaces it safely, and still enforces per-URL cap within the same generation', async () => {
     vi.useFakeTimers()
-    const localSession = getFakeSession(ORCA_BROWSER_PARTITION)
+    const localSession = getFakeSession(WHALE_BROWSER_PARTITION)
     await applyProxySettingsToSession(localSession, {}, { env: {} })
 
     const retryUrl = 'https://same-gen-retry.example.com/'
@@ -699,7 +699,7 @@ describe('local browser WebRTC proxy policy hardening (STA-21528, STA-21529)', (
     })
 
     // 1. tabA starts probe #1 for retryUrl and times out at 5s (retiring probe #1's active slot in the same generation).
-    const tabA = attachGuest(ORCA_BROWSER_PARTITION, 'https://same-gen-retry.example.com/a')
+    const tabA = attachGuest(WHALE_BROWSER_PARTITION, 'https://same-gen-retry.example.com/a')
     cleanups.push(() => tabA.close())
     await vi.advanceTimersByTimeAsync(0)
     expect(urlResolvers).toHaveLength(1)
@@ -708,7 +708,7 @@ describe('local browser WebRTC proxy policy hardening (STA-21528, STA-21529)', (
     expect(tabA.getWebRTCIPHandlingPolicy()).toBe('disable_non_proxied_udp')
 
     // 2. Same-generation retry on tabB must NOT join retired probe #1; it must dispatch a fresh probe #2.
-    const tabB = attachGuest(ORCA_BROWSER_PARTITION, 'https://same-gen-retry.example.com/b')
+    const tabB = attachGuest(WHALE_BROWSER_PARTITION, 'https://same-gen-retry.example.com/b')
     cleanups.push(() => tabB.close())
     await vi.advanceTimersByTimeAsync(0)
     expect(urlResolvers).toHaveLength(2)
@@ -719,7 +719,7 @@ describe('local browser WebRTC proxy policy hardening (STA-21528, STA-21529)', (
     resolveRetiredProbe1('PROXY retired-stale.example:8080')
     await vi.advanceTimersByTimeAsync(0)
 
-    const tabC = attachGuest(ORCA_BROWSER_PARTITION, 'https://same-gen-retry.example.com/c')
+    const tabC = attachGuest(WHALE_BROWSER_PARTITION, 'https://same-gen-retry.example.com/c')
     cleanups.push(() => tabC.close())
     await vi.advanceTimersByTimeAsync(0)
     expect(urlResolvers).toHaveLength(2)
@@ -733,17 +733,17 @@ describe('local browser WebRTC proxy policy hardening (STA-21528, STA-21529)', (
     // 4. If 2 same-generation probes for the same URL both time out and remain unsettled,
     // a 3rd same-generation retry must respect MAX_UNSETTLED_PROBES_PER_URL = 2 and fail closed.
     urlResolvers.length = 0
-    const tabD = attachGuest(ORCA_BROWSER_PARTITION, 'https://same-gen-retry.example.com/d')
+    const tabD = attachGuest(WHALE_BROWSER_PARTITION, 'https://same-gen-retry.example.com/d')
     cleanups.push(() => tabD.close())
     await vi.advanceTimersByTimeAsync(RESOLVE_PROXY_TIMEOUT_MS)
     expect(urlResolvers).toHaveLength(1)
 
-    const tabE = attachGuest(ORCA_BROWSER_PARTITION, 'https://same-gen-retry.example.com/e')
+    const tabE = attachGuest(WHALE_BROWSER_PARTITION, 'https://same-gen-retry.example.com/e')
     cleanups.push(() => tabE.close())
     await vi.advanceTimersByTimeAsync(RESOLVE_PROXY_TIMEOUT_MS)
     expect(urlResolvers).toHaveLength(2)
 
-    const tabF = attachGuest(ORCA_BROWSER_PARTITION, 'https://same-gen-retry.example.com/f')
+    const tabF = attachGuest(WHALE_BROWSER_PARTITION, 'https://same-gen-retry.example.com/f')
     cleanups.push(() => tabF.close())
     await vi.advanceTimersByTimeAsync(RESOLVE_PROXY_TIMEOUT_MS)
     expect(urlResolvers).toHaveLength(2)
@@ -756,15 +756,18 @@ describe('local browser WebRTC proxy policy hardening (STA-21528, STA-21529)', (
   })
 
   it('checks baseline on about:blank attach and preserves non-DIRECT baseline even if the initiating guest closes mid-probe', async () => {
-    const localSession = getFakeSession(ORCA_BROWSER_PARTITION)
+    const localSession = getFakeSession(WHALE_BROWSER_PARTITION)
     await applyProxySettingsToSession(localSession, {}, { env: {} })
 
-    const directSibling = attachGuest(ORCA_BROWSER_PARTITION, 'https://direct-sibling.example.com/')
+    const directSibling = attachGuest(
+      WHALE_BROWSER_PARTITION,
+      'https://direct-sibling.example.com/'
+    )
     cleanups.push(() => directSibling.close())
     await vi.waitFor(() => expect(directSibling.getWebRTCIPHandlingPolicy()).toBe('default'))
 
     // 1. Attaching about:blank when baseline is DIRECT keeps blankTab fenced and sibling at default.
-    const blankDirect = attachGuest(ORCA_BROWSER_PARTITION, 'about:blank')
+    const blankDirect = attachGuest(WHALE_BROWSER_PARTITION, 'about:blank')
     cleanups.push(() => blankDirect.close())
     await vi.waitFor(() =>
       expect(localSession.resolveProxyMock).toHaveBeenCalledWith(PROXY_PROBE_URL)
@@ -775,7 +778,7 @@ describe('local browser WebRTC proxy policy hardening (STA-21528, STA-21529)', (
     // 2. Attaching about:blank after OS proxy turns on MUST still probe baseline and fence verified siblings.
     localSession.resolveProxyMock.mockClear()
     localSession.resolveProxyMock.mockResolvedValue('PROXY os-on-blank.example:8080')
-    const blankProxied = attachGuest(ORCA_BROWSER_PARTITION, 'about:blank')
+    const blankProxied = attachGuest(WHALE_BROWSER_PARTITION, 'about:blank')
     cleanups.push(() => blankProxied.close())
     await vi.waitFor(() => {
       expect(directSibling.getWebRTCIPHandlingPolicy()).toBe('disable_non_proxied_udp')
@@ -795,7 +798,7 @@ describe('local browser WebRTC proxy policy hardening (STA-21528, STA-21529)', (
           resolvePendingBaseline = resolve
         })
     )
-    const closingGuest = attachGuest(ORCA_BROWSER_PARTITION, 'https://closing-tab.example.com/')
+    const closingGuest = attachGuest(WHALE_BROWSER_PARTITION, 'https://closing-tab.example.com/')
     expect(resolvePendingBaseline).toBeTypeOf('function')
     closingGuest.close()
 
@@ -806,7 +809,7 @@ describe('local browser WebRTC proxy policy hardening (STA-21528, STA-21529)', (
   })
 
   it('deduplicates concurrent in-flight resolveProxy calls for the same URL within a session generation', async () => {
-    const localSession = getFakeSession(ORCA_BROWSER_PARTITION)
+    const localSession = getFakeSession(WHALE_BROWSER_PARTITION)
     await applyProxySettingsToSession(localSession, {}, { env: {} })
 
     const pending: { url: string; resolve: (value: string) => void }[] = []
@@ -818,8 +821,8 @@ describe('local browser WebRTC proxy policy hardening (STA-21528, STA-21529)', (
         })
     )
 
-    const tabA = attachGuest(ORCA_BROWSER_PARTITION, 'https://dedupe.example.com/a')
-    const tabB = attachGuest(ORCA_BROWSER_PARTITION, 'https://dedupe.example.com/b')
+    const tabA = attachGuest(WHALE_BROWSER_PARTITION, 'https://dedupe.example.com/a')
+    const tabB = attachGuest(WHALE_BROWSER_PARTITION, 'https://dedupe.example.com/b')
     cleanups.push(
       () => tabA.close(),
       () => tabB.close()

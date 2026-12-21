@@ -52,7 +52,7 @@ function pickerPage(): Electron.WebContents {
           }
           if (action === 'teardown') {
             // The ended wait is reported after the guest answers the arm that replaced its picker.
-            setTimeout(() => endWait({ __orcaCancelled: true }), 0)
+            setTimeout(() => endWait({ __whaleCancelled: true }), 0)
           }
           return true
         }

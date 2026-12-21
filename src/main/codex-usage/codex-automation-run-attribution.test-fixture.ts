@@ -8,7 +8,7 @@ import type { CodexUsagePersistedState } from './types'
 
 export const BOT_CODEX_THREAD_ID = '019a8f2e-3b6c-7d10-9e4f-5a6b7c8d9e0f'
 /** Codex keys the bot folder by `repoId::path`, never by `folder:<id>`. */
-const BOT_FOLDER_USAGE_WORKTREE_ID = 'repo-1::/home/me/.orca/bots/scout'
+const BOT_FOLDER_USAGE_WORKTREE_ID = 'repo-1::/home/me/.whale/bots/scout'
 const BOT_CODEX_LAST_TURN_AT = Date.parse('2026-12-03T11:05:40.000Z')
 export const BOT_CODEX_FIRST_TURN_AT = BOT_RUN_STARTED_AT + 5_000
 

@@ -116,7 +116,7 @@ describe('shared Codex app-servers', () => {
     expect(askedB).toEqual(['account/chatgptAuthTokens/refresh'])
   })
 
-  it("gives each chat's threads that chat's own Orca identity, not the server's", async () => {
+  it("gives each chat's threads that chat's own Whale identity, not the server's", async () => {
     const { servers, pool } = fakeCodex()
     const launchA = launch()
     const launchB = launch()
@@ -126,10 +126,10 @@ describe('shared Codex app-servers', () => {
     await startThread(connB)
     const sessionIds = servers[0]!.requests
       .filter((r) => r.method === 'thread/start')
-      .map((r) => field(r.params, 'config', 'shell_environment_policy.set.ORCA_AGENT_SESSION_ID'))
+      .map((r) => field(r.params, 'config', 'shell_environment_policy.set.WHALE_AGENT_SESSION_ID'))
     expect(sessionIds).toEqual([
-      launchA.env.ORCA_AGENT_SESSION_ID,
-      launchB.env.ORCA_AGENT_SESSION_ID
+      launchA.env.WHALE_AGENT_SESSION_ID,
+      launchB.env.WHALE_AGENT_SESSION_ID
     ])
   })
 
@@ -826,7 +826,7 @@ describe('shared Codex app-servers', () => {
       )
       // A fallback would try to spawn this missing command and fail differently.
       await expect(
-        open({ command: 'orca-test-no-such-codex', args: [], cwd: process.cwd() }, {})
+        open({ command: 'whale-test-no-such-codex', args: [], cwd: process.cwd() }, {})
       ).rejects.toBeInstanceOf(CodexSharedServerUncontainedError)
       expect(opensSharedCodexServer(open)).toBe(true)
     })

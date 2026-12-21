@@ -44,7 +44,7 @@ function edges(frames: Record<string, unknown>[], ownerOf?: (toolUseId: string) 
   const decoder = new ClaudeChildWorkDecoder(journal.taskInvocations)
   return frames.flatMap((message) => {
     decoder.observe(message, ownerOf)
-    journal.handle({ type: 'message', sessionId: 'orca', observedAt: 1_000, message })
+    journal.handle({ type: 'message', sessionId: 'whale', observedAt: 1_000, message })
     return decoder.drain(1_000)
   })
 }
@@ -56,7 +56,7 @@ function residencies(frames: Record<string, unknown>[]) {
   const decoder = new ClaudeChildWorkDecoder(journal.taskInvocations)
   return frames.flatMap((message) => {
     decoder.observe(message)
-    journal.handle({ type: 'message', sessionId: 'orca', observedAt: 1_000, message })
+    journal.handle({ type: 'message', sessionId: 'whale', observedAt: 1_000, message })
     return decoder
       .drain(1_000)
       .flatMap((edge) =>
@@ -439,7 +439,7 @@ describe('the returned-call mark', () => {
     const decoder = new ClaudeChildWorkDecoder(journal.taskInvocations)
     for (const message of frames) {
       decoder.observe(message)
-      journal.handle({ type: 'message', sessionId: 'orca', observedAt: 1_000, message })
+      journal.handle({ type: 'message', sessionId: 'whale', observedAt: 1_000, message })
       decoder.drain(1_000)
     }
     return decoder

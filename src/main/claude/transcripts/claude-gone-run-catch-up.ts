@@ -1,4 +1,4 @@
-// A Claude run that ended while Orca was closed may have finished its turn in its own transcript.
+// A Claude run that ended while Whale was closed may have finished its turn in its own transcript.
 // Read that file (no Claude process) before the death settlement, so a finished turn isn't cut.
 
 import { join } from 'node:path'
@@ -105,7 +105,7 @@ export async function proveClaudeGoneRunUsageLimit(
       kind: 'usage-limit',
       completedAt: Math.max(end.at, input.began),
       durationMs: end.durationMs,
-      statusItemId: itemKey({ provider: 'orca', clientMessageId }),
+      statusItemId: itemKey({ provider: 'whale', clientMessageId }),
       statusBody: end.limitRow,
       settlementId: `claude-transcript-turn-end:${rid}`
     }

@@ -25,12 +25,12 @@ import { scanCodexUsageFiles } from './scanner'
 
 let fakeHomeDir: string
 let userDataDir: string
-const previousUserDataPath = process.env.ORCA_USER_DATA_PATH
+const previousUserDataPath = process.env.WHALE_USER_DATA_PATH
 
 beforeEach(() => {
-  fakeHomeDir = mkdtempSync(join(tmpdir(), 'orca-codex-archive-home-'))
-  userDataDir = mkdtempSync(join(tmpdir(), 'orca-codex-archive-user-data-'))
-  process.env.ORCA_USER_DATA_PATH = userDataDir
+  fakeHomeDir = mkdtempSync(join(tmpdir(), 'whale-codex-archive-home-'))
+  userDataDir = mkdtempSync(join(tmpdir(), 'whale-codex-archive-user-data-'))
+  process.env.WHALE_USER_DATA_PATH = userDataDir
   homedirMock.mockReturnValue(fakeHomeDir)
 })
 
@@ -38,9 +38,9 @@ afterEach(() => {
   rmSync(fakeHomeDir, { recursive: true, force: true })
   rmSync(userDataDir, { recursive: true, force: true })
   if (previousUserDataPath === undefined) {
-    delete process.env.ORCA_USER_DATA_PATH
+    delete process.env.WHALE_USER_DATA_PATH
   } else {
-    process.env.ORCA_USER_DATA_PATH = previousUserDataPath
+    process.env.WHALE_USER_DATA_PATH = previousUserDataPath
   }
 })
 
@@ -109,10 +109,10 @@ it('scans archived roots only where they are real directories', () => {
   mkdirSync(systemArchived, { recursive: true })
   const accountHome = join(userDataDir, 'codex-accounts', 'acct-1', 'home')
   mkdirSync(join(accountHome, 'archived_sessions'), { recursive: true })
-  writeFileSync(join(accountHome, '.orca-managed-home'), 'acct-1\n')
+  writeFileSync(join(accountHome, '.whale-managed-home'), 'acct-1\n')
   const linkedHome = join(userDataDir, 'codex-accounts', 'acct-2', 'home')
   mkdirSync(linkedHome, { recursive: true })
-  writeFileSync(join(linkedHome, '.orca-managed-home'), 'acct-2\n')
+  writeFileSync(join(linkedHome, '.whale-managed-home'), 'acct-2\n')
   symlinkSync(systemArchived, join(linkedHome, 'archived_sessions'), linkType)
 
   const directories = getCodexSessionDirectories()

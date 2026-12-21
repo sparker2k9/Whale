@@ -43,7 +43,7 @@ const { syncSystemCodexResourcesIntoManagedHome } = await import('./codex-home-p
 let root: string
 
 beforeEach(() => {
-  root = mkdtempSync(join(tmpdir(), 'orca-codex-skills-link-'))
+  root = mkdtempSync(join(tmpdir(), 'whale-codex-skills-link-'))
   homedirMock.mockReturnValue(join(root, 'user'))
   mkdirSync(join(root, 'user', '.codex', 'skills', 'my-skill'), { recursive: true })
 })

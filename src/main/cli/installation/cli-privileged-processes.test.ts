@@ -9,7 +9,7 @@ const { runProcess } = vi.hoisted(() => ({
   }))
 }))
 
-vi.mock('@orca/process-host', () => ({ runProcess }))
+vi.mock('@whale/process-host', () => ({ runProcess }))
 
 import { writeWindowsUserPath } from './cli-privileged-processes'
 
@@ -26,7 +26,7 @@ describe('writeWindowsUserPath', () => {
   it('writes an expandable Path as ExpandString, failing loudly, then broadcasts', async () => {
     const script = await writtenScript(`"%LOCALAPPDATA%\\agy\\bin";C:\\O'Brien\\bin`, true)
     expect(script).toContain(
-      "$ErrorActionPreference = 'Stop'; [Microsoft.Win32.Registry]::SetValue('HKEY_CURRENT_USER\\Environment', 'Path', '\"%LOCALAPPDATA%\\agy\\bin\";C:\\O''Brien\\bin', [Microsoft.Win32.RegistryValueKind]::ExpandString); [Environment]::SetEnvironmentVariable('OrcaUserPathBroadcast', $null, 'User')"
+      "$ErrorActionPreference = 'Stop'; [Microsoft.Win32.Registry]::SetValue('HKEY_CURRENT_USER\\Environment', 'Path', '\"%LOCALAPPDATA%\\agy\\bin\";C:\\O''Brien\\bin', [Microsoft.Win32.RegistryValueKind]::ExpandString); [Environment]::SetEnvironmentVariable('WhaleUserPathBroadcast', $null, 'User')"
     )
     expect(script).not.toContain("SetEnvironmentVariable('Path'")
   })

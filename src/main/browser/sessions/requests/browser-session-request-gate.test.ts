@@ -132,7 +132,7 @@ describe('attachGuestFileProtocolRequestGate', () => {
   })
 
   it('checks file subresources against the committed page, not a pushState-rewritten URL', async () => {
-    tempRoot = await mkdtemp(join(tmpdir(), 'orca-file-gate-'))
+    tempRoot = await mkdtemp(join(tmpdir(), 'whale-file-gate-'))
     const previewDir = join(tempRoot, 'preview')
     await mkdir(previewDir)
     const secretPath = join(tempRoot, 'secret.txt')
@@ -157,7 +157,7 @@ describe('attachGuestFileProtocolRequestGate', () => {
   })
 
   async function reportFixture(): Promise<Record<string, string>> {
-    tempRoot = await mkdtemp(join(tmpdir(), 'orca-file-root-'))
+    tempRoot = await mkdtemp(join(tmpdir(), 'whale-file-root-'))
     const reportDir = join(tempRoot, 'report')
     await mkdir(join(reportDir, 'sub'), { recursive: true })
     await mkdir(join(reportDir, 'assets'))

@@ -75,7 +75,7 @@ function harness() {
 it('shows a long reply’s paused tail from memory before saving it at the 10 s max dirty age', () => {
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'performance'] })
   const run = harness()
-  const identity = { provider: 'orca' as const, clientMessageId: 'reply' }
+  const identity = { provider: 'whale' as const, clientMessageId: 'reply' }
   const prefix = 'a'.repeat(20000)
   run.checkpoints.append(identity, prefix)
   vi.advanceTimersByTime(60)
@@ -99,7 +99,7 @@ it('throttles 4 KB and 16 KB streamed replies to ~5 and ~6 checkpoints while kee
 
   // 4 KB reply streamed over ~12.8 s (64 chars per 200 ms)
   const fourKb = harness()
-  const id4 = { provider: 'orca' as const, clientMessageId: 'reply-4k' }
+  const id4 = { provider: 'whale' as const, clientMessageId: 'reply-4k' }
   let expected4 = ''
   for (let i = 0; i < 64; i += 1) {
     const chunk = String.fromCharCode(65 + (i % 26)).repeat(64)
@@ -115,7 +115,7 @@ it('throttles 4 KB and 16 KB streamed replies to ~5 and ~6 checkpoints while kee
 
   // 16 KB reply streamed over ~10 s (160 chars per 100 ms)
   const sixteenKb = harness()
-  const id16 = { provider: 'orca' as const, clientMessageId: 'reply-16k' }
+  const id16 = { provider: 'whale' as const, clientMessageId: 'reply-16k' }
   let expected16 = ''
   for (let i = 0; i < 102; i += 1) {
     const chunk = String.fromCharCode(97 + (i % 26)).repeat(160)
@@ -136,7 +136,7 @@ it('throttles 4 KB and 16 KB streamed replies to ~5 and ~6 checkpoints while kee
 it('bounds hard-crash exposure to 2 s after a burst and flushes immediately on relay ack', () => {
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'performance'] })
   const run = harness()
-  const identity = { provider: 'orca' as const, clientMessageId: 'burst' }
+  const identity = { provider: 'whale' as const, clientMessageId: 'burst' }
   run.checkpoints.append(identity, 'a'.repeat(100))
   vi.advanceTimersByTime(60)
   expect(run.saved).toHaveLength(1)
@@ -165,7 +165,7 @@ it('bounds hard-crash exposure to 2 s after a burst and flushes immediately on r
 it('bounds slow-stream hard-crash loss to 10 s with ~5 mid-stream writes over 50 s', () => {
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'performance'] })
   const run = harness()
-  const identity = { provider: 'orca' as const, clientMessageId: 'slow-stream' }
+  const identity = { provider: 'whale' as const, clientMessageId: 'slow-stream' }
   let expected = ''
   let dirtySince: number | null = null
   let maxUnsavedAgeMs = 0
@@ -203,9 +203,9 @@ it('bounds slow-stream hard-crash loss to 10 s with ~5 mid-stream writes over 50
 it('preserves full buffered text when coalescer eviction drops the oldest stream', () => {
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'performance'] })
   const run = harness()
-  const oldest = { provider: 'orca' as const, clientMessageId: 'stream-0' }
+  const oldest = { provider: 'whale' as const, clientMessageId: 'stream-0' }
   for (let i = 0; i < 256; i += 1) {
-    const id = i === 0 ? oldest : { provider: 'orca' as const, clientMessageId: `stream-${i}` }
+    const id = i === 0 ? oldest : { provider: 'whale' as const, clientMessageId: `stream-${i}` }
     run.checkpoints.append(id, 'x'.repeat(64))
   }
   run.checkpoints.flush()
@@ -214,7 +214,7 @@ it('preserves full buffered text when coalescer eviction drops the oldest stream
   run.checkpoints.append(oldest, ' UNSAVED TAIL')
   vi.advanceTimersByTime(60)
   run.checkpoints.append(
-    { provider: 'orca' as const, clientMessageId: 'stream-256' },
+    { provider: 'whale' as const, clientMessageId: 'stream-256' },
     'y'.repeat(64)
   )
   run.checkpoints.finish({ completedAt: 5_000 })

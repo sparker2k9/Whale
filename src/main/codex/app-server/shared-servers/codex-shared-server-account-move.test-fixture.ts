@@ -48,9 +48,9 @@ export async function openAccountMoveRig(opts: {
   relayPatch?: () => Record<string, unknown>
   rig?: Omit<RigOptions, 'attach' | 'beforeAttach'>
 }) {
-  const root = await mkdtemp(join(tmpdir(), 'orca-codex-account-move-'))
+  const root = await mkdtemp(join(tmpdir(), 'whale-codex-account-move-'))
   const [A, B, H] = (roots.push(root), [join(root, 'a'), join(root, 'b'), join(root, 'h')])
-  const env = { HOME: H, USERPROFILE: H, CODEX_HOME: '', ORCA_USER_DATA_PATH: join(root, 'ud') }
+  const env = { HOME: H, USERPROFILE: H, CODEX_HOME: '', WHALE_USER_DATA_PATH: join(root, 'ud') }
   Object.entries(env).forEach(([k, v]) => vi.stubEnv(k, v))
   const state = { home: A, attached: true }
   relayed.recordScriptedRelayPlacements()

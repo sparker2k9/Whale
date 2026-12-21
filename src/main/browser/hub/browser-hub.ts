@@ -19,7 +19,7 @@ export {
   whenBrowserSessionsReadyForRestoredTabs
 } from '../sessions/browser-session-startup'
 export { whenBrowserRoutePartitionsReady } from '../routing/partitions/browser-route-partition-retirement-gate'
-export { activeBrowserRoutePartitionOrcaProfileId } from '../routing/partitions/browser-route-partition-binding-runtime'
+export { activeBrowserRoutePartitionWhaleProfileId } from '../routing/partitions/browser-route-partition-binding-runtime'
 export {
   bindWslHostBrowserRoutePartition,
   wslHostBrowserRouteStorage

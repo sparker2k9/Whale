@@ -1,5 +1,5 @@
-import { runProcess } from '@orca/process-host'
-import { windowsPowerShellPath } from '@orca/process-host/windows-system-binary'
+import { runProcess } from '@whale/process-host'
+import { windowsPowerShellPath } from '@whale/process-host/windows-system-binary'
 import { POWERSHELL_UTF8_OUTPUT_PREAMBLE } from '../../../shared/shell/launch/powershell-command-encoding'
 import { quotePowerShellLiteral } from '../../../shared/shell/launch/powershell-native-argument'
 import { WINDOWS_PATH_WRITE_TIMEOUT_MS } from './cli-install-constants'
@@ -40,7 +40,7 @@ function windowsUserPathWriteScript(value: string, expandable: boolean): string 
   return [
     "$ErrorActionPreference = 'Stop'",
     `[Microsoft.Win32.Registry]::SetValue('HKEY_CURRENT_USER\\Environment', 'Path', ${quoted}, [Microsoft.Win32.RegistryValueKind]::ExpandString)`,
-    "[Environment]::SetEnvironmentVariable('OrcaUserPathBroadcast', $null, 'User')"
+    "[Environment]::SetEnvironmentVariable('WhaleUserPathBroadcast', $null, 'User')"
   ].join('; ')
 }
 

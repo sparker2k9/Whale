@@ -33,7 +33,7 @@ const SAVED_ACCOUNT = {
   accountUuid: 'uuid-alice',
   organizationUuid: 'org-1',
   authMethod: 'subscription-oauth' as const,
-  managedAuthPath: '/home/alice/.orca/claude-profiles/acct-1',
+  managedAuthPath: '/home/alice/.whale/claude-profiles/acct-1',
   managedAuthRuntime: 'wsl' as const,
   wslDistro: 'Ubuntu',
   createdAt: 1,
@@ -55,7 +55,7 @@ function makeRouter(settings: TestRouterSettings) {
       agentStatusHooksEnabled: false,
       disabledTuiAgents: []
     }),
-    dataRoot: '/tmp/orca-data'
+    dataRoot: '/tmp/whale-data'
   })
 }
 

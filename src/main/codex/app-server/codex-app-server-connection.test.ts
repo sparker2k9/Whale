@@ -7,7 +7,7 @@ import { spawnCodexAppServerConnection } from './codex-app-server-connection'
 
 describe.skipIf(process.platform === 'win32')('spawnCodexAppServerConnection', () => {
   it('rejects with the recorded spawn failure when the process never got a pid', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'orca-codex-connection-'))
+    const root = await mkdtemp(join(tmpdir(), 'whale-codex-connection-'))
     try {
       await expect(
         spawnCodexAppServerConnection({

@@ -79,15 +79,15 @@ it('settles a prompt Claude dropped on Stop as unrun, never under the result fra
 })
 
 it('rebuilds retired waiters from claudeSnapshot so post-restart echoes settle handed-over sends', async () => {
-  const orcaSessionId = 'orca_session_id:00000000-0000-4000-8000-000000001387'
+  const whaleSessionId = 'whale_session_id:00000000-0000-4000-8000-000000001387'
   const db = new Database(':memory:')
   try {
     migrateJournalDomainSchema(db)
     const epoch = 'epoch-1'
-    const target = { sessionId: orcaSessionId, epoch, ownerToken: 'owner-1' }
+    const target = { sessionId: whaleSessionId, epoch, ownerToken: 'owner-1' }
     db.prepare(
       `INSERT INTO journal_chat_state(workspace_id,session_id,epoch,last_sequence,highest_fence) VALUES(?,?,?,0,1)`
-    ).run('ws-1', orcaSessionId, epoch)
+    ).run('ws-1', whaleSessionId, epoch)
     const run = async (command: Parameters<typeof runJournalSqlCommand>[2]) => {
       db.exec('BEGIN IMMEDIATE')
       try {
@@ -116,7 +116,7 @@ it('rebuilds retired waiters from claudeSnapshot so post-restart echoes settle h
         savedAt,
         facts: {
           identity: {
-            sessionId: orcaSessionId,
+            sessionId: whaleSessionId,
             workspaceId: 'ws-1',
             hostId: 'local',
             agent: 'claude',
@@ -128,7 +128,7 @@ it('rebuilds retired waiters from claudeSnapshot so post-restart echoes settle h
           input: {
             clientMessageId,
             body,
-            payloadFingerprint: agentSessionSendBodyFingerprint(orcaSessionId, body),
+            payloadFingerprint: agentSessionSendBodyFingerprint(whaleSessionId, body),
             fence: 1,
             handoverRecorded: true
           }
@@ -164,7 +164,7 @@ it('rebuilds retired waiters from claudeSnapshot so post-restart echoes settle h
 
     const reads = journalSqlReads(
       { point: async (req) => readJournalSqlPoint(db, req) },
-      orcaSessionId
+      whaleSessionId
     )
     const plan = db
       .prepare(
@@ -173,7 +173,7 @@ it('rebuilds retired waiters from claudeSnapshot so post-restart echoes settle h
           AND ${SEND_HANDED_OVER_SQL} IS NOT NULL
         ORDER BY ordinal DESC, message_id DESC LIMIT 65`
       )
-      .all(orcaSessionId, epoch)
+      .all(whaleSessionId, epoch)
       .map((row) => String(row.detail))
       .join(' ')
     expect(plan).toContain('journal_submission_unsettled_handed_over')
@@ -192,7 +192,7 @@ it('rebuilds retired waiters from claudeSnapshot so post-restart echoes settle h
       retiredDispatchWaiters: [],
       replayContentFallbackBlocked: false
     } as unknown as ClaudeSession
-    seedRetiredClaudeDispatchWaiters(session, orcaSessionId, snapshot.unansweredSends)
+    seedRetiredClaudeDispatchWaiters(session, whaleSessionId, snapshot.unansweredSends)
 
     const settled: ClaudeLateDispatchOutcome[] = []
     const record = (outcome: ClaudeLateDispatchOutcome) => settled.push(outcome)
@@ -244,7 +244,7 @@ it('rebuilds retired waiters from claudeSnapshot so post-restart echoes settle h
       {
         type: 'command_lifecycle',
         command_uuid: claudePromptUuidForSubmission(
-          orcaSessionId,
+          whaleSessionId,
           agentJournalSubmissionKey('mail-pending')
         ),
         state: 'cancelled',
@@ -265,7 +265,7 @@ it('rebuilds retired waiters from claudeSnapshot so post-restart echoes settle h
       ['mail-unknown', 'unknown mail']
     ] as const) {
       const expectedUuid = claudePromptUuidForSubmission(
-        orcaSessionId,
+        whaleSessionId,
         agentJournalSubmissionKey(id)
       )
       resolveClaudeReplayTurn(

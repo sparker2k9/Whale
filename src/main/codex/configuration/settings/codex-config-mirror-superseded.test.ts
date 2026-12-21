@@ -16,7 +16,7 @@ vi.mock('node:fs', async (importOriginal) => {
 const fs = await vi.importActual<typeof NodeFs>('node:fs')
 
 it('retries the mirror when a save prevents the daemon guard from reaching the managed config', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-config-mirror-'))
+  const dir = mkdtempSync(join(tmpdir(), 'whale-config-mirror-'))
   const runtimeHomePath = join(dir, 'managed-home-'.repeat(10))
   const systemHomePath = join(dir, 'system')
   const runtimeConfig = join(runtimeHomePath, 'config.toml')

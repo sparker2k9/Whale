@@ -1,4 +1,4 @@
-import { setSpawnObserver } from '@orca/process-host/spawn-observer'
+import { setSpawnObserver } from '@whale/process-host/spawn-observer'
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest'
 import { isOwnDarwinConnection, retainDarwinSocketOwnerHelper } from './darwin-socket-owner-helper'
 import { useVouchingSocketOwnerHelper } from './darwin-socket-owner-helper.test-fixture'

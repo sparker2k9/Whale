@@ -1,11 +1,11 @@
 import { app, session } from 'electron'
 import { join } from 'node:path'
-import '../../../../shared/orca-profiles/constants'
-import { ORCA_BROWSER_PARTITION } from '../../../../shared/browser/browser-session-partition'
+import '../../../../shared/whale-profiles/constants'
+import { WHALE_BROWSER_PARTITION } from '../../../../shared/browser/browser-session-partition'
 import {
-  DEFAULT_LOCAL_ORCA_PROFILE_ID,
-  getOrcaProfileBrowserDefaultPartition
-} from '../../../../shared/orca-profiles/orca-profiles'
+  DEFAULT_LOCAL_WHALE_PROFILE_ID,
+  getWhaleProfileBrowserDefaultPartition
+} from '../../../../shared/whale-profiles/whale-profiles'
 import type {
   BrowserSessionProfile,
   BrowserSessionProfileScope
@@ -54,7 +54,7 @@ import { isBrowserExtensionSupportEnabled } from '../../extensions/browser-exten
 type ExtensionIdListUpdate = (byProfile: Record<string, string[]>) => Record<string, string[]>
 
 export type BrowserSessionRegistryProfileOptions = {
-  orcaProfileId: string
+  whaleProfileId: string
   profileDirectory: string
 }
 
@@ -63,9 +63,9 @@ export type BrowserSessionRegistryProfileOptions = {
 class BrowserSessionRegistry {
   private readonly profiles = new BrowserSessionProfileMap()
   private readonly lazyInit = new BrowserSessionLazyInitializer(this.profiles)
-  private activeOrcaProfileId = DEFAULT_LOCAL_ORCA_PROFILE_ID
+  private activeWhaleProfileId = DEFAULT_LOCAL_WHALE_PROFILE_ID
   private metadataPathOverride: string | null = null
-  private defaultPartition = ORCA_BROWSER_PARTITION
+  private defaultPartition = WHALE_BROWSER_PARTITION
   private defaultProfileId: string | null = null
   // Why: profiles change from IPC, the CLI and managed-profile owners; open windows and paired clients only learn of it here.
   onProfilesChanged: (() => void) | null = null
@@ -76,10 +76,10 @@ class BrowserSessionRegistry {
     this.resetDefaultProfile(null)
   }
 
-  configureForOrcaProfile(options: BrowserSessionRegistryProfileOptions): void {
-    this.activeOrcaProfileId = options.orcaProfileId
+  configureForWhaleProfile(options: BrowserSessionRegistryProfileOptions): void {
+    this.activeWhaleProfileId = options.whaleProfileId
     this.metadataPathOverride = join(options.profileDirectory, BROWSER_SESSION_META_FILE_NAME)
-    this.defaultPartition = getOrcaProfileBrowserDefaultPartition(options.orcaProfileId)
+    this.defaultPartition = getWhaleProfileBrowserDefaultPartition(options.whaleProfileId)
     this.profiles.clear()
     this.lazyInit.reset()
     this.defaultProfileId = null
@@ -112,7 +112,7 @@ class BrowserSessionRegistry {
 
   // Restore persisted profile metadata without eagerly materializing Chromium StoragePartitions.
   async initializeBrowserSessionsFromPersistedState(): Promise<boolean> {
-    const { metadataPath, defaultPartition, activeOrcaProfileId } = this
+    const { metadataPath, defaultPartition, activeWhaleProfileId } = this
     const snapshot = await readBrowserSessionSnapshot(metadataPath, defaultPartition, 'startup')
     const { meta, profilesRead } = snapshot
     // Replay cookies before Chromium opens the live DB via session.fromPartition.
@@ -122,7 +122,7 @@ class BrowserSessionRegistry {
         .applyPendingBrowserCookieImports({
           metadataPath,
           defaultPartition,
-          activeOrcaProfileId,
+          activeWhaleProfileId,
           snapshot
         })
         .catch((error: unknown) =>
@@ -251,7 +251,7 @@ class BrowserSessionRegistry {
       clearPendingCookieImport: (partition) => this.clearPendingCookieImport(partition),
       onProfilesChanged: () => this.onProfilesChanged?.(),
       defaultPartition: this.defaultPartition,
-      activeOrcaProfileId: this.activeOrcaProfileId
+      activeWhaleProfileId: this.activeWhaleProfileId
     }
   }
 
@@ -341,7 +341,7 @@ class BrowserSessionRegistry {
   /** False when it rejected an entry: a profile on disk the registry lacks, not a deleted one. */
   hydrateFromPersisted(profiles: BrowserSessionProfile[]): boolean {
     const valid = profiles.filter((profile) =>
-      isValidPersistedBrowserSessionProfile(profile, this.activeOrcaProfileId)
+      isValidPersistedBrowserSessionProfile(profile, this.activeWhaleProfileId)
     )
     for (const profile of valid) {
       this.profiles.set(profile.id, profile)

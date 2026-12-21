@@ -105,11 +105,11 @@ export type ManagedHookEvent = {
 
 export type ClaudeManagedHookPlan = {
   install: readonly ManagedHookEvent[]
-  /** Retire only Orca entries, preserving user hooks. */
+  /** Retire only Whale entries, preserving user hooks. */
   retire: readonly ManagedHookEvent[]
-  /** Retire removes only Orca's entry; leave preserves the entire slot. */
+  /** Retire removes only Whale's entry; leave preserves the entire slot. */
   statusLine: 'install' | 'retire' | 'leave'
-  /** Events whose `async` the plan owns (true: Claude runs it without waiting; it only notifies Orca). */
+  /** Events whose `async` the plan owns (true: Claude runs it without waiting; it only notifies Whale). */
   asyncByEvent?: Readonly<Record<string, boolean>>
 }
 

@@ -1,4 +1,4 @@
-// Guards STA-25020 (#61148): Claude Code starts with Orca MCP servers must not wait on
+// Guards STA-25020 (#61148): Claude Code starts with Whale MCP servers must not wait on
 // mcp-needs-auth-cache.json I/O, must not spawn a cold WSL home probe, and must coalesce bursts
 // and skip rereading unchanged cache files under one profile.
 import type * as FsPromises from 'node:fs/promises'
@@ -71,7 +71,7 @@ vi.mock('../../mcp-servers/terminal/terminal-mcp-launch-files', async (importOri
   return {
     ...real,
     wslGuestDrivePath: (distro: string | null, path: string) =>
-      real.wslGuestDrivePath(distro, path) ?? `/mnt/c/orca-test/${path.split(/[\\/]/).pop()}`
+      real.wslGuestDrivePath(distro, path) ?? `/mnt/c/whale-test/${path.split(/[\\/]/).pop()}`
   }
 })
 
@@ -131,7 +131,7 @@ beforeEach(() => {
   probeState.onGateReached = null
   clearWslHomeCache()
   const userData = tempDir('claude-needs-auth-perf-userdata-')
-  const launcher = join(tempDir('claude-needs-auth-perf-cli-'), 'orca')
+  const launcher = join(tempDir('claude-needs-auth-perf-cli-'), 'whale')
   writeFileSync(launcher, '#!/bin/sh\n')
   setAppEnvironment({
     getPath: () => userData,

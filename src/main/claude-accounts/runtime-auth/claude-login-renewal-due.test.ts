@@ -10,7 +10,7 @@ const MINUTE = 60_000
 describe('claudeLoginRenewalDue', () => {
   let dir: string
   beforeEach(async () => {
-    dir = await mkdtemp(path.join(tmpdir(), 'orca-claude-renewal-'))
+    dir = await mkdtemp(path.join(tmpdir(), 'whale-claude-renewal-'))
   })
   afterEach(async () => {
     await rm(dir, { recursive: true, force: true })

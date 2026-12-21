@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { EventEmitter } from 'node:events'
 import { app, session } from 'electron'
-import { ORCA_BROWSER_PARTITION } from '../../../../shared/browser/browser-session-partition'
+import { WHALE_BROWSER_PARTITION } from '../../../../shared/browser/browser-session-partition'
 import { PROXY_PROBE_URL } from '../../../network/proxy-policy-resolution'
 import { applyProxySettingsToSession } from '../../../network/proxy-settings'
 import {
@@ -99,7 +99,7 @@ describe('local browser WebRTC coalesced probe timeouts and sibling recovery (ST
     for (const cleanup of cleanups.splice(0)) {
       cleanup()
     }
-    const localSession = getFakeSession(ORCA_BROWSER_PARTITION)
+    const localSession = getFakeSession(WHALE_BROWSER_PARTITION)
     localSession.setProxyMock.mockReset().mockResolvedValue(undefined)
     localSession.resolveProxyMock.mockReset().mockResolvedValue('DIRECT')
     await applyProxySettingsToSession(localSession, {}, { env: {} }).catch(() => {})
@@ -124,10 +124,13 @@ describe('local browser WebRTC coalesced probe timeouts and sibling recovery (ST
 
   it('isolates per-caller baseline timeouts, skips already-default guests in sibling recovery, and fails closed on baseline proxy', async () => {
     vi.useFakeTimers()
-    const localSession = getFakeSession(ORCA_BROWSER_PARTITION)
+    const localSession = getFakeSession(WHALE_BROWSER_PARTITION)
     await applyProxySettingsToSession(localSession, {}, { env: {} })
 
-    const siblingTab = attachGuest(ORCA_BROWSER_PARTITION, 'https://sibling-21765.example.com/call')
+    const siblingTab = attachGuest(
+      WHALE_BROWSER_PARTITION,
+      'https://sibling-21765.example.com/call'
+    )
     cleanups.push(() => siblingTab.close())
     await vi.advanceTimersByTimeAsync(0)
     expect(siblingTab.getWebRTCIPHandlingPolicy()).toBe('default')
@@ -144,10 +147,10 @@ describe('local browser WebRTC coalesced probe timeouts and sibling recovery (ST
       return undefined
     })
 
-    const tabA = attachGuest(ORCA_BROWSER_PARTITION, 'https://caller-a.example.com/')
+    const tabA = attachGuest(WHALE_BROWSER_PARTITION, 'https://caller-a.example.com/')
     cleanups.push(() => tabA.close())
     await vi.advanceTimersByTimeAsync(4_000)
-    const tabB = attachGuest(ORCA_BROWSER_PARTITION, 'https://caller-b.example.com/')
+    const tabB = attachGuest(WHALE_BROWSER_PARTITION, 'https://caller-b.example.com/')
     cleanups.push(() => tabB.close())
     expect(baselineResolvers).toHaveLength(1)
 
@@ -173,10 +176,10 @@ describe('local browser WebRTC coalesced probe timeouts and sibling recovery (ST
 
     // 2. If the sibling-recovery pass's baseline probe returns PROXY, already-default tabD MUST still be fenced.
     const proxiedRecoveryBaselines = queueUrlResolvers(localSession, PROXY_PROBE_URL)
-    const tabC = attachGuest(ORCA_BROWSER_PARTITION, 'https://caller-c.example.com/')
+    const tabC = attachGuest(WHALE_BROWSER_PARTITION, 'https://caller-c.example.com/')
     cleanups.push(() => tabC.close())
     await vi.advanceTimersByTimeAsync(4_000)
-    const tabD = attachGuest(ORCA_BROWSER_PARTITION, 'https://caller-d.example.com/')
+    const tabD = attachGuest(WHALE_BROWSER_PARTITION, 'https://caller-d.example.com/')
     cleanups.push(() => tabD.close())
     await vi.advanceTimersByTimeAsync(1_000)
     proxiedRecoveryBaselines[0]!('DIRECT')
@@ -193,10 +196,10 @@ describe('local browser WebRTC coalesced probe timeouts and sibling recovery (ST
 
   it('prevents an older baseline probe settling DIRECT from consuming a newer probe recovery registration or breaking live waiter adoption', async () => {
     vi.useFakeTimers()
-    const localSession = getFakeSession(ORCA_BROWSER_PARTITION)
+    const localSession = getFakeSession(WHALE_BROWSER_PARTITION)
     await applyProxySettingsToSession(localSession, {}, { env: {} })
 
-    const siblingTab = attachGuest(ORCA_BROWSER_PARTITION, 'https://sibling-p1p2.example.com/call')
+    const siblingTab = attachGuest(WHALE_BROWSER_PARTITION, 'https://sibling-p1p2.example.com/call')
     cleanups.push(() => siblingTab.close())
     await vi.advanceTimersByTimeAsync(0)
     expect(siblingTab.getWebRTCIPHandlingPolicy()).toBe('default')
@@ -204,7 +207,7 @@ describe('local browser WebRTC coalesced probe timeouts and sibling recovery (ST
     const baselineResolvers = queueUrlResolvers(localSession, PROXY_PROBE_URL)
 
     // P1 started by tabA at t=0; tabA times out at t=5s (P1 now has 0 live waiters).
-    const tabA = attachGuest(ORCA_BROWSER_PARTITION, 'https://p1-tab.example.com/')
+    const tabA = attachGuest(WHALE_BROWSER_PARTITION, 'https://p1-tab.example.com/')
     cleanups.push(() => tabA.close())
     await vi.advanceTimersByTimeAsync(5_000)
     expect(baselineResolvers).toHaveLength(1)
@@ -212,12 +215,12 @@ describe('local browser WebRTC coalesced probe timeouts and sibling recovery (ST
 
     // P2 started by tabB at t=5.1s; tabC joins P2 at t=9.1s; tabB times out on P2 at t=10.1s.
     await vi.advanceTimersByTimeAsync(100)
-    const tabB = attachGuest(ORCA_BROWSER_PARTITION, 'https://p2-tab-b.example.com/')
+    const tabB = attachGuest(WHALE_BROWSER_PARTITION, 'https://p2-tab-b.example.com/')
     cleanups.push(() => tabB.close())
     expect(baselineResolvers).toHaveLength(2)
 
     await vi.advanceTimersByTimeAsync(4_000)
-    const tabC = attachGuest(ORCA_BROWSER_PARTITION, 'https://p2-tab-c.example.com/')
+    const tabC = attachGuest(WHALE_BROWSER_PARTITION, 'https://p2-tab-c.example.com/')
     cleanups.push(() => tabC.close())
     expect(baselineResolvers).toHaveLength(2)
 
@@ -249,20 +252,20 @@ describe('local browser WebRTC coalesced probe timeouts and sibling recovery (ST
 
   it('keeps superseding focus fail-closed, recovers when all waiters time out, and evicts timed-out non-baseline probes', async () => {
     vi.useFakeTimers()
-    const localSession = getFakeSession(ORCA_BROWSER_PARTITION)
+    const localSession = getFakeSession(WHALE_BROWSER_PARTITION)
     await applyProxySettingsToSession(localSession, {}, { env: {} })
 
-    const siblingTab = attachGuest(ORCA_BROWSER_PARTITION, 'https://sibling-edge.example.com/call')
+    const siblingTab = attachGuest(WHALE_BROWSER_PARTITION, 'https://sibling-edge.example.com/call')
     cleanups.push(() => siblingTab.close())
     await vi.advanceTimersByTimeAsync(0)
 
     // 1. Superseding focus before P1 settles DIRECT keeps coalesced waiter fail-closed.
     const focusBaselines = queueUrlResolvers(localSession, PROXY_PROBE_URL)
     await vi.advanceTimersByTimeAsync(FOCUS_REVERIFY_COOLDOWN_MS)
-    const tabA = attachGuest(ORCA_BROWSER_PARTITION, 'https://focus-a.example.com/')
+    const tabA = attachGuest(WHALE_BROWSER_PARTITION, 'https://focus-a.example.com/')
     cleanups.push(() => tabA.close())
     await vi.advanceTimersByTimeAsync(4_000)
-    const tabB = attachGuest(ORCA_BROWSER_PARTITION, 'https://focus-b.example.com/')
+    const tabB = attachGuest(WHALE_BROWSER_PARTITION, 'https://focus-b.example.com/')
     cleanups.push(() => tabB.close())
     await vi.advanceTimersByTimeAsync(1_000)
 
@@ -285,10 +288,10 @@ describe('local browser WebRTC coalesced probe timeouts and sibling recovery (ST
 
     // 2. When all coalesced baseline waiters time out, late DIRECT settlement still recovers every tab.
     const lateBaselines = queueUrlResolvers(localSession, PROXY_PROBE_URL)
-    const tabC = attachGuest(ORCA_BROWSER_PARTITION, 'https://late-c.example.com/')
+    const tabC = attachGuest(WHALE_BROWSER_PARTITION, 'https://late-c.example.com/')
     cleanups.push(() => tabC.close())
     await vi.advanceTimersByTimeAsync(4_000)
-    const tabD = attachGuest(ORCA_BROWSER_PARTITION, 'https://late-d.example.com/')
+    const tabD = attachGuest(WHALE_BROWSER_PARTITION, 'https://late-d.example.com/')
     cleanups.push(() => tabD.close())
     await vi.advanceTimersByTimeAsync(5_000)
     expect(lateBaselines).toHaveLength(1)
@@ -305,16 +308,16 @@ describe('local browser WebRTC coalesced probe timeouts and sibling recovery (ST
 
     // 3. Timed-out non-baseline probe is evicted for new callers while still settling for existing live waiters.
     const urlResolvers = queueUrlResolvers(localSession, 'https://coalesced-url-21765.example.com/')
-    const tabE = attachGuest(ORCA_BROWSER_PARTITION, 'https://coalesced-url-21765.example.com/e')
+    const tabE = attachGuest(WHALE_BROWSER_PARTITION, 'https://coalesced-url-21765.example.com/e')
     cleanups.push(() => tabE.close())
     await vi.advanceTimersByTimeAsync(4_000)
-    const tabF = attachGuest(ORCA_BROWSER_PARTITION, 'https://coalesced-url-21765.example.com/f')
+    const tabF = attachGuest(WHALE_BROWSER_PARTITION, 'https://coalesced-url-21765.example.com/f')
     cleanups.push(() => tabF.close())
     await vi.advanceTimersByTimeAsync(0)
     expect(urlResolvers).toHaveLength(1)
 
     await vi.advanceTimersByTimeAsync(1_050)
-    const tabG = attachGuest(ORCA_BROWSER_PARTITION, 'https://coalesced-url-21765.example.com/g')
+    const tabG = attachGuest(WHALE_BROWSER_PARTITION, 'https://coalesced-url-21765.example.com/g')
     cleanups.push(() => tabG.close())
     await vi.advanceTimersByTimeAsync(0)
     expect(tabE.getWebRTCIPHandlingPolicy()).toBe('disable_non_proxied_udp')

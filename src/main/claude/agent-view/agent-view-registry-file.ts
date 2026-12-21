@@ -11,7 +11,7 @@ import {
 
 export const MAX_CLAUDE_AGENT_VIEW_SESSIONS = 1024
 
-export function pruneClaudeAgentViewsForCapacity<
+export function pruneClaudeAgentViewsFWhalepacity<
   TSession extends {
     sessionId: string
     seenAt: number

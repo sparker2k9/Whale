@@ -28,7 +28,7 @@ export async function createClaudeGlobalConfig(
   if (parseWslUncPath(configFile) || (await hasClaudeConfigBackup(configFile))) {
     return 'missing-config'
   }
-  const staged = `${configFile}.orca-trust-${randomUUID()}.tmp`
+  const staged = `${configFile}.whale-trust-${randomUUID()}.tmp`
   try {
     try {
       // Claude creates its config owner-only.

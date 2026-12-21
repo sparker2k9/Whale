@@ -20,9 +20,9 @@ export function botRunClaudeUsageState(): ClaudeUsagePersistedState {
         firstTimestamp: new Date(BOT_SESSION_FIRST_TURN_AT).toISOString(),
         lastTimestamp: '2026-12-03T11:05:40.000Z',
         model: 'claude-sonnet-4-6',
-        lastCwd: '/home/me/.orca/bots/scout',
+        lastCwd: '/home/me/.whale/bots/scout',
         lastGitBranch: null,
-        primaryWorktreeId: '8dc3b4b9-5f1e-4c4e-9a5c-1c1d2e3f4a5b::/home/me/.orca/bots/scout',
+        primaryWorktreeId: '8dc3b4b9-5f1e-4c4e-9a5c-1c1d2e3f4a5b::/home/me/.whale/bots/scout',
         primaryRepoId: '8dc3b4b9-5f1e-4c4e-9a5c-1c1d2e3f4a5b',
         turnCount: 2,
         totalInputTokens: 1200,
@@ -32,10 +32,11 @@ export function botRunClaudeUsageState(): ClaudeUsagePersistedState {
         totalCacheWrite1hTokens: 0,
         locationBreakdown: [
           {
-            locationKey: 'worktree:8dc3b4b9-5f1e-4c4e-9a5c-1c1d2e3f4a5b::/home/me/.orca/bots/scout',
-            projectLabel: '.orca/bots/scout',
+            locationKey:
+              'worktree:8dc3b4b9-5f1e-4c4e-9a5c-1c1d2e3f4a5b::/home/me/.whale/bots/scout',
+            projectLabel: '.whale/bots/scout',
             repoId: '8dc3b4b9-5f1e-4c4e-9a5c-1c1d2e3f4a5b',
-            worktreeId: '8dc3b4b9-5f1e-4c4e-9a5c-1c1d2e3f4a5b::/home/me/.orca/bots/scout',
+            worktreeId: '8dc3b4b9-5f1e-4c4e-9a5c-1c1d2e3f4a5b::/home/me/.whale/bots/scout',
             turnCount: 2,
             inputTokens: 1200,
             outputTokens: 300,

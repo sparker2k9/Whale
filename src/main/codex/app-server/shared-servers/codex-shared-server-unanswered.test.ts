@@ -1,4 +1,4 @@
-// @orca-isolated-worker: the quit hand-off case begins process-wide quit, which never resets.
+// @whale-isolated-worker: the quit hand-off case begins process-wide quit, which never resets.
 import { afterEach, expect, it, vi } from 'vitest'
 import {
   beginProviderRelayQuit,

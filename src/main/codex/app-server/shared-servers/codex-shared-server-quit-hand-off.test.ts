@@ -1,4 +1,4 @@
-// @orca-isolated-worker: quit is process-wide and never ends, so this file keeps its own worker.
+// @whale-isolated-worker: quit is process-wide and never ends, so this file keeps its own worker.
 import { afterEach, expect, it, vi } from 'vitest'
 import {
   beginProviderRelayQuit,

@@ -23,16 +23,16 @@ vi.mock('node:os', async (importOriginal) => {
 
 import { runCodexConfigSyncWslPass } from './codex-config-sync-wsl-pass'
 
-const MARKER = '# orca: tab edit kept from before the update'
+const MARKER = '# whale: tab edit kept from before the update'
 
 describe.skipIf(process.platform === 'win32')('WSL Codex settings sync inside the distro', () => {
   let systemHome: string
   let runtimeHome: string
 
   beforeEach(() => {
-    home.path = realpathSync(mkdtempSync(join(tmpdir(), 'orca-wsl-sync-')))
+    home.path = realpathSync(mkdtempSync(join(tmpdir(), 'whale-wsl-sync-')))
     systemHome = join(home.path, '.codex')
-    runtimeHome = join(home.path, '.local/share/orca/codex-accounts/acct/home')
+    runtimeHome = join(home.path, '.local/share/whale/codex-accounts/acct/home')
     mkdirSync(systemHome, { recursive: true })
     mkdirSync(runtimeHome, { recursive: true })
   })
@@ -43,7 +43,7 @@ describe.skipIf(process.platform === 'win32')('WSL Codex settings sync inside th
 
   const writeBaseline = (extra: Record<string, unknown>): void => {
     writeFileSync(
-      join(runtimeHome, '.orca-config-settings-baseline.json'),
+      join(runtimeHome, '.whale-config-settings-baseline.json'),
       JSON.stringify({
         version: 3,
         settings: { model: '"gpt-a"', model_reasoning_effort: '"low"' },
@@ -65,7 +65,7 @@ describe.skipIf(process.platform === 'win32')('WSL Codex settings sync inside th
   const systemToml = (): string => readFileSync(join(systemHome, 'config.toml'), 'utf-8')
   const runtimeToml = (): string => readFileSync(join(runtimeHome, 'config.toml'), 'utf-8')
   const baselineFile = (): Record<string, unknown> =>
-    JSON.parse(readFileSync(join(runtimeHome, '.orca-config-settings-baseline.json'), 'utf-8'))
+    JSON.parse(readFileSync(join(runtimeHome, '.whale-config-settings-baseline.json'), 'utf-8'))
 
   it('promotes a tab edit left pending by the one-way build by rename, and a distro edit wins', () => {
     writeFileSync(
@@ -155,10 +155,10 @@ describe.skipIf(process.platform === 'win32')('WSL Codex settings sync inside th
   })
 
   it('syncs a home whose account store was moved off $HOME through a link', () => {
-    const elsewhere = realpathSync(mkdtempSync(join(tmpdir(), 'orca-wsl-store-')))
+    const elsewhere = realpathSync(mkdtempSync(join(tmpdir(), 'whale-wsl-store-')))
     try {
-      rmSync(join(home.path, '.local/share/orca/codex-accounts'), { recursive: true })
-      symlinkSync(elsewhere, join(home.path, '.local/share/orca/codex-accounts'))
+      rmSync(join(home.path, '.local/share/whale/codex-accounts'), { recursive: true })
+      symlinkSync(elsewhere, join(home.path, '.local/share/whale/codex-accounts'))
       const movedHome = join(elsewhere, 'acct/home')
       mkdirSync(movedHome, { recursive: true })
       writeFileSync(join(systemHome, 'config.toml'), 'model = "gpt-a"\n')

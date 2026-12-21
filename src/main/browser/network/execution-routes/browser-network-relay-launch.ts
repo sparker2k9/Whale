@@ -4,9 +4,9 @@ import type { Readable, Writable } from 'node:stream'
 import { relayBundleCandidates } from '../../../wsl/execution/relay-bundle-paths'
 import { withWslGuestLauncherRevision } from '../../../wsl/execution/wsl-guest-launcher-revision'
 import {
-  orcadPosixNodeRuntimeGlobs,
-  orcadPosixStandaloneBinaryGlobs
-} from '../../../managed-server/install/orcad-node-runtime-globs'
+  whaledPosixNodeRuntimeGlobs,
+  whaledPosixStandaloneBinaryGlobs
+} from '../../../managed-server/install/whaled-node-runtime-globs'
 import {
   WSL_BROWSER_NETWORK_RELAY_BUNDLE_NAME,
   WSL_BROWSER_NETWORK_RELAY_NO_NODE_EXIT_CODE,
@@ -65,16 +65,16 @@ function relayDir(homeDir: string, version: string): string {
 
 /** launch.sh finds its own directory, so one script serves every host's relay home. */
 export function buildBrowserNetworkRelayLaunchScript(version: string): string {
-  // A host may have no system node; fall back to orcad's pinned Node or standalone Bun binary.
-  const [orcadRuntime, orcadMachineRuntimes] = orcadPosixNodeRuntimeGlobs()
-  const [standaloneSlots, machineStandaloneSlots] = orcadPosixStandaloneBinaryGlobs()
+  // A host may have no system node; fall back to whaled's pinned Node or standalone Bun binary.
+  const [whaledRuntime, whaledMachineRuntimes] = whaledPosixNodeRuntimeGlobs()
+  const [standaloneSlots, machineStandaloneSlots] = whaledPosixStandaloneBinaryGlobs()
   return [
     '#!/bin/sh',
     'd="${0%/*}"',
     `v="$(cat "$d/${WSL_BROWSER_NETWORK_RELAY_VERSION_FILE}" 2>/dev/null || true)"`,
     `[ "$v" = '${version}' ] || exit ${WSL_BROWSER_NETWORK_RELAY_STALE_EXIT_CODE}`,
     'n=""',
-    `for c in "$(command -v node 2>/dev/null || true)" "$HOME/.nvm/versions/node"/*/bin/node /usr/local/bin/node /usr/bin/node "$HOME/.local/bin/node" ${orcadRuntime} ${orcadMachineRuntimes}; do`,
+    `for c in "$(command -v node 2>/dev/null || true)" "$HOME/.nvm/versions/node"/*/bin/node /usr/local/bin/node /usr/bin/node "$HOME/.local/bin/node" ${whaledRuntime} ${whaledMachineRuntimes}; do`,
     '  [ -n "$c" ] && [ -x "$c" ] || continue',
     `  if "$c" -e 'process.exit(Number(process.versions.node.split(".")[0])>=18?0:1)' 2>/dev/null; then`,
     '    n="$c"',
@@ -86,7 +86,7 @@ export function buildBrowserNetworkRelayLaunchScript(version: string): string {
     `for c in ${standaloneSlots} ${machineStandaloneSlots}; do`,
     '  [ -n "$c" ] && [ -x "$c" ] || continue',
     `  if [ -f "$(dirname "$c")/.aot" ] && [ "$(cat "$(dirname "$c")/.aot" 2>/dev/null)" = "1" ] && "$c" --version >/dev/null 2>&1; then`,
-    `    exec "$c" --orca-internal-child run-script "$d/${WSL_BROWSER_NETWORK_RELAY_BUNDLE_NAME}"`,
+    `    exec "$c" --whale-internal-child run-script "$d/${WSL_BROWSER_NETWORK_RELAY_BUNDLE_NAME}"`,
     '  fi',
     `  if BUN_BE_BUN=1 "$c" --config=/dev/null --no-env-file -e 'process.exit(Number(process.versions.node.split(".")[0])>=18?0:1)' 2>/dev/null; then`,
     `    exec env BUN_BE_BUN=1 "$c" --config=/dev/null --no-env-file "$d/${WSL_BROWSER_NETWORK_RELAY_BUNDLE_NAME}"`,
@@ -112,13 +112,13 @@ export function buildBrowserNetworkRelayInstallScript(
     `d="${relayDir(homeDir, version)}"`,
     'mkdir -p "$d"',
     // macOS 12 and older only decode with -D; a rejected -d reads nothing, leaving the input for it.
-    '{ base64 -d 2>/dev/null || base64 -D; } > "$d/bundle.$$.tmp" << \'ORCA_EOF_BUNDLE\'',
+    '{ base64 -d 2>/dev/null || base64 -D; } > "$d/bundle.$$.tmp" << \'WHALE_EOF_BUNDLE\'',
     encoded,
-    'ORCA_EOF_BUNDLE',
+    'WHALE_EOF_BUNDLE',
     `mv "$d/bundle.$$.tmp" "$d/${WSL_BROWSER_NETWORK_RELAY_BUNDLE_NAME}"`,
-    'cat > "$d/launch.$$.tmp" << \'ORCA_EOF_LAUNCH\'',
+    'cat > "$d/launch.$$.tmp" << \'WHALE_EOF_LAUNCH\'',
     buildBrowserNetworkRelayLaunchScript(version).trimEnd(),
-    'ORCA_EOF_LAUNCH',
+    'WHALE_EOF_LAUNCH',
     'mv "$d/launch.$$.tmp" "$d/launch.sh"',
     'chmod 700 "$d/launch.sh"',
     `printf '%s' '${version}' > "$d/${WSL_BROWSER_NETWORK_RELAY_VERSION_FILE}"`,

@@ -7,7 +7,7 @@ import {
 } from './codex-real-home-path'
 
 const originalCodexHome = process.env.CODEX_HOME
-const originalOrcaCodexHome = process.env.ORCA_CODEX_HOME
+const originalWhaleCodexHome = process.env.WHALE_CODEX_HOME
 
 afterEach(() => {
   if (originalCodexHome === undefined) {
@@ -15,25 +15,25 @@ afterEach(() => {
   } else {
     process.env.CODEX_HOME = originalCodexHome
   }
-  if (originalOrcaCodexHome === undefined) {
-    delete process.env.ORCA_CODEX_HOME
+  if (originalWhaleCodexHome === undefined) {
+    delete process.env.WHALE_CODEX_HOME
   } else {
-    process.env.ORCA_CODEX_HOME = originalOrcaCodexHome
+    process.env.WHALE_CODEX_HOME = originalWhaleCodexHome
   }
 })
 
 describe('Codex custom home override Windows env case sensitivity', () => {
-  const customHome = join(tmpdir(), 'orca-custom-codex-home')
+  const customHome = join(tmpdir(), 'whale-custom-codex-home')
 
-  it('reads CODEX_HOME and ORCA_CODEX_HOME case-insensitively on win32', () => {
+  it('reads CODEX_HOME and WHALE_CODEX_HOME case-insensitively on win32', () => {
     expect(hasCustomCodexHomeOverride({ codex_home: customHome }, 'win32')).toBe(true)
     expect(
-      hasCustomCodexHomeOverride({ codex_home: customHome, orca_codex_home: customHome }, 'win32')
+      hasCustomCodexHomeOverride({ codex_home: customHome, whale_codex_home: customHome }, 'win32')
     ).toBe(false)
     expect(hasCustomCodexHomeOverride({ codex_home: customHome }, 'linux')).toBe(false)
     expect(
       hasCustomCodexHomeOverride(
-        { CODEX_HOME: customHome, orca_codex_home: customHome, ORCA_CODEX_HOME: undefined },
+        { CODEX_HOME: customHome, whale_codex_home: customHome, WHALE_CODEX_HOME: undefined },
         'win32'
       )
     ).toBe(true)
@@ -41,7 +41,7 @@ describe('Codex custom home override Windows env case sensitivity', () => {
 
   it('reads case-varied launch env overrides and explicit clears on win32', () => {
     delete process.env.CODEX_HOME
-    delete process.env.ORCA_CODEX_HOME
+    delete process.env.WHALE_CODEX_HOME
     expect(
       hasCustomCodexHomeOverrideForLaunch(
         { codex_home: customHome, USERPROFILE: undefined },

@@ -20,7 +20,7 @@ let dir: string
 
 beforeEach(async () => {
   vi.useFakeTimers({ toFake: ['Date'], now: NOW })
-  dir = await realpath(await mkdtemp(path.join(tmpdir(), 'orca-renewal-cache-')))
+  dir = await realpath(await mkdtemp(path.join(tmpdir(), 'whale-renewal-cache-')))
   Object.defineProperty(process, 'platform', { value: 'darwin' })
 })
 

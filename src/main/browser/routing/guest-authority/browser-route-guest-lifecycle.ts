@@ -8,8 +8,8 @@ import {
   isSameExtensionNavigation,
   parseChromeExtensionUrl
 } from '../../../../shared/browser/extensions/browser-extension-url'
-import '../../../../shared/orca-profiles/constants'
-import { ORCA_BROWSER_BLANK_URL } from '../../../../shared/browser/browser-blank-page'
+import '../../../../shared/whale-profiles/constants'
+import { WHALE_BROWSER_BLANK_URL } from '../../../../shared/browser/browser-blank-page'
 import type { WebContents } from 'electron'
 import {
   browserRoutePageKey,
@@ -121,7 +121,7 @@ export function isBrowserRouteGuestNavigationAllowed(
     }
     const normalized = normalizeBrowserNavigationUrl(rawUrl)
     return (
-      (allowUnregisteredBlank && normalized === ORCA_BROWSER_BLANK_URL) ||
+      (allowUnregisteredBlank && normalized === WHALE_BROWSER_BLANK_URL) ||
       Boolean(
         normalized &&
         !normalized.startsWith('file:') &&

@@ -28,14 +28,14 @@ function ask(
   return { result, prompted: emit.mock.calls.some(([event]) => event.type === 'prompt') }
 }
 
-const ORCA_READ = {
-  command: '"${ORCA_CLI_COMMAND:-orca}" bot list',
+const WHALE_READ = {
+  command: '"${WHALE_CLI_COMMAND:-whale}" bot list',
   dangerouslyDisableSandbox: true
 }
 
 describe('Claude permission requests in a read-only session (#56822)', () => {
   it.each([
-    ['Bash', ORCA_READ],
+    ['Bash', WHALE_READ],
     // The model sets dangerouslyDisableSandbox, so a read the look-around policy allows must not
     // leave the sandbox either.
     [
@@ -49,20 +49,20 @@ describe('Claude permission requests in a read-only session (#56822)', () => {
   })
 
   it('reply-only denies with its own refusal, without a prompt', async () => {
-    const { result, prompted } = ask('reply-only', 'Bash', ORCA_READ)
+    const { result, prompted } = ask('reply-only', 'Bash', WHALE_READ)
     expect(prompted).toBe(false)
     expect(await result).toEqual({ behavior: 'deny', message: REPLY_ONLY_REFUSAL, toolUseID: 't1' })
   })
 
   it('still asks the person in a normal chat', () => {
-    expect(ask(undefined, 'Bash', ORCA_READ).prompted).toBe(true)
+    expect(ask(undefined, 'Bash', WHALE_READ).prompted).toBe(true)
   })
 })
 
 describe('Claude permission requests the SDK aborts', () => {
   it.each([
     ['ended with the agent', CLAUDE_AGENT_ENDED_ABORT, { agentEnded: true }],
-    ['withdrawn for a reason Orca cannot see', undefined, {}]
+    ['withdrawn for a reason Whale cannot see', undefined, {}]
   ] as const)('says when a request %s', async (_, reason, cause) => {
     const emit = vi.fn()
     const { canUseTool } = claudeLaunchPermissions(

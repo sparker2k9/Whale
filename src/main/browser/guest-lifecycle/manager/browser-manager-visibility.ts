@@ -17,7 +17,7 @@ import { resolveBrowserRouteGuestPopupOpener } from '../../routing/guest-authori
 import type { RpcCallerIdentity } from '../../../runtime/rpc/callers/rpc-caller-identity'
 import { printForBrowserViewer } from '../prompts/browser-print-viewers'
 import {
-  clearStreamedBrowserClipboardCreditForCaller,
+  clearStreamedBrowserClipboardCreditFWhaleller,
   clearStreamedBrowserClipboardCreditOnAgentWithdraw
 } from '../input/browser-streamed-clipboard-rpc'
 
@@ -149,7 +149,7 @@ export abstract class BrowserManagerVisibility extends BrowserManagerState {
 
   /** Credits a guest's activating input (or a DOM-activated tap) to the command delivering it, under the tab a link it opens would join. */
   creditPageInput(guestWebContentsId: number): void {
-    clearStreamedBrowserClipboardCreditForCaller(
+    clearStreamedBrowserClipboardCreditFWhaleller(
       guestWebContentsId,
       this.isPersonCommandRunning(guestWebContentsId)
     )
@@ -296,7 +296,7 @@ export abstract class BrowserManagerVisibility extends BrowserManagerState {
   }
 
   // Do not await the renderer: minimized or throttled windows must not stall frame capture.
-  holdPaintForCapture(guestWebContentsId: number): () => void {
+  holdPaintFWhalepture(guestWebContentsId: number): () => void {
     const releaseGuestThrottle = this.holdGuestActive(guestWebContentsId)
     const browserPageId = this.resolveBrowserTabIdForGuestWebContentsId(guestWebContentsId)
     const renderer = browserPageId ? this.resolveRendererForBrowserTab(browserPageId) : null

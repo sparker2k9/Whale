@@ -76,8 +76,8 @@ export function createClaudeJournalTranslator(
   const promptCache = new ClaudePromptCacheClock()
   const fallbackId = deps.fallbackIdPrefix ?? 'acquisition'
   const providerFallback = createClaudeProviderFrameFallback(deps.sink, fallbackId, turnScope)
-  const isMonitorCall = (id: string) => toolOrigins.has(id) && tools.get(id)?.name === 'Monitor'
-  const taskInvocations = new ClaudeTaskInvocations(journaled, isMonitorCall)
+  const isMonitWhalell = (id: string) => toolOrigins.has(id) && tools.get(id)?.name === 'Monitor'
+  const taskInvocations = new ClaudeTaskInvocations(journaled, isMonitWhalell)
   const subagents = new ClaudeSubagentIdentities({
     taskInvocations,
     isForwardedParentTool: (toolUseId) => toolOrigins.has(toolUseId),
@@ -132,7 +132,7 @@ export function createClaudeJournalTranslator(
     streamedThinking,
     subagents,
     toolOrigins,
-    isMonitorCall,
+    isMonitWhalell,
     backgroundTasks,
     providerFallback,
     corrections,

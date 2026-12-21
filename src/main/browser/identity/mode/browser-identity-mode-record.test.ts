@@ -21,7 +21,7 @@ describe('readBrowserIdentityModeRecord', () => {
   })
 
   function createTempUserData(): string {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-browser-identity-record-'))
+    const dir = mkdtempSync(join(tmpdir(), 'whale-browser-identity-record-'))
     tempDirs.push(dir)
     return dir
   }

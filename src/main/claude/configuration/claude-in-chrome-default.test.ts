@@ -7,7 +7,7 @@ import { claudeInChromeDefaultArgs } from './claude-in-chrome-default'
 let configDir: string
 
 beforeEach(() => {
-  configDir = mkdtempSync(join(tmpdir(), 'orca-claude-chrome-default-'))
+  configDir = mkdtempSync(join(tmpdir(), 'whale-claude-chrome-default-'))
 })
 
 afterEach(() => {

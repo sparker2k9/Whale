@@ -18,9 +18,9 @@ export function readClaudeCatalogObservation(
   env: Readonly<Record<string, string>>,
   account: AgentSessionAccountKind
 ): AgentModelCatalogSuccess {
-  const listing = replies.get('orca-model-discovery')
+  const listing = replies.get('whale-model-discovery')
   const models = listedModels(listing)
-  const settings = replies.get('orca-model-settings')
+  const settings = replies.get('whale-model-settings')
   const applied = record(record(settings)?.applied)
   const configured =
     applied &&
@@ -38,12 +38,12 @@ export function readClaudeCatalogObservation(
     origin: 'probe',
     complete: isCompleteClaudeModelListing(listing) && configured !== undefined,
     accountKnown:
-      record(record(replies.get('orca-signin-discovery'))?.account) !== null &&
+      record(record(replies.get('whale-signin-discovery'))?.account) !== null &&
       record(record(settings)?.effective) !== null,
     ...(usesKeychain ? { canPersistVerification: false } : {}),
     ...(fastModeSupport ? { fastModeSupport } : {}),
     ...(configured ? { configured } : {}),
-    ...(claudeCatalogSignedOut(replies.get('orca-signin-discovery'), settings, env)
+    ...(claudeCatalogSignedOut(replies.get('whale-signin-discovery'), settings, env)
       ? { unavailable: { reason: 'notSignedIn', account } }
       : {})
   }

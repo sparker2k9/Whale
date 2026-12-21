@@ -30,13 +30,13 @@ function deferred<T = void>() {
 }
 
 const IDENTITY = {
-  orcaProfileId: 'orca-profile-1',
+  whaleProfileId: 'whale-profile-1',
   browserProfileId: 'default',
   authorityConnectionIdentity: 'conn-1',
   executionHostIdentity: 'host-1'
 }
 const STORAGE_SCOPE = deriveBrowserRoutePartitionStorageScope({
-  orcaProfileId: 'orca-profile-1',
+  whaleProfileId: 'whale-profile-1',
   environmentId: 'env-1'
 })
 const PROXY = { host: '127.0.0.1' as const, port: 41001 }
@@ -46,7 +46,7 @@ describe('route partition lifecycle binding-store I/O perf contract', () => {
   let bindingStore: BrowserRoutePartitionBindingStore
 
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), 'orca-route-retirement-perf-'))
+    dir = mkdtempSync(join(tmpdir(), 'whale-route-retirement-perf-'))
     bindingStore = new BrowserRoutePartitionBindingStore({
       filePath: join(dir, 'bindings.json'),
       isPartitionRetained: () => false

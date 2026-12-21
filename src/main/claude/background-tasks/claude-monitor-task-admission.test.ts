@@ -35,7 +35,7 @@ function harness(
   const frame = (message: Record<string, unknown>, startsTurn?: true) =>
     journal.handle({
       type: 'message',
-      sessionId: 'orca',
+      sessionId: 'whale',
       observedAt: 1_000 + uuid,
       message: {
         session_id: 'claude-session',

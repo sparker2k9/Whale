@@ -31,7 +31,7 @@ export type BrowserManagerSettings = {
   floatingWorkspaceShortcutsActive?: boolean
 }
 
-/** A link a headless serve page asked to open as an Orca tab beside it. */
+/** A link a headless serve page asked to open as an Whale tab beside it. */
 export type OffscreenBrowserTabOpenRequest = {
   worktreeId: string
   profileId: string | null
@@ -140,7 +140,7 @@ export abstract class BrowserManagerState extends BrowserManagerViewportScrollSt
     guestWebContentsId: number,
     rootGuestWebContentsId: number
   ): boolean
-  protected abstract openLinkInOrcaTab(
+  protected abstract openLinkInWhaleTab(
     browserTabId: string,
     rawUrl: string,
     activate?: boolean,
@@ -248,7 +248,7 @@ export abstract class BrowserManagerState extends BrowserManagerViewportScrollSt
     this.certificateTrustController?.removeSessionRequestGuard(session)
   }
 
-  /** Orca's shortcut overrides; extension commands yield to every Orca shortcut. */
+  /** Whale's shortcut overrides; extension commands yield to every Whale shortcut. */
   getKeybindingOverrides(): KeybindingOverrides | undefined {
     return this.settingsResolver?.().keybindings
   }

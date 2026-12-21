@@ -6,7 +6,7 @@ import {
 } from '../../../../shared/agent-session/journal/agent-session-journal-item-key'
 import type { StructuredAgentSessionEventSink } from '../../../native-chat/agent-session-wire/journal-ingress/structured-agent-session-event-sink'
 import type { ClaudeBackgroundTaskRows } from '../../background-tasks/claude-background-task-rows'
-import { isOrcaWorkerStartTool } from '../../../../shared/cli/orca-cli-invocations'
+import { isWhaleWorkerStartTool } from '../../../../shared/cli/whale-cli-invocations'
 import type { ClaudeToolOriginRegistry } from '../../subagents/claude-tool-origin-registry'
 import {
   claudeRecord,
@@ -59,7 +59,7 @@ export type ClaudeMessageJournalContext = {
   subagents: ClaudeSubagentIdentities
   toolOrigins: ClaudeToolOriginRegistry
   /** True for a forwarded top-level Monitor tool call. */
-  isMonitorCall: (toolUseId: string) => boolean
+  isMonitWhalell: (toolUseId: string) => boolean
   backgroundTasks: ClaudeBackgroundTaskRows
   providerFallback: ClaudeProviderFrameFallback
   /** Stamp producer identity and retain rows needing later identity corrections. */
@@ -220,7 +220,7 @@ export function journalClaudeMessage(
     } else {
       ctx.toolOrigins.recordTopLevel(
         tool.id,
-        ctx.turn.identity && !isOrcaWorkerStartTool(tool.name, tool.input)
+        ctx.turn.identity && !isWhaleWorkerStartTool(tool.name, tool.input)
           ? agentJournalItemKey(ctx.turn.identity)
           : undefined
       )
@@ -259,7 +259,7 @@ export function journalClaudeMessage(
     if (
       results.length === 1 &&
       envelope.parentToolUseId === null &&
-      ctx.isMonitorCall(result.toolUseId)
+      ctx.isMonitWhalell(result.toolUseId)
     ) {
       ctx.backgroundTasks.observeMonitorToolResult(
         claudeRecord(message.tool_use_result)?.taskId,

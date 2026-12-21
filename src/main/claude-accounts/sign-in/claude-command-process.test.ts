@@ -6,7 +6,7 @@ const { spawnProcess, resolveClaudeCommand } = vi.hoisted(() => ({
   resolveClaudeCommand: vi.fn()
 }))
 
-vi.mock('@orca/process-host', () => ({ spawnProcess }))
+vi.mock('@whale/process-host', () => ({ spawnProcess }))
 vi.mock('../../codex-cli/command', () => ({ resolveClaudeCommand }))
 vi.mock('../../providers/shell-launch/windows/windows-interactive-login-spawn', () => ({
   buildWindowsHostInteractiveLoginSpawn: () => ({
