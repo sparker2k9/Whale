@@ -8,7 +8,7 @@ import {
   toSshExecutionHostId,
   type ExecutionHostId
 } from '../../../../../shared/execution-host/execution-host'
-import { getManagedOrcadSshTargetId } from '../../../../../shared/execution-host/managed-orcad-execution-host'
+import { getManagedWhaledSshTargetId } from '../../../../../shared/execution-host/managed-whaled-execution-host'
 import {
   clearHostSettingOverride,
   getHostDisplayLabelOverrides,
@@ -77,7 +77,7 @@ export function TerminalPredictiveEchoSetting({
       if (isWslHostRuntimeEnvironment(env)) {
         continue
       }
-      const managedSshTargetId = getManagedOrcadSshTargetId(env)
+      const managedSshTargetId = getManagedWhaledSshTargetId(env)
       if (managedSshTargetId) {
         managedBySshTarget.set(managedSshTargetId, { id: env.id, name: env.name })
       }
@@ -113,7 +113,7 @@ export function TerminalPredictiveEchoSetting({
         continue
       }
       const runtimeHostId = toRuntimeExecutionHostId(env.id)
-      const managedSshTargetId = getManagedOrcadSshTargetId(env)
+      const managedSshTargetId = getManagedWhaledSshTargetId(env)
       const aliasSshHostId = managedSshTargetId ? toSshExecutionHostId(managedSshTargetId) : null
       next.push({
         id: runtimeHostId,

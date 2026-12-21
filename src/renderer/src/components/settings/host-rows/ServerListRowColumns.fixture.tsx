@@ -1,5 +1,5 @@
 import type { PublicKnownRuntimeEnvironment } from '../../../../../shared/remote-runtime/host-catalog/runtime-environments'
-import { ORCAD_NOT_WSL_HOST_LAUNCH_DEFERRAL_CODE } from '../../../../../shared/remote-runtime/wsl-hosts/wsl-host-types'
+import { WHALED_NOT_WSL_HOST_LAUNCH_DEFERRAL_CODE } from '../../../../../shared/remote-runtime/wsl-hosts/wsl-host-types'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
 import { Button } from '../../ui/button'
 import { WslHostsSection } from '../wsl/hosts/WslHostsSection'
@@ -21,7 +21,7 @@ function chippedRows(width: number): ReturnType<typeof defineFixture> {
       { id: 'ubuntu-ws', kind: 'websocket', label: 'WebSocket', endpoint: 'ws://192.0.2.16:6768' }
     ],
     preferredEndpointId: 'ubuntu-ws',
-    orcadDeployment: { kind: 'wsl', distro: 'Ubuntu', localPort: 6768, remotePort: 6768 }
+    whaledDeployment: { kind: 'wsl', distro: 'Ubuntu', localPort: 6768, remotePort: 6768 }
   }
   return defineFixture({
     width,
@@ -35,7 +35,7 @@ function chippedRows(width: number): ReturnType<typeof defineFixture> {
           detail: null,
           deferredUpdate: {
             candidateVersion: '1.9.0',
-            code: ORCAD_NOT_WSL_HOST_LAUNCH_DEFERRAL_CODE,
+            code: WHALED_NOT_WSL_HOST_LAUNCH_DEFERRAL_CODE,
             reason: 'Started outside WSL host mode.',
             forceable: false
           }

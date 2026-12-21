@@ -3,7 +3,7 @@
 import { cleanup, render } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
-import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../shared/whale-profiles/constants'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { getAgentCatalog } from '@/lib/agent-catalog/agent-catalog'
 import { SettingsGroup } from '../section-layout/SettingsGroup'

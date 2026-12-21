@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { callRuntimeRpc } from '@/runtime/rpc/calls/runtime-rpc-call'
-import { refreshBotHostOrcaAccount, useBotHostOrcaAccount } from '@/lib/bot-host-orca-account'
+import { refreshBotHostWhaleAccount, useBotHostWhaleAccount } from '@/lib/bot-host-whale-account'
 import { translate } from '@/i18n/i18n'
 import { encodePairingQrDataUrl } from '@/lib/remote-pairing/pairing-qr-data-url'
 import { useMobilePairingDevicePolling } from '../../../mobile/pairing/mobile-pairing-device-polling'
@@ -56,7 +56,7 @@ export function useRemoteMobilePairing(args: {
   const lastOfferExpiryRef = useRef<number | null>(null)
   const sameExpiryRetriesRef = useRef(0)
   const liveRef = useRef({ connected, capable, deviceCount: 0 })
-  const account = useBotHostOrcaAccount(hostId, capable && connected)
+  const account = useBotHostWhaleAccount(hostId, capable && connected)
   const prevAccountStateRef = useRef(account?.state)
 
   const live = connected && capable
@@ -183,7 +183,7 @@ export function useRemoteMobilePairing(args: {
             relayFailure: result.relayFailure
           })
           if (result.relayFailure?.code === 'relay_signed_out') {
-            void refreshBotHostOrcaAccount(hostId, { fresh: true })
+            void refreshBotHostWhaleAccount(hostId, { fresh: true })
           }
         }
         if (mountedRef.current && requestId === requestIdRef.current) {

@@ -36,13 +36,13 @@ export function PerfNoticeToggles({ settings }: { settings: GlobalSettings }): R
       />
       <NotificationSettingToggle
         icon={<History className="size-4" />}
-        label={t('settings.notifications.perfNotices.orcaChatHistory.label', 'Large chat history')}
+        label={t('settings.notifications.perfNotices.whaleChatHistory.label', 'Large chat history')}
         description={t(
-          'settings.notifications.perfNotices.orcaChatHistory.description',
+          'settings.notifications.perfNotices.whaleChatHistory.description',
           'Suggest deleting chats with their workspace when history takes up too much space.'
         )}
-        checked={!isPerfNoticeOff(settings, 'orca-chat-history')}
-        onToggle={() => toggle('orca-chat-history')}
+        checked={!isPerfNoticeOff(settings, 'whale-chat-history')}
+        onToggle={() => toggle('whale-chat-history')}
       />
     </>
   )

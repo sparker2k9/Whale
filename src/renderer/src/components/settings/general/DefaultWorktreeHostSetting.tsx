@@ -11,9 +11,9 @@ import { normalizeDefaultWorktreeHostId } from '../../../../../shared/execution-
 import { buildExecutionHostRegistry } from '../../../../../shared/execution-host/execution-host-registry'
 import { getHostDisplayLabelOverrides } from '../../../../../shared/execution-host/host-setting-overrides'
 import {
-  getManagedOrcadSshTargetId,
+  getManagedWhaledSshTargetId,
   isMergedAwayExecutionHost
-} from '../../../../../shared/execution-host/managed-orcad-execution-host'
+} from '../../../../../shared/execution-host/managed-whaled-execution-host'
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import type { SshConnectionState } from '../../../../../shared/remote-runtime/ssh/ssh-types'
 import type { RuntimeEnvironmentStatus } from '../../../../../shared/remote-runtime/host-status/runtime-host-status'
@@ -64,11 +64,11 @@ export function selectHasDefaultWorktreeHostChoice(state: AppState): boolean {
   })
 }
 
-/** Only managed-orcad relay fallback affects which route row is shown; ignore all other SSH status updates. */
+/** Only managed-whaled relay fallback affects which route row is shown; ignore all other SSH status updates. */
 function selectRelayManagedSshTargetKey(state: AppState): string {
   const relayTargetIds: string[] = []
   for (const environment of state.runtimeEnvironments) {
-    const targetId = getManagedOrcadSshTargetId(environment)
+    const targetId = getManagedWhaledSshTargetId(environment)
     if (targetId && state.sshConnectionStates.get(targetId)?.managedServer?.kind === 'relay') {
       relayTargetIds.push(targetId)
     }

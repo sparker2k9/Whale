@@ -41,12 +41,12 @@ function getRemoveProjectDescription(
   if (scope === 'checkout') {
     return t(
       'auto.components.settings.RepositoryPane.removeProjectCheckout',
-      'Remove this checkout from Orca. Other checkouts of this project stay.'
+      'Remove this checkout from Whale. Other checkouts of this project stay.'
     )
   }
   return t(
     'auto.components.settings.RepositoryPane.removeProjectAllHosts',
-    'Remove this project from Orca on all configured hosts.'
+    'Remove this project from Whale on all configured hosts.'
   )
 }
 

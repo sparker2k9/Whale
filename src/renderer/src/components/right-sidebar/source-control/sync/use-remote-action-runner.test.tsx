@@ -58,7 +58,7 @@ function renderRunner(
   confirm: (options: unknown) => Promise<boolean> = vi.fn(async () => true)
 ) {
   const operationStore = getWorktreeOperationStore(worktreeId, 'local', 'instance-1')
-  operationStore.setState({ orcaRebase: MARKER })
+  operationStore.setState({ whaleRebase: MARKER })
   const noop = vi.fn(async () => {})
   const wrapper = ({ children }: { children: ReactNode }) =>
     createElement(ConfirmationDialogContext.Provider, { value: confirm }, children)
@@ -99,11 +99,11 @@ it('keeps the post-rebase marker when the push is rejected, and retires it once 
     })
   })
   await expect(rejected.runRemoteAction('push')).resolves.toMatchObject({ status: 'failed' })
-  expect(rejected.operationStore.getState().orcaRebase).toEqual(MARKER)
+  expect(rejected.operationStore.getState().whaleRebase).toEqual(MARKER)
 
   const landed = renderRunner('wt-push-landed', {})
   await expect(landed.runRemoteAction('push')).resolves.toEqual({ status: 'ok' })
-  expect(landed.operationStore.getState().orcaRebase).toBeNull()
+  expect(landed.operationStore.getState().whaleRebase).toBeNull()
 })
 
 it("leaves the active worktree's marker alone when the rebase targets another worktree", async () => {
@@ -113,7 +113,7 @@ it("leaves the active worktree's marker alone when the rebase targets another wo
   await runRemoteAction('rebase', {
     target: { target: { kind: 'local' }, worktreeId: 'wt-other', worktreePath: '/repo/wt-other' }
   })
-  expect(operationStore.getState().orcaRebase).toEqual(MARKER)
+  expect(operationStore.getState().whaleRebase).toEqual(MARKER)
 })
 
 it('Force Push asks first; Cancel leaves the remote and panel alone and keeps the commit', async () => {
@@ -152,7 +152,7 @@ it('Force Push asks first; Cancel leaves the remote and panel alone and keeps th
   expect(handleCommit).toHaveBeenCalledTimes(1)
   expect(pushBranch).not.toHaveBeenCalled()
   expect(operationStore.getState().remoteActionSequence).toBe(sequence)
-  expect(operationStore.getState().orcaRebase).toEqual(MARKER)
+  expect(operationStore.getState().whaleRebase).toEqual(MARKER)
 })
 
 it('Force Push runs with lease once confirmed, and skips the dialog after Don’t ask again', async () => {

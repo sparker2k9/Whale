@@ -49,13 +49,13 @@ export const getLanguageEntries = createLocalizedCatalog((): SettingsSearchEntry
     title: translate('settings.appearance.language.title', 'Language'),
     description: translate(
       'settings.appearance.language.description',
-      'Choose the language used by the Orca interface.'
+      'Choose the language used by the Whale interface.'
     ),
     keywords: [
       ...translateSearchKeyword('settings.appearance.language.title', 'Language'),
       ...translateSearchKeyword(
         'settings.appearance.language.description',
-        'Choose the language used by the Orca interface.'
+        'Choose the language used by the Whale interface.'
       ),
       ...translateSearchKeyword('settings.appearance.language.system', 'System'),
       ...translateSearchKeyword('settings.appearance.language.english', 'English'),
@@ -117,7 +117,7 @@ export const getTypographyEntries = createLocalizedCatalog((): SettingsSearchEnt
     title: translate('auto.components.settings.appearance.search.aff6e6afdf', 'Interface font'),
     description: translate(
       'auto.components.settings.appearance.search.07c7c38fac',
-      'Choose the font used by the Orca interface.'
+      'Choose the font used by the Whale interface.'
     ),
     keywords: [
       ...translateSearchKeyword('auto.components.settings.appearance.search.24094af355', 'font'),
@@ -130,7 +130,7 @@ export const getTypographyEntries = createLocalizedCatalog((): SettingsSearchEnt
         'typography'
       ),
       ...translateSearchKeyword('auto.components.settings.appearance.search.fab91464dd', 'ide'),
-      ...translateSearchKeyword('auto.components.settings.appearance.search.1f2880a9d5', 'orca'),
+      ...translateSearchKeyword('auto.components.settings.appearance.search.1f2880a9d5', 'whale'),
       ...translateSearchKeyword(
         'auto.components.settings.appearance.search.5095258df2',
         'interface'
@@ -213,14 +213,14 @@ export const getTitlebarEntries = createLocalizedCatalog((): SettingsSearchEntry
     ),
     description: translate(
       'auto.components.settings.appearance.search.18b4c4c30b',
-      'Show Orca in the titlebar.'
+      'Show Whale in the titlebar.'
     ),
     keywords: [
       ...translateSearchKeyword(
         'auto.components.settings.appearance.search.bed343b03e',
         'titlebar'
       ),
-      ...translateSearchKeyword('auto.components.settings.appearance.search.1f2880a9d5', 'orca'),
+      ...translateSearchKeyword('auto.components.settings.appearance.search.1f2880a9d5', 'whale'),
       ...translateSearchKeyword('auto.components.settings.appearance.search.36e006efc1', 'app'),
       ...translateSearchKeyword('auto.components.settings.appearance.search.51f957ce39', 'name'),
       ...translateSearchKeyword('auto.components.settings.appearance.search.a895d0f938', 'brand')
@@ -233,7 +233,7 @@ export function getTilingWindowModeEntry(t: Translate = translate): SettingsSear
     title: t('settings.appearance.tilingWindowMode.title', 'Tiling window manager mode'),
     description: t(
       'settings.appearance.tilingWindowMode.description',
-      'Hide minimize and maximize controls and move tabs to the top. Use your window manager to move or resize Orca.'
+      'Hide minimize and maximize controls and move tabs to the top. Use your window manager to move or resize Whale.'
     ),
     keywords: [
       ...translateSearchKeyword(

@@ -33,7 +33,7 @@ export function ShortcutsPane(): React.JSX.Element {
   const searchQuery = useAppStoreKey('settingsSearchQuery')
   const terminalShortcutPolicy = useAppStoreKey(
     'settings',
-    (settings) => settings?.terminalShortcutPolicy ?? 'orca-first'
+    (settings) => settings?.terminalShortcutPolicy ?? 'whale-first'
   )
   const updateSettings = appStoreActions.updateSettings
   const disableKeybindingAction = appStoreActions.disableKeybindingAction
@@ -200,7 +200,7 @@ export function ShortcutsPane(): React.JSX.Element {
                 {keybindingSnapshot?.path ??
                   t(
                     'auto.components.settings.ShortcutsPane.d8c988dab4',
-                    '~/.orca/keybindings.json'
+                    '~/.whale/keybindings.json'
                   )}
               </span>{' '}
               {t('auto.components.settings.ShortcutsPane.4b7ae34062', 'directly.')}

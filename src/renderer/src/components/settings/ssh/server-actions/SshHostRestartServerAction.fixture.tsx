@@ -17,7 +17,7 @@ const status: SshManagedServerStatus = {
 export const restartFailed = defineFixture({
   setup: () => {
     Object.assign(window.api.runtimeEnvironments, {
-      managedOrcad: { restart: () => Promise.reject(hostSocketError('restart')) }
+      managedWhaled: { restart: () => Promise.reject(hostSocketError('restart')) }
     })
   },
   render: () => (

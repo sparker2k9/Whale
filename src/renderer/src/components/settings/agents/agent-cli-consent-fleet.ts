@@ -125,8 +125,8 @@ export function exclusion({ skip, consent }: Machine): Outcome | undefined {
 }
 
 export function useConsentFleet(scope: SettingsHostScope) {
-  const policy = useAppStoreKey('orcaProfileAuthStatus', (orcaProfileAuthStatus) =>
-    agentCliPolicy(orcaProfileAuthStatus)
+  const policy = useAppStoreKey('whaleProfileAuthStatus', (whaleProfileAuthStatus) =>
+    agentCliPolicy(whaleProfileAuthStatus)
   )
   const visible = useAppStateViewActive()
   const environments = useAppStoreKey('runtimeEnvironments')

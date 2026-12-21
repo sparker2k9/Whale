@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { botQueueFollowUps } from '../../../../../shared/bots/bot-follow-up-behavior'
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../shared/orca-profiles/orca-cloud-team-policy'
+import { WHALE_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../shared/whale-profiles/whale-cloud-team-policy'
 import { useTranslate } from '@/i18n/use-translate'
-import { useOrcaTeamFeatureBlocked } from '@/lib/orca-team-policy'
+import { useWhaleTeamFeatureBlocked } from '@/lib/whale-team-policy'
 import { useTeamSharingOffered } from '@/runtime/hosts/shared-bot-hosts/shared-bot-host-catalog'
 import { runtimeTargetEnvironmentId } from '@/runtime/rpc/targets/runtime-client-target'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
@@ -16,7 +16,7 @@ import { getWorkspaceCleanupSettingsSearchParts } from '../workspace-cleanup/wor
 import { useBotSettingsAccounts, useBotSettingsComputers } from './bot-settings-computers'
 import { BotAccountGroup, BotComputerGroup } from './BotSettingsGroups'
 
-/** The bots switch and this computer's bot settings, then each Orca account and each computer with bots. */
+/** The bots switch and this computer's bot settings, then each Whale account and each computer with bots. */
 export function BotsSettingsPane({
   settings,
   updateSettings,
@@ -33,7 +33,7 @@ export function BotsSettingsPane({
   const t = useTranslate()
   const computers = useBotSettingsComputers()
   const accounts = useBotSettingsAccounts(computers)
-  const blocked = useOrcaTeamFeatureBlocked(ORCA_CLOUD_TEAM_POLICY_FLAGS.bots)
+  const blocked = useWhaleTeamFeatureBlocked(WHALE_CLOUD_TEAM_POLICY_FLAGS.bots)
   const enabled = !blocked && settings.botsEnabled !== false
   const sharingOffered = useTeamSharingOffered()
   const query = useAppStoreKey('settingsSearchQuery')

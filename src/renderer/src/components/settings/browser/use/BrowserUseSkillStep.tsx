@@ -1,4 +1,4 @@
-import { ORCA_CLI_SKILL_NAME } from '@/lib/skills/installation/agent-feature-skill-names'
+import { WHALE_CLI_SKILL_NAME } from '@/lib/skills/installation/agent-feature-skill-names'
 import { AgentSkillSetupPanel } from '../../../skills/setup/AgentSkillSetupPanel'
 import { StepBadge } from '../../setup-guide/SetupStepBadge'
 import { useTranslate } from '@/i18n/use-translate'
@@ -11,7 +11,7 @@ type Props = {
   skillError: string | null
   disabled?: boolean
   target: BundledSkillTarget | null
-  // COMPAT(wsl-bridge): removed when WSL runs as an orcad host.
+  // COMPAT(wsl-bridge): removed when WSL runs as an whaled host.
   terminalRuntime?: LocalAgentRuntime
   onBeforeInstall?: () => void | Promise<void>
   onRecheck: () => void | Promise<unknown>
@@ -38,9 +38,9 @@ export function BrowserUseSkillStep({
       title={t('auto.components.settings.BrowserUseSkillStep.459e24eebc', 'Browser Use skill')}
       description={t(
         'auto.components.settings.BrowserUseSkillStep.0871b6998d',
-        "Enables agents to navigate and verify pages in Orca's browser."
+        "Enables agents to navigate and verify pages in Whale's browser."
       )}
-      skillNames={[ORCA_CLI_SKILL_NAME]}
+      skillNames={[WHALE_CLI_SKILL_NAME]}
       target={target}
       terminalRuntime={terminalRuntime}
       installed={skillDetected}

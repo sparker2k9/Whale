@@ -1,20 +1,20 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import {
-  orcadUpdateAnywayConfirmation,
-  ORCAD_RECOVERY_CHANGED_STATE_CODE,
-  type OrcadManagedPastLiveTerminals,
-  type OrcadManagedRuntimeStatus
-} from '../../../../../../shared/remote-runtime/orcad-lifecycle/orcad-managed-runtime'
+  whaledUpdateAnywayConfirmation,
+  WHALED_RECOVERY_CHANGED_STATE_CODE,
+  type WhaledManagedPastLiveTerminals,
+  type WhaledManagedRuntimeStatus
+} from '../../../../../../shared/remote-runtime/whaled-lifecycle/whaled-managed-runtime'
 import type { PublicKnownRuntimeEnvironment } from '../../../../../../shared/remote-runtime/host-catalog/runtime-environments'
-import type { ManagedOrcadPreloadApi } from '../../../../../../preload/api/runtime/managed-orcad-api'
+import type { ManagedWhaledPreloadApi } from '../../../../../../preload/api/runtime/managed-whaled-api'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { managedServerOutcomeLabel } from './managed-server-copy'
 import { readIpcErrorDetail } from '@/runtime/errors/ipc-error'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 
 /** Update anyway's consent plus the counted terminals its strip names. */
-type HeldUpdate = OrcadManagedPastLiveTerminals & { liveTerminals?: number }
+type HeldUpdate = WhaledManagedPastLiveTerminals & { liveTerminals?: number }
 
 export type ManagedServerAction =
   | 'update'
@@ -27,9 +27,9 @@ export type ManagedServerAction =
   | 'forget'
 
 export type ManagedServerLifecycle = {
-  status: OrcadManagedRuntimeStatus | null
+  status: WhaledManagedRuntimeStatus | null
   statusError: string | null
-  recovery: OrcadManagedRuntimeStatus['recovery']
+  recovery: WhaledManagedRuntimeStatus['recovery']
   busy: ManagedServerAction | 'status' | null
   confirmingStop: boolean
   confirmingForget: boolean
@@ -57,12 +57,12 @@ export function useManagedServerLifecycle({
   environment,
   onChanged
 }: {
-  api: ManagedOrcadPreloadApi
+  api: ManagedWhaledPreloadApi
   environment: Pick<PublicKnownRuntimeEnvironment, 'id'>
   onChanged: () => void
 }): ManagedServerLifecycle {
   const mountedRef = useMountedRef()
-  const [status, setStatus] = useState<OrcadManagedRuntimeStatus | null>(null)
+  const [status, setStatus] = useState<WhaledManagedRuntimeStatus | null>(null)
   const [statusError, setStatusError] = useState<string | null>(null)
   const [busy, setBusy] = useState<ManagedServerAction | 'status' | null>(null)
   const [confirmingStop, setStopConfirmation] = useState(false)
@@ -164,7 +164,7 @@ export function useManagedServerLifecycle({
                 : action === 'forget'
                   ? await api.forget(selector)
                   : await api.cancelStop(selector)
-      const forceable = action === 'update' ? orcadUpdateAnywayConfirmation(result) : null
+      const forceable = action === 'update' ? whaledUpdateAnywayConfirmation(result) : null
       const message = forceable ? null : outcomeMessage(result)
       if (mountedRef.current) {
         if (forceable) {
@@ -188,7 +188,7 @@ export function useManagedServerLifecycle({
         action === 'recover' &&
         result.outcome === 'refused' &&
         'code' in result &&
-        result.code === ORCAD_RECOVERY_CHANGED_STATE_CODE
+        result.code === WHALED_RECOVERY_CHANGED_STATE_CODE
       ) {
         setConfirmingRestore(true)
       }

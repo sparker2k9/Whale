@@ -2,13 +2,13 @@
 
 import { cleanup, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
-import { getDefaultSettings } from '../../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../../shared/whale-profiles/constants'
 import type { GlobalSettings } from '../../../../../../shared/settings/global-settings-types'
 import type { TerminalPluginPalette } from '../../../../../../shared/terminal-themes/terminal-color-overrides'
 import { useAppStore } from '@/store/index'
 import { TerminalWindowSection } from './TerminalWindowSection'
 
-const PLUGIN_KEY = 'stablyai.orca-github-vscode-theme'
+const PLUGIN_KEY = 'sparker2k9.whale-github-vscode-theme'
 const PLUGIN_THEME = `plugin:${PLUGIN_KEY}/github-dark-high-contrast` as const
 
 const PLUGIN_PALETTE: TerminalPluginPalette = {

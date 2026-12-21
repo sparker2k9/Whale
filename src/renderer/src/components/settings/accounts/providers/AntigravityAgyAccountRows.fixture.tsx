@@ -95,7 +95,7 @@ export const keychainDidNotAnswer = defineFixture({
   render: () => rows(null, { error: "The keychain didn't answer. Unlock it and try again." })
 })
 
-// A WSL distro, where Orca can't run agy's sign-in.
+// A WSL distro, where Whale can't run agy's sign-in.
 export const notSignedInTerminal = defineFixture({
   width,
   render: () =>
@@ -271,7 +271,7 @@ export const keychainDenied = defineFixture({
   render: () =>
     rows(unread, {
       error:
-        "Orca was denied access to agy's login in the keychain. Allow it when asked to show or switch accounts."
+        "Whale was denied access to agy's login in the keychain. Allow it when asked to show or switch accounts."
     })
 })
 

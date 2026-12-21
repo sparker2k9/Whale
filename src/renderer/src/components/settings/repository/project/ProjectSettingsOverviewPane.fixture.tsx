@@ -9,9 +9,9 @@ import { ProjectSettingsOverviewPane } from './ProjectSettingsOverviewPane'
 
 const repos: Repo[] = [
   {
-    id: 'orca',
-    path: '/Users/dev/code/orca',
-    displayName: 'Orca',
+    id: 'whale',
+    path: '/Users/dev/code/whale',
+    displayName: 'Whale',
     badgeColor: '#3b82f6',
     repoIcon: { type: 'lucide', name: 'Rocket' },
     addedAt: 1
@@ -103,7 +103,7 @@ const projects: Project[] = [
 ]
 
 const projectByRepoId = new Map<string, Project>([
-  ['orca', projects[0]],
+  ['whale', projects[0]],
   ['design-system', projects[1]],
   ['notes', projects[2]],
   ['api-local', projects[3]],
@@ -112,14 +112,14 @@ const projectByRepoId = new Map<string, Project>([
 
 const repoSections: SettingsProjectNavSection[] = [
   {
-    id: 'repo-orca',
-    title: 'Orca',
+    id: 'repo-whale',
+    title: 'Whale',
     repoIcon: repos[0].repoIcon,
     badgeColor: repos[0].badgeColor,
     project: {
-      selectionKey: 'proj-orca',
+      selectionKey: 'proj-whale',
       project: projects[0],
-      representativeRepoId: 'orca',
+      representativeRepoId: 'whale',
       setups: [makeSetup(repos[0])]
     }
   },
@@ -237,7 +237,7 @@ export const projectBreadcrumb = defineFixture({
       <SettingsHeader
         groupTitle="Project Settings"
         onGroup={() => {}}
-        title="Orca"
+        title="Whale"
         subPageTitle="Hooks & cleanup"
         onRoot={() => {}}
         onParent={() => {}}

@@ -9,7 +9,7 @@ function WorkspacesGroup(): React.JSX.Element {
         <SettingsGroup title="Workspaces">
           <SettingsNavigationRow
             title="Workspace folder"
-            description="~/orca/workspaces"
+            description="~/whale/workspaces"
             value="Folder per project"
             onClick={() => {}}
           />

@@ -5,8 +5,8 @@ import { RepositoryRemoveProjectSection } from './RepositoryRemoveProjectSection
 
 const repo: Repo = {
   id: 'repo-1',
-  path: '/Users/dev/orca',
-  displayName: 'orca',
+  path: '/Users/dev/whale',
+  displayName: 'whale',
   badgeColor: '#3b82f6',
   addedAt: 0
 }
@@ -18,7 +18,7 @@ function setup(id: string, hostId: ProjectHostSetup['hostId'], path: string): Pr
     hostId,
     repoId: `repo-${id}`,
     path,
-    displayName: 'orca',
+    displayName: 'whale',
     setupState: 'ready',
     setupMethod: 'imported-existing-folder',
     createdAt: 0,
@@ -27,9 +27,9 @@ function setup(id: string, hostId: ProjectHostSetup['hostId'], path: string): Pr
 }
 
 const setups = [
-  setup('a', 'local', '/Users/dev/orca'),
-  setup('b', 'local', '/Users/dev/orca/workspaces/orca'),
-  setup('c', 'ssh:openclaw', '/home/dev/orca')
+  setup('a', 'local', '/Users/dev/whale'),
+  setup('b', 'local', '/Users/dev/whale/workspaces/whale'),
+  setup('c', 'ssh:openclaw', '/home/dev/whale')
 ]
 
 const entry = { title: 'Remove project', description: '', keywords: ['remove'] }

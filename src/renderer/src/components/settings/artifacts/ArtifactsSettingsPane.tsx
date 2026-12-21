@@ -3,13 +3,13 @@ import type { GlobalSettings } from '../../../../../shared/settings/global-setti
 import { Button } from '@/components/ui/button'
 import { SettingsSwitchRow } from '../form-controls/SettingsFormControls'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
-import { useOrcaProfileAuthStatusRefresh } from '@/components/orca-profiles/use-orca-profile-auth-status-refresh'
+import { useWhaleProfileAuthStatusRefresh } from '@/components/whale-profiles/use-whale-profile-auth-status-refresh'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { useTranslate } from '@/i18n/use-translate'
-import { OrcaSignInButton, OrcaSignInWaitNotice } from '../../orca-profiles/OrcaSignInProgress'
-import { useOrcaTeamFeatureBlocked } from '@/lib/orca-team-policy'
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../shared/orca-profiles/orca-cloud-team-policy'
+import { WhaleSignInButton, WhaleSignInWaitNotice } from '../../whale-profiles/WhaleSignInProgress'
+import { useWhaleTeamFeatureBlocked } from '@/lib/whale-team-policy'
+import { WHALE_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../shared/whale-profiles/whale-cloud-team-policy'
 import type { SettingsHostScope } from '../host-scope/settings-host-scope'
 import {
   getHostSettingUnsupportedNote,
@@ -46,10 +46,10 @@ export function ArtifactsSettingsPane({
 }): React.JSX.Element {
   const t = useTranslate()
   const openArtifactsPage = appStoreActions.openArtifactsPage
-  const authStatus = useAppStoreKey('orcaProfileAuthStatus')
+  const authStatus = useAppStoreKey('whaleProfileAuthStatus')
   const signedIn = authStatus?.state === 'connected'
   const isWebClient = isWebClientLocation()
-  const localTeamBlocked = useOrcaTeamFeatureBlocked(ORCA_CLOUD_TEAM_POLICY_FLAGS.artifactSharing)
+  const localTeamBlocked = useWhaleTeamFeatureBlocked(WHALE_CLOUD_TEAM_POLICY_FLAGS.artifactSharing)
   const environmentId = runtimeTargetEnvironmentId(hostScope.target)
   const hostLabel = useSettingsHostLabel(hostScope.target)
   const { setting, update } = useServerSettingValue({
@@ -67,7 +67,7 @@ export function ArtifactsSettingsPane({
   const canChangeSharing = !isWebClient && hostScope.available && sharing?.blockedByTeam === false
   const showEnableInstructions = !sharingEnabled && (canChangeSharing || isWebClient)
 
-  useOrcaProfileAuthStatusRefresh()
+  useWhaleProfileAuthStatusRefresh()
 
   function publishingDescription(): string {
     if (teamBlocked) {
@@ -89,7 +89,7 @@ export function ArtifactsSettingsPane({
     if (setting.state === 'unsupported') {
       return t(
         'settings.artifacts.hostUnsupported',
-        '{{host}} needs a newer Orca to publish artifacts. Update Orca on {{host}}.',
+        '{{host}} needs a newer Whale to publish artifacts. Update Whale on {{host}}.',
         { host: hostLabel }
       )
     }
@@ -115,7 +115,7 @@ export function ArtifactsSettingsPane({
             description: isWebClient
               ? t(
                   'auto.components.settings.artifacts.enableStepWebDescription',
-                  'Open Settings → Artifacts in the Orca desktop app on the host device and enable publishing.'
+                  'Open Settings → Artifacts in the Whale desktop app on the host device and enable publishing.'
                 )
               : t(
                   'auto.components.settings.artifacts.enableStepDescription',
@@ -141,7 +141,7 @@ export function ArtifactsSettingsPane({
     },
     {
       key: 'manage',
-      title: t('auto.components.settings.artifacts.manageStepTitle', 'Manage it in Orca'),
+      title: t('auto.components.settings.artifacts.manageStepTitle', 'Manage it in Whale'),
       description: t(
         'auto.components.settings.artifacts.manageStepDescription',
         'Open Artifacts from the sidebar to preview or remove links.'
@@ -191,16 +191,16 @@ export function ArtifactsSettingsPane({
               <p className="text-xs leading-relaxed text-muted-foreground">
                 {t(
                   'auto.components.settings.artifacts.signInDescription',
-                  'Use your Orca account to upload artifacts and manage their public links.'
+                  'Use your Whale account to upload artifacts and manage their public links.'
                 )}
               </p>
             </div>
-            <OrcaSignInButton size="sm" disabled={authStatus?.configured !== true}>
+            <WhaleSignInButton size="sm" disabled={authStatus?.configured !== true}>
               {authStatus?.state === 'reconnect-required'
                 ? t('auto.components.settings.artifacts.signInAgain', 'Sign in again')
-                : t('auto.components.settings.artifacts.signIn', 'Sign in to Orca')}
-            </OrcaSignInButton>
-            <OrcaSignInWaitNotice className="basis-full" />
+                : t('auto.components.settings.artifacts.signIn', 'Sign in to Whale')}
+            </WhaleSignInButton>
+            <WhaleSignInWaitNotice className="basis-full" />
           </section>
         ) : null}
       </SettingsGroup>

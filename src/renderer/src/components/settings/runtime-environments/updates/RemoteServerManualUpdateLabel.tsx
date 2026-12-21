@@ -9,11 +9,11 @@ import { openAppHttpLinkFromAnchor } from '@/lib/browser/navigation/app-http-lin
 import {
   getRemoteServerManualUpdateHelp,
   getRemoteServerUpdatePhaseLabel,
-  isOldOrcadManualUpdate
+  isOldWhaledManualUpdate
 } from './RemoteServerUpdateStatus'
 
 const MANUAL_UPDATE_STEPS_URL =
-  'https://orca.dev/docs/remote-servers#install-only-the-server-on-linux'
+  'https://whale.dev/docs/remote-servers#install-only-the-server-on-linux'
 // Lets the pointer cross the gap from the icon into the help without closing it.
 const HOVER_CLOSE_DELAY_MS = 150
 
@@ -67,7 +67,7 @@ export function RemoteServerManualUpdateLabel({
   const helpIconLabel = t('settings.about.servers.manualHelpIcon', 'About manual update')
   const help = getRemoteServerManualUpdateHelp(entry, t)
   // The other manual cases' help already is the steps.
-  const linkSteps = isOldOrcadManualUpdate(entry) && !entry.managedOverSsh
+  const linkSteps = isOldWhaledManualUpdate(entry) && !entry.managedOverSsh
 
   return (
     <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-muted-foreground">

@@ -14,7 +14,7 @@ const ipcWrapped = (message: string): Error =>
 async function copyWithRejection(error: Error): Promise<void> {
   vi.stubGlobal('api', { ui: { writeClipboardText: vi.fn().mockRejectedValue(error) } })
   const { result } = renderHook(() => useRuntimePairingUrlCopy({ current: true }))
-  await act(() => result.current.copyGeneratedUrl('pairing', 'orca://pair'))
+  await act(() => result.current.copyGeneratedUrl('pairing', 'whale://pair'))
 }
 
 describe('useRuntimePairingUrlCopy', () => {

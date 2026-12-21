@@ -1,6 +1,6 @@
 import { defineFixture } from '../../../component-fixtures/component-fixture'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
-import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../shared/whale-profiles/constants'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { LOCAL_SETTINGS_HOST_SCOPE } from '../host-scope/settings-host-scope'
 import { ChatNamingSetting } from './ChatNamingSetting'

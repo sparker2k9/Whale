@@ -1,5 +1,5 @@
-// Settings › Bots lists computers and Orca accounts rather than one picked host: this app's own
-// computer, then each paired server that lists bots, and each Orca account those computers run as,
+// Settings › Bots lists computers and Whale accounts rather than one picked host: this app's own
+// computer, then each paired server that lists bots, and each Whale account those computers run as,
 // once, since Slack, Linear and GitHub belong to an account rather than a computer.
 import { useSyncExternalStore } from 'react'
 import { selectExecutionHostDisplayLabel } from '@/runtime/hosts/display/execution-host-display-label'
@@ -16,7 +16,7 @@ import {
 import { recomputeOn } from '@/lib/recompute-on'
 import { isBotHostDown } from '@/lib/bot-host-views'
 import { botHostHas } from '@/lib/bot-host-status'
-import { useBotHostOrcaAccounts } from '@/lib/bot-host-orca-account'
+import { useBotHostWhaleAccounts } from '@/lib/bot-host-whale-account'
 import { BOTS_CONNECTORS_RUNTIME_CAPABILITY } from '../../../../../shared/bot-runtime-capabilities'
 import {
   getLocalExecutionHostLabel,
@@ -40,12 +40,12 @@ export type BotSettingsComputer = {
   /** The computer's name: this one's local label, or the paired server's name in Settings. */
   name: string
   local: boolean
-  /** `update-needed`: its Orca can't list bots, or can't set up their connectors from here. */
+  /** `update-needed`: its Whale can't list bots, or can't set up their connectors from here. */
   state: 'live' | 'offline' | 'update-needed'
 }
 
 export type BotSettingsAccount = {
-  /** Null only for this computer when it isn't signed in to Orca. */
+  /** Null only for this computer when it isn't signed in to Whale. */
   email: string | null
   /** The computer whose runtime answers for the account's Slack, Linear and GitHub here. */
   hostId: ExecutionHostId
@@ -112,7 +112,7 @@ export function useBotSettingsComputers(): BotSettingsComputer[] {
 }
 
 /**
- * The Orca accounts the computers run as, each once, this computer's first, signed in or not. A
+ * The Whale accounts the computers run as, each once, this computer's first, signed in or not. A
  * server still being read, signed out or lapsed has none: its own group says so and offers the
  * sign-in.
  */
@@ -120,10 +120,10 @@ export function useBotSettingsAccounts(
   computers: readonly BotSettingsComputer[]
 ): BotSettingsAccount[] {
   const servers = computers.filter((computer) => !computer.local && computer.state === 'live')
-  const statuses = useBotHostOrcaAccounts(servers.map((computer) => computer.hostId))
+  const statuses = useBotHostWhaleAccounts(servers.map((computer) => computer.hostId))
   const ownEmail = useAppStoreKey(
-    'orcaProfileAuthStatus',
-    (orcaProfileAuthStatus) => orcaProfileAuthStatus?.cloud?.email ?? null
+    'whaleProfileAuthStatus',
+    (whaleProfileAuthStatus) => whaleProfileAuthStatus?.cloud?.email ?? null
   )
   const own = computers.find((computer) => computer.local)
   const accounts = new Map<string | null, BotSettingsAccount>()

@@ -132,7 +132,7 @@ export function ProjectSecretRow({
           </span>
           {isYamlDeclared ? (
             <SettingsBadge tone="muted">
-              {t('settings.project.secrets.yamlSourceBadge', 'orca.yaml')}
+              {t('settings.project.secrets.yamlSourceBadge', 'whale.yaml')}
             </SettingsBadge>
           ) : null}
         </div>
@@ -196,7 +196,7 @@ export function ProjectSecretRow({
                   <span>{t('settings.project.secrets.removeSecret', 'Remove secret')}</span>
                   {isYamlDeclared ? (
                     <span className="text-2xs text-muted-foreground">
-                      {t('settings.project.secrets.declaredInYaml', 'Declared in orca.yaml')}
+                      {t('settings.project.secrets.declaredInYaml', 'Declared in whale.yaml')}
                     </span>
                   ) : null}
                 </div>

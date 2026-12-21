@@ -1,6 +1,6 @@
 import {
   type PublicKnownRuntimeEnvironment,
-  getOrcadSshDeployment
+  getWhaledSshDeployment
 } from '../../../../../../shared/remote-runtime/host-catalog/runtime-environments'
 
 import type { SshTarget } from '../../../../../../shared/remote-runtime/ssh/ssh-types'
@@ -9,7 +9,7 @@ import type { Translate } from '@/i18n/use-translate'
 import { formatUiRelativeTime } from '@/i18n/relative-time-format'
 import type { RemoteServerUpdateEntry } from '../../../../../../shared/remote-runtime/host-updates/remote-server-update-coordinator'
 import type { RuntimeServerRowState } from './runtime-server-row-state'
-import { isOldOrcadManualUpdate } from '../updates/RemoteServerUpdateStatus'
+import { isOldWhaledManualUpdate } from '../updates/RemoteServerUpdateStatus'
 
 export type RuntimeServerProblemLine = { text: string; destructive: boolean }
 
@@ -20,7 +20,7 @@ export function getRuntimeServerRoute(
 ): string | null {
   const targetLabel = (targetId: string): string =>
     targets.find((target) => target.id === targetId)?.label ?? targetId
-  const deployment = getOrcadSshDeployment(environment)
+  const deployment = getWhaledSshDeployment(environment)
   if (deployment) {
     // Why not the host: the row's title already names it.
     return t('auto.components.settings.serverList.overYourSsh', 'Over your SSH connection')
@@ -106,16 +106,19 @@ export function getRuntimeServerProblemLine(
   if (row.problem) {
     return { text: row.problem, destructive: row.compatibilityBlocked }
   }
-  // Orca updates an SSH-managed host from its row menu; that row shows the host's available update instead.
+  // Whale updates an SSH-managed host from its row menu; that row shows the host's available update instead.
   // Until the host reports one, the hint stays so an outdated row keeps a cue.
   if (
     remoteUpdate?.phase === 'manual' &&
     !(remoteUpdate.managedOverSsh && managedUpdateAvailable) &&
     // An older server's row says "Manual update" beside its version instead.
-    !isOldOrcadManualUpdate(remoteUpdate)
+    !isOldWhaledManualUpdate(remoteUpdate)
   ) {
     return {
-      text: t('auto.components.settings.serverList.manualUpdate', 'Update Orca on the server host'),
+      text: t(
+        'auto.components.settings.serverList.manualUpdate',
+        'Update Whale on the server host'
+      ),
       destructive: false
     }
   }
@@ -129,7 +132,7 @@ export function getRuntimeServerOldManualUpdate(
 ): RemoteServerUpdateEntry | null {
   return remoteUpdate?.phase === 'manual' &&
     !(remoteUpdate.managedOverSsh && managedUpdateAvailable) &&
-    isOldOrcadManualUpdate(remoteUpdate)
+    isOldWhaledManualUpdate(remoteUpdate)
     ? remoteUpdate
     : null
 }

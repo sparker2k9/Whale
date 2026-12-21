@@ -13,7 +13,7 @@ const getSystemTrayEntryCatalog = createLocalizedCatalog((): SettingsSearchEntry
     ),
     description: translate(
       'auto.components.settings.appearance.search.4d5b9427b5',
-      'Close the window to keep Orca running in the tray. On Linux without a detected tray, Orca minimizes.'
+      'Close the window to keep Whale running in the tray. On Linux without a detected tray, Whale minimizes.'
     ),
     keywords: [
       ...translateSearchKeyword('auto.components.settings.appearance.search.tray.tray', 'tray'),
@@ -44,14 +44,14 @@ const getMenuBarIconEntryCatalog = createLocalizedCatalog((): SettingsSearchEntr
     title: translate('settings.appearance.menuBarIcon.026624e2ec', 'Show menu bar icon'),
     description: translate(
       'settings.appearance.menuBarIcon.description',
-      'Access Orca and check activity from the macOS menu bar.'
+      'Access Whale and check activity from the macOS menu bar.'
     ),
     keywords: [
       ...translateSearchKeyword('settings.appearance.menuBarIcon.keyword.menuBar', 'menu bar', {
         englishOnly: true
       }),
       ...translateSearchKeyword('auto.components.settings.appearance.search.tray.tray', 'tray'),
-      ...translateSearchKeyword('auto.components.settings.appearance.search.1f2880a9d5', 'orca'),
+      ...translateSearchKeyword('auto.components.settings.appearance.search.1f2880a9d5', 'whale'),
       ...translateSearchKeyword(
         'settings.appearance.menuBarIcon.keyword.statusItem',
         'status item',

@@ -9,7 +9,7 @@ import {
 } from '../../ui/dropdown-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../ui/tooltip'
 import { useRuntimeServersPage } from './runtime-servers-page-context'
-import { getManagedOrcadApi } from '../../../runtime/hosts/installation/managed-orcad-api-availability'
+import { getManagedWhaledApi } from '../../../runtime/hosts/installation/managed-whaled-api-availability'
 import { appStoreActions } from '@/store/actions'
 
 /** Add server on the Servers row: one button whose menu holds every way to add a server. */
@@ -17,7 +17,7 @@ export function RuntimeAddServerMenu(): React.JSX.Element {
   const t = useTranslate()
   const { setDialog, addButtonRef } = useRuntimeServersPage()
   const openSettingsTarget = appStoreActions.openSettingsTarget
-  const canInstall = getManagedOrcadApi() !== undefined
+  const canInstall = getManagedWhaledApi() !== undefined
   const label = t('auto.components.settings.serverList.addServer', 'Add server')
 
   return (

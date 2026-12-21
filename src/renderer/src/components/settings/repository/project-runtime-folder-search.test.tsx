@@ -3,7 +3,7 @@
 import { cleanup, render, screen } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import type { Repo } from '../../../../../shared/repository/repo-types'
-import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../shared/whale-profiles/constants'
 import { getRepositoryPaneSearchMetadata } from './repository-search'
 import { showsProjectRuntimeSetting } from './runtime/project-runtime-setting-visibility'
 import { RepositoryIdentitySearchRows } from './RepositoryIdentitySearchRows'

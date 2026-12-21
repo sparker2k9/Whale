@@ -12,7 +12,7 @@ import type { Bot } from '../../../../../shared/bot-types'
 import type { PublicKnownRuntimeEnvironment } from '../../../../../shared/remote-runtime/host-catalog/runtime-environments'
 import { BotToolsSection } from './BotToolsSection'
 
-const HOST_PAGE = 'https://mcp.acme-notes.example/authorize?client_id=orca&state=fixture'
+const HOST_PAGE = 'https://mcp.acme-notes.example/authorize?client_id=whale&state=fixture'
 const buildBox: PublicKnownRuntimeEnvironment = {
   id: 'build-box',
   name: 'build-box',
@@ -53,7 +53,7 @@ function stubTools(bot: Bot): void {
   retryBotToolCheck()
   resetComposioClientForTest()
   resetBotToolSignInsForTest()
-  Reflect.deleteProperty(window, '__ORCA_WEB_CLIENT__')
+  Reflect.deleteProperty(window, '__WHALE_WEB_CLIENT__')
   const handleCall = async ({ method }: { method: string }) => {
     switch (method) {
       case 'status.get':
@@ -77,7 +77,7 @@ function stubTools(bot: Bot): void {
             expiresAt: Date.now() + 300_000,
             state: 'waiting',
             authorizationUrl: HOST_PAGE,
-            redirectUri: 'http://127.0.0.1:41234/orca/app-callback'
+            redirectUri: 'http://127.0.0.1:41234/whale/app-callback'
           }
         }
       case 'bots.tools.signIn.wait':

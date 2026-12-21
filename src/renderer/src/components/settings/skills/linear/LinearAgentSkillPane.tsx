@@ -12,7 +12,7 @@ import { LinearApiKeyDialog } from '@/components/integrations/task-trackers/line
 import { LinearIcon } from '@/components/icons/LinearIcon'
 import { Button } from '@/components/ui/button'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
-import { ORCA_LINEAR_SKILL_NAME } from '@/lib/skills/installation/agent-feature-skill-names'
+import { WHALE_LINEAR_SKILL_NAME } from '@/lib/skills/installation/agent-feature-skill-names'
 import { getLinearUsageExamples } from '@/lib/work-items/linear/linear-usage-examples'
 import type { SkillUsageExample } from '@/lib/skills/examples/skill-usage-example'
 import { useLinearProviderConnected } from '@/lib/work-items/linear/useLinearProviderConnected'
@@ -86,7 +86,7 @@ export function LinearAgentSkillPane(): React.JSX.Element {
       variant="checklist"
       title={title}
       description={description}
-      skillNames={[ORCA_LINEAR_SKILL_NAME]}
+      skillNames={[WHALE_LINEAR_SKILL_NAME]}
       installedSkillNames={[skillSetup.updateSkillName]}
       installed={skillSetup.skillInstalled}
       loading={skillSetup.skillLoading}
@@ -102,7 +102,7 @@ export function LinearAgentSkillPane(): React.JSX.Element {
       title={t('auto.components.settings.LinearAgentSkillPane.title', 'Linear')}
       description={t(
         'auto.components.settings.LinearAgentSkillPane.description',
-        'Browse issues, start linked workspaces and update tickets with /orca-linear.'
+        'Browse issues, start linked workspaces and update tickets with /whale-linear.'
       )}
       keywords={getLinearAgentSkillPaneSearchEntries()[0].keywords}
       className="space-y-10"
@@ -131,7 +131,7 @@ export function LinearAgentSkillPane(): React.JSX.Element {
         )}
         examples={getLinearUsageExamples()}
         resolveIcon={resolveLinearExampleIcon}
-        slashCommand={`/${ORCA_LINEAR_SKILL_NAME}`}
+        slashCommand={`/${WHALE_LINEAR_SKILL_NAME}`}
       />
 
       <LinearAgentSkillNotes />

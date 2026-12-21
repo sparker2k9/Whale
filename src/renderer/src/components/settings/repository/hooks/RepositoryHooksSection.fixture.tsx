@@ -3,15 +3,15 @@ import { RepositoryHooksSection } from './RepositoryHooksSection'
 
 const repo = {
   id: 'fixture-repo',
-  path: '/Users/dev/orca',
-  displayName: 'orca',
+  path: '/Users/dev/whale',
+  displayName: 'whale',
   badgeColor: '#737373',
   addedAt: 0,
   kind: 'git' as const,
   hookSettings: {
     mode: 'auto' as const,
     scripts: {
-      setup: 'installer="$HOME/install-skills.sh"\n"$installer" "$ORCA_WORKTREE_PATH"',
+      setup: 'installer="$HOME/install-skills.sh"\n"$installer" "$WHALE_WORKTREE_PATH"',
       archive: ''
     }
   }

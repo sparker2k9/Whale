@@ -178,7 +178,7 @@ export function BunAotRuntimeExperimentalSetting({
             <p className="text-xs text-status-warning-text">
               {t(
                 'settings.experimental.bunAotRuntime.restartBanner',
-                'Restart Orca to apply the runtime change.'
+                'Restart Whale to apply the runtime change.'
               )}
             </p>
             <Button
@@ -238,12 +238,12 @@ export function BunAotRuntimeExperimentalSetting({
               {dialogMode === 'disable'
                 ? t(
                     'settings.experimental.bunAotRuntime.dialog.disableDesc',
-                    'Orca will switch back to the standard Electron helper runtime on restart.'
+                    'Whale will switch back to the standard Electron helper runtime on restart.'
                   )
                 : status?.state === 'ready'
                   ? t(
                       'settings.experimental.bunAotRuntime.dialog.readyDesc',
-                      'Restart Orca to launch background helpers with the compiled Bun AOT runtime.'
+                      'Restart Whale to launch background helpers with the compiled Bun AOT runtime.'
                     )
                   : t(
                       'settings.experimental.bunAotRuntime.dialog.downloadDesc',

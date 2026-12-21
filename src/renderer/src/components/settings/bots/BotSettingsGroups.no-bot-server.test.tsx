@@ -59,7 +59,7 @@ const answers: Record<string, (target: unknown) => unknown> = {
       account: null,
       defaultBotId: null,
       installations: [{ installationId: 7, accountLogin: 'acme', repositories: null }],
-      installUrl: 'https://github.com/apps/orca/installations/new'
+      installUrl: 'https://github.com/apps/whale/installations/new'
     }
   }),
   'google.status': () => ({

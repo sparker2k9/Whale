@@ -51,7 +51,7 @@ const SETTINGS_NAV_TARGETS = [
   'shared-links',
   'automations',
   'bots',
-  'orca-account',
+  'whale-account',
   'linear',
   'setup-guide',
   'servers',
@@ -63,7 +63,7 @@ const SETTINGS_NAV_TARGETS = [
 
 const SETTINGS_NAV_INTENTS = [
   'add-quick-command',
-  'add-remote-orca-server',
+  'add-remote-whale-server',
   'add-ssh-host',
   'enter-mcp-key',
   'native-accounts',

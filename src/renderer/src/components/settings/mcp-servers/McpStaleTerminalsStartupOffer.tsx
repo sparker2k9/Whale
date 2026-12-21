@@ -1,6 +1,6 @@
 // Agent terminals that outlive their host's restart keep the relay address and token of its last
 // run, so every server reached through it stops working. Once each host has started and taken its
-// terminals back (Orca itself, or a new run of a remote host), offer the restart an edit offers.
+// terminals back (Whale itself, or a new run of a remote host), offer the restart an edit offers.
 import { useEffect } from 'react'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { toast } from 'sonner'
@@ -23,7 +23,7 @@ function mcpStaleTerminalsToastIdForHost(hostKey: string): string {
   return `${MCP_STALE_TERMINALS_TOAST_PREFIX}${hostKey}`
 }
 
-// A host that just started can refuse until it has taken its terminals back (orcad waits 10 s).
+// A host that just started can refuse until it has taken its terminals back (whaled waits 10 s).
 const RETRY_DELAYS_MS = [5_000, 15_000, 30_000] as const
 
 /** What each host was last asked: once per host run, however often its status changes. A run that

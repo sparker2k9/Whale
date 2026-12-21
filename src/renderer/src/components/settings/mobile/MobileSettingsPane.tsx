@@ -19,8 +19,8 @@ import { MobileRelayBetaNotice } from '../../mobile/pairing/MobileRelayBetaNotic
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
 import { appStoreActions } from '@/store/actions'
 
-const ORCA_IOS_APP_STORE_URL = 'https://apps.apple.com/app/orca-ide/id6766130217'
-const ORCA_ANDROID_APK_URL = 'https://orca.dev/download/android'
+const WHALE_IOS_APP_STORE_URL = 'https://apps.apple.com/app/whale-ide/id6766130217'
+const WHALE_ANDROID_APK_URL = 'https://whale.dev/download/android'
 
 export function MobileSettingsPane({
   hostScope = LOCAL_SETTINGS_HOST_SCOPE
@@ -54,11 +54,11 @@ export function MobileSettingsPane({
             <p>
               {t(
                 'auto.components.settings.MobileSettingsPane.installIntro',
-                'Install Orca Mobile from the'
+                'Install Whale Mobile from the'
               )}{' '}
               <button
                 type="button"
-                onClick={(event) => openAppHttpLink(ORCA_IOS_APP_STORE_URL, { event })}
+                onClick={(event) => openAppHttpLink(WHALE_IOS_APP_STORE_URL, { event })}
                 className="cursor-pointer underline underline-offset-2 hover:text-foreground"
               >
                 {t('auto.components.settings.MobileSettingsPane.b5a2ed83ff', 'App Store')}
@@ -67,7 +67,7 @@ export function MobileSettingsPane({
               <button
                 type="button"
                 // Link the pinned release APK until Android distribution moves to Google Play.
-                onClick={(event) => openAppHttpLink(ORCA_ANDROID_APK_URL, { event })}
+                onClick={(event) => openAppHttpLink(WHALE_ANDROID_APK_URL, { event })}
                 className="cursor-pointer underline underline-offset-2 hover:text-foreground"
               >
                 {t('auto.components.settings.MobileSettingsPane.androidApkLabel', 'Android APK')}
@@ -81,11 +81,11 @@ export function MobileSettingsPane({
         <SearchableSetting
           title={t(
             'auto.components.settings.MobileSettingsPane.49089c92b3',
-            'Show Orca Mobile button'
+            'Show Whale Mobile button'
           )}
           description={t(
             'auto.components.settings.MobileSettingsPane.682293cadf',
-            'Show the Orca Mobile button at the top of the left sidebar.'
+            'Show the Whale Mobile button at the top of the left sidebar.'
           )}
           keywords={getMobileSidebarShortcutSearchEntry().keywords}
         >
@@ -93,11 +93,11 @@ export function MobileSettingsPane({
           <SettingsSwitchRow
             label={t(
               'auto.components.settings.MobileSettingsPane.49089c92b3',
-              'Show Orca Mobile button'
+              'Show Whale Mobile button'
             )}
             description={t(
               'auto.components.settings.MobileSettingsPane.d4f2b65f30',
-              'Show the Orca Mobile shortcut in the sidebar.'
+              'Show the Whale Mobile shortcut in the sidebar.'
             )}
             checked={showMobileButton}
             onChange={() => updateSettings({ showMobileButton: !showMobileButton })}

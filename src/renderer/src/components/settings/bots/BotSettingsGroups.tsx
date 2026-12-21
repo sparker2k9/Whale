@@ -1,4 +1,4 @@
-// Settings › Bots below the switches: each Orca account's Slack, Linear and GitHub once, then each
+// Settings › Bots below the switches: each Whale account's Slack, Linear and GitHub once, then each
 // computer's own group (its Enable switch, connectors, Google and Composio key).
 import React, { useSyncExternalStore } from 'react'
 import { ChevronRight, Laptop, Server, UserRound } from 'lucide-react'
@@ -26,7 +26,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
 import { useHostBots } from '@/lib/bot-catalog'
-import { useBotHostOrcaAccount } from '@/lib/bot-host-orca-account'
+import { useBotHostWhaleAccount } from '@/lib/bot-host-whale-account'
 import { useBotHostNeedsBot } from '@/lib/bot-host-page'
 import { botHostNeedsBotMessage } from '@/components/bots/bot-host-copy'
 import { botHostTarget } from '@/lib/bot-hosts'
@@ -104,14 +104,14 @@ function BotHostGroup({
   )
 }
 
-/** An Orca account's Slack workspaces, Linear and GitHub, answered by one computer on it. */
+/** An Whale account's Slack workspaces, Linear and GitHub, answered by one computer on it. */
 export function BotAccountGroup({ account }: { account: BotSettingsAccount }): React.JSX.Element {
   const t = useTranslate()
   const computers = account.computers.join(', ')
   return (
     <BotHostGroup
       icon={UserRound}
-      title={account.email ?? t('settings.bots.group.noAccount', 'Orca account')}
+      title={account.email ?? t('settings.bots.group.noAccount', 'Whale account')}
       detail={
         !account.email
           ? t('settings.bots.group.notSignedIn', 'Not signed in · {{computers}}', { computers })
@@ -271,7 +271,7 @@ function ServerEnableRow({
 /** The account a live server runs as, or why it has none. */
 function useServerAccountLine(computer: BotSettingsComputer): string | null {
   const t = useTranslate()
-  const account = useBotHostOrcaAccount(computer.hostId)
+  const account = useBotHostWhaleAccount(computer.hostId)
   if (!account || account.state === 'unconfigured') {
     return null
   }
@@ -279,8 +279,8 @@ function useServerAccountLine(computer: BotSettingsComputer): string | null {
     return account.email ?? null
   }
   return account.state === 'signed-out'
-    ? t('settings.bots.group.signedOut', 'Signed out of Orca')
-    : t('settings.bots.group.signInChanged', 'Orca sign-in changed')
+    ? t('settings.bots.group.signedOut', 'Signed out of Whale')
+    : t('settings.bots.group.signInChanged', 'Whale sign-in changed')
 }
 
 function ServerGroup({ computer }: { computer: BotSettingsComputer }): React.JSX.Element {
@@ -397,7 +397,7 @@ function LocalPairedServers(): React.JSX.Element | null {
 
 /** This computer's group: its connectors, Google and Composio key; its switch is at the top. */
 function LocalGroup({ computer }: { computer: BotSettingsComputer }): React.JSX.Element {
-  const email = useAppStoreKey('orcaProfileAuthStatus', (s) => s?.cloud?.email ?? null)
+  const email = useAppStoreKey('whaleProfileAuthStatus', (s) => s?.cloud?.email ?? null)
   return (
     <BotHostGroup icon={Laptop} title={computer.name} detail={email}>
       <ComputerBots computer={computer} />

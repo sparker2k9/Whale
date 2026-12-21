@@ -5,7 +5,7 @@ import type { RemoteServerUpdateEntry } from '../../../../../../shared/remote-ru
 import { RUNTIME_PROTOCOL_VERSION } from '../../../../../../shared/remote-runtime/protocol/protocol-version'
 import type { RuntimeRpcResponse } from '../../../../../../shared/remote-runtime/rpc/runtime-rpc-envelope'
 import type { RuntimeStatus } from '../../../../../../shared/remote-runtime/session-graph/runtime-session-contracts'
-import { getDefaultSettings } from '../../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../../shared/whale-profiles/constants'
 import type { GlobalSettings } from '../../../../../../shared/settings/global-settings-types'
 import { useAppStore } from '@/store/index'
 import { defineFixture } from '../../../../component-fixtures/component-fixture'
@@ -45,7 +45,7 @@ const servers: PublicKnownRuntimeEnvironment[] = [
 const wslHost: PublicKnownRuntimeEnvironment = {
   ...environment('ubuntu-wsl', 'ws://192.0.2.16:6768'),
   name: 'Ubuntu (WSL)',
-  orcadDeployment: { kind: 'wsl', distro: 'Ubuntu', localPort: 6768, remotePort: 6768 }
+  whaledDeployment: { kind: 'wsl', distro: 'Ubuntu', localPort: 6768, remotePort: 6768 }
 }
 
 const oldManualServer = environment('build-box', 'ws://192.0.2.17:6768')
@@ -65,7 +65,7 @@ function update(
       runtimeId: null,
       liveTabCount: 0,
       liveLeafCount: 0,
-      isLinuxOrcad: true,
+      isLinuxWhaled: true,
       support: {
         installMode: 'unsupported-headless-serve',
         automatic: false,
@@ -133,12 +133,12 @@ function installApi(
   listSettles: boolean,
   web: boolean
 ): () => void {
-  const previousWeb = Object.getOwnPropertyDescriptor(window, '__ORCA_WEB_CLIENT__')
+  const previousWeb = Object.getOwnPropertyDescriptor(window, '__WHALE_WEB_CLIENT__')
   const previousApi = window.api
   runtimeServersLog = []
   Reflect.set(window, '__runtimeServersLog', runtimeServersLog)
-  Reflect.set(window, '__ORCA_WEB_CLIENT__', web)
-  const baseManagedOrcad = previousApi.runtimeEnvironments.managedOrcad
+  Reflect.set(window, '__WHALE_WEB_CLIENT__', web)
+  const baseManagedWhaled = previousApi.runtimeEnvironments.managedWhaled
   const runtimeEnvironments: typeof window.api.runtimeEnvironments = {
     ...previousApi.runtimeEnvironments,
     list: () => (listSettles ? Promise.resolve(saved) : new Promise<never>(() => {})),
@@ -153,8 +153,8 @@ function installApi(
       unreachable.delete(selector)
       return okStatus(selector)
     },
-    managedOrcad: baseManagedOrcad
-      ? { ...baseManagedOrcad, listPendingMigrations: async () => [] }
+    managedWhaled: baseManagedWhaled
+      ? { ...baseManagedWhaled, listPendingMigrations: async () => [] }
       : undefined
   }
   const mobile: typeof window.api.mobile = {
@@ -168,9 +168,9 @@ function installApi(
   return () => {
     window.api = previousApi
     if (previousWeb) {
-      Object.defineProperty(window, '__ORCA_WEB_CLIENT__', previousWeb)
+      Object.defineProperty(window, '__WHALE_WEB_CLIENT__', previousWeb)
     } else {
-      Reflect.deleteProperty(window, '__ORCA_WEB_CLIENT__')
+      Reflect.deleteProperty(window, '__WHALE_WEB_CLIENT__')
     }
   }
 }
@@ -196,8 +196,10 @@ function Harness({
       <SettingsSection
         id="servers"
         forceVisible
-        title="Remote Orca servers"
-        description={web ? 'Connect to a saved Orca server.' : 'Work on another machine from here.'}
+        title="Remote Whale servers"
+        description={
+          web ? 'Connect to a saved Whale server.' : 'Work on another machine from here.'
+        }
         fullWidthDescriptionOnNarrow
       >
         <RuntimeEnvironmentsPane

@@ -3,7 +3,7 @@ import { defineFixture, type ComponentFixture } from '../../../component-fixture
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../../shared/execution-host/execution-host'
 import type { BrowserSitePermissionEntry } from '../../../../../shared/browser/site-settings/browser-site-permission'
 import type { BrowserSessionProfile } from '../../../../../shared/browser/workspaces/browser-workspace-types'
-import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../shared/whale-profiles/constants'
 import type { SupportedUiLocale } from '../../../../../shared/i18n/ui-locale'
 import { i18n, setRendererUiLanguage } from '@/i18n/i18n'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
@@ -13,14 +13,14 @@ const MOCK_PROFILES: BrowserSessionProfile[] = [
   {
     id: 'default',
     scope: 'default',
-    partition: 'persist:orca-browser',
+    partition: 'persist:whale-browser',
     label: 'Default',
     source: null
   },
   {
     id: 'research-design',
     scope: 'isolated',
-    partition: 'persist:orca-browser-research-design',
+    partition: 'persist:whale-browser-research-design',
     label: 'Research and Design Team',
     source: null
   }

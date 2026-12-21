@@ -1,5 +1,5 @@
 import type { SshTarget } from '../../../../../../shared/remote-runtime/ssh/ssh-types'
-import { getManagedOrcadClaimEnvironmentIds } from '../../../../../../shared/remote-runtime/ssh/managed-orcad-ssh-owner'
+import { getManagedWhaledClaimEnvironmentIds } from '../../../../../../shared/remote-runtime/ssh/managed-whaled-ssh-owner'
 import { useAppStore } from '@/store/index'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../../ui/button'
@@ -14,9 +14,9 @@ import {
 
 /** Main refuses to remove a host its managed server still holds; only Stop or Forget frees it. */
 export function isManagedServerSshHost(
-  target: Pick<SshTarget, 'orcadFence' | 'orcadProvisioning'>
+  target: Pick<SshTarget, 'whaledFence' | 'whaledProvisioning'>
 ): boolean {
-  return target.orcadFence !== undefined || target.orcadProvisioning !== undefined
+  return target.whaledFence !== undefined || target.whaledProvisioning !== undefined
 }
 
 /**
@@ -24,7 +24,7 @@ export function isManagedServerSshHost(
  * First setup never claims a host with direct workspaces, so those mean a conversion still needs them.
  */
 export function refusesManagedSshHostRemoval(
-  target: Pick<SshTarget, 'orcadFence' | 'orcadProvisioning'>,
+  target: Pick<SshTarget, 'whaledFence' | 'whaledProvisioning'>,
   hasDirectWorkspaces: boolean
 ): boolean {
   const { runtimeEnvironmentCatalogHydrated, runtimeEnvironments } = useAppStore.getState()
@@ -32,7 +32,7 @@ export function refusesManagedSshHostRemoval(
     isManagedServerSshHost(target) &&
     (hasDirectWorkspaces ||
       !runtimeEnvironmentCatalogHydrated ||
-      getManagedOrcadClaimEnvironmentIds(target).some((id) =>
+      getManagedWhaledClaimEnvironmentIds(target).some((id) =>
         runtimeEnvironments.some((environment) => environment.id === id)
       ))
   )
@@ -65,7 +65,7 @@ export function SshManagedHostRemoveDialog({
           <DialogDescription>
             {t(
               'auto.components.settings.sshManagedHostRemove.descriptionServerHost',
-              'Orca runs on {{label}}. In Remote Orca Servers, open the ⋯ menu on {{label}} and choose Stop… to remove Orca from the host, or Forget… if the host is gone. Then you can remove this SSH host.',
+              'Whale runs on {{label}}. In Remote Whale Servers, open the ⋯ menu on {{label}} and choose Stop… to remove Whale from the host, or Forget… if the host is gone. Then you can remove this SSH host.',
               { label: label ?? '' }
             )}
           </DialogDescription>

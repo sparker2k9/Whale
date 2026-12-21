@@ -139,7 +139,7 @@ export function AntigravityAccountsSection({
     onStart: () => setActionError(null)
   })
   const directory = useContext(ProviderDirectory)
-  // A pick moves new chats between agy's own home and Orca's, which the description follows.
+  // A pick moves new chats between agy's own home and Whale's, which the description follows.
   const reread = () => run('List', undefined, true)
   const chatAuth = useAntigravityChatAuth(owner, chatsHere, () => void reread())
   const signInControls = chatsHere && agyInstalled === true ? signIn : undefined

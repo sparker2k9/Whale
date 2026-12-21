@@ -14,7 +14,7 @@ import { wslDistroStoppedMessage } from '../../../../../../shared/remote-runtime
 import type { RuntimeClientTarget } from '../../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 
 const listeners = new Set<(distro: string) => void>()
-const PATH = '\\\\wsl.localhost\\orca-qa-f4\\home\\qa\\proj'
+const PATH = '\\\\wsl.localhost\\whale-qa-f4\\home\\qa\\proj'
 
 beforeEach(() => {
   vi.stubGlobal('api', {
@@ -53,7 +53,7 @@ function refresh(target: RuntimeClientTarget) {
 function observe() {
   const refreshNow = vi.fn()
   renderHook(() => useWslStatusRecovery('wt', { current: { refreshNow } }, { current: true }))
-  getRuntimeGitStatus.mockRejectedValue(new Error(wslDistroStoppedMessage('orca-qa-f4')))
+  getRuntimeGitStatus.mockRejectedValue(new Error(wslDistroStoppedMessage('whale-qa-f4')))
   return refreshNow
 }
 
@@ -61,7 +61,7 @@ it("a refused status refresh recovers on its distro's running signal, end to end
   const refreshNow = observe()
   await expect(refresh({ kind: 'local' })).rejects.toThrow('is not running')
 
-  listeners.forEach((listener) => listener('orca-qa-f4'))
+  listeners.forEach((listener) => listener('whale-qa-f4'))
   expect(refreshNow).toHaveBeenCalledTimes(1)
 })
 
@@ -70,6 +70,6 @@ it("records no refusal from a remote runtime's read, which main's signal never s
   await expect(refresh({ kind: 'environment', environmentId: 'env-1' })).rejects.toThrow()
 
   expect(wslStatusRefusals.trackedCountForTests()).toBe(0)
-  listeners.forEach((listener) => listener('orca-qa-f4'))
+  listeners.forEach((listener) => listener('whale-qa-f4'))
   expect(refreshNow).not.toHaveBeenCalled()
 })

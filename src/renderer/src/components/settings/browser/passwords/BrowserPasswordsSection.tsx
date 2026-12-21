@@ -6,8 +6,8 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { useConfirmationDialog } from '@/components/dismiss/confirmation/confirmation-dialog-context'
 import { useTranslate } from '@/i18n/use-translate'
-import { useOrcaTeamFeatureBlocked } from '@/lib/orca-team-policy'
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../../shared/orca-profiles/orca-cloud-team-policy'
+import { useWhaleTeamFeatureBlocked } from '@/lib/whale-team-policy'
+import { WHALE_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../../shared/whale-profiles/whale-cloud-team-policy'
 import type {
   BrowserPasswordEntrySummary,
   BrowserPasswordImportResult,
@@ -156,7 +156,7 @@ function BrowserPasswordsProfile({
       toast.success(
         t(
           'settings.browser.passwords.copied',
-          'Password copied. Orca clears it from the clipboard in 2 minutes.'
+          'Password copied. Whale clears it from the clipboard in 2 minutes.'
         )
       )
     } else if (result.reason === 'auth-failed') {
@@ -172,7 +172,7 @@ function BrowserPasswordsProfile({
         item.username || t('settings.browser.passwords.noUsername', '(no username)'),
         t(
           'settings.browser.passwords.deleteConfirmDescription',
-          'Orca won’t fill it anymore. This can’t be undone.'
+          'Whale won’t fill it anymore. This can’t be undone.'
         )
       ].join('\n'),
       confirmLabel: t('settings.browser.passwords.deleteConfirm', 'Delete'),
@@ -214,8 +214,8 @@ function BrowserPasswordsProfile({
     }
   }
 
-  const passwordImportBlocked = useOrcaTeamFeatureBlocked(
-    ORCA_CLOUD_TEAM_POLICY_FLAGS.browserPasswordImport
+  const passwordImportBlocked = useWhaleTeamFeatureBlocked(
+    WHALE_CLOUD_TEAM_POLICY_FLAGS.browserPasswordImport
   )
   const unavailableReason =
     view.status && !view.status.availability.available ? view.status.availability.reason : null
@@ -230,7 +230,7 @@ function BrowserPasswordsProfile({
           <p className="text-xs text-muted-foreground">
             {t(
               'settings.browser.passwords.profileDescription',
-              'Orca fills a {{profile}} login only when you select it under a sign-in field.',
+              'Whale fills a {{profile}} login only when you select it under a sign-in field.',
               { profile: profileLabel }
             )}
           </p>

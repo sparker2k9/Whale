@@ -22,7 +22,7 @@ function OfflineServerHelp({ details }: { details: string | null }): React.JSX.E
       <p className="break-words">
         {t(
           'auto.components.settings.RemoteServerUpdateDialog.offlineHelp',
-          'Orca couldn’t reach this server.'
+          'Whale couldn’t reach this server.'
         )}
         {details ? (
           <>

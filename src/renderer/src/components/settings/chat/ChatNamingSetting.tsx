@@ -52,7 +52,7 @@ export function ChatNamingSetting({
   const hostLabel = useSettingsHostLabel(hostScope.target)
   const environmentId =
     hostScope.target.kind === 'environment' ? hostScope.target.environmentId : null
-  // The desktop pushes its switch to WSL hosts (pushWslOrcadHostChatAutoName), so they follow this computer.
+  // The desktop pushes its switch to WSL hosts (pushWslWhaledHostChatAutoName), so they follow this computer.
   const followsThisComputer = useAppStateValue((state) =>
     state.runtimeEnvironments.some(
       (entry) => entry.id === environmentId && isWslHostRuntimeEnvironment(entry)

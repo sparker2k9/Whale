@@ -1,5 +1,5 @@
 import { defineFixture } from '../../../component-fixtures/component-fixture'
-import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../shared/whale-profiles/constants'
 import { McpServerWorkspacesGroup } from './McpServerWorkspacesGroup'
 
 const server = {
@@ -14,7 +14,7 @@ const server = {
 }
 
 const workspaces = [
-  { key: 'repo:orca', name: 'orca', kind: 'repo' as const },
+  { key: 'repo:whale', name: 'whale', kind: 'repo' as const },
   { key: 'folder:atlas', name: 'Atlas', kind: 'folder' as const }
 ]
 

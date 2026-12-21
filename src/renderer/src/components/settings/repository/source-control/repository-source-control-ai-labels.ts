@@ -79,8 +79,8 @@ export function commandTemplateStateLabel(
   }
   return args.inheritedTemplate === DEFAULT_SOURCE_CONTROL_ACTION_COMMAND_TEMPLATES[args.actionId]
     ? t(
-        'auto.components.settings.RepositorySourceControlAiLabels.orcaDefaultPrompt',
-        'Orca default prompt'
+        'auto.components.settings.RepositorySourceControlAiLabels.whaledefaultPrompt',
+        'Whale default prompt'
       )
     : t(
         'auto.components.settings.RepositorySourceControlAiLabels.globalCustomPrompt',

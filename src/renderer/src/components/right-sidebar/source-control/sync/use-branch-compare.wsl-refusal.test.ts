@@ -20,7 +20,7 @@ const { wslBranchCompareRefusals, wslStatusRefusals } = await import('./wsl-stat
 const { useAppStore } = await import('@/store/index')
 
 const listeners = new Set<(distro: string) => void>()
-const PATH = '\\\\wsl.localhost\\orca-qa-f4\\home\\qa\\repo'
+const PATH = '\\\\wsl.localhost\\whale-qa-f4\\home\\qa\\repo'
 
 beforeEach(() => {
   vi.stubGlobal('api', {
@@ -69,7 +69,7 @@ it('re-runs only the branch compare that distro refused once it runs', async () 
   getRuntimeGitBranchCompare.mockImplementation((context: { worktreePath: string }) =>
     Promise.reject(
       new Error(
-        wslDistroStoppedMessage(context.worktreePath.includes('Ubuntu') ? 'Ubuntu' : 'orca-qa-f4')
+        wslDistroStoppedMessage(context.worktreePath.includes('Ubuntu') ? 'Ubuntu' : 'whale-qa-f4')
       )
     )
   )
@@ -85,7 +85,7 @@ it('re-runs only the branch compare that distro refused once it runs', async () 
     entries: []
   })
 
-  await act(async () => listeners.forEach((listener) => listener('orca-qa-f4')))
+  await act(async () => listeners.forEach((listener) => listener('whale-qa-f4')))
   await act(() => vi.advanceTimersByTimeAsync(0))
 
   expect(getRuntimeGitBranchCompare).toHaveBeenCalledTimes(1)
@@ -95,7 +95,7 @@ it('re-runs only the branch compare that distro refused once it runs', async () 
   vi.useRealTimers()
 })
 
-const stopped = () => Promise.reject(new Error(wslDistroStoppedMessage('orca-qa-f4')))
+const stopped = () => Promise.reject(new Error(wslDistroStoppedMessage('whale-qa-f4')))
 const ready = {
   summary: { baseRef: 'origin/main', compareRef: 'feature', status: 'ready' },
   entries: []
@@ -112,7 +112,7 @@ it("keeps a refused compare's recovery when that worktree's status read answers"
   getRuntimeGitBranchCompare.mockReset()
   getRuntimeGitBranchCompare.mockResolvedValue(ready)
 
-  await signal('orca-qa-f4')
+  await signal('whale-qa-f4')
   await act(() => new Promise((resolve) => setTimeout(resolve, 0)))
 
   expect(getRuntimeGitBranchCompare).toHaveBeenCalledTimes(1)
@@ -124,7 +124,7 @@ it('does not re-run a refused compare while its branch section is hidden', async
   await act(() => result.current.refreshBranchCompare())
   getRuntimeGitBranchCompare.mockReset()
 
-  await signal('orca-qa-f4')
+  await signal('whale-qa-f4')
   await act(() => new Promise((resolve) => setTimeout(resolve, 0)))
 
   expect(getRuntimeGitBranchCompare).not.toHaveBeenCalled()
@@ -137,7 +137,7 @@ it('does not re-run a refused compare while the window is hidden', async () => {
   getRuntimeGitBranchCompare.mockReset()
   const visibility = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden')
 
-  await signal('orca-qa-f4')
+  await signal('whale-qa-f4')
   await act(() => new Promise((resolve) => setTimeout(resolve, 0)))
   visibility.mockRestore()
 
@@ -146,7 +146,7 @@ it('does not re-run a refused compare while the window is hidden', async () => {
 
 it("shows a stopped distro's refusal without Electron's IPC wrapper", async () => {
   // QA saw "Error invoking remote method 'git:branchCompare': WslDistroStoppedError: …".
-  const refusal = wslDistroStoppedMessage('orca-qa-f4', false)
+  const refusal = wslDistroStoppedMessage('whale-qa-f4', false)
   getRuntimeGitBranchCompare.mockRejectedValue(
     new Error(`Error invoking remote method 'git:branchCompare': WslDistroStoppedError: ${refusal}`)
   )

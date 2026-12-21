@@ -4,7 +4,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import en from '@/i18n/locales/en.json'
 import { useAppStore } from '@/store/index'
-import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../shared/whale-profiles/constants'
 import { toRuntimeExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import { RUNTIME_PROTOCOL_VERSION } from '../../../../../shared/remote-runtime/protocol/protocol-version'
 import { AccountsPane } from './AccountsPane'
@@ -298,7 +298,7 @@ it('refreshes remote pausedAccounts with a single settings.get on stream ready o
   const callsBeforeEvent = settingsGetCalls
   remotePaused = ['second']
   window.dispatchEvent(
-    new CustomEvent('orca:automatic-account-switch-changed', {
+    new CustomEvent('whale:automatic-account-switch-changed', {
       detail: { hostId: toRuntimeExecutionHostId(environmentId) }
     })
   )

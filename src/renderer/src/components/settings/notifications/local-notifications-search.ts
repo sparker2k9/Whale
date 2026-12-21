@@ -32,7 +32,7 @@ const getLocalNotificationsCatalog = createLocalizedCatalog((): SettingsSearchEn
     ),
     description: translate(
       'auto.components.settings.notifications.search.7247b97a31',
-      'Avoid notifying when Orca is focused on the active worktree.'
+      'Avoid notifying when Whale is focused on the active worktree.'
     ),
     keywords: [
       ...translateSearchKeyword(
@@ -137,11 +137,11 @@ const getLocalNotificationsCatalog = createLocalizedCatalog((): SettingsSearchEn
   },
   {
     title: translate(
-      'settings.notifications.perfNotices.orcaChatHistory.label',
+      'settings.notifications.perfNotices.whaleChatHistory.label',
       'Large chat history'
     ),
     description: translate(
-      'settings.notifications.perfNotices.orcaChatHistory.description',
+      'settings.notifications.perfNotices.whaleChatHistory.description',
       'Suggest deleting chats with their workspace when history takes up too much space.'
     ),
     keywords: [

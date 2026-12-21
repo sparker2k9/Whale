@@ -11,7 +11,7 @@ import {
 } from 'lucide-react'
 import type { Project } from '../../../../../../shared/project/project-types'
 import type { Repo } from '../../../../../../shared/repository/repo-types'
-import type { OrcaHooks } from '../../../../../../shared/workspace-setup/orca-yaml-hook-types'
+import type { WhaleHooks } from '../../../../../../shared/workspace-setup/whale-yaml-hook-types'
 import { isFolderRepo } from '../../../../../../shared/repository/repo-kind'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { SettingsGroup } from '../../section-layout/SettingsGroup'
@@ -78,7 +78,7 @@ export function getProjectSubPageTitle(subpage: ProjectSettingsSubpage, t: Trans
 type ProjectSettingsHubProps = {
   repo: Repo
   project: Project | null
-  yamlHooks: OrcaHooks | null
+  yamlHooks: WhaleHooks | null
   hooksSupported: boolean
   isLocalWindowsProject: boolean
   onOpenSubpage: (page: ProjectSettingsSubpage) => void
@@ -185,7 +185,7 @@ export function ProjectSettingsHub({
               title={t('settings.project.hub.hooks', 'Hooks & cleanup')}
               description={t(
                 'settings.project.hub.hooksDesc',
-                'Setup and archive scripts, orca.yaml, and workspace cleanup'
+                'Setup and archive scripts, whale.yaml, and workspace cleanup'
               )}
               onClick={() => onOpenSubpage('hooks')}
             />

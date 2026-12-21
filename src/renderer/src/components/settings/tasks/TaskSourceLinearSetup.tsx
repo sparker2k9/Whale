@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { LinearApiKeyDialog } from '@/components/integrations/task-trackers/linear-api-key-dialog'
 import { Button } from '@/components/ui/button'
-import { ORCA_LINEAR_SKILL_NAME } from '@/lib/skills/installation/agent-feature-skill-names'
+import { WHALE_LINEAR_SKILL_NAME } from '@/lib/skills/installation/agent-feature-skill-names'
 import { AgentSkillSetupPanel } from '../../skills/setup/AgentSkillSetupPanel'
 import { TaskSourceShowInTasksStep } from './TaskSourceShowInTasksStep'
 import { TaskSourceStepRow } from './TaskSourceStepRow'
@@ -97,7 +97,7 @@ export function TaskSourceLinearSetup({
           )}
           description={t(
             'auto.components.settings.TaskSourceLinearSetup.skillDescription',
-            'Let agents use /orca-linear to read and update tickets and link pull or merge requests.'
+            'Let agents use /whale-linear to read and update tickets and link pull or merge requests.'
           )}
           className={skillInstallBlocked ? 'opacity-60' : undefined}
         >
@@ -117,7 +117,7 @@ export function TaskSourceLinearSetup({
                 'Linear skill'
               )}
               description={null}
-              skillNames={[ORCA_LINEAR_SKILL_NAME]}
+              skillNames={[WHALE_LINEAR_SKILL_NAME]}
               installedSkillNames={[skillSetup.updateSkillName]}
               installed={skillSetup.skillInstalled}
               loading={skillSetup.skillLoading}

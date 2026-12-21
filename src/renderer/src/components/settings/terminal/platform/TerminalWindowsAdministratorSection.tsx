@@ -115,7 +115,7 @@ export function TerminalWindowsAdministratorSection(): React.JSX.Element {
           }
           description={t(
             'settings.terminal.windows.administratorScope',
-            'Permissions for the Orca app. Existing terminals may differ.'
+            'Permissions for the Whale app. Existing terminals may differ.'
           )}
           control={
             <DialogTrigger asChild>
@@ -134,8 +134,8 @@ export function TerminalWindowsAdministratorSection(): React.JSX.Element {
             <DialogTitle>
               {showConfirmation
                 ? t(
-                    'settings.terminal.windows.confirmOrcaAdministratorRestart',
-                    'Restart Orca as administrator?'
+                    'settings.terminal.windows.confirmWhaleAdministratorRestart',
+                    'Restart Whale as administrator?'
                   )
                 : helpLabel}
             </DialogTitle>
@@ -157,18 +157,18 @@ export function TerminalWindowsAdministratorSection(): React.JSX.Element {
                 <li>
                   {t(
                     'settings.terminal.windows.closeLocalSessions',
-                    'Save your work, close all local terminal sessions, then exit Orca.'
+                    'Save your work, close all local terminal sessions, then exit Whale.'
                   )}
                 </li>
                 <li>
                   {administrator
                     ? t(
                         'settings.terminal.windows.launchStandard',
-                        'Open Orca normally from the Windows Start menu.'
+                        'Open Whale normally from the Windows Start menu.'
                       )
                     : t(
                         'settings.terminal.windows.launchAdministrator',
-                        'In the Windows Start menu, right-click Orca and choose Run as administrator. Approve the Windows prompt using your usual account.'
+                        'In the Windows Start menu, right-click Whale and choose Run as administrator. Approve the Windows prompt using your usual account.'
                       )}
                 </li>
               </ol>
@@ -182,7 +182,7 @@ export function TerminalWindowsAdministratorSection(): React.JSX.Element {
           )}
           {restartError ? (
             <DialogError onRetry={() => void restartAsAdministrator()}>
-              {t('settings.terminal.windows.orcaCouldNotRestart', 'Orca couldn’t restart.')}
+              {t('settings.terminal.windows.whaleCouldNotRestart', 'Whale couldn’t restart.')}
             </DialogError>
           ) : null}
           <DialogFooter
@@ -204,7 +204,7 @@ export function TerminalWindowsAdministratorSection(): React.JSX.Element {
                   variant="link-muted"
                   size="inline"
                   onClick={(event) =>
-                    openAppHttpLink('https://orca.dev/docs/terminal#windows-administrator-mode', {
+                    openAppHttpLink('https://whale.dev/docs/terminal#windows-administrator-mode', {
                       event
                     })
                   }
@@ -228,7 +228,7 @@ export function TerminalWindowsAdministratorSection(): React.JSX.Element {
               >
                 {restarting
                   ? t('settings.terminal.windows.restartingAdministrator', 'Restarting…')
-                  : t('settings.terminal.windows.restartOrca', 'Restart')}
+                  : t('settings.terminal.windows.restartWhale', 'Restart')}
               </Button>
             ) : (
               <Button size="sm" onClick={openManageSessions}>

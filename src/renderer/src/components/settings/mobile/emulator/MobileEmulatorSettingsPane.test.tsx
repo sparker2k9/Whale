@@ -2,7 +2,7 @@
 
 import { cleanup, render, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { getDefaultSettings } from '../../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../../shared/whale-profiles/constants'
 import { MobileEmulatorSettingsPane } from './MobileEmulatorSettingsPane'
 
 const { rpcCallMock } = vi.hoisted(() => ({ rpcCallMock: vi.fn() }))

@@ -46,7 +46,7 @@ import {
 } from './behavior/codex-history-sharing-copy'
 import {
   getDeleteAgentHistorySearchEntry,
-  getDeleteOrcaChatsSearchEntry
+  getDeleteWhaleChatsSearchEntry
 } from './behavior/delete-agent-history-search'
 import { getDefaultAgentSearchEntry } from './launch/default-agent-search'
 import { translate } from '@/i18n/i18n'
@@ -112,7 +112,7 @@ type AgentsPaneSearchOptions = {
 }
 
 const DELETE_AGENT_HISTORY_SEARCH_ENTRY_ID = 'delete-agent-history'
-const DELETE_ORCA_CHATS_SEARCH_ENTRY_ID = 'delete-orca-chats'
+const DELETE_WHALE_CHATS_SEARCH_ENTRY_ID = 'delete-whale-chats'
 const AGENT_CHAT_CHOICE_SEARCH_ENTRY_ID = 'agent-chat-choice'
 /** The Installed list, where each chat agent's row holds its Chat | CLI choice. */
 export const AGENTS_INSTALLED_SECTION_ID = 'agents-installed'
@@ -225,7 +225,7 @@ const getAllAgentsPaneSearchEntries = createLocalizedCatalog(() => [
     description: getCodexHistorySharingDescription(),
     keywords: getCodexHistorySharingSearchKeywords()
   },
-  { ...getDeleteOrcaChatsSearchEntry(), id: DELETE_ORCA_CHATS_SEARCH_ENTRY_ID },
+  { ...getDeleteWhaleChatsSearchEntry(), id: DELETE_WHALE_CHATS_SEARCH_ENTRY_ID },
   { ...getDeleteAgentHistorySearchEntry(), id: DELETE_AGENT_HISTORY_SEARCH_ENTRY_ID },
   {
     title: getCodexTerminalServerIsolationTitle(),
@@ -286,7 +286,7 @@ export function getAgentsPaneSearchEntries({
     [!includeAgentAwake, AGENT_AWAKE_SEARCH_ENTRY_ID],
     [!includeAgentAwake, KEEP_SCREEN_ON_SEARCH_ENTRY_ID],
     [!includeDeleteAgentHistory, DELETE_AGENT_HISTORY_SEARCH_ENTRY_ID],
-    [!includeDeleteAgentHistory, DELETE_ORCA_CHATS_SEARCH_ENTRY_ID],
+    [!includeDeleteAgentHistory, DELETE_WHALE_CHATS_SEARCH_ENTRY_ID],
     [!includeAgentChatChoice, AGENT_CHAT_CHOICE_SEARCH_ENTRY_ID],
     [!includeAgentRuntime, AGENT_RUNTIME_SEARCH_ENTRY_ID],
     [!includeAgentWorkspaceTrust, AGENT_WORKSPACE_TRUST_SEARCH_ENTRY_ID],

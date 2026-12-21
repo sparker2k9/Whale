@@ -1,4 +1,4 @@
-// COMPAT(wsl-bridge): removed when WSL runs as an orcad host.
+// COMPAT(wsl-bridge): removed when WSL runs as an whaled host.
 import { useState } from 'react'
 import { Copy } from 'lucide-react'
 import { toast } from 'sonner'

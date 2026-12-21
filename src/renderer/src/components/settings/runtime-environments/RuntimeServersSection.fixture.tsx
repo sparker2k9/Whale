@@ -1,6 +1,6 @@
 import type { PublicKnownRuntimeEnvironment } from '../../../../../shared/remote-runtime/host-catalog/runtime-environments'
 import type { RuntimeEnvironmentStatus } from '../../../../../shared/remote-runtime/host-status/runtime-host-status'
-import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../shared/whale-profiles/constants'
 import type { RemoteServerUpdateEntry } from '../../../../../shared/remote-runtime/host-updates/remote-server-update-coordinator'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
 import { SettingsSection } from '../section-layout/SettingsSection'
@@ -133,8 +133,8 @@ function Section({
     <SettingsSection
       id="servers"
       forceVisible
-      title="Remote Orca servers"
-      description={web ? 'Connect to a saved Orca server.' : 'Work on another machine from here.'}
+      title="Remote Whale servers"
+      description={web ? 'Connect to a saved Whale server.' : 'Work on another machine from here.'}
       fullWidthDescriptionOnNarrow
     >
       <div className="space-y-6">
@@ -279,7 +279,7 @@ const unreachableDetails: RuntimeHostDetails = {
 }
 const wslDefault: PublicKnownRuntimeEnvironment = {
   ...environment('wsl-ubuntu', 'Ubuntu (WSL)', 'ws://192.0.2.16:6768'),
-  orcadDeployment: { kind: 'wsl', distro: 'Ubuntu', localPort: 6768, remotePort: 6768 }
+  whaledDeployment: { kind: 'wsl', distro: 'Ubuntu', localPort: 6768, remotePort: 6768 }
 }
 const LONG_COMPUTER_NAME = 'design-review-workstation-with-a-very-long-computer-name'
 

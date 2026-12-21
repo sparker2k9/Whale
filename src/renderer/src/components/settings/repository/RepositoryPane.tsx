@@ -1,8 +1,8 @@
 import { useCallback, useState } from 'react'
 import type {
-  OrcaHooks,
+  WhaleHooks,
   RepoHookSettings
-} from '../../../../../shared/workspace-setup/orca-yaml-hook-types'
+} from '../../../../../shared/workspace-setup/whale-yaml-hook-types'
 import type {
   Project,
   ProjectHostSetup,
@@ -34,7 +34,7 @@ import { ProjectConfigurationSections } from './project/ProjectConfigurationSect
 import { ProjectSettingsHub, type ProjectSettingsSubpage } from './project/ProjectSettingsHub'
 import { ProjectSettingsSubpageView } from './project/ProjectSettingsSubpageView'
 import { RepositoryIdentitySearchRows } from './RepositoryIdentitySearchRows'
-import { useCopiedOrcaYamlTemplate } from './use-copied-orca-yaml-template'
+import { useCopiedWhaleYamlTemplate } from './use-copied-whale-yaml-template'
 import { RepositoryWorkspaceCleanupSection } from './workspace-cleanup/RepositoryWorkspaceCleanupSection'
 import { getProjectRuntimeSessionSummary } from './runtime/repository-runtime-session-summary'
 import { getRepoOwnerWorktreeVisibilityDefaults } from '../../../store/slices/worktrees/listing/worktree-visibility-defaults-by-host'
@@ -49,7 +49,7 @@ const EMPTY_REMOVAL_SETUPS: ProjectHostSetup[] = []
 
 type RepositoryPaneProps = {
   repo: Repo
-  yamlHooks: OrcaHooks | null
+  yamlHooks: WhaleHooks | null
   hasHooksFile: boolean
   hooksInspectionReady: boolean
   hooksInspectionError?: boolean
@@ -61,7 +61,7 @@ type RepositoryPaneProps = {
   ) => void | Promise<boolean>
   removeProject: () => void
   project?: Project | null
-  /** Every checkout the remove action takes out of Orca. */
+  /** Every checkout the remove action takes out of Whale. */
   removalSetups?: readonly ProjectHostSetup[]
   isLocalWindowsProject?: boolean
   wslAvailable?: boolean
@@ -128,7 +128,7 @@ export function RepositoryPane({
     copiedTemplate,
     setRootRef: setRepositoryPaneRootRef,
     handleCopyTemplate
-  } = useCopiedOrcaYamlTemplate()
+  } = useCopiedWhaleYamlTemplate()
   const [subpageState, setSubpageState] = useState<{
     repoId: string
     page: ProjectSettingsSubpage | null

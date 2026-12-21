@@ -1,7 +1,7 @@
-import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../shared/whale-profiles/constants'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
-import { getDeleteOrcaChatsSearchEntry } from './behavior/delete-agent-history-search'
+import { getDeleteWhaleChatsSearchEntry } from './behavior/delete-agent-history-search'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { DeleteAgentHistoryWithWorkspaceSetting } from './behavior/DeleteAgentHistoryWithWorkspaceSetting'
 
@@ -32,7 +32,7 @@ export const confirm = defineFixture({
   interact: async (frame) => {
     frame
       .querySelector<HTMLElement>(
-        `[role="switch"][aria-label="${CSS.escape(getDeleteOrcaChatsSearchEntry().title)}"]`
+        `[role="switch"][aria-label="${CSS.escape(getDeleteWhaleChatsSearchEntry().title)}"]`
       )
       ?.click()
   }
@@ -51,7 +51,7 @@ function mockHistorySizes(): void {
             result: { bytes: 53_500_000_000, rollouts: 41_905, complete: true }
           }
         }
-        if (method === 'workspaceCleanup.orcaChatHistoryDiskUsage') {
+        if (method === 'workspaceCleanup.whaleChatHistoryDiskUsage') {
           return {
             id: 'fixture',
             ok: true,
@@ -84,7 +84,7 @@ export const codexHistorySizeTooltip = defineFixture({
   }
 })
 
-export const orcaChatHistorySizeTooltip = defineFixture({
+export const whaleChatHistorySizeTooltip = defineFixture({
   width: 640,
   store: { settings },
   setup: mockHistorySizes,

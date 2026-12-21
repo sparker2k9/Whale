@@ -258,17 +258,17 @@ export function MiniMaxCredentials({
             {host.label === null
               ? t(
                   'auto.components.settings.usageCredentialHost.cookieNeedsDesktopLocal',
-                  'Session cookies can only be sent from the Orca desktop app. Save an API key instead.'
+                  'Session cookies can only be sent from the Whale desktop app. Save an API key instead.'
                 )
               : hostNamed
                 ? t(
                     'auto.components.settings.usageCredentialHost.cookieNeedsDesktop',
-                    '{{host}} has no Orca desktop app to send a session cookie from. Save an API key instead.',
+                    '{{host}} has no Whale desktop app to send a session cookie from. Save an API key instead.',
                     { host: host.label }
                   )
                 : t(
                     'auto.components.settings.usageCredentialHost.cookieNeedsDesktopNoName',
-                    'The remote server has no Orca desktop app to send a session cookie from. Save an API key instead.'
+                    'The remote server has no Whale desktop app to send a session cookie from. Save an API key instead.'
                   )}
           </p>
         ) : null}

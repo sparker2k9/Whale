@@ -1,16 +1,16 @@
 import { useMemo, useState } from 'react'
 import type {
   HookCommandSourcePolicy,
-  OrcaHooks,
+  WhaleHooks,
   RepoHookSettings,
   SetupAgentStartupPolicy,
   SetupRunPolicy
-} from '../../../../../../shared/workspace-setup/orca-yaml-hook-types'
+} from '../../../../../../shared/workspace-setup/whale-yaml-hook-types'
 import {
   isProjectGroupHookTrustKey,
   type WorkspaceHookOwner
 } from '../../../../../../shared/workspace-setup/hooks/workspace-hook-owner'
-import { isOrcaHookRepoIdOnSeveralHosts } from '../../../../../../shared/workspace-setup/hooks/orca-hook-trust-entries'
+import { isWhaleHookRepoIdOnSeveralHosts } from '../../../../../../shared/workspace-setup/hooks/whale-hook-trust-entries'
 import { Button } from '@/components/ui/button'
 import type { Repo } from '../../../../../../shared/repository/repo-types'
 import { getRepoExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
@@ -36,7 +36,7 @@ import {
   RepositorySetupRunPolicySetting
 } from './RepositoryHookPolicySettings'
 import type { YamlHooksState } from './RepositoryHooksYamlStatus'
-import { OrcaYamlApprovalRow } from './OrcaYamlApprovalRow'
+import { WhaleYamlApprovalRow } from './WhaleYamlApprovalRow'
 import { RepositoryIssueCommandSetting } from './RepositoryIssueCommandSetting'
 import { useRepositoryHookSettingsDraft } from './use-repository-hook-settings-draft'
 import { useRepositoryIssueCommand } from './use-repository-issue-command'
@@ -51,7 +51,7 @@ type RepositoryHooksSectionProps = {
   showArchive?: boolean
   yamlPresentation?: HookYamlPresentation
   setupExample?: string
-  yamlHooks: OrcaHooks | null
+  yamlHooks: WhaleHooks | null
   hasHooksFile: boolean
   hooksInspectionReady: boolean
   hooksInspectionError?: boolean
@@ -82,7 +82,7 @@ export function RepositoryHooksSection({
   const settingsSearchQuery = useAppStoreKey('settingsSearchQuery')
   const repos = useAppStoreKey('repos')
   const isRepoIdOnSeveralHosts = useMemo(
-    () => isOrcaHookRepoIdOnSeveralHosts(repos, repo.id),
+    () => isWhaleHookRepoIdOnSeveralHosts(repos, repo.id),
     [repos, repo.id]
   )
   const selectedHostId = getRepoExecutionHostId(repo)
@@ -117,7 +117,7 @@ export function RepositoryHooksSection({
   const hasSharedSetupScript = Boolean(sharedSetupScript?.trim())
   const hasSharedArchiveScript = showArchive && Boolean(sharedArchiveScript?.trim())
   const hasSharedScript = hasSharedSetupScript || hasSharedArchiveScript
-  const showOrcaYamlApproval =
+  const showWhaleYamlApproval =
     hasSharedScript && !isProjectGroupHookTrustKey(repo.id) && !isRepoIdOnSeveralHosts
   const hasLocalScript = Boolean(
     hookSettingsDraft.scripts.setup?.trim() ||
@@ -151,21 +151,21 @@ export function RepositoryHooksSection({
           !showArchive
             ? t(
                 'settings.groupHooks.description',
-                'Run in the shared folder when creating a workspace. Local scripts stay here. Your team shares `orca.yaml`.'
+                'Run in the shared folder when creating a workspace. Local scripts stay here. Your team shares `whale.yaml`.'
               )
             : isFolder
               ? t(
                   'components.settings.RepositoryHooksSection.folderDescription',
-                  'Run in the shared folder when creating or removing a workspace. Local scripts stay here. Your team shares `orca.yaml`.'
+                  'Run in the shared folder when creating or removing a workspace. Local scripts stay here. Your team shares `whale.yaml`.'
                 )
               : t(
                   'auto.components.settings.RepositoryHooksSection.8567127a40',
-                  'Run when creating or archiving worktrees. Local scripts stay on this computer. Your team shares `orca.yaml`.'
+                  'Run when creating or archiving worktrees. Local scripts stay on this computer. Your team shares `whale.yaml`.'
                 )
         }
       >
-        {showOrcaYamlApproval ? (
-          <OrcaYamlApprovalRow
+        {showWhaleYamlApproval ? (
+          <WhaleYamlApprovalRow
             repoId={repo.id}
             hostId={selectedHostId}
             hasSharedSetup={hasSharedSetupScript}
@@ -302,7 +302,7 @@ export function RepositoryHooksSection({
           title={t('auto.components.settings.RepositoryHooksSection.c9bc1bfd8f', 'Advanced')}
           description={t(
             'auto.components.settings.RepositoryHooksSection.610d90fdbd',
-            'Command source and orca.yaml details.'
+            'Command source and whale.yaml details.'
           )}
           className="py-4"
           forceVisible={forceVisible}

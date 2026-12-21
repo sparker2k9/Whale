@@ -65,10 +65,10 @@ export const getAdvancedSearchEntry = createLocalizedCatalog(
         ]
       },
       uninstall: {
-        title: translate('settings.uninstall.title', 'Uninstall Orca'),
+        title: translate('settings.uninstall.title', 'Uninstall Whale'),
         description: translate(
           'settings.uninstall.searchDescription',
-          'Remove agent hooks, the orca command, the orca serve server and hooks on SSH hosts.'
+          'Remove agent hooks, the whale command, the whale serve server and hooks on SSH hosts.'
         ),
         keywords: [
           ...translateSearchKeyword('settings.uninstall.keywords.uninstall', 'uninstall'),
@@ -79,10 +79,10 @@ export const getAdvancedSearchEntry = createLocalizedCatalog(
         ]
       },
       deleteAccount: {
-        title: translate('settings.deleteAccount.title', 'Delete Orca account'),
+        title: translate('settings.deleteAccount.title', 'Delete Whale account'),
         description: translate(
           'settings.deleteAccount.description',
-          'Permanently deletes your Orca account and its cloud data.'
+          'Permanently deletes your Whale account and its cloud data.'
         ),
         keywords: [
           ...translateSearchKeyword(

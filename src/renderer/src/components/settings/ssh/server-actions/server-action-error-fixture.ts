@@ -3,7 +3,7 @@ import { expectElementWraps } from '@/component-fixtures/expect-element-wraps'
 /** A host error quoting a socket path: one unbroken token wider than the dialog. */
 export function hostSocketError(action: string): Error {
   return new Error(
-    `${action} failed: /home/dev/.orca/runtime/69f0c1a2b3d4e5f60718293a4b5c6d7e8f90a1b2/orcad-state.server.sock: connect ECONNREFUSED`
+    `${action} failed: /home/dev/.whale/runtime/69f0c1a2b3d4e5f60718293a4b5c6d7e8f90a1b2/whaled-state.server.sock: connect ECONNREFUSED`
   )
 }
 

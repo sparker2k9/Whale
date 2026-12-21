@@ -6,7 +6,7 @@ import { cn } from '@/lib/class-names'
 import { SETTINGS_GROUP_SCROLL_ROW_LIMIT } from '../../section-layout/SettingsGroup'
 import { browserPasswordHostOf } from './browser-passwords-copy'
 
-/** Sites the user told the save offer to skip; removing one lets Orca offer again there. */
+/** Sites the user told the save offer to skip; removing one lets Whale offer again there. */
 export function BrowserPasswordNeverList({
   origins,
   onRemove

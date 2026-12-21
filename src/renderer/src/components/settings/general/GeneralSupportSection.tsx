@@ -9,7 +9,7 @@ import { Button } from '../../ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 
 // Do not deep-link to /stargazers: GitHub 404s that page for users without repo write access.
-const ORCA_GITHUB_URL = 'https://github.com/stablyai/orca'
+const WHALE_GITHUB_URL = 'https://github.com/sparker2k9/Whale'
 
 type SupportState =
   | 'loading'
@@ -34,7 +34,7 @@ export function GeneralSupportStarAction(): React.JSX.Element | null {
 
   useEffect(() => {
     let cancelled = false
-    void window.api.gh.checkOrcaStarred().then((result) => {
+    void window.api.gh.checkWhaleStarred().then((result) => {
       if (cancelled) {
         return
       }
@@ -52,7 +52,7 @@ export function GeneralSupportStarAction(): React.JSX.Element | null {
   const handleStarClick = async (): Promise<void> => {
     if (starState === 'web-fallback') {
       setStarState('opening-github')
-      await window.api.shell.openUrl(ORCA_GITHUB_URL)
+      await window.api.shell.openUrl(WHALE_GITHUB_URL)
       if (mountedRef.current) {
         setStarState('web-fallback')
       }
@@ -62,7 +62,7 @@ export function GeneralSupportStarAction(): React.JSX.Element | null {
       return
     }
     setStarState('starring')
-    const ok = await window.api.gh.starOrca('settings')
+    const ok = await window.api.gh.starWhale('settings')
     if (!ok) {
       if (mountedRef.current) {
         setStarState('web-fallback')
@@ -101,7 +101,7 @@ export function GeneralSupportStarAction(): React.JSX.Element | null {
       disabled={pending}
       aria-label={t(
         'auto.components.settings.GeneralSupportSection.6922c1fa2b',
-        'Star Orca on GitHub'
+        'Star Whale on GitHub'
       )}
     >
       {pending ? (

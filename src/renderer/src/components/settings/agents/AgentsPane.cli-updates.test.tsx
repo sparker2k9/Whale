@@ -37,7 +37,7 @@ function show() {
   return save
 }
 it('keeps the paired host reminder switch editable without a policy', async () => {
-  vi.stubGlobal('__ORCA_WEB_CLIENT__', true)
+  vi.stubGlobal('__WHALE_WEB_CLIENT__', true)
   const save = show()
   expect(screen.queryByRole('radio', { name: 'Auto-update' })).toBeNull()
   expect(screen.getByRole('radio', { name: 'Update reminder', checked: true })).toBeTruthy()
@@ -51,7 +51,7 @@ it('keeps the paired host reminder switch editable without a policy', async () =
 it.each([undefined, 'auto'] as const)('locks every team segment for %s', (agentCliUpdateMode) => {
   vi.useFakeTimers({ toFake: ['Date'], now: 10000 })
   useAppStore.setState({
-    orcaProfileAuthStatus: {
+    whaleProfileAuthStatus: {
       activeProfileId: 'a',
       configured: true,
       persistence: 'memory-only',
@@ -174,7 +174,7 @@ describe('desktop machine consent', () => {
   })
   it('refreshes local pending consent when the team policy resolves', async () => {
     useAppStore.setState({
-      orcaProfileAuthStatus: {
+      whaleProfileAuthStatus: {
         activeProfileId: 'a',
         configured: true,
         persistence: 'memory-only',
@@ -189,7 +189,7 @@ describe('desktop machine consent', () => {
     const { result } = renderHook(() => useConsentFleet(local))
     await advance()
     expect(result.current.current?.consent?.policy).toBe('pending')
-    act(() => useAppStore.setState({ orcaProfileAuthStatus: initial.orcaProfileAuthStatus }))
+    act(() => useAppStore.setState({ whaleProfileAuthStatus: initial.whaleProfileAuthStatus }))
     await advance()
     expect(result.current.current?.consent?.policy).toBe('member')
     expect(call).toHaveBeenCalledTimes(2)

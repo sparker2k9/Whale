@@ -3,8 +3,8 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { Loader2 } from 'lucide-react'
 import { Trans } from 'react-i18next'
 import { toast } from 'sonner'
-import type { AccountDeletionPreview } from '../../../../../../shared/orca-profiles/account-deletion'
-import { openCloudConsoleHome } from '@/components/settings/accounts/orca/OrcaConsoleRow'
+import type { AccountDeletionPreview } from '../../../../../../shared/whale-profiles/account-deletion'
+import { openCloudConsoleHome } from '@/components/settings/accounts/whale/WhaleConsoleRow'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -72,8 +72,8 @@ function DeleteAccountDialogSession({ onClose }: { onClose: () => void }): React
   const t = useTranslate()
   const mountedRef = useMountedRef()
   const emailInputId = useId()
-  const authStatus = useAppStoreKey('orcaProfileAuthStatus')
-  const signOutCurrentOrcaProfile = appStoreActions.signOutCurrentOrcaProfile
+  const authStatus = useAppStoreKey('whaleProfileAuthStatus')
+  const signOutCurrentWhaleProfile = appStoreActions.signOutCurrentWhaleProfile
   const fallbackEmail = authStatus?.cloud?.email ?? ''
   const consoleOrigin = authStatus?.capabilities?.consoleOrigin
 
@@ -91,8 +91,8 @@ function DeleteAccountDialogSession({ onClose }: { onClose: () => void }): React
       return
     }
     signOutOnDismissRef.current = false
-    void signOutCurrentOrcaProfile({ suppressSuccessToast: true })
-  }, [signOutCurrentOrcaProfile])
+    void signOutCurrentWhaleProfile({ suppressSuccessToast: true })
+  }, [signOutCurrentWhaleProfile])
 
   useEffect(() => () => finishPendingSignOut(), [finishPendingSignOut])
 
@@ -101,7 +101,7 @@ function DeleteAccountDialogSession({ onClose }: { onClose: () => void }): React
     setPhase({ kind: 'loading' })
     setSubmitFailure(null)
     try {
-      const result = await window.api.orcaProfiles.accountDeletionPreview()
+      const result = await window.api.whaleProfiles.accountDeletionPreview()
       if (!mountedRef.current || requestId !== previewRequestIdRef.current) {
         return
       }
@@ -175,18 +175,18 @@ function DeleteAccountDialogSession({ onClose }: { onClose: () => void }): React
     setSubmitting(true)
     setSubmitFailure(null)
     try {
-      const result = await window.api.orcaProfiles.accountDeletionStart({
+      const result = await window.api.whaleProfiles.accountDeletionStart({
         email: typedEmail.trim()
       })
       // Handle terminal outcomes even if the dialog unmounted mid-POST (e.g. session invalidation).
       if (result.status === 'deleting') {
-        const signOutResult = await signOutCurrentOrcaProfile({ suppressSuccessToast: true })
+        const signOutResult = await signOutCurrentWhaleProfile({ suppressSuccessToast: true })
         if (mountedRef.current) {
           setSubmitting(false)
           onClose()
         }
         const signedOut = Boolean(signOutResult && signOutResult.auth.state !== 'connected')
-        toast.success(t('settings.deleteAccount.toast.title', 'Deleting your Orca account'), {
+        toast.success(t('settings.deleteAccount.toast.title', 'Deleting your Whale account'), {
           description: signedOut
             ? t('settings.deleteAccount.toast.description', 'You’re signed out.')
             : t(
@@ -202,7 +202,7 @@ function DeleteAccountDialogSession({ onClose }: { onClose: () => void }): React
           setSubmitFailure('after-freeze')
           signOutOnDismissRef.current = true
         } else {
-          void signOutCurrentOrcaProfile({ suppressSuccessToast: true })
+          void signOutCurrentWhaleProfile({ suppressSuccessToast: true })
           toast.error(
             t(
               'settings.deleteAccount.error.afterFreezeTitle',
@@ -255,7 +255,7 @@ function DeleteAccountDialogSession({ onClose }: { onClose: () => void }): React
         </div>
         <DialogHeader>
           <DialogTitle>
-            {t('settings.deleteAccount.dialogTitle', 'Delete your Orca account?')}
+            {t('settings.deleteAccount.dialogTitle', 'Delete your Whale account?')}
           </DialogTitle>
           <DialogDescription>
             {isTeamBlocked ? (
@@ -272,14 +272,14 @@ function DeleteAccountDialogSession({ onClose }: { onClose: () => void }): React
               <Trans
                 i18n={i18n}
                 i18nKey="settings.deleteAccount.dialogDescription"
-                defaults="This permanently deletes your Orca account (<email>{{email}}</email>) and its cloud data. You can’t undo it."
+                defaults="This permanently deletes your Whale account (<email>{{email}}</email>) and its cloud data. You can’t undo it."
                 values={{ email: displayEmail }}
                 components={{ email: <span className="font-medium text-foreground" /> }}
               />
             ) : (
               t(
                 'settings.deleteAccount.dialogDescriptionNoEmail',
-                'This permanently deletes your Orca account and its cloud data. You can’t undo it.'
+                'This permanently deletes your Whale account and its cloud data. You can’t undo it.'
               )
             )}
           </DialogDescription>
@@ -299,7 +299,7 @@ function DeleteAccountDialogSession({ onClose }: { onClose: () => void }): React
 
         {phase.kind === 'ready' ? (
           <form
-            id="orca-delete-account-form"
+            id="whale-delete-account-form"
             className="space-y-3.5"
             onSubmit={(event) => {
               event.preventDefault()
@@ -359,7 +359,7 @@ function DeleteAccountDialogSession({ onClose }: { onClose: () => void }): React
           {phase.kind === 'ready' ? (
             <Button
               type="submit"
-              form="orca-delete-account-form"
+              form="whale-delete-account-form"
               variant="destructive"
               size="sm"
               disabled={!canDelete}

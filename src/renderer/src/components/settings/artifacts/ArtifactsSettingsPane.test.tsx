@@ -3,12 +3,12 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import { callRuntimeRpc } from '@/runtime/rpc/calls/runtime-rpc-call'
-import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../shared/whale-profiles/constants'
 import { ArtifactsSettingsPane } from './ArtifactsSettingsPane'
 
 vi.mock('@/runtime/rpc/calls/runtime-rpc-call', () => ({ callRuntimeRpc: vi.fn() }))
-vi.mock('@/components/orca-profiles/use-orca-profile-auth-status-refresh', () => ({
-  useOrcaProfileAuthStatusRefresh: () => {}
+vi.mock('@/components/whale-profiles/use-whale-profile-auth-status-refresh', () => ({
+  useWhaleProfileAuthStatusRefresh: () => {}
 }))
 
 const rpc = vi.mocked(callRuntimeRpc)

@@ -302,7 +302,7 @@ describe('settings search section gates', () => {
       async (locale) => {
         await setLanguage(locale)
 
-        for (const query of ['command source', 'orca.yaml', 'authoritative']) {
+        for (const query of ['command source', 'whale.yaml', 'authoritative']) {
           const { container, unmount } = renderHookCommandSource(query)
           expect(container.querySelector('details')?.open, `query="${query}"`).toBe(true)
           unmount()

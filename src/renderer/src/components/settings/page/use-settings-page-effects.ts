@@ -5,7 +5,7 @@ import { mcpServerSubPageFromNavigation } from '../mcp-servers/mcp-server-sub-pa
 import { runtimeTargetEnvironmentId } from '@/runtime/rpc/targets/runtime-client-target'
 import { useEffect } from 'react'
 import { useSettingsKeyboardNavigation } from '../navigation/use-settings-keyboard-navigation'
-import { ORCA_AUTOMATIC_UPDATE_PREPARE_EVENT } from '../../../../../shared/updater/updater-renderer-events'
+import { WHALE_AUTOMATIC_UPDATE_PREPARE_EVENT } from '../../../../../shared/updater/updater-renderer-events'
 import { useAppStore } from '../../../store/index'
 import { resolveAppearanceAccordionDeepLink } from '../appearance/appearance-usage-percentage-search'
 import { registerWindowCloseGuard } from '../../../app-shell/shutdown/window-close-request-coordinator'
@@ -108,7 +108,7 @@ export function useSettingsPageEffects(
         event.preventDefault()
       }
     }
-    window.addEventListener(ORCA_AUTOMATIC_UPDATE_PREPARE_EVENT, protectDraft)
+    window.addEventListener(WHALE_AUTOMATIC_UPDATE_PREPARE_EVENT, protectDraft)
     const unregisterCloseGuard = registerWindowCloseGuard(() => {
       if (isIntentionalAppRestartInProgress()) {
         return true
@@ -120,7 +120,7 @@ export function useSettingsPageEffects(
     })
     return () => {
       unregisterCloseGuard()
-      window.removeEventListener(ORCA_AUTOMATIC_UPDATE_PREPARE_EVENT, protectDraft)
+      window.removeEventListener(WHALE_AUTOMATIC_UPDATE_PREPARE_EVENT, protectDraft)
     }
   }, [hasUnsavedSourceControlAiPromptChangesRef, promptDiscardSourceControlAiPromptChanges])
 
@@ -202,7 +202,7 @@ export function useSettingsPageEffects(
       setQuickCommandAddIntentSignal((signal) => signal + 1)
     } else if (settingsNavigationTarget.intent === 'add-ssh-host') {
       setSshHostAddIntentSignal((signal) => signal + 1)
-    } else if (settingsNavigationTarget.intent === 'add-remote-orca-server') {
+    } else if (settingsNavigationTarget.intent === 'add-remote-whale-server') {
       setRemoteServerAddIntentSignal((signal) => signal + 1)
     }
     setMountedSectionIds((previous) => {

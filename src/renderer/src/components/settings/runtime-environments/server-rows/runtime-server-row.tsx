@@ -15,7 +15,7 @@ import {
 import { openRemoteServerUpdateDialog } from '../updates/RemoteServerUpdateDialog'
 
 import { useTranslate } from '@/i18n/use-translate'
-import { getOrcadSshDeployment } from '../../../../../../shared/remote-runtime/host-catalog/runtime-environments'
+import { getWhaledSshDeployment } from '../../../../../../shared/remote-runtime/host-catalog/runtime-environments'
 import { isRemoteServerUpdateInFlight } from './runtime-server-row-presentation'
 import {
   useRuntimeServerRowDisplay,
@@ -60,7 +60,7 @@ export function RuntimeServerRow(props: RuntimeServerRowProps): React.JSX.Elemen
   // Revoked access-link tokens fail every Connect; only Re-pair can restore access.
   const canConnect = !(row.accessRevoked && repairable)
   const updateActionable = remoteUpdate?.phase === 'available' || remoteUpdate?.phase === 'failed'
-  const deployment = getOrcadSshDeployment(environment)
+  const deployment = getWhaledSshDeployment(environment)
   const sshAccess = environment.sshAccess
   const pendingSshAccess = environment.pendingSshAccessOperation
 

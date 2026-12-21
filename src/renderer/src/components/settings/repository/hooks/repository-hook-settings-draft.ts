@@ -1,8 +1,8 @@
 import type {
   HookCommandSourcePolicy,
-  OrcaHooks,
+  WhaleHooks,
   RepoHookSettings
-} from '../../../../../../shared/workspace-setup/orca-yaml-hook-types'
+} from '../../../../../../shared/workspace-setup/whale-yaml-hook-types'
 import type { Repo } from '../../../../../../shared/repository/repo-types'
 import { DEFAULT_REPO_HOOK_SETTINGS } from './repository-hook-defaults'
 import { translate } from '@/i18n/i18n'
@@ -38,7 +38,7 @@ export function getLocalHookFields(
           ),
       placeholder: t(
         'auto.components.settings.RepositoryHooksSection.a3fc966677',
-        '# e.g. pnpm install cp "$ORCA_ROOT_PATH/.env" "$ORCA_WORKTREE_PATH/.env"'
+        '# e.g. pnpm install cp "$WHALE_ROOT_PATH/.env" "$WHALE_WORKTREE_PATH/.env"'
       )
     },
     {
@@ -55,7 +55,7 @@ export function getLocalHookFields(
           ),
       placeholder: t(
         'auto.components.settings.RepositoryHooksSection.9b821fa19d',
-        '# e.g. echo "Cleaning up $ORCA_WORKSPACE_NAME"'
+        '# e.g. echo "Cleaning up $WHALE_WORKSPACE_NAME"'
       )
     }
   ]
@@ -129,7 +129,7 @@ export type HookYamlPresentation = {
 }
 
 export function renderYamlScriptPreview(
-  hooks: OrcaHooks | null,
+  hooks: WhaleHooks | null,
   support: Pick<HookYamlPresentation, 'archive' | 'issueCommand'>
 ): string {
   const formatScript = (key: string, command?: string): string =>

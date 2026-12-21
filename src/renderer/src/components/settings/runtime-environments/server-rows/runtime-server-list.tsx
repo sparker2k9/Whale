@@ -1,9 +1,9 @@
 import type { ComponentProps } from 'react'
 import {
-  getOrcadSshDeployment,
+  getWhaledSshDeployment,
   type PublicKnownRuntimeEnvironment
 } from '../../../../../../shared/remote-runtime/host-catalog/runtime-environments'
-import type { ManagedOrcadPreloadApi } from '../../../../../../preload/api/runtime/managed-orcad-api'
+import type { ManagedWhaledPreloadApi } from '../../../../../../preload/api/runtime/managed-whaled-api'
 import type { RemoteServerUpdateEntry } from '../../../../../../shared/remote-runtime/host-updates/remote-server-update-coordinator'
 import type { UpdateCheckOptions } from '../../../../../../shared/updater/update-status-types'
 import { useTranslate } from '@/i18n/use-translate'
@@ -26,7 +26,7 @@ function ManagedRuntimeServerRow({
   onChanged,
   ...props
 }: Omit<RowProps, 'managed'> & {
-  api: ManagedOrcadPreloadApi
+  api: ManagedWhaledPreloadApi
   onChanged: () => void
 }): React.JSX.Element {
   const lifecycle = useManagedServerLifecycle({ api, environment: props.environment, onChanged })
@@ -93,7 +93,7 @@ export function RuntimeServerList({
     )
   }
 
-  const firstManagedId = environments.find((environment) => getOrcadSshDeployment(environment))?.id
+  const firstManagedId = environments.find((environment) => getWhaledSshDeployment(environment))?.id
   return (
     <div
       data-settings-section={firstManagedId ? undefined : 'managed-servers'}
@@ -130,7 +130,7 @@ export function RuntimeServerList({
           rechecking
         }
         const row =
-          api && getOrcadSshDeployment(environment) ? (
+          api && getWhaledSshDeployment(environment) ? (
             <ManagedRuntimeServerRow {...rowProps} api={api} onChanged={onChanged} />
           ) : (
             <RuntimeServerRow {...rowProps} onChanged={onChanged} />
