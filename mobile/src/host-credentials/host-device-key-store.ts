@@ -13,7 +13,7 @@ import {
 import { decodeCanonicalBase64Bytes } from '../transport/encryption/base64-byte-codec'
 
 // SecureStore keys must match [A-Za-z0-9._-].
-const DEVICE_KEY_PREFIX = 'orca.host-device-key.'
+const DEVICE_KEY_PREFIX = 'whale.host-device-key.'
 
 const BaseRecordSchema = z
   .object({

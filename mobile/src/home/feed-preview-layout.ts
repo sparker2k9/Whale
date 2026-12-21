@@ -2,7 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage'
 import { useEffect, useState, useSyncExternalStore } from 'react'
 
 /** Feed's last settled shape on this phone: counts and Active row heights only, never names or content. */
-export const FEED_PREVIEW_LAYOUT_KEY = 'orca:feedPreviewLayout:v1'
+export const FEED_PREVIEW_LAYOUT_KEY = 'whale:feedPreviewLayout:v1'
 const MAX_ROWS = 3
 
 export type FeedActiveLayout = {

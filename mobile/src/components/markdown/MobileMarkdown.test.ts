@@ -5,19 +5,19 @@ describe('normalizeMobileMarkdownPreviewHtml', () => {
   it('normalizes common README HTML into readable Markdown preview text', () => {
     const normalized = normalizeMobileMarkdownPreviewHtml(`
 <h1 align="center">
-  <a href="https://onOrca.dev"><img src="resources/build/icon.png" alt="Orca" width="64" /></a>
-  Orca
+  <a href="https://onWhale.dev"><img src="resources/build/icon.png" alt="Whale" width="64" /></a>
+  Whale
 </h1>
 
 <p align="center">
-  <a href="https://github.com/stablyai/orca/stargazers"><img src="https://badgen.net/github/stars/stablyai/orca" alt="GitHub stars" /></a>
+  <a href="https://github.com/sparker2k9/Whale/stargazers"><img src="https://badgen.net/github/stars/sparker2k9/Whale" alt="GitHub stars" /></a>
   <strong>The AI Orchestrator</strong><br/>
   Run Codex side-by-side.
 </p>
 `)
 
-    expect(normalized).toContain('# [Orca](https://onOrca.dev)')
-    expect(normalized).toContain('[GitHub stars](https://github.com/stablyai/orca/stargazers)')
+    expect(normalized).toContain('# [Whale](https://onWhale.dev)')
+    expect(normalized).toContain('[GitHub stars](https://github.com/sparker2k9/Whale/stargazers)')
     expect(normalized).toContain('**The AI Orchestrator**')
     expect(normalized).not.toContain('<h1')
     expect(normalized).not.toContain('<img')
@@ -61,8 +61,8 @@ describe('normalizeMobileMarkdownPreviewHtml', () => {
     expect(normalizeMobileMarkdownPreviewHtml('<T> is a type parameter')).toBe(
       '<T> is a type parameter'
     )
-    expect(normalizeMobileMarkdownPreviewHtml('<mailto:orca@example.com>')).toBe(
-      '<mailto:orca@example.com>'
+    expect(normalizeMobileMarkdownPreviewHtml('<mailto:whale@example.com>')).toBe(
+      '<mailto:whale@example.com>'
     )
     expect(
       normalizeMobileMarkdownPreviewHtml(
@@ -99,7 +99,7 @@ describe('normalizeMobileMarkdownPreviewHtml', () => {
   })
 
   it('does not replace literal code placeholder text in markdown prose', () => {
-    const literalPlaceholder = '\uE000ORCA_MD_CODE_0\uE000'
+    const literalPlaceholder = '\uE000WHALE_MD_CODE_0\uE000'
     expect(normalizeMobileMarkdownPreviewHtml(`${literalPlaceholder} and \`Array<string>\``)).toBe(
       `${literalPlaceholder} and \`Array<string>\``
     )

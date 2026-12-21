@@ -16,7 +16,7 @@ export type HomeDestinationId = (typeof HOME_DESTINATIONS)[number]
 /** How many of them get their own slot in the bar; the rest open from More. */
 export const HOME_BAR_SLOTS = 3
 
-export const HOME_TAB_ORDER_KEY = 'orca:homeTabOrder:v1'
+export const HOME_TAB_ORDER_KEY = 'whale:homeTabOrder:v1'
 
 const isDestination = (value: unknown): value is HomeDestinationId =>
   HOME_DESTINATIONS.some((id) => id === value)

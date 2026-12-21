@@ -43,6 +43,6 @@ describe('botLinkUpdatePress', () => {
     press()
     publishBotLink(TARGET)
     press()
-    expect(navigated).toEqual(['/h/paired%201/edit?update=orca'])
+    expect(navigated).toEqual(['/h/paired%201/edit?update=whale'])
   })
 })

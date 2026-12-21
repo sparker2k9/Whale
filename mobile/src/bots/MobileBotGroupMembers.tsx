@@ -230,7 +230,7 @@ export function MobileBotGroupMembers({
           <SettingsNote>
             {t(
               'bots.groups.remoteOnComputer',
-              'Add or remove bots from other computers in Orca on {{host}}.',
+              'Add or remove bots from other computers in Whale on {{host}}.',
               { host: hostName }
             )}
           </SettingsNote>
@@ -252,7 +252,7 @@ export function MobileBotGroupMembers({
             variant="row"
             serverName={outdatedPeer}
             feature={t(
-              'bots.groups.peerNeedsNewerOrca',
+              'bots.groups.peerNeedsNewerWhale',
               'Adding its bots to a group needs a newer version.'
             )}
           />

@@ -5,7 +5,7 @@ import { useShellStorage } from '../../platform/shell-storage/shell-storage'
 import { persistMirrored, subscribeMirroredKey } from '../../storage/mirrored-storage-keys'
 import type { MobileBrowserViewMode } from '../screencast/browser-screencast-request-parameters'
 
-export const BROWSER_VIEW_MODES_STORAGE_KEY = 'orca:browserViewModes'
+export const BROWSER_VIEW_MODES_STORAGE_KEY = 'whale:browserViewModes'
 const BROWSER_VIEW_MODE_STATE_LIMIT = 40
 
 const browserViewModeByPageKey = new Map<string, MobileBrowserViewMode>()

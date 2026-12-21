@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react'
-import { ORCA_SIDEBAR_INPUTS_IS_MAIN } from '../../../../src/shared/sidebar-list/feed/sidebar-inputs-switch'
+import { WHALE_SIDEBAR_INPUTS_IS_MAIN } from '../../../../src/shared/sidebar-list/feed/sidebar-inputs-switch'
 import { buildSidebarFeedRows } from '../../../../src/shared/sidebar-list/feed/sidebar-feed-rows'
 import type { ProjectOrderBy } from '../../../../src/shared/ui-chrome/ui-chrome-types'
 import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
@@ -263,7 +263,7 @@ function useFeedHostListSections({
   )
 }
 
-const useBaseHostListSections = ORCA_SIDEBAR_INPUTS_IS_MAIN
+const useBaseHostListSections = WHALE_SIDEBAR_INPUTS_IS_MAIN
   ? useFeedHostListSections
   : useLegacyHostListSections
 

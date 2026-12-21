@@ -28,7 +28,7 @@ describe('phone Markdown autolinks', () => {
 
   it('links a host without a scheme only after www.', () => {
     const reply =
-      'The docs live on example.com and github.com/stablyai/orca, mirrored at www.example.com.'
+      'The docs live on example.com and github.com/sparker2k9/Whale, mirrored at www.example.com.'
 
     expect(phoneLinks(reply)).toEqual(['http://www.example.com'])
   })

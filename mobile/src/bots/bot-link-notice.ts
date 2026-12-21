@@ -40,7 +40,7 @@ export function botLinkUpdateNoticeTitle(
 ): string {
   const known = names.filter((name) => name !== undefined)
   if (known.length > 0 && known.length === names.length) {
-    return t('host.updateNotice.title', 'Update Orca on {{host}}', {
+    return t('host.updateNotice.title', 'Update Whale on {{host}}', {
       host: joinHostNames(t, known, intlLocale)
     })
   }
@@ -63,7 +63,7 @@ export function botLinkUnreachableNoticeLine(
     ? botLinkUnreachableLine(t, [], intlLocale)
     : t(
         'bots.link.unreachableUnnamedMany',
-        'Couldn’t reach your computers. Make sure Orca is running on one, then try again.'
+        'Couldn’t reach your computers. Make sure Whale is running on one, then try again.'
       )
 }
 
@@ -73,7 +73,7 @@ export function botLinkUpdatePress(pairedHostId: string, push: (href: string) =>
   const generation = botLinkPublishGeneration()
   return () => {
     if (botLinkPublishGeneration() === generation) {
-      push(`/h/${encodeURIComponent(pairedHostId)}/edit?update=orca`)
+      push(`/h/${encodeURIComponent(pairedHostId)}/edit?update=whale`)
     }
   }
 }

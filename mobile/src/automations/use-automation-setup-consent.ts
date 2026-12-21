@@ -4,11 +4,11 @@ import {
 } from '../../../src/shared/execution-host/execution-host'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { ComponentProps } from 'react'
-import type { PersistedTrustedOrcaHooks } from '../../../src/shared/workspace-setup/orca-yaml-hook-types'
+import type { PersistedTrustedWhaleHooks } from '../../../src/shared/workspace-setup/whale-yaml-hook-types'
 import type {
-  OrcaHookTrustDrawer,
-  OrcaHookTrustPrompt
-} from '../components/hook-trust/OrcaHookTrustDrawer'
+  WhaleHookTrustDrawer,
+  WhaleHookTrustPrompt
+} from '../components/hook-trust/WhaleHookTrustDrawer'
 import { persistSetupHookTrustApproval } from '../new-workspace/creation/setup-hook-trust'
 import type { RpcClient } from '../transport/rpc/rpc-client-contract'
 import { prepareAutomationSetup } from './automation-setup-preparation'
@@ -16,10 +16,10 @@ import type { AutomationDraft } from './automation-draft'
 import type { AutomationTargets } from './automation-target-inventory'
 
 type Consent = {
-  prompt: OrcaHookTrustPrompt
+  prompt: WhaleHookTrustPrompt
   client: RpcClient
   executionHost?: ExecutionHostId
-  trust: PersistedTrustedOrcaHooks
+  trust: PersistedTrustedWhaleHooks
   repos: readonly { id: string }[]
   current: () => boolean
   resolve: (decision: 'run' | 'skip' | null) => void
@@ -89,7 +89,7 @@ export function useAutomationSetupConsent(
       setBusy(false)
     }
   }
-  const drawer: ComponentProps<typeof OrcaHookTrustDrawer> = {
+  const drawer: ComponentProps<typeof WhaleHookTrustDrawer> = {
     prompt: confirmation?.prompt ?? null,
     visible: confirmation !== null,
     allowAlwaysTrust: parseExecutionHostId(confirmation?.executionHost)?.kind !== 'runtime',

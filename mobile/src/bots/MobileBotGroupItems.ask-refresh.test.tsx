@@ -5,7 +5,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { BotItemsOwnerList } from '../../../src/shared/rpc-contract/bots-items-params'
 import { makeTestBotItem } from '../../../src/shared/bots/bot-item.test-fixture'
 import { createFakeRpcClient } from '../mobile-web-shell/test-support/bridge-host-test-fakes'
-import { createOrcaQueryClient } from '../query/orca-query-client'
+import { createWhaleQueryClient } from '../query/whale-query-client'
 import { MobileBotGroupItems } from './MobileBotGroupItems'
 import { holdNeedsYouAnswer } from './items/needs-you-held-answers'
 import { needsYouAskKey, needsYouItemKey, type PhoneAsk } from './items/phone-needs-you-asks'
@@ -230,14 +230,14 @@ const flush = async () => {
 const request = (method: string) => client.requests.findLast((item) => item.method === method)!
 const text = () => JSON.stringify(renderer.toJSON())
 const tree = (chats: unknown[] = []) => ({ chats, workspaceChats: {} })
-let queryClient = createOrcaQueryClient()
+let queryClient = createWhaleQueryClient()
 // The page document's query cache, which keeps each member's last list.
 const inDocument = (element: ReactNode) =>
   createElement(QueryClientProvider, { client: queryClient }, element)
 afterEach(() => {
   act(() => renderer?.unmount())
   queryClient.clear()
-  queryClient = createOrcaQueryClient()
+  queryClient = createWhaleQueryClient()
   client.requests.length = 0
   askNotice = 0
 })

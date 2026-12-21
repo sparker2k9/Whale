@@ -36,7 +36,7 @@ export function MobileHomeEmptyState(props: {
           title={t('home.emptyState.connectComputer', 'Connect your computer')}
           message={t(
             'home.emptyState.openSettingsMobile',
-            'Open Orca on your computer, then Settings → Mobile.'
+            'Open Whale on your computer, then Settings → Mobile.'
           )}
         />
       </ScrollView>
@@ -61,7 +61,7 @@ export function MobileHomeEmptyState(props: {
         )}
         placeholder={t(
           'app.pairScan.pasteCodePlaceholder',
-          'orca://pair?code=... or paste the code'
+          'whale://pair?code=... or paste the code'
         )}
         onSubmit={(code) => {
           setPasting(false)

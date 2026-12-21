@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ORCA_SIDEBAR_INPUTS_IS_MAIN } from '../../../../src/shared/sidebar-list/feed/sidebar-inputs-switch'
+import { WHALE_SIDEBAR_INPUTS_IS_MAIN } from '../../../../src/shared/sidebar-list/feed/sidebar-inputs-switch'
 import type { SidebarFeedDomains } from '../../../../src/shared/sidebar-list/feed/sidebar-feed-domains'
 import type {
   SidebarFeedNotice,
@@ -130,4 +130,4 @@ export const useSwitchedHostSidebarFeed: (
   client: RpcClient | null,
   hostId: string | undefined,
   active?: boolean
-) => HostSidebarFeedControls | null = ORCA_SIDEBAR_INPUTS_IS_MAIN ? useHostSidebarFeed : () => null
+) => HostSidebarFeedControls | null = WHALE_SIDEBAR_INPUTS_IS_MAIN ? useHostSidebarFeed : () => null

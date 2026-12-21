@@ -4,7 +4,7 @@ import { useShellStorage } from '../../platform/shell-storage/shell-storage'
 import { persistMirrored } from '../../storage/mirrored-storage-keys'
 
 // Per device, like desktop's setting: one phone can fold package chains while another shows every level.
-export const FILE_EXPLORER_COMPACT_FOLDERS_KEY = 'orca:fileExplorerCompactFolders'
+export const FILE_EXPLORER_COMPACT_FOLDERS_KEY = 'whale:fileExplorerCompactFolders'
 
 let enabled = false
 let revision = 0

@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { Platform } from 'react-native'
 
-const REPORTED_LABEL_PREFIX = 'orca.reported-device-label.'
+const REPORTED_LABEL_PREFIX = 'whale.reported-device-label.'
 const reportedLabelCache = new Map<string, string | null>()
 let cacheVersion = 0
 

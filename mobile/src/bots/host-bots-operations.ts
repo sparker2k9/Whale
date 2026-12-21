@@ -15,7 +15,7 @@ import { CONNECTOR_CLOUD_STATUSES } from '../../../src/shared/bots/connector-clo
 export const phoneBotSchema = z.looseObject({
   id: z.string().min(1),
   name: z.string(),
-  // Its handle, in what people type to ask it: `@Orca <folder>`, `bot:<folder>`.
+  // Its handle, in what people type to ask it: `@Whale <folder>`, `bot:<folder>`.
   folder: z.string(),
   folderWorkspaceId: z.string().min(1),
   avatar: z.string().nullable(),
@@ -103,9 +103,9 @@ export const botsListRead = bindDeferredRpcOperation(
           needsYou: z.unknown().optional(),
           // When to refresh the counts, including when a snoozed item comes back.
           needsYouStaleInMs: z.number().optional().catch(undefined),
-          // The host's Orca Cloud link; absent from an older host, and a newer value reads as absent.
+          // The host's Whale Cloud link; absent from an older host, and a newer value reads as absent.
           connectorStatus: z.enum(CONNECTOR_CLOUD_STATUSES).optional().catch(undefined),
-          // Whether its Orca Cloud answers an event in its own thread; older hosts don't say.
+          // Whether its Whale Cloud answers an event in its own thread; older hosts don't say.
           threadReplies: z.boolean().optional().catch(undefined)
         })
         // Off, the host's own sidebar lists its bot homes as ordinary folders, so the phone does too.
@@ -261,7 +261,7 @@ const botRowLinkSchema = z.looseObject({
   paneKey: z.string(),
   title: z.string().optional(),
   place: z.string().optional(),
-  lastTurn: z.enum(['conversation', 'orca']).optional()
+  lastTurn: z.enum(['conversation', 'whale']).optional()
 })
 
 /** Each folder's thread links, for its bot row's line: which panes are its threads, and where. */

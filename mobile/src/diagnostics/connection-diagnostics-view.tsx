@@ -52,7 +52,7 @@ function sendLabel(t: Translate, state: DiagnosticsSubmissionState | 'idle'): st
     case 'failed':
       return t('diagnostics.connectionDiagnosticsView.retrySending', 'Retry sending')
     case 'idle':
-      return t('diagnostics.connectionDiagnosticsView.sendReport', 'Send report to Orca')
+      return t('diagnostics.connectionDiagnosticsView.sendReport', 'Send report to Whale')
   }
 }
 
@@ -105,7 +105,7 @@ export function ConnectionDiagnosticsView({
           { state: stateLabel(t, state), attempts: reconnectAttempts }
         )
       : stateLabel(t, state)
-  const canSend = diagnosis?.reportability === 'orca-relay'
+  const canSend = diagnosis?.reportability === 'whale-relay'
   return (
     <View style={[settingsScreenStyles.container, { paddingTop: insets.top }]}>
       <SettingsNavBar

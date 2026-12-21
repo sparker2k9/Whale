@@ -46,7 +46,7 @@ type BotLinkOpen = {
   hostBots?: readonly BotLinkMatch['bot'][]
 }
 
-/** Opens `orca://bot/…` links on the computer that lists the bot: a paired host, or a server it
+/** Opens `whale://bot/…` links on the computer that lists the bot: a paired host, or a server it
  *  relays, on that paired host's screen. Stays mounted: unmounting would cancel the open. */
 export function BotLinkRouter() {
   const link = useSyncExternalStore(subscribeToPendingBotLink, readPendingBotLink)
@@ -78,7 +78,7 @@ export function BotLinkRouter() {
         return
       }
       Alert.alert(
-        t('bots.link.updateOrca', 'Update Orca'),
+        t('bots.link.updateWhale', 'Update Whale'),
         botLinkUpdateNeededLine(t, names, getUiIntlLocale())
       )
     },

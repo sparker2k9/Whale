@@ -8,7 +8,7 @@ const HOME_TAB_HOST_IDS: readonly HomeTabHostId[] = ['usage', 'automations']
 const STORAGE_READ_TIMEOUT_MS = 3_000
 
 function storageKey(tab: HomeTabHostId): string {
-  return `orca:homeTabHost:${tab}`
+  return `whale:homeTabHost:${tab}`
 }
 
 type TabStorageStatus = 'pending' | 'loaded' | 'failed'

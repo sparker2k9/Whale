@@ -3393,7 +3393,7 @@
         {
           "complete": "ui.set#2",
           "params": {
-            "trustedOrcaHooks": {
+            "trustedWhaleHooks": {
               "repo-1": {
                 "all": {
                   "approvedAt": 1767225600000
@@ -3518,7 +3518,7 @@
                 }
               },
               "setupRunPolicy": "run-by-default",
-              "source": "orca.yaml",
+              "source": "whale.yaml",
               "setupConfig": null,
               "archiveTrust": {
                 "contentHash": "archive-hash-1",
@@ -3536,7 +3536,7 @@
             "ok": true,
             "result": {
               "ui": {
-                "trustedOrcaHooks": {}
+                "trustedWhaleHooks": {}
               }
             }
           }
@@ -3551,7 +3551,7 @@
         {
           "complete": "ui.set#1",
           "params": {
-            "trustedOrcaHooks": {
+            "trustedWhaleHooks": {
               "repo-1": {
                 "all": {
                   "approvedAt": 1767225600000
@@ -3612,7 +3612,7 @@
                 }
               },
               "setupRunPolicy": "run-by-default",
-              "source": "orca.yaml",
+              "source": "whale.yaml",
               "setupConfig": null,
               "archiveTrust": {
                 "contentHash": "archive-hash-1",
@@ -3630,7 +3630,7 @@
             "ok": true,
             "result": {
               "ui": {
-                "trustedOrcaHooks": {
+                "trustedWhaleHooks": {
                   "repo-1": {
                     "all": {
                       "approvedAt": 1767225600000
@@ -6420,7 +6420,7 @@
             "activate": false,
             "clientMutationId": "resume-mutation-1",
             "env": {
-              "ORCA_RESUME": "1"
+              "WHALE_RESUME": "1"
             },
             "envToDelete": ["CODEX_HOME"],
             "launchAgent": "codex",
@@ -6478,7 +6478,7 @@
             "activate": false,
             "clientMutationId": "resume-mutation-1",
             "env": {
-              "ORCA_RESUME": "1"
+              "WHALE_RESUME": "1"
             },
             "envToDelete": ["CODEX_HOME"],
             "launchAgent": "codex",
@@ -6536,7 +6536,7 @@
             "activate": false,
             "clientMutationId": "resume-mutation-1",
             "env": {
-              "ORCA_RESUME": "1"
+              "WHALE_RESUME": "1"
             },
             "envToDelete": ["CODEX_HOME"],
             "launchAgent": "codex",
@@ -7565,8 +7565,8 @@
       "sites": ["mobile/src/settings/notification-display-test.tsx"],
       "schedules": [],
       "deviceStore": {
-        "orca:pushServiceNotificationsEnabled": "true",
-        "orca:hosts": "[{\"id\":\"host-1\",\"name\":\"Desk\",\"endpoint\":\"ws://desk.local:7777\",\"publicKeyB64\":\"AAAA\",\"lastConnected\":1700000000000}]"
+        "whale:pushServiceNotificationsEnabled": "true",
+        "whale:hosts": "[{\"id\":\"host-1\",\"name\":\"Desk\",\"endpoint\":\"ws://desk.local:7777\",\"publicKeyB64\":\"AAAA\",\"lastConnected\":1700000000000}]"
       },
       "deviceState": {
         "notificationPermissions": {
@@ -8189,7 +8189,7 @@
       "sites": ["mobile/src/notifications/mobile-notifications.ts"],
       "schedules": [],
       "deviceStore": {
-        "orca:hosts": "[{\"id\":\"host-1\",\"name\":\"Desk\",\"endpoint\":\"wss://desk.test\",\"publicKeyB64\":\"AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=\",\"lastConnected\":1700000000000}]"
+        "whale:hosts": "[{\"id\":\"host-1\",\"name\":\"Desk\",\"endpoint\":\"wss://desk.test\",\"publicKeyB64\":\"AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=\",\"lastConnected\":1700000000000}]"
       },
       "deviceState": {
         "notificationTray": [
@@ -8837,7 +8837,7 @@
       "sites": ["mobile/src/notifications/mobile-notifications.ts"],
       "schedules": [],
       "deviceStore": {
-        "orca:hosts": "[{\"id\":\"host-1\",\"name\":\"Desk\",\"endpoint\":\"wss://desk.test\",\"publicKeyB64\":\"AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=\",\"lastConnected\":1700000000000}]"
+        "whale:hosts": "[{\"id\":\"host-1\",\"name\":\"Desk\",\"endpoint\":\"wss://desk.test\",\"publicKeyB64\":\"AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=\",\"lastConnected\":1700000000000}]"
       },
       "deviceState": {
         "notificationTray": [

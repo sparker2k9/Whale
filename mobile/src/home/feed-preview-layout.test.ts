@@ -11,7 +11,7 @@ vi.mock('@react-native-async-storage/async-storage', () => ({
   }
 }))
 
-const KEY = 'orca:feedPreviewLayout:v1'
+const KEY = 'whale:feedPreviewLayout:v1'
 const active = (heights: number[], count = heights.length) => ({
   count,
   heights,

@@ -8,7 +8,7 @@ const TICK_MS = 2000
 // Shorter gaps are ordinary long renders; past this, taps read as dead.
 const STALL_MS = 3000
 // When JS last ran in front; cleared on leaving, so one found at launch is a session JS never saw end.
-const ALIVE_KEY = 'orca.mobile.js-alive.v1'
+const ALIVE_KEY = 'whale.mobile.js-alive.v1'
 const ALIVE_EVERY_TICKS = 5
 
 // A JS thread that never comes back writes nothing, so the next launch reports it instead.

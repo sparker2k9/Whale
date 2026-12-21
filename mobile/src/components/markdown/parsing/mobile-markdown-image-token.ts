@@ -1,6 +1,6 @@
 // A document's `<img>` waits out HTML normalization as a token (see mobile-markdown-html-images).
-export const IMAGE_TOKEN_PREFIX = 'ORCA_MD_IMAGE_'
-const HEADING_BREAK_TOKEN = 'ORCA_MD_HEADING_BR'
+export const IMAGE_TOKEN_PREFIX = 'WHALE_MD_IMAGE_'
+const HEADING_BREAK_TOKEN = 'WHALE_MD_HEADING_BR'
 
 /** A heading's inner HTML on one line, as the browser draws source line breaks: a logo on its own
  *  line still heads the title. Under a document's logo a `<br>` is kept through normalization, so

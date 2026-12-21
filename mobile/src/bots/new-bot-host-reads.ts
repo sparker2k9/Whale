@@ -1,4 +1,4 @@
-// What New bot asks the chosen computer: its agent choices, and its Orca account.
+// What New bot asks the chosen computer: its agent choices, and its Whale account.
 import * as z from 'zod'
 import {
   forgetSettledBotOfferRead,
@@ -138,25 +138,25 @@ export async function readHostNewChatAgents(
     : [{ agent: ownAgent }, ...startable]
 }
 
-const orcaAccountStatusRead = bindDeferredRpcOperation(
+const whaleAccountStatusRead = bindDeferredRpcOperation(
   defineRpcOperation({
-    name: 'orca-account.status',
-    method: 'orcaAccount.status',
+    name: 'whale-account.status',
+    method: 'whaleAccount.status',
     acceptance: 'require-result-or-throw-message',
     barrier: 'after-caller-barrier',
     read: rpcResultVariant(
-      'orca-account-status',
+      'whale-account-status',
       z.looseObject({ state: z.string(), email: z.string().optional() })
     )
   })
 )
 
-/** The host's Orca sign-in, as its status says it; null when it can't say (an older host, a failed read). */
-export async function readOrcaAccount(
+/** The host's Whale sign-in, as its status says it; null when it can't say (an older host, a failed read). */
+export async function readWhaleAccount(
   client: RpcClient
 ): Promise<{ state: string; email?: string } | null> {
   try {
-    return orcaAccountStatusRead.interpret(await orcaAccountStatusRead.request(client))
+    return whaleAccountStatusRead.interpret(await whaleAccountStatusRead.request(client))
   } catch {
     return null
   }
@@ -164,6 +164,6 @@ export async function readOrcaAccount(
 
 /** The account a host is signed in to, or null when it isn't (or can't say). */
 export async function readSignedInEmail(client: RpcClient): Promise<string | null> {
-  const account = await readOrcaAccount(client)
+  const account = await readWhaleAccount(client)
   return account?.state === 'signed-in' && account.email ? account.email : null
 }

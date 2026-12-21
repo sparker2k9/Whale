@@ -38,7 +38,7 @@ export const MermaidDiagram = memo(function MermaidDiagram({ source, base }: Mer
   const styles = useThemedStyles(stylesSheet)
   const hostRef = useRef<HostInstance>(null)
   // Pele IDs may only hold letters, digits, - and _.
-  const idPrefix = `orca-mermaid-${useId().replace(/[^\w-]/g, '')}`
+  const idPrefix = `whale-mermaid-${useId().replace(/[^\w-]/g, '')}`
   // Remember failing source, not flag, so next source need not clear failure through effect.
   const [failedSource, setFailedSource] = useState<string | null>(null)
   const [expanded, setExpanded] = useState(false)

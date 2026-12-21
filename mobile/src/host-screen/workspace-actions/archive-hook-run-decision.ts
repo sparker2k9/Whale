@@ -1,13 +1,13 @@
-import type { PersistedTrustedOrcaHooks } from '../../../../src/shared/workspace-setup/orca-yaml-hook-types'
+import type { PersistedTrustedWhaleHooks } from '../../../../src/shared/workspace-setup/whale-yaml-hook-types'
 import { projectGroupIdFromRepoId } from '../../../../src/shared/folder-workspaces/folder-workspace-worktree'
 import { projectGroupHookTrustKey } from '../../../../src/shared/workspace-setup/hooks/workspace-hook-owner'
 import { isFolderWorkspaceInstanceId } from '../../../../src/shared/worktree/id'
-import type { OrcaHookTrustPrompt } from '../../components/hook-trust/OrcaHookTrustDrawer'
+import type { WhaleHookTrustPrompt } from '../../components/hook-trust/WhaleHookTrustDrawer'
 import { newWorkspaceUiStateRead } from '../../new-workspace/creation/runtime/new-workspace-operations'
 import {
-  isOrcaHookTrusted,
-  usesVersionedOrcaHookTrust,
-  wasOrcaHookPreviouslyApproved
+  isWhaleHookTrusted,
+  usesVersionedWhaleHookTrust,
+  wasWhaleHookPreviouslyApproved
 } from '../../new-workspace/creation/setup-hook-trust'
 import type { Worktree } from '../../worktree/workspace-list/workspace-list-types'
 import { worktreeArchiveHookTrustRead } from '../host-screen-operations'
@@ -17,8 +17,8 @@ type ArchiveHookDecision =
   | { kind: 'run' | 'skip' }
   | {
       kind: 'ask'
-      prompt: OrcaHookTrustPrompt
-      trust: PersistedTrustedOrcaHooks
+      prompt: WhaleHookTrustPrompt
+      trust: PersistedTrustedWhaleHooks
       repos: readonly { id: string }[] | null
     }
 
@@ -54,7 +54,7 @@ export async function decideArchiveHookRun(
     if (!ui.accepted) {
       return { kind: 'skip' }
     }
-    const trust = ui.value?.trustedOrcaHooks ?? {}
+    const trust = ui.value?.trustedWhaleHooks ?? {}
     const { sharedFolder } = archiveTrust
     // Folder workspaces share their project's folder; hosts too old to name it still mark the row.
     const sharedFolderArchive =
@@ -63,7 +63,7 @@ export async function decideArchiveHookRun(
       isFolderWorkspaceInstanceId(args.item.worktreeId)
     if (
       archiveTrust.contentHash === args.approvedArchiveHash ||
-      isOrcaHookTrusted(trust, args.repos, trustRepoId, 'archive', archiveTrust.contentHash, {
+      isWhaleHookTrusted(trust, args.repos, trustRepoId, 'archive', archiveTrust.contentHash, {
         sharedFolderArchive
       })
     ) {
@@ -79,8 +79,8 @@ export async function decideArchiveHookRun(
         repoName: args.item.repo,
         scriptContent: archiveTrust.scriptContent,
         contentHash: archiveTrust.contentHash,
-        previouslyApproved: wasOrcaHookPreviouslyApproved(trust, trustRepoId, 'archive'),
-        versionOnly: usesVersionedOrcaHookTrust(args.repos, trustRepoId),
+        previouslyApproved: wasWhaleHookPreviouslyApproved(trust, trustRepoId, 'archive'),
+        versionOnly: usesVersionedWhaleHookTrust(args.repos, trustRepoId),
         ...(sharedFolderArchive ? { sharedFolder: sharedFolder ?? null } : {})
       }
     }

@@ -45,7 +45,7 @@ import {
   isOlderHostPurposeRefusal,
   NewBotRunsOnRow,
   useNewBotAgentChoices,
-  useOtherOrcaAccount
+  useOtherWhaleAccount
 } from './MobileNewBotPickers'
 
 type NewBotSheetProps = {
@@ -62,7 +62,7 @@ type NewBotSheetProps = {
   onOpenBot?: (bot: ListedBot, computer: NewBotComputer, homeDraft?: string) => void
   /** The route to a computer's bots.create; null once it can't be reached. */
   clientFor: (computerId: string) => RpcClient | null
-  /** The route to the paired computer that reaches it, whose Orca account a server's is compared with. */
+  /** The route to the paired computer that reaches it, whose Whale account a server's is compared with. */
   pairedClientFor: (computerId: string) => RpcClient | null
   onClose: () => void
   /** The form's drawer finished closing, when a picker hasn't replaced it. */
@@ -102,7 +102,7 @@ function NewBotForm(props: NewBotSheetProps) {
   )
   const [creating, setCreating] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  // The computer refused a longer purpose because its Orca is older: the update notice, not an error.
+  // The computer refused a longer purpose because its Whale is older: the update notice, not an error.
   const [purposeRefusedBy, setPurposeRefusedBy] = useState<string | null>(null)
   // From a template: its purpose seeds the bot's SOUL.md.
   const [proposal, setProposal] = useState<{ value: BotProposal; origin: string } | null>(
@@ -135,7 +135,7 @@ function NewBotForm(props: NewBotSheetProps) {
   // kept; until it answers, the kept one shows.
   const kept = keptAgent(picked, seed, answer)
   const agent = kept ?? answer?.defaultAgent ?? choices?.[0] ?? 'claude'
-  const otherAccount = useOtherOrcaAccount(
+  const otherAccount = useOtherWhaleAccount(
     computer?.hostId.startsWith('runtime:') ? client : null,
     computer ? props.pairedClientFor(computer.id) : null
   )

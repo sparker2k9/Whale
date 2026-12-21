@@ -1,6 +1,6 @@
 import { clampUtf8TextPrefix } from '../../../src/shared/text/utf8-byte-limits'
 
-const CONNECTION_DIAGNOSTICS_ENDPOINT = 'https://orca.dev/v1/feedback'
+const CONNECTION_DIAGNOSTICS_ENDPOINT = 'https://whale.dev/v1/feedback'
 const SUBMISSION_TIMEOUT_MS = 10_000
 const MAX_SUBMISSION_BYTES = 64 * 1024
 

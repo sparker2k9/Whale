@@ -48,7 +48,7 @@ const listingQuery = defineHostQuery<HostQueryParams, Answer>({
 })
 
 export function refreshBotListing(qc: Query.QueryClient, id: string, exec: Host.ExecutionHostId) {
-  const queryKey = ['orca', id, listingQuery.family, { exec }]
+  const queryKey = ['whale', id, listingQuery.family, { exec }]
   for (const query of qc.getQueryCache().findAll({ queryKey })) {
     pending.set(query.queryKey, reads.ALL_FACTS)
     query.invalidate()
@@ -57,7 +57,7 @@ export function refreshBotListing(qc: Query.QueryClient, id: string, exec: Host.
 }
 
 export function retryListings(cache: Query.QueryClient, paired: string) {
-  const queryKey = ['orca', paired, listingQuery.family]
+  const queryKey = ['whale', paired, listingQuery.family]
   for (const query of cache.getQueryCache().findAll({ queryKey, type: 'active' })) {
     const { status, fetchStatus, data } = query.state
     if (!data && status === 'error' && fetchStatus === 'idle') {

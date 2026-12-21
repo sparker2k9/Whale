@@ -6,7 +6,7 @@ import {
   type MobileRelayHostOverlay
 } from './mobile-relay-host-overlay'
 
-export const MOBILE_RELAY_HOST_OVERLAY_STORAGE_KEY = 'orca:mobile-relay:host-overlays:v2'
+export const MOBILE_RELAY_HOST_OVERLAY_STORAGE_KEY = 'whale:mobile-relay:host-overlays:v2'
 let overlayMutation: Promise<void> = Promise.resolve()
 
 export function parseMobileRelayHostOverlays(raw: string | null): MobileRelayHostOverlay[] | null {

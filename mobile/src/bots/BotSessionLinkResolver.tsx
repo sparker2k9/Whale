@@ -73,7 +73,7 @@ export function BotSessionLinkResolver({
     (names: readonly (string | undefined)[], pairedHostId?: string) => {
       Alert.alert(
         botLinkUpdateNoticeTitle(t, names, getUiIntlLocale()),
-        t('bots.link.needsNewerOrca', 'Opening this link needs a newer version.'),
+        t('bots.link.needsNewerWhale', 'Opening this link needs a newer version.'),
         pairedHostId
           ? [
               { text: t('common.cancel', 'Cancel'), style: 'cancel' },

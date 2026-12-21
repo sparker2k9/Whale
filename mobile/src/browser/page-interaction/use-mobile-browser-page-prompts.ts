@@ -34,13 +34,13 @@ const PROMPT_KINDS: ReadonlySet<string> = new Set([
   'external-app'
 ])
 
-/** A host page's link the phone may open; never the app's own `orca:` links. */
+/** A host page's link the phone may open; never the app's own `whale:` links. */
 function phoneCanOpen(url: string | undefined): url is string {
-  return url !== undefined && !/^orca:/i.test(url) && canOpenExternalLink(url)
+  return url !== undefined && !/^whale:/i.test(url) && canOpenExternalLink(url)
 }
 
 function downloadNotice(event: PageEvent): string | null {
-  // A feature in Orca took it (e.g. Google setup): name that, never its private file.
+  // A feature in Whale took it (e.g. Google setup): name that, never its private file.
   const claimed = event.download?.claimLabel
   const saved = event.download?.savePath
   const path = typeof claimed === 'string' ? claimed : typeof saved === 'string' ? saved : ''

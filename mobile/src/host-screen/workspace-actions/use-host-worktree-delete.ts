@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react'
-import type { PersistedTrustedOrcaHooks } from '../../../../src/shared/workspace-setup/orca-yaml-hook-types'
+import type { PersistedTrustedWhaleHooks } from '../../../../src/shared/workspace-setup/whale-yaml-hook-types'
 import { ARCHIVE_HOOK_FAILED_REMOVAL_CODE } from '../../../../src/shared/worktree/removal/archive-hook-removal-gate'
 import { translate } from '../../i18n/mobile-i18n'
 
@@ -7,15 +7,15 @@ export function removeHostErrorMessage(unavailable: boolean): string {
   return unavailable
     ? translate(
         'host.removalRefusal.useAppHostList',
-        'Remove this host from the host list in the Orca app.'
+        'Remove this host from the host list in the Whale app.'
       )
     : translate(
         'hostScreen.worktreeActions.removeHostFailed',
         'Could not remove host. Please try again.'
       )
 }
-import type { OrcaHookTrustPrompt } from '../../components/hook-trust/OrcaHookTrustDrawer'
-import { persistOrcaHookTrustApproval } from '../../new-workspace/creation/setup-hook-trust'
+import type { WhaleHookTrustPrompt } from '../../components/hook-trust/WhaleHookTrustDrawer'
+import { persistWhaleHookTrustApproval } from '../../new-workspace/creation/setup-hook-trust'
 import { triggerError, triggerMediumImpact } from '../../platform/haptics/haptics'
 import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
 import { requestWorktreeRemove } from './worktree-remove-request'
@@ -33,8 +33,8 @@ type ArchiveHookWaiver = { allowFailedArchiveHook?: true }
 
 export type ArchiveHookTrustRequest = RowClients & {
   item: Worktree
-  prompt: OrcaHookTrustPrompt
-  trust: PersistedTrustedOrcaHooks
+  prompt: WhaleHookTrustPrompt
+  trust: PersistedTrustedWhaleHooks
   repos: readonly { id: string }[] | null
   waiver: ArchiveHookWaiver
 }
@@ -222,7 +222,7 @@ export function useHostWorktreeDelete(args: {
         return
       }
       try {
-        await persistOrcaHookTrustApproval({
+        await persistWhaleHookTrustApproval({
           client: request.desktopClient,
           trust: request.trust,
           repos: request.repos,

@@ -47,7 +47,7 @@ type Props = {
   fontFamily?: string
   // File targets call this with relative/absolute path and optional :line(:col); omit on screens without viewer to leave paths plain.
   onOpenFile?: (pathText: string) => void
-  // Enable ::orca-visual directives only in assistant native-chat prose; keep callback identity stable for memoization.
+  // Enable ::whale-visual directives only in assistant native-chat prose; keep callback identity stable for memoization.
   renderImage?: MarkdownImageRender
   /** A file's own images: HTML images of any source, linked images and rows of them draw as the
    *  document lays them out. Off for chat, where they stay links. */

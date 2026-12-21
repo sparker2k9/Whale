@@ -40,7 +40,7 @@ type Props = {
 type SetupError =
   | { message: string }
   | { kind: 'load' | 'download' | 'select' | 'update' }
-  /** The computer, or the server it reaches, needs a newer Orca for voice setup from a phone. */
+  /** The computer, or the server it reaches, needs a newer Whale for voice setup from a phone. */
   | { kind: 'host-update' }
 
 function setupErrorMessage(

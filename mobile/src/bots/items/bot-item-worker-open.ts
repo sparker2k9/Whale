@@ -1,4 +1,4 @@
-// Where an item's linked worker is, by its Dispatch: the host finds it (reopening a terminal Orca closed),
+// Where an item's linked worker is, by its Dispatch: the host finds it (reopening a terminal Whale closed),
 // so a worker opens even when the Chats tree hasn't loaded its page.
 import {
   structuredSessionOpenFailure,
@@ -23,7 +23,7 @@ async function locateBotItemWorker(
       current,
       source: {
         kind: 'sender',
-        party: { address: `dispatch:${dispatchId}`, terminalHandle: null, orcaSessionId: null },
+        party: { address: `dispatch:${dispatchId}`, terminalHandle: null, whaleSessionId: null },
         messageIds: []
       }
     })

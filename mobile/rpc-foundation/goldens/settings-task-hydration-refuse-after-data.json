@@ -558,7 +558,7 @@
       "value": true
     },
     "5ec196cb46b4": {
-      "name": "trustedOrcaHooks",
+      "name": "trustedWhaleHooks",
       "ordinal": 98,
       "value": {}
     },
@@ -622,7 +622,7 @@
       "value": false
     },
     "714d4b3547ff": {
-      "name": "projectRepoNotInOrca",
+      "name": "projectRepoNotInWhale",
       "ordinal": 20,
       "value": {
         "$rpc": "null"
@@ -660,7 +660,7 @@
       "value": []
     },
     "74013800b1ce": {
-      "name": "trustedOrcaHooks",
+      "name": "trustedWhaleHooks",
       "ordinal": 131,
       "value": {}
     },
@@ -801,7 +801,7 @@
       }
     },
     "87bd323da79d": {
-      "name": "trustedOrcaHooks",
+      "name": "trustedWhaleHooks",
       "ordinal": 45,
       "value": {}
     },
@@ -967,7 +967,7 @@
       }
     },
     "9a34a9d12765": {
-      "name": "projectRepoNotInOrca",
+      "name": "projectRepoNotInWhale",
       "ordinal": 85,
       "value": {
         "$rpc": "null"

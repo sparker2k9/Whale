@@ -113,11 +113,11 @@ function McpServerRow(props: {
   const { server, problem } = props
   // Only the host says a key is missing: an older host's unreadable entry may still be a sign-in.
   const keyMissing = server.keyMissing === true
-  const orcaNeedsSignIn =
+  const whaleNeedsSignIn =
     !keyMissing && server.signIn !== undefined && server.signIn.state !== 'signed-in'
   const problemNeedsSignIn = !keyMissing && !server.signIn && problem?.kind === 'sign-in'
-  const needsSignIn = orcaNeedsSignIn || problemNeedsSignIn
-  const canOrcaSignIn = orcaNeedsSignIn && server.transport === 'http'
+  const needsSignIn = whaleNeedsSignIn || problemNeedsSignIn
+  const canWhaleSignIn = whaleNeedsSignIn && server.transport === 'http'
   const failed = !keyMissing && !needsSignIn && problem?.kind === 'failed'
   const where = isAllMcpWorkspaces(server.workspaces, props.workspaceNames)
     ? null
@@ -125,7 +125,7 @@ function McpServerRow(props: {
   const line =
     server.plugin?.name ?? [mcpServerAddress(server, false), where].filter(Boolean).join(' · ')
   const problemText = botToolProblemText(problem, t)
-  // Orca's own sentence wraps in full; host text keeps one line.
+  // Whale's own sentence wraps in full; host text keeps one line.
   const ownWords = failed && botToolProblemOwnWords(problem) && problemText !== undefined
   const failureText =
     problemText?.trim() ||
@@ -161,15 +161,15 @@ function McpServerRow(props: {
       leading={<McpServerMark server={server} />}
       leadingAlign={ownWords ? 'firstLine' : 'center'}
       // Sign in reads as the row's value; the row opens the server's page, which leads with Sign in.
-      // Orca's own sentence takes the row's full width, so it has no value beside it.
+      // Whale's own sentence takes the row's full width, so it has no value beside it.
       value={
         ownWords
           ? undefined
-          : canOrcaSignIn
+          : canWhaleSignIn
             ? t('mcpServers.signIn', 'Sign in')
             : (mcpAgentsValue(server.agentsOff, props.agents, t) ?? undefined)
       }
-      valueColor={canOrcaSignIn && props.online ? colors.accentBlue : undefined}
+      valueColor={canWhaleSignIn && props.online ? colors.accentBlue : undefined}
       navigates
       onPress={props.onOpen}
     />
@@ -226,12 +226,12 @@ function DiscoveredRow(props: {
               onClose={() => setOpen(false)}
               groups={[
                 [
-                  // Orca's list reaches none of its agents: Move would take nothing out.
+                  // Whale's list reaches none of its agents: Move would take nothing out.
                   ...(mcpMoveRemovesFrom(entry).length > 0
                     ? [
                         {
                           id: 'move',
-                          label: t('mcpServers.moveToOrca', 'Move to Orca'),
+                          label: t('mcpServers.moveToWhale', 'Move to Whale'),
                           icon: ArrowDownToLine,
                           closeBeforePress: true,
                           onPress: props.onMove
@@ -240,7 +240,7 @@ function DiscoveredRow(props: {
                     : []),
                   {
                     id: 'copy',
-                    label: t('mcpServers.copyToOrca', 'Copy to Orca'),
+                    label: t('mcpServers.copyToWhale', 'Copy to Whale'),
                     icon: Copy,
                     closeBeforePress: true,
                     onPress: props.onCopy

@@ -1,8 +1,8 @@
 import { useCallback, useSyncExternalStore } from 'react'
 import {
-  orcadUpdateAnywayConfirmation,
-  type OrcadManagedPastLiveTerminals
-} from '../../../../../src/shared/remote-runtime/orcad-lifecycle/orcad-managed-runtime'
+  whaledUpdateAnywayConfirmation,
+  type WhaledManagedPastLiveTerminals
+} from '../../../../../src/shared/remote-runtime/whaled-lifecycle/whaled-managed-runtime'
 import type { RpcClient } from '../../../transport/rpc/rpc-client-contract'
 import { hasReachedAppVersion } from '../../../../../src/shared/app-lifecycle/identity/app-version'
 import {
@@ -20,7 +20,7 @@ export type ManagedServerUpdate = {
     | { phase: 'updating' }
     | { phase: 'updated' }
     /** Deferred over terminals the server has; Update anyway passes them, as on the desktop. */
-    | { phase: 'confirm'; pastLiveTerminals: OrcadManagedPastLiveTerminals }
+    | { phase: 'confirm'; pastLiveTerminals: WhaledManagedPastLiveTerminals }
     | { phase: 'failed'; reason: string }
 }
 
@@ -118,7 +118,7 @@ export async function runManagedServerUpdate(
   environmentId: string,
   /** Whether the computer's own list says its SSH to the server is up, once the phone can ask it. */
   serverConnected: () => Promise<boolean>,
-  pastLiveTerminals?: OrcadManagedPastLiveTerminals
+  pastLiveTerminals?: WhaledManagedPastLiveTerminals
 ): Promise<boolean> {
   if (read(key).run.phase === 'updating') {
     return false
@@ -150,7 +150,7 @@ export async function runManagedServerUpdate(
         run: { phase: 'updated' }
       }))
     } else {
-      const confirmation = pastLiveTerminals ? null : orcadUpdateAnywayConfirmation(outcome)
+      const confirmation = pastLiveTerminals ? null : whaledUpdateAnywayConfirmation(outcome)
       refused = confirmation === null
       write(key, owner, (update) => ({
         ...update,
@@ -238,7 +238,7 @@ export function managedServerUpdateDue(update: ManagedServerUpdate): boolean {
 }
 
 /**
- * The computer has no newer build to deploy, yet offers itself an Orca the server is short of: the
+ * The computer has no newer build to deploy, yet offers itself an Whale the server is short of: the
  * server gets that version only once the computer updates. Read from the computer's own offer and
  * the server's last status, both on this screen.
  */

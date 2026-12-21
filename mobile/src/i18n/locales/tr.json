@@ -48,7 +48,7 @@
       "errors": {
         "ownerSilent": "Bu oturum açma işlemini başlatan cihaz yanıt vermeyi bıraktı.",
         "superseded": "Bu sunucudaki bir hesap değişikliği oturum açma işlemini durdurdu. Yeniden başlatın.",
-        "noPrompt": "Sunucudaki oturum açma komutu bir dakika içinde oturum açma bağlantısı göstermedi. Sunucudaki Orca'yı güncelleyin, ardından tekrar deneyin.",
+        "noPrompt": "Sunucudaki oturum açma komutu bir dakika içinde oturum açma bağlantısı göstermedi. Sunucudaki Whale'yı güncelleyin, ardından tekrar deneyin.",
         "failed": "Oturum açılamadı. Yeniden deneyin."
       },
       "starting": "{{host}} üzerinde oturum açma başlatılıyor…",
@@ -91,7 +91,7 @@
       "showDetails": "Ayrıntıları göster",
       "loading": "Ajan oturumları yükleniyor…",
       "showAllAgents": "Tüm ajanları göster",
-      "needsNewerOrca": "Ajan oturum geçmişi için daha yeni bir sürüm gerekiyor."
+      "needsNewerWhale": "Ajan oturum geçmişi için daha yeni bir sürüm gerekiyor."
     },
     "resumeTarget": {
       "differentHost": "Bu oturum farklı bir sunucuya ait. Devam ettirmek için aynı sunucuda bir çalışma alanı açın.",
@@ -164,7 +164,7 @@
       "stepProgress": "{{total}} adımın {{step}}. adımı"
     },
     "notifications": {
-      "description": "Uygulama kapalıyken bile ajan uyarıları alın. Uyarılar Orca'nın anlık bildirim hizmeti ve Apple veya Google üzerinden iletilir."
+      "description": "Uygulama kapalıyken bile ajan uyarıları alın. Uyarılar Whale'nın anlık bildirim hizmeti ve Apple veya Google üzerinden iletilir."
     },
     "pair": {
       "backToHome": "Ana ekrana dön",
@@ -184,20 +184,20 @@
     "pairScan": {
       "connecting": "Bağlanılıyor…",
       "invalidPairingCode": "Geçerli bir eşleştirme kodu değil — bilgisayarınızdan kopyalayıp yeniden yapıştırın",
-      "invalidQrCode": "Geçerli bir Orca QR kodu değil",
+      "invalidQrCode": "Geçerli bir Whale QR kodu değil",
       "openSettings": "Ayarları Aç",
       "pairingFailed": "Eşleştirme yapılamadı: {{error}}",
       "pasteCodeMessage": "Bilgisayarınızda QR kodunun altında gösterilen kodu kopyalayın.",
-      "pasteCodePlaceholder": "orca://pair?code=... veya kodu yapıştırın",
+      "pasteCodePlaceholder": "whale://pair?code=... veya kodu yapıştırın",
       "pasteCodeTitle": "Eşleştirme kodunu yapıştır",
-      "runtimeAccessLink": "Bu bağlantı başka bir Orca uygulaması için. Bilgisayarınızda Ayarlar → Mobil bölümündeki kodu tarayın veya sunucunuzda orca pair --mobile komutunu çalıştırın.",
+      "runtimeAccessLink": "Bu bağlantı başka bir Whale uygulaması için. Bilgisayarınızda Ayarlar → Mobil bölümündeki kodu tarayın veya sunucunuzda whale pair --mobile komutunu çalıştırın.",
       "couldNotPair": "Eşleştirilemedi",
       "pasteCode": "Kodu yapıştır",
       "retry": "Yeniden deneyin",
       "cameraOff": "Kamera kapalı",
       "allowCameraOrPaste": "Tarama için kameraya izin verin veya kodu yapıştırın.",
       "allowCamera": "Kameraya izin ver",
-      "pointAtCode": "Kamerayı bilgisayarınızdaki Orca'da gösterilen koda yöneltin",
+      "pointAtCode": "Kamerayı bilgisayarınızdaki Whale'da gösterilen koda yöneltin",
       "scanCode": "Kodu tara",
       "downloadCodeScanned": "Bu indirme kodu. Bilgisayarınızda Ayarlar → Mobil bölümündeki eşleştirme kodunu tarayın."
     },
@@ -224,7 +224,7 @@
       "weightMedium": "Orta",
       "fontPickerTitle": "Terminal yazı tipi",
       "fontsOnDevice": "Bu cihazda",
-      "fontsIncluded": "Orca ile gelenler",
+      "fontsIncluded": "Whale ile gelenler",
       "systemMono": "Sistemin eş aralıklı yazı tipi",
       "defaultFont": "Varsayılan",
       "resetFont": "Yazı tipi ayarlarını sıfırla",
@@ -258,15 +258,15 @@
   },
   "appMove": {
     "play": {
-      "title": "Orca artık Google Play'de",
+      "title": "Whale artık Google Play'de",
       "description": "Bu uygulama çalışmaya devam ediyor, ancak güncellemeler artık Google Play üzerinden geliyor. Geçiş birkaç dakika sürer.",
-      "installTitle": "Orca'yı Google Play'den yükleyin",
+      "installTitle": "Whale'yı Google Play'den yükleyin",
       "installDescription": "Bunu şimdi, nerede olursanız olun yapabilirsiniz.",
       "openGooglePlay": "Google Play'i aç",
       "cantUseGooglePlay": "Google Play'i kullanamıyorum"
     },
     "download": {
-      "title": "Yeni Orca uygulamasını edinin",
+      "title": "Yeni Whale uygulamasını edinin",
       "description": "Bu uygulama çalışmaya devam ediyor, ancak güncellemeler ve güvenlik düzeltmeleri artık yeni uygulama üzerinden geliyor. Geçiş birkaç dakika sürer.",
       "installTitle": "Yeni uygulamayı indirin",
       "installDescription": "Telefonunuz sorarsa tarayıcınızın uygulama yüklemesine izin verin.",
@@ -275,7 +275,7 @@
       "keepThisVersionNote": "Güvenlik düzeltmelerini kaçıracaksınız. Size bir hafta sonra hatırlatacağız."
     },
     "pairTitle": "Bilgisayarınızla eşleştirin",
-    "pairDescription": "Bilgisayarınızdaki Orca'da Ayarlar → Mobil bölümüne gidin ve kodu tarayın.",
+    "pairDescription": "Bilgisayarınızdaki Whale'da Ayarlar → Mobil bölümüne gidin ve kodu tarayın.",
     "deleteTitle": "Bu uygulamayı silin",
     "deleteDescription": "Yeni uygulama ajanlarınızı gösterdiğinde. O zamana kadar bunu kullanmaya devam edin.",
     "dataKept": "Ajanlarınız, sohbetleriniz ve çalışma alanlarınız bilgisayarınızda kayıtlı, bu yüzden hepsini yeni uygulamada göreceksiniz.",
@@ -327,13 +327,13 @@
       "connectionNotSecure": "Bağlantı güvenli değil",
       "certificateNameMismatch": "Sertifika {{value0}} ile eşleşmiyor.",
       "certificateDateInvalid": "{{value0}} için sertifika, geçerli tarih ve saatte geçerli değil.",
-      "certificateAuthorityInvalid": "Orca, {{value0}} için sertifikayı veren yetkiliye güvenmiyor.",
-      "certificateVerificationFailed": "Orca, {{value0}} için sertifikayı doğrulayamadı.",
+      "certificateAuthorityInvalid": "Whale, {{value0}} için sertifikayı veren yetkiliye güvenmiyor.",
+      "certificateVerificationFailed": "Whale, {{value0}} için sertifikayı doğrulayamadı.",
       "proceedUnsafe": "Yine de Devam Et (Güvenli Değil)",
       "connecting": "Bağlanıyor…",
       "certificateChallengeExpired": "Bu sertifika onayının süresi doldu. Yeni bir onay istemek için sayfayı yeniden deneyin.",
       "certificateChallengeChanged": "Sertifika isteği değişti. Sayfayı yeniden deneyin ve yeni uyarıyı inceleyin.",
-      "certificateProceedFailed": "Orca bu sertifika isteğini onaylayamadı. Sayfayı yeniden deneyin ve tekrar deneyin.",
+      "certificateProceedFailed": "Whale bu sertifika isteğini onaylayamadı. Sayfayı yeniden deneyin ve tekrar deneyin.",
       "certificateChallengeUnavailable": "Bu sertifika isteği artık kullanılamıyor. Yeni bir istek için sayfayı yeniden deneyin.",
       "thisAddress": "bu adres"
     },
@@ -380,7 +380,7 @@
       "refresh": "Yenile"
     },
     "stream": {
-      "updateApp": "Tarayıcı sekmelerini burada görüntülemek için Orca uygulamasını güncelleyin.",
+      "updateApp": "Tarayıcı sekmelerini burada görüntülemek için Whale uygulamasını güncelleyin.",
       "hostCannotStream": "Bu cihaz tarayıcı sekmelerini buraya aktaramıyor.",
       "checking": "Masaüstü tarayıcı aktarım desteği denetleniyor.",
       "pageUnavailable": "Tarayıcı sayfası henüz kullanılamıyor.",
@@ -498,7 +498,7 @@
       "copyFailed": "Görsel kopyalanamadı",
       "saveFailed": "Görsel kaydedilemedi",
       "shareFailed": "Görsel paylaşılamadı",
-      "photosAccessDenied": "Ayarlar'da Orca'nın fotoğraf eklemesine izin verin",
+      "photosAccessDenied": "Ayarlar'da Whale'nın fotoğraf eklemesine izin verin",
       "imageTooLarge": "Bu görsel çok büyük",
       "previousImage": "Önceki görsel",
       "nextImage": "Sonraki görsel",
@@ -614,15 +614,15 @@
       "greenLead": "CI başarılı:",
       "at": "commit"
     },
-    "orcaStop": {
+    "whaleStop": {
       "canContinue": "Bu konuşmada devam edebilirsiniz.",
-      "crash": "Bu yanıt hazırlanırken {{machine}} üzerindeki Orca beklenmedik biçimde durdu.",
-      "quit": "Bu yanıt hazırlanırken {{machine}} üzerindeki Orca kapatıldı.",
+      "crash": "Bu yanıt hazırlanırken {{machine}} üzerindeki Whale beklenmedik biçimde durdu.",
+      "quit": "Bu yanıt hazırlanırken {{machine}} üzerindeki Whale kapatıldı.",
       "reboot": "Bu yanıt sürerken {{machine}} yeniden başlatıldı.",
       "rebootUnnamed": "Bu yanıt sürerken uzak sunucu yeniden başlatıldı.",
-      "remote": "Bu yanıt hazırlanırken {{machine}} üzerindeki Orca durdu.",
+      "remote": "Bu yanıt hazırlanırken {{machine}} üzerindeki Whale durdu.",
       "unnamedServer": "uzak sunucu",
-      "update": "Bu yanıt hazırlanırken {{machine}} üzerindeki Orca bir güncelleme için yeniden başlatıldı."
+      "update": "Bu yanıt hazırlanırken {{machine}} üzerindeki Whale bir güncelleme için yeniden başlatıldı."
     },
     "interruptedContinue": {
       "failed": "Bu sohbete devam edilemedi. Yeniden deneyin veya bir mesaj gönderin.",
@@ -637,7 +637,7 @@
     },
     "permission": {
       "needsAccessTo": "Erişim gereken konum: ",
-      "newerVersionRequired": "Bu istek için Orca'nın daha yeni bir sürümü gerekiyor.",
+      "newerVersionRequired": "Bu istek için Whale'nın daha yeni bir sürümü gerekiyor.",
       "planFile": "Plan dosyası: {{filePath}}",
       "reason": "Neden: ",
       "denyAndSend": "Reddet ve gönder",
@@ -696,7 +696,7 @@
       "waitingFor": "{{host}} geri geldiğinde gönderilecek",
       "waiting": "Masaüstü geri geldiğinde gönderilecek",
       "behind": "Bekliyor — öndeki bir mesajın ilgilenilmesi gerekiyor",
-      "closed": "Orca kapanmadan önce gönderilmedi"
+      "closed": "Whale kapanmadan önce gönderilmedi"
     },
     "receipt": {
       "cancelled": "İptal edildi",
@@ -785,7 +785,7 @@
       "notReportedMarker": "Bildirilmedi",
       "moreModels": "Daha fazla model",
       "fewerModels": "Daha az model",
-      "permissionModesNeedNewerOrca": "Buradaki tüm sohbetler aynı izinleri kullanır. Her sohbet için mod seçmek daha yeni bir sürüm gerektirir.",
+      "permissionModesNeedNewerWhale": "Buradaki tüm sohbetler aynı izinleri kullanır. Her sohbet için mod seçmek daha yeni bir sürüm gerektirir.",
       "legacyTag": "Eski"
     },
     "stopButton": {
@@ -1033,16 +1033,16 @@
       "historyLimit": "Bu sohbet geri dönülemeyecek kadar uzun. Hiçbir şey değiştirilmedi.",
       "providerRefused": "Ajan bu mesaja dönemedi.",
       "proofMismatch": "Ajanın geçmişi bu sohbetle eşleşmedi. Devam etmeden önce sohbeti kontrol edin.",
-      "outcomeUnknown": "Orca, sohbette önceki bir mesaja dönülüp dönülmediğini doğrulayamadı. Bir sonraki mesajınız gönderilmeden önce kontrol edecek.",
-      "refused": "Orca bu mesaja dönemedi. Devam etmeden önce sohbeti kontrol edin.",
+      "outcomeUnknown": "Whale, sohbette önceki bir mesaja dönülüp dönülmediğini doğrulayamadı. Bir sonraki mesajınız gönderilmeden önce kontrol edecek.",
+      "refused": "Whale bu mesaja dönemedi. Devam etmeden önce sohbeti kontrol edin.",
       "unavailable": "Sohbet bağlantısının tamamlanmasını bekleyin.",
-      "outcomeUnknownReturned": "Orca, sohbette bu mesaja dönülüp dönülmediğini doğrulayamadı. Mesajınız yazma kutusuna geri getirildi. Orca, bir sonraki mesajınız gönderilmeden önce sohbeti kontrol edecek.",
+      "outcomeUnknownReturned": "Whale, sohbette bu mesaja dönülüp dönülmediğini doğrulayamadı. Mesajınız yazma kutusuna geri getirildi. Whale, bir sonraki mesajınız gönderilmeden önce sohbeti kontrol edecek.",
       "timeout": "Bu mesaja dönüldükten sonra sohbet güncellenmedi. Son durumu görmek için sohbeti yeniden açın.",
       "pending": "Sohbetin önceki mesaja dönmesini bekleyin.",
       "checkpointUnavailable": "Bu mesajın dosya anlık görüntüsü artık kullanılamıyor. Hiçbir şey değiştirilmedi.",
       "workspaceBusy": "Bu çalışma alanında başka bir sohbet etkin. Dosyaları geri almak için önce onu durdurun veya dosya değişikliklerini koruyun.",
       "gitIndexLocked": "Bu çalışma alanında Git meşgul (.git/index.lock kilitli). Diğer Git işleminin bitmesini bekleyip yeniden deneyin.",
-      "fileRestoreFailed": "Orca, bu mesaja ait çalışma alanı dosyalarını geri yükleyemedi. Hiçbir şey değiştirilmedi.",
+      "fileRestoreFailed": "Whale, bu mesaja ait çalışma alanı dosyalarını geri yükleyemedi. Hiçbir şey değiştirilmedi.",
       "unavailableNonGit": "Bu klasör bir Git repository'si değil.",
       "unavailableWorkspaceBusy": "Bu çalışma alanında başka bir sohbet etkin. Dosyaları geri almak için önce onu durdurun.",
       "unavailableCaptureFailed": "Bu mesajın dosya anlık görüntüsü kaydedilemedi.",
@@ -1088,8 +1088,8 @@
         "tools_one": "{{count}} araç",
         "tools_other": "{{count}} araç",
         "waitingForSignIn": "Oturum açılması bekleniyor…",
-        "orcaRemoved": "Kaldırıldı: sonraki mesajda yeniden başlar",
-        "orcaChanged": "Değiştirildi: sonraki mesajda yeniden başlar"
+        "whaleRemoved": "Kaldırıldı: sonraki mesajda yeniden başlar",
+        "whaleChanged": "Değiştirildi: sonraki mesajda yeniden başlar"
       },
       "source": {
         "project": "Proje",
@@ -1127,14 +1127,14 @@
       "pasteHint": "Tarayıcı yüklenmeyen bir sayfaya yönlendiğinde adresi kopyalayıp buraya yapıştırın.",
       "manage": "MCP sunucularını yönet",
       "stillFailing": "Yeniden bağlandıktan sonra hâlâ başarısız.",
-      "needsNewerOrca": "MCP sunucularını burada yönetmek için {{host}} üzerindeki Orca'yı güncelleyin.",
+      "needsNewerWhale": "MCP sunucularını burada yönetmek için {{host}} üzerindeki Whale'yı güncelleyin.",
       "pasteHintCopyLink": "Tarayıcı otomatik olarak açılamadı. “Bağlantıyı kopyala” düğmesine dokunun, bağlantıyı tarayıcınızda açın, ardından son adresi buraya yapıştırın."
     },
     "restartNote": {
-      "continued": "Orca, yeniden başlatmanın ardından ajandan devam etmesini istedi.",
-      "refused": "Orca yeniden başlatmanın ardından bu sohbeti sürdüremedi. Devam etmek için bir mesaj gönderin.",
-      "unconfirmed": "Orca yeniden başlatmanın ardından ajandan devam etmesini istedi ancak devam ettiğini doğrulayamadı. Yeni bir mesaj göndermeden önce son yanıtını kontrol edin.",
-      "notConnected": "Orca yeniden başlatmanın ardından bu sohbete yeniden bağlanamadığı için ajandan devam etmesini istemedi."
+      "continued": "Whale, yeniden başlatmanın ardından ajandan devam etmesini istedi.",
+      "refused": "Whale yeniden başlatmanın ardından bu sohbeti sürdüremedi. Devam etmek için bir mesaj gönderin.",
+      "unconfirmed": "Whale yeniden başlatmanın ardından ajandan devam etmesini istedi ancak devam ettiğini doğrulayamadı. Yeni bir mesaj göndermeden önce son yanıtını kontrol edin.",
+      "notConnected": "Whale yeniden başlatmanın ardından bu sohbete yeniden bağlanamadığı için ajandan devam etmesini istemedi."
     },
     "agentMessage": {
       "open": "{{name}} öğesini aç",
@@ -1287,7 +1287,7 @@
           "guideHere": "Burada bana yol göster",
           "guideBrowser": "Tarayıcımda bana yol göster",
           "doItNote": "{{bot}} adımları uygular",
-          "guideHereNote": "Orca içinden siz tıklarsınız",
+          "guideHereNote": "Whale içinden siz tıklarsınız",
           "guideBrowserNote": "Tarayıcınızda siz tıklarsınız"
         },
         "notNow": "Şimdi değil",
@@ -1314,7 +1314,7 @@
         "connect": {
           "titleAccount": "{{email}} hesabını bağlamak için oturum açın",
           "title": "Bağlanmak için oturum açın",
-          "onComputer": "Bilgisayarınızdaki Orca’da Google hesabınızla oturum açın.",
+          "onComputer": "Bilgisayarınızdaki Whale’da Google hesabınızla oturum açın.",
           "signIn": "Google’da oturum aç"
         },
         "movedDown": "Devamı aşağıda.",
@@ -1324,7 +1324,7 @@
         },
         "copied": "Kopyalandı. Google yöneticinize gönderin.",
         "action": {
-          "onComputer": "“{{action}}” işlemi için bilgisayarınızdaki Orca’yı kullanın.",
+          "onComputer": "“{{action}}” işlemi için bilgisayarınızdaki Whale’yı kullanın.",
           "makeNewKey": "Yeni anahtar oluştur",
           "importKey": "Anahtar dosyasını içe aktar",
           "allow": "{{services}} için izin ver",
@@ -1374,7 +1374,7 @@
           },
           "branding": {
             "start": "<b>Get started</b> düğmesine tıklayın.",
-            "name": "Uygulama adı olarak <b>Orca</b>, destek e-postası olarak kendi e-posta adresinizi girin.",
+            "name": "Uygulama adı olarak <b>Whale</b>, destek e-postası olarak kendi e-posta adresinizi girin.",
             "external": "Audience: <b>External</b>.",
             "internal": "Audience: <b>Internal</b>.",
             "either": "Audience olarak Gmail hesabı için <b>External</b>, iş hesabı için <b>Internal</b> seçin.",
@@ -1393,7 +1393,7 @@
           "client": {
             "type": "Application type olarak <b>Desktop app</b> seçin, ardından <b>Create</b> düğmesine tıklayın.",
             "agent": "<b>Use this client for an AI-powered agent</b> seçeneği görünüyorsa işaretleyin.",
-            "download": "<b>Download JSON</b> düğmesine tıklayın. Orca anahtarı kaydeder."
+            "download": "<b>Download JSON</b> düğmesine tıklayın. Whale anahtarı kaydeder."
           }
         },
         "blocker": {
@@ -1401,7 +1401,7 @@
           "stopped": "Kurulum durduruldu.",
           "paused": "Kurulum {{step}} adımında duraklatıldı. Şu ana kadarki işlemler kaydedildi.",
           "yourTurn": "Sıra sizde: {{step}}.",
-          "noKey": "Orca’nın önce uygulama anahtarına ihtiyacı var.",
+          "noKey": "Whale’nın önce uygulama anahtarına ihtiyacı var.",
           "keyGone": "Uygulama anahtarı artık çalışmıyor: Google Cloud’dan kaldırılmış.",
           "keyOtherProject": "Kayıtlı anahtar {{project}} projesine değil, {{keyProject}} projesine ait.",
           "otherAccount": "{{signedIn}} hesabıyla oturum açtınız; bu kurulum {{wanted}} hesabı içindi.",
@@ -1409,7 +1409,7 @@
           "needsPermission": "Son adım: {{services}} hizmetlerine izin verin. Google her hizmet için bir kutu gösterir; hepsini işaretleyin.",
           "apiOff": "{{services}} hizmetleri Google Cloud’da kapalı.",
           "adminBlocked": "Şirketinizin Google yöneticisi şu hizmetleri engelledi: {{services}}.",
-          "checkFailed": "Orca şu hizmetleri kontrol edemedi: {{services}}."
+          "checkFailed": "Whale şu hizmetleri kontrol edemedi: {{services}}."
         },
         "ownerStep": "3 adımdan {{step}}. adım",
         "adminRequest": "Lütfen Admin console’da (Security › API controls › Manage third-party app access) bu Google uygulamasını Trusted olarak işaretleyin: {{clientId}}"
@@ -1421,7 +1421,7 @@
         "stayed": "{{app}} içinde kalanlar: {{things}}. {{app}} içinde hiçbir şey değiştirilmedi.",
         "unchanged": "{{app}} uygulamasında hiçbir şey değişmedi.",
         "paused": "İşlerin iki kez çalışmasını önlemek için otomasyonlar duraklatıldı. {{app}} içinde eski botu kapattıktan sonra otomasyonları açın.",
-        "soulOnComputer": "Botun kişilik ve bellek dosyalarını bilgisayarınızda Orca ile açın."
+        "soulOnComputer": "Botun kişilik ve bellek dosyalarını bilgisayarınızda Whale ile açın."
       },
       "importPlan": {
         "comes": "Aktarılır",
@@ -1449,8 +1449,8 @@
         "checkAgain": "Yeniden kontrol et",
         "connectTitle": "{{app}} uygulamasına bağlan",
         "connecting": "Tarayıcınızda oturum açmanız bekleniyor",
-        "connectKeyNote": "{{app}} API anahtarınızı girmeniz için Composio açılır. Anahtarınızı yalnızca Composio saklar; Orca saklamaz.",
-        "connectNote": "Composio üzerinden tarayıcınızda {{app}} oturum açma sayfası açılır. Oturum bilgilerinizi Composio saklar; Orca saklamaz.",
+        "connectKeyNote": "{{app}} API anahtarınızı girmeniz için Composio açılır. Anahtarınızı yalnızca Composio saklar; Whale saklamaz.",
+        "connectNote": "Composio üzerinden tarayıcınızda {{app}} oturum açma sayfası açılır. Oturum bilgilerinizi Composio saklar; Whale saklamaz.",
         "signInOnComposio": "Composio sayfasından {{app}} hesabınızda oturum açın.",
         "openAgain": "Yeniden aç",
         "cancel": "İptal",
@@ -1460,10 +1460,10 @@
         "byHandPaste": "Composio’da proje ayarlarını açın. “Webhooks” bölümüne gidip adresi yapıştırın.",
         "byHandOpen": "Composio’yu aç",
         "byHandDone": "Tamam",
-        "byHandDoneNote": "Ardından Orca, {{trigger}} tetikleyicisini etkinleştirir ve Composio’nun imzalama anahtarını kaydeder.",
+        "byHandDoneNote": "Ardından Whale, {{trigger}} tetikleyicisini etkinleştirir ve Composio’nun imzalama anahtarını kaydeder.",
         "eventsTitle": "{{trigger}} tetiklendiğinde Composio, {{bot}} botunu çağırsın",
         "eventsReplaceNote": "Composio projeniz şu anda olayları başka bir adrese gönderiyor. Kurulumu tamamlarsanız olaylar buraya gönderilir; önceki adrese artık ulaşmaz.",
-        "eventsOneAddressNote": "Orca, oturumunuz için {{trigger}} tetikleyicisini etkinleştirir. Composio projenizdeki tüm olaylar tek bir adresten Orca’ya ulaşır ve her biri ilgili bota iletilir.",
+        "eventsOneAddressNote": "Whale, oturumunuz için {{trigger}} tetikleyicisini etkinleştirir. Composio projenizdeki tüm olaylar tek bir adresten Whale’ya ulaşır ve her biri ilgili bota iletilir.",
         "eventsDone": "✓ Kuruldu",
         "eventsChosenByHand": "Bu adımı Composio’da yapıyorum",
         "eventsReplace": "Değiştir ve kur",
@@ -1490,7 +1490,7 @@
         "goneDetail": "Botun Araçlar bölümünden yeniden kurun.",
         "readyAs": "{{label}} olarak bağlısınız. Uygulamalarınızın oturum bilgilerini Composio saklar.",
         "custody": "Uygulamalarınızın oturum bilgilerini Composio saklar.",
-        "browseOnComputer": "Daha fazla uygulama görmek için bilgisayarınızda Orca’yı açıp botun Araçlar bölümüne gidin.",
+        "browseOnComputer": "Daha fazla uygulama görmek için bilgisayarınızda Whale’yı açıp botun Araçlar bölümüne gidin.",
         "browse": "Daha fazla uygulamaya göz at"
       },
       "webhookSetup": {
@@ -1735,7 +1735,7 @@
     "offline": {
       "waitingFor": "{{host}} bekleniyor",
       "waiting": "Cihaz bekleniyor",
-      "message": "Cihazın uyanık ve Orca’nın çalışıyor olduğunu kontrol edin.",
+      "message": "Cihazın uyanık ve Whale’nın çalışıyor olduğunu kontrol edin.",
       "reconnect": "Yeniden bağlan"
     },
     "noMatch": {
@@ -1766,7 +1766,7 @@
       "repair": "Yeniden eşleştir"
     },
     "desktopLinkPairing": {
-      "message": "Bu telefon başka bir Orca uygulaması için olan bir bağlantıyla eşleştirildiğinden sohbetleri gizli. Bilgisayarınızda Ayarlar → Mobil bölümündeki kodla yeniden eşleştirin veya sunucunuzda orca pair --mobile komutunu çalıştırın.",
+      "message": "Bu telefon başka bir Whale uygulaması için olan bir bağlantıyla eşleştirildiğinden sohbetleri gizli. Bilgisayarınızda Ayarlar → Mobil bölümündeki kodla yeniden eşleştirin veya sunucunuzda whale pair --mobile komutunu çalıştırın.",
       "repair": "Yeniden eşleştir",
       "title": "Sohbetler bu telefonda gizli"
     },
@@ -1965,13 +1965,13 @@
     },
     "jiraConnectPrompt": {
       "checkAgain": "Yeniden kontrol et",
-      "connectHint": "Orca masaüstü uygulamasında Ayarlar → Entegrasyonlar bölümüne Jira sitenizi ekleyin, ardından yeniden kontrol edin.",
+      "connectHint": "Whale masaüstü uygulamasında Ayarlar → Entegrasyonlar bölümüne Jira sitenizi ekleyin, ardından yeniden kontrol edin.",
       "connectOnDesktop": "Bilgisayarınızda Jira'yı bağlayın",
       "credentialUnreadable": "Jira bağlantısı kayıtlı ancak okunamıyor: {{credentialError}}",
       "connectTitle": "Jira hesabını bağla",
       "connectMessage": "Sana atanan Jira kayıtlarına göz at ve doğrudan Görevler’den çalışmaya başla.",
       "connect": "Jira’yı bağla",
-      "needsNewerOrca": "Jira için daha yeni bir sürüm gerekiyor."
+      "needsNewerWhale": "Jira için daha yeni bir sürüm gerekiyor."
     },
     "markdownBlocks": {
       "copyCode": "Kodu kopyala",
@@ -2024,7 +2024,7 @@
       "loadingProjects": "Projeler yükleniyor…",
       "newWorkspace": "Yeni çalışma alanı",
       "create": "Oluştur",
-      "branchChoiceNeedsNewerOrca": "Dal seçmek daha yeni bir sürüm gerektirir.",
+      "branchChoiceNeedsNewerWhale": "Dal seçmek daha yeni bir sürüm gerektirir.",
       "noProjectsYet": "Henüz proje yok"
     },
     "newWorktreeModal": {
@@ -2055,22 +2055,22 @@
     },
     "protocolBlockScreen": {
       "backToHosts": "Sunucular bölümüne dön",
-      "getVersion": "Orca {{version}} Sürümünü İndir",
-      "mobileTooOldAppStore": "Bu sunucu, Orca Mobile'ın daha yeni bir sürümünü gerektiriyor. Orca Mobile'ı App Store üzerinden güncelleyin, ardından bu sunucuya bağlanmayı tekrar deneyin.",
-      "mobileTooOldGooglePlay": "Bu sunucu, Orca Mobile'ın daha yeni bir sürümünü gerektiriyor. Orca Mobile'ı Google Play üzerinden güncelleyin, ardından bu sunucuya bağlanmayı tekrar deneyin.",
-      "mobileTooOldGitHubReleases": "Bu sunucu, Orca Mobile'ın daha yeni bir sürümünü gerektiriyor. Orca Mobile'ı GitHub Releases üzerinden güncelleyin, ardından bu sunucuya bağlanmayı tekrar deneyin.",
+      "getVersion": "Whale {{version}} Sürümünü İndir",
+      "mobileTooOldAppStore": "Bu sunucu, Whale Mobile'ın daha yeni bir sürümünü gerektiriyor. Whale Mobile'ı App Store üzerinden güncelleyin, ardından bu sunucuya bağlanmayı tekrar deneyin.",
+      "mobileTooOldGooglePlay": "Bu sunucu, Whale Mobile'ın daha yeni bir sürümünü gerektiriyor. Whale Mobile'ı Google Play üzerinden güncelleyin, ardından bu sunucuya bağlanmayı tekrar deneyin.",
+      "mobileTooOldGitHubReleases": "Bu sunucu, Whale Mobile'ın daha yeni bir sürümünü gerektiriyor. Whale Mobile'ı GitHub Releases üzerinden güncelleyin, ardından bu sunucuya bağlanmayı tekrar deneyin.",
       "openAppStore": "App Store'u Aç",
       "openGooglePlay": "Google Play'i Aç",
       "openGitHubReleases": "GitHub Releases Sayfasını Aç",
       "refreshRecoveryNote": "Bu mesaj görünmeye devam ederse bu sunucuyu kaldırıp yeniden eşleştirin.",
       "refreshWorkspaceBody": "Bu sunucu için önbelleğe alınan çalışma alanı, sunucunun beklediğinden daha eski. Güncel sürümü indirmek için bu sunucuya yeniden bağlanın.",
-      "desktopUpdateFeature": "Bu telefon için bilgisayarda daha yeni bir Orca sürümü gerekiyor. Orada Orca’yı açın ve güncellemeleri kontrol edin.",
+      "desktopUpdateFeature": "Bu telefon için bilgisayarda daha yeni bir Whale sürümü gerekiyor. Orada Whale’yı açın ve güncellemeleri kontrol edin.",
       "refreshWorkspaceTitle": "Mobil çalışma alanını yenileyin",
-      "updateMobileTitle": "Orca Mobile'ı güncelleyin",
+      "updateMobileTitle": "Whale Mobile'ı güncelleyin",
       "updateRecoveryNote": "Zaten güncellediniz mi? Sunucular bölümüne dönüp bağlantıyı yenileyin. Bu mesaj görünmeye devam ederse bu sunucuyu kaldırıp yeniden eşleştirin.",
-      "workspaceNeedsUpdateAppStore": "Bu sunucunun mobil çalışma alanı, Orca Mobile'ın daha yeni bir sürümünü gerektiriyor. Orca Mobile'ı App Store üzerinden güncelleyin, ardından bu sunucuya bağlanmayı tekrar deneyin.",
-      "workspaceNeedsUpdateGooglePlay": "Bu sunucunun mobil çalışma alanı, Orca Mobile'ın daha yeni bir sürümünü gerektiriyor. Orca Mobile'ı Google Play üzerinden güncelleyin, ardından bu sunucuya bağlanmayı tekrar deneyin.",
-      "workspaceNeedsUpdateGitHubReleases": "Bu sunucunun mobil çalışma alanı, Orca Mobile'ın daha yeni bir sürümünü gerektiriyor. Orca Mobile'ı GitHub Releases üzerinden güncelleyin, ardından bu sunucuya bağlanmayı tekrar deneyin."
+      "workspaceNeedsUpdateAppStore": "Bu sunucunun mobil çalışma alanı, Whale Mobile'ın daha yeni bir sürümünü gerektiriyor. Whale Mobile'ı App Store üzerinden güncelleyin, ardından bu sunucuya bağlanmayı tekrar deneyin.",
+      "workspaceNeedsUpdateGooglePlay": "Bu sunucunun mobil çalışma alanı, Whale Mobile'ın daha yeni bir sürümünü gerektiriyor. Whale Mobile'ı Google Play üzerinden güncelleyin, ardından bu sunucuya bağlanmayı tekrar deneyin.",
+      "workspaceNeedsUpdateGitHubReleases": "Bu sunucunun mobil çalışma alanı, Whale Mobile'ın daha yeni bir sürümünü gerektiriyor. Whale Mobile'ı GitHub Releases üzerinden güncelleyin, ardından bu sunucuya bağlanmayı tekrar deneyin."
     },
     "richMarkdownEditor": {
       "imageUrl": "Görsel URL'si",
@@ -2095,7 +2095,7 @@
       "clearSearch": "Aramayı temizle"
     },
     "setupHookTrustDrawer": {
-      "description": "Bu repository'deki orca.yaml, çalışma alanı başlamadan önce çalıştırılır. Yalnızca bu repository'ye güveniyorsanız çalıştırın.",
+      "description": "Bu repository'deki whale.yaml, çalışma alanı başlamadan önce çalıştırılır. Yalnızca bu repository'ye güveniyorsanız çalıştırın.",
       "dontRun": "Çalıştırma",
       "newScriptLabel": "Yeni kurulum betiği",
       "runHooks": "Hook'ları çalıştır",
@@ -2104,16 +2104,16 @@
       "scriptLabel": "Kurulum betiği",
       "runArchiveTitle": "{{repoName}} arşivleme betiği çalıştırılsın mı?",
       "archiveScriptChangedTitle": "{{repoName}} için arşivleme betiği değişti",
-      "archiveDescription": "Bu repository'nin orca.yaml betiği çalışma alanı silinmeden önce çalışır. Yalnızca bu repository'ye güveniyorsanız çalıştırın.",
-      "archiveSharedFolderDescription": "Bu projedeki tüm çalışma alanları {{folder}} klasörünü paylaşır. Bu projenin orca.yaml arşiv betiği, çalışma alanı silinmeden önce orada çalışır. Yalnızca bu projeye güveniyorsanız çalıştırın.",
-      "archiveSharedFolderUnnamedDescription": "Bu projedeki tüm çalışma alanları tek bir klasörü paylaşır. Bu projenin orca.yaml arşiv betiği, çalışma alanı silinmeden önce orada çalışır. Yalnızca bu projeye güveniyorsanız çalıştırın.",
+      "archiveDescription": "Bu repository'nin whale.yaml betiği çalışma alanı silinmeden önce çalışır. Yalnızca bu repository'ye güveniyorsanız çalıştırın.",
+      "archiveSharedFolderDescription": "Bu projedeki tüm çalışma alanları {{folder}} klasörünü paylaşır. Bu projenin whale.yaml arşiv betiği, çalışma alanı silinmeden önce orada çalışır. Yalnızca bu projeye güveniyorsanız çalıştırın.",
+      "archiveSharedFolderUnnamedDescription": "Bu projedeki tüm çalışma alanları tek bir klasörü paylaşır. Bu projenin whale.yaml arşiv betiği, çalışma alanı silinmeden önce orada çalışır. Yalnızca bu projeye güveniyorsanız çalıştırın.",
       "archiveScriptLabel": "Arşivleme betiği",
       "newArchiveScriptLabel": "Yeni arşivleme betiği",
       "runOnce": "Bir kez çalıştır",
       "alwaysTrust": "Her zaman güven",
-      "alwaysTrustScope": "Her zaman güven seçeneği, {{repoName}} içindeki orca.yaml dosyasında ileride yapılacak değişiklikleri sormadan çalıştırır.",
+      "alwaysTrustScope": "Her zaman güven seçeneği, {{repoName}} içindeki whale.yaml dosyasında ileride yapılacak değişiklikleri sormadan çalıştırır.",
       "branchDiffersTitle": "Bu çalışma alanının branch'inde farklı kurulum komutları var",
-      "branchDiffersDescription": "Çalışma alanı oluşturuldu ancak branch'teki orca.yaml dosyası onayladığınız dosyadan farklı olduğu için kurulum çalışmadı. Bu çalışma alanında yalnızca bu repository'ye güveniyorsanız çalıştırın.",
+      "branchDiffersDescription": "Çalışma alanı oluşturuldu ancak branch'teki whale.yaml dosyası onayladığınız dosyadan farklı olduğu için kurulum çalışmadı. Bu çalışma alanında yalnızca bu repository'ye güveniyorsanız çalıştırın.",
       "branchSetupLabel": "Branch'in kurulum betiği"
     },
     "smartWorkspaceAdvancedFields": {
@@ -2322,15 +2322,15 @@
         "switch": "Bu sohbeti Slack’te paylaş",
         "delete": "Slack’ten sil",
         "channel": "{{channel}} kanalındaki yazışmaya da gönderilir",
-        "detailChannel": "{{channel}} kanalındaki herkes mesajlarınızı ve {{bot}} botunun yanıtlarını görebilir. Araç çağrıları ve alt ajanlar Orca’da kalır.",
-        "detailExternal": "Çalışma alanınızın dışından katılanlar dâhil, {{channel}} kanalındaki herkes mesajlarınızı ve {{bot}} botunun yanıtlarını görebilir. Araç çağrıları ve alt ajanlar Orca’da kalır.",
+        "detailChannel": "{{channel}} kanalındaki herkes mesajlarınızı ve {{bot}} botunun yanıtlarını görebilir. Araç çağrıları ve alt ajanlar Whale’da kalır.",
+        "detailExternal": "Çalışma alanınızın dışından katılanlar dâhil, {{channel}} kanalındaki herkes mesajlarınızı ve {{bot}} botunun yanıtlarını görebilir. Araç çağrıları ve alt ajanlar Whale’da kalır.",
         "detailFallback": "Mesajlar adınız belirtilerek {{bot}} hesabından gönderilir. Kendi hesabınızdan göndermek için Slack’te ayarı güncelleyin.",
-        "detailOwnDm": "Mesajlarınız ve {{bot}} botunun yanıtları bu özel yazışmada görünür. Yazışmayı yalnızca siz görebilirsiniz. Araç çağrıları ve alt ajanlar Orca’da kalır.",
+        "detailOwnDm": "Mesajlarınız ve {{bot}} botunun yanıtları bu özel yazışmada görünür. Yazışmayı yalnızca siz görebilirsiniz. Araç çağrıları ve alt ajanlar Whale’da kalır.",
         "detailRemoved": "{{bot}} kanaldan kaldırıldı.",
         "detailRemovedFrom": "{{bot}}, {{channel}} kanalından kaldırıldı.",
-        "detailSomeonesDm": "Mesajlarınız ve {{bot}} botunun yanıtları, bu özel yazışmadaki kişi tarafından görülebilir. Araç çağrıları ve alt ajanlar Orca’da kalır.",
-        "detailTheirDm": "Mesajlarınız ve {{bot}} botunun yanıtları, {{name}} tarafından özel yazışmada görülebilir. Araç çağrıları ve alt ajanlar Orca’da kalır.",
-        "detailThread": "Kanaldaki herkes mesajlarınızı ve {{bot}} botunun yanıtlarını görebilir. Araç çağrıları ve alt ajanlar Orca’da kalır.",
+        "detailSomeonesDm": "Mesajlarınız ve {{bot}} botunun yanıtları, bu özel yazışmadaki kişi tarafından görülebilir. Araç çağrıları ve alt ajanlar Whale’da kalır.",
+        "detailTheirDm": "Mesajlarınız ve {{bot}} botunun yanıtları, {{name}} tarafından özel yazışmada görülebilir. Araç çağrıları ve alt ajanlar Whale’da kalır.",
+        "detailThread": "Kanaldaki herkes mesajlarınızı ve {{bot}} botunun yanıtlarını görebilir. Araç çağrıları ve alt ajanlar Whale’da kalır.",
         "detailUnavailable": "Bu Slack yazışması silinmiş veya kanalı arşivlenmiş.",
         "failed": "Slack’e gönderilmedi",
         "failedEmpty": "Slack’e gönderilmedi · Gönderilecek içerik yok",
@@ -2339,9 +2339,9 @@
         "headingChannel": "{{channel}} kanalındaki Slack yazışması",
         "headingDm": "Slack özel iletisi",
         "headingThread": "Slack konuşma dizisi",
-        "off": "Yalnızca Orca’da",
-        "offNotInChannel": "Yalnızca Orca’da · Kanalda değil",
-        "offUnavailable": "Yalnızca Orca’da · Yazışmaya erişilemiyor",
+        "off": "Yalnızca Whale’da",
+        "offNotInChannel": "Yalnızca Whale’da · Kanalda değil",
+        "offUnavailable": "Yalnızca Whale’da · Yazışmaya erişilemiyor",
         "ownDm": "{{bot}} ile özel yazışmanıza da gönderilir",
         "posting": "Slack’e gönderiliyor…",
         "shortChannel": "{{channel}} ileti dizisi",
@@ -2498,7 +2498,7 @@
       "disconnected": "Bağlantı kesildi",
       "hostFallback": "Sunucu",
       "hostOffline": "{{host}} çevrimdışı",
-      "hostOfflineDetail": "Bilgisayarınızın uyanık, Orca'nın çalışır durumda ve oturumunuzun açık olduğunu kontrol edin",
+      "hostOfflineDetail": "Bilgisayarınızın uyanık, Whale'nın çalışır durumda ve oturumunuzun açık olduğunu kontrol edin",
       "labelWithHint": "{{label}} — {{hint}}",
       "pairingInvalid": "Eşleştirme geçersiz — bilgisayarınızla yeniden eşleştirin",
       "relayAccessRefreshDetail": "Relay erişimini yenilemek için {{host}} ile aynı ağda bir kez bağlanın. Relay hâlâ reddederse yeniden eşleştirin",
@@ -2507,7 +2507,7 @@
       "relayAccessRefused": "Relay, {{host}} için erişimi reddetti",
       "relayConnectFailed": "Relay üzerinden bağlanılamadı",
       "relayUnreachable": "Relay'e ulaşılamadı",
-      "signInDetail": "Yeniden bağlanmak için bilgisayarınızda Orca'da oturum açın",
+      "signInDetail": "Yeniden bağlanmak için bilgisayarınızda Whale'da oturum açın",
       "signInRequired": "{{host}} üzerinde oturum açılması gerekiyor",
       "tailscaleHint": "Tailscale'i kontrol edin"
     },
@@ -2555,7 +2555,7 @@
         "reconnecting": "Yeniden bağlanılıyor",
         "authFailed": "Yeniden eşleştirme gerekiyor"
       },
-      "sendReport": "Raporu Orca'ya gönder",
+      "sendReport": "Raporu Whale'ya gönder",
       "sendHint": "Gizlendi: Terminal içeriği veya kimlik bilgileri hiçbir zaman eklenmez.",
       "connectionLog": "Bağlantı günlüğü",
       "pickComputer": "{{name}} için bağlantı günlüğü; bilgisayar seçin",
@@ -2578,18 +2578,18 @@
       "title": "Çalışma alanı güncellemeleri"
     },
     "troubleshootCommonIssues": {
-      "allowNotifications": "Sistem ayarlarında Orca bildirimlerine izin verildiğini ve Focus veya Do Not Disturb modunun kapalı olduğunu kontrol edin.",
+      "allowNotifications": "Sistem ayarlarında Whale bildirimlerine izin verildiğini ve Focus veya Do Not Disturb modunun kapalı olduğunu kontrol edin.",
       "checkTailnet": "Bilgisayarınızın uyku modunda olmadığını ve tailnet ağınızda bağlı göründüğünü kontrol edin.",
       "disableVpn": "Bu VPN'i devre dışı bırakın veya bölünmüş tünellemeyi / \"Allow LAN\" seçeneğini etkinleştirin.",
       "linuxFirewall": "Linux: sudo ufw allow {{port}}",
       "keepTailscaleOn": "100.x.x.x veya *.ts.net gibi sunucu adreslerine Tailscale üzerinden bağlanılır — Tailscale'i AÇIK tutun.",
-      "macosFirewall": "macOS: System Settings → Network → Firewall — Orca'ya izin verin.",
+      "macosFirewall": "macOS: System Settings → Network → Firewall — Whale'ya izin verin.",
       "notificationNetwork": "Hücresel bağlantıyı veya başka bir Wi-Fi ağını deneyin. Ağ değiştirdikten sonra bildirimler geliyorsa ağınız iletimi geciktiriyor olabilir.",
-      "openDesktop": "Bağlantıları kabul edebilmesi için bilgisayarınızda Orca açık olmalıdır.",
+      "openDesktop": "Bağlantıları kabul edebilmesi için bilgisayarınızda Whale açık olmalıdır.",
       "pairAfterUpdate": "Güncellemeden sonra QR koduyla yeniden eşleştirme yapmanız gerekebilir.",
       "reconnectWifi": "Her iki cihazda da WiFi ağına yeniden bağlanmayı deneyin.",
       "restartBothApps": "Zaman aşımı devam ederse her iki uygulamayı da yeniden başlatın.",
-      "restartDesktop": "Orca'yı yeniden başlatmayı deneyin — mobil bağlantı sunucusu uygulama açıldığında başlar.",
+      "restartDesktop": "Whale'yı yeniden başlatmayı deneyin — mobil bağlantı sunucusu uygulama açıldığında başlar.",
       "restartTailscale": "iOS/Android'de tünel bağlantısı fark edilmeden takılabilir: Tailscale uygulamasında Tailscale'i kapatıp yeniden açın.",
       "restrictedNetwork": "Kurum/okul ağları P2P bağlantılarını engelleyebilir — kişisel erişim noktasını deneyin.",
       "retryHost": "Sunucu listesine dönün ve yeniden denemek için sunucunuza dokunun.",
@@ -2598,10 +2598,10 @@
       "updateTailscale": "Tailscale uygulamasını güncelleyin — son sürümler yeniden bağlanma hatalarını giderir.",
       "vpnRouting": "Tailscale dışındaki VPN'ler yerel trafiği uzak bir sunucu üzerinden yönlendirebilir.",
       "wifiSignal": "Telefonunuzdaki WiFi sinyal gücünü kontrol edin.",
-      "windowsFirewall": "Windows: Defender Firewall → Allow app — Orca'yı Private ağlarda etkinleştirin.",
+      "windowsFirewall": "Windows: Defender Firewall → Allow app — Whale'yı Private ağlarda etkinleştirin.",
       "notificationsIssue": "Bildirimler gelmiyor",
       "wifiIssue": "Aynı Wi-Fi ağına bağlı değil",
-      "desktopIssue": "Orca bilgisayarda çalışmıyor",
+      "desktopIssue": "Whale bilgisayarda çalışmıyor",
       "timeoutIssue": "Bağlantı zaman aşımına uğruyor",
       "tailscaleIssue": "Tailscale bilgisayara ulaşamıyor",
       "vpnIssue": "Başka bir VPN açık",
@@ -2687,36 +2687,36 @@
       "checkNetworkAndDesktop": "Yerel/VPN ağını kontrol edin ve masaüstünün uyanık olduğunu doğrulayın.",
       "connectedHost": "Bağlı ana bilgisayar",
       "directTimeout": "Kaydedilen doğrudan uç nokta bağlantı zaman aşımından önce yanıt vermedi.",
-      "handshakeTimeout": "Uç nokta açıldı ancak şifreli Orca el sıkışması tamamlanmadı.",
-      "handshakeTimeoutNextStep": "Masaüstünde uyumlu bir Orca sürümünün çalıştığını doğrulayın ve yeniden deneyin.",
+      "handshakeTimeout": "Uç nokta açıldı ancak şifreli Whale el sıkışması tamamlanmadı.",
+      "handshakeTimeoutNextStep": "Masaüstünde uyumlu bir Whale sürümünün çalıştığını doğrulayın ve yeniden deneyin.",
       "healthy": "Bağlantı sağlıklı.",
       "healthyViaPath": "{{path}} üzerinden bağlantı sağlıklı.",
-      "keepOpenRetryAuto": "Orca'yı açık tutun; kurtarma işlemi otomatik olarak yeniden deneyecektir.",
+      "keepOpenRetryAuto": "Whale'yı açık tutun; kurtarma işlemi otomatik olarak yeniden deneyecektir.",
       "livenessTimeout": "{{path}}, kimliği doğrulanmış durum denetimlerine yanıt vermeyi durdurdu.",
-      "livenessTimeoutNextStep": "Orca eski oturumu kapattı ve kurtarmayı başlattı.",
+      "livenessTimeoutNextStep": "Whale eski oturumu kapattı ve kurtarmayı başlattı.",
       "noActionNeeded": "Herhangi bir işlem gerekmiyor.",
       "pathLanDirect": "LAN/doğrudan",
       "pathTailscaleDirect": "Tailscale/doğrudan",
       "relayCredentialRefused": "Relay bu cihazın Relay kimlik bilgisini reddetti (kapanış kodu {{code}}).",
       "relayCredentialRefusedNextStep": "Relay erişimini yenilemek için masaüstünün ağına bir kez bağlanın veya yeniden eşleştirin.",
       "relayDialBeforeCell": "Hücre yanıt vermeden önce Relay araması başarısız oldu.",
-      "relayDialClosedNextStep": "Relay kurtarma işlemi yeniden denerken Orca'yı açık tutun.",
+      "relayDialClosedNextStep": "Relay kurtarma işlemi yeniden denerken Whale'yı açık tutun.",
       "relayDialClosedRetry": "Relay aramayı {{code}} koduyla kapattı; kurtarma yeniden deneyecek.",
       "relayHostOffline": "Relay yanıt verdi ancak masaüstü bağlı değil (kapanış kodu {{code}}, ana bilgisayar çevrimdışı).",
-      "relayHostOfflineNextStep": "Masaüstünün uyanık olduğunu, Orca'nın çalıştığını ve Orca Cloud'da oturum açık olduğunu kontrol edin.",
+      "relayHostOfflineNextStep": "Masaüstünün uyanık olduğunu, Whale'nın çalıştığını ve Whale Cloud'da oturum açık olduğunu kontrol edin.",
       "relayPending": "Relay kurtarma seçildi ancak henüz daha belirli bir hata kaydedilmedi.",
       "relayPendingNextStep": "Bir sonraki kurtarma olayı kaydedilirken bu sayfayı açık tutun.",
-      "relayRecoveryInProgress": "Relay kurtarma devam ediyor; yeniden denerken Orca'yı açık tutun.",
+      "relayRecoveryInProgress": "Relay kurtarma devam ediyor; yeniden denerken Whale'yı açık tutun.",
       "relayResumeRejected": "Relay kaydedilen devam ettirme kimlik bilgisini reddetti.",
       "relaySessionFailed": "Etkin Relay oturumu beklenmedik şekilde kapandı.",
-      "relaySessionFailedNextStep": "Orca, Relay kurtarmayı başlattı; olay geçmişi hücre kapanış nedenini içerir.",
+      "relaySessionFailedNextStep": "Whale, Relay kurtarmayı başlattı; olay geçmişi hücre kapanış nedenini içerir.",
       "relayUnavailable": "Relay hizmeti geçici olarak kullanılamıyordu.",
-      "relayUnavailableRetry": "Relay hizmeti geçici olarak kullanılamıyordu ve Orca'dan {{delay}} sonra yeniden denemesini istedi.",
+      "relayUnavailableRetry": "Relay hizmeti geçici olarak kullanılamıyordu ve Whale'dan {{delay}} sonra yeniden denemesini istedi.",
       "relayUnreachable": "Telefon Relay hücresine ulaşamadı (aktarım kapanışı {{code}}).",
       "relayUnreachableNextStep": "Bu telefonun ağ bağlantısını kontrol edin; Relay kurtarma otomatik olarak yeniden dener.",
       "repairPhone": "Bu telefonu yeniden eşleştirin.",
       "suspendedDial": "Bağlantı süre sonu bildirimi gecikti; uygulama askıya alınmış olabilir.",
-      "suspendedDialNextStep": "Orca bağlantıyı kontrol etmek için yeniden arıyor. Yeniden denerken uygulamayı açık tutun.",
+      "suspendedDialNextStep": "Whale bağlantıyı kontrol etmek için yeniden arıyor. Yeniden denerken uygulamayı açık tutun.",
       "tailscaleTimeout": "Kaydedilen Tailscale uç noktası bağlantı zaman aşımından önce yanıt vermedi.",
       "unknown": "Kaydedilen olaylardan tek bir hata nedeni belirlenemiyor.",
       "unknownNextStep": "Bir sonraki bağlantı denemesinden sonra tanılamayı çalıştırın ve raporu yeniden kopyalayın."
@@ -2729,17 +2729,17 @@
   },
   "dictation": {
     "setup": {
-      "alreadyActive": "Dikte şu anda bilgisayarda veya başka bir telefonda kullanılıyor. Aynı anda birden fazla cihazdan dikte etmek için bilgisayardaki Orca'yı güncelleyin.",
+      "alreadyActive": "Dikte şu anda bilgisayarda veya başka bir telefonda kullanılıyor. Aynı anda birden fazla cihazdan dikte etmek için bilgisayardaki Whale'yı güncelleyin.",
       "cloudModelNeedsKey": "OpenAI anahtarı gerekli",
       "openAiCompatibleLabel": "OpenAI uyumlu",
       "inUseNeedsUpdate": "Dikte şu anda başka bir cihazda kullanılıyor. Her iki cihazdan da dikte etmek için {{update}}.",
       "deleteFailed": "Model silinemedi",
-      "desktopUpdateRequired": "Mobil ses ayarlarını kullanmak için eşleştirilmiş bilgisayardaki Orca uygulamasını güncelleyin.",
+      "desktopUpdateRequired": "Mobil ses ayarlarını kullanmak için eşleştirilmiş bilgisayardaki Whale uygulamasını güncelleyin.",
       "downloadFailed": "İndirme başlatılamadı",
       "loadFailed": "Dikte modelleri yüklenemedi",
       "modelBusy": "Başka bir cihaz farklı bir konuşma modeliyle dikte ediyor. O bitince tekrar deneyin.",
       "repairRequired": "Dikteyi kullanmak için bu telefonu bilgisayarla yeniden eşleştirin.",
-      "serverUpdateRequired": "Sesli dikteyi kullanmak için bu sunucudaki Orca'yı güncelleyin.",
+      "serverUpdateRequired": "Sesli dikteyi kullanmak için bu sunucudaki Whale'yı güncelleyin.",
       "sessionLimit": "Bu bilgisayarda çok fazla cihaz dikte ediyor. Biri bitince tekrar deneyin.",
       "sessionLost": "Diktenin bilgisayarla bağlantısı kesildi. Yeniden deneyin.",
       "updateFailed": "Dikte ayarları güncellenemedi",
@@ -2852,7 +2852,7 @@
       "share": "Paylaş",
       "shareFailed": "{{name}} paylaşılamadı",
       "shareTooLarge": "256 MB’tan büyük dosyalar telefondan paylaşılamaz",
-      "shareHostOutdated": "Dosya paylaşmak için bu çalışma alanının çalıştığı yerde Orca’yı güncelleyin",
+      "shareHostOutdated": "Dosya paylaşmak için bu çalışma alanının çalıştığı yerde Whale’yı güncelleyin",
       "uploadHere": "Buraya yükle",
       "uploadFiles": "Dosya yükle",
       "noFreeCopyName": "{{name}} kopyası için boş ad yok"
@@ -2895,8 +2895,8 @@
       "downloading": "İndiriliyor: {{bytes}} / {{total}}",
       "loadFailed": "Medya yüklenemedi",
       "loading": "Medya yükleniyor…",
-      "needsNewerOrca": "Medya önizlemesi daha yeni bir sürüm gerektirir.",
-      "updateRequired": "Bu çalışma alanındaki medyaları oynatmak için Orca Mobile'ı güncelleyin",
+      "needsNewerWhale": "Medya önizlemesi daha yeni bir sürüm gerektirir.",
+      "updateRequired": "Bu çalışma alanındaki medyaları oynatmak için Whale Mobile'ı güncelleyin",
       "unsupportedCodec": "Bu medya dosyası oynatılamıyor. Codec'i bu cihazda desteklenmiyor olabilir.",
       "changed": "Dosya indirme sırasında değişti. Önizlemeyi yeniden deneyin"
     },
@@ -2970,19 +2970,19 @@
       "open": "PDF aç",
       "openFailed": "Bu PDF açılamadı",
       "opening": "PDF açılıyor…",
-      "updateRequired": "PDF'leri açmak için Orca Mobile'ı güncelleyin",
-      "needsNewerOrca": "PDF açmak daha yeni bir sürüm gerektirir.",
+      "updateRequired": "PDF'leri açmak için Whale Mobile'ı güncelleyin",
+      "needsNewerWhale": "PDF açmak daha yeni bir sürüm gerektirir.",
       "noViewer": "Bu telefonda PDF açabilen bir uygulama yok"
     },
     "documentPreview": {
       "openFailed": "Bu belge açılamadı",
-      "updateRequired": "Office belgelerini açmak için Orca Mobile'ı güncelleyin",
+      "updateRequired": "Office belgelerini açmak için Whale Mobile'ı güncelleyin",
       "opening": "Belge açılıyor…",
       "open": "Belgeyi aç",
-      "needsNewerOrca": "Office belgelerini açmak daha yeni bir sürüm gerektirir.",
+      "needsNewerWhale": "Office belgelerini açmak daha yeni bir sürüm gerektirir.",
       "noViewer": "Bu telefonda bu belgeyi açabilen bir uygulama yok",
       "tooLarge": "256 MB’tan büyük dosyalar telefonda açılamaz",
-      "attachmentNeedsUpdate": "Sohbet eklerini başka bir uygulamada açmak için Orca Mobile'ı güncelleyin."
+      "attachmentNeedsUpdate": "Sohbet eklerini başka bir uygulamada açmak için Whale Mobile'ı güncelleyin."
     },
     "unsavedEditsOffer": {
       "changedSince": "Düzenlemelerinizden ({{time}}) sonra masaüstünde değişti",
@@ -3009,14 +3009,14 @@
   },
   "home": {
     "appUpdateCard": {
-      "dismissAccessibilityLabel": "Orca {{version}} güncellemesini gizle",
-      "title": "Orca {{version}} sürümü mevcut",
-      "updateAccessibilityLabel": "Orca {{version}} sürümü mevcut, güncellemek için dokunun",
+      "dismissAccessibilityLabel": "Whale {{version}} güncellemesini gizle",
+      "title": "Whale {{version}} sürümü mevcut",
+      "updateAccessibilityLabel": "Whale {{version}} sürümü mevcut, güncellemek için dokunun",
       "update": "Güncelle"
     },
     "emptyState": {
       "connectComputer": "Bilgisayarınızı bağlayın",
-      "openSettingsMobile": "Bilgisayarınızda Orca'yı açın, ardından Ayarlar → Mobil bölümüne gidin."
+      "openSettingsMobile": "Bilgisayarınızda Whale'yı açın, ardından Ayarlar → Mobil bölümüne gidin."
     },
     "automationsTab": {
       "connectDesktop": "Otomasyonları görüntülemek ve çalıştırmak için {{desktop}} ile bağlantı kurun.",
@@ -3026,7 +3026,7 @@
       "showFor": "Otomasyonları gösterilecek masaüstü",
       "toggleFailed": "{{name}} güncellenemedi",
       "pairComputer": "Otomasyonları görüntülemek ve çalıştırmak için bir masaüstü bilgisayarla eşleştirin.",
-      "needsNewerOrca": "Otomasyonlar için daha yeni bir sürüm gerekiyor.",
+      "needsNewerWhale": "Otomasyonlar için daha yeni bir sürüm gerekiyor.",
       "loading": "Otomasyonlar yükleniyor…"
     },
     "listFooter": {
@@ -3089,10 +3089,10 @@
     "bots": {
       "noBotsTitle": "Henüz bot yok",
       "seeAll": "Tüm botları gör",
-      "offOneBody": "Botları açmak için {{host}} üzerinde Orca’yı açın ve Ayarlar › Botlar › Botları etkinleştir yolunu izleyin.",
-      "offServerBody": "{{host}} üzerindeki botları açmak için {{desktop}} üzerinde Orca’yı açın ve Ayarlar › Botlar › Botları etkinleştir yolunu izleyin.",
+      "offOneBody": "Botları açmak için {{host}} üzerinde Whale’yı açın ve Ayarlar › Botlar › Botları etkinleştir yolunu izleyin.",
+      "offServerBody": "{{host}} üzerindeki botları açmak için {{desktop}} üzerinde Whale’yı açın ve Ayarlar › Botlar › Botları etkinleştir yolunu izleyin.",
       "offManyTitle": "Bilgisayarlarınızda botlar kapalı",
-      "offManyBody": "Botları açmak için her bilgisayarda Orca’yı açın ve Ayarlar › Botlar › Botları etkinleştir yolunu izleyin.",
+      "offManyBody": "Botları açmak için her bilgisayarda Whale’yı açın ve Ayarlar › Botlar › Botları etkinleştir yolunu izleyin.",
       "waits": {
         "questions_one": "{{count}} soru",
         "questions_other": "{{count}} soru",
@@ -3104,7 +3104,7 @@
         "items_other": "{{count}} öğe"
       },
       "pairComputer": "Botları burada görmek için bir bilgisayarı eşleştirin.",
-      "needsNewerOrca": "Botlar için daha yeni bir sürüm gerekiyor.",
+      "needsNewerWhale": "Botlar için daha yeni bir sürüm gerekiyor.",
       "search": "Botlarda ara",
       "filterNeedsYou": "Yalnızca sizi bekleyenler",
       "filterPaused": "Duraklatılanlar",
@@ -3167,12 +3167,12 @@
       "name": "Ad",
       "updateStepsServiceManager": "Paket yöneticisi veya hizmet yöneticisiyle güncelleyin.",
       "updateStepsSourceCheckout": "Kaynak kodun bulunduğu Git çalışma kopyasından güncelleyin.",
-      "updateStepsServer": "Sunucuda Orca’yı güncelleyip yeniden başlatın.",
-      "orcaVersion": "Orca sürümü",
+      "updateStepsServer": "Sunucuda Whale’yı güncelleyip yeniden başlatın.",
+      "whaleVersion": "Whale sürümü",
       "computerNotFound": "Bu bilgisayar bu telefonda bulunmuyor.",
       "editComputer": "Sunucuyu düzenle",
       "removeComputer": "Sunucuyu kaldır",
-      "updateStepsDesktop": "Bilgisayarda Orca'yı açın ve güncellemeleri denetleyin.",
+      "updateStepsDesktop": "Bilgisayarda Whale'yı açın ve güncellemeleri denetleyin.",
       "computerRemoved": "Bu sunucu bu telefondan kaldırıldı.",
       "couldNotLoad": "Sunucu yüklenemedi.",
       "couldNotSave": "Sunucu kaydedilemedi.",
@@ -3197,17 +3197,17 @@
       "title": "Güncellemeler",
       "updateAll": "Tümünü güncelle",
       "doneNote": "Güncellenen satırlar, bu ekranı bir sonraki açışınızda listeden kalkar.",
-      "orca": "Orca",
+      "whale": "Whale",
       "updatingTo": "{{version}} sürümüne güncelleniyor…",
       "hide": "Gizle",
       "version": "Sürüm",
-      "updateOrca": "Orca'yı güncelle",
-      "restarting": "{{host}} üzerinde Orca yeniden başlatılıyor…",
+      "updateWhale": "Whale'yı güncelle",
+      "restarting": "{{host}} üzerinde Whale yeniden başlatılıyor…",
       "notBack": "{{host}} henüz yeniden bağlanmadı",
       "mayStillInstall": "Kurulum hâlâ sürüyor olabilir.",
       "checkAgain": "Yeniden kontrol et",
       "couldntUpdate": "Güncellenemedi",
-      "restartOrca": "Orca'yı yeniden başlat",
+      "restartWhale": "Whale'yı yeniden başlat",
       "downloading": "İndiriliyor",
       "percent": "%{{percent}}",
       "download": "İndir",
@@ -3216,12 +3216,12 @@
       "failedPolicy": "Güncelleme politikanız bu güncellemeye izin vermiyor.",
       "failedServerPolicy": "Bu sunucunun yönetici ilkesi bu güncellemeye izin vermiyor.",
       "failedVersionMismatch": "İndirilen güncelleme, yüklenmeden önce değişti. Yeniden denemeden önce tekrar kontrol edin.",
-      "failedRuntimeChanged": "Orca son kontrolden bu yana yeniden başlatıldı. Yeniden denemeden önce tekrar kontrol edin.",
+      "failedRuntimeChanged": "Whale son kontrolden bu yana yeniden başlatıldı. Yeniden denemeden önce tekrar kontrol edin.",
       "failedGone": "Bilgisayar artık bu güncellemeyi sunmuyor.",
       "failedDownload": "İndirme kesintiye uğradı.",
       "failedTimeout": "Bilgisayar güncellemeyle ilgili yanıt vermeyi bıraktı.",
       "failedOffline": "Bilgisayarla bağlantı kesildi.",
-      "impactUnknown": "Orada nelerin çalıştığı kontrol edilemedi. Orca'nın kendi çalıştırdığı ajanlar ve terminaller duracak.",
+      "impactUnknown": "Orada nelerin çalıştığı kontrol edilemedi. Whale'nın kendi çalıştırdığı ajanlar ve terminaller duracak.",
       "willRestart": "Yeniden başlatılacaklar",
       "moreRestart": "{{number}} tane daha",
       "sshTerminal": "SSH terminali",
@@ -3229,34 +3229,34 @@
       "terminals_one": "{{count}} terminal",
       "terminals_other": "{{count}} terminal",
       "upToDate": "Güncel",
-      "alreadyCurrent": "Orca güncel",
+      "alreadyCurrent": "Whale güncel",
       "olderThanClient": "Bu uygulamadan daha eski",
       "olderThanHost": "{{host}} sürümünden daha eski",
       "serverUpdateAnyway": "{{server}} yine de güncellensin mi?",
       "updateAnyway": "Yine de güncelle",
       "notNow": "Şimdi değil",
-      "updateAnywayUncounted": "Orca bu sunucudaki terminalleri sayamadı. Güncelleme yalnızca sunucuda terminal arka plan hizmeti çalışmıyorsa sürer. Orca sunucusunun doğrudan çalıştırdığı terminaller kapanır.",
-      "updateAnywayCounted": "Bu sunucuda terminaller çalışıyor. Güncelleme boyunca çalışmaya devam ederler ve Orca sunucusu yeniden başladığında bölmeleri yeniden bağlanır.",
+      "updateAnywayUncounted": "Whale bu sunucudaki terminalleri sayamadı. Güncelleme yalnızca sunucuda terminal arka plan hizmeti çalışmıyorsa sürer. Whale sunucusunun doğrudan çalıştırdığı terminaller kapanır.",
+      "updateAnywayCounted": "Bu sunucuda terminaller çalışıyor. Güncelleme boyunca çalışmaya devam ederler ve Whale sunucusu yeniden başladığında bölmeleri yeniden bağlanır.",
       "serverUpdatedTo": "{{server}}, {{version}} sürümüne güncellendi",
       "updateComputerFirst": "Önce {{computer}} bilgisayarını güncelleyin",
       "updateInstructions": "Güncelleme talimatları:",
       "failure": {
-        "restartToInstallFailedMac": "Güncellemeyi yüklemek için yeniden başlatılamadı. Orca’dan çıkıp yeniden açın, ardından tekrar deneyin.",
-        "installerStartFailed": "Güncelleme yükleyicisi başlatılamadı. Orca açık kalmaya devam ediyor.",
-        "runningInstancesCheckFailed": "Çalışan diğer Orca örnekleri kontrol edilemedi. Orca açık kalmaya devam ediyor. Tekrar deneyin. Kontrol başarısız olmaya devam ederse diğer Orca örneklerini ve arka plandaki orca serve sunucularını kapatın, ardından güncellemenin çıkışta yüklenmesi için Orca’dan çıkın. Sonrasında Orca’yı yeniden açın.",
-        "serveRestartPrepareFailed": "Denetlenen sunucu yeniden başlatması hazırlanamadı. Orca çalışmaya devam ediyor.",
-        "serveNotSupervised": "Bu orca serve işlemi güncelleme destekli bir denetleyici tarafından başlatılmadı. Çalışır durumda bırakın ve Orca’yı servis yöneticisi üzerinden güncelleyin.",
+        "restartToInstallFailedMac": "Güncellemeyi yüklemek için yeniden başlatılamadı. Whale’dan çıkıp yeniden açın, ardından tekrar deneyin.",
+        "installerStartFailed": "Güncelleme yükleyicisi başlatılamadı. Whale açık kalmaya devam ediyor.",
+        "runningInstancesCheckFailed": "Çalışan diğer Whale örnekleri kontrol edilemedi. Whale açık kalmaya devam ediyor. Tekrar deneyin. Kontrol başarısız olmaya devam ederse diğer Whale örneklerini ve arka plandaki whale serve sunucularını kapatın, ardından güncellemenin çıkışta yüklenmesi için Whale’dan çıkın. Sonrasında Whale’yı yeniden açın.",
+        "serveRestartPrepareFailed": "Denetlenen sunucu yeniden başlatması hazırlanamadı. Whale çalışmaya devam ediyor.",
+        "serveNotSupervised": "Bu whale serve işlemi güncelleme destekli bir denetleyici tarafından başlatılmadı. Çalışır durumda bırakın ve Whale’yı servis yöneticisi üzerinden güncelleyin.",
         "serveUpdateIncomplete": "Sunucu güncellemesi tamamlanamadı: {{reason}}"
       }
     },
     "updateNotice": {
-      "toast": "{{host}} üzerinde daha yeni bir Orca sürümü gerekiyor",
+      "toast": "{{host}} üzerinde daha yeni bir Whale sürümü gerekiyor",
       "update": "Güncelle",
       "howToUpdate": "Nasıl güncellenir",
-      "title": "{{host}} üzerindeki Orca'yı güncelle"
+      "title": "{{host}} üzerindeki Whale'yı güncelle"
     },
     "removalRefusal": {
-      "useAppHostList": "Bu ana makineyi Orca uygulamasındaki ana makine listesinden kaldırın."
+      "useAppHostList": "Bu ana makineyi Whale uygulamasındaki ana makine listesinden kaldırın."
     },
     "routeNotice": {
       "worktreeMissing": "Bu çalışma alanı artık bu ana makinede mevcut değil."
@@ -3288,8 +3288,8 @@
     },
     "hostScreenOverlays": {
       "deleteConfirmMessage": "“{{name}}” ({{branch}}) silinsin mi?",
-      "deleteDestroysEnvironment": "Orca'nın bunun için oluşturduğu \"{{environment}}\" ortamı da, içindeki commit edilmemiş değişiklikler ve çalışan terminallerle birlikte yok edilir.",
-      "deleteKeepsEnvironment": "Orca'nın bunun için oluşturduğu \"{{environment}}\" ortamı çalışmaya devam eder: tarifinde yok etme adımı yok.",
+      "deleteDestroysEnvironment": "Whale'nın bunun için oluşturduğu \"{{environment}}\" ortamı da, içindeki commit edilmemiş değişiklikler ve çalışan terminallerle birlikte yok edilir.",
+      "deleteKeepsEnvironment": "Whale'nın bunun için oluşturduğu \"{{environment}}\" ortamı çalışmaya devam eder: tarifinde yok etme adımı yok.",
       "pin": "Sabitle",
       "removeHost": "Sunucuyu Kaldır",
       "removeHostMessage": "“{{name}}” kaldırılsın mı? Daha sonra yeniden eşleştirebilirsiniz.",
@@ -3313,7 +3313,7 @@
       "closed": "Kapalı",
       "createdByAutomation": "Otomasyon tarafından oluşturuldu",
       "createdByNamedAutomation": "“{{name}}” otomasyonu tarafından oluşturuldu",
-      "createdFromCli": "Orca CLI ile oluşturuldu",
+      "createdFromCli": "Whale CLI ile oluşturuldu",
       "draft": "Taslak",
       "merged": "Merge edildi",
       "openLink": "{{label}} bağlantısını aç",
@@ -3406,7 +3406,7 @@
       "ignoredNamesCount": "{{names}} +{{value0}}",
       "ignoredUnchecked": "Yok sayılan dosyalar tam olarak kontrol edilemedi",
       "removeTitle": "Çalışma alanını kaldır",
-      "removeFolderMessage": "“{{name}}” Orca’dan kaldırılsın mı? Diskteki klasör korunur."
+      "removeFolderMessage": "“{{name}}” Whale’dan kaldırılsın mı? Diskteki klasör korunur."
     },
     "hostBottomBar": {
       "workspaceOptions": "Çalışma alanı seçenekleri",
@@ -3419,7 +3419,7 @@
       "hostNotFound": "Sunucu bulunamadı"
     },
     "serverOwnPairing": {
-      "updateDesktop": "{{server}} erişilebilir kalsın diye {{desktop}} üzerindeki Orca'yı güncelleyin.",
+      "updateDesktop": "{{server}} erişilebilir kalsın diye {{desktop}} üzerindeki Whale'yı güncelleyin.",
       "failed": "{{server}} ile bağlantı kurulamadı. {{desktop}} uyanıkken yeniden deneyin.",
       "thisServer": "Bu sunucu",
       "keepReachable": "{{server}} erişilebilir kalsın",
@@ -3461,8 +3461,8 @@
       "loading": "Yükleniyor"
     },
     "createdSetupReview": {
-      "hostUnsupported": "Onaylandı. Mevcut çalışma alanında kurulumu çalıştırmak için alanın bulunduğu bilgisayarda Orca’yı güncelleyin.",
-      "changedAgain": "Kurulum çalıştırılmadı: Bu çalışma alanının orca.yaml dosyası, siz inceledikten sonra yeniden değişti.",
+      "hostUnsupported": "Onaylandı. Mevcut çalışma alanında kurulumu çalıştırmak için alanın bulunduğu bilgisayarda Whale’yı güncelleyin.",
+      "changedAgain": "Kurulum çalıştırılmadı: Bu çalışma alanının whale.yaml dosyası, siz inceledikten sonra yeniden değişti.",
       "runFailed": "Kurulum başlatılamadı."
     },
     "groupProjects_one": "Grup · {{count}} proje",
@@ -3485,7 +3485,7 @@
   "notifications": {
     "desktopChannel": {
       "name": "Masaüstü Bildirimleri",
-      "silentName": "Orca sessiz bildirimleri"
+      "silentName": "Whale sessiz bildirimleri"
     },
     "notificationDeliverySection": {
       "sound": "Bildirim sesi",
@@ -3515,7 +3515,7 @@
       "skipNotifications": "Bildirimleri şimdilik atla",
       "useChatUi": "Sohbet Arayüzünü kullan",
       "sessionViewLine": "Bunu istediğiniz zaman Ayarlar → Sohbet bölümünden değiştirebilirsiniz.",
-      "notificationsLine": "Orca'nın anlık bildirim hizmeti, bilgisayarınız boştayken bir ajan işi bitirdiğinde veya size ihtiyaç duyduğunda bu telefonu bilgilendirir."
+      "notificationsLine": "Whale'nın anlık bildirim hizmeti, bilgisayarınız boştayken bir ajan işi bitirdiğinde veya size ihtiyaç duyduğunda bu telefonu bilgilendirir."
     }
   },
   "pullRequest": {
@@ -3957,8 +3957,8 @@
     },
     "aiVaultResumePreparation": {
       "openInChat": "Bu {{agent}} konuşması bir sohbette açık. Açmak için Oturum Geçmişi'ni yenileyin.",
-      "ownershipUnknown": "Orca, bu {{agent}} konuşmasının kime ait olduğunu doğrulayamadı. Oturum Geçmişi'ni yenileyip tekrar deneyin.",
-      "preparationRefused": "Orca'da bu {{agent}} konuşması hazırlanamadı. Devam etmek için yeni bir sohbet başlatın.",
+      "ownershipUnknown": "Whale, bu {{agent}} konuşmasının kime ait olduğunu doğrulayamadı. Oturum Geçmişi'ni yenileyip tekrar deneyin.",
+      "preparationRefused": "Whale'da bu {{agent}} konuşması hazırlanamadı. Devam etmek için yeni bir sohbet başlatın.",
       "prepareFailed": "Bu eski Codex oturumu hazırlanamadı. Oturumu sürdürmeyi yeniden deneyin."
     },
     "backgroundTask": {
@@ -4028,7 +4028,7 @@
     },
     "contentRow": {
       "dismissCreationWarning": "Çalışma alanı oluşturma uyarısını kapat",
-      "setupNeedsNewerOrca": "Kurulum onaylandı. Burada çalıştırmak daha yeni bir sürüm gerektirir.",
+      "setupNeedsNewerWhale": "Kurulum onaylandı. Burada çalıştırmak daha yeni bir sürüm gerektirir.",
       "dismissSetupUpdateNotice": "Güncelleme bildirimini kapat"
     },
     "diffLineRow": {
@@ -4047,7 +4047,7 @@
       "reviewNotesLoadFailed": "İnceleme notları yüklenemedi",
       "commitLoadFailed": "Bu commit yüklenemedi",
       "commitDiffUnavailable": "Commit diff’i kullanılamıyor",
-      "needsNewerOrca": "İnceleme için daha yeni bir sürüm gerekiyor."
+      "needsNewerWhale": "İnceleme için daha yeni bir sürüm gerekiyor."
     },
     "diffReviewQueue": {
       "committedOnBranch": "Branch'te commit'lendi",
@@ -4067,7 +4067,7 @@
     },
     "failure": {
       "accountSwitchInProgress": "Bu ana makinede {{agent}} yapılandırması değiştiriliyor. İşlem tamamlandıktan sonra yeniden deneyin.",
-      "agentCommandNotRunnable": "Ayarlar → Ajanlar bölümündeki {{agent}} Komut ayarı, Orca'nın bulabileceği bir program yolu veya adı olmalı; argüman ya da değişken içermemelidir. Değiştirin veya sıfırlayın.",
+      "agentCommandNotRunnable": "Ayarlar → Ajanlar bölümündeki {{agent}} Komut ayarı, Whale'nın bulabileceği bir program yolu veya adı olmalı; argüman ya da değişken içermemelidir. Değiştirin veya sıfırlayın.",
       "agentCommandFailed": "Ayarlar → Ajanlar bölümündeki {{agent}} Komut ayarı {{agent}} uygulamasını başlatmadı: {{detail}}. Değiştirin veya sıfırlayın.",
       "antigravityAccountTypeUnsupported": "Antigravity seçilen hesap türünü desteklemiyor. Antigravity'yi güncelleyin veya Ayarlar bölümünde hesap türünü değiştirin.",
       "antigravityCloudProjectMissing": "Google Agent Platform için bir Google Cloud projesi gerekir. `gcloud config set project <id>` komutunu çalıştırın veya Ayarlar bölümünde bir proje girin.",
@@ -4131,16 +4131,16 @@
       "emptyMessage": "Bu mesaj boş olduğu için gönderilmedi.",
       "fullAccessAsRoot": "{{agent}}, root olarak çalışırken Tam erişim iznini kullanmaz. Bu sohbeti çalıştıran bilgisayarda Ayarlar → Ajanlar bölümünden {{agent}} için başka bir izin seçin, ardından yeni bir sohbet başlatın.",
       "botToolsNeedStatusHooks": "{{agent}} botları ajan durumu hook'larına ihtiyaç duyar: bir botun araçları bunlar sayesinde bot olarak çalışır. Ayarlar → Ajanlar bölümünden {{agent}} için açın, ardından yeni bir sohbet başlatın.",
-      "botToolsGatewayOutdated": "{{agent}} ağ geçidi hâlâ Orca eklentisinin eski bir sürümüyle çalışıyor, bu yüzden bu botun araçları bot olarak çalışamıyor. `hermes gateway stop` komutunu çalıştırın, ardından yeni bir sohbet başlatın.",
+      "botToolsGatewayOutdated": "{{agent}} ağ geçidi hâlâ Whale eklentisinin eski bir sürümüyle çalışıyor, bu yüzden bu botun araçları bot olarak çalışamıyor. `hermes gateway stop` komutunu çalıştırın, ardından yeni bir sohbet başlatın.",
       "historyInOtherAccount": "Bu sohbetin geçmişi başka bir Claude hesabında. Devam etmek için o hesaba geri dönün.",
       "historyTooLarge": "Bu konuşmanın geçmişi burada geri yüklenemeyecek kadar büyük.",
-      "hostFault": "Orca bir sorunla karşılaştığı için bu işlem gerçekleşmedi.",
-      "hostFaultTryAgain": "Orca bir sorunla karşılaştığı için bu işlem gerçekleşmedi. Tekrar deneyin.",
-      "hostRestarted": "Bu mesaj gönderilmeden önce Orca yeniden başlatıldı.",
-      "hostStopped": "{{agent}} başlatma aşamasında kaldığı için Orca onu durdurdu.",
+      "hostFault": "Whale bir sorunla karşılaştığı için bu işlem gerçekleşmedi.",
+      "hostFaultTryAgain": "Whale bir sorunla karşılaştığı için bu işlem gerçekleşmedi. Tekrar deneyin.",
+      "hostRestarted": "Bu mesaj gönderilmeden önce Whale yeniden başlatıldı.",
+      "hostStopped": "{{agent}} başlatma aşamasında kaldığı için Whale onu durdurdu.",
       "interactiveAgentNotSignedIn": "Bu sohbetin çalıştığı bilgisayarda `{{loginCommand}}` komutunu çalıştırıp `{{slashCommand}}` komutunu kullanarak {{agent}} oturumu açın.",
       "launchFolderMissing": "Bu sohbetin çalıştığı klasör artık yok. Sohbete devam etmek için klasörü geri yükleyin.",
-      "launchPreparationFailed": "Orca, bu sohbetin çalıştığı bilgisayarda {{agent}} için başlatma hazırlıklarını tamamlayamadı.",
+      "launchPreparationFailed": "Whale, bu sohbetin çalıştığı bilgisayarda {{agent}} için başlatma hazırlıklarını tamamlayamadı.",
       "managedAccountEnvOverride": "Bu Claude başlatma işlemi kendi Anthropic oturum değişkenlerini tanımlıyor. Yönetilen bir Claude hesabını kullanmak için bunları kaldırın.",
       "managedAccountUnsupported": "WSL'de bir Claude hesabı eklenmiş olsa da Claude sohbetleri Windows'ta bir Claude hesabı gerektirir.",
       "modelUnavailable": "{{agent}}, {{detail}} modelini kullanamadı. Başka bir model seçip yeniden gönderin.",
@@ -4177,7 +4177,7 @@
       "quitTerminalAgent": "Sohbete burada devam etmek için o ajandan çıkın.",
       "runCommandAgain": "/{{command}} komutunu yeniden çalıştırın.",
       "runCommandWhenDone": "Tamamlandığında /{{command}} komutunu çalıştırın.",
-      "runtimeNotInstalled": "Bu sohbetin çalıştığı bilgisayarda {{agent}} yüklü değil. Orca'nın güncel bir sürümünde sohbet içinden yükleyin.",
+      "runtimeNotInstalled": "Bu sohbetin çalıştığı bilgisayarda {{agent}} yüklü değil. Whale'nın güncel bir sürümünde sohbet içinden yükleyin.",
       "autoPermissionUnavailable": "{{agent}} bu bilgisayarda veya hesapta “Benim yerime onayla” seçeneğini sunmuyor. Başka bir izin seçin, ardından mesajınızı göndermeyi yeniden deneyin.",
       "sendAgainToTryOnceMore": "Tekrar denemek için mesajınızı yeniden gönderin.",
       "sendToTryAgain": "Tekrar denemek için mesajınızı gönderin.",
@@ -4203,7 +4203,7 @@
       "usageLimitWindowWeeklyModel": "haftalık model",
       "waitForBackgroundTasks": "Arka plan görevlerinin tamamlanmasını bekleyin.",
       "waitForStart": "Ajanın başlatılmasının tamamlanmasını bekleyin.",
-      "writeFailed": "Orca bu mesajı ajana iletemediği için mesaj gönderilmedi.",
+      "writeFailed": "Whale bu mesajı ajana iletemediği için mesaj gönderilmedi.",
       "pluginInputRequired": "{{agent}} durdu çünkü \"{{plugin}}\" eklentisi bir terminal bölmesinde girdi bekliyor. Sohbet oturumları için eklentiyi devre dışı bırakın veya görevi bir {{agent}} terminalinde çalıştırın.",
       "forkOriginalMissing": "{{agent}} bu yanıtı asıl sohbette bulamadı. Asıl sohbeti açıp oradan dallandırın.",
       "forkOriginalUnavailable": "{{agent}} bu yanıtı asıl sohbette dallandıramıyor. Asıl sohbeti açıp oradan dallandırın.",
@@ -4367,7 +4367,7 @@
       "promptSizeKilobytes": "{{used}} KB / {{max}} KB",
       "promptTooLong": "Kaydetmek için çok uzun.",
       "terminalCommand": "Terminal Komutu",
-      "longerPromptsNeedNewerOrca": "Bu bilgisayar için çok uzun. Daha uzun istemler daha yeni bir sürüm gerektirir."
+      "longerPromptsNeedNewerWhale": "Bu bilgisayar için çok uzun. Daha uzun istemler daha yeni bir sürüm gerektirir."
     },
     "quickCommandLaunch": {
       "defaultLabel": "Hızlı komut",
@@ -4511,7 +4511,7 @@
     },
     "useCloseActions": {
       "closeFailed": "Sekme kapatılamadı. Tekrar deneyin.",
-      "closeFailedDesktopNotReady": "Sekme kapatılamadı. Orca bilgisayarınızda hâlâ yükleniyor. Birazdan tekrar deneyin.",
+      "closeFailedDesktopNotReady": "Sekme kapatılamadı. Whale bilgisayarınızda hâlâ yükleniyor. Birazdan tekrar deneyin.",
       "chatNameEmpty": "Sohbet adı boş olamaz",
       "chatRenameChangedElsewhere": "Sohbet başka bir yerde yeniden adlandırıldı.",
       "chatRenameNotConfirmed": "Tekrar deneyin."
@@ -4540,7 +4540,7 @@
     "useDiffReviewController": {
       "loadFailed": "İnceleme yüklenemedi",
       "missingWorktree": "Worktree eksik",
-      "commitMissing": "Commit dosyalarını burada açmak için Orca uygulamasını güncelleyin."
+      "commitMissing": "Commit dosyalarını burada açmak için Whale uygulamasını güncelleyin."
     },
     "useDiffReviewDiffLoading": {
       "loadFailed": "Diff yüklenemedi"
@@ -4618,7 +4618,7 @@
       "liveInputInterrupted": "Canlı giriş kesildi. Alan temizlendi; devam etmeden önce terminali kontrol edin."
     },
     "useStartup": {
-      "wakeAgents": "Uykudaki ajanları uyandırmak için sunucuda Orca'yı açın."
+      "wakeAgents": "Uykudaki ajanları uyandırmak için sunucuda Whale'yı açın."
     },
     "useTerminalCreateActions": {
       "createFailed": "Terminal oluşturulamadı",
@@ -4653,10 +4653,10 @@
       "attachmentExpired": "Bu ekin süresi doldu.",
       "backgroundTasksRunning": "Arka plan görevleri hâlâ çalışıyor.",
       "cancelNotSaved": "Bu soru veya onay isteği iptal edilemedi.",
-      "cannotRunHere": "Orca bu ajanı burada bir sohbette çalıştıramıyor.",
-      "capacity": "Bu sohbeti çalıştıran bilgisayardaki Orca istek sınırına ulaştı. O bilgisayarda Orca'yı güncelleyip yeniden deneyin.",
-      "chatNotFound": "Orca'da bu sohbet bulunamadı.",
-      "chatSavedByNewerOrca": "Bu sohbet daha yeni bir Orca sürümüyle kaydedilmiş.",
+      "cannotRunHere": "Whale bu ajanı burada bir sohbette çalıştıramıyor.",
+      "capacity": "Bu sohbeti çalıştıran bilgisayardaki Whale istek sınırına ulaştı. O bilgisayarda Whale'yı güncelleyip yeniden deneyin.",
+      "chatNotFound": "Whale'da bu sohbet bulunamadı.",
+      "chatSavedByNewerWhale": "Bu sohbet daha yeni bir Whale sürümüyle kaydedilmiş.",
       "clearAfterAnswer": "Ajanın sorusuna veya onay isteğine yanıt verin, ardından /clear komutunu çalıştırın.",
       "clearAfterRetry": "Önceki mesajınızı yeniden göndermeyi deneyin, ardından /clear komutunu çalıştırın.",
       "clearAfterSending": "Önceki mesajınız hâlâ gönderiliyor. Gönderildikten sonra /clear komutunu çalıştırın.",
@@ -4669,13 +4669,13 @@
       "conversationCleared": "Bu konuşma temizlendi.",
       "goalsUnsupported": "Bu ajan hedefleri desteklemiyor.",
       "goalsDisabled": "Hedefler bu ajanın yapılandırmasında kapalı olduğundan hedef değiştirilmedi.",
-      "historyUnavailable": "Orca şu anda bu sohbetin geçmişini açamadı.",
+      "historyUnavailable": "Whale şu anda bu sohbetin geçmişini açamadı.",
       "diskFull": "Bu sohbeti çalıştıran bilgisayarın diski dolu.",
       "freeDiskSpace": "Bu diskte yer açın, ardından tekrar deneyin.",
       "savedInOtherFolder": "Bu konuşma başka bir klasöre kaydedildi.",
-      "historyUnreadable": "Orca bu sohbetin kayıtlı geçmişini okuyamadı.",
+      "historyUnreadable": "Whale bu sohbetin kayıtlı geçmişini okuyamadı.",
       "historyUnusable": "Bu sohbet yüklenemiyor.",
-      "hostReconciling": "Orca yeniden başlatma sonrasında bu sohbeti hâlâ kontrol ediyor.",
+      "hostReconciling": "Whale yeniden başlatma sonrasında bu sohbeti hâlâ kontrol ediyor.",
       "messageNotSaved": "Mesajınız kaydedilemedi.",
       "messageTooLarge": "Tek mesaj için 256 KB sınırını aşıyor.",
       "messagesUnsettled": "Daha önce gönderdiğiniz bir mesajın iletildiği henüz doğrulanmadı.",
@@ -4692,7 +4692,7 @@
       "notDoneStopTasks": "Arka plan görevleri durdurulamadı.",
       "openCurrentConversation": "Devam etmek için mevcut konuşmayı açın.",
       "optionRejected": "Ajan bu ayarı kabul etmedi.",
-      "outcomeUnknown": "Orca ne olduğunu doğrulayamadı. Sohbeti kontrol edin.",
+      "outcomeUnknown": "Whale ne olduğunu doğrulayamadı. Sohbeti kontrol edin.",
       "ownerUnproven": "Bu sohbetteki önceki ajan hâlâ çalışıyor olabilir.",
       "pendingWork": "Bu komutu kullanmadan önce bekleyen işlerin tamamlanmasını ve mesajların iletilmesini bekleyin.",
       "promptPending": "Ajan, bir soruya yanıt veya onay bekliyor.",
@@ -4701,33 +4701,33 @@
       "quitTerminalAgent": "Sohbete burada devam etmek için o ajandan çıkın.",
       "reattachFile": "Kaldırıp yeniden ekleyin.",
       "reattachFiles": "Kaldırıp yeniden ekleyin.",
-      "recordFailed": "Orca bunu sohbet geçmişine kaydedemedi.",
-      "recordUnreadable": "Orca'da bu sohbetin kayıtlı durumu okunamadı.",
+      "recordFailed": "Whale bunu sohbet geçmişine kaydedemedi.",
+      "recordUnreadable": "Whale'da bu sohbetin kayıtlı durumu okunamadı.",
       "reopenChat": "Yeniden kontrol etmek için sohbeti tekrar açın.",
       "restartFailed": "Ajan yeniden başlatılamadı.",
       "runClearWhenDone": "Tamamlandığında /clear komutunu çalıştırın.",
       "runCompactWhenDone": "Tamamlandığında /compact komutunu çalıştırın.",
-      "savedByNewerOrca": "Sohbetler daha yeni bir Orca sürümüyle kaydedildi.",
-      "sendOutcomeLost": "Orca mesajınızın ajana ulaştığını doğrulayamadı. Sohbeti kontrol edip gerekirse yeniden gönderin.",
+      "savedByNewerWhale": "Sohbetler daha yeni bir Whale sürümüyle kaydedildi.",
+      "sendOutcomeLost": "Whale mesajınızın ajana ulaştığını doğrulayamadı. Sohbeti kontrol edip gerekirse yeniden gönderin.",
       "settleEarlierMessage": "Önceki mesajınızın iletilmesini bekleyin veya yeniden deneyin.",
       "shortenMessage": "Kısaltın veya bölün, ardından yeniden gönderin.",
       "shrinkQueue": "Kuyruktaki bir mesajı silin veya birinin gönderilmesini bekleyin, ardından yeniden deneyin.",
       "startNewChat": "Devam etmek için yeni bir sohbet başlatın.",
       "terminalAgentHoldsChat": "Bu sohbet bir terminal ajanında hâlâ açık.",
       "tryAgain": "Tekrar deneyin.",
-      "requestLimit": "Orca bir istek sınırına ulaştı.",
+      "requestLimit": "Whale bir istek sınırına ulaştı.",
       "tryAgainComposerSend": "Yeniden gönderin.",
       "turnActive": "Ajan hâlâ yanıt veriyor.",
-      "unreachable": "Orca ajana ulaşamadı.",
-      "unsupported": "Bu işlem, sohbetin çalıştığı bilgisayarda daha yeni bir Orca sürümü gerektiriyor. Oradaki Orca'yı güncelleyip tekrar deneyin.",
-      "updateOrcaToKeepUsing": "Kullanmaya devam etmek için Orca'yı güncelleyin.",
-      "updateOrcaToOpenChat": "Açmak için Orca'yı güncelleyin.",
+      "unreachable": "Whale ajana ulaşamadı.",
+      "unsupported": "Bu işlem, sohbetin çalıştığı bilgisayarda daha yeni bir Whale sürümü gerektiriyor. Oradaki Whale'yı güncelleyip tekrar deneyin.",
+      "updateWhaleToKeepUsing": "Kullanmaya devam etmek için Whale'yı güncelleyin.",
+      "updateWhaleToOpenChat": "Açmak için Whale'yı güncelleyin.",
       "waitForBackgroundTasks": "Arka plan görevlerinin tamamlanmasını bekleyin.",
       "waitForCommand": "/compact veya /clear işleminin tamamlanmasını bekleyin.",
       "waitForStart": "Ajanın başlatılmasının tamamlanmasını bekleyin.",
       "waitForTurn": "Ajanın yanıtını tamamlamasını bekleyin veya durdurun.",
       "waitMoment": "Biraz bekleyin.",
-      "mailOwnerUnconfirmed": "Orca bu mesajın hâlâ bu sohbet için olduğunu doğrulayamadı.",
+      "mailOwnerUnconfirmed": "Whale bu mesajın hâlâ bu sohbet için olduğunu doğrulayamadı.",
       "pickDropsApprovals": "Bu ajan işlem yapmadan önce onay isteyemiyor ve bu sohbet onay gerektiriyor; bu nedenle sohbet kendi ajanıyla devam ediyor.",
       "pickUnavailable": "Bu ajan, sohbetin çalıştığı bilgisayarda kullanılamıyor; bu nedenle sohbet kendi ajanıyla devam ediyor. Ajanı o bilgisayara yükleyin veya başka bir ajan seçin.",
       "workerTaskOpen": "Bu sohbette hâlâ açık bir çalışan görevi var.",
@@ -4782,15 +4782,15 @@
     },
     "structuredOpen": {
       "worktreeDeleted": "Çalışma ağacı silindi.",
-      "projectRemoved": "Proje Orca’dan kaldırıldı.",
+      "projectRemoved": "Proje Whale’dan kaldırıldı.",
       "folderWorkspaceRemoved": "Klasör çalışma alanı kaldırıldı.",
       "goneGeneric": "Ajanın sohbeti artık bu cihazda olmadığı için burada yeniden açılamıyor.",
       "unknownGeneric": "Ajanın sohbeti bu cihazda bulunamadı. Bilgisayara yeniden bağlanıp tekrar deneyin.",
-      "unsupportedGeneric": "Ajanın sohbetini yeniden açmak için Orca’yı güncelleyin.",
+      "unsupportedGeneric": "Ajanın sohbetini yeniden açmak için Whale’yı güncelleyin.",
       "unreachableGeneric": "Ajanın sohbeti henüz kullanılamıyor. Birazdan tekrar deneyin.",
       "gone": "{{agent}} ajanının sohbeti artık bu cihazda olmadığı için burada yeniden açılamıyor.",
       "unknown": "{{agent}} ajanının sohbeti bu cihazda bulunamadı. Bilgisayarına yeniden bağlanıp tekrar deneyin.",
-      "unsupported": "{{agent}} ajanının sohbetini yeniden açmak için Orca’yı güncelleyin.",
+      "unsupported": "{{agent}} ajanının sohbetini yeniden açmak için Whale’yı güncelleyin.",
       "unreachable": "{{agent}} ajanının sohbeti henüz kullanılamıyor. Birazdan tekrar deneyin.",
       "paneUnavailable": "Ajanın bölmesi artık kullanılamıyor."
     },
@@ -4822,7 +4822,7 @@
       "asks": "Sorular",
       "allowTool": "{{tool}} aracına izin verilsin mi?"
     },
-    "orcaCommands": {
+    "whaleCommands": {
       "desktopOnly": "Masaüstü uygulamasında kullanılabilir"
     },
     "browserProfile": {
@@ -4855,7 +4855,7 @@
       "outsideWorkspace": "Bu dosya çalışma alanının dışında. Görüntülemek için masaüstü uygulamasında açın."
     },
     "linkActionSheet": {
-      "openInOrca": "Orca tarayıcısında aç",
+      "openInWhale": "Whale tarayıcısında aç",
       "openInBrowser": "Sistem tarayıcısında aç",
       "copyLink": "Bağlantıyı kopyala"
     },
@@ -4896,11 +4896,11 @@
       "failed": "Sohbette devam edilemedi. {{detail}}",
       "failedAfterClose": "Sohbette devam edilemedi. {{detail}} Konuşma Ajan Geçmişi'nde.",
       "otherJob": "Bu terminalde {{process}} çalışıyor. Kapatın, ardından sohbette devam edin.",
-      "terminalChanged": "Orca kontrol ederken bu terminal değişti. Tekrar deneyin.",
+      "terminalChanged": "Whale kontrol ederken bu terminal değişti. Tekrar deneyin.",
       "tryAgain": "Tekrar deneyin.",
       "unavailable": "{{agent}} sohbetleri bu bilgisayarda kullanılamıyor.",
-      "uncheckable": "Orca bu terminalde neyin çalıştığını kontrol edemedi. Tekrar deneyin.",
-      "unconfirmed": "Orca sohbetin açıldığını doğrulayamadı. Tekrar denemeden önce sekmelerinizi kontrol edin."
+      "uncheckable": "Whale bu terminalde neyin çalıştığını kontrol edemedi. Tekrar deneyin.",
+      "unconfirmed": "Whale sohbetin açıldığını doğrulayamadı. Tekrar denemeden önce sekmelerinizi kontrol edin."
     },
     "textSizeSheet": {
       "chatTitle": "Sohbet metni",
@@ -4966,11 +4966,11 @@
   "settings": {
     "aboutScreen": {
       "openLinkFailed": "Bağlantı açılamadı. Yeniden deneyin.",
-      "socialProfile": "X'te Orca",
-      "sourceCode": "Orca kaynak kodu",
+      "socialProfile": "X'te Whale",
+      "sourceCode": "Whale kaynak kodu",
       "tagline": "100 kat daha üretken geliştiriciler için açık kaynaklı ajan IDE'si",
       "title": "Hakkında",
-      "website": "Orca web sitesi"
+      "website": "Whale web sitesi"
     },
     "appUpdateSettingsRows": {
       "checkFailed": "Kontrol edilemedi",
@@ -4986,7 +4986,7 @@
       "lastCheckedMinutes_other": "Son kontrol: {{count}} dk önce",
       "neverChecked": "Hiçbir zaman",
       "upToDate": "Güncel",
-      "updateToVersion": "Orca {{version}} sürümüne güncelle"
+      "updateToVersion": "Whale {{version}} sürümüne güncelle"
     },
     "appearance": {
       "language": {
@@ -5016,7 +5016,7 @@
     },
     "browserSettingsScreen": {
       "askEachTime": "Her seferinde sor",
-      "desktopBrowser": "Masaüstündeki Orca tarayıcısı",
+      "desktopBrowser": "Masaüstündeki Whale tarayıcısı",
       "loadFailed": "Tarayıcı tercihleri yüklenemedi. Yeniden deneyin.",
       "openLinks": "Bağlantıları aç",
       "phoneBrowser": "Telefon tarayıcısı",
@@ -5052,18 +5052,18 @@
       "loadFailed": "İletim ayarları yüklenemedi. Yeniden denemek için bu ekranı tekrar açın.",
       "saveFailed": "İletim ayarları kaydedilemedi. Yeniden deneyin.",
       "updateDesktopHint": "Bu telefonda bildirim almak için güncel bir sunucuyla eşleştirin.",
-      "needsNewerOrca": "Bu telefondaki bildirimler daha yeni bir sürüm gerektirir."
+      "needsNewerWhale": "Bu telefondaki bildirimler daha yeni bir sürüm gerektirir."
     },
     "notificationDisplayTest": {
-      "accepted": "Orca'nın anlık bildirim hizmeti tarafından kabul edildi. Bildirimin gelip gelmediğini kontrol edin.",
+      "accepted": "Whale'nın anlık bildirim hizmeti tarafından kabul edildi. Bildirimin gelip gelmediğini kontrol edin.",
       "connectDesktop": "Bir masaüstü bilgisayara bağlanın ve yeniden deneyin.",
       "description": "Anlık bildirim iletimini veya kullanılamıyorsa yerel bir bildirimi test edin.",
       "desktopUnreachable": "Masaüstü bilgisayara ulaşılamadı. Yeniden deneyin.",
       "loadFailed": "Eşleştirilmiş masaüstü bilgisayarlar yüklenemedi.",
       "pairDesktop": "Bir masaüstü bilgisayarla eşleştirin ve yeniden deneyin.",
-      "pushServiceFailed": "Orca'nın anlık bildirim hizmeti üzerinden gönderilemedi. Yeniden deneyin.",
-      "hostClockSkew": "{{host}} bilgisayarının saati {{seconds}} saniye kaymış, bu yüzden Orca’nın anlık bildirim hizmeti onu reddetti. Saati doğru zamana ayarlayıp tekrar deneyin.",
-      "hostClockSkewDuration": "{{host}} bilgisayarının saati {{duration}} kaymış, bu yüzden Orca’nın anlık bildirim hizmeti onu reddetti. Saati doğru zamana ayarlayıp tekrar deneyin.",
+      "pushServiceFailed": "Whale'nın anlık bildirim hizmeti üzerinden gönderilemedi. Yeniden deneyin.",
+      "hostClockSkew": "{{host}} bilgisayarının saati {{seconds}} saniye kaymış, bu yüzden Whale’nın anlık bildirim hizmeti onu reddetti. Saati doğru zamana ayarlayıp tekrar deneyin.",
+      "hostClockSkewDuration": "{{host}} bilgisayarının saati {{duration}} kaymış, bu yüzden Whale’nın anlık bildirim hizmeti onu reddetti. Saati doğru zamana ayarlayıp tekrar deneyin.",
       "rateLimited": "Çok fazla bildirim gönderildi. Daha sonra yeniden deneyin.",
       "sendButton": "Test bildirimi gönder",
       "sendFailed": "Anlık bildirim testi gönderilemedi.",
@@ -5073,12 +5073,12 @@
       "localTitle": "Test bildirimi",
       "localBody": "Bu telefondan yerel bildirim testi.",
       "localScheduled": "{{reason}} Yerel test planlandı. Bildirimi kontrol edin. Bu test yalnızca gösterimi denetler; ajan uyarılarının iletimini doğrulamaz.",
-      "disabled": "Orca bildirimleri kapalı. Bildirimleri açıp tekrar deneyin.",
+      "disabled": "Whale bildirimleri kapalı. Bildirimleri açıp tekrar deneyin.",
       "osDisabled": "Sistem ayarlarında bildirimler kapalı. Bildirimlere izin verip tekrar deneyin.",
       "noToken": "Bu telefonda kullanılabilir anlık bildirim belirteci yok.",
       "registrationPending": "Bu masaüstünde anlık bildirim kaydı henüz hazır değil. Kısa süre sonra tekrar deneyin.",
-      "liveFallbackScheduled": "{{reason}} Yerel test planlandı. Bildirimi kontrol edin. Orca çalışır ve bağlı durumdayken canlı uyarılar alınabilir.",
-      "needsNewerOrca": "Anlık bildirimler daha yeni bir sürüm gerektirir."
+      "liveFallbackScheduled": "{{reason}} Yerel test planlandı. Bildirimi kontrol edin. Whale çalışır ve bağlı durumdayken canlı uyarılar alınabilir.",
+      "needsNewerWhale": "Anlık bildirimler daha yeni bir sürüm gerektirir."
     },
     "notificationSettingsScreen": {
       "description": "Bir ajan sizden yanıt beklediğinde veya bir görevi tamamladığında bu cihazda bildirim alın.",
@@ -5185,7 +5185,7 @@
         "edited": "Düzenlendi: {{fact}}",
         "forgot": "Unutuldu: {{fact}}",
         "forgotMany": "{{count}} satır unutuldu",
-        "kept": "Orca · {{chat}} bunun üzerine yazdı",
+        "kept": "Whale · {{chat}} bunun üzerine yazdı",
         "keptMany": "Başka sohbetlerin üzerine yazdığı {{count}} satır korundu",
         "keptOne": "Başka bir sohbetin üzerine yazdığı satır korundu",
         "owner": "Siz, Ayarlar üzerinden",
@@ -5196,12 +5196,12 @@
         "undo": "Geri al"
       },
       "githubStatus": {
-        "notInstalled": "Orca kurulu değil",
+        "notInstalled": "Whale kurulu değil",
         "unlinked": "Bağlı değil"
       },
       "linearStatus": {
         "unlinked": "Bağlı değil",
-        "notInstalled": "Orca kurulu değil"
+        "notInstalled": "Whale kurulu değil"
       },
       "memoryAlreadySaved": "Bu bilgi zaten bellekte.",
       "memoryNoFact": "Önce birkaç kelime yazın."
@@ -5318,7 +5318,7 @@
       "regenerateHint": "Yeniden oluşturmak için mesajı temizleyin.",
       "reconnectingToComputer": "Yeniden bağlanılıyor…",
       "noChanges": "Değişiklik yok",
-      "stageAllNeedsNewerOrca": "Tüm değişiklikleri hazırlamak için daha yeni bir sürüm gerekiyor. Hiçbir şey hazırlanmadı."
+      "stageAllNeedsNewerWhale": "Tüm değişiklikleri hazırlamak için daha yeni bir sürüm gerekiyor. Hiçbir şey hazırlanmadı."
     },
     "createPrAction": {
       "checkingStatus": "İnceleme durumu kontrol ediliyor…",
@@ -5457,7 +5457,7 @@
     },
     "loaders": {
       "loadFailed": "Kaynak kontrolü yüklenemedi",
-      "needsNewerOrca": "Kaynak kontrolü için daha yeni bir sürüm gerekiyor."
+      "needsNewerWhale": "Kaynak kontrolü için daha yeni bir sürüm gerekiyor."
     },
     "modals": {
       "discardButton": "At",
@@ -5475,7 +5475,7 @@
     "prCreate": {
       "authRequired": "Bir {{reviewLabel}} oluşturmadan önce kimliğinizi doğrulayın.",
       "baseNotOnRemote": "Bir {{reviewLabel}} oluşturmadan önce temel branch'i push edin.",
-      "createdNotRefreshed": "{{titleLabel}} oluşturuldu ancak Orca tarafından henüz yenilenemedi.",
+      "createdNotRefreshed": "{{titleLabel}} oluşturuldu ancak Whale tarafından henüz yenilenemedi.",
       "defaultBranch": "Bir {{reviewLabel}} oluşturmadan önce bir özellik branch'ine geçin.",
       "detachedHead": "Bir {{reviewLabel}} oluşturmadan önce bir branch'i checkout edin.",
       "dirty": "Bir {{reviewLabel}} oluşturmadan önce değişiklikleri commit'leyin.",
@@ -5483,7 +5483,7 @@
       "existingNumber": "{{titleLabel}} #{{number}} zaten açık.",
       "existingReview": "Bu branch için zaten bir {{reviewLabel}} var.",
       "forkHeadUnsupported": "Bu fork'tan {{reviewLabel}} oluşturulması desteklenmiyor.",
-      "lookupUnconfirmed": "Bu branch için zaten bir {{reviewLabel}} olup olmadığı Orca tarafından doğrulanamadı. Birazdan yeniden deneyin.",
+      "lookupUnconfirmed": "Bu branch için zaten bir {{reviewLabel}} olup olmadığı Whale tarafından doğrulanamadı. Birazdan yeniden deneyin.",
       "needsSync": "Bir {{reviewLabel}} oluşturmadan önce bu branch'i senkronize edin.",
       "noUpstream": "Bir {{reviewLabel}} oluşturmadan önce commit'leri yayımlayın.",
       "notReady": "Bu branch henüz bir {{reviewLabel}} için hazır değil.",
@@ -5582,7 +5582,7 @@
       "antigravityInvalidEvents": "Antigravity geçersiz JSON olayları döndürdü.",
       "antigravityInvalidResult": "Antigravity geçersiz bir sonuç döndürdü.",
       "antigravityNoFinalResult": "Antigravity nihai bir sonuç döndürmedi.",
-      "kimiUnreadableOutput": "Kimi, Orca'nın okuyamadığı bir çıktı döndürdü. Yeniden deneyin.",
+      "kimiUnreadableOutput": "Kimi, Whale'nın okuyamadığı bir çıktı döndürdü. Yeniden deneyin.",
       "kimiSessionOccupied": "Bu oturum başka bir istemcide etkin olduğundan Kimi'de kullanılamadı. Oturumu orada durdurun veya o istemciden çıkın, ardından yeniden deneyin.",
       "kimiInterrupted": "Kimi, metin oluşturmayı tamamlamadan kesintiye uğradı. Yeniden deneyin.",
       "kimiFailed": "Kimi'de metin oluşturma tamamlanamadı. Yeniden denemeden önce hatayı kontrol etmek için çalıştırma sunucusunda Kimi'yi açın.",
@@ -5617,7 +5617,7 @@
       "agentBinaryNotFound": "PATH içinde {{binary}} bulunamadı. Yapay zekâ destekli commit mesajlarını kullanmak için {{label}} aracını yükleyin.",
       "timedOut": "Oluşturma işlemi {{seconds}} saniye sonra zaman aşımına uğradı.",
       "outputTooLarge": "{{label}} CLI komutu çok fazla çıktı üretti. Ajanın CLI yapılandırmasını kontrol edip yeniden deneyin.",
-      "windowsBatchUnsafeArguments": "{{label}}, çok satırlı istemi argüman olarak alamayan bir Windows toplu iş betiği üzerinden çalışır. Ayarlar bölümünde ajanın yürütülebilir dosyasını belirtin veya Orca'nın istemi stdin üzerinden göndermesi için {prompt} içermeyen özel bir komut kullanın.",
+      "windowsBatchUnsafeArguments": "{{label}}, çok satırlı istemi argüman olarak alamayan bir Windows toplu iş betiği üzerinden çalışır. Ayarlar bölümünde ajanın yürütülebilir dosyasını belirtin veya Whale'nın istemi stdin üzerinden göndermesi için {prompt} içermeyen özel bir komut kullanın.",
       "cliTerminated": "{{label}} CLI komutu tamamlanmadan sonlandırıldı.",
       "cliTerminatedWithDetail": "{{label}} CLI komutu tamamlanmadan sonlandırıldı: {{detail}}",
       "cliFailed": "{{label}} CLI komutu {{exitCode}} hata koduyla sonlandı.",
@@ -5676,7 +5676,7 @@
       "commitFailed": "Commit'lenemedi"
     },
     "conflictActions": {
-      "needsNewerHost": "Birleştirme çakışmalarını telefonunuzdan çözmek için bu çalışma alanının çalıştığı bilgisayarda Orca’yı güncelleyin.",
+      "needsNewerHost": "Birleştirme çakışmalarını telefonunuzdan çözmek için bu çalışma alanının çalıştığı bilgisayarda Whale’yı güncelleyin.",
       "markResolved": "Çözüldü olarak işaretle",
       "keepFile": "Dosyayı koru",
       "keepDeletion": "Silmeyi koru",
@@ -5695,7 +5695,7 @@
       "createFailed": "{{repo}} içinde worktree oluşturulamadı.",
       "loadReposRetry": "Repository'leri yükle",
       "setupChoiceTitle": "Kurulumu atlayarak yeniden denensin mi?",
-      "setupChoiceMessage": "Orca, {{repo}} içindeki son worktree'nin oluşturulduğunu doğrulayamadı. Yeniden denemek için kurulum seçiminizi belirtmeniz gerekiyor. Bu denemede worktree, repository'nin kurulum adımları çalıştırılmadan oluşturulacak.",
+      "setupChoiceMessage": "Whale, {{repo}} içindeki son worktree'nin oluşturulduğunu doğrulayamadı. Yeniden denemek için kurulum seçiminizi belirtmeniz gerekiyor. Bu denemede worktree, repository'nin kurulum adımları çalıştırılmadan oluşturulacak.",
       "setupChoiceSkip": "Kurulum olmadan yeniden dene",
       "checking": "{{repo}} için bir worktree zaten oluşturulmuş olabilir. Klasör kontrol ediliyor…"
     },
@@ -5784,9 +5784,9 @@
       "failedToLoadJobLog": "İş günlüğü yüklenemedi",
       "requestFailed": "İstek başarısız oldu",
       "unableToLoadPrDetails": "Pull request ayrıntıları yüklenemedi.",
-      "connectionChanged": "Orca sunucu bağlantısı değişti. Yeniden deneyin.",
-      "targetCheckTimedOut": "Yürütücü Orca sunucusu doğrulanırken zaman aşımına uğradı.",
-      "desktopUpdateRequired": "Bu öğeyi düzenlemek veya depo seçeneklerini yüklemek için Orca masaüstünü güncelleyin."
+      "connectionChanged": "Whale sunucu bağlantısı değişti. Yeniden deneyin.",
+      "targetCheckTimedOut": "Yürütücü Whale sunucusu doğrulanırken zaman aşımına uğradı.",
+      "desktopUpdateRequired": "Bu öğeyi düzenlemek veya depo seçeneklerini yüklemek için Whale masaüstünü güncelleyin."
     },
     "createReviewFailure": {
       "baseAndTitleRequired": "Temel branch ve başlık gereklidir.",
@@ -5870,7 +5870,7 @@
       "searchProjects": "Proje ara",
       "subtitle": "Görevler sayfası için bir proje görünümü seçin.",
       "title": "GitHub Projects",
-      "unsupportedLayout": "Orca bu GitHub Projects düzenini henüz desteklemiyor.",
+      "unsupportedLayout": "Whale bu GitHub Projects düzenini henüz desteklemiyor.",
       "view": "Proje Görünümü"
     },
     "githubViewControls": {
@@ -5985,7 +5985,7 @@
     },
     "listSurface": {
       "connectLinearButton": "Linear'ı bağla",
-      "needsNewerOrca": "Görevler için daha yeni bir sürüm gerekiyor.",
+      "needsNewerWhale": "Görevler için daha yeni bir sürüm gerekiyor.",
       "connectLinearMessage": "Doğrudan Görevler bölümünden size atanan Linear sorunlarına göz atın ve üzerlerinde çalışmaya başlayın.",
       "connectLinearTitle": "Linear hesabınızı bağlayın",
       "jiraStatusFailed": "Jira durumu okunamadı"
@@ -6085,7 +6085,7 @@
       "show": "Göster"
     },
     "projectDetailDrawer": {
-      "addRepositoryFromDesktop": "{{repository}} Orca'ya eklenmemiş. Bu repository'yi masaüstü uygulamasından ekleyin, ardından mobilde Görevler bölümünü yenileyin.",
+      "addRepositoryFromDesktop": "{{repository}} Whale'ya eklenmemiş. Bu repository'yi masaüstü uygulamasından ekleyin, ardından mobilde Görevler bölümünü yenileyin.",
       "clearType": "Türü temizle",
       "closeItem": "Öğeyi kapat",
       "copyGitHubLink": "GitHub bağlantısını kopyala",
@@ -6096,7 +6096,7 @@
       "issueType": "Sorun türü",
       "loadingIssueTypes": "Sorun türleri yükleniyor…",
       "mergePullRequest": "Pull request'i merge et",
-      "mergeRepositoryRequirement": "Merge için bu repository'nin Orca'da olması gerekir.",
+      "mergeRepositoryRequirement": "Merge için bu repository'nin Whale'da olması gerekir.",
       "noIssueTypes": "Bu repository için sorun türü yapılandırılmamış.",
       "noType": "Tür yok",
       "openInGitHub": "GitHub'da aç",
@@ -6104,11 +6104,11 @@
       "projectSubtitle": "GitHub Projesi · {{repository}}{{itemNumber}}",
       "pullRequest": "Pull request",
       "reopenItem": "Öğeyi yeniden aç",
-      "repositoryNotInOrca": "Repository Orca'da değil",
+      "repositoryNotInWhale": "Repository Whale'da değil",
       "status": "Durum",
       "type": "Tür",
       "workspaceCreationRequirement": "Çalışma alanları yalnızca GitHub sorunlarından ve pull request'lerinden oluşturulabilir.",
-      "notInOrca": "Orca'da değil",
+      "notInWhale": "Whale'da değil",
       "cloneTo": "{{host}} üzerine klonla",
       "chooseItsFolder": "Klasörünü seç…"
     },
@@ -6387,11 +6387,11 @@
       "storageHint": "Belirtecin bu ana bilgisayarda saklanır, işletim sistemi destekliyorsa şifrelenir.",
       "createToken": "API belirteci oluştur",
       "failed": "Bağlantı başarısız",
-      "serverNeedsUpdate": "Bu sunucunun önce Orca güncellemesi alması gerekiyor. Bunun yerine Jira’yı Orca masaüstünden bağla.",
-      "updateHost": "Mobilde Jira’ya göz atmak için bu ana makinede Orca’yı güncelleyin."
+      "serverNeedsUpdate": "Bu sunucunun önce Whale güncellemesi alması gerekiyor. Bunun yerine Jira’yı Whale masaüstünden bağla.",
+      "updateHost": "Mobilde Jira’ya göz atmak için bu ana makinede Whale’yı güncelleyin."
     },
     "github": {
-      "needsNewerOrca": "GitHub öğelerini düzenlemek için daha yeni bir sürüm gerekiyor.",
+      "needsNewerWhale": "GitHub öğelerini düzenlemek için daha yeni bir sürüm gerekiyor.",
       "repositoryServer": "bu depoyu çalıştıran sunucu"
     },
     "trackerAccount": {
@@ -6422,7 +6422,7 @@
     },
     "projectBoard": {
       "addProjectFailed": "Proje eklenemedi.",
-      "addRepoBeforeCreateWorkspace": "Çalışma alanı oluşturmadan önce proje öğesinin deposunu Orca’ya ekleyin.",
+      "addRepoBeforeCreateWorkspace": "Çalışma alanı oluşturmadan önce proje öğesinin deposunu Whale’ya ekleyin.",
       "commentNotDeletableOnMobile": "Bu proje yorumu mobilden silinemez.",
       "commentNotEditableOnMobile": "Bu proje yorumu mobilden düzenlenemez.",
       "deleteCommentFailed": "Yorum silinemedi",
@@ -6557,11 +6557,11 @@
       "renderProcessGone": "Çalışma alanı yanıt vermeyi durdurdu.",
       "statusUnreadable": "Bu sunucunun durumu okunamadı. Geri dönüp yeniden açın.",
       "tryAgain": "Tekrar dene",
-      "isolationUnavailableAndroid": "Orca için Android System WebView veya Chrome 99 ya da daha yeni bir sürüm gerekir. Play Store’dan güncelleyin veya Geliştirici seçenekleri > WebView uygulaması bölümünden daha yeni bir sürüm seçin.",
+      "isolationUnavailableAndroid": "Whale için Android System WebView veya Chrome 99 ya da daha yeni bir sürüm gerekir. Play Store’dan güncelleyin veya Geliştirici seçenekleri > WebView uygulaması bölümünden daha yeni bir sürüm seçin.",
       "webViewInUse": "Bu cihazda {{name}} {{version}} var.",
       "downloadingLatestApp": "Uygulamanın son sürümü indiriliyor",
       "downloadProgressFromHost": "{{host}} sunucusundan · {{progress}}",
-      "sameBuildFailed": "Bilgisayarınız hâlâ aynı uygulama derlemesini sunuyor. Bilgisayarınızda Orca’yı güncelleyin veya tanılamayı kontrol edin.",
+      "sameBuildFailed": "Bilgisayarınız hâlâ aynı uygulama derlemesini sunuyor. Bilgisayarınızda Whale’yı güncelleyin veya tanılamayı kontrol edin.",
       "generationUnreadableDetail": "Önbellekteki uygulama dosyaları okunamadı.",
       "pageFaultDetail": "Uygulama açılırken bir hatayla karşılaştı.",
       "documentLoadTimeoutDetail": "Uygulamanın yüklenmesi çok uzun sürdü.",
@@ -6570,9 +6570,9 @@
       "diagnostics": "Tanılama"
     },
     "pageRouteUnavailable": {
-      "updateTitle": "Orca’yı güncelleyin",
-      "updateMessage": "Bu ekran için telefonunuzda veya {{host}} üzerinde daha yeni bir Orca sürümü gerekiyor.",
-      "updateMessageNoHost": "Bu ekran için daha yeni bir Orca sürümü gerekiyor.",
+      "updateTitle": "Whale’yı güncelleyin",
+      "updateMessage": "Bu ekran için telefonunuzda veya {{host}} üzerinde daha yeni bir Whale sürümü gerekiyor.",
+      "updateMessageNoHost": "Bu ekran için daha yeni bir Whale sürümü gerekiyor.",
       "serverTitle": "Bu sunucuya ulaşılamıyor",
       "serverMessage": "Telefonunuz bu çalışma alanının sunucusuna {{host}} üzerinden ulaşamıyor.",
       "updateFeature": "Bu ekran daha yeni bir sürüm gerektirir."
@@ -6581,12 +6581,12 @@
       "megabytes": "{{received}} / {{total}} MB"
     },
     "iosTooOld": {
-      "update": "Orca için iOS {{version}} veya daha yeni bir sürüm gerekir. Ayarlar > Genel > Yazılım Güncelleme bölümünden güncelleyin.",
-      "cannotUpdate": "Orca için iOS {{version}} veya daha yeni bir sürüm gerekir ancak bu cihaz bunu yükleyemez.",
-      "noUpdateOffered": "Güncelleme sunulmuyorsa Orca bu cihazda çalışamaz."
+      "update": "Whale için iOS {{version}} veya daha yeni bir sürüm gerekir. Ayarlar > Genel > Yazılım Güncelleme bölümünden güncelleyin.",
+      "cannotUpdate": "Whale için iOS {{version}} veya daha yeni bir sürüm gerekir ancak bu cihaz bunu yükleyemez.",
+      "noUpdateOffered": "Güncelleme sunulmuyorsa Whale bu cihazda çalışamaz."
     },
     "shellTooOld": {
-      "title": "Bu çalışma alanını açmak için Orca’yı güncelleyin",
+      "title": "Bu çalışma alanını açmak için Whale’yı güncelleyin",
       "body": "Uygulamanın bu sürümü indirdiği çalışma alanını açamıyor."
     }
   },
@@ -6607,9 +6607,9 @@
     "desktopWslHostNotice": {
       "yourComputer": "bilgisayarınız",
       "distroHost": "WSL dağıtımı {{distro}}",
-      "stopped": "Dağıtım durdurulduğu için {{host}} üzerindeki projeler kullanılamıyor. Dağıtımı başlatmak için {{computer}} üzerinde Orca’yı açın.",
-      "updateNeeded": "Orca sunucusunun güncellenmesi gerektiği için {{host}} üzerindeki projeler kullanılamıyor. Sunucuyu güncellemek için {{computer}} üzerinde Orca’yı açın.",
-      "notConnected": "{{computer}} bu ana makineye bağlı olmadığı için {{host}} üzerindeki projeler kullanılamıyor. Bağlanmak için {{computer}} üzerinde Orca’yı açın."
+      "stopped": "Dağıtım durdurulduğu için {{host}} üzerindeki projeler kullanılamıyor. Dağıtımı başlatmak için {{computer}} üzerinde Whale’yı açın.",
+      "updateNeeded": "Whale sunucusunun güncellenmesi gerektiği için {{host}} üzerindeki projeler kullanılamıyor. Sunucuyu güncellemek için {{computer}} üzerinde Whale’yı açın.",
+      "notConnected": "{{computer}} bu ana makineye bağlı olmadığı için {{host}} üzerindeki projeler kullanılamıyor. Bağlanmak için {{computer}} üzerinde Whale’yı açın."
     },
     "agentRowDisplay": {
       "blocked": "Engellendi",
@@ -6633,12 +6633,12 @@
       "permission": "Dikkat gerekiyor"
     },
     "hostWorkspaceListStates": {
-      "checkHost": "Bilgisayarınızın uyanık ve Orca'nın çalışır durumda olduğunu kontrol edin",
+      "checkHost": "Bilgisayarınızın uyanık ve Whale'nın çalışır durumda olduğunu kontrol edin",
       "empty": "Çalışma alanı yok",
       "tapPlusToStart": "Başlatmak için + simgesine dokunun",
       "loadFailed": "Bu sunucudan çalışma alanları yüklenemedi",
       "pairingRefused": "Eşleştirme reddedildi",
-      "pairAgain": "Bilgisayarınızdaki Orca'dan yeniden eşleştirin.",
+      "pairAgain": "Bilgisayarınızdaki Whale'dan yeniden eşleştirin.",
       "clearFilters": "Filtreleri temizle",
       "noFilterMatches": "Filtrelerle eşleşen çalışma alanı yok",
       "reopen": "Güncellemek için yeniden açın",
@@ -6672,8 +6672,8 @@
       "ctrlC": "Ctrl+C"
     },
     "bridge": {
-      "envelopeUngranted": "bu uygulama sürümü ek istek alanları gönderemez; Orca uygulamasını güncelleyin",
-      "requestOversized": "Bu işlem Orca’ya ulaşmak için tek seferde fazla veri gönderiyor. Daha az dosyayla deneyin."
+      "envelopeUngranted": "bu uygulama sürümü ek istek alanları gönderemez; Whale uygulamasını güncelleyin",
+      "requestOversized": "Bu işlem Whale’ya ulaşmak için tek seferde fazla veri gönderiyor. Daha az dosyayla deneyin."
     }
   },
   "automations": {
@@ -6760,7 +6760,7 @@
       "invalidDestination": "Bu yetkili sunucuda o ana makine artık kullanılamıyor. Bir ana makine seçip tekrar deneyin.",
       "agentDiscoveryUnavailable": "Bu proje ana makinesinde aracı keşfi kullanılamıyor. Kaydedilen aracı seçimleri korunur.",
       "agentVerificationUnavailable": "Bu ana makine projenin aracılarını doğrulayamıyor. Ana makineyi güncelleyip tekrar deneyin.",
-      "hostUnavailable": "Bu ana makinede otomasyonlar kullanılamıyor. Ana makinedeki Orca’yı güncelleyip yeniden bağlanın.",
+      "hostUnavailable": "Bu ana makinede otomasyonlar kullanılamıyor. Ana makinedeki Whale’yı güncelleyip yeniden bağlanın.",
       "hostUnreachable": "Bu ana makineye ulaşılamadı. Yeniden bağlanıp mevcut durumunu kontrol etmek için yenileyin.",
       "actionFailed": "Bu işlem ana makinede tamamlanamadı. Yenileyip tekrar deneyin.",
       "dispatched": "Gönderildi",
@@ -6825,8 +6825,8 @@
       "reset": "Sıfırla",
       "done": "Tamam",
       "noMatchingRuns": "Eşleşen çalıştırma yok",
-      "needsNewerOrca": "Otomasyonları burada çalıştırmak için gerekli",
-      "agentVerificationNeedsNewerOrca": "Bu projenin ajanlarını denetlemek daha yeni bir sürüm gerektirir.",
+      "needsNewerWhale": "Otomasyonları burada çalıştırmak için gerekli",
+      "agentVerificationNeedsNewerWhale": "Bu projenin ajanlarını denetlemek daha yeni bir sürüm gerektirir.",
       "once": "Bir kez"
     },
     "orphanIssues": {
@@ -6840,19 +6840,19 @@
       "workspaceHostAmbiguous": "Çalışma alanı birden fazla ana bilgisayara yayıldığından tek bir sahibi yok."
     },
     "runFailures": {
-      "noDispatchHost": "Otomasyonu başlatmak için kullanılabilir bir Orca penceresi yoktu.",
-      "unevaluableSchedule": "Orca bu otomasyonu değerlendiremedi ve bu çalıştırmayı atladı.",
+      "noDispatchHost": "Otomasyonu başlatmak için kullanılabilir bir Whale penceresi yoktu.",
+      "unevaluableSchedule": "Whale bu otomasyonu değerlendiremedi ve bu çalıştırmayı atladı.",
       "noRunnableHost": "Bu otomasyonun çalışacağı bir sunucu yok.",
-      "wslMoveInProgress": "Bu otomasyonun projesi WSL ana makinesine taşınıyor. Bu nedenle Orca bu çalıştırmayı atladı. Taşıma tamamlandığında çalıştırmalar devam edecek.",
-      "wslMoveOwnedByHost": "Bu otomasyonun projesi artık WSL ana makinesinde çalışıyor ve bu otomasyon da orada ana makine tarafından çalıştırılıyor. Orca artık bu yerel kopyayı çalıştırmıyor.",
+      "wslMoveInProgress": "Bu otomasyonun projesi WSL ana makinesine taşınıyor. Bu nedenle Whale bu çalıştırmayı atladı. Taşıma tamamlandığında çalıştırmalar devam edecek.",
+      "wslMoveOwnedByHost": "Bu otomasyonun projesi artık WSL ana makinesinde çalışıyor ve bu otomasyon da orada ana makine tarafından çalıştırılıyor. Whale artık bu yerel kopyayı çalıştırmıyor.",
       "managedHostServer": "{{host}} üzerine taşınması gerekiyor",
-      "missedGraceWindow": "Orca'nın bir sonraki kontrolünde bu çalıştırma, kaçırılan çalıştırmalar için tanınan tolerans süresini aşmıştı.",
+      "missedGraceWindow": "Whale'nın bir sonraki kontrolünde bu çalıştırma, kaçırılan çalıştırmalar için tanınan tolerans süresini aşmıştı.",
       "targetMissing": "Otomasyon sunucusu artık kayıtlı olmadığından bu otomasyonun çalışacağı bir yer yok.",
       "targetReplaced": "Otomasyon sunucusu kaldırılıp yeniden kaydedildiği için bu otomasyonun çalıştırılmadan önce yeniden ilişkilendirilmesi gerekiyor.",
-      "workspaceHostAmbiguous": "Otomasyonun çalışma alanı birden fazla sunucuya yayıldığı için Orca hangi sunucuda çalıştırılacağını belirleyemiyor.",
-      "legacyTwinHosts": "Bu otomasyon, Orca hangi sunucuda çalıştığını izlemeye başlamadan önce kaydedilmiş ve projesi birden fazla sunucuda bulunuyor. Otomasyonu açın ve çalışması gereken sunucuyu seçin.",
+      "workspaceHostAmbiguous": "Otomasyonun çalışma alanı birden fazla sunucuya yayıldığı için Whale hangi sunucuda çalıştırılacağını belirleyemiyor.",
+      "legacyTwinHosts": "Bu otomasyon, Whale hangi sunucuda çalıştığını izlemeye başlamadan önce kaydedilmiş ve projesi birden fazla sunucuda bulunuyor. Otomasyonu açın ve çalışması gereken sunucuyu seçin.",
       "targetUnavailable": "Otomasyonun çalıştırma hedefi artık kullanılamıyor.",
-      "remoteSchedulingUnavailable": "Bu Orca istemcisinden uzak sunucu otomasyonlarını zamanlama henüz kullanılamıyor. Bu otomasyonu uzak sunucuda çalıştırın veya kalıcı uzak zamanlama kullanıma sunulduğunda Orca'yı güncelleyin.",
+      "remoteSchedulingUnavailable": "Bu Whale istemcisinden uzak sunucu otomasyonlarını zamanlama henüz kullanılamıyor. Bu otomasyonu uzak sunucuda çalıştırın veya kalıcı uzak zamanlama kullanıma sunulduğunda Whale'yı güncelleyin.",
       "projectSetupMissing": "Proje artık seçili otomasyon sunucusunda kurulu değil.",
       "targetSetupMismatch": "Otomasyonun çalıştırma hedefi artık projenin seçili sunucu kurulumuyla eşleşmiyor.",
       "repoUnavailable": "Seçili otomasyon sunucusunun repository'si artık kullanılamıyor.",
@@ -6864,7 +6864,7 @@
       "agentNeverStarted": "İstem gönderildikten sonra otomasyon ajanı hiç başlatılmadı.",
       "agentNoCompletion": "Otomasyon ajanı tamamlanma bildirimi göndermedi.",
       "agentInterrupted": "Ajan bu çalıştırmayı tamamlayamadan kesintiye uğradı.",
-      "watchTimedOut": "Orca, 6 saat boyunca tamamlanma sinyali gelmeyince bu çalıştırmayı izlemeyi durdurdu.",
+      "watchTimedOut": "Whale, 6 saat boyunca tamamlanma sinyali gelmeyince bu çalıştırmayı izlemeyi durdurdu.",
       "projectSetupState": {
         "notSetUp": "Proje seçili otomasyon sunucusunda kurulu değil.",
         "settingUp": "Proje seçili otomasyon sunucusunda hâlâ kuruluyor.",
@@ -6872,19 +6872,19 @@
         "unsupported": "Seçili otomasyon sunucusu bu projeyi desteklemiyor."
       },
       "wslDistroStopped": "WSL dağıtımı {{distro}} durdurulmuş, bu yüzden bu zamanlanmış çalıştırma onu başlatmadı. Dağıtımı başlatın veya Şimdi çalıştır'ı kullanın; dağıtım çalıştığı sürece sonraki çalıştırmalar devam eder.",
-      "wslBridgeOffline": "{{distro}} içinde Windows'tan açılan projeler çevrimdışı. Bunları {{distro}} ana bilgisayarına taşıyın veya Orca'dan kaldırın.",
-      "botsOff": "Botlar Ayarlar’da kapalı olduğu için Orca bu çalıştırmayı atladı.",
-      "botsOffByTeam": "Botlar ekibiniz tarafından kapatıldığı için Orca bu çalıştırmayı atladı.",
+      "wslBridgeOffline": "{{distro}} içinde Windows'tan açılan projeler çevrimdışı. Bunları {{distro}} ana bilgisayarına taşıyın veya Whale'dan kaldırın.",
+      "botsOff": "Botlar Ayarlar’da kapalı olduğu için Whale bu çalıştırmayı atladı.",
+      "botsOffByTeam": "Botlar ekibiniz tarafından kapatıldığı için Whale bu çalıştırmayı atladı.",
       "botMissing": "Bu otomasyonun adına çalıştığı bot artık yok.",
       "botFolderMissing": "Botun klasörü artık kullanılamıyor.",
-      "botPaused": "{{bot}} duraklatıldığı için Orca bu çalıştırmayı atladı.",
-      "earlierRunQueued": "Önceki zamanlanmış bir çalıştırma hâlâ başlamayı beklediğinden Orca bunu atladı.",
+      "botPaused": "{{bot}} duraklatıldığı için Whale bu çalıştırmayı atladı.",
+      "earlierRunQueued": "Önceki zamanlanmış bir çalıştırma hâlâ başlamayı beklediğinden Whale bunu atladı.",
       "sessionBusy": "Oturum meşgul",
       "precheckDidNotExit": "Ön kontrol {{seconds}} sn içinde bitmedi.",
       "newWorkspaceDidNotStart": "Yeni çalışma alanı ve ajanı {{seconds}} sn içinde başlamadı.",
       "chatDidNotTakeRun": "Ajanın sohbeti bu çalıştırmayı {{seconds}} sn içinde almadı.",
       "terminalDidNotStart": "Ajanın terminali {{seconds}} sn içinde başlamadı.",
-      "runCancelled": "Orca bitişini görmeden önce iptal edildi.",
+      "runCancelled": "Whale bitişini görmeden önce iptal edildi.",
       "agentDidNotReceiveQueuedPrompt": "{{agent}} kuyruğa alınan bu istemi almadı. Tekrar çalıştırmadan önce sohbeti açın.",
       "agentCouldNotConfirmPromptOpenChatRunningItAgain": "{{agent}} bu çalıştırmanın istemini doğrulayamadı. Tekrar çalıştırmadan önce sohbeti açın.",
       "agentCouldNotConfirmPromptOpenChat": "{{agent}} bu çalıştırmanın istemini doğrulayamadı. Tekrar çalıştırmadan önce sohbeti açın.",
@@ -6892,10 +6892,10 @@
       "agentInterruptedOpenChat": "{{agent}} kesintiye uğradı. Sohbeti açın veya otomasyonu yeniden çalıştırın.",
       "agentDidNotComplete": "{{agent}} bu çalıştırmayı tamamlamadı. Sohbeti açıp tekrar deneyin.",
       "agentDidNotStartSlept": "{{agent}} başlamadı (bilgisayar uyku moduna geçmiş veya başlatma zaman aşımına uğramış olabilir), bu nedenle bu çalıştırmanın istemini hiç almadı. Otomasyonu yeniden çalıştırın.",
-      "agentResultNotRecorded": "Bu çalıştırmanın sonucu kaydedilmeden önce Orca yeniden başlatıldı. Nasıl sonlandığını görmek için {{agent}} sohbetini açın.",
+      "agentResultNotRecorded": "Bu çalıştırmanın sonucu kaydedilmeden önce Whale yeniden başlatıldı. Nasıl sonlandığını görmek için {{agent}} sohbetini açın.",
       "agentCommandMissing": "Otomasyon ajanı başlamadı; bu ana makine komutunu çalıştıramadı ({{missingCommandLine}}).",
       "agentNoResultWithin6h": "{{agent}} 6 saat içinde bir sonuç bildirmedi. Tekrar çalıştırmadan önce sohbeti açın.",
-      "agentUnconfirmedAfterRestart": "{{agent}} Orca yeniden başlatıldıktan sonra bu çalıştırmayı doğrulayamadı. Tekrar çalıştırmadan önce çalışma alanını açın.",
+      "agentUnconfirmedAfterRestart": "{{agent}} Whale yeniden başlatıldıktan sonra bu çalıştırmayı doğrulayamadı. Tekrar çalıştırmadan önce çalışma alanını açın.",
       "agentStoppedReporting": "{{agent}} bu çalıştırmanın sonucunu bildirmeyi durdurdu. Tekrar çalıştırmadan önce sohbeti açın."
     },
     "eventsWontFire": "Yalnızca zamanlamasına göre çalışır: {{connectors}} bağlayıcısı gerekiyor",
@@ -7051,7 +7051,7 @@
             "cursor": {
               "expired": {
                 "label": "Oturum açma süresi doldu",
-                "message": "Orca'nın çalıştığı bilgisayarda bir terminalde cursor-agent login komutunu çalıştırın, ardından kullanım bilgilerini yeniden yüklemeyi deneyin."
+                "message": "Whale'nın çalıştığı bilgisayarda bir terminalde cursor-agent login komutunu çalıştırın, ardından kullanım bilgilerini yeniden yüklemeyi deneyin."
               }
             },
             "usage": {
@@ -7062,8 +7062,8 @@
             "7ad719c4bf": "Sınırlı",
             "e740f92596": "Yenileme başarısız oldu",
             "2c35eca8d4": "Kullanım alınamadı",
-            "d1b7f509ac": "Orca'yı çalıştıran bilgisayarda bir terminalde grok komutunu çalıştırın ve başlamasını bekleyin. İstenirse oturum açmayı tamamlayın, ardından kullanım bilgilerini almayı yeniden deneyin. Sohbet mesajı göndermenize gerek yok.",
-            "a37e8c15d4": "Orca'yı çalıştıran bilgisayarda bir terminalde kimi'yi çalıştırın, başlamasını bekleyin, ardından kullanımı tekrar deneyin.",
+            "d1b7f509ac": "Whale'yı çalıştıran bilgisayarda bir terminalde grok komutunu çalıştırın ve başlamasını bekleyin. İstenirse oturum açmayı tamamlayın, ardından kullanım bilgilerini almayı yeniden deneyin. Sohbet mesajı göndermenize gerek yok.",
+            "a37e8c15d4": "Whale'yı çalıştıran bilgisayarda bir terminalde kimi'yi çalıştırın, başlamasını bekleyin, ardından kullanımı tekrar deneyin.",
             "3d3c9c0c1f": "Claude kullanımı, canlı Claude terminali kimlik bilgilerini döndürdükten sonra yenilenecek.",
             "42fdd4da1d": "Claude oturumu yenileniyor. Ajan oturumları hâlâ açık olabilir.",
             "c06c1d215d": "Ağ isteği başarısız olduğu için Claude kullanımı yenilenemedi.",
@@ -7104,7 +7104,7 @@
           "kimiCredentialsMissingToken": "Kimi kimlik bilgileri dosyasında erişim belirteci yok",
           "kimiQuotaWindowsMissing": "Kimi kullanım yanıtında kota dönemleri belirtilmedi",
           "wslKimiHomeUnavailable": "{{distro}} dağıtımında Kimi ana dizinine erişilemiyor",
-          "kimiSessionExpiredLocal": "Kimi oturumunun süresi doldu. kimi komutunu Orca’nın çalıştığı bilgisayarda çalıştırın, ardından kullanım bilgilerini yeniden almayı deneyin.",
+          "kimiSessionExpiredLocal": "Kimi oturumunun süresi doldu. kimi komutunu Whale’nın çalıştığı bilgisayarda çalıştırın, ardından kullanım bilgilerini yeniden almayı deneyin.",
           "kimiSessionExpiredWsl": "Kimi oturumunun süresi doldu. kimi komutunu WSL ({{distro}}) içinde çalıştırın, ardından kullanım bilgilerini yeniden almayı deneyin.",
           "kimiSessionExpiredWslDefault": "Kimi oturumunun süresi doldu. kimi komutunu varsayılan WSL dağıtımında çalıştırın, ardından kullanım bilgilerini yeniden almayı deneyin.",
           "kimiUsageUnauthorizedHttp": "Kimi kullanım isteği için yetki yok (HTTP {{status}})",
@@ -7112,7 +7112,7 @@
           "grokNotSignedIn": "Grok’ta oturum açılmamış. grok login komutunu çalıştırın.",
           "grokAuthInvalid": "Grok kimlik doğrulama dosyası geçersiz",
           "grokAuthUnreadable": "Grok kimlik doğrulama dosyası okunamadı",
-          "grokSignInExpired": "Grok oturumunun süresi doldu. Orca’nın çalıştığı bilgisayarda grok komutunu çalıştırın ve istenirse oturum açın. Sohbet mesajı göndermeniz gerekmez.",
+          "grokSignInExpired": "Grok oturumunun süresi doldu. Whale’nın çalıştığı bilgisayarda grok komutunu çalıştırın ve istenirse oturum açın. Sohbet mesajı göndermeniz gerekmez.",
           "grokBillingConfigMissing": "Grok faturalandırma yanıtında yapılandırma bilgisi yok",
           "grokBillingUsageMissing": "Grok faturalandırma yanıtında kredi kullanımı bilgisi yok",
           "grokUsageUnauthorizedHttp": "Grok kullanım isteği için yetki yok (HTTP {{status}})",
@@ -7191,7 +7191,7 @@
           "antigravityRateLimited": "Antigravity kullanımı şu anda kullanılamıyor. Antigravity API’si bu hesap için hız sınırı uyguluyor.",
           "antigravityNotEntitled": "Antigravity kullanımı kullanılamıyor. Bu hesap oturum açmış ancak Antigravity kotasına hak sahibi değil.",
           "antigravityServerError": "Antigravity kullanımı şu anda kullanılamıyor. Antigravity API’si sunucu hatası döndürdü.",
-          "antigravityUsageCommandUnsupported": "Antigravity kullanımı kullanılamıyor. Antigravity CLI’nin bu sürümü `/usage` komutunu bir komut yerine istem olarak yanıtlıyor; bu yüzden Orca kota harcamamak için sormayı durdurdu. `agy` aracını güncelleyip Orca’yı yeniden başlatın.",
+          "antigravityUsageCommandUnsupported": "Antigravity kullanımı kullanılamıyor. Antigravity CLI’nin bu sürümü `/usage` komutunu bir komut yerine istem olarak yanıtlıyor; bu yüzden Whale kota harcamamak için sormayı durdurdu. `agy` aracını güncelleyip Whale’yı yeniden başlatın.",
           "antigravityCliStartFailed": "Antigravity kullanımı kullanılamıyor. Antigravity CLI başlatılamadı: {{error}}.",
           "antigravityUnsupportedSystemProxy": "Antigravity kullanımı kullanılamıyor. İşletim sistemi proxy’si `agy` tarafından desteklenmeyen bir protokol (SOCKS4/QUIC) kullanıyor. Ayarlar → Gelişmiş → Ağ altında bir HTTP, HTTPS veya SOCKS5 proxy yapılandırın.",
           "antigravityConflictingSystemProxy": "Antigravity kullanımı kullanılamıyor. İşletim sistemi PAC proxy’si Antigravity’nin kota ve OAuth uç noktalarını farklı proxy’ler üzerinden yönlendiriyor ve `agy` bunları aynı anda temsil edemiyor. Ayarlar → Gelişmiş → Ağ altında tek bir proxy yapılandırın.",
@@ -7226,7 +7226,7 @@
       "reorder": "Yeniden sırala…"
     },
     "list": {
-      "updateOrcaOn": "{{host}} üzerindeki Orca'yı güncelle",
+      "updateWhaleOn": "{{host}} üzerindeki Whale'yı güncelle",
       "cantReach": "{{host}} yanıt vermiyor. Yeniden bağlandığında botları görünür.",
       "waitingFor": "{{host}} bekleniyor…",
       "notConnected": "{{host}} bağlı değil. Bilgisayarınızda kontrol edin.",
@@ -7238,7 +7238,7 @@
       "offline": "Çevrimdışı",
       "offEnd": "{{host}} üzerinde botlar kapalı.",
       "readFailed": "{{host}} üzerindeki Bots yüklenemedi. Yeniden denemek için aşağı çekin.",
-      "updateToSee": "Botlarını görmek için {{host}} üzerinde Orca’yı güncelleyin.",
+      "updateToSee": "Botlarını görmek için {{host}} üzerinde Whale’yı güncelleyin.",
       "showMore": "{{count}} tane daha göster",
       "showMoreBots_one": "{{count}} bot daha göster",
       "showMoreBots_other": "{{count}} bot daha göster",
@@ -7337,8 +7337,8 @@
     },
     "accessDecide": {
       "expired": "Bu istek zaten yanıtlanmış veya süresi dolmuş.",
-      "grantedNotAdded": "Erişim verildi ancak {{person}} henüz listede görünmüyor. Orca bu kişiyi ekleyecek.",
-      "signedOut": "İstekleri yanıtlamak için bilgisayarınızda Orca oturumu açın.",
+      "grantedNotAdded": "Erişim verildi ancak {{person}} henüz listede görünmüyor. Whale bu kişiyi ekleyecek.",
+      "signedOut": "İstekleri yanıtlamak için bilgisayarınızda Whale oturumu açın.",
       "whatTheyCanDoMany": "Yapabilecekleri işlemler"
     },
     "tabs": {
@@ -7383,10 +7383,10 @@
     },
     "host": {
       "errors": {
-        "signedOut": "{{service}} bağlantısını kurmak için {{host}} üzerinde Orca Cloud oturumu açın.",
-        "accountChanged": "{{host}} üzerindeki Orca oturumu değişti. Baştan başlayın.",
-        "notRouted": "{{service}} sayfasının {{host}} üzerindeki Orca tarayıcısında açılması gerekiyor. {{host}} bağlantısını yeniden kurup baştan başlayın.",
-        "updateMobile": "Bu telefondan {{service}} bağlantısı kurmak için Orca Mobile'ı güncelleyin."
+        "signedOut": "{{service}} bağlantısını kurmak için {{host}} üzerinde Whale Cloud oturumu açın.",
+        "accountChanged": "{{host}} üzerindeki Whale oturumu değişti. Baştan başlayın.",
+        "notRouted": "{{service}} sayfasının {{host}} üzerindeki Whale tarayıcısında açılması gerekiyor. {{host}} bağlantısını yeniden kurup baştan başlayın.",
+        "updateMobile": "Bu telefondan {{service}} bağlantısı kurmak için Whale Mobile'ı güncelleyin."
       }
     },
     "slack": {
@@ -7397,10 +7397,10 @@
         "slackUnavailable": "Slack yanıt vermedi. Yeniden deneyin.",
         "slackRefused": "Slack uygulamanın kurulmasına izin vermedi.",
         "slackRefusedReason": "Slack uygulamanın kurulmasına izin vermedi: {{reason}}",
-        "unknownBot": "Bu bot henüz Orca Cloud’da görünmüyor. Bir dakika sonra yeniden deneyin.",
+        "unknownBot": "Bu bot henüz Whale Cloud’da görünmüyor. Bir dakika sonra yeniden deneyin.",
         "wrongWorkspace": "Bu botun Slack uygulaması başka bir çalışma alanında. Önce uygulamayı Slack’ten kaldırın.",
         "notInstalled": "Önce bu botu Slack’e ekleyin.",
-        "unreachable": "Orca Cloud’a ulaşılamadı. Bağlantınızı kontrol edip yeniden deneyin."
+        "unreachable": "Whale Cloud’a ulaşılamadı. Bağlantınızı kontrol edip yeniden deneyin."
       },
       "setup": {
         "checking": "Slack denetleniyor…",
@@ -7419,7 +7419,7 @@
         "approve": "Slack’te onayla",
         "waiting": "Slack bekleniyor…",
         "newLink": "Yeni bağlantı al",
-        "uncertain": "Slack, {{name}} adlı bir uygulama oluşturmuş olabilir ancak Orca bu uygulamayı kullanamıyor. Uygulama Slack’in uygulama ayarlarında görünüyorsa silip kurulumu yeniden başlatın.",
+        "uncertain": "Slack, {{name}} adlı bir uygulama oluşturmuş olabilir ancak Whale bu uygulamayı kullanamıyor. Uygulama Slack’in uygulama ayarlarında görünüyorsa silip kurulumu yeniden başlatın.",
         "uncertainChecked": "Slack’i kontrol ettim: Böyle bir uygulama yok veya uygulamayı sildim",
         "again": "Yeniden kur",
         "tryIt": "Herhangi bir kanalda veya doğrudan mesajda deneyin",
@@ -7449,10 +7449,10 @@
       "postAs": {
         "title": "Şu adla yayımla",
         "changeOn": "{{host}} üzerinde değiştir",
-        "orcaUser": "Orca kullanıcısı",
-        "viaOrca": "{{name}} (Orca aracılığıyla)",
+        "whaleUser": "Whale kullanıcısı",
+        "viaWhale": "{{name}} (Whale aracılığıyla)",
         "sample": "Ardından yayına alın",
-        "linePlain": "Orca’dan bir Slack ileti dizisini yanıtladığınızda {{name}} olarak paylaşılır.",
+        "linePlain": "Whale’dan bir Slack ileti dizisini yanıtladığınızda {{name}} olarak paylaşılır.",
         "approve": "Slack’te onayla",
         "waitingOn": "{{name}} kimliğine geçmek için {{installer}} kişisinin Slack’te onay vermesi gerekiyor.",
         "waiting": "{{name}} kimliğine geçmek için Slack’te onay gerekiyor."
@@ -7465,7 +7465,7 @@
         "label": "Yapılandırma yenileme belirteci",
         "paste": "Yapıştır",
         "accessPasted": "Bu, erişim belirteci (Access Token). Yanındaki yenileme belirtecini (Refresh Token) kopyalayın.",
-        "kept": "Orca Cloud bu belirteci şifreli olarak saklar; böylece bu çalışma alanındaki sonraki botlarınız onu yeniden kullanabilir.",
+        "kept": "Whale Cloud bu belirteci şifreli olarak saklar; böylece bu çalışma alanındaki sonraki botlarınız onu yeniden kullanabilir.",
         "step2Title": "Çalışma alanını seçin",
         "step3Title": "Refresh Token’ı yapıştırın"
       },
@@ -7479,7 +7479,7 @@
         "workspace": "Çalışma alanı"
       },
       "reconnect": {
-        "whyNeeded": "Orca’nın bu çalışma alanı için çalışan bir Slack belirteci yok.",
+        "whyNeeded": "Whale’nın bu çalışma alanı için çalışan bir Slack belirteci yok.",
         "continue": "Devam et",
         "stopped": "Slack, {{host}} sunucusunun kullandığı belirteci artık kabul etmiyor."
       }
@@ -7597,7 +7597,7 @@
       "search": "Projelerde ara",
       "noMatch": "Aramanızla eşleşen proje yok.",
       "remoteShort": "Başka bir sunucuda",
-      "missingShort": "Artık Orca’da yok",
+      "missingShort": "Artık Whale’da yok",
       "remove": "Kaldır",
       "removeProject": "{{project}} projesini kaldır"
     },
@@ -7628,23 +7628,23 @@
       "errors": {
         "off": "Linear desteği yakında geliyor.",
         "replaced": "Linear bağlantısı tamamlanmadı. Sonradan başlatılan bir Linear veya GitHub bağlantısı bu işlemin yerini almış olabilir. Baştan başlayın.",
-        "wrongAccount": "Oturum açma işlemi başka bir Orca hesabından başlatılmış. Linear’ı bu hesaptan yeniden bağlayın.",
-        "alreadyLinked": "Bu Orca hesabı, o çalışma alanında başka bir Linear kullanıcısına bağlı. Önce Linear sayfasındaki ⋯ menüsünden bağlantıyı kaldırın.",
+        "wrongAccount": "Oturum açma işlemi başka bir Whale hesabından başlatılmış. Linear’ı bu hesaptan yeniden bağlayın.",
+        "alreadyLinked": "Bu Whale hesabı, o çalışma alanında başka bir Linear kullanıcısına bağlı. Önce Linear sayfasındaki ⋯ menüsünden bağlantıyı kaldırın.",
         "notAMember": "Linear çalışma alanından kişi seçebilmek için o alanın tam üyesi olmanız gerekir.",
         "rateLimited": "Çok fazla deneme yapıldı. Bir dakika bekleyip yeniden deneyin.",
         "unavailable": "Linear yanıt vermedi. Yeniden deneyin."
       },
       "connection": {
-        "removeNote": "{{workspace}} çalışma alanındaki kişiler artık bota sorun atayamaz. Botun Linear kullanıcı listesi temizlenir. Orca bu çalışma alanında kurulu kalır.",
+        "removeNote": "{{workspace}} çalışma alanındaki kişiler artık bota sorun atayamaz. Botun Linear kullanıcı listesi temizlenir. Whale bu çalışma alanında kurulu kalır.",
         "removeConfirm": "Kaldır",
         "finishSetup": "Kurulumu tamamla"
       },
-      "howToAskPlain": "Bir sorunda @Orca {{handle}} yazarak bottan bahsedin veya bot:{{handle}} etiketini ekleyin.",
+      "howToAskPlain": "Bir sorunda @Whale {{handle}} yazarak bottan bahsedin veya bot:{{handle}} etiketini ekleyin.",
       "setup": {
         "isOn": "{{name}} Linear’a bağlı",
         "checking": "Linear denetleniyor…",
         "retry": "Yeniden deneyin",
-        "install": "Orca henüz {{workspace}} çalışma alanında kurulu değil. Bir Linear yöneticisinin Orca’yı herkes için bir kez kurması yeterlidir.",
+        "install": "Whale henüz {{workspace}} çalışma alanında kurulu değil. Bir Linear yöneticisinin Whale’yı herkes için bir kez kurması yeterlidir.",
         "copyForAdmin": "Yönetici bağlantısını kopyala",
         "installing": "Kurulum bekleniyor…",
         "connectTitle": "Linear'ı bağla",
@@ -7654,7 +7654,7 @@
       },
       "connect": {
         "another": "Başka bir çalışma alanı kullan",
-        "stuck": "Linear’da “Could not find OAuth client” hatasını mı görüyorsunuz? Orca’nın Linear uygulaması henüz bu çalışma alanına açık değil. Uygulamanın sahibi olan çalışma alanının bir yöneticisi, uygulamayı herkese açık hâle getirmeli.",
+        "stuck": "Linear’da “Could not find OAuth client” hatasını mı görüyorsunuz? Whale’nın Linear uygulaması henüz bu çalışma alanına açık değil. Uygulamanın sahibi olan çalışma alanının bir yöneticisi, uygulamayı herkese açık hâle getirmeli.",
         "pick": "Bir Linear çalışma alanı seçin.",
         "handoffPick": "Çalışma alanını seçip Authorize’a tıklayın.",
         "signIn": "Linear’da oturum aç",
@@ -7678,8 +7678,8 @@
       "errors": {
         "off": "GitHub desteği yakında geliyor.",
         "replaced": "GitHub bağlantısı tamamlanmadı. Sonradan başlatılan bir Linear veya GitHub bağlantısı bu işlemin yerini almış olabilir. Baştan başlayın.",
-        "wrongAccount": "Oturum açma işlemi başka bir Orca hesabından başlatılmış. Bu Orca hesabından GitHub ile yeniden oturum açın.",
-        "alreadyLinked": "Bu Orca hesabı başka bir GitHub kullanıcısına bağlı. Önce GitHub sayfasındaki ⋯ menüsünden bağlantıyı kaldırın.",
+        "wrongAccount": "Oturum açma işlemi başka bir Whale hesabından başlatılmış. Bu Whale hesabından GitHub ile yeniden oturum açın.",
+        "alreadyLinked": "Bu Whale hesabı başka bir GitHub kullanıcısına bağlı. Önce GitHub sayfasındaki ⋯ menüsünden bağlantıyı kaldırın.",
         "unavailable": "GitHub yanıt vermedi. Yeniden deneyin."
       },
       "setup": {
@@ -7688,7 +7688,7 @@
         "checking": "GitHub denetleniyor…",
         "retry": "Yeniden deneyin",
         "installing": "Kurulumun tamamlanması veya kuruluş sahiplerinden birinin onay vermesi bekleniyor…",
-        "install": "Orca uygulamasını kur",
+        "install": "Whale uygulamasını kur",
         "finish": "Tamam",
         "connectTitle": "GitHub’a bağlan",
         "close": "Kapat",
@@ -7699,7 +7699,7 @@
         "pushesOnHost": "{{name}}, {{host}} üzerinden kendi Git kimlik bilgilerini kullanarak kod gönderir."
       },
       "connection": {
-        "removeNote": "Kullanıcılar artık GitHub üzerinden bota istekte bulunamaz. Botun GitHub kullanıcı listesi temizlenir. Orca uygulaması kurulu kalır.",
+        "removeNote": "Kullanıcılar artık GitHub üzerinden bota istekte bulunamaz. Botun GitHub kullanıcı listesi temizlenir. Whale uygulaması kurulu kalır.",
         "removeConfirm": "Kaldır",
         "finishSetup": "Kurulumu tamamla",
         "refresh": "Yenile",
@@ -7714,13 +7714,13 @@
       "addMore": "Repository veya kuruluş ekle",
       "checkingInstalls": "GitHub’daki değişiklikler kontrol ediliyor…",
       "connect": {
-        "readsOnly": "Orca yalnızca GitHub kullanıcı adınızı ve kullanıcı kimliğinizi okur.",
-        "requested": "Kuruluş sahiplerinden birine Orca uygulaması için onay isteği gönderildi.",
-        "notInstalled": "Orca uygulaması henüz hiçbir repository'nizde kurulu değil.",
+        "readsOnly": "Whale yalnızca GitHub kullanıcı adınızı ve kullanıcı kimliğinizi okur.",
+        "requested": "Kuruluş sahiplerinden birine Whale uygulaması için onay isteği gönderildi.",
+        "notInstalled": "Whale uygulaması henüz hiçbir repository'nizde kurulu değil.",
         "handoffPick": "Oturum açıp repository'leri seçin.",
         "signIn": "GitHub’da oturum aç",
         "pickSubtitle": "Çalışabileceği repository'leri seçin",
-        "ipAllowList": "Kuruluşunuzun IP izin listesi Orca'yı engelliyor. GitHub kuruluş ayarlarınızda IP allow list altında \"Enable IP allow list configuration for installed GitHub Apps\" seçeneğini açın."
+        "ipAllowList": "Kuruluşunuzun IP izin listesi Whale'yı engelliyor. GitHub kuruluş ayarlarınızda IP allow list altında \"Enable IP allow list configuration for installed GitHub Apps\" seçeneğini açın."
       },
       "allRepositoriesShort": "tüm repository'ler",
       "ghSignedOut": {
@@ -7729,13 +7729,13 @@
       }
     },
     "connect": {
-      "finishOnHost": "{{host}} üzerinde Orca’yı açıp {{service}} bağlantısını tamamlayın.",
+      "finishOnHost": "{{host}} üzerinde Whale’yı açıp {{service}} bağlantısını tamamlayın.",
       "otherComputer": "Başka bir bilgisayardaki bot",
       "askEachTime": "Hangi bot olduğunu sor",
       "account": "Hesap",
       "linkedAs": "Bağlı hesap",
       "defaultBot": "İsteklerim için varsayılan bot",
-      "opensOnHost": "{{host}} üzerindeki Orca tarayıcısında açılır.",
+      "opensOnHost": "{{host}} üzerindeki Whale tarayıcısında açılır.",
       "signedInAs": "{{who}} olarak oturum açıldı",
       "continueOn": "{{host}} üzerinde devam et",
       "openSignInPage": "Oturum açma sayfasını aç",
@@ -7763,8 +7763,8 @@
         "description": "{{bot}} botunun Gmail, Takvim ve Drive hesaplarınıza nasıl giriş yapacağını seçin.",
         "self": "Kendi sunucunuzda",
         "selfNote": "Kendi Google uygulamanız.",
-        "orca": "Orca’da barındırılıyor",
-        "orcaNote": "Google ile oturum açın.",
+        "whale": "Whale’da barındırılıyor",
+        "whaleNote": "Google ile oturum açın.",
         "soon": "Yakında"
       },
       "importFromTeam": "Ekibinizin kurulum dosyasını içe aktarın",
@@ -7812,7 +7812,7 @@
       },
       "disconnect": {
         "title": "{{email}} bağlantısı kesilsin mi?",
-        "revokeNote": "Botlar bu hesabı burada kullanmayı bırakır ve Google, Orca’nın izin verildiği her yerdeki erişimini iptal eder.",
+        "revokeNote": "Botlar bu hesabı burada kullanmayı bırakır ve Google, Whale’nın izin verildiği her yerdeki erişimini iptal eder.",
         "removeOneNote": "Botlar bu hesabı burada kullanmayı bırakır.",
         "removeNote": "Botlar bu hesabı burada kullanmayı bırakır. Bot ayarları korunur; “Google’a bağlan” ile hesabı yeniden açabilirsiniz.",
         "promotes": "{{email}} varsayılan hesap olur.",
@@ -7828,7 +7828,7 @@
       "addAccount": "Başka bir hesap ekle",
       "signIn": "Google’da oturum aç",
       "handoff": "Hesabınızı seçip Allow’a tıklayın.",
-      "signInWarning": "Bu uygulama size ait ve yepyeni olduğu için Google bir uyarı gösterecek. Advanced’e, ardından Go to Orca’ya tıklayın ve sonraki ekrandaki tüm kutuları işaretleyin.",
+      "signInWarning": "Bu uygulama size ait ve yepyeni olduğu için Google bir uyarı gösterecek. Advanced’e, ardından Go to Whale’ya tıklayın ve sonraki ekrandaki tüm kutuları işaretleyin.",
       "signInRun": {
         "failed": "Google oturum açma işlemi başarısız oldu. Yeniden deneyin."
       }
@@ -7838,29 +7838,29 @@
       "pairRequired": "Bu bağlantıyı açmak için bu telefonu bir bilgisayarla eşleyin, ardından bağlantıyı yeniden açın.",
       "pairAction": "Bilgisayar eşleyin",
       "openFailed": "Bu bağlantı açılamadı",
-      "ambiguous": "Bu bot {{names}} üzerinde. İstediğiniz bilgisayarda Orca’yı açıp sohbete gidin.",
-      "ambiguousUnnamed": "Bu bot birden fazla bilgisayarda. İstediğiniz bilgisayarda Orca’yı açıp sohbete gidin.",
+      "ambiguous": "Bu bot {{names}} üzerinde. İstediğiniz bilgisayarda Whale’yı açıp sohbete gidin.",
+      "ambiguousUnnamed": "Bu bot birden fazla bilgisayarda. İstediğiniz bilgisayarda Whale’yı açıp sohbete gidin.",
       "computer": "bilgisayarınız",
-      "updateNeeded": "Bu bağlantıyı açmak için {{names}} üzerinde Orca’yı güncelleyin.",
-      "updateNeededUnnamed": "Bu bağlantıyı açmak için bilgisayarınızda Orca’yı güncelleyin.",
-      "unreachable": "{{names}} ile bağlantı kurulamadı. Birinde Orca’nın çalıştığından emin olun ve yeniden deneyin.",
-      "unreachableUnnamed": "Bilgisayarınızla bağlantı kurulamadı. Orada Orca’nın çalıştığından emin olun ve yeniden deneyin.",
-      "unreachableUnnamedMany": "Bilgisayarlarınızla bağlantı kurulamadı. Birinde Orca’nın çalıştığından emin olun ve yeniden deneyin.",
+      "updateNeeded": "Bu bağlantıyı açmak için {{names}} üzerinde Whale’yı güncelleyin.",
+      "updateNeededUnnamed": "Bu bağlantıyı açmak için bilgisayarınızda Whale’yı güncelleyin.",
+      "unreachable": "{{names}} ile bağlantı kurulamadı. Birinde Whale’nın çalıştığından emin olun ve yeniden deneyin.",
+      "unreachableUnnamed": "Bilgisayarınızla bağlantı kurulamadı. Orada Whale’nın çalıştığından emin olun ve yeniden deneyin.",
+      "unreachableUnnamedMany": "Bilgisayarlarınızla bağlantı kurulamadı. Birinde Whale’nın çalıştığından emin olun ve yeniden deneyin.",
       "missing": "Eşlenmiş bilgisayarlarınızda bu bot yok.",
       "offline": "{{name}} çevrimdışı. Yeniden bağlandığında bağlantıyı tekrar açın.",
       "offlineUnnamed": "Bilgisayarınız çevrimdışı. Yeniden bağlandığında bağlantıyı tekrar açın.",
       "chatOpenFailed": "{{name}} bu sohbeti açamadı. Bağlantıyı yeniden deneyin.",
       "chatOpenFailedUnnamed": "Bilgisayarınız bu sohbeti açamadı. Bağlantıyı yeniden deneyin.",
-      "unreachableSingle": "{{name}} ile bağlantı kurulamadı. Orada Orca’nın çalıştığından emin olun ve yeniden deneyin.",
+      "unreachableSingle": "{{name}} ile bağlantı kurulamadı. Orada Whale’nın çalıştığından emin olun ve yeniden deneyin.",
       "workspaceUnavailable": "Bu sohbetin çalışma alanı artık {{name}} üzerinde kullanılamıyor.",
       "workspaceUnavailableUnnamed": "Bu sohbetin çalışma alanı artık bilgisayarınızda kullanılamıyor.",
-      "updateOrca": "Orca’yı güncelle",
+      "updateWhale": "Whale’yı güncelle",
       "openRequestFailed": "İstek açılamadı",
       "botNotFound": "Bot bulunamadı",
       "openOn": "{{name}} öğesini şurada aç",
-      "needsNewerOrca": "Bu bağlantıyı açmak daha yeni bir sürüm gerektirir.",
+      "needsNewerWhale": "Bu bağlantıyı açmak daha yeni bir sürüm gerektirir.",
       "itemNotOpened": "Bu açılamıyor",
-      "itemNotOwner": "Bu iş, sahibinin Orca’sında izleniyor. Yalnızca ajanın sahibi açabilir.",
+      "itemNotOwner": "Bu iş, sahibinin Whale’sında izleniyor. Yalnızca ajanın sahibi açabilir.",
       "itemMissing": "O öğe bu bilgisayarda yok."
     },
     "settings": {
@@ -7887,8 +7887,8 @@
       "whoCanAsk": "Kimler sorabilir",
       "deleteBot": "Botu sil…",
       "accountChecking": "Kontrol ediliyor…",
-      "signedOut": "Orca oturumu kapatıldı",
-      "orcaAccount": "Orca hesabı",
+      "signedOut": "Whale oturumu kapatıldı",
+      "whaleAccount": "Whale hesabı",
       "folder": "Klasör",
       "copyPath": "Yolu kopyala",
       "withAccess": "{{service}}: erişimi olan {{people}}",
@@ -7898,7 +7898,7 @@
       "model": "Model",
       "effort": "Çaba",
       "modelDefault": "Varsayılan",
-      "signInChanged": "Orca oturumu değişti",
+      "signInChanged": "Whale oturumu değişti",
       "sameAsChatsDetail": "Sohbet izin ayarınızı kullanır.",
       "needsPermissionDetail": "Bot veya bir çalışan onayınıza ihtiyaç duyduğunda.",
       "taskCompleteDetail": "Bir ileti dizisi, otomasyon veya çalışan tamamlandığında.",
@@ -7969,10 +7969,10 @@
       "github": "Botu @ ile anarak ona iş verin ve GitHub olaylarında otomasyon başlatın.",
       "heading": "Bir hizmet bağla",
       "connected": "Bağlandı",
-      "paused": "{{host}} üzerinde Orca oturumu açılana kadar duraklatıldı.",
-      "onComputer": "Bağlantıyı kurmak için bilgisayarınızda Orca’yı açıp bu sohbetteki kartı kullanın.",
-      "addGitHubAccess": "Repository veya kuruluş eklemek için bilgisayarınızda Orca’yı açıp bu sohbetteki kartı kullanın.",
-      "addWorkspace": "Başka bir çalışma alanı eklemek için bilgisayarınızda Orca’yı açıp bu sohbetteki kartı kullanın.",
+      "paused": "{{host}} üzerinde Whale oturumu açılana kadar duraklatıldı.",
+      "onComputer": "Bağlantıyı kurmak için bilgisayarınızda Whale’yı açıp bu sohbetteki kartı kullanın.",
+      "addGitHubAccess": "Repository veya kuruluş eklemek için bilgisayarınızda Whale’yı açıp bu sohbetteki kartı kullanın.",
+      "addWorkspace": "Başka bir çalışma alanı eklemek için bilgisayarınızda Whale’yı açıp bu sohbetteki kartı kullanın.",
       "connect": "{{service}} hizmetine bağlan"
     },
     "groups": {
@@ -8065,8 +8065,8 @@
       "remoteMayAnswer": "{{computer}} üzerinde hâlâ yanıt verebilir.",
       "remoteShortened": "Kısaltıldı. Yanıtın tamamı {{computer}} üzerinde.",
       "needsLocalBot": "Bu grubun bu bilgisayarda en az bir botu olmalı.",
-      "remoteOnComputer": "Başka bilgisayarlardaki botları eklemek veya kaldırmak için {{host}} üzerinde Orca’yı açın.",
-      "peerNeedsNewerOrca": "Botlarını bir gruba eklemek için daha yeni bir sürüm gerekiyor.",
+      "remoteOnComputer": "Başka bilgisayarlardaki botları eklemek veya kaldırmak için {{host}} üzerinde Whale’yı açın.",
+      "peerNeedsNewerWhale": "Botlarını bir gruba eklemek için daha yeni bir sürüm gerekiyor.",
       "stoppedBeforeReply": "Yanıt vermeden önce durduruldu",
       "noReply": "Yanıt vermeden sona erdi",
       "continuedInNextMessage": "Sonraki mesajınızla devam etti",
@@ -8098,7 +8098,7 @@
       },
       "blank": "Boş bot",
       "blankLine": "İlk sohbette bota görevini anlatın.",
-      "byOrca": "{{category}} · Orca tarafından hazırlandı",
+      "byWhale": "{{category}} · Whale tarafından hazırlandı",
       "originTemplateNamed": "{{template}} şablonundan",
       "noMatch": "“{{query}}” ile eşleşen şablon yok",
       "pr-review": {
@@ -8152,8 +8152,8 @@
       "unreviewed-work": {
         "name": "İncelenmemiş ajan çalışmaları",
         "line": "Ajanların tamamladığı ve henüz kimsenin incelemediği işlerin günlük listesi.",
-        "firstChat": "Ajanın çalışmasını tamamladığı, ancak değişiklikleri henüz ne incelediğiniz ne de pull request'e dönüştürdüğünüz çalışma alanlarını listeler. Orca, bir ajan sizi beklediğinde zaten haber verir; burada tamamlanan işleri görürsünüz.",
-        "watches": "Orca çalışma alanlarınız",
+        "firstChat": "Ajanın çalışmasını tamamladığı, ancak değişiklikleri henüz ne incelediğiniz ne de pull request'e dönüştürdüğünüz çalışma alanlarını listeler. Whale, bir ajan sizi beklediğinde zaten haber verir; burada tamamlanan işleri görürsünüz.",
+        "watches": "Whale çalışma alanlarınız",
         "does": "Ajanın işini bitirdiği ancak değişikliklerin henüz ne incelendiği ne de pull request olarak açıldığı çalışma alanlarını listeler.",
         "reports": "Hafta içi saat 09.00'da, burada",
         "example1": "mobile-pairing dün tamamlandı. 340 satırlık bir diff var; pull request açılmadı.",
@@ -8169,7 +8169,7 @@
         "name": "Çalışma alanı temizliği",
         "line": "Tamamlanmış veya terk edilmiş çalışma alanlarını bulur ve kaldırmayı önerir.",
         "firstChat": "Pull request'i merge edilmiş veya iki haftadır değişmemiş çalışma alanlarını, henüz commit edilmemiş değişiklikleriyle birlikte listeler. Yalnızca seçtiklerinizi kaldırır.",
-        "watches": "Orca çalışma alanlarınız ve bunların pull request'leri",
+        "watches": "Whale çalışma alanlarınız ve bunların pull request'leri",
         "does": "Tamamlanmış ya da terk edilmiş çalışma alanlarıyla commit edilmemiş değişiklikleri listeler. Yalnızca seçtiğiniz alanları kaldırır.",
         "reports": "Cuma günleri saat 16.00'da, burada",
         "example1": "6 çalışma alanında iş tamamlandı: İlgili pull request'ler bu hafta merge edildi.",
@@ -8834,7 +8834,7 @@
       "resume": "Devam ettir",
       "pause": "Duraklat",
       "more": "Diğer işlemler",
-      "orphanedNote": "{{bot}} botunun Orca'sı bu otomasyonu artık listelemiyor, bu yüzden çağrılar çalıştırılmıyor.",
+      "orphanedNote": "{{bot}} botunun Whale'sı bu otomasyonu artık listelemiyor, bu yüzden çağrılar çalıştırılmıyor.",
       "url": "URL",
       "copy": "Kopyala",
       "copyUrl": "URL'yi kopyala",
@@ -8871,9 +8871,9 @@
         "changeTitle": "İmzalama sırrını değiştir",
         "addTitle": "İmzalama sırrı ekle",
         "sender": "Gönderici",
-        "modeGenerate": "Orca bir tane oluşturur",
+        "modeGenerate": "Whale bir tane oluşturur",
         "modePaste": "Göndericininkini yapıştır",
-        "generateNote": "Bu sırrı Orca oluşturur. Ardından onu {{sender}} içine kopyalarsınız.",
+        "generateNote": "Bu sırrı Whale oluşturur. Ardından onu {{sender}} içine kopyalarsınız.",
         "paste": "{{sender}} sırrı",
         "save": "Kaydet",
         "saved": "İmzalama sırrı kaydedildi",
@@ -8977,7 +8977,7 @@
       },
       "copiedKey": "Anahtar kopyalandı",
       "back": "Webhook'lara dön",
-      "needsNewerOrca": "Webhook'lar daha yeni bir sürüm gerektirir.",
+      "needsNewerWhale": "Webhook'lar daha yeni bir sürüm gerektirir.",
       "startsAutomation": "“{{automation}}” · {{results}}"
     },
     "errors": {
@@ -8994,9 +8994,9 @@
       "reading": "Kurulumunuz tanınıyor…",
       "read": "Kurulumunuz tanınıyor",
       "namesMore": "{{names}} ve {{count}} tane daha",
-      "projectsReading": "Projeler: Orca'da neleriniz olduğuna bakılıyor…",
+      "projectsReading": "Projeler: Whale'da neleriniz olduğuna bakılıyor…",
       "projectsDone": "Projelerinize bakıldı",
-      "projectsNone": "Orca'da henüz proje yok",
+      "projectsNone": "Whale'da henüz proje yok",
       "projectsOne": "1 proje bulundu: {{names}}",
       "projectsMany": "{{count}} proje bulundu: {{names}}",
       "githubReading": "GitHub: açık PR'larınız okunuyor…",
@@ -9026,7 +9026,7 @@
     "picture": {
       "invalid": "Bu görsel kullanılamadı. PNG veya JPG bir görsel seçin.",
       "permissionDenied": "Fotoğraflara erişim izni reddedildi",
-      "unreadable": "Orca bu görseli okuyamıyor. PNG veya JPEG deneyin.",
+      "unreadable": "Whale bu görseli okuyamıyor. PNG veya JPEG deneyin.",
       "colorSky": "Gök Mavisi",
       "colorWhite": "Beyaz",
       "colorPink": "Pembe",
@@ -9100,7 +9100,7 @@
         "needsSignIn": "Giriş gerekli",
         "finishInBrowser": "Tarayıcıda tamamla",
         "finishing": "Oturum açma tamamlanıyor…",
-        "updateHost": "{{host}} üzerindeki Orca'yı güncelle",
+        "updateHost": "{{host}} üzerindeki Whale'yı güncelle",
         "cantReach": "Ulaşılamıyor",
         "unsupported": "Bu uygulama henüz desteklenmiyor"
       },
@@ -9119,7 +9119,7 @@
         "step2": "Adresi kopyalayın",
         "step2Detail": "Son sayfa yüklenmeyecek. Bu normaldir. Adresini kopyalayın.",
         "step3": "Buraya yapıştırın",
-        "step3Detail": "Orca, oturum açma işlemini {{host}} üzerinde tamamlar.",
+        "step3Detail": "Whale, oturum açma işlemini {{host}} üzerinde tamamlar.",
         "title": "{{app}} oturumu aç",
         "pastePlaceholder": "Adresi yapıştırın",
         "open": "Oturum açma sayfasını aç",
@@ -9144,7 +9144,7 @@
         "unsupported": "Bu uygulama henüz desteklenmiyor.",
         "unavailable": "Bu uygulamaya ulaşılamıyor. Adresi kontrol edip yeniden deneyin.",
         "noTool": "Bu botta artık o araç yok.",
-        "desktopOnly": "{{host}} üzerindeki Orca’dan oturum açın.",
+        "desktopOnly": "{{host}} üzerindeki Whale’dan oturum açın.",
         "denied": "Erişime izin verilmedi.",
         "expired": "Oturum açmanın süresi doldu. Yeniden deneyin.",
         "couldNotSignIn": "Oturum açılamadı. Yeniden deneyin."
@@ -9182,7 +9182,7 @@
       "valueNew": "Yeni değer",
       "valueSaved": "Kaydedildi",
       "hostMcpServers": "MCP sunucularınız",
-      "signInNeedsNewerOrca": "Uygulamalarda oturum açmak daha yeni bir sürüm gerektirir.",
+      "signInNeedsNewerWhale": "Uygulamalarda oturum açmak daha yeni bir sürüm gerektirir.",
       "lostLogin": "Kayıtlı oturum açma bilgisi veya anahtar eksik"
     },
     "handToBot": {
@@ -9238,7 +9238,7 @@
       "makeNew": "Bunun yerine yeni bir bot oluştur",
       "update": "{{bot}} botunu güncelle",
       "updateDraft": "{{app}} içindeki {{name}} kaynağına eklenen yenilikleri aktarın.",
-      "needsNewerOrca": "Bot içe aktarmak daha yeni bir sürüm gerektirir."
+      "needsNewerWhale": "Bot içe aktarmak daha yeni bir sürüm gerektirir."
     },
     "saveFailed": "Kaydedilemedi",
     "chats": {
@@ -9303,10 +9303,10 @@
       "files": "Dosyalar"
     },
     "failures": {
-      "itemsReadOnly": "Bu Orca, öğelerinizi en son değiştiren Orca’dan daha eski. Öğeleri düzenlemek için Orca’yı güncelleyin.",
+      "itemsReadOnly": "Bu Whale, öğelerinizi en son değiştiren Whale’dan daha eski. Öğeleri düzenlemek için Whale’yı güncelleyin.",
       "lookUnfinished": "Son göz atma tamamlanmadı.",
       "lookTimedOut": "Son göz atma {{minutes}} dk sonra durduruldu.",
-      "lookInterrupted": "Son göz atma sırasında Orca durdu.",
+      "lookInterrupted": "Son göz atma sırasında Whale durdu.",
       "lookCouldNotStart": "Son göz atma başlatılamadı.",
       "lookAsleep": "Bu bilgisayar uykudayken son göz atma kaçırıldı.",
       "tidyUpUnfinished": "Son toparlama tamamlanmadı.",
@@ -9315,11 +9315,11 @@
       "tidyUpAsleep": "Bu bilgisayar uykudayken son toparlama kaçırıldı.",
       "tidyUpUnreadChats": "Son toparlama sohbetlerini okuyamadığı için çalışmadı.",
       "tidyUpNoDraft": "Son toparlama yeni bir MEMORY.md ile yanıt vermedi.",
-      "tidyUpNoOps": "Son toparlamanın yanıtı, Orca'nın okuyabileceği bir değişiklik listesi değildi.",
-      "tidyUpAllSkipped": "Orca son toparlamanın istediği her değişikliği atladı, bu yüzden hiçbir şey değişmedi. ({{detail}})",
+      "tidyUpNoOps": "Son toparlamanın yanıtı, Whale'nın okuyabileceği bir değişiklik listesi değildi.",
+      "tidyUpAllSkipped": "Whale son toparlamanın istediği her değişikliği atladı, bu yüzden hiçbir şey değişmedi. ({{detail}})",
       "tidyUpNotListLines": "Son toparlama çalışmadı: MEMORY.md'de liste satırı olmayan birkaç satırdan fazlası var ve toparlama yalnızca liste satırlarını okur.",
-      "tidyUpMovedOnly": "Son toparlama durum satırlarını memory/journal/ klasörüne taşıdı, ancak Orca yanıtın geri kalanını kullanamadı. ({{detail}})",
-      "tidyUpBadTopic": "Son toparlama, Orca'nın yazamadığı bir konu dosyası belirtti, bu yüzden hiçbir şey değişmedi.",
+      "tidyUpMovedOnly": "Son toparlama durum satırlarını memory/journal/ klasörüne taşıdı, ancak Whale yanıtın geri kalanını kullanamadı. ({{detail}})",
+      "tidyUpBadTopic": "Son toparlama, Whale'nın yazamadığı bir konu dosyası belirtti, bu yüzden hiçbir şey değişmedi.",
       "tidyUpTooLong": "Son toparlamanın MEMORY.md dosyası {{max}} satırı aştı ve kısalmadı, bu yüzden hiçbir şey değişmedi.",
       "tidyUpTooManyRemoved": "Son toparlama aynı anda çok fazla satır çıkardı, bu yüzden hiçbir şey değişmedi.",
       "tidyUpTooManyAdded": "Son toparlama aynı anda çok fazla yeni satır ekledi, bu yüzden hiçbir şey değişmedi.",
@@ -9333,9 +9333,9 @@
       "toolSavedValueGone": "Bu kayıtlı değer artık kullanılamıyor. Yeniden girin veya satırını kaldırın.",
       "toolValueMissing": "Her satıra bir değer girin veya satırı kaldırın.",
       "toolCredentialsUnreadable": "Botun kayıtlı araç kimlik bilgileri okunamıyor. Aracın değerlerini yeniden girin.",
-      "toolSignInManaged": "Bu araçta oturumu Orca açar. Bunun yerine oturumunu açın veya kapatın.",
-      "toolCredentialsRaced": "Botun araç kimlik bilgileri başka bir Orca'da değişti. Tekrar deneyin.",
-      "toolSourceManaged": "Bu aracı Orca yönetiyor. Kurduğunuz yerden değiştirin.",
+      "toolSignInManaged": "Bu araçta oturumu Whale açar. Bunun yerine oturumunu açın veya kapatın.",
+      "toolCredentialsRaced": "Botun araç kimlik bilgileri başka bir Whale'da değişti. Tekrar deneyin.",
+      "toolSourceManaged": "Bu aracı Whale yönetiyor. Kurduğunuz yerden değiştirin.",
       "toolValuesUnmoved": "Bir araç hâlâ kayıtlı değerlerini tutuyor. Taşımak için botun araçlarını yeniden açın.",
       "googleAccountsChanged": "Google hesapları siz açtıktan sonra değişti. Hesapları kontrol edip yeniden kaydedin.",
       "toolCodexCheckFailed": "Codex araçları denetleyemedi veya bağlayamadı. Kurulumunu kontrol edip tekrar deneyin.",
@@ -9351,7 +9351,7 @@
       "toolSignInEnded": "Oturum açma zaten sona ermiş veya zaman aşımına uğramıştı. Bağlan ile yeniden başlatın.",
       "toolNotFound": "Bu botta {{name}} adlı bir araç yok.",
       "toolNeedsNoSignIn": "{{name}} kayıtlı değerlerini kullanır ve oturum açması gerekmez.",
-      "toolSignInAgentUnsupported": "Orca, {{name}} için yalnızca Claude Code ve Codex'te oturum açar. Bunun yerine oturum açma değerleriyle ekleyin.",
+      "toolSignInAgentUnsupported": "Whale, {{name}} için yalnızca Claude Code ve Codex'te oturum açar. Bunun yerine oturum açma değerleriyle ekleyin.",
       "toolCodexNoSignInPage": "Codex, {{name}} için bir oturum açma sayfası vermedi.",
       "toolClaudeSignInFailed": "Claude, {{name}} için oturum açmayı başlatamadı.",
       "toolClaudeNoSignInPage": "Claude, {{name}} için bir oturum açma sayfası açmadı.",
@@ -9370,7 +9370,7 @@
       "groupNeedsLocalBot": "Bu grubun bu bilgisayarda en az bir bota ihtiyacı var.",
       "groupNameTaken": "{{name}} zaten bu grupta. Bahsetmelerin karışmaması için üyelerin farklı adları olmalı.",
       "groupPostFromHost": "Başka bilgisayarlarda botları olan bir gruba göndermek için {{host}} kullanın.",
-      "groupPeerTooOld": "Botlarını bir gruba eklemek için {{host}} üzerindeki Orca'yı güncelleyin.",
+      "groupPeerTooOld": "Botlarını bir gruba eklemek için {{host}} üzerindeki Whale'yı güncelleyin.",
       "groupRelayedWslHost": "Başka bir bilgisayarın WSL ana bilgisayarındaki botlar yalnızca aynı ana bilgisayardaki botlarla bir grupta olabilir.",
       "attachmentUnreadable": "{{name}} okunamıyor.",
       "attachmentTooLarge": "{{name}}, {{maxMb}} MB'tan büyük.",
@@ -9397,7 +9397,7 @@
       "groupRemoteUnreachableRetry": "{{host}} cihazına ulaşılamadı. {{detail}} Yeniden denemek için tekrar gönderin.",
       "composioKeyCantCreateSessions": "Bu Composio anahtarı oturum oluşturamıyor. {{permission}} izni gerekir.",
       "composioKeyNeedsPermission": "Bu Composio anahtarında bir izin eksik. {{permission}} izni gerekir.",
-      "composioKeyMissingPermission": "Bu Composio anahtarında Orca'nın ihtiyaç duyduğu bir izin eksik."
+      "composioKeyMissingPermission": "Bu Composio anahtarında Whale'nın ihtiyaç duyduğu bir izin eksik."
     },
     "automations": {
       "paused": "Duraklatıldı",
@@ -9539,7 +9539,7 @@
         "originAnonymous": "Paylaşılan bağlantıdan",
         "back": "Geri",
         "continue": "Devam et",
-        "linkPlaceholder": "https://app.orca.dev/bots/share/…",
+        "linkPlaceholder": "https://app.whale.dev/bots/share/…",
         "link": "Bağlantı",
         "paste": "Yapıştır",
         "have": "Bu bot zaten sizde var",
@@ -9584,9 +9584,9 @@
       "safetyCheck": "Güvenlik denetimi",
       "done": "Tamam",
       "waitingSignIn": "Tarayıcınızda oturum açmanız bekleniyor",
-      "signInFor": "{{host}} üzerinde Orca oturumu açar.",
+      "signInFor": "{{host}} üzerinde Whale oturumu açar.",
       "cancelSignIn": "Oturum açmayı iptal et",
-      "signIn": "Paylaşmak için Orca’da oturum açın.",
+      "signIn": "Paylaşmak için Whale’da oturum açın.",
       "signInToPublish": "Yayımlamak için oturum aç",
       "reload": "Yeniden yükle",
       "updateLink": "Bağlantıyı güncelle",
@@ -9643,14 +9643,14 @@
         "prepareAgain": "Bu arada bot başka bir pencereden paylaşıldı. “Botu paylaş”ı yeniden açın.",
         "stopped": "Bu bağlantı devre dışı bırakıldı. Yeni bağlantı oluşturmak için yeniden yayımlayın.",
         "moved": "Bu bağlantı başka bir yerde güncellendi. Güncel hâlini görmek için “Botu paylaş”ı yeniden açın.",
-        "unavailable": "Orca Cloud henüz bot paylaşımını desteklemiyor.",
-        "avatarRefused": "Orca Cloud botun görselini kabul etmedi. Başka bir görsel seçip yeniden deneyin.",
+        "unavailable": "Whale Cloud henüz bot paylaşımını desteklemiyor.",
+        "avatarRefused": "Whale Cloud botun görselini kabul etmedi. Başka bir görsel seçip yeniden deneyin.",
         "tooLarge": "Bu bot paylaşılamayacak kadar büyük. Bazı bellek dosyalarını veya becerileri paylaşım dışında bırakıp yeniden deneyin.",
-        "unreachable": "Orca Cloud'a ulaşılamadı. Bağlantınızı kontrol edip yeniden deneyin.",
-        "newerSchema": "Bu paylaşılan botu açmak için Orca'yı güncelleyin.",
+        "unreachable": "Whale Cloud'a ulaşılamadı. Bağlantınızı kontrol edip yeniden deneyin.",
+        "newerSchema": "Bu paylaşılan botu açmak için Whale'yı güncelleyin.",
         "packageInvalid": "Bu paylaşılan bot açılamadı. Paylaşan kişiden yeni bir bağlantı isteyin."
       },
-      "reconnect": "Paylaşmak için Orca’da yeniden oturum açın.",
+      "reconnect": "Paylaşmak için Whale’da yeniden oturum açın.",
       "flag": {
         "secret": "Gizli bilgi",
         "pipeToShell": "İndirilen bir betiği çalıştırır",
@@ -9767,7 +9767,7 @@
       "takesOverList": "{{names}} için yönetimi devralır. Ajanları çalışmaya devam eder.",
       "runsOn": "Çalıştığı cihaz",
       "cantReach": "{{host}} yanıt vermiyor. Başka bir bilgisayar seçin.",
-      "otherAccount": "{{host}} kendi Orca hesabını ({{email}}) kullanır. Bu bilgisayardaki botlar, bu hesap adına paylaşım yapar ve bağlantı kurar.",
+      "otherAccount": "{{host}} kendi Whale hesabını ({{email}}) kullanır. Bu bilgisayardaki botlar, bu hesap adına paylaşım yapar ve bağlantı kurar.",
       "agent": "Ajan",
       "computer": "Bilgisayar",
       "computerMessage": "Botun çalıştığı yer.",
@@ -9775,9 +9775,9 @@
       "noAgent": "Yok",
       "noChatAgents": "{{host}} üzerinde kullanılabilir sohbet ajanı yok.",
       "botsOffOn": "{{host}} üzerinde botlar kapalı",
-      "updateDesktopFirst": "Önce {{host}} üzerinde Orca’yı güncelleyin",
+      "updateDesktopFirst": "Önce {{host}} üzerinde Whale’yı güncelleyin",
       "checking": "Kontrol ediliyor…",
-      "longerPurposeNeedsNewerOrca": "Ne için olduğu 200 karakteri aşıyor. Kısaltın ya da daha uzunları için güncelleyin.",
+      "longerPurposeNeedsNewerWhale": "Ne için olduğu 200 karakteri aşıyor. Kısaltın ya da daha uzunları için güncelleyin.",
       "agentAsked": "{{bot}}, {{agent}} ajanını istedi.",
       "agentAskedUnavailableOn": "{{bot}}, {{agent}} ajanını istedi ancak {{computer}} bu ajanı çalıştıramıyor."
     },
@@ -9830,7 +9830,7 @@
   },
   "hostMutation": {
     "renameOffline": "{{host}} çevrimdışı. Metniniz, kaydedebilene kadar burada kalır.",
-    "renameUnconfirmed": "Henüz doğrulanmadı. {{host}} yeniden bağlandığında Orca adı kontrol edecek.",
+    "renameUnconfirmed": "Henüz doğrulanmadı. {{host}} yeniden bağlandığında Whale adı kontrol edecek.",
     "saving": "Kaydediliyor",
     "serverUnreachable": "Sunucusuna ulaşılamıyor."
   },
@@ -9904,7 +9904,7 @@
       "clear": "Temizle"
     },
     "activity": {
-      "needsWindow": "Güncellenemedi. {{desktop}} üzerinde Orca’yı açın.",
+      "needsWindow": "Güncellenemedi. {{desktop}} üzerinde Whale’yı açın.",
       "failed": "Ajan listesi güncellenemedi."
     },
     "filterSheet": {
@@ -9982,8 +9982,8 @@
     "signIn": "Oturum aç",
     "projectsOnly": "Yalnızca {{projects}}",
     "moreFor": "{{name}} için diğer işlemler",
-    "moveToOrca": "Orca'ya taşı",
-    "copyToOrca": "Orca'ya kopyala",
+    "moveToWhale": "Whale'ya taşı",
+    "copyToWhale": "Whale'ya kopyala",
     "signInAgain": "Yeniden oturum aç",
     "signOut": "Oturumu kapat",
     "workspaces": "Çalışma alanları",
@@ -10017,14 +10017,14 @@
     "restartAction": "Yeniden başlat",
     "restarted": "{{count}} oturum yeniden başlatıldı",
     "agentFileTitle": "{{server}}, {{agent}} için açılsın mı?",
-    "agentFileMessage": "Orca, MCP sunucularınızı {{agent}} ajanının ayar dosyasında ({{file}}) tutacak. Kendi girdileriniz olduğu gibi kalır.",
-    "agentFilesMessage": "Orca, MCP sunucularınızı bu ajanların ayar dosyalarında tutacak. Kendi girdileriniz olduğu gibi kalır.",
+    "agentFileMessage": "Whale, MCP sunucularınızı {{agent}} ajanının ayar dosyasında ({{file}}) tutacak. Kendi girdileriniz olduğu gibi kalır.",
+    "agentFilesMessage": "Whale, MCP sunucularınızı bu ajanların ayar dosyalarında tutacak. Kendi girdileriniz olduğu gibi kalır.",
     "allow": "İzin ver",
     "removeTitle": "{{name}} kaldırılsın mı?",
     "removeMessageSavedData": "Bu sunucuyu kullanan oturumlar erişimi hemen kaybedebilir. Bu işlem, bu sunucu için kaydedilmiş üstbilgileri, ortam değişkenlerini veya oturum açma bilgilerini silebilir. Bu durumda erişimi geri almak için bunları yeniden girmeniz veya yeniden oturum açmanız gerekebilir.",
     "remove": "Kaldır",
-    "moveTitle": "{{name}}, Orca'ya taşınsın mı?",
-    "moveMessage": "Orca, bu ana makinenin MCP sunucu listesinde yeni veya mevcut bir girdi kullanır. Uygun kopyaları {{agents}} ayarlarından kaldırmaya çalışır. Orca, bir ayar dosyasından girdi kaldırmadan önce o dosyayı yedekler.",
+    "moveTitle": "{{name}}, Whale'ya taşınsın mı?",
+    "moveMessage": "Whale, bu ana makinenin MCP sunucu listesinde yeni veya mevcut bir girdi kullanır. Uygun kopyaları {{agents}} ayarlarından kaldırmaya çalışır. Whale, bir ayar dosyasından girdi kaldırmadan önce o dosyayı yedekler.",
     "move": "Taşı",
     "workspacesCount": "{{count}} çalışma alanı",
     "workspacesAllButCount": "{{count}} hariç tümü",
@@ -10133,42 +10133,42 @@
   },
   "hostCopy": {
     "transcriptUnavailable": "Döküm kullanılamıyor",
-    "mcpServerRemoved": "Orca bu sunucuyu kaldırdı. Bir sonraki mesajınız sohbeti bu sunucu olmadan yeniden başlatacaktır.",
+    "mcpServerRemoved": "Whale bu sunucuyu kaldırdı. Bir sonraki mesajınız sohbeti bu sunucu olmadan yeniden başlatacaktır.",
     "antigravitySigningInSelectLater": "Antigravity oturum açıyor. Tamamlandıktan sonra bir hesap seçin.",
     "antigravityIdentifyUnreachable": "Antigravity hesabını tanımlamak için Google’a ulaşılamadı; hiçbir şey kaydedilmedi.",
     "antigravityKeychainUnanswered": "Anahtar zinciri yanıt vermedi. Kilidini açıp tekrar deneyin.",
-    "antigravityKeychainDenied": "Orca’nın anahtar zincirindeki agy oturumuna erişimi reddedildi. Hesapları göstermek veya değiştirmek için istendiğinde izin verin.",
+    "antigravityKeychainDenied": "Whale’nın anahtar zincirindeki agy oturumuna erişimi reddedildi. Hesapları göstermek veya değiştirmek için istendiğinde izin verin.",
     "antigravityMultipleSignInRequests": "Antigravity birden fazla Google oturum açma isteği başlattı.",
-    "orcaAccountOrgPolicyInvalid": "Bu cihazda geçersiz bir kuruluş politikası var ({{error}}). BT yöneticinizle iletişime geçin.",
-    "orcaAccountOrgNotApproved": "Bu cihaz kuruluşunuz tarafından yönetiliyor. Onaylı bir kuruluşa ait hesapla oturum açın.",
+    "whaleAccountOrgPolicyInvalid": "Bu cihazda geçersiz bir kuruluş politikası var ({{error}}). BT yöneticinizle iletişime geçin.",
+    "whaleAccountOrgNotApproved": "Bu cihaz kuruluşunuz tarafından yönetiliyor. Onaylı bir kuruluşa ait hesapla oturum açın.",
     "gitAmInProgress": "Commit yapmadan önce devam eden git am işlemini tamamlayın veya iptal edin.",
     "noMergeInProgress": "Devam eden bir birleştirme yok.",
-    "googleSignInNetwork": "Orca bu bilgisayardan Google’a ulaşamadı. VPN, proxy veya HTTPS denetiminizi kontrol edip tekrar deneyin.",
-    "googleSignInInvalidClient": "Google bu uygulamanın istemci gizli anahtarını reddetti. İstemci dosyasını yeniden indirip Orca’ya aktarın.",
-    "googleSignInInvalidGrant": "Google bu oturum açma işleminin zaten kullanıldığını veya süresinin dolduğunu bildiriyor. Orca’da yeniden başlatın.",
-    "googleSignInRefused": "Google oturum açma işlemini tamamlamadı. Orca’da yeniden başlatın.",
+    "googleSignInNetwork": "Whale bu bilgisayardan Google’a ulaşamadı. VPN, proxy veya HTTPS denetiminizi kontrol edip tekrar deneyin.",
+    "googleSignInInvalidClient": "Google bu uygulamanın istemci gizli anahtarını reddetti. İstemci dosyasını yeniden indirip Whale’ya aktarın.",
+    "googleSignInInvalidGrant": "Google bu oturum açma işleminin zaten kullanıldığını veya süresinin dolduğunu bildiriyor. Whale’da yeniden başlatın.",
+    "googleSignInRefused": "Google oturum açma işlemini tamamlamadı. Whale’da yeniden başlatın.",
     "googleSignInNoAccount": "Google hangi hesabın oturum açtığını bildirmedi. Tekrar deneyin.",
     "googleSignInNoRefreshToken": "Google kalıcı bir oturum döndürmedi. Tekrar deneyin.",
-    "googleSignInSaveFailed": "Orca, Google hesabını bu bilgisayara kaydedemedi. Tekrar deneyin.",
-    "googleSignInExpired": "Google oturum açma işleminin süresi doldu. Orca’da yeniden başlatın.",
+    "googleSignInSaveFailed": "Whale, Google hesabını bu bilgisayara kaydedemedi. Tekrar deneyin.",
+    "googleSignInExpired": "Google oturum açma işleminin süresi doldu. Whale’da yeniden başlatın.",
     "googleSignInCancelled": "Google oturum açma işlemi iptal edildi.",
-    "googleSignInPortUnavailable": "Orca, Google’ın geri döneceği yerel bir bağlantı noktası açamadı.",
-    "googleSignInFailed": "Google oturum açma işlemi başarısız oldu. Orca’da yeniden başlatın.",
+    "googleSignInPortUnavailable": "Whale, Google’ın geri döneceği yerel bir bağlantı noktası açamadı.",
+    "googleSignInFailed": "Google oturum açma işlemi başarısız oldu. Whale’da yeniden başlatın.",
     "googleSignInNotStarted": "Google oturum açma işlemi başlamadı.",
     "desktopClientSteps": "Google Cloud Console’da Kimlik Bilgileri’ni ({{page}}) açın, Kimlik bilgisi oluştur › OAuth istemci kimliği › Masaüstü uygulaması yolunu seçin ve ardından \"OAuth istemcisi oluşturuldu\" iletişim kutusunda JSON indir’e tıklayın.",
     "googleClientFileTooLarge": "Bu dosya bir Google istemci dosyası olmak için fazla büyük. {{steps}}",
     "googleClientFileNotJson": "Bu bir Google istemci dosyası değil (JSON değil). {{steps}}",
     "googleClientFileNotClient": "Bu bir Google istemci dosyası değil. {{steps}}",
     "googleClientFileServiceAccount": "Bu, bir kişinin oturum açması için kullanılamayan bir hizmet hesabı anahtarıdır. Bunun yerine bir Masaüstü uygulaması istemcisi seçin. {{steps}}",
-    "googleClientFileSavedSignIn": "Bu bir istemci dosyası değil, kayıtlı bir Google oturumudur. Paylaşmayın; Orca oturumunuzu kendi açar. {{steps}}",
+    "googleClientFileSavedSignIn": "Bu bir istemci dosyası değil, kayıtlı bir Google oturumudur. Paylaşmayın; Whale oturumunuzu kendi açar. {{steps}}",
     "googleClientFileWebClient": "Bu bir Web uygulaması istemcisidir. Masaüstü uygulaması istemcisi seçin. {{steps}}",
     "googleClientFileNotOAuth": "Bu bir Google OAuth istemci dosyası değil. {{steps}}",
     "googleClientFileNoSecret": "Bu Masaüstü uygulaması istemci dosyasında istemci gizli anahtarı yok. Google bunu yalnızca istemci oluşturduktan hemen sonra indirdiğiniz dosyaya ekler. {{steps}}",
     "googleClientFileDamaged": "Bu Masaüstü uygulaması istemci dosyası hasarlı. {{steps}}",
     "googleReadinessUnreachable": "Google’a ulaşılamadı.",
-    "claudeUnrenderableContent": "Claude, Orca’nın henüz görüntüleyemediği içerik gönderdi",
+    "claudeUnrenderableContent": "Claude, Whale’nın henüz görüntüleyemediği içerik gönderdi",
     "commandNotStarted": "Komut henüz başlamadı.",
-    "piDialogTooLarge": "Pi çok büyük veya açık iletişim kutusu sınırını aşan bir iletişim kutusu istedi, bu nedenle Orca bunu iptal etti."
+    "piDialogTooLarge": "Pi çok büyük veya açık iletişim kutusu sınırını aşan bir iletişim kutusu istedi, bu nedenle Whale bunu iptal etti."
   },
   "activity": {
     "access": {
@@ -10260,11 +10260,11 @@
     "error": "Artifact'ler yüklenemedi",
     "disabled": "Bu bilgisayarda artifact paylaşımı kapalı.",
     "unconfigured": "Bu bilgisayarda artifact'ler yapılandırılmamış.",
-    "signInHint": "{{host}} üzerinde Orca'da oturum açın, ardından yeniden deneyin.",
+    "signInHint": "{{host}} üzerinde Whale'da oturum açın, ardından yeniden deneyin.",
     "noResults": "Yüklenen artifact'lerde eşleşme yok",
     "clear": "Aramayı temizle",
     "empty": "Henüz artifact yok",
-    "emptyHint": "Orca'dan yayımladığınız HTML ve Markdown dosyaları burada görünür.",
+    "emptyHint": "Whale'dan yayımladığınız HTML ve Markdown dosyaları burada görünür.",
     "retryMore": "Daha fazlasını yüklemeyi yeniden dene",
     "more": "Daha fazla artifact yükle",
     "expired": "Bağlantının süresi doldu",

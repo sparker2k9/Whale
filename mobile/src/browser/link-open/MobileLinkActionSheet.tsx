@@ -6,27 +6,27 @@ import { useClipboardWriter } from '../../platform/clipboard/clipboard'
 import { triggerError } from '../../platform/haptics/haptics'
 import { useMobileTranslation } from '../../i18n/use-mobile-translation'
 
-// Choices for a tapped web link: Orca's browser on the host, the phone's browser, or the clipboard.
+// Choices for a tapped web link: Whale's browser on the host, the phone's browser, or the clipboard.
 export function MobileLinkActionSheet(props: {
   url: string
   // Called once the sheet has slid away; the URL stays on screen until then.
   onClose: () => void
-  // Absent where an Orca browser tab cannot open (a host without streaming, or an older one in the Floating Workspace).
-  openInOrca?: (url: string) => void
+  // Absent where an Whale browser tab cannot open (a host without streaming, or an older one in the Floating Workspace).
+  openInWhale?: (url: string) => void
 }): React.JSX.Element {
-  const { url, onClose, openInOrca } = props
+  const { url, onClose, openInWhale } = props
   const t = useMobileTranslation()
   const clipboard = useClipboardWriter()
   const [visible, setVisible] = useState(true)
   const [copied, setCopied] = useState(false)
   const actions: ActionSheetAction[] = []
-  if (openInOrca) {
+  if (openInWhale) {
     actions.push({
-      id: 'openInOrca',
-      label: t('session.linkActionSheet.openInOrca', 'Open in Orca browser'),
+      id: 'openInWhale',
+      label: t('session.linkActionSheet.openInWhale', 'Open in Whale browser'),
       icon: Globe,
       closeBeforePress: true,
-      onPress: () => openInOrca(url)
+      onPress: () => openInWhale(url)
     })
   }
   actions.push(

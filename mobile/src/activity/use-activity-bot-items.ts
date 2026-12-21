@@ -69,7 +69,7 @@ export function useActivityBotItems(
     () =>
       queryClient.refetchQueries(
         {
-          queryKey: hostFilter === null ? ['orca'] : ['orca', hostFilter],
+          queryKey: hostFilter === null ? ['whale'] : ['whale', hostFilter],
           predicate: ({ queryKey }) =>
             queryKey[2] === homeBotsQuery.family || queryKey[2] === activityBotItemsQuery.family,
           type: 'active'

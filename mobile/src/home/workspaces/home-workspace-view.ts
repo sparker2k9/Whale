@@ -26,7 +26,7 @@ export const DEFAULT_HOME_WORKSPACE_VIEW: HomeWorkspaceView = {
   visibleComputerIds: null
 }
 
-const HOME_WORKSPACE_VIEW_KEY = 'orca:homeWorkspaceView'
+const HOME_WORKSPACE_VIEW_KEY = 'whale:homeWorkspaceView'
 
 // Every field, so the stored copy is the whole view in the desktop's own shape.
 const WHOLE_VIEW: MobileViewPatch = {

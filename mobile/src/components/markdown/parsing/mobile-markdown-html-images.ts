@@ -11,7 +11,7 @@ const VOID_TAGS = new Set(['img', 'br', 'hr', 'source', 'input', 'meta', 'link',
 const IMAGE_WRAPPERS = new Set(['p', 'div', 'picture', 'center'])
 /** Elements whose text shows as typed, so an `<img>` in one stays text in a document too. */
 const LITERAL_TAGS = new Set(['code', 'pre', 'kbd', 'samp'])
-const IMAGE_TOKEN = /\uE000ORCA_MD_IMAGE_(\d+)\uE000/g
+const IMAGE_TOKEN = /\uE000WHALE_MD_IMAGE_(\d+)\uE000/g
 
 type OpenElement = { tag: string; centered: boolean; end: number }
 /** Where an `<img>` sits: inside only image wrappers, inside literal text, inside a centered
@@ -169,7 +169,7 @@ function sharesLink(
  *  indentation means nothing, but four spaces would make Markdown read the image as code. */
 export function unindentImages(text: string): string {
   return text.includes(IMAGE_TOKEN_PREFIX)
-    ? text.replace(/^[ \t]+(?=.*\uE000ORCA_MD_IMAGE_)/gm, '')
+    ? text.replace(/^[ \t]+(?=.*\uE000WHALE_MD_IMAGE_)/gm, '')
     : text
 }
 

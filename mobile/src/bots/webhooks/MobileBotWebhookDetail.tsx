@@ -124,7 +124,7 @@ export function MobileBotWebhookDetail(props: DetailProps) {
         <ListGroup>
           <HostUpdateNotice
             variant="row"
-            feature={t('bots.webhooks.needsNewerOrca', 'Webhooks need a newer version.')}
+            feature={t('bots.webhooks.needsNewerWhale', 'Webhooks need a newer version.')}
           />
         </ListGroup>
       ) : props.hostLine ? (
@@ -134,7 +134,7 @@ export function MobileBotWebhookDetail(props: DetailProps) {
         <SettingsNote>
           {t(
             'bots.webhooks.orphanedNote',
-            '{{bot}}’s Orca no longer lists this automation, so calls aren’t run.',
+            '{{bot}}’s Whale no longer lists this automation, so calls aren’t run.',
             { bot: props.botName }
           )}
         </SettingsNote>

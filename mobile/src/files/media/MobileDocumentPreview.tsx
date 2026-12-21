@@ -24,7 +24,7 @@ type State =
 
 type Copy = {
   updateRequired: string
-  needsNewerOrca: string
+  needsNewerWhale: string
   opening: string
   open: string
 }
@@ -33,18 +33,21 @@ function useDocumentCopy(kind: DocumentKind): Copy {
   const t = useMobileTranslation()
   return kind === 'pdf'
     ? {
-        updateRequired: t('files.pdfPreview.updateRequired', 'Update Orca Mobile to open PDFs'),
-        needsNewerOrca: t('files.pdfPreview.needsNewerOrca', 'Opening PDFs needs a newer version.'),
+        updateRequired: t('files.pdfPreview.updateRequired', 'Update Whale Mobile to open PDFs'),
+        needsNewerWhale: t(
+          'files.pdfPreview.needsNewerWhale',
+          'Opening PDFs needs a newer version.'
+        ),
         opening: t('files.pdfPreview.opening', 'Opening PDF...'),
         open: t('files.pdfPreview.open', 'Open PDF')
       }
     : {
         updateRequired: t(
           'files.documentPreview.updateRequired',
-          'Update Orca Mobile to open Office documents'
+          'Update Whale Mobile to open Office documents'
         ),
-        needsNewerOrca: t(
-          'files.documentPreview.needsNewerOrca',
+        needsNewerWhale: t(
+          'files.documentPreview.needsNewerWhale',
           'Opening Office documents needs a newer version.'
         ),
         opening: t('files.documentPreview.opening', 'Opening document...'),
@@ -121,7 +124,7 @@ export function MobileDocumentPreview({
     )
   }
   if (state.status === 'failed' && state.hostOutdated) {
-    return <HostUpdateNotice variant="screen" feature={copy.needsNewerOrca} />
+    return <HostUpdateNotice variant="screen" feature={copy.needsNewerWhale} />
   }
   if (state.status === 'failed') {
     return <MobileLoadErrorState error={state.message} onRetry={state.retryable ? open : null} />

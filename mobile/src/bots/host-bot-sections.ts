@@ -132,7 +132,7 @@ export function buildHostBotSections(inputs: HostBotSectionInputs): HostBotSecti
     if (listing.kind === 'update-needed') {
       unlisted(
         listing.hostId,
-        t('bots.list.updateToSee', 'Update Orca on {{host}} to see its bots.', { host }),
+        t('bots.list.updateToSee', 'Update Whale on {{host}} to see its bots.', { host }),
         true
       )
       continue

@@ -1,5 +1,8 @@
 import { useSyncExternalStore } from 'react'
-import { OrcaReservedRegions, type ReservedRegions } from '../../modules/orca-reserved-regions/src'
+import {
+  WhaleReservedRegions,
+  type ReservedRegions
+} from '../../modules/whale-reserved-regions/src'
 
 const NO_REGIONS: ReservedRegions = { divisions: [], occlusions: [] }
 
@@ -11,9 +14,9 @@ function subscribe(listener: () => void): () => void {
   listeners.add(listener)
   // Why: one app-lifetime native subscription; restarting it would report no regions until the
   // next layout pass.
-  if (!observing && OrcaReservedRegions) {
+  if (!observing && WhaleReservedRegions) {
     observing = true
-    OrcaReservedRegions.addListener('onChange', (regions) => {
+    WhaleReservedRegions.addListener('onChange', (regions) => {
       current = regions
       for (const notify of listeners) {
         notify()

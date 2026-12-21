@@ -11,7 +11,7 @@ const MOCK_GITHUB_WORK_ITEMS = [
     number: 401,
     title: 'Fix mobile bundle boot',
     state: 'OPEN',
-    url: 'https://github.com/example-org/orca/issues/401',
+    url: 'https://github.com/example-org/whale/issues/401',
     updatedAt: '2026-12-09T12:00:00.000Z',
     labels: ['mobile', 'bug'],
     author: 'octocat'
@@ -85,7 +85,7 @@ export function handleMockTasksRequest(
 
     case 'github.repoSlug':
     case 'github.repoIssueSource':
-      respond(success(request.id, { owner: 'example-org', repo: 'orca' }))
+      respond(success(request.id, { owner: 'example-org', repo: 'whale' }))
       return true
 
     case 'github.listWorkItems': {

@@ -14,8 +14,12 @@ import {
   readManagedServerUpdate,
   settleManagedServerUpdate
 } from './host-managed-server-update'
-import { forgetHostOrcaUpdates, readHostOrcaUpdate, settleHostOrcaUpdate } from './host-orca-update'
-import { hostOrcaUpdateKey, hostOrcaUpdateKeyOwnedBy } from './host-orca-update-transport'
+import {
+  forgetHostWhaleUpdates,
+  readHostWhaleUpdate,
+  settleHostWhaleUpdate
+} from './host-whale-update'
+import { hostWhaleUpdateKey, hostWhaleUpdateKeyOwnedBy } from './host-whale-update-transport'
 
 /** The computer forwards a server's `updater.*` to it: one too old to would refuse them. */
 export const relaysServerUpdates = (
@@ -60,11 +64,11 @@ export function useReadServerUpdates(
       if (!client || !online || !hosts || !appActive) {
         return
       }
-      listedKeys.current = hosts.map((host) => hostOrcaUpdateKey(hostId, host.hostId))
+      listedKeys.current = hosts.map((host) => hostWhaleUpdateKey(hostId, host.hostId))
       const listed = new Set(listedKeys.current)
       const gone = (key: string) =>
-        hostOrcaUpdateKeyOwnedBy(key, hostId) && key !== hostId && !listed.has(key)
-      forgetHostOrcaUpdates(gone)
+        hostWhaleUpdateKeyOwnedBy(key, hostId) && key !== hostId && !listed.has(key)
+      forgetHostWhaleUpdates(gone)
       forgetManagedServerUpdates(gone)
       const canManage = hostCapabilities.includes(MANAGED_SERVER_MOBILE_RUNTIME_CAPABILITY)
       const relays = relaysServerUpdates(client, hostCapabilities)
@@ -72,7 +76,7 @@ export function useReadServerUpdates(
       const exhausted = (key: string) => (failures.current.get(key) ?? 0) > READ_RETRIES
       const askUnanswered = () => {
         for (const host of hosts) {
-          const key = hostOrcaUpdateKey(hostId, host.hostId)
+          const key = hostWhaleUpdateKey(hostId, host.hostId)
           if (visitAnswered.has(key) || pending.current.has(key) || exhausted(key)) {
             continue
           }
@@ -93,7 +97,7 @@ export function useReadServerUpdates(
           if (host.managedOverSsh && canManage && host.health === 'available') {
             ask(readManagedServerUpdate(client, key, environmentIdOf(host)))
           } else if (!host.managedOverSsh && relays && host.relay === 'ready') {
-            ask(readHostOrcaUpdate(scopeRpcClientToExecutionHost(client, host.hostId), key))
+            ask(readHostWhaleUpdate(scopeRpcClientToExecutionHost(client, host.hostId), key))
           }
         }
       }
@@ -121,7 +125,7 @@ export function useReadServerUpdates(
       () => () => {
         for (const key of listedKeys.current) {
           settleManagedServerUpdate(key)
-          settleHostOrcaUpdate(key)
+          settleHostWhaleUpdate(key)
         }
         answered.current = new Set()
         failures.current = new Map()

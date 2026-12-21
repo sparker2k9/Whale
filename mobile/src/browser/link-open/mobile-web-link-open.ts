@@ -4,21 +4,21 @@ import { isLoopbackHttpUrl } from '../../../../src/shared/workspace/ports/localh
 
 /**
  * Where a web link tapped in terminal output or chat opens. The phone's browser stands in
- * wherever no Orca browser tab can open (see useOpenUrlInOrca).
+ * wherever no Whale browser tab can open (see useOpenUrlInWhale).
  */
 export function openMobileWebLink(
   url: string,
   mode: MobileLinkOpenMode,
-  openInOrca: ((url: string) => void) | undefined,
+  openInWhale: ((url: string) => void) | undefined,
   ask: (url: string) => void
 ): void {
   // Why: a loopback URL names the host that printed it; the phone's own browser would load the phone.
-  if (openInOrca && isLoopbackHttpUrl(url)) {
-    openInOrca(url)
+  if (openInWhale && isLoopbackHttpUrl(url)) {
+    openInWhale(url)
   } else if (mode === 'ask') {
     ask(url)
-  } else if (mode === 'orca-browser' && openInOrca) {
-    openInOrca(url)
+  } else if (mode === 'whale-browser' && openInWhale) {
+    openInWhale(url)
   } else {
     openExternalLink(url)
   }

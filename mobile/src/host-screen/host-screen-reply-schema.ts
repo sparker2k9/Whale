@@ -1,5 +1,5 @@
 import * as z from 'zod'
-import type { PersistedUIState } from '../../../src/shared/orca-profiles/persisted-ui-state-types'
+import type { PersistedUIState } from '../../../src/shared/whale-profiles/persisted-ui-state-types'
 import type { RepoIcon } from '../../../src/shared/repository/appearance/repo-icon'
 import {
   hostUnionArms,
@@ -166,7 +166,7 @@ export const hostViewSettingsSchema = z
 // headlessActivationNeedsHostRenderer is a total guard inside a fire-and-forget startup task: a throwing reader would cause an unhandled rejection and skip terminal loading.
 export const hostScreenUnreadReplySchema = z.unknown()
 
-// null: no orca.yaml archive script needs trust. Absent (older host) or malformed: unknown, so the hook does not run.
+// null: no whale.yaml archive script needs trust. Absent (older host) or malformed: unknown, so the hook does not run.
 export const worktreeArchiveHookTrustSchema = z
   .looseObject({
     archiveTrust: salvagedOptional(

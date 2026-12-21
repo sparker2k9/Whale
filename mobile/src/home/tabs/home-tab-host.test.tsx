@@ -115,7 +115,7 @@ describe('useHomeTabHost', () => {
     await settleStorage(mod)
     expect(probe.latest.loading).toBe(false)
     expect(probe.latest.hostId).toBe('win')
-    expect(await storage.getItem('orca:homeTabHost:usage')).toBe('win')
+    expect(await storage.getItem('whale:homeTabHost:usage')).toBe('win')
 
     // Windows restarts while Mac stays connected.
     probe.render({
@@ -188,11 +188,11 @@ describe('useHomeTabHost', () => {
   })
 
   it('holds loading without flashing a fallback desktop and recovers if storage hangs or fails', async () => {
-    await storage.setItem('orca:homeTabHost:usage', 'win')
+    await storage.setItem('whale:homeTabHost:usage', 'win')
     const realGet = storage.getItem.bind(storage)
     let releaseUsage!: (value: string | null) => void
     const getSpy = vi.spyOn(storage, 'getItem').mockImplementation((key) => {
-      if (key === 'orca:homeTabHost:usage') {
+      if (key === 'whale:homeTabHost:usage') {
         return new Promise<string | null>((resolve) => {
           releaseUsage = resolve
         })
@@ -230,7 +230,7 @@ describe('useHomeTabHost', () => {
 
     // Failed storage read: never overwrites disk, stays sticky in memory, still persists explicit picks.
     const failSpy = vi.spyOn(storage, 'getItem').mockImplementation((key) => {
-      if (key === 'orca:homeTabHost:usage') {
+      if (key === 'whale:homeTabHost:usage') {
         return Promise.reject(new Error('storage busy'))
       }
       return realGet(key)
@@ -249,7 +249,7 @@ describe('useHomeTabHost', () => {
 
     expect(failedProbe.latest.loading).toBe(false)
     expect(failedProbe.latest.hostId).toBe('mac')
-    expect(await storage.getItem('orca:homeTabHost:usage')).toBe('win')
+    expect(await storage.getItem('whale:homeTabHost:usage')).toBe('win')
 
     failedProbe.render({
       hosts: [win, mac],
@@ -259,12 +259,12 @@ describe('useHomeTabHost', () => {
       catalogAuthoritative: true
     })
     expect(failedProbe.latest.hostId).toBe('mac')
-    expect(await storage.getItem('orca:homeTabHost:usage')).toBe('win')
+    expect(await storage.getItem('whale:homeTabHost:usage')).toBe('win')
 
     await act(async () => {
       failedProbe.latest.pick('mac')
     })
-    expect(await storage.getItem('orca:homeTabHost:usage')).toBe('mac')
+    expect(await storage.getItem('whale:homeTabHost:usage')).toBe('mac')
 
     // A rejected write for a new pick can be retried by picking the same desktop again.
     vi.spyOn(storage, 'setItem').mockRejectedValueOnce(new Error('disk full'))
@@ -272,18 +272,18 @@ describe('useHomeTabHost', () => {
       failedProbe.latest.pick('win')
     })
     expect(failedProbe.latest.hostId).toBe('win')
-    expect(await storage.getItem('orca:homeTabHost:usage')).toBe('mac')
+    expect(await storage.getItem('whale:homeTabHost:usage')).toBe('mac')
     await act(async () => {
       failedProbe.latest.pick('win')
     })
-    expect(await storage.getItem('orca:homeTabHost:usage')).toBe('win')
+    expect(await storage.getItem('whale:homeTabHost:usage')).toBe('win')
     failedProbe.unmount()
 
     // Hung storage read: times out into fallback instead of loading forever, without overwriting disk.
-    await storage.setItem('orca:homeTabHost:usage', 'win')
+    await storage.setItem('whale:homeTabHost:usage', 'win')
     vi.useFakeTimers()
     const hungSpy = vi.spyOn(storage, 'getItem').mockImplementation((key) => {
-      if (key === 'orca:homeTabHost:usage') {
+      if (key === 'whale:homeTabHost:usage') {
         return new Promise<string | null>(() => {})
       }
       return realGet(key)
@@ -303,12 +303,12 @@ describe('useHomeTabHost', () => {
     hungSpy.mockRestore()
     expect(hungProbe.latest.loading).toBe(false)
     expect(hungProbe.latest.hostId).toBe('mac')
-    expect(await storage.getItem('orca:homeTabHost:usage')).toBe('win')
+    expect(await storage.getItem('whale:homeTabHost:usage')).toBe('win')
     hungProbe.unmount()
   })
 
   it('preserves saved desktop across credential gaps and unauthoritative catalogs, keeps fallback sticky, and updates on unpair', async () => {
-    await storage.setItem('orca:homeTabHost:usage', 'win')
+    await storage.setItem('whale:homeTabHost:usage', 'win')
     const mod = await loadFreshModule()
     const probe = mountProbe(mod, 'usage', {
       hosts: [mac, lin],
@@ -321,7 +321,7 @@ describe('useHomeTabHost', () => {
 
     // Saved desktop unavailable: shows Mac and preserves 'win' on disk.
     expect(probe.latest.hostId).toBe('mac')
-    expect(await storage.getItem('orca:homeTabHost:usage')).toBe('win')
+    expect(await storage.getItem('whale:homeTabHost:usage')).toBe('win')
 
     // Fallback Mac stays sticky in memory while Mac restarts and Linux stays connected.
     probe.render({
@@ -332,7 +332,7 @@ describe('useHomeTabHost', () => {
       catalogAuthoritative: true
     })
     expect(probe.latest.hostId).toBe('mac')
-    expect(await storage.getItem('orca:homeTabHost:usage')).toBe('win')
+    expect(await storage.getItem('whale:homeTabHost:usage')).toBe('win')
 
     // Failed catalog read preserves saved 'win'.
     probe.render({
@@ -342,7 +342,7 @@ describe('useHomeTabHost', () => {
       catalogLoaded: true,
       catalogAuthoritative: false
     })
-    expect(await storage.getItem('orca:homeTabHost:usage')).toBe('win')
+    expect(await storage.getItem('whale:homeTabHost:usage')).toBe('win')
 
     // Saved desktop returns: restores 'win'.
     probe.render({
@@ -366,7 +366,7 @@ describe('useHomeTabHost', () => {
       await Promise.resolve()
     })
     expect(probe.latest.hostId).toBe('mac')
-    expect(await storage.getItem('orca:homeTabHost:usage')).toBe('mac')
+    expect(await storage.getItem('whale:homeTabHost:usage')).toBe('mac')
 
     // Removing the last desktop clears storage.
     probe.render({
@@ -380,7 +380,7 @@ describe('useHomeTabHost', () => {
       await Promise.resolve()
     })
     expect(probe.latest.hostId).toBeNull()
-    expect(await storage.getItem('orca:homeTabHost:usage')).toBeNull()
+    expect(await storage.getItem('whale:homeTabHost:usage')).toBeNull()
     probe.unmount()
   })
 })

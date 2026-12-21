@@ -189,7 +189,7 @@ export function MobileHomeBotsTab(props: {
       ) : notice.kind === 'update' && notice.entries.length === 1 && notice.entries[0] ? (
         <HostUpdateNotice
           variant="screen"
-          feature={t('home.bots.needsNewerOrca', 'Bots need a newer version.')}
+          feature={t('home.bots.needsNewerWhale', 'Bots need a newer version.')}
           {...homeBotsUpdateTarget(notice.entries[0])}
           bottomInset={props.bottomInset}
         />
@@ -342,7 +342,7 @@ function HomeBotsUpdateRows(props: { entries: readonly HomeBotsUnavailable[] }) 
         <HostUpdateNotice
           key={entry.key}
           variant="row"
-          feature={t('home.bots.needsNewerOrca', 'Bots need a newer version.')}
+          feature={t('home.bots.needsNewerWhale', 'Bots need a newer version.')}
           {...homeBotsUpdateTarget(entry)}
         />
       ))}
@@ -380,7 +380,7 @@ function emptyNotice(
       title: t('home.bots.offManyTitle', 'Bots are off on your computers'),
       message: t(
         'home.bots.offManyBody',
-        'To turn them on, open Orca on each computer and go to Settings › Bots › Enable bots.'
+        'To turn them on, open Whale on each computer and go to Settings › Bots › Enable bots.'
       )
     }
   }
@@ -391,12 +391,12 @@ function emptyNotice(
     message: one.desktopLabel
       ? t(
           'home.bots.offServerBody',
-          'To turn them on, open Orca on {{desktop}} and go to Settings › Bots › Enable bots on {{host}}.',
+          'To turn them on, open Whale on {{desktop}} and go to Settings › Bots › Enable bots on {{host}}.',
           { desktop: one.desktopLabel, host: one.label }
         )
       : t(
           'home.bots.offOneBody',
-          'To turn them on, open Orca on {{host}} and go to Settings › Bots › Enable bots.',
+          'To turn them on, open Whale on {{host}} and go to Settings › Bots › Enable bots.',
           { host: one.label }
         )
   }

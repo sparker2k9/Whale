@@ -255,7 +255,7 @@
       }
     },
     "714d4b3547ff": {
-      "name": "projectRepoNotInOrca",
+      "name": "projectRepoNotInWhale",
       "ordinal": 20,
       "value": {
         "$rpc": "null"

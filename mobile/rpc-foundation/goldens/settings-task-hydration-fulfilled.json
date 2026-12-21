@@ -319,7 +319,7 @@
       }
     },
     "714d4b3547ff": {
-      "name": "projectRepoNotInOrca",
+      "name": "projectRepoNotInWhale",
       "ordinal": 20,
       "value": {
         "$rpc": "null"
@@ -423,7 +423,7 @@
       }
     },
     "87bd323da79d": {
-      "name": "trustedOrcaHooks",
+      "name": "trustedWhaleHooks",
       "ordinal": 45,
       "value": {}
     },

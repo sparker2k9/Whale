@@ -276,7 +276,7 @@ export function AutomationEditor(props: {
             <HostUpdateNotice
               variant="row"
               feature={t(
-                'automations.mobile.agentVerificationNeedsNewerOrca',
+                'automations.mobile.agentVerificationNeedsNewerWhale',
                 'Checking this project’s agents needs a newer version.'
               )}
             />

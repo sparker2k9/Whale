@@ -256,8 +256,8 @@ export function MobileBotGoogleConnect(props: {
           accessibilityRole="radio"
         />
         <ListRow
-          title={t('bots.google.hostChoice.orca', 'Orca hosted')}
-          subtitle={t('bots.google.hostChoice.orcaNote', 'Sign in with Google.')}
+          title={t('bots.google.hostChoice.whale', 'Whale hosted')}
+          subtitle={t('bots.google.hostChoice.whaleNote', 'Sign in with Google.')}
           value={t('bots.google.hostChoice.soon', 'Soon')}
           disabled
           accessibilityRole="radio"

@@ -1,4 +1,4 @@
-import { runProcessSync } from '@orca/process-host'
+import { runProcessSync } from '@whale/process-host'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'

@@ -11,9 +11,9 @@ import {
   writePairingKeychainItem
 } from '../../host-credentials/pairing-keychain'
 
-const INDEX_KEY = 'orca:shared-agents:v1'
+const INDEX_KEY = 'whale:shared-agents:v1'
 // SecureStore keys take [A-Za-z0-9._-] only.
-const secretsKey = (shareId: string) => `orca.shared-agent.${shareId}`
+const secretsKey = (shareId: string) => `whale.shared-agent.${shareId}`
 
 const Text = z.string().min(1)
 
@@ -47,7 +47,7 @@ const PhoneSharedAgentListing = z.object({
 
 const PhoneSharedAgentSecrets = z.object({
   deviceKey: z.object({ publicKeyB64: Text, secretKeyB64: Text }),
-  // Sent as `Bearer` to hold messages and read their states; Orca Cloud keeps only its hash.
+  // Sent as `Bearer` to hold messages and read their states; Whale Cloud keeps only its hash.
   credential: Text,
   offer: BotTeamShareOffer,
   refusedInvite: Text.optional(),

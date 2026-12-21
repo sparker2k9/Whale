@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { NumberedStepsPanel, type NumberedStep } from '../components/list/NumberedStepsPanel'
-import { OrcaLogo } from '../components/icons/OrcaLogo'
+import { WhaleLogo } from '../components/icons/WhaleLogo'
 import type { Translate } from '../i18n/mobile-i18n'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
 import { useResponsiveLayout } from '../layout/responsive-layout'
@@ -29,7 +29,7 @@ function moveSteps(t: Translate, screen: Screen): NumberedStep[] {
     screen === 'play'
       ? {
           id: 'install',
-          title: t('appMove.play.installTitle', 'Install Orca from Google Play'),
+          title: t('appMove.play.installTitle', 'Install Whale from Google Play'),
           desc: t('appMove.play.installDescription', 'You can do this now, wherever you are.')
         }
       : {
@@ -47,7 +47,7 @@ function moveSteps(t: Translate, screen: Screen): NumberedStep[] {
       title: t('appMove.pairTitle', 'Pair it with your computer'),
       desc: t(
         'appMove.pairDescription',
-        'In Orca on your computer, go to Settings → Mobile and scan the code.'
+        'In Whale on your computer, go to Settings → Mobile and scan the code.'
       )
     },
     {
@@ -143,11 +143,11 @@ export function AppMoveScreen() {
         onContentSizeChange={(_, height) => setContentHeight(height)}
       >
         <View style={styles.hero}>
-          <OrcaLogo size={44} />
+          <WhaleLogo size={44} />
           <Text style={styles.title} accessibilityRole="header">
             {play
-              ? t('appMove.play.title', 'Orca is now on Google Play')
-              : t('appMove.download.title', 'Get the new Orca app')}
+              ? t('appMove.play.title', 'Whale is now on Google Play')
+              : t('appMove.download.title', 'Get the new Whale app')}
           </Text>
           <Text style={styles.body}>
             {play

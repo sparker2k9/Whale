@@ -4,7 +4,7 @@ import { act, create, type ReactTestRenderer } from 'react-test-renderer'
 import { afterEach, expect, it } from 'vitest'
 import { BotItemsOwnerList } from '../../../../src/shared/rpc-contract/bots-items-params'
 import { makeTestBotItem } from '../../../../src/shared/bots/bot-item.test-fixture'
-import { createOrcaQueryClient } from '../../query/orca-query-client'
+import { createWhaleQueryClient } from '../../query/whale-query-client'
 import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
 import type { RpcResponse } from '../../transport/rpc/rpc-wire-types'
 import { groupItemsFresh } from '../phone-group-items-freshness'
@@ -23,7 +23,7 @@ let renderer: ReactTestRenderer | undefined
 let current: PhoneBotItems
 let reads = 0
 let client: RpcClient
-let queryClient = createOrcaQueryClient()
+let queryClient = createWhaleQueryClient()
 function Harness() {
   current = usePhoneBotItems({
     client,
@@ -65,7 +65,7 @@ afterEach(() => {
   renderer = undefined
   reads = 0
   queryClient.clear()
-  queryClient = createOrcaQueryClient()
+  queryClient = createWhaleQueryClient()
 })
 
 it('keeps old rows but withholds all-clear through a notice, failed refresh, and retry', async () => {

@@ -41,7 +41,7 @@ export type ClosedBotGroupThreadsLegacyStorage = {
 
 // Refresh active device-store rows weekly so they stay ahead of shipped shells' 30-day draft TTL.
 export const CLOSED_BOT_GROUP_THREADS_REFRESH_MS = 7 * 24 * 60 * 60 * 1000
-const CLOSED_THREADS_PREFIX = 'orca:closedBotGroupThreads:'
+const CLOSED_THREADS_PREFIX = 'whale:closedBotGroupThreads:'
 const DEFAULT_LEGACY: ClosedBotGroupThreadsLegacyStorage = {
   getItem: (key) => AsyncStorage.getItem(key),
   writeAndReadBack: persistMirroredReadBack
@@ -56,7 +56,7 @@ const readErrorCode = (e: unknown): string | null =>
 function legacyProbeKey(key: string): string | null {
   const start = CLOSED_THREADS_PREFIX.length
   const sep = key.startsWith(CLOSED_THREADS_PREFIX) ? key.indexOf(':', start) : -1
-  return sep > start ? `orca:nativeChatTabs:${key.slice(start, sep)}:_` : null
+  return sep > start ? `whale:nativeChatTabs:${key.slice(start, sep)}:_` : null
 }
 
 export function createDefaultClosedBotGroupThreadsBackend(

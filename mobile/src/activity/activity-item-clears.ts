@@ -13,7 +13,7 @@ import { clearBotItemOnHost } from '../bots/items/bot-item-operations'
 import type { RpcClient } from '../transport/rpc/rpc-client-contract'
 import type { ActivityBotRow } from './activity-entries'
 
-const STORAGE_KEY = 'orca:activityItemClears:v1'
+const STORAGE_KEY = 'whale:activityItemClears:v1'
 const MAX_CLEARS = 500
 const storedClears = z.record(z.string(), z.number().int().nonnegative().catch(-1))
 
