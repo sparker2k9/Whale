@@ -8,7 +8,7 @@ import { useIntlLocale, useTranslate, type Translate } from '@/i18n/use-translat
 import { pluginOfficialLabel } from '../presentation/plugin-official-label'
 import { Button } from '../../ui/button'
 import {
-  needsNewerOrca,
+  needsNewerWhale,
   pluginEntryManagingTeams,
   type PluginListEntry
 } from '../list/plugin-list-entries'
@@ -30,7 +30,7 @@ import { pluginPublisherNotice } from '../presentation/plugin-publisher-trust'
 import { PluginNotOfficialWarning } from '../review/PluginNotOfficialWarning'
 import {
   pluginAuthor,
-  pluginAuthorCatalogId,
+  pluginAuthWhaletalogId,
   pluginsBySamePublisher
 } from '../presentation/plugin-author'
 import {
@@ -44,7 +44,7 @@ import { PluginAccessBadge } from './PluginAccessBadge'
 type PluginDetailPageProps = {
   entry: PluginListEntry
   busy: boolean
-  orcaVersion: string | null
+  whaleVersion: string | null
   logsState: PluginLogsState | undefined
   handlers: InstalledRowHandlers
   fetchPreview: (listing: NonNullable<PluginListEntry['listing']>) => Promise<PluginPagePreview>
@@ -69,7 +69,7 @@ type PluginDetailPageProps = {
 function sourceLabel(entry: PluginListEntry, t: Translate = translate): string | null {
   const source = entry.installed?.source
   if (entry.installed?.bundled || source?.kind === 'bundled') {
-    return t('auto.components.settings.PluginDetailPage.bundled', 'Bundled with Orca')
+    return t('auto.components.settings.PluginDetailPage.bundled', 'Bundled with Whale')
   }
   if (source?.kind === 'local-path') {
     return t('auto.components.settings.PluginDetailPage.localFolder', 'Local folder')
@@ -85,7 +85,7 @@ function sourceLabel(entry: PluginListEntry, t: Translate = translate): string |
 export function PluginDetailPage({
   entry: currentEntry,
   busy,
-  orcaVersion,
+  whaleVersion,
   logsState,
   handlers,
   fetchPreview,
@@ -109,7 +109,7 @@ export function PluginDetailPage({
   })
   const { entry, plugin, listing, preview, stale } = model
   const palettes = usePluginArtPalettes(entry.pluginKey, listing?.release?.themePreview)
-  const tooNew = needsNewerOrca(entry.minimumOrca, orcaVersion) !== null
+  const tooNew = needsNewerWhale(entry.minimumWhale, whaleVersion) !== null
   // Why: a fetched manifest names the plugin exactly; older catalogs only give its key.
   const name = entry.nameShowsPublisher
     ? entry.name
@@ -197,7 +197,7 @@ export function PluginDetailPage({
         tone="destructive"
         title={t(
           'auto.components.settings.PluginDetailPage.invalidTitle',
-          'Orca can’t load this plugin'
+          'Whale can’t load this plugin'
         )}
         body={typeof controls.description === 'string' ? controls.description : ''}
       />
@@ -238,17 +238,17 @@ export function PluginDetailPage({
       <Alert
         tone="warning"
         title={t(
-          'auto.components.settings.PluginDetailPage.needsOrcaTitle',
-          'Needs Orca {{value0}} or later',
+          'auto.components.settings.PluginDetailPage.needsWhaleTitle',
+          'Needs Whale {{value0}} or later',
           {
-            value0: entry.minimumOrca ?? ''
+            value0: entry.minimumWhale ?? ''
           }
         )}
         body={t(
-          'auto.components.settings.PluginDetailPage.needsOrcaBody',
-          'You have Orca {{value0}}.',
+          'auto.components.settings.PluginDetailPage.needsWhaleBody',
+          'You have Whale {{value0}}.',
           {
-            value0: orcaVersion ?? ''
+            value0: whaleVersion ?? ''
           }
         )}
       />
@@ -390,7 +390,7 @@ export function PluginDetailPage({
           version={version}
           author={author}
           authorPluginCount={
-            author && pluginAuthorCatalogId(entry) ? authorPlugins.length + 1 : null
+            author && pluginAuthWhaletalogId(entry) ? authorPlugins.length + 1 : null
           }
         />
       </div>

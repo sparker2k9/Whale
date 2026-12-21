@@ -5,7 +5,7 @@ import { useAppStore } from '@/store/index'
 import { TRAILING_ACTIONS_CLASS_NAMES } from '@/components/ui/sonner'
 import { getEffectiveBrowserMemorySaverHours } from '../../../../shared/browser/guest-lifecycle/browser-memory-saver'
 import { formatBytes } from '../../../../shared/text/format-bytes'
-import type { OldOrcaChatsPreview } from '../../../../shared/workspace-cleanup/old-orca-chats'
+import type { OldWhaleChatsPreview } from '../../../../shared/workspace-cleanup/old-whale-chats'
 import {
   hasEnabledGeneralWorkspaceCleanupRule,
   normalizeWorkspaceCleanupRules
@@ -16,7 +16,7 @@ import { setPerfNoticeOff } from './perf-notice-opt-out'
 export type PerfNotice =
   | { id: 'hidden-browser-tabs'; count: number; hours: number }
   | { id: 'disk-almost-full'; freeBytes: number }
-  | ({ id: 'orca-chat-history' } & OldOrcaChatsPreview)
+  | ({ id: 'whale-chat-history' } & OldWhaleChatsPreview)
 
 type Copy = {
   title: string
@@ -85,22 +85,22 @@ function copyFor(notice: PerfNotice): Copy {
         }
       }
     }
-    case 'orca-chat-history':
+    case 'whale-chat-history':
       return {
         title: translate(
-          'perfNotices.orcaChatHistory.deletedWorkspacesTitle',
+          'perfNotices.whaleChatHistory.deletedWorkspacesTitle',
           'You have about {{size}} of chats from deleted workspaces',
           { size: formatBytes(notice.bytes) }
         ),
         description: translate(
-          'perfNotices.orcaChatHistory.deletedWorkspacesDescription',
+          'perfNotices.whaleChatHistory.deletedWorkspacesDescription',
           'Free up space by removing them.'
         ),
         action: {
-          label: translate('perfNotices.orcaChatHistory.freeUpSpace', 'Free up space'),
+          label: translate('perfNotices.whaleChatHistory.freeUpSpace', 'Free up space'),
           onClick: (event) => {
             event.preventDefault()
-            useAppStore.getState().openModal('delete-old-orca-chats', {
+            useAppStore.getState().openModal('delete-old-whale-chats', {
               previewId: notice.previewId,
               chats: notice.chats,
               bytes: notice.bytes
@@ -128,7 +128,7 @@ export function showPerfNotice(notice: PerfNotice, now: number): void {
     classNames: TRAILING_ACTIONS_CLASS_NAMES,
     action: copy.action,
     cancel:
-      id === 'orca-chat-history' || id === 'disk-almost-full'
+      id === 'whale-chat-history' || id === 'disk-almost-full'
         ? undefined
         : {
             label: translate('perfNotices.dontShowAgain', "Don't show again"),

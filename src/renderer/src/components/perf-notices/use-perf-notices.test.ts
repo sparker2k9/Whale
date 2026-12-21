@@ -1,14 +1,14 @@
 // @vitest-environment happy-dom
 import { act, renderHook } from '@testing-library/react'
 import { expect, it, vi } from 'vitest'
-import type { OldOrcaChatsPreview } from '../../../../shared/workspace-cleanup/old-orca-chats'
+import type { OldWhaleChatsPreview } from '../../../../shared/workspace-cleanup/old-whale-chats'
 
 const { show, call } = vi.hoisted(() => ({ show: vi.fn(), call: vi.fn() }))
 vi.mock('@/store/index', () => ({
   useAppStore: {
     getState: () => ({
       activeModal: 'none',
-      settings: { orcaChatHistoryNoticeEligible: true, perfNoticesOff: ['disk-almost-full'] }
+      settings: { whaleChatHistoryNoticeEligible: true, perfNoticesOff: ['disk-almost-full'] }
     })
   }
 }))
@@ -21,9 +21,9 @@ vi.mock('./perf-notice-toast', () => ({ showPerfNotice: show }))
 it('delivers the completed measurement after focus returns without measuring again', async () => {
   vi.useFakeTimers()
   const focus = vi.spyOn(document, 'hasFocus').mockReturnValue(true)
-  const preview = Promise.withResolvers<OldOrcaChatsPreview>()
+  const preview = Promise.withResolvers<OldWhaleChatsPreview>()
   call.mockImplementation((_target, method) =>
-    method === 'workspaceCleanup.orcaChatHistoryDiskUsage'
+    method === 'workspaceCleanup.whaleChatHistoryDiskUsage'
       ? Promise.resolve({ bytes: 8_000_000_000 })
       : preview.promise
   )
@@ -50,7 +50,7 @@ it('delivers the completed measurement after focus returns without measuring aga
     focus.mockReturnValue(true)
     window.dispatchEvent(new Event('focus'))
     await act(() => vi.advanceTimersByTimeAsync(60_000))
-    expect(show).toHaveBeenCalledWith({ id: 'orca-chat-history', ...measured }, expect.any(Number))
+    expect(show).toHaveBeenCalledWith({ id: 'whale-chat-history', ...measured }, expect.any(Number))
     expect(call).toHaveBeenCalledTimes(2)
   } finally {
     unmount()
@@ -65,7 +65,7 @@ it('re-measures when a retained preview expires before focus returns', async () 
   show.mockClear()
   call.mockReset()
   const focus = vi.spyOn(document, 'hasFocus').mockReturnValue(true)
-  const first = Promise.withResolvers<OldOrcaChatsPreview>()
+  const first = Promise.withResolvers<OldWhaleChatsPreview>()
   const second = {
     previewId: 'preview-2',
     bytes: 6_000_000_000,
@@ -74,7 +74,7 @@ it('re-measures when a retained preview expires before focus returns', async () 
   }
   let measures = 0
   call.mockImplementation((_target, method) => {
-    if (method === 'workspaceCleanup.orcaChatHistoryDiskUsage') {
+    if (method === 'workspaceCleanup.whaleChatHistoryDiskUsage') {
       return Promise.resolve({ bytes: 8_000_000_000 })
     }
     measures += 1
@@ -101,7 +101,7 @@ it('re-measures when a retained preview expires before focus returns', async () 
     focus.mockReturnValue(true)
     window.dispatchEvent(new Event('focus'))
     await act(() => vi.advanceTimersByTimeAsync(0))
-    expect(show).toHaveBeenCalledWith({ id: 'orca-chat-history', ...second }, expect.any(Number))
+    expect(show).toHaveBeenCalledWith({ id: 'whale-chat-history', ...second }, expect.any(Number))
     expect(measures).toBe(2)
   } finally {
     unmount()

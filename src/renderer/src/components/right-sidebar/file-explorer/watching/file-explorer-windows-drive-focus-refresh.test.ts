@@ -8,12 +8,12 @@ import { useWindowsDriveFocusRefresh } from './file-explorer-windows-drive-focus
 
 const wslHost = {
   id: 'wsl-env',
-  orcadDeployment: { kind: 'wsl', distro: 'Ubuntu' }
+  whaledDeployment: { kind: 'wsl', distro: 'Ubuntu' }
 }
 
 function setEnvironments(environments: readonly object[]): void {
   useAppStore.setState({
-    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the hook reads only id and orcadDeployment.kind.
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the hook reads only id and whaledDeployment.kind.
     runtimeEnvironments: environments as AppState['runtimeEnvironments']
   })
 }
@@ -58,7 +58,7 @@ describe('Windows-drive focus refresh', () => {
   })
 
   it('leaves a distro folder and a non-WSL host to their watchers', async () => {
-    setEnvironments([wslHost, { id: 'ssh-env', orcadDeployment: null }])
+    setEnvironments([wslHost, { id: 'ssh-env', whaledDeployment: null }])
     const distroFolder = mount('/home/me/app', 'wsl-env')
     const otherHost = mount('/mnt/c/src/app', 'ssh-env')
     await act(async () => {

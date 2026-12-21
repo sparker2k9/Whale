@@ -83,7 +83,7 @@ const transcript: NativeChatLiveSession = {
   olderHistoryGeneration: 0,
   loadEarlier: async () => 'applied'
 }
-const longCommand = `cd ~/orca/workspaces/orca/github-install-dialog-long-branch-name && python3 scripts/dialog_title.py --spec dialog.json --out build/titles.json --verbose`
+const longCommand = `cd ~/whale/workspaces/whale/github-install-dialog-long-branch-name && python3 scripts/dialog_title.py --spec dialog.json --out build/titles.json --verbose`
 
 // The chat as the pane lays it out: rows, a quiet tool prompt, a full terminal prompt, the composer.
 function inChat(): React.JSX.Element {
@@ -107,7 +107,7 @@ function inChat(): React.JSX.Element {
         parsedFromTerminal
         approval={{
           title:
-            'Do you trust the files in ~/orca/workspaces/orca/github-install-dialog-long-branch-name?',
+            'Do you trust the files in ~/whale/workspaces/whale/github-install-dialog-long-branch-name?',
           description: 'Claude Code may read, write and run files in this folder.',
           options: [
             { label: 'Yes, proceed', send: '1' },

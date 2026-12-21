@@ -1,12 +1,12 @@
 import {
   PLUGIN_EDITOR_SUBSCRIBE_TIMEOUT_MS,
-  type PluginViewEditorCapture,
+  type PluginViewEditWhalepture,
   type PluginViewReply
 } from '../../../../../shared/plugins/view/plugin-view-protocol'
 import {
-  pluginEditorCaptureStatus,
-  subscribePluginEditorCapture,
-  type PluginEditorCaptureStatus
+  pluginEditWhaleptureStatus,
+  subscribePluginEditWhalepture,
+  type PluginEditWhaleptureStatus
 } from '@/components/editor/plugin-editors/plugin-editor-capture-status'
 import { flushEditorFrames } from '@/components/editor/save/flush/editor-pending-flush'
 import { useAppStore } from '@/store'
@@ -18,14 +18,14 @@ type Rect = { x: number; y: number; width: number; height: number }
 /** Resolves with the file's editor status once `done` holds, or at the deadline with what it is. */
 export function waitForPluginEditor(
   fileId: string,
-  done: (status: PluginEditorCaptureStatus) => boolean,
+  done: (status: PluginEditWhaleptureStatus) => boolean,
   timeoutMs: number
-): Promise<{ met: boolean; status: PluginEditorCaptureStatus | null }> {
+): Promise<{ met: boolean; status: PluginEditWhaleptureStatus | null }> {
   return new Promise((resolve) => {
     let unsubscribe = (): void => {}
     let timer: ReturnType<typeof setTimeout> | undefined
     const check = (final: boolean): void => {
-      const status = pluginEditorCaptureStatus(fileId)
+      const status = pluginEditWhaleptureStatus(fileId)
       const met = status !== null && done(status)
       if (met || final) {
         clearTimeout(timer)
@@ -33,7 +33,7 @@ export function waitForPluginEditor(
         resolve({ met, status })
       }
     }
-    unsubscribe = subscribePluginEditorCapture(() => check(false))
+    unsubscribe = subscribePluginEditWhalepture(() => check(false))
     timer = setTimeout(() => check(true), timeoutMs)
     check(false)
   })
@@ -76,21 +76,21 @@ const refuse = (requestId: string, code: string, message: string): PluginViewRep
   message
 })
 
-const loaded = (status: PluginEditorCaptureStatus): boolean =>
+const loaded = (status: PluginEditWhaleptureStatus): boolean =>
   status.frame === 'ready' && status.delivered
 
 /** Waits for the open file's editor frame to get its document and ask for it, then measures it. */
 export async function captureOpenEditor(
   requestId: string,
   fileId: string,
-  capture: PluginViewEditorCapture
+  capture: PluginViewEditWhalepture
 ): Promise<PluginViewReply> {
   // The capture reloads an open editor's frame, so edits still in its debounce window go first.
   if (!(await flushEditorFrames(useAppStore.getState(), fileId))) {
     return refuse(
       requestId,
       'editor_flush_failed',
-      'The open editor did not hand over its latest edits, so Orca did not reload it for the shot. Save or wait, then shoot again.'
+      'The open editor did not hand over its latest edits, so Whale did not reload it for the shot. Save or wait, then shoot again.'
     )
   }
   const wantDark = capture.colorScheme === undefined ? null : capture.colorScheme === 'dark'
@@ -127,7 +127,7 @@ export async function captureOpenEditor(
       message:
         frame === 'error'
           ? 'The editor could not be loaded.'
-          : 'The editor stopped responding to Orca.'
+          : 'The editor stopped responding to Whale.'
     }
   }
   const subscription = load.met
@@ -159,7 +159,7 @@ export async function captureOpenEditor(
         ? 'The editor did not load its document in time.'
         : subscription.met
           ? null
-          : `The editor never asked for its document (orca.document.get or onDidChange) within ${PLUGIN_EDITOR_SUBSCRIBE_TIMEOUT_MS / 1000}s.`,
+          : `The editor never asked for its document (whale.document.get or onDidChange) within ${PLUGIN_EDITOR_SUBSCRIBE_TIMEOUT_MS / 1000}s.`,
       colorScheme: dark ? 'dark' : 'light',
       themeApplied: wantDark !== null && dark === wantDark,
       settled: load.met,

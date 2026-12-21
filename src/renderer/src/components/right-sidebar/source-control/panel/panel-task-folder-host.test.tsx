@@ -62,10 +62,10 @@ function renderPanel(): void {
 }
 
 const SNAPSHOT = {
-  workspaceRoot: '/home/dev/orca/workspaces/test-work',
+  workspaceRoot: '/home/dev/whale/workspaces/test-work',
   repositories: [
     {
-      rootPath: '/home/dev/orca/workspaces/test-work/api',
+      rootPath: '/home/dev/whale/workspaces/test-work/api',
       relativePath: 'api',
       displayName: 'api',
       branch: 'test-work',
@@ -83,18 +83,18 @@ function folderTaskModel(hostId: string) {
   return {
     activeRepo: { id: 'anchor', kind: 'folder' },
     isFolder: true,
-    worktreePath: '/home/dev/orca/workspaces/test-work',
+    worktreePath: '/home/dev/whale/workspaces/test-work',
     activeWorktree: {
-      id: 'anchor::/home/dev/orca/workspaces/test-work',
+      id: 'anchor::/home/dev/whale/workspaces/test-work',
       hostId,
-      taskFolderRoot: '/home/dev/orca/workspaces/test-work',
+      taskFolderRoot: '/home/dev/whale/workspaces/test-work',
       taskFolderMembers: [
         {
           memberId: 'api',
           displayName: 'api',
           kind: 'git' as const,
           sourcePath: '/home/dev/src/api',
-          checkoutPath: '/home/dev/orca/workspaces/test-work/api',
+          checkoutPath: '/home/dev/whale/workspaces/test-work/api',
           relativePath: 'api'
         }
       ]
@@ -127,7 +127,7 @@ describe('Task Folder Source Control on the workspace host', () => {
     expect(mocks.callRuntimeRpc).toHaveBeenCalledWith(
       { kind: 'environment', environmentId: 'wsl-env' },
       'git.taskFolderStatus',
-      { worktree: 'id:anchor::/home/dev/orca/workspaces/test-work' },
+      { worktree: 'id:anchor::/home/dev/whale/workspaces/test-work' },
       expect.anything()
     )
     expect(mocks.getMultiRepoStatus).not.toHaveBeenCalled()
@@ -139,8 +139,8 @@ describe('Task Folder Source Control on the workspace host', () => {
 
     await screen.findAllByText('api')
     expect(mocks.getMultiRepoStatus).toHaveBeenCalledWith({
-      worktreeId: 'anchor::/home/dev/orca/workspaces/test-work',
-      workspaceRoot: '/home/dev/orca/workspaces/test-work',
+      worktreeId: 'anchor::/home/dev/whale/workspaces/test-work',
+      workspaceRoot: '/home/dev/whale/workspaces/test-work',
       explicitMembers: folderTaskModel('local').activeWorktree.taskFolderMembers,
       discoverNested: false
     })
@@ -160,7 +160,7 @@ describe('Task Folder Source Control on the workspace host', () => {
     expect(mocks.callRuntimeRpc).toHaveBeenCalledTimes(1)
   })
 
-  it("asks for an Orca update when the host doesn't know the Task Folder RPCs", async () => {
+  it("asks for an Whale update when the host doesn't know the Task Folder RPCs", async () => {
     mocks.callRuntimeRpc.mockRejectedValue(
       Object.assign(new Error('Unknown method: git.taskFolderStatus'), { code: 'method_not_found' })
     )
@@ -168,7 +168,7 @@ describe('Task Folder Source Control on the workspace host', () => {
     renderPanel()
 
     await screen.findByText(
-      "Update Orca on Ubuntu-22.04 (and on the computer it's reached through) to see all of this Task Folder's repositories here"
+      "Update Whale on Ubuntu-22.04 (and on the computer it's reached through) to see all of this Task Folder's repositories here"
     )
     expect(screen.queryByText('Unknown method: git.taskFolderStatus')).toBeNull()
   })

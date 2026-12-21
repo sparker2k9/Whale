@@ -179,7 +179,7 @@ function Harness({
     () => rows.map((row) => ({ ...row, hasModel: Boolean(row.model) })),
     [rows]
   )
-  const owner = useWorkerDockOwnerActions(LOCAL, `orca_session_id:${SOURCE}`, identities)
+  const owner = useWorkerDockOwnerActions(LOCAL, `whale_session_id:${SOURCE}`, identities)
   const rowDetail = useWorkerDockExpandedDetail({
     expanded,
     target: LOCAL,

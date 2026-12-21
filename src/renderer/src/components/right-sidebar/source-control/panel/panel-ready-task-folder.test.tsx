@@ -30,7 +30,7 @@ vi.mock('@/store', () => ({
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { SourceControlPanelReady } from './panel-ready'
 
-const ROOT = '/home/dev/orca/workspaces/test-work'
+const ROOT = '/home/dev/whale/workspaces/test-work'
 const member = (name: string) => ({
   memberId: name,
   displayName: name,

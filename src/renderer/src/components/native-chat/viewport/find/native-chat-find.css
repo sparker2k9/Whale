@@ -3,7 +3,7 @@
 }
 
 .native-chat-appearance:has(> .pane-title-bar) {
-  --native-chat-find-top-inset: var(--orca-pane-title-height);
+  --native-chat-find-top-inset: var(--whale-pane-title-height);
 }
 
 /* A positive web selector lets Electron skip the descendant rules Firefox needs. */

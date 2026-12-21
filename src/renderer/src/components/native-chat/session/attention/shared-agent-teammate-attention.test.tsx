@@ -26,7 +26,7 @@ import type {
   NotificationDispatchRequest,
   NotificationSettings
 } from '../../../../../../shared/notifications/notification-settings-types'
-import { getDefaultSettings } from '../../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../../shared/whale-profiles/constants'
 import { sharedFolderWorkspaceId } from '../../../../../../shared/workspace/identity/shared-folder-workspace-id'
 import { folderWorkspaceKey } from '../../../../../../shared/workspace/identity/workspace-scope'
 import {
@@ -385,7 +385,7 @@ describe('teammate shared-agent desktop attention', () => {
       isPinned: false,
       sortOrder: 0,
       hostId: SHARE_HOST,
-      ownership: 'orca-managed',
+      ownership: 'whale-managed',
       selectedCheckout: false,
       visible: false
     }

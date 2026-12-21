@@ -20,7 +20,7 @@ export const pluginKeyOwner = (pluginKey: string): string =>
   splitQualifiedPluginKey(pluginKey)?.publisher ?? ''
 
 /**
- * Who publishes an update and where its history is: "Official · stablyai", or an amber
+ * Who publishes an update and where its history is: "Official · sparker2k9", or an amber
  * "Community plugin · owner" whose trust advice shows on hover.
  */
 export function PluginUpdatePublisher({
@@ -77,7 +77,7 @@ export function PluginUpdateVersions({
 }): React.JSX.Element {
   const t = useTranslate()
   const text = `${from ? `${from} → ` : ''}${preview.manifest.version}`
-  // Why the release's repository: Orca's community mirror has no branches to show history on.
+  // Why the release's repository: Whale's community mirror has no branches to show history on.
   const history = pluginSourceHistoryUrl({
     gitUrl: pluginListingRepositoryUrl({
       pluginKey: preview.pluginKey,

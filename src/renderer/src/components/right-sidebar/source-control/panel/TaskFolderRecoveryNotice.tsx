@@ -10,7 +10,7 @@ import {
   stripAnsiEscapeSequences,
   TERMINAL_CONTROL_CHARACTER_PATTERN
 } from '../../../../../../shared/terminal/protocol/escape/ansi-escape-sequences'
-import { SourceControlErrorCard } from '../commit/recovery-notice'
+import { SourceControlErrWhalerd } from '../commit/recovery-notice'
 import type { TaskFolderMemberCheckout } from '../../../../../../shared/project/task-folder/task-folder-types'
 import {
   recordTaskFolderResult,
@@ -103,7 +103,7 @@ export const TaskFolderRecoveryNotice = memo(function TaskFolderRecoveryNotice({
     const messages = visible.map(describe)
     const detailText = messages.map((item) => item.detail).join('\n\n')
     return (
-      <SourceControlErrorCard
+      <SourceControlErrWhalerd
         key={`${action}:${scope}`}
         id={`task-folder-${action}-error`}
         title={

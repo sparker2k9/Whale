@@ -1,6 +1,6 @@
 import type { RuntimeClientTarget } from '../../../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import type { WorkerDockPresence } from '../../../../../../../shared/agent-session/background-tasks/agent-session-background-task-wire'
-import { isOrcaSessionId } from '../../../../../../../shared/agent-session/identity/orca-session-address'
+import { isWhaleSessionId } from '../../../../../../../shared/agent-session/identity/whale-session-address'
 import {
   getWindowParkVisible,
   subscribeWindowParkVisibility
@@ -12,7 +12,7 @@ export function warmWorkerDockFeed(
   sessionId: string,
   presence: WorkerDockPresence
 ): { release: () => void; answered: Promise<void> | null } {
-  if (!isOrcaSessionId(sessionId)) {
+  if (!isWhaleSessionId(sessionId)) {
     return { release: () => {}, answered: null }
   }
   const initialFeed = getWindowParkVisible()

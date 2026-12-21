@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { resolveDivergedTwinsNextStep } from './use-panel-model'
-import { orcaRebaseMarkerFromResult } from '../sync/orca-rebase-marker'
+import { whaleRebaseMarkerFromResult } from '../sync/whale-rebase-marker'
 import type { GitUpstreamStatus } from '../../../../../../shared/git/status/git-status-types'
 
 const twins: GitUpstreamStatus = {
@@ -16,14 +16,14 @@ const twins: GitUpstreamStatus = {
 const base = {
   conflictOperation: 'unknown' as const,
   remoteStatus: twins,
-  orcaRebase: orcaRebaseMarkerFromResult('topic', { integratedUpstreamOid: 'u1', headOid: 'h1' }),
+  whaleRebase: whaleRebaseMarkerFromResult('topic', { integratedUpstreamOid: 'u1', headOid: 'h1' }),
   branchName: 'topic',
   pushTarget: undefined,
   statusHead: 'h1'
 }
 
 describe('resolveDivergedTwinsNextStep', () => {
-  it('keeps Pull primary after Orca rebased when Push goes to another remote', () => {
+  it('keeps Pull primary after Whale rebased when Push goes to another remote', () => {
     expect(resolveDivergedTwinsNextStep(base)).toBe('force_push')
     expect(
       resolveDivergedTwinsNextStep({

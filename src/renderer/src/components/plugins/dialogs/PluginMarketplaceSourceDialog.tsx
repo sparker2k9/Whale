@@ -165,7 +165,7 @@ export function PluginMarketplaceSourceDialog({
             <p className="text-xs text-muted-foreground">
               {t(
                 'auto.components.settings.PluginMarketplaceSourceDialog.urlDescription',
-                'HTTPS or SSH, with an orca-catalog.json'
+                'HTTPS or SSH, with an whale-catalog.json'
               )}
             </p>
           </div>

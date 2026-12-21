@@ -51,7 +51,7 @@ function pluginAuthorClaim(author: PluginAuthor, t: Translate = translate): stri
     case 'git':
       return t(
         'auto.components.settings.PluginAuthor.gitClaim',
-        'Publisher derived by Orca from the repository URL. Authorship is not verified.'
+        'Publisher derived by Whale from the repository URL. Authorship is not verified.'
       )
     case 'manifest':
       return t(
@@ -66,7 +66,7 @@ function pluginAuthorClaim(author: PluginAuthor, t: Translate = translate): stri
   }
 }
 
-export function PluginAuthorCard({
+export function PluginAuthWhalerd({
   author,
   pluginCount,
   profileUrl

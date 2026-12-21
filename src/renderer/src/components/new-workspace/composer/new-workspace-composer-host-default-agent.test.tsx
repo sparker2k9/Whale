@@ -7,7 +7,7 @@ import { useAppStore } from '@/store'
 import type { AgentLaunchPreferences } from '@/runtime/agent-launch-settings/host-agent-launch-preferences-resource'
 import type * as Transport from '@/runtime/agent-launch-settings/agent-launch-settings-transport'
 import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
-import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../shared/whale-profiles/constants'
 
 type HostPreferences = Pick<AgentLaunchPreferences, 'defaultTuiAgent' | 'disabledTuiAgents'>
 

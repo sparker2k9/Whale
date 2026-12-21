@@ -6,7 +6,7 @@ import { PluginCard } from './PluginCard'
 import { pluginListEntryFromListing } from './plugin-list-entries'
 
 const COVER = {
-  url: `orca-plugin-image://sha/${'a'.repeat(64)}`,
+  url: `whale-plugin-image://sha/${'a'.repeat(64)}`,
   alt: 'Cover',
   width: 800,
   height: 500

@@ -8,7 +8,7 @@ import { selectExecutionHostDisplayLabel } from '@/runtime/hosts/display/executi
 import { runtimeEnvironmentSupportsCapability } from '@/runtime/rpc/compatibility/runtime-capability-proof'
 import { lastVerifiedRuntimeStatus } from '../../../../../../shared/remote-runtime/host-status/runtime-host-status'
 import { useAppStore } from '@/store/index'
-import { useDeleteOrcaChat } from '@/lib/agent-session/chat-deletion/orca-chat-delete'
+import { useDeleteWhaleChat } from '@/lib/agent-session/chat-deletion/whale-chat-delete'
 import { useRuntimeHostStatusSelector } from '@/store/slices/runtime-status/views/use-runtime-status-view'
 import { forgetAiVaultSessionResult } from '../scanning/ai-vault-session-result-cache'
 import '../session-list/ai-vault-session-filters'
@@ -84,7 +84,7 @@ export function useAiVaultSessionDeleteAction({
   const confirm = useConfirmationDialog()
   const pendingSessionIds = useRef(new Set<string>())
 
-  const deleteChat = useDeleteOrcaChat()
+  const deleteChat = useDeleteWhaleChat()
   const runDelete = useCallback(
     async (session: AiVaultSession) => {
       const chat = session.structuredSession

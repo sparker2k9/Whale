@@ -43,7 +43,7 @@ function renderFrame(guest: { partition: string; url: string } | null): HTMLElem
 describe('PluginFrameView tab-drag passthrough', () => {
   it.each([
     ['iframe', null],
-    ['webview', { partition: 'persist:plugin', url: 'orca-plugin://frame' }]
+    ['webview', { partition: 'persist:plugin', url: 'whale-plugin://frame' }]
   ])('lets a tab drag pass over the %s and restores it on release', (_kind, guest) => {
     const frame = renderFrame(guest)
     expect(frame.style.pointerEvents).toBe('')
@@ -58,7 +58,7 @@ describe('PluginFrameView tab-drag passthrough', () => {
     expect(frame.style.pointerEvents).toBe('')
   })
 
-  it('leaves native drags (Orca file paths) to the plugin frame', () => {
+  it('leaves native drags (Whale file paths) to the plugin frame', () => {
     const frame = renderFrame(null)
 
     act(() => setWebviewsDragPassthrough(true))

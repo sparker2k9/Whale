@@ -17,8 +17,8 @@ function previewFor(
 ): PluginMarketplaceHostInstallPreview {
   return {
     marketplaceSourceId: 'official',
-    marketplaceName: 'Orca Plugins',
-    marketplaceOwner: 'stablyai',
+    marketplaceName: 'Whale Plugins',
+    marketplaceOwner: 'sparker2k9',
     marketplaceCommit: 'c',
     pluginKey,
     source: { kind: 'git', url: 'https://github.com/acme/plugin.git', ref: 'v1' },
@@ -39,7 +39,7 @@ const manifest = pluginManifestSchema.parse({
   version: '2.0.0',
   execution: 'data',
   license: 'MIT',
-  engines: { orca: '>=1.4.248' },
+  engines: { whale: '>=1.4.248' },
   capabilities: [],
   contributes: {}
 })

@@ -6,7 +6,7 @@ import {
 } from '../navigation/file-explorer-operation-owner'
 import {
   isWorktreeCatchUpPayload,
-  ORCA_WORKTREE_FILE_CHANGE_EVENT
+  WHALE_WORKTREE_FILE_CHANGE_EVENT
 } from '@/runtime/files/watching/worktree-file-change-event'
 import {
   selectDetectedWorktreesByRepo,
@@ -73,14 +73,14 @@ export function subscribeFileExplorerWatch(
   handleFsChanged: (payload: FsChangedPayload) => void
 ): () => void {
   const handleRuntimeChange = (
-    event: WindowEventMap[typeof ORCA_WORKTREE_FILE_CHANGE_EVENT]
+    event: WindowEventMap[typeof WHALE_WORKTREE_FILE_CHANGE_EVENT]
   ): void => {
     if (event.detail.runtimeEnvironmentId === activeRuntimeEnvironmentId) {
       handleFsChanged(event.detail.payload)
     }
   }
   // IPC trees also need synthesized catch-up after watch reacquisition.
-  const handleCatchUp = (event: WindowEventMap[typeof ORCA_WORKTREE_FILE_CHANGE_EVENT]): void => {
+  const handleCatchUp = (event: WindowEventMap[typeof WHALE_WORKTREE_FILE_CHANGE_EVENT]): void => {
     if (
       event.detail.runtimeEnvironmentId === null &&
       isWorktreeCatchUpPayload(event.detail.payload) &&
@@ -92,18 +92,18 @@ export function subscribeFileExplorerWatch(
   let unsubscribeListener: (() => void) | null = null
   if (activeRuntimeEnvironmentId?.trim()) {
     // The app watcher owns recovery; a separate stream would strand this consumer after reconnect.
-    window.addEventListener(ORCA_WORKTREE_FILE_CHANGE_EVENT, handleRuntimeChange)
+    window.addEventListener(WHALE_WORKTREE_FILE_CHANGE_EVENT, handleRuntimeChange)
   } else {
     unsubscribeListener = window.api.fs.onFsChanged((payload) => {
       if ((payload.connectionId ?? null) === watchConnectionId) {
         handleFsChanged(payload)
       }
     })
-    window.addEventListener(ORCA_WORKTREE_FILE_CHANGE_EVENT, handleCatchUp)
+    window.addEventListener(WHALE_WORKTREE_FILE_CHANGE_EVENT, handleCatchUp)
   }
   return () => {
-    window.removeEventListener(ORCA_WORKTREE_FILE_CHANGE_EVENT, handleRuntimeChange)
-    window.removeEventListener(ORCA_WORKTREE_FILE_CHANGE_EVENT, handleCatchUp)
+    window.removeEventListener(WHALE_WORKTREE_FILE_CHANGE_EVENT, handleRuntimeChange)
+    window.removeEventListener(WHALE_WORKTREE_FILE_CHANGE_EVENT, handleCatchUp)
     unsubscribeListener?.()
   }
 }

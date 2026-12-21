@@ -249,7 +249,7 @@ export function SourceControlRecoveryNotice({
   }
 
   return (
-    <SourceControlErrorCard
+    <SourceControlErrWhalerd
       key={worktreeKey}
       id={id}
       title={title}
@@ -286,7 +286,7 @@ export function SourceControlRecoveryNotice({
   )
 }
 
-export function SourceControlErrorCard({
+export function SourceControlErrWhalerd({
   id,
   title,
   detailsTitle,

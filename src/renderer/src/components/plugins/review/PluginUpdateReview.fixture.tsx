@@ -25,14 +25,14 @@ const editor = (id: string, extensions: string[]): Record<string, unknown> => ({
 function manifest(version: string, extra: Record<string, unknown> = {}): PluginManifest {
   return pluginManifestSchema.parse({
     manifestVersion: 2,
-    id: 'orca-excalidraw',
-    publisher: 'stablyai',
+    id: 'whale-excalidraw',
+    publisher: 'sparker2k9',
     name: 'Excalidraw',
     version,
     execution: 'sandboxed-ui',
     description: 'Draw and edit .excalidraw diagrams.',
     license: 'MIT',
-    engines: { orca: '>=1.4.248' },
+    engines: { whale: '>=1.4.248' },
     capabilities: [],
     contributes: { customEditors: [editor('excalidraw', ['.excalidraw', '.excalidraw.json'])] },
     ...extra
@@ -42,9 +42,9 @@ function manifest(version: string, extra: Record<string, unknown> = {}): PluginM
 const installedManifest = manifest('2.1.0')
 
 const installedExcalidraw: PluginHostListEntry = {
-  pluginKey: 'stablyai.orca-excalidraw',
+  pluginKey: 'sparker2k9.whale-excalidraw',
   name: 'Excalidraw',
-  publisher: 'stablyai',
+  publisher: 'sparker2k9',
   version: '2.1.0',
   status: 'idle',
   execution: 'sandboxed-ui',
@@ -60,13 +60,13 @@ const installedExcalidraw: PluginHostListEntry = {
   restarts: 0,
   source: {
     kind: 'marketplace',
-    reference: 'https://github.com/stablyai/orca-plugins.git (plugins/excalidraw)',
-    url: 'https://github.com/stablyai/orca-plugins.git',
+    reference: 'https://github.com/sparker2k9/Whale-plugins.git (plugins/excalidraw)',
+    url: 'https://github.com/sparker2k9/Whale-plugins.git',
     path: 'plugins/excalidraw',
     resolvedCommit: 'a'.repeat(40),
     contentHash: 'b'.repeat(64),
     marketplace: {
-      reference: 'https://github.com/stablyai/orca-plugins.git',
+      reference: 'https://github.com/sparker2k9/Whale-plugins.git',
       ref: 'main',
       resolvedCommit: 'c'
     }
@@ -77,7 +77,7 @@ const entry = pluginListEntryFromInstalled(installedExcalidraw)
 // A community plugin whose update adds a background worker: full access.
 const installedMermaid: PluginHostListEntry = {
   ...installedExcalidraw,
-  pluginKey: 'octocat.orca-mermaid-live',
+  pluginKey: 'octocat.whale-mermaid-live',
   name: 'Mermaid Live',
   publisher: 'octocat',
   version: '0.4.0',
@@ -92,11 +92,15 @@ function preview(
 ): PluginMarketplaceHostInstallPreview {
   return {
     marketplaceSourceId: 'official',
-    marketplaceName: 'Orca Plugins',
-    marketplaceOwner: 'stablyai',
+    marketplaceName: 'Whale Plugins',
+    marketplaceOwner: 'sparker2k9',
     marketplaceCommit: 'c',
     pluginKey: official ? entry.pluginKey : mermaidEntry.pluginKey,
-    source: { kind: 'git', url: 'https://github.com/stablyai/orca-excalidraw.git', ref: 'v2.3.1' },
+    source: {
+      kind: 'git',
+      url: 'https://github.com/sparker2k9/Whale-excalidraw.git',
+      ref: 'v2.3.1'
+    },
     resolvedCommit: 'd'.repeat(40),
     contentHash: 'e'.repeat(64),
     consentFingerprint: 'next',
@@ -144,14 +148,14 @@ function setup(): void {
 function mermaidManifest(version: string, extra: Record<string, unknown> = {}): PluginManifest {
   return pluginManifestSchema.parse({
     manifestVersion: 2,
-    id: 'orca-mermaid-live',
+    id: 'whale-mermaid-live',
     publisher: 'octocat',
     name: 'Mermaid Live',
     version,
     execution: 'sandboxed-ui',
     description: 'Live Mermaid previews.',
     license: 'MIT',
-    engines: { orca: '>=1.4.248' },
+    engines: { whale: '>=1.4.248' },
     capabilities: [],
     contributes: { customEditors: [editor('mermaid', ['.mmd'])] },
     ...extra

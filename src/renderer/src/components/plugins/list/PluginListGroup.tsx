@@ -22,7 +22,7 @@ type PluginListGroupProps = {
   /** Before the title, e.g. a way back out of a narrowed view. */
   leading?: React.ReactNode
   group?: 'popular' | 'themes' | 'newest' | 'browse'
-  /** Trust and origin after the title, e.g. "verified · stablyai". */
+  /** Trust and origin after the title, e.g. "verified · sparker2k9". */
   detail?: React.ReactNode
   /** Right-aligned control, e.g. See all or a sort. */
   aside?: React.ReactNode

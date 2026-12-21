@@ -197,8 +197,8 @@ function primaryDropdownKind(
 // Force Push and Fetch are deliberate escape hatches, so an idle state does not hide them.
 const ALWAYS_LISTED_WHEN_ENABLED = new Set<DropdownActionKind>(['force_push', 'fetch'])
 
-// After an Orca rebase: pulling merges the old copies back and a plain push is rejected.
-const HIDDEN_AFTER_ORCA_REBASE = new Set<DropdownActionKind>([
+// After an Whale rebase: pulling merges the old copies back and a plain push is rejected.
+const HIDDEN_AFTER_WHALE_REBASE = new Set<DropdownActionKind>([
   'pull',
   'sync',
   'fast_forward',
@@ -274,15 +274,15 @@ export function resolveDropdownItems(
   }
 
   // Every action that can run stays reachable: disabled and idle rows, the primary's own row, and
-  // (after Orca's rebase over an integrated upstream) Pull/Sync/FF/Push leave the menu.
+  // (after Whale's rebase over an integrated upstream) Pull/Sync/FF/Push leave the menu.
   const isRunnable = (item: DropdownItem): boolean =>
     !isPullRequestOperationActive &&
     !item.disabled &&
     item.kind !== hiddenPrimaryKind &&
     !(
       inputs.suppressPullAfterRebase &&
-      HIDDEN_AFTER_ORCA_REBASE.has(item.kind) &&
-      // After Orca's rebase over twins, Pull stays as the alternative to Force Push.
+      HIDDEN_AFTER_WHALE_REBASE.has(item.kind) &&
+      // After Whale's rebase over twins, Pull stays as the alternative to Force Push.
       !(item.kind === 'pull' && inputs.divergedTwinsNextStep === 'force_push')
     ) &&
     // Idle rows (nothing to push, pull or rebase) would run nothing, so they are not listed.

@@ -11,12 +11,12 @@ import { Switch } from '../../ui/switch'
 import { DetailRow } from './PluginDetailSections'
 import { appStoreActions } from '@/store/actions'
 
-/** Orca's own name for a built-in action. */
+/** Whale's own name for a built-in action. */
 export function builtInActionTitle(actionId: string): string {
   return (isKeybindingActionId(actionId) && getKeybindingDefinition(actionId)?.title) || actionId
 }
 
-/** A command that runs in place of a built-in action, with the switch that keeps Orca's own. */
+/** A command that runs in place of a built-in action, with the switch that keeps Whale's own. */
 export function PluginCommandReplacementRow({
   command
 }: {
@@ -43,7 +43,7 @@ export function PluginCommandReplacementRow({
       icon={<Replace />}
       title={t(
         'auto.components.plugins.PluginCommandReplacementRow.title',
-        '{{value0}} runs instead of Orca’s {{value1}}',
+        '{{value0}} runs instead of Whale’s {{value1}}',
         { value0: command.title, value1: action }
       )}
       wrap
@@ -57,7 +57,7 @@ export function PluginCommandReplacementRow({
             )
           : t(
               'auto.components.plugins.PluginCommandReplacementRow.detail',
-              'From its shortcut, the palette and menus. If the plugin fails, Orca’s own runs.'
+              'From its shortcut, the palette and menus. If the plugin fails, Whale’s own runs.'
             )
       }
       trailing={
@@ -67,7 +67,7 @@ export function PluginCommandReplacementRow({
             onCheckedChange={setOn}
             aria-label={t(
               'auto.components.plugins.PluginCommandReplacementRow.switch',
-              'Use {{value0}} instead of Orca’s {{value1}}',
+              'Use {{value0}} instead of Whale’s {{value1}}',
               { value0: command.title, value1: action }
             )}
           />

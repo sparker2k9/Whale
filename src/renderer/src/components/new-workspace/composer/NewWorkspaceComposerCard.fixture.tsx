@@ -3,8 +3,8 @@ import { defineFixture } from '../../../component-fixtures/component-fixture'
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import type { Worktree } from '../../../../../shared/worktree/types'
 import type { SparsePreset } from '../../../../../shared/worktree/create-types'
-import type { SetupConfig } from '../../../../../shared/workspace-setup/hooks/orca-hook-setup-config'
-import type { SetupAgentStartupPolicy } from '../../../../../shared/workspace-setup/orca-yaml-hook-types'
+import type { SetupConfig } from '../../../../../shared/workspace-setup/hooks/whale-hook-setup-config'
+import type { SetupAgentStartupPolicy } from '../../../../../shared/workspace-setup/whale-yaml-hook-types'
 import NewWorkspaceComposerCard from './NewWorkspaceComposerCard'
 import type { ComposerSetupFailure } from './new-workspace-composer-card-props'
 import {
@@ -13,15 +13,15 @@ import {
 } from '../../../lib/workspace/creation/workspace-create-error-format'
 
 const REPO: Repo = {
-  id: 'orca-fixture-repo',
-  path: '/src/orca',
-  displayName: 'orca',
+  id: 'whale-fixture-repo',
+  path: '/src/whale',
+  displayName: 'whale',
   badgeColor: 'var(--muted-foreground)',
   addedAt: 0
 }
 
 const LONG_REPO: Repo = {
-  id: 'orca-fixture-repo-long',
+  id: 'whale-fixture-repo-long',
   path: '/src/platform-monorepo-workspace-orchestration-service',
   displayName: 'platform-monorepo-workspace-orchestration-service',
   badgeColor: 'var(--muted-foreground)',
@@ -74,7 +74,7 @@ const SETUP_CONFIG: SetupConfig = {
   kind: 'setup',
   source: 'yaml',
   command:
-    'pnpm install --frozen-lockfile --prefer-offline\npnpm --filter @orca/shared build --mode=production'
+    'pnpm install --frozen-lockfile --prefer-offline\npnpm --filter @whale/shared build --mode=production'
 }
 
 const SETUP_FAILURE: ComposerSetupFailure = {
@@ -261,7 +261,7 @@ export const longErrorPathsNarrow = defineFixture({
     <ComposerDialogHarness
       repo={LONG_REPO}
       presets={LONG_PRESETS_32}
-      projectError="Folder not found. Orca cannot find /src/platform_monorepo_workspace_orchestration_service/packages/service_with_a_very_long_directory_name_without_break_points. Remove and re-import this folder workspace."
+      projectError="Folder not found. Whale cannot find /src/platform_monorepo_workspace_orchestration_service/packages/service_with_a_very_long_directory_name_without_break_points. Remove and re-import this folder workspace."
       createError={formatWorkspaceCreateError(
         new Error(
           "ENOENT: no such file or directory, mkdir '/src/platform_monorepo_workspace_orchestration_service/worktrees/feature_very_long_directory_name_without_break_points'"

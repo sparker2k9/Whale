@@ -30,17 +30,17 @@ import {
 export type RebaseAutoStashSetting = boolean | 'unsupported' | null
 
 /**
- * Orca's own rebase of this branch integrated this upstream tip, so the remote only holds old
+ * Whale's own rebase of this branch integrated this upstream tip, so the remote only holds old
  * copies. done: just finished; active: a diverged reading has matched it. Mismatches retire it.
  * behind is pinned at the first match: the old copies never change count at the same upstream tip,
- * so a different count means the local history was reset or rewritten outside Orca.
+ * so a different count means the local history was reset or rewritten outside Whale.
  */
-export type OrcaRebaseMarker = {
+export type WhaleRebaseMarker = {
   branch: string
   upstreamOid: string
   state: 'done' | 'active'
   behind?: number
-  // Resulting local HEAD of the proven Orca rebase; required for collision Force Push promotion.
+  // Resulting local HEAD of the proven Whale rebase; required for collision Force Push promotion.
   headOid?: string
 }
 
@@ -73,8 +73,8 @@ export type WorktreeOperationRecord = {
   rebaseAutoStash: RebaseAutoStashSetting
   rebaseStop: RebaseStopReading | null
   rebaseStopInspectFailure: RebaseStopInspectFailure | null
-  // Orca started this rebase; once done it hides Pull/Sync/Fast-forward, never enables a force path.
-  orcaRebase: OrcaRebaseMarker | null
+  // Whale started this rebase; once done it hides Pull/Sync/Fast-forward, never enables a force path.
+  whaleRebase: WhaleRebaseMarker | null
   remoteActionError: SourceControlActionError | null
   remoteActionSequence: number
   generateInFlight: boolean
@@ -120,7 +120,7 @@ function createRecord(draftKey: string): WorktreeOperationRecord {
     rebaseAutoStash: null,
     rebaseStop: null,
     rebaseStopInspectFailure: null,
-    orcaRebase: null,
+    whaleRebase: null,
     remoteActionError: null,
     remoteActionSequence: 0,
     generateInFlight: false,

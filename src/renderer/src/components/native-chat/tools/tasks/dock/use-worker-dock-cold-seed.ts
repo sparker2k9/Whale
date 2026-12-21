@@ -7,9 +7,9 @@ import {
   subscribeWindowParkVisibility
 } from '@/lib/window-activity/window-park-visibility'
 import {
-  formatOrcaSessionAddress,
-  isOrcaSessionId
-} from '../../../../../../../shared/agent-session/identity/orca-session-address'
+  formatWhaleSessionAddress,
+  isWhaleSessionId
+} from '../../../../../../../shared/agent-session/identity/whale-session-address'
 
 const seededSources = new Set<string>()
 const seedingSources = new Set<string>()
@@ -24,7 +24,7 @@ export function useWorkerDockColdSeed(
 ) {
   const key = `${target.kind === 'local' ? 'local' : target.environmentId}\0${sessionId}`
   useEffect(() => {
-    if (!visible || presence || !isOrcaSessionId(sessionId) || seededSources.has(key)) {
+    if (!visible || presence || !isWhaleSessionId(sessionId) || seededSources.has(key)) {
       return
     }
     let stop: (() => void) | undefined
@@ -38,7 +38,7 @@ export function useWorkerDockColdSeed(
       }
       seedingSources.add(key)
       void callRuntimeRpc(target, 'orchestration.workerDockRead', {
-        party: formatOrcaSessionAddress(sessionId),
+        party: formatWhaleSessionAddress(sessionId),
         seed: true,
         includeRows: false,
         currentOnly: true

@@ -65,7 +65,7 @@ function mail(
         party: {
           address: sender.address,
           terminalHandle: sender.address.startsWith('term_') ? sender.address : null,
-          orcaSessionId: null
+          whaleSessionId: null
         }
       }
     ],
@@ -168,7 +168,7 @@ const started = projectStructuredAgentStartItem({
       party: {
         address: 'dispatch:parser',
         terminalHandle: null,
-        orcaSessionId: null
+        whaleSessionId: null
       },
       name: 'Parser worker'
     }
@@ -189,9 +189,9 @@ const startedLong = projectStructuredAgentStartItem({
   body: {
     kind: 'agent-start',
     dispatchId: 'start-long-dispatch',
-    task: 'Review stablyai/orca#47079 (head 9c1f7a2) for the usage switch and continue flow.',
+    task: 'Review sparker2k9/Whale#47079 (head 9c1f7a2) for the usage switch and continue flow.',
     worker: {
-      party: { address: 'dispatch:review-long', terminalHandle: null, orcaSessionId: null },
+      party: { address: 'dispatch:review-long', terminalHandle: null, whaleSessionId: null },
       name: 'Review #47079 usage switch continue'
     }
   }

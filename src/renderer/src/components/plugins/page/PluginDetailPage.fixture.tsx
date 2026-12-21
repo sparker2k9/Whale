@@ -20,13 +20,13 @@ function communityListing(
 ): PluginMarketplaceHostListing {
   return {
     marketplaceSourceId: 'community',
-    marketplaceName: 'Orca Community Plugins',
-    marketplaceOwner: 'stablyai',
+    marketplaceName: 'Whale Community Plugins',
+    marketplaceOwner: 'sparker2k9',
     marketplaceCommit: 'c',
     pluginKey: `octocat.${id}`,
     source: {
       kind: 'git',
-      url: 'https://github.com/stablyai/orca-community-plugins.git',
+      url: 'https://github.com/sparker2k9/Whale-community-plugins.git',
       ref: 'main'
     },
     description,
@@ -40,7 +40,7 @@ function communityListing(
       commit: 'd'.repeat(40),
       contentHash: 'e'.repeat(64),
       execution: 'data',
-      minimumOrca: '1.4.245',
+      minimumWhale: '1.4.245',
       types,
       repository: `https://github.com/octocat/${id}.git`
     }
@@ -52,7 +52,7 @@ function entryFor(listing: PluginMarketplaceHostListing): PluginListEntry {
     ...pluginListEntryFromListing(
       listing,
       [listing.marketplaceSourceId],
-      'https://github.com/stablyai/orca-community-plugins.git'
+      'https://github.com/sparker2k9/Whale-community-plugins.git'
     ),
     installCountEligible: true
   }
@@ -61,7 +61,7 @@ function entryFor(listing: PluginMarketplaceHostListing): PluginListEntry {
 const main = entryFor(
   communityListing(
     'monospace-themes',
-    'Monospace Light and Dark themes for Orca, with app colors, editor syntax highlighting, and matching terminal palettes.',
+    'Monospace Light and Dark themes for Whale, with app colors, editor syntax highlighting, and matching terminal palettes.',
     ['app-theme', 'terminal-theme']
   )
 )
@@ -77,7 +77,7 @@ const others = [
 function render(
   entries: readonly PluginListEntry[],
   entry = main,
-  orcaVersion = '1.4.250',
+  whaleVersion = '1.4.250',
   fetchPreview: () => Promise<PluginPagePreview> = () => new Promise(() => undefined)
 ): React.JSX.Element {
   return (
@@ -85,7 +85,7 @@ function render(
       <PluginDetailPage
         entry={entry}
         busy={false}
-        orcaVersion={orcaVersion}
+        whaleVersion={whaleVersion}
         logsState={undefined}
         handlers={{
           onOpen: () => undefined,
@@ -144,14 +144,14 @@ const installedMirror = pluginListEntryFromInstalled(
     source: {
       kind: 'marketplace',
       reference:
-        'https://github.com/stablyai/orca-community-plugins.git (plugins/monospace-themes)',
-      url: 'https://github.com/stablyai/orca-community-plugins.git',
+        'https://github.com/sparker2k9/Whale-community-plugins.git (plugins/monospace-themes)',
+      url: 'https://github.com/sparker2k9/Whale-community-plugins.git',
       path: 'plugins/monospace-themes',
       authorRepository: 'https://github.com/octocat/monospace-themes.git',
       resolvedCommit: 'd'.repeat(40),
       contentHash: 'e'.repeat(64),
       marketplace: {
-        reference: 'https://github.com/stablyai/orca-community-plugins.git',
+        reference: 'https://github.com/sparker2k9/Whale-community-plugins.git',
         ref: 'main',
         resolvedCommit: 'c'
       }
@@ -190,7 +190,7 @@ const ticketBoardCapabilities = [
 const ticketBoardListing: PluginMarketplaceHostListing = {
   ...communityListing(
     'ticket-board',
-    'A kanban ticket board in Orca. Move a ticket to In Progress and its agent starts in a fresh worktree; the agent reports back on the ticket and moves it to Review when done.',
+    'A kanban ticket board in Whale. Move a ticket to In Progress and its agent starts in a fresh worktree; the agent reports back on the ticket and moves it to Review when done.',
     ['worker', 'editor']
   ),
   pluginKey: 'dixitram.ticket-board',
@@ -199,7 +199,7 @@ const ticketBoardListing: PluginMarketplaceHostListing = {
     ...communityListing('ticket-board', '', ['worker', 'editor']).release!,
     version: '0.1.1',
     execution: 'trusted-worker',
-    minimumOrca: '1.9.0',
+    minimumWhale: '1.9.0',
     capabilities: [...ticketBoardCapabilities],
     repository: 'https://github.com/dixitram/ticket-board.git'
   }
@@ -212,7 +212,7 @@ const ticketBoardManifest = parsePluginManifest({
   name: 'Ticket Board',
   publisher: 'dixitram',
   version: '0.1.1',
-  engines: { orca: '>=1.9.0' },
+  engines: { whale: '>=1.9.0' },
   pluginApi: 1,
   main: 'dist/main.js',
   contributes: {

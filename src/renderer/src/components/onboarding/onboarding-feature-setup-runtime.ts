@@ -1,4 +1,4 @@
-// COMPAT(wsl-bridge): removed when WSL runs as an orcad host.
+// COMPAT(wsl-bridge): removed when WSL runs as an whaled host.
 import type { ProjectAgentSkillRuntime } from '@/lib/skills/runtime/project-skill-runtime'
 
 export type OnboardingFeatureSetupRuntimeContext = {

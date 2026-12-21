@@ -111,7 +111,7 @@ export function useRightSidebarActivityItems({
   const group = useBotGroupForWorkspace(isFolderWorkspace ? physicalActiveWorktreeId : null)
   const isGroupHome = group !== null
   const groupMembers = useBotGroupMembers(group)
-  // A bot's first tab is Home: its badge counts Orca's asks and items in Needs you. A group's counts
+  // A bot's first tab is Home: its badge counts Whale's asks and items in Needs you. A group's counts
   // its members' as their own tabs do, published by its open panel.
   const groupNeedsYou = usePublishedBotsNeedsYou(groupMembers)
   const needsYou = isGroupHome ? groupNeedsYou : botBadges.needsYou

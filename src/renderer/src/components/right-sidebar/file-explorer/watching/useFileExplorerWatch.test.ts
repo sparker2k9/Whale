@@ -24,7 +24,7 @@ vi.mock('../tree/file-explorer-directory-listing', async (importOriginal) => ({
 }))
 
 import { useAppStore } from '@/store'
-import { getDefaultSettings } from '../../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../../shared/whale-profiles/constants'
 import {
   captureFsListeners,
   mountWatchedWorkspace,

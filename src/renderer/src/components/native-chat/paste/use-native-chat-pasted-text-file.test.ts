@@ -113,7 +113,7 @@ function publishDirectHost(wslState?: WslHostConnectionState, wsl = true): strin
     endpoints: [],
     preferredEndpointId: 'ws',
     ...(wsl
-      ? { orcadDeployment: { kind: 'wsl', distro: 'Ubuntu', localPort: 1, remotePort: 2 } }
+      ? { whaledDeployment: { kind: 'wsl', distro: 'Ubuntu', localPort: 1, remotePort: 2 } }
       : {})
   }
   useAppStore.setState({

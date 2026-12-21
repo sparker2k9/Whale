@@ -7,8 +7,8 @@ import { NO_PLUGIN_LIST_FILTER, type PluginListFilter } from './plugin-list-filt
 function entry(pluginKey: string, categories: string[]): PluginListEntry {
   return pluginListEntryFromListing({
     marketplaceSourceId: 'community',
-    marketplaceName: 'Orca Community Plugins',
-    marketplaceOwner: 'stablyai',
+    marketplaceName: 'Whale Community Plugins',
+    marketplaceOwner: 'sparker2k9',
     marketplaceCommit: 'c'.repeat(40),
     pluginKey,
     source: { kind: 'git', url: `https://github.com/${pluginKey}.git`, ref: 'main' },

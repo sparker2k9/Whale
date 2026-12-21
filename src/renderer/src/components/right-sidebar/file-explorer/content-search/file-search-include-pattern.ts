@@ -22,6 +22,6 @@ export function folderRelativePathToIncludeGlob(relativePath: string, rootPath: 
 }
 
 export function selectedExplorerFolderIncludeGlob(activeElement: Element | null): string | null {
-  const explorerShell = activeElement?.closest('[data-orca-explorer-shell]')
+  const explorerShell = activeElement?.closest('[data-whale-explorer-shell]')
   return explorerShell?.getAttribute('data-selected-folder-include-glob') ?? null
 }

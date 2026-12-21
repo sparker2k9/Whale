@@ -10,7 +10,7 @@ import { agentSessionFailureDetailText } from '../../../../../shared/agent-sessi
 import { agentSessionFailureSentence } from '../../../../../shared/agent-session/failures/agent-session-failure-words'
 import type { NativeChatUsageLimitCut } from '../../../../../shared/native-chat/transcript/continuation/native-chat-usage-limit-cut'
 import { sayAgentSessionFailureTranslated } from '../messages/notices/agent-session-failure-words-text'
-import type { NativeChatOrcaStopView } from '../messages/notices/native-chat-orca-stop-context'
+import type { NativeChatWhaleStopView } from '../messages/notices/native-chat-whale-stop-context'
 
 export type UsageLimitDockStop = {
   turnItemId: string
@@ -99,7 +99,7 @@ export function finishUsageLimitDockLeave(prev: UsageLimitDockState): UsageLimit
 /** The cut the dock's card shows: the journal cut, else the actionable id alone (fixtures, or
  *  callers that only provide it). */
 export function nativeChatUsageLimitDockCut(
-  view: Pick<NativeChatOrcaStopView, 'usageLimitCut' | 'usageLimitTurnItemId'>
+  view: Pick<NativeChatWhaleStopView, 'usageLimitCut' | 'usageLimitTurnItemId'>
 ): NativeChatUsageLimitCut | null {
   if (view.usageLimitCut !== undefined) {
     return view.usageLimitCut
@@ -110,7 +110,10 @@ export function nativeChatUsageLimitDockCut(
 /** The turn whose pure usage-limit notice the transcript still draws: the current turn, unless the
  *  dock's card already says it. A past turn's notice draws nowhere. */
 export function nativeChatTranscriptUsageLimitTurnItemId(
-  view: Pick<NativeChatOrcaStopView, 'usageLimitCut' | 'usageLimitTurnItemId' | 'currentTurnItemId'>
+  view: Pick<
+    NativeChatWhaleStopView,
+    'usageLimitCut' | 'usageLimitTurnItemId' | 'currentTurnItemId'
+  >
 ): string | null {
   const current = view.currentTurnItemId ?? null
   return current !== null && current !== nativeChatUsageLimitDockCut(view)?.turnItemId
@@ -132,7 +135,7 @@ export function resolveActiveUsageLimitStop(
     for (const block of messages[index].blocks) {
       if (
         block.type === 'text' &&
-        block.orcaStop === undefined &&
+        block.whaleStop === undefined &&
         block.usageLimitTurnItemId === cut.turnItemId
       ) {
         const failure = readWholeAgentSessionFailureFact(block.failure)

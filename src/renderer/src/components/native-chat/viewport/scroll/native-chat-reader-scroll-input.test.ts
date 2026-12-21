@@ -30,7 +30,7 @@ function forwardedInput(scrollTop: number) {
 it('reads a press inside a visual as its own reader input', () => {
   expect(
     readNativeChatVisualFrameMessage(
-      { channel: 'c', type: 'orca-visual-reader-scroll', input: 'press' },
+      { channel: 'c', type: 'whale-visual-reader-scroll', input: 'press' },
       'c'
     )
   ).toEqual({ kind: 'reader-scroll', input: 'press' })

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { checksPanelDivergedTwins, getChecksPanelReviewState } from './checks-panel-empty-state'
-import { orcaRebaseMarkerFromResult } from '../../source-control/sync/orca-rebase-marker'
+import { whaleRebaseMarkerFromResult } from '../../source-control/sync/whale-rebase-marker'
 import { shouldForcePushWithLeaseForUpstream } from '../../../../../../shared/git/remotes/git-upstream-status'
 import type { GitUpstreamStatus } from '../../../../../../shared/git/status/git-status-types'
 import type { GitPushTarget } from '../../../../../../shared/worktree/types'
@@ -15,7 +15,7 @@ const twins: GitUpstreamStatus = {
   headOid: 'h1',
   upstreamOid: 'u1'
 }
-const marker = orcaRebaseMarkerFromResult('topic', { integratedUpstreamOid: 'u1', headOid: 'h1' })
+const marker = whaleRebaseMarkerFromResult('topic', { integratedUpstreamOid: 'u1', headOid: 'h1' })
 const t = (_key: string, fallback: string, vars?: Record<string, unknown>): string =>
   fallback.replace(/\{\{(\w+)\}\}/g, (_m, name: string) => String(vars?.[name] ?? ''))
 
@@ -43,7 +43,7 @@ function stateFor(status: GitUpstreamStatus, rebase = marker, pushTarget?: GitPu
 }
 
 describe('Checks panel diverged twins', () => {
-  it('offers Pull unless Orca rebase produced the exact local tip', () => {
+  it('offers Pull unless Whale rebase produced the exact local tip', () => {
     expect(stateFor(twins, null)).toMatchObject({
       title: 'Branch has diverged',
       description:

@@ -19,9 +19,9 @@ import SmartWorkspaceNameField from './SmartWorkspaceNameField'
 import type { SmartWorkspaceNameFieldProps } from './name-field/smart-workspace-name-field-model'
 
 const repo: Repo = {
-  id: 'repo-orca',
-  path: '/Users/dev/orca',
-  displayName: 'orca',
+  id: 'repo-whale',
+  path: '/Users/dev/whale',
+  displayName: 'whale',
   badgeColor: '#64748b',
   addedAt: 0
 }
@@ -105,8 +105,8 @@ const linearIssuesFixture: LinearIssue[] = [
 const jiraProjectsFixture: JiraProject[] = [
   {
     id: '100',
-    key: 'ORCA',
-    name: 'Orca Desktop',
+    key: 'WHALE',
+    name: 'Whale Desktop',
     siteId: 'site-1',
     siteName: 'stably.atlassian.net'
   },
@@ -160,13 +160,13 @@ function makeJiraIssue(id: string, key: string, title: string, project: JiraProj
 const jiraIssuesFixture: JiraIssue[] = [
   makeJiraIssue(
     'jira-1',
-    'ORCA-412',
+    'WHALE-412',
     'Align scope pickers inside workspace source results popover',
     jiraProjectsFixture[0]
   ),
   makeJiraIssue(
     'jira-2',
-    'ORCA-389',
+    'WHALE-389',
     'Keep composer search input stationary across provider tabs',
     jiraProjectsFixture[0]
   ),
@@ -374,14 +374,14 @@ export const linearFilteredWorkspace = defineFixture({
 export const jira = defineFixture({
   width: 480,
   setup: seedSourceProviders,
-  render: () => <ComposerSurfacePreview initialQuery="ORCA" />,
+  render: () => <ComposerSurfacePreview initialQuery="WHALE" />,
   interact: (frame) => selectMode(frame, 'jira')
 })
 
 export const jiraDropdownOpen = defineFixture({
   width: 480,
   setup: seedSourceProviders,
-  render: () => <ComposerSurfacePreview initialQuery="ORCA" />,
+  render: () => <ComposerSurfacePreview initialQuery="WHALE" />,
   interact: async (frame) => {
     await selectMode(frame, 'jira')
     openScopeDropdown('Jira project')

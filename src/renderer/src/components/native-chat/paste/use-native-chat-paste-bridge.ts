@@ -142,7 +142,7 @@ export function useNativeChatPasteBridge({
         return
       }
       const activeElement = document.activeElement
-      // Leave focused frames (e.g. `::orca-visual`) unclaimed so native paste reaches their inputs.
+      // Leave focused frames (e.g. `::whale-visual`) unclaimed so native paste reaches their inputs.
       if (
         !(activeElement instanceof Element) ||
         !root.contains(activeElement) ||

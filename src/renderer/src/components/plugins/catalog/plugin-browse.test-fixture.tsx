@@ -5,7 +5,7 @@ import type {
   PluginMarketplaceHostSourceState
 } from '../../../../../preload/api/plugins/plugin-host-api'
 import type { PluginHostListEntry } from '../../../../../shared/plugins/plugin-list-entry'
-import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../shared/whale-profiles/constants'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { usePluginInstallCountsStore } from '@/store/plugins/installation/plugin-install-counts'
 import { PluginsSettingsSection } from '../list/PluginsSettingsSection'
@@ -14,7 +14,7 @@ const SOURCE: PluginMarketplaceHostSourceState = {
   id: 'community',
   source: {
     kind: 'git',
-    url: 'https://github.com/stablyai/orca-community-plugins.git',
+    url: 'https://github.com/sparker2k9/Whale-community-plugins.git',
     ref: 'main'
   },
   addedAt: 0,

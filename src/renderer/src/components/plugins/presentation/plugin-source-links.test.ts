@@ -8,7 +8,7 @@ import {
 } from '../list/plugin-list-entries'
 import { pluginSourceReadmeUrl } from './plugin-source-links'
 
-const MIRROR = 'https://github.com/stablyai/orca-community-mirror.git'
+const MIRROR = 'https://github.com/sparker2k9/Whale-community-mirror.git'
 const COMMIT = '87d2b2227e4aeb3816864d8d96b03ae276342da2'
 
 function catalogEntry(
@@ -19,7 +19,7 @@ function catalogEntry(
   const listing: PluginMarketplaceHostListing = {
     marketplaceSourceId: 'community',
     marketplaceName: 'Community',
-    marketplaceOwner: 'stablyai',
+    marketplaceOwner: 'sparker2k9',
     marketplaceCommit: 'c1',
     pluginKey,
     source: { kind: 'git', ref: 'main', ...source },
@@ -31,7 +31,7 @@ function catalogEntry(
       commit: COMMIT,
       contentHash: 'e'.repeat(64),
       execution: 'data',
-      minimumOrca: '1.4.245',
+      minimumWhale: '1.4.245',
       ...release
     }
   }
@@ -87,12 +87,12 @@ describe('pluginSourceReadmeUrl', () => {
 
   it('keeps the fetched repository and path when there is no author repository', () => {
     const entry = catalogEntry(
-      'orca.midnight-theme',
-      { url: 'https://github.com/stablyai/orca-plugins.git', path: 'plugins/midnight-theme' },
+      'whale.midnight-theme',
+      { url: 'https://github.com/sparker2k9/Whale-plugins.git', path: 'plugins/midnight-theme' },
       {}
     )
     expect(pluginSourceReadmeUrl(entry)).toBe(
-      `https://github.com/stablyai/orca-plugins/tree/${COMMIT}/plugins/midnight-theme#readme`
+      `https://github.com/sparker2k9/Whale-plugins/tree/${COMMIT}/plugins/midnight-theme#readme`
     )
   })
 
@@ -103,14 +103,14 @@ describe('pluginSourceReadmeUrl', () => {
       { repository: 'https://github.com/0xskars/todo-kanso', sourceUnavailable: true }
     )
     expect(pluginSourceReadmeUrl(entry)).toBe(
-      `https://github.com/stablyai/orca-community-mirror/tree/${COMMIT}#readme`
+      `https://github.com/sparker2k9/Whale-community-mirror/tree/${COMMIT}#readme`
     )
   })
 
   it('links an installed marketplace plugin to its author repository with the path', () => {
     const entry = installedEntry('acme.demo', {
       kind: 'marketplace',
-      reference: 'stablyai/orca-community-mirror',
+      reference: 'sparker2k9/Whale-community-mirror',
       marketplace: { reference: 'community', resolvedCommit: 'c1' },
       url: MIRROR,
       path: 'plugins/demo',

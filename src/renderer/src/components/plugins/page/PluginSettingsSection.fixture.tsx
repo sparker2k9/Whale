@@ -6,8 +6,8 @@ import { PluginSettingsSection } from './PluginSettingsSection'
 const settings: PluginDeclaredSettingsSnapshot['settings'] = [
   {
     key: 'markThroughCli',
-    title: "Mark and remove workspaces through Orca's CLI",
-    description: 'Experimental. Uses the orca CLI instead of the plugin API.',
+    title: "Mark and remove workspaces through Whale's CLI",
+    description: 'Experimental. Uses the whale CLI instead of the plugin API.',
     type: 'boolean',
     default: false
   },

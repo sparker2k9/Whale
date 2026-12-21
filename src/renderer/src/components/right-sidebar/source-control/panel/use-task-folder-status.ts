@@ -7,14 +7,14 @@ import {
   isUnknownTaskFolderMethodError,
   type TaskFolderSourceControlRoute
 } from '@/runtime/source-control/git/runtime-task-folder-client'
-import { ORCA_WORKTREE_FILE_CHANGE_EVENT } from '@/runtime/files/watching/worktree-file-change-event'
+import { WHALE_WORKTREE_FILE_CHANGE_EVENT } from '@/runtime/files/watching/worktree-file-change-event'
 import {
-  ORCA_TERMINAL_COMMAND_FINISHED_EVENT,
+  WHALE_TERMINAL_COMMAND_FINISHED_EVENT,
   type TerminalCommandFinishedEventDetail
 } from '@/lib/terminal/output/terminal-command-finished-event'
 import { useAppStore } from '@/store'
 import {
-  ORCA_EDITOR_FILE_SAVED_EVENT,
+  WHALE_EDITOR_FILE_SAVED_EVENT,
   type EditorFileSavedDetail
 } from '@/components/editor/autosave/editor-autosave'
 import {
@@ -113,7 +113,7 @@ export function useTaskFolderStatus(
         }
       }, delay)
     }
-    const fileChange = (event: WindowEventMap['orca:worktree-file-change']): void => {
+    const fileChange = (event: WindowEventMap['whale:worktree-file-change']): void => {
       const { payload, runtimeEnvironmentId } = event.detail
       if (
         environment === runtimeEnvironmentId &&
@@ -152,9 +152,9 @@ export function useTaskFolderStatus(
     const bridge = environment === null ? window.api?.worktrees : undefined
     const stopHead = bridge?.onHeadIdentitiesChanged?.(repoChange)
     const stopMetadata = bridge?.onGitStatusMetadataChanged?.(repoChange)
-    window.addEventListener(ORCA_WORKTREE_FILE_CHANGE_EVENT, fileChange)
-    window.addEventListener(ORCA_EDITOR_FILE_SAVED_EVENT, save)
-    window.addEventListener(ORCA_TERMINAL_COMMAND_FINISHED_EVENT, command)
+    window.addEventListener(WHALE_WORKTREE_FILE_CHANGE_EVENT, fileChange)
+    window.addEventListener(WHALE_EDITOR_FILE_SAVED_EVENT, save)
+    window.addEventListener(WHALE_TERMINAL_COMMAND_FINISHED_EVENT, command)
     refresh.current = () => void read()
     // A companion may have no dedicated watcher, especially on paired hosts.
     const stop = installWindowVisibilityInterval({
@@ -172,9 +172,9 @@ export function useTaskFolderStatus(
       stop()
       stopHead?.()
       stopMetadata?.()
-      window.removeEventListener(ORCA_WORKTREE_FILE_CHANGE_EVENT, fileChange)
-      window.removeEventListener(ORCA_EDITOR_FILE_SAVED_EVENT, save)
-      window.removeEventListener(ORCA_TERMINAL_COMMAND_FINISHED_EVENT, command)
+      window.removeEventListener(WHALE_WORKTREE_FILE_CHANGE_EVENT, fileChange)
+      window.removeEventListener(WHALE_EDITOR_FILE_SAVED_EVENT, save)
+      window.removeEventListener(WHALE_TERMINAL_COMMAND_FINISHED_EVENT, command)
     }
   }, [enabled, route, taskFolderRoot, members, loadStatus])
 

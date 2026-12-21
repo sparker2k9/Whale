@@ -27,7 +27,7 @@ function listingAt(catalogCommit: string, releaseCommit: string): PluginMarketpl
       commit: releaseCommit,
       contentHash: releaseCommit.replace(/./g, 'e'),
       execution: 'data',
-      minimumOrca: '1.4.245'
+      minimumWhale: '1.4.245'
     }
   }
 }
@@ -40,7 +40,7 @@ function previewOf(listing: PluginMarketplaceHostListing): PluginMarketplaceHost
     name: 'Test Runner',
     publisher: 'example',
     version: listing.release!.version,
-    engines: { orca: '>=1.4.245' },
+    engines: { whale: '>=1.4.245' },
     contributes: {}
   })
   if (!parsed.ok) {

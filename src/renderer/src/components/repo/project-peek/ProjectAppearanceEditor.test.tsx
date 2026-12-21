@@ -12,7 +12,7 @@ afterEach(cleanup)
 const repo: Repo = {
   id: 'r1',
   path: '/tmp/r1',
-  displayName: 'orca',
+  displayName: 'whale',
   badgeColor: '#8b5cf6',
   repoIcon: null,
   addedAt: 1,

@@ -1,4 +1,4 @@
-// A new bot's Chat from Orca's kickoff: its first screen, Stop's hold, and sends on the owner's behalf.
+// A new bot's Chat from Whale's kickoff: its first screen, Stop's hold, and sends on the owner's behalf.
 import { createContext, useLayoutEffect, useMemo, useRef } from 'react'
 import type { Bot } from '../../../../shared/bot-types'
 import type { NativeChatMessage } from '../../../../shared/native-chat/native-chat-types'
@@ -26,14 +26,14 @@ export type NativeChatBotKickoffView = {
   sessionId: string | null
   /** A new bot's first turn until it has spoken, which its Home shows as its first screen. */
   firstScreen: NativeChatFirstScreen | null
-  /** Orca's first kickoff, where the bot's header sits; a Try again sends later ones. */
+  /** Whale's first kickoff, where the bot's header sits; a Try again sends later ones. */
   firstKickoffId: string | null
 }
 
 export const NativeChatBotKickoffContext = createContext<NativeChatBotKickoffView | null>(null)
 
 function nativeChatKickoffLive(messages: readonly NativeChatMessage[]): boolean {
-  const kickoff = messages.findLastIndex((message) => message.orcaNotice === 'bot-created')
+  const kickoff = messages.findLastIndex((message) => message.whaleNotice === 'bot-created')
   return kickoff !== -1 && !messages.slice(kickoff + 1).some((message) => message.role === 'user')
 }
 
@@ -94,7 +94,7 @@ export function useNativeChatBotKickoffView(
     () =>
       bot === null
         ? null
-        : (structure.find((message) => message.orcaNotice === 'bot-created')?.id ?? null),
+        : (structure.find((message) => message.whaleNotice === 'bot-created')?.id ?? null),
     [bot, structure]
   )
   return useMemo(

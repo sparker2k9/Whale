@@ -40,7 +40,7 @@ type NativeChatModelComboboxProps = {
   busy: boolean
   /** Called for every pick, the current model too; the caller decides whether it writes. The list stays as it is. */
   onSelect: (value: string) => void
-  /** The chat host's own CLI, too old for models on Orca's list. */
+  /** The chat host's own CLI, too old for models on Whale's list. */
   cliUpdate?: SessionOptionsCliUpdate
   /** Override search placeholder, e.g. "Search Claude models…" inside the many-harness switcher. */
   placeholder?: string

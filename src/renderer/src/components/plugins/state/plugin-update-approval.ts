@@ -2,7 +2,7 @@
 import { toast } from 'sonner'
 import type { PluginMarketplaceHostInstallPreview } from '../../../../../preload/api/plugins/plugin-host-api'
 import {
-  satisfiesOrcaEngineRange,
+  satisfiesWhaleEngineRange,
   type PluginManifest
 } from '../../../../../shared/plugins/manifest/plugin-manifest'
 import { translate } from '@/i18n/i18n'
@@ -27,13 +27,13 @@ export async function loadUpdate(pluginKey: string): Promise<LoadedUpdate> {
   return { preview, installedManifest }
 }
 
-/** The update's minimum Orca when this Orca can't run it; null when it can or either is unknown. */
-export function requiredNewerOrca(
+/** The update's minimum Whale when this Whale can't run it; null when it can or either is unknown. */
+export function requiredNewerWhale(
   preview: PluginMarketplaceHostInstallPreview,
-  orcaVersion: string | null | undefined
+  whaleVersion: string | null | undefined
 ): string | null {
-  const range = preview.manifest.engines?.orca
-  if (!range || !orcaVersion || satisfiesOrcaEngineRange(orcaVersion, range)) {
+  const range = preview.manifest.engines?.whale
+  if (!range || !whaleVersion || satisfiesWhaleEngineRange(whaleVersion, range)) {
     return null
   }
   return range.replace(/^>=/, '')

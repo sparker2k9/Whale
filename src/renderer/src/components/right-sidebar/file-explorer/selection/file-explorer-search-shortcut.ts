@@ -36,7 +36,7 @@ function getFocusedRightPanelElement(
   if (
     container?.contains(el) ||
     el.closest('[data-right-sidebar-open]') !== null ||
-    el.closest('[data-orca-explorer-shell]') === container
+    el.closest('[data-whale-explorer-shell]') === container
   ) {
     return el
   }

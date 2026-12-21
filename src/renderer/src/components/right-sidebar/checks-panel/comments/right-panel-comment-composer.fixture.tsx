@@ -4,7 +4,7 @@ import { RightPanelCommentComposer } from './right-panel-comment-composer'
 
 // A failed submit reports the raw error, which can quote an unbroken runtime socket path.
 const LONG_ERROR =
-  'Error invoking remote method "github:addIssueComment": /home/dev/.orca/runtime/69f0c1a2b3d4e5f60718293a4b5c6d7e8f90a1b2/orcad-state.server.sock: connect ECONNREFUSED'
+  'Error invoking remote method "github:addIssueComment": /home/dev/.whale/runtime/69f0c1a2b3d4e5f60718293a4b5c6d7e8f90a1b2/whaled-state.server.sock: connect ECONNREFUSED'
 
 export const longSubmitError = defineFixture({
   width: 300,

@@ -5,7 +5,7 @@ import { trimStructuredAgentSessionHistory } from '../../../../../../../shared/a
 import type { StructuredAgentSessionState } from '../../../../../../../shared/agent-session/view/live-read/structured-agent-session-reducer'
 import { runningStructuredAgentSessionTurnId } from '../../../../../../../shared/agent-session/view/structured-agent-session-live-turn'
 import { pendingStructuredSessionPrompts } from '../../../../../../../shared/agent-session/view/structured-agent-session-message-projection'
-import { isNativeChatOrcaCard } from '../../../../../../../shared/native-chat/native-chat-orca-card'
+import { isNativeChatWhaleCard } from '../../../../../../../shared/native-chat/native-chat-whale-card'
 import { projectNativeChatTranscriptMessages } from '../../../../../../../shared/native-chat/transcript/native-chat-transcript-projection'
 import { nativeChatRowRendersContent } from '../../../../../../../shared/native-chat/transcript/row-content/native-chat-row-content'
 import { projectStructuredAgentSessionMessages } from '../../../conversation/projection/structured-agent-session-message-projection'
@@ -88,7 +88,7 @@ function hasVisibleTranscript({ items, submissions }: StructuredAgentSessionStat
     submissions
   )
   return projectNativeChatTranscriptMessages(messages).some(
-    (row) => isNativeChatOrcaCard(row) || nativeChatRowRendersContent(row.blocks)
+    (row) => isNativeChatWhaleCard(row) || nativeChatRowRendersContent(row.blocks)
   )
 }
 

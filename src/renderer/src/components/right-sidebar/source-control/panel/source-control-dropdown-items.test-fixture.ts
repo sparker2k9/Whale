@@ -112,8 +112,8 @@ export const CHANGED_STATES: Record<string, DropdownActionInputs> = {
     rebaseBlockedByDirtyTree: true,
     primaryActionKind: 'stage'
   }),
-  // Orca's own rebase integrated the upstream tip: Pull/Sync/FF/Push would undo it or be rejected.
-  orcaRebased: state({
+  // Whale's own rebase integrated the upstream tip: Pull/Sync/FF/Push would undo it or be rejected.
+  whaleRebased: state({
     upstreamStatus: { hasUpstream: true, upstreamName: 'origin/feature', ahead: 3, behind: 2 },
     rebaseBehindCount: 0,
     suppressPullAfterRebase: true
@@ -125,8 +125,8 @@ export const CHANGED_STATES: Record<string, DropdownActionInputs> = {
     divergedTwinsNextStep: 'pull',
     primaryActionKind: 'pull'
   }),
-  // Twins after Orca's own rebase produced this tip: Force Push is primary, Pull stays listed.
-  twinsAfterOrcaRebase: state({
+  // Twins after Whale's own rebase produced this tip: Force Push is primary, Pull stays listed.
+  twinsAfterWhaleRebase: state({
     upstreamStatus: TWINS,
     rebaseBehindCount: 0,
     suppressPullAfterRebase: true,

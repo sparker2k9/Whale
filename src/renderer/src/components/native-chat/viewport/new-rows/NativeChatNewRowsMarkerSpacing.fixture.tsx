@@ -66,7 +66,7 @@ const scenes = {
     messages: [
       {
         ...row('ask', 'user', 'Finish the parser fix and open the PR.', 0),
-        orcaNotice: 'took-over',
+        whaleNotice: 'took-over',
         tookOver: { workspace: 'parser-fix', goal: 'Finish the parser fix and open the PR.' }
       },
       row('reply', 'assistant', 'The parser fix is in and the PR is open.', 4)

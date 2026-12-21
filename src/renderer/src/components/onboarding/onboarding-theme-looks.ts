@@ -55,7 +55,7 @@ export type ThemeLook = {
   | { kind: 'terminal'; terminalThemeName: string }
 )
 
-// Popular community palettes Orca ships; Match Terminal turns each into a whole-app theme.
+// Popular community palettes Whale ships; Match Terminal turns each into a whole-app theme.
 const TERMINAL_LOOKS: Record<ThemeLookBase, readonly string[]> = {
   dark: [
     'Catppuccin Mocha',
@@ -187,7 +187,7 @@ const APP_PALETTE_FALLBACKS: AppPalette = {
   primary: 'var(--primary)'
 }
 
-/** A plugin theme's preview colors minus ones Orca won't paint, which show the live theme's. */
+/** A plugin theme's preview colors minus ones Whale won't paint, which show the live theme's. */
 function paintableAppPalette(palette: AppPalette): AppPalette {
   const or = (key: keyof AppPalette): string =>
     paintableThemeColorOr(palette[key], APP_PALETTE_FALLBACKS[key])
@@ -229,7 +229,7 @@ function terminalLook(name: string, base: ThemeLookBase, source: string): ThemeL
   }
 }
 
-/** Every look the theme step offers for one mode: Orca's own first, then installed plugin
+/** Every look the theme step offers for one mode: Whale's own first, then installed plugin
  *  themes, then popular terminal palettes painted through Match Terminal. */
 export function buildThemeLooks(
   options: {
@@ -237,7 +237,7 @@ export function buildThemeLooks(
     pluginThemes: readonly PluginThemeRegistration[]
     pluginTerminalThemes: readonly PluginTerminalThemeRegistration[]
     baseline: GlobalSettings
-    labels: { orca: string; builtIn: (base: ThemeLookBase) => string; community: string }
+    labels: { whale: string; builtIn: (base: ThemeLookBase) => string; community: string }
   },
   t?: Translate
 ): ThemeLook[] {
@@ -246,7 +246,7 @@ export function buildThemeLooks(
     kind: 'built-in',
     id: builtInThemeLookId(base),
     label: labels.builtIn(base),
-    source: labels.orca,
+    source: labels.whale,
     base,
     palette: { ...BUILT_IN_CHROME[base], terminal: currentTerminal(baseline, base) }
   }

@@ -75,7 +75,7 @@ function makeTranscript(size: number): AgentJournalRenderItem[] {
     },
     {
       itemId: agentJournalItemKey({
-        provider: 'orca',
+        provider: 'whale',
         clientMessageId: `${RESTART_CONTINUATION_ROW_PREFIX}1`
       }),
       sequence: 2,

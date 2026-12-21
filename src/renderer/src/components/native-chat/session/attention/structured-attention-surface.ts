@@ -108,7 +108,7 @@ export function createStructuredAttentionSurface(
       const tab = findSubjectTab(state, subject.workspaceId, subject.surfaceKey, standInTab)
       return tab !== null && isViewedStructuredTab(state, subject.workspaceId, tab)
     },
-    // Why: in-app selection alone is not viewing — a backgrounded Orca, Settings or an away user still need unread.
+    // Why: in-app selection alone is not viewing — a backgrounded Whale, Settings or an away user still need unread.
     isWorkspaceViewed: (workspaceId) => isWorkspaceOnScreen(state, workspaceId),
     isWorkspaceActive: (workspaceId) => state.activeWorktreeId === workspaceId,
     isWorkspaceMuted: (workspaceId) =>

@@ -13,9 +13,9 @@ import {
 } from '../../../../../../../shared/orchestration/dock/worker-dock'
 import { currentOnOlderHosts } from './worker-dock-older-host-roster'
 import {
-  formatOrcaSessionAddress,
-  isOrcaSessionId
-} from '../../../../../../../shared/agent-session/identity/orca-session-address'
+  formatWhaleSessionAddress,
+  isWhaleSessionId
+} from '../../../../../../../shared/agent-session/identity/whale-session-address'
 
 type State = {
   snapshot: WorkerDockSnapshot | null
@@ -239,8 +239,8 @@ export function getOrCreateWorkerDockFeed(
 ): WorkerDockFeed | undefined {
   const key = `${target.kind === 'local' ? 'local' : target.environmentId}\0${sessionId}\0${presence?.revision.split(':')[0] ?? ''}`
   let feed = feeds.get(key)
-  if (!feed && presence && isOrcaSessionId(sessionId)) {
-    feed = new WorkerDockFeed(target, formatOrcaSessionAddress(sessionId))
+  if (!feed && presence && isWhaleSessionId(sessionId)) {
+    feed = new WorkerDockFeed(target, formatWhaleSessionAddress(sessionId))
     feeds.set(key, feed)
     if (feeds.size > 32) {
       for (const [cachedKey, cached] of feeds) {

@@ -7,7 +7,7 @@ import {
   drawTabsFromMain,
   type TabsDrawnFromMain
 } from '@/store/slices/tabs/tabs-drawn-from-main.test-fixture'
-import { ORCA_EDITOR_SAVE_FILE_EVENT } from '@/components/editor/autosave/editor-autosave'
+import { WHALE_EDITOR_SAVE_FILE_EVENT } from '@/components/editor/autosave/editor-autosave'
 import type { EditorSaveFileDetail } from '@/components/editor/autosave/editor-autosave'
 import {
   clearFileExplorerUndoHistory,
@@ -196,11 +196,11 @@ it('redoes a delete only while the file and its open tab hold the text Undo rest
     disk.set('/repo/notes.md', Buffer.from(useAppStore.getState().editorDrafts[detail.fileId]))
     detail.resolve()
   }
-  window.addEventListener(ORCA_EDITOR_SAVE_FILE_EVENT, saveTab)
+  window.addEventListener(WHALE_EDITOR_SAVE_FILE_EVENT, saveTab)
   try {
     await expect(redoFileExplorer()).rejects.toThrow()
   } finally {
-    window.removeEventListener(ORCA_EDITOR_SAVE_FILE_EVENT, saveTab)
+    window.removeEventListener(WHALE_EDITOR_SAVE_FILE_EVENT, saveTab)
   }
   expect(disk.get('/repo/notes.md')?.toString()).toBe('first\ntyped after undo\n')
   expect(closeFile).toHaveBeenCalledTimes(1)

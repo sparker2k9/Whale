@@ -67,7 +67,7 @@ function ExplorerRowsHarness({
           statusColor={null}
           isIgnored={false}
           deleteShortcutLabel=""
-          canOpenInOrcaBrowser={false}
+          canOpenInWhaleBrowser={false}
           canCollapseFolderSubtree={false}
           targetDir="/repo"
           targetDepth={0}
@@ -107,7 +107,7 @@ function makeSearchRowActions(): NameMatchRowActions {
     duplicate: noop,
     requestDelete: noop,
     dragStart: noop,
-    canOpenInOrcaBrowser: () => false,
+    canOpenInWhaleBrowser: () => false,
     deleteShortcutLabel: '',
     connectionId: null,
     runtimeDownloadContext: null

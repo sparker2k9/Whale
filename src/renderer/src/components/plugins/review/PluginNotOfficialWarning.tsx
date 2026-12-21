@@ -2,7 +2,7 @@ import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { SecuritySurface } from '../../ui/security-surface'
 import { PluginWarningBanner } from './PluginWarningBanner'
 
-/** The trust advice for a plugin Orca doesn't publish, worded for what the reader is about to do. */
+/** The trust advice for a plugin Whale doesn't publish, worded for what the reader is about to do. */
 export function pluginNotOfficialBody(
   notice: 'translations' | 'code',
   publisher: string | null,
@@ -15,32 +15,32 @@ export function pluginNotOfficialBody(
   if (notice === 'translations') {
     return t(
       'auto.components.settings.PluginNotOfficialWarning.translations',
-      'Translations can change any text in Orca. Make sure you trust {{value0}}.',
+      'Translations can change any text in Whale. Make sure you trust {{value0}}.',
       { value0 }
     )
   }
   if (moment === 'install') {
     return t(
       'auto.components.settings.PluginNotOfficialWarning.install',
-      'Make sure you trust {{value0}} before installing. This plugin runs the publisher’s code inside Orca.',
+      'Make sure you trust {{value0}} before installing. This plugin runs the publisher’s code inside Whale.',
       { value0 }
     )
   }
   if (moment === 'update') {
     return t(
       'auto.components.settings.PluginNotOfficialWarning.update',
-      'Make sure you trust {{value0}} before updating. This plugin runs the publisher’s code inside Orca.',
+      'Make sure you trust {{value0}} before updating. This plugin runs the publisher’s code inside Whale.',
       { value0 }
     )
   }
   return t(
     'auto.components.settings.PluginNotOfficialWarning.installed',
-    'Make sure you trust {{value0}}. This plugin runs the publisher’s code inside Orca.',
+    'Make sure you trust {{value0}}. This plugin runs the publisher’s code inside Whale.',
     { value0 }
   )
 }
 
-/** Why no dismiss: the publisher, not Orca, vouches for this plugin every time it is shown. */
+/** Why no dismiss: the publisher, not Whale, vouches for this plugin every time it is shown. */
 export function PluginNotOfficialWarning({
   notice,
   publisher,

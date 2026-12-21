@@ -56,7 +56,7 @@ export type CatalogCardHandlers = {
   openEntry: (pluginKey: string) => void
   installedHandlers: InstalledRowHandlers
   busyPluginKeys: ReadonlySet<string>
-  orcaVersion: string | null
+  whaleVersion: string | null
   /** A catalog refresh is in flight; installs wait for it. */
   refreshing: boolean
 }
@@ -119,7 +119,7 @@ export const CatalogCard = memo(function CatalogCard({
     <PluginCardAction
       entry={entry}
       phase={phase}
-      orcaVersion={handlers.orcaVersion}
+      whaleVersion={handlers.whaleVersion}
       refreshing={handlers.refreshing}
       fit={variant === 'compact'}
       onInstall={() => {

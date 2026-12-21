@@ -15,7 +15,7 @@ import { NewWorkspaceComposerModal } from '@/components/new-workspace/composer/n
 import { useTranslate } from '@/i18n/use-translate'
 import { hasGitHubBackedProject, type PreflightIssue } from './landing-preflight-issues'
 import { useLandingPreflightRuntime } from './landing-preflight-runtime'
-import { useLandingOrcaStarState, type LandingStarState } from './landing-github-star-state'
+import { useLandingWhaleStarState, type LandingStarState } from './landing-github-star-state'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
 import { openProjectWindowCreateComposer } from '@/lib/workspace/creation/project-window-create-target'
 import { isProjectWindow } from '@/lib/workspace/ownership/window-ownership-client'
@@ -28,7 +28,7 @@ import {
 import { appStoreActions } from '@/store/actions'
 
 // Do not deep-link to /stargazers: GitHub 404s that page for users without repo write access.
-const ORCA_GITHUB_URL = 'https://github.com/stablyai/orca'
+const WHALE_GITHUB_URL = 'https://github.com/sparker2k9/Whale'
 
 type StarButtonProps = {
   hasRepos: boolean
@@ -65,14 +65,14 @@ function GitHubStarButton({
       return
     }
     if (state === 'web-fallback') {
-      await window.api.shell.openUrl(ORCA_GITHUB_URL)
+      await window.api.shell.openUrl(WHALE_GITHUB_URL)
       return
     }
     if (state !== 'not-starred') {
       return
     }
     setState('starred')
-    const ok = await window.api.gh.starOrca('landing')
+    const ok = await window.api.gh.starWhale('landing')
     if (!ok) {
       if (mountedRef.current) {
         setState('web-fallback')
@@ -234,7 +234,7 @@ export default function Landing(): React.JSX.Element {
 
   // Probe the active execution host, including remote runtimes.
   const { preflightIssues } = useLandingPreflightRuntime()
-  const [starState, setStarState] = useLandingOrcaStarState()
+  const [starState, setStarState] = useLandingWhaleStarState()
 
   const createWorktreeShortcut = useShortcutKeyDetails('workspace.create')
   const previousWorktreeShortcut = useShortcutKeyDetails('worktree.navigateUp')

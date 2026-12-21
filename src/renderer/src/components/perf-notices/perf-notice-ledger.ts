@@ -4,7 +4,7 @@ import type { PerfNoticeId } from '../../../../shared/perf-notices/perf-notice-s
 type NoticeRecord = { lastShownAt: number; snoozedUntil: number }
 type Ledger = { lastToastAt: number | null; notices: Partial<Record<PerfNoticeId, NoticeRecord>> }
 
-const STORAGE_KEY = 'orca.perfNotices.v1'
+const STORAGE_KEY = 'whale.perfNotices.v1'
 const MINUTE = 60_000
 const DAY = 24 * 60 * MINUTE
 const WEEK = 7 * DAY
@@ -14,7 +14,7 @@ const LAUNCH_QUIET_MS = 10 * MINUTE
 const URGENT: ReadonlySet<PerfNoticeId> = new Set(['disk-almost-full'])
 
 /** One-shot suggestions never repeat once shown. */
-const ONCE_ONLY: ReadonlySet<PerfNoticeId> = new Set(['orca-chat-history'])
+const ONCE_ONLY: ReadonlySet<PerfNoticeId> = new Set(['whale-chat-history'])
 
 const launchedAt = Date.now()
 // Why: if storage fails, this copy keeps snoozes and caps for the rest of the session.

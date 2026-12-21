@@ -148,7 +148,7 @@ export const dollars = defineFixture({
             {
               type: 'text',
               text: [
-                'Set $ORCA_HOME then run echo $PATH. Use `$HOME/bin:$PATH` or `$HOME/${PATH}`. In PowerShell, use `$env:PATH;$env:TEMP`.',
+                'Set $WHALE_HOME then run echo $PATH. Use `$HOME/bin:$PATH` or `$HOME/${PATH}`. In PowerShell, use `$env:PATH;$env:TEMP`.',
                 'Prices: $5 + tax$ stays as written. Inline code stays literal: `echo $HOME`.',
                 String.raw`Real math: the $n$th term, $x^2$, $5+2$, and \(5 + 2\).`,
                 '$$5 + 2$$'
@@ -211,7 +211,7 @@ export const rtlBidi = defineFixture({
           blocks: [
             {
               type: 'text',
-              text: 'افتح ملف `index.html` ثم أعد تشغيل Orca.'
+              text: 'افتح ملف `index.html` ثم أعد تشغيل Whale.'
             }
           ]
         }}
@@ -229,7 +229,7 @@ export const rtlBidi = defineFixture({
               type: 'text',
               text: [
                 '### ملخص التغييرات',
-                'افتح ملف `index.html` ثم أعد تشغيل Orca.',
+                'افتح ملف `index.html` ثم أعد تشغيل Whale.',
                 'React هو إطار عمل لبناء واجهات المستخدم.',
                 '- تحقق من الإعدادات في `src/app.ts`.\n- أعد تشغيل التطبيق.\n- Run `pnpm test` to verify.',
                 '> ملاحظة مهمة: يجب حفظ الملف قبل إعادة التشغيل.',

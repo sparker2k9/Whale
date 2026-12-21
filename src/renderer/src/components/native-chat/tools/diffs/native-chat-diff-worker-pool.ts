@@ -14,8 +14,8 @@ import {
   subscribePierreHighlightsReady
 } from '@/lib/syntax-highlighting/pierre-highlights-loader'
 
-const LIGHT_THEME = 'orca-chat-light-plus'
-const DARK_THEME = 'orca-chat-dark-plus'
+const LIGHT_THEME = 'whale-chat-light-plus'
+const DARK_THEME = 'whale-chat-dark-plus'
 
 /** Shared by the in-page renderer and the pool. */
 export const NATIVE_CHAT_DIFF_RENDER_OPTIONS = {
@@ -138,7 +138,7 @@ export function useNativeChatDiffHighlighterFailed(): boolean {
   )
 }
 
-/** Diffs tokenize only after Orca's highlighter loads, in the page or in the pool, whose workers also fill the page's shared highlighter. */
+/** Diffs tokenize only after Whale's highlighter loads, in the page or in the pool, whose workers also fill the page's shared highlighter. */
 export function useNativeChatDiffHighlighterReady(): boolean {
   return useSyncExternalStore(subscribePierreHighlightsReady, isPierreHighlightsReady)
 }
@@ -150,7 +150,7 @@ export function warmNativeChatDiffHighlighter(path: string): void {
     return
   }
   warmed.add(language)
-  // In-page diffs share Orca's highlighter module, so it must be initialized before they tokenize.
+  // In-page diffs share Whale's highlighter module, so it must be initialized before they tokenize.
   ensurePierreHighlightsLoaded()
     .then(() =>
       preloadHighlighter({

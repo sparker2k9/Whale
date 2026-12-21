@@ -27,5 +27,5 @@ it('frames the worker dock in dark only, from host-owned security tokens by name
   // The dock sits outside SecuritySurface, so themeable --card/--foreground would let a plugin restyle it.
   const vars = [...APPROVAL_DOCK_DARK_FRAME.matchAll(/var\((--[\w-]+)\)/g)].map((m) => m[1])
   expect(vars.length).toBeGreaterThan(0)
-  expect(vars.every((v) => v.startsWith('--orca-security-'))).toBe(true)
+  expect(vars.every((v) => v.startsWith('--whale-security-'))).toBe(true)
 })

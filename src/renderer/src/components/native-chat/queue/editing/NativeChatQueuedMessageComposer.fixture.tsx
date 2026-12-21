@@ -17,7 +17,7 @@ const MESSAGES: Pick<QueuedMessageCard, 'text' | 'from'>[] = [
       kind: 'agent',
       senders: [
         {
-          party: { address: 'Docs helper', terminalHandle: null, orcaSessionId: null },
+          party: { address: 'Docs helper', terminalHandle: null, whaleSessionId: null },
           name: 'Docs helper'
         }
       ],

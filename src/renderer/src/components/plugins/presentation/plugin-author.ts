@@ -40,7 +40,7 @@ export function pluginAuthor(
     return null
   }
   const catalog = entry.installed
-    ? pluginAuthorCatalogId(entry)
+    ? pluginAuthWhaletalogId(entry)
       ? (entry.listing?.marketplaceName ?? null)
       : entry.verifiedSource.kind === 'catalog'
         ? (entry.verifiedSource.catalog ?? entry.verifiedSource.owner)
@@ -60,7 +60,7 @@ export function pluginAuthor(
 }
 
 /** The catalog scope is known only for listings joined to the installed source. */
-export function pluginAuthorCatalogId(entry: PluginListEntry): string | null {
+export function pluginAuthWhaletalogId(entry: PluginListEntry): string | null {
   if (entry.installed) {
     const source = entry.installed.source
     if (
@@ -81,7 +81,7 @@ export function pluginsBySamePublisher(
   entries: { installed: readonly PluginListEntry[]; available: readonly PluginListEntry[] }
 ): PluginListEntry[] {
   const author = pluginAuthor(entry)
-  const catalogId = pluginAuthorCatalogId(entry)
+  const catalogId = pluginAuthWhaletalogId(entry)
   if (!author || !catalogId) {
     return []
   }
@@ -90,7 +90,7 @@ export function pluginsBySamePublisher(
   return [...entries.installed, ...entries.available].filter((other) => {
     if (
       seen.has(other.pluginKey) ||
-      pluginAuthorCatalogId(other) !== catalogId ||
+      pluginAuthWhaletalogId(other) !== catalogId ||
       (managed ? !pluginEntryManagingTeams(other) : other.publisher !== entry.publisher)
     ) {
       return false

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { defineFixture } from '../../component-fixtures/component-fixture'
-import { getDefaultSettings } from '../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../shared/whale-profiles/constants'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 import { ThemeStep } from './ThemeStep'
 import { seedPluginThemes } from './onboarding-theme-fixture-themes'
@@ -70,7 +70,7 @@ export const pickedPalette = defineFixture({
 export const pickedPluginLight = defineFixture({
   width: 1036,
   setup: seedWithoutGhostty,
-  interact: pickLook('plugin:stablyai.orca-github-vscode-theme/github-light-default'),
+  interact: pickLook('plugin:sparker2k9.whale-github-vscode-theme/github-light-default'),
   render: () => <ThemeStepHarness initialTheme="light" />
 })
 

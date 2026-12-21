@@ -5,7 +5,7 @@ import { act, cleanup, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { useAppStore } from '@/store'
 import type { RightSidebarExplorerView } from '../../../../../../shared/ui-chrome/ui-chrome-types'
-import { ORCA_WORKTREE_FILE_CHANGE_EVENT } from '@/runtime/files/watching/worktree-file-change-event'
+import { WHALE_WORKTREE_FILE_CHANGE_EVENT } from '@/runtime/files/watching/worktree-file-change-event'
 import { useGitStatusFileWatchRefresh } from './git-status-file-watch-refresh'
 
 const initial = useAppStore.getState()
@@ -49,7 +49,7 @@ async function threeFileChanges(): Promise<number> {
   const before = fetches
   for (let index = 0; index < 3; index++) {
     window.dispatchEvent(
-      new CustomEvent(ORCA_WORKTREE_FILE_CHANGE_EVENT, {
+      new CustomEvent(WHALE_WORKTREE_FILE_CHANGE_EVENT, {
         detail: {
           runtimeEnvironmentId: null,
           payload: {

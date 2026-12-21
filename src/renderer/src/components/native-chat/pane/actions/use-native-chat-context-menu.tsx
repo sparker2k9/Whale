@@ -33,7 +33,7 @@ import { formatOptionalPrimaryShortcutLabel } from '@/lib/keyboard/useShortcutLa
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { isEditableTarget } from '@/lib/text-input/focus/editable-target'
 import { findEditablePrimarySelectionPasteTarget } from '@/lib/clipboard/primary-selection/primary-selection-paste'
-import { NativeChatCopyOrcaSessionIdMenuItem } from './NativeChatCopyOrcaSessionIdMenuItem'
+import { NativeChatCopyWhaleSessionIdMenuItem } from './NativeChatCopyWhaleSessionIdMenuItem'
 import { NativeChatSelectionQuote } from '../../selection-quotes/NativeChatSelectionQuote'
 import { NativeChatPaneMenuItems } from './NativeChatPaneMenuItems'
 import { NativeChatStructuredPaneMenuItems } from './NativeChatStructuredPaneMenuItems'
@@ -80,8 +80,8 @@ export type UseNativeChatContextMenuArgs = {
   splitShortcutLabels?: { right: string; down: string }
   chatPane?: { tabId: string; worktreeId: string; groupId: string; sessionId: string }
   chatSession?: NativeChatSessionMenuSource
-  /** A structured chat tab's Orca session ID; a chat in a terminal pane is that terminal's agent. */
-  resolveOrcaSessionId?: () => Promise<string | null>
+  /** A structured chat tab's Whale session ID; a chat in a terminal pane is that terminal's agent. */
+  resolveWhaleSessionId?: () => Promise<string | null>
 } & NativeChatContextMenuTargetArgs
 
 export type NativeChatContextMenuTargetArgs = {
@@ -151,7 +151,7 @@ export function useNativeChatContextMenu({
   splitShortcutLabels,
   chatPane,
   chatSession,
-  resolveOrcaSessionId,
+  resolveWhaleSessionId,
   messageListRef,
   fileLinkContext = null,
   rewind,
@@ -184,7 +184,7 @@ export function useNativeChatContextMenu({
     target.slackPostedItemId !== null
   const hasSessionItems = onFind !== undefined || onHandOff !== undefined || showTerminalPaneActions
   const hasItems =
-    hasEditItems || hasSessionItems || chatPane !== undefined || resolveOrcaSessionId !== undefined
+    hasEditItems || hasSessionItems || chatPane !== undefined || resolveWhaleSessionId !== undefined
 
   if (!enabled && state.open) {
     setState({ ...state, open: false, image: undefined })
@@ -349,15 +349,15 @@ export function useNativeChatContextMenu({
               pane={chatPane}
               leadingSeparator={hasEditItems || hasSessionItems}
               splitShortcutLabels={splitShortcutLabels}
-              resolveOrcaSessionId={resolveOrcaSessionId}
+              resolveWhaleSessionId={resolveWhaleSessionId}
             />
           ) : null}
           {showTerminalPaneActions ? (
             <NativeChatPaneMenuItems actions={actions} splitShortcutLabels={splitShortcutLabels} />
-          ) : !chatPane && resolveOrcaSessionId ? (
+          ) : !chatPane && resolveWhaleSessionId ? (
             <>
               {hasEditItems || hasSessionItems ? <DropdownMenuSeparator /> : null}
-              <NativeChatCopyOrcaSessionIdMenuItem resolveOrcaSessionId={resolveOrcaSessionId} />
+              <NativeChatCopyWhaleSessionIdMenuItem resolveWhaleSessionId={resolveWhaleSessionId} />
             </>
           ) : null}
         </DropdownMenuContent>

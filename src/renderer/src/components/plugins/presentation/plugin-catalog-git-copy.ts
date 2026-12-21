@@ -10,13 +10,13 @@ export function pluginCatalogGitCopy(cause: unknown, t: Translate): string | und
   if (code === CATALOG_WINDOWS_GIT_MISSING) {
     return t(
       'plugins.catalogWindowsGitMissing',
-      'Orca can’t find Git on Windows. Git in WSL alone won’t work. Install Git for Windows or add Git to the Windows PATH, then restart Orca and refresh.'
+      'Whale can’t find Git on Windows. Git in WSL alone won’t work. Install Git for Windows or add Git to the Windows PATH, then restart Whale and refresh.'
     )
   }
   if (code === CATALOG_GIT_MISSING) {
     return t(
       'plugins.catalogGitMissing',
-      'Orca can’t find Git. Install Git on this computer or add it to PATH, then restart Orca and refresh.'
+      'Whale can’t find Git. Install Git on this computer or add it to PATH, then restart Whale and refresh.'
     )
   }
   return undefined

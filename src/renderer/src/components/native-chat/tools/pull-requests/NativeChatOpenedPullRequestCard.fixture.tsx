@@ -4,8 +4,8 @@ import type { NativeChatOpenedPullRequest } from '../../../../../../shared/nativ
 
 const pullRequest: NativeChatOpenedPullRequest = {
   provider: 'github',
-  url: 'https://github.com/stablyai/orca/pull/3',
-  slug: { owner: 'stablyai', repo: 'orca' },
+  url: 'https://github.com/sparker2k9/Whale/pull/3',
+  slug: { owner: 'sparker2k9', repo: 'whale' },
   number: 3
 }
 
@@ -30,11 +30,11 @@ export const severalOpened = defineFixture({
     <NativeChatOpenedPullRequestCard
       pullRequests={[
         pullRequest,
-        { ...pullRequest, url: 'https://github.com/stablyai/orca/pull/4', number: 4 },
+        { ...pullRequest, url: 'https://github.com/sparker2k9/Whale/pull/4', number: 4 },
         {
           provider: 'github',
-          url: 'https://github.com/stablyai/website/pull/12',
-          slug: { owner: 'stablyai', repo: 'website' },
+          url: 'https://github.com/sparker2k9/website/pull/12',
+          slug: { owner: 'sparker2k9', repo: 'website' },
           number: 12
         }
       ]}

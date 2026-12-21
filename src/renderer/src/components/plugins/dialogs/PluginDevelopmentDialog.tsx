@@ -2,8 +2,8 @@ import { useState } from 'react'
 import { Loader2 } from 'lucide-react'
 import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
-import { useOrcaTeamFeatureBlocked } from '@/lib/orca-team-policy'
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS as flags } from '../../../../../shared/orca-profiles/orca-cloud-team-policy'
+import { useWhaleTeamFeatureBlocked } from '@/lib/whale-team-policy'
+import { WHALE_CLOUD_TEAM_POLICY_FLAGS as flags } from '../../../../../shared/whale-profiles/whale-cloud-team-policy'
 import { usePluginInstallTrust } from '../state/use-plugin-install-trust'
 import { Button } from '../../ui/button'
 import {
@@ -33,7 +33,7 @@ function saveErrorMessage(cause: unknown): string {
   )
 }
 
-/** Folders Orca loads plugins from while you build them; opened from the Plugins ⋯ menu. */
+/** Folders Whale loads plugins from while you build them; opened from the Plugins ⋯ menu. */
 export function PluginDevelopmentDialog({
   open,
   onOpenChange,
@@ -43,8 +43,8 @@ export function PluginDevelopmentDialog({
 }: PluginDevelopmentDialogProps): React.JSX.Element {
   const t = useTranslate()
   const confirmTrust = usePluginInstallTrust(open)
-  const pluginsBlocked = useOrcaTeamFeatureBlocked(flags.plugins)
-  const memberSourcesBlocked = useOrcaTeamFeatureBlocked(flags.allowMemberSources)
+  const pluginsBlocked = useWhaleTeamFeatureBlocked(flags.plugins)
+  const memberSourcesBlocked = useWhaleTeamFeatureBlocked(flags.allowMemberSources)
   const teamBlocked = pluginsBlocked || memberSourcesBlocked
   const [pathInput, setPathInput] = useState('')
   const [error, setError] = useState<string | null>(null)

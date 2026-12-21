@@ -3,7 +3,7 @@ import { PortScanUnavailableNote } from './port-scan-unavailable-note'
 
 // A failed host scan quotes a runtime socket path: one unbroken token wider than the sidebar.
 const LONG_SOCKET_ERROR =
-  'workspacePorts.scanHost failed: /home/dev/.orca/runtime/69f0c1a2b3d4e5f60718293a4b5c6d7e8f90a1b2/orcad-state.server.sock: connect ECONNREFUSED'
+  'workspacePorts.scanHost failed: /home/dev/.whale/runtime/69f0c1a2b3d4e5f60718293a4b5c6d7e8f90a1b2/whaled-state.server.sock: connect ECONNREFUSED'
 
 export const longSocketError = defineFixture({
   width: 280,

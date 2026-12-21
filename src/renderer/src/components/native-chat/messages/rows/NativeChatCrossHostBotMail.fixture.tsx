@@ -56,7 +56,7 @@ function crossHostMailMessage(
         party: {
           address: `bot:${sender.botId} on Studio Mac`,
           terminalHandle: null,
-          orcaSessionId: null
+          whaleSessionId: null
         },
         name: sender.name,
         agent: 'claude',

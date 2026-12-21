@@ -12,7 +12,7 @@ import {
 import {
   RUNTIME_IDLE_STOPPED_ERROR_CODE,
   RUNTIME_IDLE_STOPPED_MESSAGE
-} from '../../../../shared/remote-runtime/orcad-lifecycle/orcad-idle-stop-signal'
+} from '../../../../shared/remote-runtime/whaled-lifecycle/whaled-idle-stop-signal'
 import { RuntimeRpcCallQueueOverloadError } from '../../../../shared/remote-runtime/rpc/runtime-rpc-call-queue'
 import { clearRuntimeCompatibilityCache } from '@/runtime/rpc/compatibility/runtime-compatibility-cache'
 import { createCompatibleRuntimeStatusResponse } from '@/runtime/rpc/testing/runtime-compatibility-test-fixture'
@@ -156,11 +156,11 @@ it("gives the card back when the server's compatibility check fails before the a
 
 it.each([
   ['a socket error', failed('runtime_error', 'read ECONNRESET')],
-  ['a lost reply', failed('runtime_timeout', 'Timed out waiting for the remote Orca runtime.')],
+  ['a lost reply', failed('runtime_timeout', 'Timed out waiting for the remote Whale runtime.')],
   [
     'a thrown disconnect',
     async () => {
-      throw new Error('Remote Orca runtime closed the connection.')
+      throw new Error('Remote Whale runtime closed the connection.')
     }
   ]
 ] satisfies [string, Answer][])(

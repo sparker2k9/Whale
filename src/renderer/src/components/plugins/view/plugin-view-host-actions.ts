@@ -102,20 +102,20 @@ export function openFolderWorkspace(
   if (bot) {
     return openBotHome(bot)
       ? { requestId, ok: true }
-      : fail(requestId, 'action_failed', `Orca cannot open that agent's Home.`)
+      : fail(requestId, 'action_failed', `Whale cannot open that agent's Home.`)
   }
   // Why: the sidebar's entry point, so the folder joins back/forward history like a click does.
   const outcome = activateAndRevealFolderWorkspaceWithOutcome(folderWorkspaceId)
   if ('refused' in outcome) {
     return outcome.refused.reason === 'path-blocked'
-      ? fail(requestId, 'action_failed', `Orca cannot open that folder's path.`)
+      ? fail(requestId, 'action_failed', `Whale cannot open that folder's path.`)
       : fail(requestId, 'workspace_not_found', `This window does not list that folder.`)
   }
   return { requestId, ok: true }
 }
 
 // Rule: the raw built-in handler, never a wrapper that runs a plugin's replacement first, or a
-// replacement that calls commands.run for Orca's own version would call itself.
+// replacement that calls commands.run for Whale's own version would call itself.
 export function runBuiltInAction(
   request: Extract<PluginViewRequest, { kind: 'run-action' }>
 ): PluginViewReply {

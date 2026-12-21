@@ -32,14 +32,14 @@ function SeeAll({ label, onClick }: { label: string; onClick: () => void }): Rea
  */
 export function PluginCatalogHighlights({
   entries,
-  orcaVersion,
+  whaleVersion,
   cardHandlers,
   onSeeAll,
   onSeeThemes
 }: {
   /** Installed and listed plugins; the rows offer only ones that can be installed now. */
   entries: readonly PluginListEntry[]
-  orcaVersion: string | null
+  whaleVersion: string | null
   cardHandlers: CatalogCardHandlers
   onSeeAll: (highlight: PluginHighlightView) => void
   onSeeThemes: () => void
@@ -48,9 +48,9 @@ export function PluginCatalogHighlights({
   const intlLocale = useIntlLocale()
   const installCounts = usePluginInstallCountsStore((state) => state.counts)
   const now = useNow(60_000)
-  const popular = pickPopularPlugins(entries, installCounts, orcaVersion)
-  const themes = pickTopThemes(entries, installCounts, orcaVersion)
-  const newlyAdded = pickNewlyAddedPlugins(entries, installCounts, orcaVersion, now)
+  const popular = pickPopularPlugins(entries, installCounts, whaleVersion)
+  const themes = pickTopThemes(entries, installCounts, whaleVersion)
+  const newlyAdded = pickNewlyAddedPlugins(entries, installCounts, whaleVersion, now)
   if (popular.length === 0 && themes.length === 0 && newlyAdded.length === 0) {
     return null
   }
@@ -69,7 +69,7 @@ export function PluginCatalogHighlights({
       : undefined
   }
   const seePopular = (): void => {
-    const popularKeys = collectPopularKeys(entries, installCounts, orcaVersion)
+    const popularKeys = collectPopularKeys(entries, installCounts, whaleVersion)
     onSeeAll({ highlight: 'popular', popularKeys })
   }
   const popularTitle = t('auto.components.plugins.PluginCatalogHighlights.popular', 'Popular')

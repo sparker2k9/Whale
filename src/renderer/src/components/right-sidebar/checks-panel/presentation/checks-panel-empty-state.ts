@@ -23,8 +23,8 @@ import { branchBlockerState, safetyBlockerState } from './checks-panel-blocker-c
 import type { GitUpstreamStatus } from '../../../../../../shared/git/status/git-status-types'
 import type { GitPushTarget } from '../../../../../../shared/worktree/types'
 import { hasUpstreamPatchIdCollision } from '../../../../../../shared/git/remotes/git-upstream-status'
-import type { OrcaRebaseMarker } from '../../source-control/panel/worktree-operation-store'
-import { orcaRebaseMarkerMatchesCollisionHead } from '../../source-control/sync/orca-rebase-marker'
+import type { WhaleRebaseMarker } from '../../source-control/panel/worktree-operation-store'
+import { whaleRebaseMarkerMatchesCollisionHead } from '../../source-control/sync/whale-rebase-marker'
 
 /** Decide copy/actions/composer together so uncertainty never reads as no review; see docs/design/pr-panel-refresh-guidance.md. */
 export function getChecksPanelReviewState(
@@ -83,7 +83,7 @@ export function getChecksPanelReviewState(
       ),
       description: t(
         'auto.components.right.sidebar.checks.panel.review.active.body',
-        'Orca is checking {{provider}} for a {{reviewLabel}} on this branch.',
+        'Whale is checking {{provider}} for a {{reviewLabel}} on this branch.',
         { reviewLabel, provider: providerName }
       ),
       composerMode: 'hidden',
@@ -108,7 +108,7 @@ export function getChecksPanelReviewState(
       ),
       description: t(
         'auto.components.right.sidebar.checks.panel.review.positive.body',
-        'Orca has saved {{reviewLabel}} information for this branch but could not confirm its current status.',
+        'Whale has saved {{reviewLabel}} information for this branch but could not confirm its current status.',
         { reviewLabel }
       ),
       composerMode: 'hidden',
@@ -176,7 +176,7 @@ export function getChecksPanelReviewState(
       ),
       description: t(
         'auto.components.right.sidebar.checks.panel.review.active.body',
-        'Orca is checking {{provider}} for a {{reviewLabel}} on this branch.',
+        'Whale is checking {{provider}} for a {{reviewLabel}} on this branch.',
         { reviewLabel, provider: providerName }
       ),
       composerMode: mode,
@@ -194,7 +194,7 @@ export function getChecksPanelReviewState(
       ),
       description: t(
         'auto.components.right.sidebar.checks.panel.review.git_loading.body',
-        'Orca is checking this branch before showing create or publish actions.'
+        'Whale is checking this branch before showing create or publish actions.'
       ),
       composerMode: 'hidden',
       workflowAction: null,
@@ -210,7 +210,7 @@ export function getChecksPanelReviewState(
       ),
       description: t(
         'auto.components.right.sidebar.checks.panel.review.git_error.body',
-        "Orca could not confirm this branch's upstream from this environment. Retry before publishing or creating a {{reviewLabel}}.",
+        "Whale could not confirm this branch's upstream from this environment. Retry before publishing or creating a {{reviewLabel}}.",
         { reviewLabel }
       ),
       composerMode: 'hidden',
@@ -238,7 +238,7 @@ export function getChecksPanelReviewState(
     ),
     description: t(
       'auto.components.right.sidebar.checks.panel.review.unknown.body',
-      'Orca has not confirmed the {{reviewLabel}} status for this branch. Retry to check again.',
+      'Whale has not confirmed the {{reviewLabel}} status for this branch. Retry to check again.',
       { reviewLabel }
     ),
     composerMode: 'hidden',
@@ -278,10 +278,10 @@ export function checksPanelOperationLabel(
   }
 }
 
-/** Twins need Pull (merge both) or Force Push; only Orca's own matching rebase makes Force Push the one step. */
+/** Twins need Pull (merge both) or Force Push; only Whale's own matching rebase makes Force Push the one step. */
 export function checksPanelDivergedTwins(
   remoteStatus: GitUpstreamStatus | undefined,
-  orcaRebase: OrcaRebaseMarker | null,
+  whaleRebase: WhaleRebaseMarker | null,
   branch: string,
   pushTarget?: GitPushTarget
 ): ChecksPanelReviewStateInput['divergedTwins'] {
@@ -294,7 +294,7 @@ export function checksPanelDivergedTwins(
     : remoteStatus.pushesToUpstream === true
   return {
     action:
-      pushesToUpstream && orcaRebaseMarkerMatchesCollisionHead(orcaRebase, branch, remoteStatus)
+      pushesToUpstream && whaleRebaseMarkerMatchesCollisionHead(whaleRebase, branch, remoteStatus)
         ? 'force_push'
         : 'pull',
     upstream: remoteStatus.upstreamName

@@ -18,7 +18,7 @@ import {
   type AiVaultSessionLimit
 } from '../session-list/ai-vault-session-limit'
 
-export const AI_VAULT_VIEW_OPTIONS_STORAGE_KEY = 'orca.aiVault.viewOptions.v1'
+export const AI_VAULT_VIEW_OPTIONS_STORAGE_KEY = 'whale.aiVault.viewOptions.v1'
 
 export type AiVaultViewOptions = {
   disabledAgents: AiVaultAgent[]

@@ -5,7 +5,7 @@ import {
   subscribeWindowParkVisibility
 } from '@/lib/window-activity/window-park-visibility'
 import { usePrefersReducedMotion } from '@/hooks/theme/usePrefersReducedMotion'
-import { useNativeChatOrcaStopView } from '../messages/notices/native-chat-orca-stop-context'
+import { useNativeChatWhaleStopView } from '../messages/notices/native-chat-whale-stop-context'
 import {
   NativeChatDockJoinedCardProvider,
   type NativeChatDockJoinTarget
@@ -43,7 +43,7 @@ export function NativeChatUsageLimitDock({
   focusController?: UsageLimitDockFocusController
   children: React.ReactNode
 }): React.JSX.Element {
-  const view = useNativeChatOrcaStopView()
+  const view = useNativeChatWhaleStopView()
   const reducedMotion = usePrefersReducedMotion()
   // The journal cut stays non-null across sending/blocked, so the card keeps its place meanwhile.
   const { usageLimitCut, usageLimitTurnItemId } = view

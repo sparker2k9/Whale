@@ -25,7 +25,7 @@ const mail = (id: string, sender = 'Quill'): NativeChatMessage => ({
     kind: 'agent',
     senders: [
       {
-        party: { address: `term_${id}`, terminalHandle: null, orcaSessionId: null },
+        party: { address: `term_${id}`, terminalHandle: null, whaleSessionId: null },
         name: sender
       }
     ],
@@ -185,7 +185,7 @@ it('translates request fold previews and derives distinct kind marks', () => {
 
 it('keeps fixed-px slots and bg-chat-pane on FoldedMailIconStack while scaling var(--spacing) callers', () => {
   const sender = (id: string) => ({
-    party: { address: `term_${id}`, terminalHandle: null, orcaSessionId: null },
+    party: { address: `term_${id}`, terminalHandle: null, whaleSessionId: null },
     name: id
   })
   const mailView = render(

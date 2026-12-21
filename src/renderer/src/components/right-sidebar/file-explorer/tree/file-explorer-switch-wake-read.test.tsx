@@ -32,9 +32,9 @@ import {
   isFileExplorerRootFreshOrWaking
 } from './file-explorer-wake-reads'
 
-const ROOT = '\\\\wsl.localhost\\orca-qa-g2\\home\\qa\\proj'
+const ROOT = '\\\\wsl.localhost\\whale-qa-g2\\home\\qa\\proj'
 const STOPPED = new Error(
-  "WSL distro 'orca-qa-g2' is not running. Retry, or open a terminal in it, to start it."
+  "WSL distro 'whale-qa-g2' is not running. Retry, or open a terminal in it, to start it."
 )
 
 afterEach(() => {
@@ -137,7 +137,7 @@ describe('a workspace-switch wake read of a stopped WSL distro', () => {
 
   it('names the distro it is starting until the read settles', async () => {
     const hook = mountSwitchWake()
-    expect(fileExplorerStartingWslDistro(ROOT)).toBe('orca-qa-g2')
+    expect(fileExplorerStartingWslDistro(ROOT)).toBe('whale-qa-g2')
     await act(async () => reads.pending[0].resolve(listing(['README.md'])))
     expect(fileExplorerStartingWslDistro(ROOT)).toBeNull()
     expect(hook.result.current.rootError).toBeNull()
