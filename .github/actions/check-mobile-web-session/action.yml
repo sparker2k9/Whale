@@ -11,7 +11,7 @@ runs:
   using: composite
   steps:
     - name: Install WebKit
-      if: inputs.skip-install != 'true' && env.ORCA_SKIP_WEBKIT_INSTALL != '1'
+      if: inputs.skip-install != 'true' && env.WHALE_SKIP_WEBKIT_INSTALL != '1'
       uses: nick-fields/retry@v4
       with:
         timeout_minutes: 6

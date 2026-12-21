@@ -20,7 +20,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 10
     env:
-      ORCA_BACKGROUND_LAUNCH: '1'
+      WHALE_BACKGROUND_LAUNCH: '1'
     steps:
       - uses: actions/checkout@v6
         with:
@@ -49,7 +49,7 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 15
     env:
-      ORCA_BACKGROUND_LAUNCH: '1'
+      WHALE_BACKGROUND_LAUNCH: '1'
     steps:
       - uses: actions/checkout@v6
         with:
@@ -77,7 +77,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     env:
-      ORCA_BACKGROUND_LAUNCH: '1'
+      WHALE_BACKGROUND_LAUNCH: '1'
     steps:
       - uses: actions/checkout@v6
         with:
@@ -105,10 +105,10 @@ jobs:
             native/windows-cli-launcher/target
             native/windows-agent-hook/.build
             native/windows-agent-hook/target
-            native/orca-terminal-host/.build
-            native/orca-terminal-host/target
+            native/whale-terminal-host/.build
+            native/whale-terminal-host/target
             ~/.cargo/registry
-          key: windows-cli-launcher-v3-${{ runner.os }}-${{ runner.arch }}-${{ steps.rust-scope.outputs.toolchain }}-${{ steps.rust-scope.outputs.app-version }}-${{ hashFiles('native/windows-cli-launcher/src/**', 'native/windows-cli-launcher/build.rs', 'native/windows-cli-launcher/Cargo.toml', 'native/windows-cli-launcher/Cargo.lock', 'native/windows-cli-launcher/app.manifest', 'native/windows-cli-launcher/.cargo/**', 'native/windows-agent-hook/src/**', 'native/windows-agent-hook/build.rs', 'native/windows-agent-hook/Cargo.toml', 'native/windows-agent-hook/Cargo.lock', 'native/windows-agent-hook/app.manifest', 'native/windows-agent-hook/.cargo/**', 'native/orca-terminal-host/src/**', 'native/orca-terminal-host/Cargo.toml', 'native/orca-terminal-host/Cargo.lock', 'native/orca-terminal-host/.cargo/**', 'config/scripts/native-build/windows/build-windows-cli-launcher.mjs', 'config/scripts/native-build/windows/build-windows-agent-hook.mjs', 'config/scripts/native-build/windows/windows-rust-executable-build.mjs', 'config/scripts/native-build/windows/windows-pe-imports.mjs', 'config/scripts/native-build/build-orca-terminal-host.mjs', 'config/scripts/native-build/rust-binary-build.mjs', 'resources/build/icon.ico') }}
+          key: windows-cli-launcher-v3-${{ runner.os }}-${{ runner.arch }}-${{ steps.rust-scope.outputs.toolchain }}-${{ steps.rust-scope.outputs.app-version }}-${{ hashFiles('native/windows-cli-launcher/src/**', 'native/windows-cli-launcher/build.rs', 'native/windows-cli-launcher/Cargo.toml', 'native/windows-cli-launcher/Cargo.lock', 'native/windows-cli-launcher/app.manifest', 'native/windows-cli-launcher/.cargo/**', 'native/windows-agent-hook/src/**', 'native/windows-agent-hook/build.rs', 'native/windows-agent-hook/Cargo.toml', 'native/windows-agent-hook/Cargo.lock', 'native/windows-agent-hook/app.manifest', 'native/windows-agent-hook/.cargo/**', 'native/whale-terminal-host/src/**', 'native/whale-terminal-host/Cargo.toml', 'native/whale-terminal-host/Cargo.lock', 'native/whale-terminal-host/.cargo/**', 'config/scripts/native-build/windows/build-windows-cli-launcher.mjs', 'config/scripts/native-build/windows/build-windows-agent-hook.mjs', 'config/scripts/native-build/windows/windows-rust-executable-build.mjs', 'config/scripts/native-build/windows/windows-pe-imports.mjs', 'config/scripts/native-build/build-whale-terminal-host.mjs', 'config/scripts/native-build/rust-binary-build.mjs', 'resources/build/icon.ico') }}
           restore-keys: |
             windows-cli-launcher-v3-${{ runner.os }}-${{ runner.arch }}-${{ steps.rust-scope.outputs.toolchain }}-
 
@@ -120,7 +120,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node config/scripts/native-build/windows/build-windows-cli-launcher.mjs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          node config/scripts/native-build/build-orca-terminal-host.mjs
+          node config/scripts/native-build/build-whale-terminal-host.mjs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Warm the Windows ARM server launcher
@@ -140,26 +140,26 @@ jobs:
         uses: ./.github/actions/prepare-windows-agent-hook
 
       - name: Warm the Windows server prebuild
-        id: orcad-prebuild
+        id: whaled-prebuild
         if: matrix.os != 'windows-2025'
-        uses: ./.github/actions/prepare-orcad-prebuilds
+        uses: ./.github/actions/prepare-whaled-prebuilds
         with:
           resolve-windows-cache: 'true'
           restore-windows-cache: 'true'
       # Same check a consumer runs before trusting a restored slot.
       - name: Validate the Windows server prebuild before saving
-        id: orcad-prebuild-validate
+        id: whaled-prebuild-validate
         if: >-
           github.event_name != 'pull_request' && matrix.os != 'windows-2025' &&
-          steps.orcad-prebuild.outputs.cache-hit != 'true' && steps.orcad-prebuild.outputs.cache-key != ''
-        run: node config/scripts/orcad-distribution/prebuilds/orcad-windows-prebuild-cache.mjs --validate
+          steps.whaled-prebuild.outputs.cache-hit != 'true' && steps.whaled-prebuild.outputs.cache-key != ''
+        run: node config/scripts/whaled-distribution/prebuilds/whaled-windows-prebuild-cache.mjs --validate
       - name: Save the Windows server prebuild
-        if: steps.orcad-prebuild-validate.outcome == 'success'
+        if: steps.whaled-prebuild-validate.outcome == 'success'
         continue-on-error: true
         uses: actions/cache/save@v5
         with:
-          path: ${{ steps.orcad-prebuild.outputs.cache-path }}
-          key: ${{ steps.orcad-prebuild.outputs.cache-key }}
+          path: ${{ steps.whaled-prebuild.outputs.cache-path }}
+          key: ${{ steps.whaled-prebuild.outputs.cache-key }}
 
       # Keep existing post-job cache saves eligible if the optional helper build fails on main.
       - uses: ./.github/actions/desktop-rust-cache
@@ -176,7 +176,7 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 20
     env:
-      ORCA_BACKGROUND_LAUNCH: '1'
+      WHALE_BACKGROUND_LAUNCH: '1'
     steps:
       - uses: actions/checkout@v6
         with:
@@ -194,7 +194,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
-      ORCA_BACKGROUND_LAUNCH: '1'
+      WHALE_BACKGROUND_LAUNCH: '1'
     steps:
       - uses: actions/checkout@v6
         with:
@@ -279,7 +279,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
-      ORCA_BACKGROUND_LAUNCH: '1'
+      WHALE_BACKGROUND_LAUNCH: '1'
     steps:
       - uses: actions/checkout@v6
         with:

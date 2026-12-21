@@ -1,6 +1,6 @@
 # Never steal focus
 
-- Run tests and agent-launched apps with `ORCA_BACKGROUND_LAUNCH=1`. Never show, focus or activate windows on the user's desktop; use CDP screenshots of hidden renderers.
+- Run tests and agent-launched apps with `WHALE_BACKGROUND_LAUNCH=1`. Never show, focus or activate windows on the user's desktop; use CDP screenshots of hidden renderers.
 
 # Checks
 
@@ -25,11 +25,11 @@ All UI work — layout, color, typography, spacing, component selection, UX beha
 
 # Electron UI Validation
 
-- Always run tests and agent-launched apps in the background with `ORCA_BACKGROUND_LAUNCH=1`.
+- Always run tests and agent-launched apps in the background with `WHALE_BACKGROUND_LAUNCH=1`.
 - Never steal monitor focus or reveal test windows: no `show()`, `showInactive()`, `bringToFront()`, `app.focus()`, or OS activation. Use CDP screenshots of hidden renderers.
 - Keep native-focus and visible-window tests paused on the user's desktop; run them on an isolated display or CI.
 - Rebuild modified launch-policy code before running an app (stale build wrappers are not safe).
-- Use the `$electron` skill and Playwright CDP for rendered Orca UI checks. Do not use computer-use for Orca UI validation.
+- Use the `$electron` skill and Playwright CDP for rendered Whale UI checks. Do not use computer-use for Whale UI validation.
 - Rendered UI E2E checks need an explicit, reproducible viewport and state.
 - Screenshot presentational components without Electron: `pnpm fixtures:shot <id>` ([fixtures](docs/agents-md-refs/component-fixtures.md)).
 - Screenshots/GIFs: dev build with seeded data, fixtures or mockups only; never real data.

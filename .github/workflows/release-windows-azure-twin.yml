@@ -2,7 +2,7 @@ name: Windows Azure Signing Twin
 
 # Builds, Azure-signs (inner .exe/.dll/.node, NSIS uninstaller, elevate.exe, and outer installer),
 # verifies, and uploads a parallel Azure Artifact Signing x64 copy ("twin") of the Windows installer
-# to the public R2 download mirror (https://downloads.orca.dev) to build SmartScreen reputation
+# to the public R2 download mirror (https://downloads.whale.dev) to build SmartScreen reputation
 # for "Lovecast Inc. d/b/a Stably AI" before cutting over from SignPath.
 #
 # Trigger: manual `workflow_dispatch` on `main` at this revision (automatic post-publish dispatch
@@ -20,13 +20,13 @@ name: Windows Azure Signing Twin
 #   never overwritten or re-signed.
 # - R2 contract (see PR & verify-windows-azure-twin.mjs):
 #     release mode:
-#       https://downloads.orca.dev/releases/<tag>/azure/orca-windows-setup.exe     (immutable)
-#       https://downloads.orca.dev/releases/<tag>/azure/release.json               (immutable)
-#       https://downloads.orca.dev/latest/azure/orca-windows-setup.exe             (pointer, updated only after versioned URL verifies for current latest stable)
-#       https://downloads.orca.dev/latest/azure/release.json                       (pointer metadata, written last)
+#       https://downloads.whale.dev/releases/<tag>/azure/whale-windows-setup.exe     (immutable)
+#       https://downloads.whale.dev/releases/<tag>/azure/release.json               (immutable)
+#       https://downloads.whale.dev/latest/azure/whale-windows-setup.exe             (pointer, updated only after versioned URL verifies for current latest stable)
+#       https://downloads.whale.dev/latest/azure/release.json                       (pointer metadata, written last)
 #     test mode (non-release proof):
-#       https://downloads.orca.dev/test/azure-twin/<run_id>/orca-windows-setup.exe (never touches releases/ or latest/)
-#       https://downloads.orca.dev/test/azure-twin/<run_id>/metadata.json
+#       https://downloads.whale.dev/test/azure-twin/<run_id>/whale-windows-setup.exe (never touches releases/ or latest/)
+#       https://downloads.whale.dev/test/azure-twin/<run_id>/metadata.json
 
 on:
   workflow_dispatch:
@@ -64,11 +64,11 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  ORCA_BACKGROUND_LAUNCH: '1'
+  WHALE_BACKGROUND_LAUNCH: '1'
 
 jobs:
   preflight:
-    if: github.repository == 'stablyai/orca' && github.ref == 'refs/heads/main'
+    if: github.repository == 'sparker2k9/Whale' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-slim
     timeout-minutes: 10
     permissions:
@@ -81,7 +81,7 @@ jobs:
       workflow_sha: ${{ steps.validate.outputs.workflow_sha }}
       already_published: ${{ steps.validate.outputs.already_published }}
       should_update_latest: ${{ steps.validate.outputs.should_update_latest }}
-      ships_orcad_template: ${{ steps.validate.outputs.ships_orcad_template }}
+      ships_whaled_template: ${{ steps.validate.outputs.ships_whaled_template }}
       supports_signing_provider_marker: ${{ steps.validate.outputs.supports_signing_provider_marker }}
     steps:
       - name: Validate mode, trusted main/tag commit, and immutability gate
@@ -117,7 +117,7 @@ jobs:
               echo "::error::release mode requires a stable desktop tag vX.Y.Z (got '$TAG'). RCs are never published as Azure twins."
               exit 1
             fi
-            RELEASE_JSON="$(gh api "repos/stablyai/orca/releases/tags/${TAG}")"
+            RELEASE_JSON="$(gh api "repos/sparker2k9/Whale/releases/tags/${TAG}")"
             IS_DRAFT="$(jq -r '.draft' <<<"$RELEASE_JSON")"
             IS_PRE="$(jq -r '.prerelease' <<<"$RELEASE_JSON")"
             if [ "$IS_DRAFT" != "false" ] || [ "$IS_PRE" != "false" ]; then
@@ -125,11 +125,11 @@ jobs:
               exit 1
             fi
 
-            REF_JSON="$(gh api "repos/stablyai/orca/git/ref/tags/${TAG}")"
+            REF_JSON="$(gh api "repos/sparker2k9/Whale/git/ref/tags/${TAG}")"
             OBJ_SHA="$(jq -r '.object.sha' <<<"$REF_JSON")"
             OBJ_TYPE="$(jq -r '.object.type' <<<"$REF_JSON")"
             if [ "$OBJ_TYPE" = "tag" ]; then
-              RESOLVED_SHA="$(gh api "repos/stablyai/orca/git/tags/${OBJ_SHA}" --jq '.object.sha')"
+              RESOLVED_SHA="$(gh api "repos/sparker2k9/Whale/git/tags/${OBJ_SHA}" --jq '.object.sha')"
             else
               RESOLVED_SHA="$OBJ_SHA"
             fi
@@ -142,8 +142,8 @@ jobs:
             RESOLVED_VERSION="${TAG#v}"
 
             # Immutability check before spending build or Azure signing quota: never overwrite releases/<tag>/azure/*.
-            VERSIONED_EXE_URL="https://downloads.orca.dev/releases/${TAG}/azure/orca-windows-setup.exe"
-            VERSIONED_META_URL="https://downloads.orca.dev/releases/${TAG}/azure/release.json"
+            VERSIONED_EXE_URL="https://downloads.whale.dev/releases/${TAG}/azure/whale-windows-setup.exe"
+            VERSIONED_META_URL="https://downloads.whale.dev/releases/${TAG}/azure/release.json"
             EXE_HEADERS="${RUNNER_TEMP}/existing-exe-headers.txt"
             HTTP_CODE="$(curl -sS -I -D "$EXE_HEADERS" -o /dev/null -w '%{http_code}' "$VERSIONED_EXE_URL")"
             if [ "$HTTP_CODE" = "200" ]; then
@@ -176,7 +176,7 @@ jobs:
               exit 1
             fi
 
-            LATEST_TAG="$(gh api "repos/stablyai/orca/releases/latest" --jq '.tag_name')"
+            LATEST_TAG="$(gh api "repos/sparker2k9/Whale/releases/latest" --jq '.tag_name')"
             if [ "$UPDATE_LATEST" = "true" ] && [ "$LATEST_TAG" = "$TAG" ]; then
               SHOULD_UPDATE_LATEST="true"
             fi
@@ -188,18 +188,18 @@ jobs:
             fi
             RESOLVED_SHA="${SOURCE_SHA:-$WORKFLOW_SHA}"
             if ! [[ "$RESOLVED_SHA" =~ ^[0-9a-f]{40}$ ]]; then
-              echo "::error::source_sha must be a 40-char lowercase hex SHA in stablyai/orca (got '$RESOLVED_SHA')."
+              echo "::error::source_sha must be a 40-char lowercase hex SHA in sparker2k9/Whale (got '$RESOLVED_SHA')."
               exit 1
             fi
-            gh api "repos/stablyai/orca/commits/${RESOLVED_SHA}" --jq '.sha' >/dev/null
+            gh api "repos/sparker2k9/Whale/commits/${RESOLVED_SHA}" --jq '.sha' >/dev/null
 
-            COMPARE_STATUS="$(gh api "repos/stablyai/orca/compare/${RESOLVED_SHA}...main" --jq '.status')"
+            COMPARE_STATUS="$(gh api "repos/sparker2k9/Whale/compare/${RESOLVED_SHA}...main" --jq '.status')"
             if [ "$COMPARE_STATUS" != "identical" ] && [ "$COMPARE_STATUS" != "ahead" ]; then
               echo "::error::Refusing source_sha ${RESOLVED_SHA}: test mode only builds and signs commits on main (compare status=${COMPARE_STATUS})."
               exit 1
             fi
 
-            BASE_VERSION="$(gh api "repos/stablyai/orca/contents/package.json?ref=${RESOLVED_SHA}" --jq '.content' | base64 -d | jq -r '.version')"
+            BASE_VERSION="$(gh api "repos/sparker2k9/Whale/contents/package.json?ref=${RESOLVED_SHA}" --jq '.content' | base64 -d | jq -r '.version')"
             RESOLVED_VERSION="${BASE_VERSION}+azuretwin.${RUN_ID}"
             echo "Test mode verified (main commit): sha=$RESOLVED_SHA version=$RESOLVED_VERSION"
           else
@@ -215,7 +215,7 @@ jobs:
             local err_file="${out_file}.err"
             rm -f "$out_file" "$status_file" "$err_file"
             local raw
-            if raw="$(gh api -i "repos/stablyai/orca/contents/${file_path}?ref=${RESOLVED_SHA}" 2>"$err_file")"; then
+            if raw="$(gh api -i "repos/sparker2k9/Whale/contents/${file_path}?ref=${RESOLVED_SHA}" 2>"$err_file")"; then
               printf '%s\n' "$raw" | awk 'BEGIN{body=0} /^\r?$/{if(!body){body=1;next}} body{print}' >"$out_file"
               echo "200" >"$status_file"
               return 0
@@ -228,12 +228,12 @@ jobs:
             exit 1
           }
 
-          TEMPLATE_META="${RUNNER_TEMP}/orcad-template-meta.json"
-          fetch_repo_file_optional "config/scripts/orcad-distribution/template/packaged-orcad-template.cjs" "$TEMPLATE_META"
+          TEMPLATE_META="${RUNNER_TEMP}/whaled-template-meta.json"
+          fetch_repo_file_optional "config/scripts/whaled-distribution/template/packaged-whaled-template.cjs" "$TEMPLATE_META"
           if [ "$(cat "${TEMPLATE_META}.http")" = "200" ]; then
-            SHIPS_ORCAD_TEMPLATE="true"
+            SHIPS_WHALED_TEMPLATE="true"
           else
-            SHIPS_ORCAD_TEMPLATE="false"
+            SHIPS_WHALED_TEMPLATE="false"
           fi
 
           MARKER_META="${RUNNER_TEMP}/short-version-meta.json"
@@ -242,7 +242,7 @@ jobs:
             SUPPORTS_MARKER="false"
           else
             MARKER_CONTENT="$(jq -er '.content' "$MARKER_META" | base64 -d)"
-            if grep -Fq 'ORCA_WINDOWS_SIGNING_PROVIDER' <<<"$MARKER_CONTENT"; then
+            if grep -Fq 'WHALE_WINDOWS_SIGNING_PROVIDER' <<<"$MARKER_CONTENT"; then
               SUPPORTS_MARKER="true"
             else
               SUPPORTS_MARKER="false"
@@ -257,20 +257,20 @@ jobs:
             echo "workflow_sha=$WORKFLOW_SHA"
             echo "already_published=$ALREADY_PUBLISHED"
             echo "should_update_latest=$SHOULD_UPDATE_LATEST"
-            echo "ships_orcad_template=$SHIPS_ORCAD_TEMPLATE"
+            echo "ships_whaled_template=$SHIPS_WHALED_TEMPLATE"
             echo "supports_signing_provider_marker=$SUPPORTS_MARKER"
           } >> "$GITHUB_OUTPUT"
 
-  orcad-template:
+  whaled-template:
     needs: preflight
-    if: needs.preflight.result == 'success' && needs.preflight.outputs.already_published != 'true' && needs.preflight.outputs.ships_orcad_template == 'true'
+    if: needs.preflight.result == 'success' && needs.preflight.outputs.already_published != 'true' && needs.preflight.outputs.ships_whaled_template == 'true'
     permissions:
       contents: read
       actions: read
-    uses: ./.github/workflows/qualified-orcad-template.yml
+    uses: ./.github/workflows/qualified-whaled-template.yml
     with:
       ref: ${{ needs.preflight.outputs.source_sha }}
-      standalone_bun: ${{ vars.ORCA_ORCAD_STANDALONE_BUN == 'true' }}
+      standalone_bun: ${{ vars.WHALE_WHALED_STANDALONE_BUN == 'true' }}
 
   release-javascript:
     needs: preflight
@@ -283,27 +283,27 @@ jobs:
       dev_build: ${{ inputs.mode == 'test' }}
       runner: ubuntu-latest
     secrets:
-      ORCA_POSTHOG_WRITE_KEY: ${{ inputs.mode == 'release' && secrets.ORCA_POSTHOG_WRITE_KEY || '' }}
+      WHALE_POSTHOG_WRITE_KEY: ${{ inputs.mode == 'release' && secrets.WHALE_POSTHOG_WRITE_KEY || '' }}
 
   build-unsigned:
     needs:
       - preflight
-      - orcad-template
+      - whaled-template
       - release-javascript
     if: >-
       !cancelled() &&
       needs.preflight.result == 'success' &&
       needs.preflight.outputs.already_published != 'true' &&
       needs.release-javascript.result == 'success' &&
-      (needs.orcad-template.result == 'success' ||
-        (needs.orcad-template.result == 'skipped' && needs.preflight.outputs.ships_orcad_template == 'false'))
+      (needs.whaled-template.result == 'success' ||
+        (needs.whaled-template.result == 'skipped' && needs.preflight.outputs.ships_whaled_template == 'false'))
     runs-on: windows-2022
     timeout-minutes: 90
     permissions:
       contents: read
       actions: read
     env:
-      ORCA_REQUIRE_ORCAD_TEMPLATE: ${{ needs.preflight.outputs.ships_orcad_template == 'true' && '1' || '' }}
+      WHALE_REQUIRE_WHALED_TEMPLATE: ${{ needs.preflight.outputs.ships_whaled_template == 'true' && '1' || '' }}
       WIN_UNPACKED_DIR: dist/win-unpacked
       JOBS: max
     steps:
@@ -418,11 +418,11 @@ jobs:
         env:
           NODE_OPTIONS: --max-old-space-size=4096
           SHARED_JAVASCRIPT: ${{ needs.release-javascript.outputs.supported }}
-          ORCA_RELEASE_JAVASCRIPT_SOURCE_SHA: ${{ needs.release-javascript.outputs.source_sha }}
-          ORCA_RELEASE_JAVASCRIPT_BUILD_IDENTITY: ${{ inputs.mode == 'test' && 'dev' || '' }}
-          ORCA_BUILD_IDENTITY: ${{ inputs.mode == 'release' && 'stable' || '' }}
-          ORCA_DIAGNOSTICS_TOKEN_URL: https://orca.dev/diagnostics/token
-          ORCA_POSTHOG_WRITE_KEY: ${{ inputs.mode == 'release' && secrets.ORCA_POSTHOG_WRITE_KEY || '' }}
+          WHALE_RELEASE_JAVASCRIPT_SOURCE_SHA: ${{ needs.release-javascript.outputs.source_sha }}
+          WHALE_RELEASE_JAVASCRIPT_BUILD_IDENTITY: ${{ inputs.mode == 'test' && 'dev' || '' }}
+          WHALE_BUILD_IDENTITY: ${{ inputs.mode == 'release' && 'stable' || '' }}
+          WHALE_DIAGNOSTICS_TOKEN_URL: https://whale.dev/diagnostics/token
+          WHALE_POSTHOG_WRITE_KEY: ${{ inputs.mode == 'release' && secrets.WHALE_POSTHOG_WRITE_KEY || '' }}
         run: |
           set -euo pipefail
           if [ "$SHARED_JAVASCRIPT" = "true" ]; then
@@ -432,12 +432,12 @@ jobs:
             pnpm run build:release
           fi
 
-      - name: Download the orcad deployment template
-        if: needs.preflight.outputs.ships_orcad_template == 'true'
+      - name: Download the whaled deployment template
+        if: needs.preflight.outputs.ships_whaled_template == 'true'
         uses: actions/download-artifact@v8
         with:
-          name: orcad-template
-          path: out/orcad-template
+          name: whaled-template
+          path: out/whaled-template
 
       - name: Package unsigned Windows x64 app and export NSIS uninstaller
         uses: nick-fields/retry@v4
@@ -447,10 +447,10 @@ jobs:
           retry_wait_seconds: 30
           command: 'node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=electron; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; pnpm exec electron-builder --config config/electron-builder.config.cjs --win --publish never'
         env:
-          ORCA_REUSE_PREPARED_NATIVE_RUNTIME: '1'
-          ORCA_WINDOWS_SIGNING_PROVIDER: azure
-          ORCA_LOCAL_BUILD_VERSION: ${{ inputs.mode == 'test' && needs.preflight.outputs.version || '' }}
-          ORCA_WIN_UNINSTALLER_EXPORT_PATH: ${{ runner.temp }}\uninstaller-signing\unsigned\orca-uninstaller.exe
+          WHALE_REUSE_PREPARED_NATIVE_RUNTIME: '1'
+          WHALE_WINDOWS_SIGNING_PROVIDER: azure
+          WHALE_LOCAL_BUILD_VERSION: ${{ inputs.mode == 'test' && needs.preflight.outputs.version || '' }}
+          WHALE_WIN_UNINSTALLER_EXPORT_PATH: ${{ runner.temp }}\uninstaller-signing\unsigned\whale-uninstaller.exe
 
       - name: Verify Windows node-pty ConPTY runtime
         shell: pwsh
@@ -461,7 +461,7 @@ jobs:
             "$runtimeDir/conpty.node",
             "$runtimeDir/conpty/conpty.dll",
             "$runtimeDir/conpty/OpenConsole.exe",
-            "$env:WIN_UNPACKED_DIR/resources/bin/orca-terminal-host.exe"
+            "$env:WIN_UNPACKED_DIR/resources/bin/whale-terminal-host.exe"
           )
           foreach ($file in $requiredFiles) {
             if (-not (Test-Path -LiteralPath $file -PathType Leaf)) {
@@ -479,7 +479,7 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $markerArg = if ($env:SUPPORTS_MARKER -eq 'true') { 'azure' } else { 'skip' }
           if ($markerArg -eq 'skip') {
-            Write-Host '::warning::Source commit predates ORCA_WINDOWS_SIGNING_PROVIDER; skipping orcaSigningProvider marker check.'
+            Write-Host '::warning::Source commit predates WHALE_WINDOWS_SIGNING_PROVIDER; skipping whaleSigningProvider marker check.'
           }
           node config/scripts/desktop-distribution/windows/verify-windows-azure-twin.mjs verify-extracted $env:WIN_UNPACKED_DIR --version $env:EXPECTED_VERSION --signing-provider $markerArg
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -502,9 +502,9 @@ jobs:
             Where-Object { $_.Extension -in '.exe', '.dll', '.node' } |
             ForEach-Object {
               $relative = [System.IO.Path]::GetRelativePath($root, $_.FullName)
-              # Non-Windows orcad template payloads are SSH host data, not Windows PE files.
-              if ($relative -match '^resources[\\/]orcad-template[\\/]targets[\\/](?!win32-)') {
-                $skipped.Add("$relative  <non-Windows orcad template payload>")
+              # Non-Windows whaled template payloads are SSH host data, not Windows PE files.
+              if ($relative -match '^resources[\\/]whaled-template[\\/]targets[\\/](?!win32-)') {
+                $skipped.Add("$relative  <non-Windows whaled template payload>")
                 return
               }
               $signature = Get-AuthenticodeSignature -FilePath $_.FullName
@@ -518,14 +518,14 @@ jobs:
               $list.Add($relative)
             }
 
-          if (-not ($list -contains 'Orca.exe')) {
-            throw 'Orca.exe was not staged for signing; unpacked layout changed?'
+          if (-not ($list -contains 'Whale.exe')) {
+            throw 'Whale.exe was not staged for signing; unpacked layout changed?'
           }
           if (-not ($list | Where-Object { $_ -like '*conpty_console_list.node' })) {
             throw 'node-pty conpty_console_list.node was not staged.'
           }
-          if (-not ($list -contains 'resources\bin\orca-terminal-host.exe')) {
-            throw 'resources\bin\orca-terminal-host.exe was not staged for signing.'
+          if (-not ($list -contains 'resources\bin\whale-terminal-host.exe')) {
+            throw 'resources\bin\whale-terminal-host.exe was not staged for signing.'
           }
 
           Set-Content -Path 'inner-signing-list.txt' -Value ($list -join "`n")
@@ -534,14 +534,14 @@ jobs:
           Write-Host "Skipped $($skipped.Count) already-signed or non-PE files:"
           $skipped | ForEach-Object { Write-Host "  $_" }
 
-          $exportedUninstaller = Join-Path $env:RUNNER_TEMP 'uninstaller-signing\unsigned\orca-uninstaller.exe'
+          $exportedUninstaller = Join-Path $env:RUNNER_TEMP 'uninstaller-signing\unsigned\whale-uninstaller.exe'
           if (-not (Test-Path -LiteralPath $exportedUninstaller -PathType Leaf)) {
             throw "No exported NSIS uninstaller at $exportedUninstaller."
           }
-          $uninstallerStagePath = Join-Path $stage.FullName 'uninstaller\orca-uninstaller.exe'
+          $uninstallerStagePath = Join-Path $stage.FullName 'uninstaller\whale-uninstaller.exe'
           New-Item -ItemType Directory -Force -Path (Split-Path $uninstallerStagePath) | Out-Null
           Copy-Item -LiteralPath $exportedUninstaller -Destination $uninstallerStagePath -Force
-          Write-Host 'Staged the NSIS uninstaller for Azure signing: uninstaller\orca-uninstaller.exe'
+          Write-Host 'Staged the NSIS uninstaller for Azure signing: uninstaller\whale-uninstaller.exe'
 
       - name: Upload unsigned inner binaries stage
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -741,9 +741,9 @@ jobs:
             const doc = JSON.parse(fs.readFileSync(process.env.DOSSIER_PATH, "utf8"));
             const targetUrl =
               doc.mode === "release"
-                ? `https://downloads.orca.dev/releases/${doc.tag}/azure/orca-windows-setup.exe` +
-                  (doc.shouldUpdateLatest ? " (and latest/azure/orca-windows-setup.exe if still latest at upload)" : "")
-                : `https://downloads.orca.dev/test/azure-twin/${doc.runId}/orca-windows-setup.exe (test path only)`;
+                ? `https://downloads.whale.dev/releases/${doc.tag}/azure/whale-windows-setup.exe` +
+                  (doc.shouldUpdateLatest ? " (and latest/azure/whale-windows-setup.exe if still latest at upload)" : "")
+                : `https://downloads.whale.dev/test/azure-twin/${doc.runId}/whale-windows-setup.exe (test path only)`;
             const lines = [
               "### Windows Azure Signing Twin — Approval Dossier",
               "",
@@ -757,7 +757,7 @@ jobs:
               `- **Immutable Batch Artifact ID**: \`${process.env.BATCH_ARTIFACT_ID}\``,
               `- **batch-digests.json SHA-256**: \`${process.env.DIGESTS_SHA256}\``,
               `- **Target R2 URL**: \`${targetUrl}\``,
-              "- **Safety**: Signing runner holds no R2 keys, never runs PR-head code, and does NOT touch GitHub Releases, `latest*.yml`, `stable*.yml`, SignPath, or `latest/orca-windows-setup*.exe`.",
+              "- **Safety**: Signing runner holds no R2 keys, never runs PR-head code, and does NOT touch GitHub Releases, `latest*.yml`, `stable*.yml`, SignPath, or `latest/whale-windows-setup*.exe`.",
               "",
             ];
             fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n"), "utf8");
@@ -884,7 +884,7 @@ jobs:
             echo "::error::Invalid digests_sha256 '$DIGESTS_SHA256'."
             exit 1
           fi
-          META="$(gh api "repos/stablyai/orca/actions/artifacts/${BATCH_ARTIFACT_ID}")"
+          META="$(gh api "repos/sparker2k9/Whale/actions/artifacts/${BATCH_ARTIFACT_ID}")"
           ART_RUN_ID="$(jq -r '.workflow_run.id' <<<"$META")"
           ART_EXPIRED="$(jq -r '.expired' <<<"$META")"
           if [ "$ART_RUN_ID" != "$RUN_ID" ] || [ "$ART_EXPIRED" != "false" ]; then
@@ -894,7 +894,7 @@ jobs:
           WORK_DIR="${RUNNER_TEMP}/azure-sign-work"
           rm -rf "$WORK_DIR"
           mkdir -p "$WORK_DIR"
-          gh api "repos/stablyai/orca/actions/artifacts/${BATCH_ARTIFACT_ID}/zip" > "${WORK_DIR}/batch.zip"
+          gh api "repos/sparker2k9/Whale/actions/artifacts/${BATCH_ARTIFACT_ID}/zip" > "${WORK_DIR}/batch.zip"
 
       - name: Extract and verify approved batch digests before Azure signing
         id: prepare-batch
@@ -1025,7 +1025,7 @@ jobs:
         shell: pwsh
         env:
           BATCH_DIR: ${{ steps.prepare-batch.outputs.batch_dir }}
-          SHIPS_ORCAD_TEMPLATE: ${{ needs.preflight.outputs.ships_orcad_template }}
+          SHIPS_WHALED_TEMPLATE: ${{ needs.preflight.outputs.ships_whaled_template }}
           MODE: ${{ needs.preflight.outputs.mode }}
           VERSION: ${{ needs.preflight.outputs.version }}
         run: |
@@ -1033,10 +1033,10 @@ jobs:
           $stageDir = Join-Path $env:BATCH_DIR 'combined-inner-stage'
           $manifest = Get-Content -LiteralPath (Join-Path $env:BATCH_DIR 'inner-signing-manifest.json') -Raw | ConvertFrom-Json -AsHashtable
           $unpacked = 'dist/win-unpacked'
-          $installerName = 'orca-windows-setup.exe'
+          $installerName = 'whale-windows-setup.exe'
 
-          if (-not (Test-Path -LiteralPath "$unpacked/Orca.exe" -PathType Leaf)) {
-            throw "Missing unpacked Orca.exe at $unpacked/Orca.exe"
+          if (-not (Test-Path -LiteralPath "$unpacked/Whale.exe" -PathType Leaf)) {
+            throw "Missing unpacked Whale.exe at $unpacked/Whale.exe"
           }
 
           $root = Resolve-Path $unpacked
@@ -1074,14 +1074,14 @@ jobs:
             throw "Azure-signed inner binaries failed verification ($($failures.Count) error(s))."
           }
 
-          if ($env:SHIPS_ORCAD_TEMPLATE -eq 'true') {
-            node config/scripts/orcad-distribution/template/packaged-orcad-template.cjs --reseal-signed $unpacked $listFile
+          if ($env:SHIPS_WHALED_TEMPLATE -eq 'true') {
+            node config/scripts/whaled-distribution/template/packaged-whaled-template.cjs --reseal-signed $unpacked $listFile
             if ($LASTEXITCODE -ne 0) {
-              throw "Resealing orcad template failed (exit $LASTEXITCODE)"
+              throw "Resealing whaled template failed (exit $LASTEXITCODE)"
             }
           }
 
-          $uEntry = $archEntries['uninstaller/orca-uninstaller.exe']
+          $uEntry = $archEntries['uninstaller/whale-uninstaller.exe']
           $signedUninstallerSrc = Join-Path $stageDir ($uEntry.stagedPath -replace '/', '\')
           $uSig = Get-AuthenticodeSignature -LiteralPath $signedUninstallerSrc
           if ($uSig.Status -ne 'Valid' -or $null -eq $uSig.SignerCertificate -or $null -eq $uSig.TimeStamperCertificate) {
@@ -1092,7 +1092,7 @@ jobs:
 
           $signedUninstallerDir = Join-Path $env:RUNNER_TEMP 'uninstaller-signing\signed\x64'
           New-Item -ItemType Directory -Force -Path $signedUninstallerDir | Out-Null
-          $stagedUninstaller = Join-Path $signedUninstallerDir 'orca-uninstaller.exe'
+          $stagedUninstaller = Join-Path $signedUninstallerDir 'whale-uninstaller.exe'
           Copy-Item -LiteralPath $signedUninstallerSrc -Destination $stagedUninstaller -Force
 
           $signedElevate = "$unpacked/resources/elevate.exe"
@@ -1111,9 +1111,9 @@ jobs:
             throw "Cached elevate.exe swap failed (exit $LASTEXITCODE)."
           }
 
-          $env:ORCA_WINDOWS_SIGNING_PROVIDER = 'azure'
-          $env:ORCA_LOCAL_BUILD_VERSION = if ($env:MODE -eq 'test') { $env:VERSION } else { '' }
-          $env:ORCA_WIN_UNINSTALLER_SIGNED_PATH = $stagedUninstaller
+          $env:WHALE_WINDOWS_SIGNING_PROVIDER = 'azure'
+          $env:WHALE_LOCAL_BUILD_VERSION = if ($env:MODE -eq 'test') { $env:VERSION } else { '' }
+          $env:WHALE_WIN_UNINSTALLER_SIGNED_PATH = $stagedUninstaller
           $prepackagedDir = Join-Path $env:GITHUB_WORKSPACE $unpacked
           & pnpm exec electron-builder --config config/electron-builder.config.cjs --win --publish never --prepackaged $prepackagedDir
           if ($LASTEXITCODE -ne 0) {
@@ -1150,8 +1150,8 @@ jobs:
           MODE: ${{ needs.preflight.outputs.mode }}
           VERSION: ${{ needs.preflight.outputs.version }}
           SUPPORTS_MARKER: ${{ needs.preflight.outputs.supports_signing_provider_marker }}
-          ORCA_REQUIRE_ORCAD_TEMPLATE: ${{ needs.preflight.outputs.ships_orcad_template == 'true' && '1' || '' }}
-          ORCA_WINDOWS_EXPECTED_SIGNERS: 'CN=Lovecast Inc. d/b/a Stably AI'
+          WHALE_REQUIRE_WHALED_TEMPLATE: ${{ needs.preflight.outputs.ships_whaled_template == 'true' && '1' || '' }}
+          WHALE_WINDOWS_EXPECTED_SIGNERS: 'CN=Lovecast Inc. d/b/a Stably AI'
         run: |
           $ErrorActionPreference = 'Stop'
 
@@ -1176,7 +1176,7 @@ jobs:
           $handoffDir = Join-Path $env:RUNNER_TEMP 'azure-twin-verified-handoff'
           New-Item -ItemType Directory -Force -Path $evidenceDir, $handoffDir | Out-Null
 
-          $installerName = 'orca-windows-setup.exe'
+          $installerName = 'whale-windows-setup.exe'
           $installerPath = (Resolve-Path "dist/$installerName").Path
           $report = New-Object System.Collections.Generic.List[string]
           $failures = New-Object System.Collections.Generic.List[string]
@@ -1213,14 +1213,14 @@ jobs:
           }
           $report.Add("OUTER INSTALLER: $installerName | Status=$($sig.Status) | Subject=$(if ($signer) { $signer.Subject } else { '<none>' }) | Thumbprint=$(if ($signer) { $signer.Thumbprint } else { '<none>' }) | $tsText")
 
-          # 2. NSIS archive codecs & orcad-template manifest completeness.
+          # 2. NSIS archive codecs & whaled-template manifest completeness.
           node config/scripts/desktop-distribution/windows/verify-windows-installer-archive.cjs $installerPath
           if ($LASTEXITCODE -ne 0) {
             $failures.Add("[x64] verify-windows-installer-archive.cjs failed for $installerName")
           }
 
           # 3. Embedded signed NSIS uninstaller receipt + signature + timestamp.
-          $signedUninstaller = Join-Path $env:RUNNER_TEMP 'uninstaller-signing\signed\x64\orca-uninstaller.exe'
+          $signedUninstaller = Join-Path $env:RUNNER_TEMP 'uninstaller-signing\signed\x64\whale-uninstaller.exe'
           $receipt = "$signedUninstaller.embedded-sha256"
           if (-not (Test-Path -LiteralPath $receipt -PathType Leaf)) {
             $failures.Add('[x64] sign hook did not record embedded uninstaller receipt')
@@ -1253,7 +1253,7 @@ jobs:
           } else {
             $listFile = Join-Path $env:BATCH_DIR 'lists\inner-signing-list-x64.txt'
             $targets = @(Get-Content -LiteralPath $listFile | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
-            foreach ($req in @('Orca.exe', 'resources\bin\orca.exe', 'resources\bin\orca-agent-hook.exe', 'resources\elevate.exe')) {
+            foreach ($req in @('Whale.exe', 'resources\bin\whale.exe', 'resources\bin\whale-agent-hook.exe', 'resources\elevate.exe')) {
               if ($targets -notcontains $req) { $targets += $req }
             }
             foreach ($rel in $targets) {
@@ -1405,7 +1405,7 @@ jobs:
             echo "::error::Invalid verified_json_sha256 '$VERIFIED_JSON_SHA256'."
             exit 1
           fi
-          META="$(gh api "repos/stablyai/orca/actions/artifacts/${SIGNED_ARTIFACT_ID}")"
+          META="$(gh api "repos/sparker2k9/Whale/actions/artifacts/${SIGNED_ARTIFACT_ID}")"
           ART_RUN_ID="$(jq -r '.workflow_run.id' <<<"$META")"
           ART_EXPIRED="$(jq -r '.expired' <<<"$META")"
           if [ "$ART_RUN_ID" != "$RUN_ID" ] || [ "$ART_EXPIRED" != "false" ]; then
@@ -1415,7 +1415,7 @@ jobs:
           HANDOFF_DIR="${RUNNER_TEMP}/publish-handoff"
           rm -rf "$HANDOFF_DIR"
           mkdir -p "$HANDOFF_DIR"
-          gh api "repos/stablyai/orca/actions/artifacts/${SIGNED_ARTIFACT_ID}/zip" > "${RUNNER_TEMP}/signed.zip"
+          gh api "repos/sparker2k9/Whale/actions/artifacts/${SIGNED_ARTIFACT_ID}/zip" > "${RUNNER_TEMP}/signed.zip"
           unzip -q "${RUNNER_TEMP}/signed.zip" -d "$HANDOFF_DIR"
 
           ACTUAL_JSON_SHA="$(sha256sum "${HANDOFF_DIR}/verified-installer.json" | awk '{print $1}')"
@@ -1439,7 +1439,7 @@ jobs:
             console.log(`Verified handoff installer: ${rec.filename} (${bytes.length}B, sha256=${sha})`);
           '
 
-      - name: Upload verified Azure twin installer to R2 (downloads.orca.dev)
+      - name: Upload verified Azure twin installer to R2 (downloads.whale.dev)
         id: upload-r2
         env:
           GH_TOKEN: ${{ github.token }}
@@ -1467,8 +1467,8 @@ jobs:
           export AWS_REQUEST_CHECKSUM_CALCULATION="when_required"
           export AWS_RESPONSE_CHECKSUM_VALIDATION="when_required"
 
-          BUCKET="orca-downloads"
-          PUBLIC_BASE="https://downloads.orca.dev"
+          BUCKET="whale-downloads"
+          PUBLIC_BASE="https://downloads.whale.dev"
           R2_ENDPOINT="https://57e6ddd3bb755dbf8e8dc7ff557e9014.r2.cloudflarestorage.com"
 
           retry() {
@@ -1572,7 +1572,7 @@ jobs:
           PROMOTE_NOTE=""
           LATEST_URL=""
           if [ "$MODE" = "release" ] && [ "$UPDATE_LATEST_INPUT" = "true" ] && [ -n "$LATEST_EXE_KEY" ]; then
-            if CURRENT_LATEST_TAG="$(gh api "repos/stablyai/orca/releases/latest" --jq '.tag_name')"; then
+            if CURRENT_LATEST_TAG="$(gh api "repos/sparker2k9/Whale/releases/latest" --jq '.tag_name')"; then
               if [ "$CURRENT_LATEST_TAG" = "$TAG" ]; then
                 PROMOTE_LATEST="true"
                 LATEST_URL="${PUBLIC_BASE}/${LATEST_EXE_KEY}"
@@ -1649,7 +1649,7 @@ jobs:
           verify_public_url "$VERSIONED_URL" "$SIZE"
           verify_public_url "$VERSIONED_META_URL"
 
-          # Phase 3: promote latest/azure/orca-windows-setup.exe, verify it, and write latest/azure/release.json LAST.
+          # Phase 3: promote latest/azure/whale-windows-setup.exe, verify it, and write latest/azure/release.json LAST.
           if [ "$PROMOTE_LATEST" = "true" ]; then
             retry 5 aws s3 cp "s3://${BUCKET}/${VERSIONED_EXE_KEY}" "s3://${BUCKET}/${LATEST_EXE_KEY}" \
               --endpoint-url "$R2_ENDPOINT" \
@@ -1696,7 +1696,7 @@ jobs:
   notify-slack:
     needs:
       - preflight
-      - orcad-template
+      - whaled-template
       - release-javascript
       - build-unsigned
       - stage-for-approval
@@ -1705,7 +1705,7 @@ jobs:
     if: >-
       always() &&
       !cancelled() &&
-      github.repository == 'stablyai/orca' &&
+      github.repository == 'sparker2k9/Whale' &&
       github.ref == 'refs/heads/main' &&
       inputs.mode == 'release' &&
       !(needs.preflight.result == 'success' && needs.preflight.outputs.already_published == 'true') &&
@@ -1725,7 +1725,7 @@ jobs:
           LATEST_URL: ${{ needs.publish-r2.outputs.latest_url }}
           RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
           PREFLIGHT_RESULT: ${{ needs.preflight.result }}
-          ORCAD_RESULT: ${{ needs.orcad-template.result }}
+          WHALED_RESULT: ${{ needs.whaled-template.result }}
           JS_RESULT: ${{ needs.release-javascript.result }}
           BUILD_RESULT: ${{ needs.build-unsigned.result }}
           STAGE_RESULT: ${{ needs.stage-for-approval.result }}
@@ -1745,11 +1745,11 @@ jobs:
             if [ -n "$LATEST_URL" ]; then
               LINK_LINE="${LINK_LINE} · <${LATEST_URL}|latest/azure>"
             fi
-            TEXT="$(printf 'Orca Windows Azure twin (x64) `%s` published (%s Azure signatures).\n%s' "$LABEL" "${SIG_COUNT:-?}" "$LINK_LINE")"
+            TEXT="$(printf 'Whale Windows Azure twin (x64) `%s` published (%s Azure signatures).\n%s' "$LABEL" "${SIG_COUNT:-?}" "$LINK_LINE")"
           else
             FAILED=()
             [ "$PREFLIGHT_RESULT" = "failure" ] && FAILED+=("preflight")
-            [ "$ORCAD_RESULT" = "failure" ] && FAILED+=("orcad-template")
+            [ "$WHALED_RESULT" = "failure" ] && FAILED+=("whaled-template")
             [ "$JS_RESULT" = "failure" ] && FAILED+=("release-javascript")
             [ "$BUILD_RESULT" = "failure" ] && FAILED+=("build-unsigned")
             [ "$STAGE_RESULT" = "failure" ] && FAILED+=("stage-for-approval")
@@ -1761,7 +1761,7 @@ jobs:
             fi
             FAILED_LIST="$(printf '%s, ' "${FAILED[@]}")"
             FAILED_LIST="${FAILED_LIST%, }"
-            TEXT="$(printf 'Orca Windows Azure twin (x64) `%s` failed (%s).\n<%s|Open failed GitHub Actions run>' "$LABEL" "$FAILED_LIST" "$RUN_URL")"
+            TEXT="$(printf 'Whale Windows Azure twin (x64) `%s` failed (%s).\n<%s|Open failed GitHub Actions run>' "$LABEL" "$FAILED_LIST" "$RUN_URL")"
           fi
 
           jq -n --arg text "$TEXT" '{text: $text}' | curl -fsS -X POST -H 'Content-Type: application/json' --data @- "$SLACK_WEBHOOK_URL" >/dev/null

@@ -202,7 +202,7 @@ export class SpliceRelay extends DurableObject<Env> {
     if (id.kind === 'data' && state.expectRedundantHostAuth) {
       const updated: State = { ...state, expectRedundantHostAuth: false }
       await this.save(updated)
-      // If a proxy strips x-orca-data-attached on 101, the desktop sends one fallback host-data-auth frame.
+      // If a proxy strips x-whale-data-attached on 101, the desktop sends one fallback host-data-auth frame.
       if (typeof message === 'string' && message.startsWith('{"type":"host-data-auth"')) {
         return
       }

@@ -12,11 +12,11 @@ on:
       - '.github/workflows/ci-cache-warmup-platform-jobs.yml'
       - '.github/workflows/ci-cache-warmup-platforms.yml'
       - '.github/actions/desktop-rust-cache/**'
-      - 'native/orca-sidecar/**'
-      - 'config/scripts/native-build/build-orca-sidecar.mjs'
+      - 'native/whale-sidecar/**'
+      - 'config/scripts/native-build/build-whale-sidecar.mjs'
       - 'config/scripts/native-build/rust-binary-build.mjs'
-      - 'native/orca-terminal-host/**'
-      - 'config/scripts/native-build/build-orca-terminal-host.mjs'
+      - 'native/whale-terminal-host/**'
+      - 'config/scripts/native-build/build-whale-terminal-host.mjs'
       - '.github/actions/install-node-dependencies/**'
       - '.github/actions/restore-pnpm-verification/**'
       - '.github/actions/prepare-native-runtime/**'
@@ -81,7 +81,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
-      ORCA_BACKGROUND_LAUNCH: '1'
+      WHALE_BACKGROUND_LAUNCH: '1'
     steps:
       - uses: actions/checkout@v6
         with:

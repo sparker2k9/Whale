@@ -134,7 +134,7 @@ async function assign(request: Request, ctx: FrontDoorDirectorContext): Promise<
   // Anything but the host's current placement here, for this account, is the director's to answer.
   if (answer.outcome === 'held') { return held() }
   if (answer.outcome !== 'confirmed') { return fail(404, 'not_here') }
-  const capabilities = (request.headers.get('x-orca-host-capabilities') ?? '').split(',').map((c) => c.trim())
+  const capabilities = (request.headers.get('x-whale-host-capabilities') ?? '').split(',').map((c) => c.trim())
   const authOrigin = ctx.features.has('auth-origin') && capabilities.includes(FRONT_DOOR_AUTH_CAPABILITY) ? { authOrigin: ctx.origin } : {}
   return Response.json({ v: 1, cellUrl: ctx.origin, assignmentEpoch: answer.assignmentEpoch, lease: opaqueLease(), ...authOrigin })
 }

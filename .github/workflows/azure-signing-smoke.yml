@@ -3,7 +3,7 @@ name: Azure Artifact Signing smoke
 # Manual-only workflow proving Azure Artifact Signing (OIDC) works in GitHub Actions without touching SignPath or release artifacts.
 # - smoke: compiles and signs a throwaway C# exe.
 # - build-and-sign-e2etest: builds a fixed e2etest Windows installer ladder from the exact current head SHA of an
-#   open internal (non-fork) stablyai/orca PR targeting main in secretless jobs with no cache writes, publishes an
+#   open internal (non-fork) sparker2k9/Whale PR targeting main in secretless jobs with no cache writes, publishes an
 #   immutable hash-bound approval dossier, and signs only those exact bytes after explicit windows-signing approval.
 #   NOTE: open internal PR heads are intentionally allowed so signing-bridge PRs can be E2E-verified before merge;
 #   windows-signing reviewers MUST review the PR diff, PR title, source SHA, and per-file SHA-256 digests in
@@ -20,7 +20,7 @@ on:
           - smoke
           - build-and-sign-e2etest
       source_sha:
-        description: 'build-and-sign-e2etest only: exact 40-char current head SHA of an open non-fork PR targeting main in stablyai/orca'
+        description: 'build-and-sign-e2etest only: exact 40-char current head SHA of an open non-fork PR targeting main in sparker2k9/Whale'
         required: false
         type: string
         default: ''
@@ -39,7 +39,7 @@ permissions:
 
 jobs:
   smoke-sign:
-    if: github.repository == 'stablyai/orca' && github.ref == 'refs/heads/main' && (inputs.mode == '' || inputs.mode == 'smoke')
+    if: github.repository == 'sparker2k9/Whale' && github.ref == 'refs/heads/main' && (inputs.mode == '' || inputs.mode == 'smoke')
     concurrency:
       group: azure-signing-smoke
       cancel-in-progress: false
@@ -456,7 +456,7 @@ jobs:
           overwrite: true
 
   preflight-e2etest:
-    if: github.repository == 'stablyai/orca' && github.ref == 'refs/heads/main' && inputs.mode == 'build-and-sign-e2etest'
+    if: github.repository == 'sparker2k9/Whale' && github.ref == 'refs/heads/main' && inputs.mode == 'build-and-sign-e2etest'
     runs-on: ubuntu-slim
     timeout-minutes: 10
     permissions:
@@ -495,16 +495,16 @@ jobs:
               ;;
           esac
           if ! [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]; then
-            echo "::error::source_sha must be a full 40-char lowercase hex commit SHA in stablyai/orca (got '$SOURCE_SHA')."
+            echo "::error::source_sha must be a full 40-char lowercase hex commit SHA in sparker2k9/Whale (got '$SOURCE_SHA')."
             exit 1
           fi
 
-          # Confirm commit exists in stablyai/orca.
-          gh api "repos/stablyai/orca/commits/${SOURCE_SHA}" --jq '.sha' > /dev/null
+          # Confirm commit exists in sparker2k9/Whale.
+          gh api "repos/sparker2k9/Whale/commits/${SOURCE_SHA}" --jq '.sha' > /dev/null
 
           # Stream paginated PR arrays with --slurp over stdin (avoiding E2BIG and concatenated-JSON bugs).
           # Require source_sha to be EXACTLY the current head SHA of an OPEN non-fork PR targeting main.
-          VERIFIED_PR="$(gh api --paginate --slurp "repos/stablyai/orca/commits/${SOURCE_SHA}/pulls" | node -e '
+          VERIFIED_PR="$(gh api --paginate --slurp "repos/sparker2k9/Whale/commits/${SOURCE_SHA}/pulls" | node -e '
             const fs = require("node:fs");
             const sha = process.env.SOURCE_SHA;
             const pages = JSON.parse(fs.readFileSync(0, "utf8"));
@@ -512,13 +512,13 @@ jobs:
             const match = pulls.find((pr) =>
               pr &&
               pr.state === "open" &&
-              pr.base?.repo?.full_name === "stablyai/orca" &&
+              pr.base?.repo?.full_name === "sparker2k9/Whale" &&
               pr.base?.ref === "main" &&
-              pr.head?.repo?.full_name === "stablyai/orca" &&
+              pr.head?.repo?.full_name === "sparker2k9/Whale" &&
               pr.head?.sha === sha
             );
             if (!match) {
-              console.error(`Commit ${sha} is not the exact current head SHA of any open non-fork PR targeting main in stablyai/orca.`);
+              console.error(`Commit ${sha} is not the exact current head SHA of any open non-fork PR targeting main in sparker2k9/Whale.`);
               process.exit(1);
             }
             const safeTitle = String(match.title || "")
@@ -538,7 +538,7 @@ jobs:
           fi
 
           # Preflight: paginate ALL non-draft release tag names via --jq and stream newline-delimited over stdin (no E2BIG).
-          LATEST_SHIPPED="$(gh api --paginate "repos/stablyai/orca/releases?per_page=100" --jq '.[] | select(.draft == false) | .tag_name' | node -e '
+          LATEST_SHIPPED="$(gh api --paginate "repos/sparker2k9/Whale/releases?per_page=100" --jq '.[] | select(.draft == false) | .tag_name' | node -e '
             const fs = require("node:fs");
             const tags = fs.readFileSync(0, "utf8").split(/\r?\n/).map((t) => t.trim()).filter(Boolean);
             const SEMVER_RE = /^v?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)(?:\.(?:0|[1-9]\d*|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/;
@@ -591,7 +591,7 @@ jobs:
             console.log(highestTag);
           ')"
 
-          echo "Verified source_sha=$SOURCE_SHA via open main-targeted PR stablyai/orca#$PR_NUMBER ($PR_TITLE); highest shipped release=$LATEST_SHIPPED"
+          echo "Verified source_sha=$SOURCE_SHA via open main-targeted PR sparker2k9/Whale#$PR_NUMBER ($PR_TITLE); highest shipped release=$LATEST_SHIPPED"
           {
             echo "source_sha=$SOURCE_SHA"
             echo "pr_number=$PR_NUMBER"
@@ -604,7 +604,7 @@ jobs:
 
   build-e2etest:
     needs: preflight-e2etest
-    if: github.repository == 'stablyai/orca' && github.ref == 'refs/heads/main' && inputs.mode == 'build-and-sign-e2etest'
+    if: github.repository == 'sparker2k9/Whale' && github.ref == 'refs/heads/main' && inputs.mode == 'build-and-sign-e2etest'
     strategy:
       fail-fast: true
       matrix:
@@ -696,13 +696,13 @@ jobs:
         shell: pwsh
         env:
           TARGET_ARCH: ${{ matrix.arch }}
-          ORCA_REUSE_PREPARED_NATIVE_RUNTIME: '1'
+          WHALE_REUSE_PREPARED_NATIVE_RUNTIME: '1'
         run: |
           $ErrorActionPreference = 'Stop'
           node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=electron
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-          $exeName = if ($env:TARGET_ARCH -eq 'arm64') { 'orca-windows-setup-arm64.exe' } else { 'orca-windows-setup.exe' }
+          $exeName = if ($env:TARGET_ARCH -eq 'arm64') { 'whale-windows-setup-arm64.exe' } else { 'whale-windows-setup.exe' }
           $legacyManifest = if ($env:TARGET_ARCH -eq 'arm64') { 'latest-arm64.yml' } else { 'latest.yml' }
           $bridgeManifest = if ($env:TARGET_ARCH -eq 'arm64') { 'stable-arm64.yml' } else { 'stable.yml' }
 
@@ -733,8 +733,8 @@ jobs:
           # the target commit's real config rather than faking it in the wrapper.
           $wrapperConfig = Join-Path $env:RUNNER_TEMP 'e2etest-builder.config.cjs'
           @'
-          const base = require(process.env.ORCA_BASE_EB_CONFIG);
-          const ver = process.env.ORCA_LOCAL_BUILD_VERSION;
+          const base = require(process.env.WHALE_BASE_EB_CONFIG);
+          const ver = process.env.WHALE_LOCAL_BUILD_VERSION;
           if (!ver || !ver.includes('e2etest')) {
             throw new Error(`Refusing e2etest wrapper without e2etest version: ${ver}`);
           }
@@ -742,8 +742,8 @@ jobs:
             ...base,
             extraMetadata: {
               ...(base.extraMetadata || {}),
-              orcaE2eTestBuild: true,
-              description: `Orca Windows Signing E2E Test Build (${ver})`,
+              whaleE2eTestBuild: true,
+              description: `Whale Windows Signing E2E Test Build (${ver})`,
             },
             win: {
               ...(base.win || {}),
@@ -751,7 +751,7 @@ jobs:
             },
             nsis: {
               ...(base.nsis || {}),
-              uninstallDisplayName: `Orca E2E Test ${ver}`,
+              uninstallDisplayName: `Whale E2E Test ${ver}`,
             },
           };
           '@ | Set-Content -LiteralPath $wrapperConfig -Encoding utf8
@@ -856,7 +856,7 @@ jobs:
             }
             const { header, dataOffset } = readAsarHeader(asarPath);
             const allAsarEntries = collectAsarPaths(header);
-            const leakedInstallers = allAsarEntries.filter((e) => /orca-windows-setup.*\.exe$/i.test(e.path));
+            const leakedInstallers = allAsarEntries.filter((e) => /whale-windows-setup.*\.exe$/i.test(e.path));
             if (leakedInstallers.length > 0) {
               throw new Error(`Build contamination: app.asar contains installer(s): ${leakedInstallers.map((e) => e.path).join(', ')}`);
             }
@@ -864,10 +864,10 @@ jobs:
             if (asarPkg.version !== expectedVersion) {
               throw new Error(`app.asar package.json version mismatch: got '${asarPkg.version}', expected '${expectedVersion}'`);
             }
-            if (asarPkg.orcaE2eTestBuild !== true) {
-              throw new Error(`app.asar package.json missing orcaE2eTestBuild=true test branding`);
+            if (asarPkg.whaleE2eTestBuild !== true) {
+              throw new Error(`app.asar package.json missing whaleE2eTestBuild=true test branding`);
             }
-            if (!String(asarPkg.description || '').includes('Orca Windows Signing E2E Test Build')) {
+            if (!String(asarPkg.description || '').includes('Whale Windows Signing E2E Test Build')) {
               throw new Error(`app.asar package.json missing E2E test description: '${asarPkg.description}'`);
             }
 
@@ -880,7 +880,7 @@ jobs:
             // 3. Inspect app-update.yml with declared workspace yaml parser.
             const appUpdate = parseYaml(fs.readFileSync(extractFile('resources/app-update.yml'), 'utf8'));
             const expectedPublishers = ['SignPath Foundation', 'Lovecast Inc. d/b/a Stably AI'];
-            if (appUpdate?.provider !== 'github' || appUpdate?.owner !== 'stablyai' || appUpdate?.repo !== 'orca') {
+            if (appUpdate?.provider !== 'github' || appUpdate?.owner !== 'sparker2k9' || appUpdate?.repo !== 'whale') {
               throw new Error(`app-update.yml unexpected publish target: ${JSON.stringify(appUpdate)}`);
             }
             if (expectedArch === 'arm64' && appUpdate?.channel !== 'latest-arm64') {
@@ -890,12 +890,12 @@ jobs:
               throw new Error(`app-update.yml publisherName mismatch (source_sha must include the bridge dual-publisher config): got ${JSON.stringify(appUpdate?.publisherName)}`);
             }
 
-            // 4. Inspect Orca.exe PE machine architecture.
-            const orcaExePath = extractFile('Orca.exe');
-            const machine = readPeMachine(orcaExePath);
+            // 4. Inspect Whale.exe PE machine architecture.
+            const whaleExePath = extractFile('Whale.exe');
+            const machine = readPeMachine(whaleExePath);
             const expectedMachine = expectedArch === 'arm64' ? 0xaa64 : 0x8664;
             if (machine !== expectedMachine) {
-              throw new Error(`Orca.exe PE machine mismatch: got 0x${machine.toString(16)}, expected 0x${expectedMachine.toString(16)}`);
+              throw new Error(`Whale.exe PE machine mismatch: got 0x${machine.toString(16)}, expected 0x${expectedMachine.toString(16)}`);
             }
 
             // 5. Validate emitted updater YAML with real YAML semantics.
@@ -928,7 +928,7 @@ jobs:
           }
           '@ | Set-Content -LiteralPath $auditScript -Encoding utf8
 
-          $env:ORCA_BASE_EB_CONFIG = (Resolve-Path 'config/electron-builder.config.cjs').Path
+          $env:WHALE_BASE_EB_CONFIG = (Resolve-Path 'config/electron-builder.config.cjs').Path
           foreach ($entry in $roles) {
             $role = $entry.role
             $ver = $entry.version
@@ -936,8 +936,8 @@ jobs:
             if (Test-Path 'dist') {
               Remove-Item 'dist' -Recurse -Force
             }
-            $env:ORCA_LOCAL_BUILD_VERSION = $ver
-            $env:ORCA_WINDOWS_ARM64_BUILD = if ($env:TARGET_ARCH -eq 'arm64') { '1' } else { '' }
+            $env:WHALE_LOCAL_BUILD_VERSION = $ver
+            $env:WHALE_WINDOWS_ARM64_BUILD = if ($env:TARGET_ARCH -eq 'arm64') { '1' } else { '' }
             $ebArgs = @('exec', 'electron-builder', '--config', $wrapperConfig, '--win')
             if ($env:TARGET_ARCH -eq 'arm64') {
               $ebArgs += '--arm64'
@@ -966,14 +966,14 @@ jobs:
             node $auditScript $exePath $emittedManifest $env:TARGET_ARCH $ver $exeName
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-            # Verify Orca.exe PE LegalTrademarks test branding.
-            $orcaUnpacked = if ($env:TARGET_ARCH -eq 'arm64') { 'dist\win-arm64-unpacked\Orca.exe' } else { 'dist\win-unpacked\Orca.exe' }
-            if (-not (Test-Path -LiteralPath $orcaUnpacked -PathType Leaf)) {
-              throw "Missing unpacked executable $orcaUnpacked"
+            # Verify Whale.exe PE LegalTrademarks test branding.
+            $whaleUnpacked = if ($env:TARGET_ARCH -eq 'arm64') { 'dist\win-arm64-unpacked\Whale.exe' } else { 'dist\win-unpacked\Whale.exe' }
+            if (-not (Test-Path -LiteralPath $whaleUnpacked -PathType Leaf)) {
+              throw "Missing unpacked executable $whaleUnpacked"
             }
-            $vi = (Get-Item -LiteralPath $orcaUnpacked).VersionInfo
+            $vi = (Get-Item -LiteralPath $whaleUnpacked).VersionInfo
             if ($vi.LegalTrademarks -notlike '*E2E TEST BUILD*') {
-              throw "Expected Orca.exe LegalTrademarks to carry E2E test branding, got '$($vi.LegalTrademarks)'"
+              throw "Expected Whale.exe LegalTrademarks to carry E2E test branding, got '$($vi.LegalTrademarks)'"
             }
 
             # Copy strictly the fixed allowlist (no .blockmap, no extra files) under runner.temp.
@@ -999,7 +999,7 @@ jobs:
     needs:
       - preflight-e2etest
       - build-e2etest
-    if: github.repository == 'stablyai/orca' && github.ref == 'refs/heads/main' && inputs.mode == 'build-and-sign-e2etest'
+    if: github.repository == 'sparker2k9/Whale' && github.ref == 'refs/heads/main' && inputs.mode == 'build-and-sign-e2etest'
     runs-on: ubuntu-slim
     timeout-minutes: 15
     permissions:
@@ -1065,7 +1065,7 @@ jobs:
               ],
             };
             for (const arch of arches) {
-              const exe = arch === "arm64" ? "orca-windows-setup-arm64.exe" : "orca-windows-setup.exe";
+              const exe = arch === "arm64" ? "whale-windows-setup-arm64.exe" : "whale-windows-setup.exe";
               const leg = arch === "arm64" ? "latest-arm64.yml" : "latest.yml";
               const brg = arch === "arm64" ? "stable-arm64.yml" : "stable.yml";
               for (const [role, version] of matrix[arch]) {
@@ -1147,7 +1147,7 @@ jobs:
               "### Azure Artifact Signing — e2etest Approval Dossier",
               "",
               "> **Reviewer checklist before approving `windows-signing`:**",
-              "> 1. Verify the open main-targeted PR number, title, and exact `source_sha` diff in `stablyai/orca`.",
+              "> 1. Verify the open main-targeted PR number, title, and exact `source_sha` diff in `sparker2k9/Whale`.",
               "> 2. Confirm all versions carry `+e2etest` and are strictly above `" + process.env.LATEST_SHIPPED + "`.",
               "> 3. Confirm the immutable bundle artifact ID and `manifest-digests.json` SHA-256 below match the run being approved.",
               "",
@@ -1171,7 +1171,7 @@ jobs:
     needs:
       - preflight-e2etest
       - stage-e2etest-for-approval
-    if: github.repository == 'stablyai/orca' && github.ref == 'refs/heads/main' && inputs.mode == 'build-and-sign-e2etest'
+    if: github.repository == 'sparker2k9/Whale' && github.ref == 'refs/heads/main' && inputs.mode == 'build-and-sign-e2etest'
     concurrency:
       group: azure-signing-e2etest
       cancel-in-progress: false
@@ -1206,7 +1206,7 @@ jobs:
             exit 1
           fi
 
-          META="$(gh api "repos/stablyai/orca/actions/artifacts/${BUNDLE_ARTIFACT_ID}")"
+          META="$(gh api "repos/sparker2k9/Whale/actions/artifacts/${BUNDLE_ARTIFACT_ID}")"
           ART_RUN_ID="$(echo "$META" | jq -r '.workflow_run.id')"
           ART_EXPIRED="$(echo "$META" | jq -r '.expired')"
           if [ "$ART_RUN_ID" != "$RUN_ID" ] || [ "$ART_EXPIRED" != "false" ]; then
@@ -1217,7 +1217,7 @@ jobs:
           WORK_DIR="${RUNNER_TEMP}/sign-work"
           rm -rf "$WORK_DIR"
           mkdir -p "$WORK_DIR"
-          gh api "repos/stablyai/orca/actions/artifacts/${BUNDLE_ARTIFACT_ID}/zip" > "${WORK_DIR}/bundle.zip"
+          gh api "repos/sparker2k9/Whale/actions/artifacts/${BUNDLE_ARTIFACT_ID}/zip" > "${WORK_DIR}/bundle.zip"
 
       - name: Verify bundle digests, layout, test branding, architecture, and publisher pins
         id: audit-unsigned
@@ -1291,7 +1291,7 @@ jobs:
             ],
           };
           for (const arch of arches) {
-            const exe = arch === 'arm64' ? 'orca-windows-setup-arm64.exe' : 'orca-windows-setup.exe';
+            const exe = arch === 'arm64' ? 'whale-windows-setup-arm64.exe' : 'whale-windows-setup.exe';
             const leg = arch === 'arm64' ? 'latest-arm64.yml' : 'latest.yml';
             const brg = arch === 'arm64' ? 'stable-arm64.yml' : 'stable.yml';
             for (const [role, version] of matrix[arch]) {
@@ -1475,18 +1475,18 @@ jobs:
 
             const tmpDir = fs.mkdtempSync(path.join(process.env.RUNNER_TEMP, 'pre-sign-'));
             try {
-              for (const inner of ['resources/app.asar', 'resources/app.asar.unpacked/out/package.json', 'resources/app-update.yml', 'Orca.exe']) {
+              for (const inner of ['resources/app.asar', 'resources/app.asar.unpacked/out/package.json', 'resources/app-update.yml', 'Whale.exe']) {
                 execFileSync(sevenZip, ['e', '-t7z', '-sccUTF-8', '-y', `-o${tmpDir}`, fullPath, inner], { stdio: 'pipe' });
               }
               const asarPath = path.join(tmpDir, 'app.asar');
               const asarSize = fs.statSync(asarPath).size;
               if (asarSize > 250 * 1024 * 1024) throw new Error(`${rel}: app.asar too large (${asarSize}B)`);
               const { header, dataOffset } = readAsarHeader(asarPath);
-              const leaked = collectAsarPaths(header).filter((p) => /orca-windows-setup.*\.exe$/i.test(p));
+              const leaked = collectAsarPaths(header).filter((p) => /whale-windows-setup.*\.exe$/i.test(p));
               if (leaked.length > 0) throw new Error(`${rel}: leaked installer in app.asar: ${leaked.join(', ')}`);
               const asarPkg = JSON.parse(readAsarFile(asarPath, header, dataOffset, 'package.json').toString('utf8'));
-              if (asarPkg.version !== meta.version || asarPkg.orcaE2eTestBuild !== true) {
-                throw new Error(`${rel}: invalid app.asar test branding (version=${asarPkg.version}, orcaE2eTestBuild=${asarPkg.orcaE2eTestBuild})`);
+              if (asarPkg.version !== meta.version || asarPkg.whaleE2eTestBuild !== true) {
+                throw new Error(`${rel}: invalid app.asar test branding (version=${asarPkg.version}, whaleE2eTestBuild=${asarPkg.whaleE2eTestBuild})`);
               }
               const unpackedPkg = JSON.parse(fs.readFileSync(path.join(tmpDir, 'package.json'), 'utf8'));
               if (unpackedPkg.version !== meta.version) {
@@ -1496,25 +1496,25 @@ jobs:
               const expectedPublishers = ['SignPath Foundation', 'Lovecast Inc. d/b/a Stably AI'];
               if (
                 appUpdate.provider !== 'github' ||
-                appUpdate.owner !== 'stablyai' ||
-                appUpdate.repo !== 'orca' ||
+                appUpdate.owner !== 'sparker2k9' ||
+                appUpdate.repo !== 'whale' ||
                 (meta.arch === 'arm64' && appUpdate.channel !== 'latest-arm64') ||
                 JSON.stringify(appUpdate.publisherName) !== JSON.stringify(expectedPublishers)
               ) {
                 throw new Error(`${rel}: app-update.yml mismatch: ${JSON.stringify(appUpdate)}`);
               }
-              const machine = readPeMachine(path.join(tmpDir, 'Orca.exe'));
+              const machine = readPeMachine(path.join(tmpDir, 'Whale.exe'));
               const expectedMachine = meta.arch === 'arm64' ? 0xaa64 : 0x8664;
               if (machine !== expectedMachine) {
-                throw new Error(`${rel}: Orca.exe PE arch 0x${machine.toString(16)} !== 0x${expectedMachine.toString(16)}`);
+                throw new Error(`${rel}: Whale.exe PE arch 0x${machine.toString(16)} !== 0x${expectedMachine.toString(16)}`);
               }
               const trademarks = execFileSync(
                 'powershell.exe',
-                ['-NoProfile', '-NonInteractive', '-Command', '(Get-Item -LiteralPath $env:CHK_ORCA).VersionInfo.LegalTrademarks'],
-                { encoding: 'utf8', env: { ...process.env, PSModulePath: '', CHK_ORCA: path.join(tmpDir, 'Orca.exe') } }
+                ['-NoProfile', '-NonInteractive', '-Command', '(Get-Item -LiteralPath $env:CHK_WHALE).VersionInfo.LegalTrademarks'],
+                { encoding: 'utf8', env: { ...process.env, PSModulePath: '', CHK_WHALE: path.join(tmpDir, 'Whale.exe') } }
               ).trim();
               if (!trademarks.includes('E2E TEST BUILD')) {
-                throw new Error(`${rel}: extracted Orca.exe missing E2E TEST BUILD LegalTrademarks (got '${trademarks}')`);
+                throw new Error(`${rel}: extracted Whale.exe missing E2E TEST BUILD LegalTrademarks (got '${trademarks}')`);
               }
             } finally {
               fs.rmSync(tmpDir, { recursive: true, force: true });

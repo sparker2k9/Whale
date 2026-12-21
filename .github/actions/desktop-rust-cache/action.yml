@@ -17,16 +17,16 @@ runs:
         import { execFileSync } from 'node:child_process'
         import { createHash } from 'node:crypto'
         import { appendFileSync } from 'node:fs'
-        import { orcaSidecarFingerprint } from './config/scripts/native-build/build-orca-sidecar.mjs'
-        import { orcaTerminalHostFingerprint } from './config/scripts/native-build/build-orca-terminal-host.mjs'
+        import { whaleSidecarFingerprint } from './config/scripts/native-build/build-whale-sidecar.mjs'
+        import { whaleTerminalHostFingerprint } from './config/scripts/native-build/build-whale-terminal-host.mjs'
         const { platform, arch } = process
         const hash = createHash('sha256')
           .update(execFileSync('rustc', ['-Vv']))
-          .update(orcaSidecarFingerprint(process.cwd(), platform, arch))
-        const binaries = [`native/orca-sidecar/.build/${platform}-${arch}/orca-sidecar${platform === 'win32' ? '.exe' : ''}`]
+          .update(whaleSidecarFingerprint(process.cwd(), platform, arch))
+        const binaries = [`native/whale-sidecar/.build/${platform}-${arch}/whale-sidecar${platform === 'win32' ? '.exe' : ''}`]
         if (platform === 'linux') {
-          hash.update(orcaTerminalHostFingerprint(process.cwd(), platform, arch))
-          binaries.push(`native/orca-terminal-host/.build/linux-${arch}/orca-terminal-host`)
+          hash.update(whaleTerminalHostFingerprint(process.cwd(), platform, arch))
+          binaries.push(`native/whale-terminal-host/.build/linux-${arch}/whale-terminal-host`)
         }
         const files = binaries.flatMap(path => [path, path + '.sha256'])
         appendFileSync(process.env.GITHUB_OUTPUT, `key=desktop-rust-v1-${platform}-${arch}-${hash.digest('hex')}\n`)
@@ -44,9 +44,9 @@ runs:
       if: inputs.warm == 'true'
       shell: bash
       run: |
-        node config/scripts/native-build/build-orca-sidecar.mjs
+        node config/scripts/native-build/build-whale-sidecar.mjs
         if [[ "$RUNNER_OS" == Linux ]]; then
-          node config/scripts/native-build/build-orca-terminal-host.mjs
+          node config/scripts/native-build/build-whale-terminal-host.mjs
         fi
 
     - name: Limit cache inputs to 16 MiB per platform

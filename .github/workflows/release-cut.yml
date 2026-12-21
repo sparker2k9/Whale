@@ -53,7 +53,7 @@ jobs:
   # the workflow commit's own scripts, so prepare runs source code with a read-only token and no say in the version.
   resolve:
     # Limit version/tag mutations to canonical repo; fork schedules must not diverge their main and conflict upstream.
-    if: github.repository == 'stablyai/orca'
+    if: github.repository == 'sparker2k9/Whale'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -493,7 +493,7 @@ jobs:
       source_ref: ${{ steps.resolve.outputs.ref }}
       source_sha: ${{ steps.resolve.outputs.sha }}
       source_short_sha: ${{ steps.resolve.outputs.short_sha }}
-      ships_orcad_template: ${{ steps.orcad-template-support.outputs.ships }}
+      ships_whaled_template: ${{ steps.whaled-template-support.outputs.ships }}
     steps:
       # Render dispatch audit summary locally rather than run mutable external action beside write token/secrets; parse env JSON with jq as data.
       - name: Summarize workflow inputs
@@ -726,19 +726,19 @@ jobs:
           TAG: ${{ steps.tag.outputs.tag || needs.resolve.outputs.recovered_tag }}
         run: echo "sha=$(git rev-parse --verify "refs/tags/${TAG}^{commit}")" >>"$GITHUB_OUTPUT"
 
-      # Why: a patch cut from a base older than #24155 has no orcad template to build or ship.
-      - name: Detect whether the tag ships the orcad template
-        id: orcad-template-support
+      # Why: a patch cut from a base older than #24155 has no whaled template to build or ship.
+      - name: Detect whether the tag ships the whaled template
+        id: whaled-template-support
         if: steps.tag.outputs.tag != '' || needs.resolve.outputs.recovered_tag != ''
         env:
           TAG: ${{ steps.tag.outputs.tag || needs.resolve.outputs.recovered_tag }}
         run: |
           set -euo pipefail
-          if git cat-file -e "refs/tags/${TAG}^{commit}:config/scripts/orcad-distribution/template/packaged-orcad-template.cjs" 2>/dev/null || git cat-file -e "refs/tags/${TAG}^{commit}:config/scripts/packaged-orcad-template.cjs" 2>/dev/null; then
+          if git cat-file -e "refs/tags/${TAG}^{commit}:config/scripts/whaled-distribution/template/packaged-whaled-template.cjs" 2>/dev/null || git cat-file -e "refs/tags/${TAG}^{commit}:config/scripts/packaged-whaled-template.cjs" 2>/dev/null; then
             echo "ships=true" >>"$GITHUB_OUTPUT"
           else
             echo "ships=false" >>"$GITHUB_OUTPUT"
-            echo "::notice::$TAG predates the orcad template; skipping its build and download."
+            echo "::notice::$TAG predates the whaled template; skipping its build and download."
           fi
 
       - name: Release E2E signal summary
@@ -778,7 +778,7 @@ jobs:
       source_ref: ${{ needs.prepare.outputs.source_ref }}
       source_sha: ${{ needs.resolve.outputs.sha }}
       source_short_sha: ${{ needs.prepare.outputs.source_short_sha }}
-      ships_orcad_template: ${{ needs.prepare.outputs.ships_orcad_template }}
+      ships_whaled_template: ${{ needs.prepare.outputs.ships_whaled_template }}
     env:
       SOURCE_SHA: ${{ needs.resolve.outputs.sha }}
       PREPARED_SOURCE_SHA: ${{ needs.prepare.outputs.source_sha }}
@@ -1060,30 +1060,30 @@ jobs:
       - name: Run terminal rendering golden on Linux
         if: runner.os == 'Linux'
         run: |
-          xvfb-run --auto-servernum env SKIP_BUILD=1 ORCA_E2E_FORWARD_APP_LOGS=1 pnpm run --if-present test:e2e:workspace-session-golden
-          xvfb-run --auto-servernum env SKIP_BUILD=1 ORCA_E2E_FORWARD_APP_LOGS=1 pnpm run --if-present test:e2e:posix-profile-index-golden
+          xvfb-run --auto-servernum env SKIP_BUILD=1 WHALE_E2E_FORWARD_APP_LOGS=1 pnpm run --if-present test:e2e:workspace-session-golden
+          xvfb-run --auto-servernum env SKIP_BUILD=1 WHALE_E2E_FORWARD_APP_LOGS=1 pnpm run --if-present test:e2e:posix-profile-index-golden
 
       - name: Run source-control golden on Linux
         if: runner.os == 'Linux'
-        run: xvfb-run --auto-servernum env SKIP_BUILD=1 ORCA_E2E_FORWARD_APP_LOGS=1 pnpm run --if-present test:e2e:source-control-golden
+        run: xvfb-run --auto-servernum env SKIP_BUILD=1 WHALE_E2E_FORWARD_APP_LOGS=1 pnpm run --if-present test:e2e:source-control-golden
 
       - name: Run terminal rendering golden on macOS
         if: runner.os == 'macOS'
         run: |
-          env SKIP_BUILD=1 ORCA_E2E_FORWARD_APP_LOGS=1 pnpm run --if-present test:e2e:workspace-session-golden
-          env SKIP_BUILD=1 ORCA_E2E_FORWARD_APP_LOGS=1 pnpm run --if-present test:e2e:posix-profile-index-golden
+          env SKIP_BUILD=1 WHALE_E2E_FORWARD_APP_LOGS=1 pnpm run --if-present test:e2e:workspace-session-golden
+          env SKIP_BUILD=1 WHALE_E2E_FORWARD_APP_LOGS=1 pnpm run --if-present test:e2e:posix-profile-index-golden
 
       - name: Run agent TUI golden on Linux
         if: runner.os == 'Linux'
-        run: xvfb-run --auto-servernum env SKIP_BUILD=1 ORCA_E2E_FORWARD_APP_LOGS=1 pnpm run --if-present test:e2e:agent-tui-golden
+        run: xvfb-run --auto-servernum env SKIP_BUILD=1 WHALE_E2E_FORWARD_APP_LOGS=1 pnpm run --if-present test:e2e:agent-tui-golden
 
       - name: Run agent TUI golden on macOS
         if: runner.os == 'macOS'
-        run: env SKIP_BUILD=1 ORCA_E2E_FORWARD_APP_LOGS=1 pnpm run --if-present test:e2e:agent-tui-golden
+        run: env SKIP_BUILD=1 WHALE_E2E_FORWARD_APP_LOGS=1 pnpm run --if-present test:e2e:agent-tui-golden
 
       - name: Run source-control golden on macOS
         if: runner.os == 'macOS'
-        run: env SKIP_BUILD=1 ORCA_E2E_FORWARD_APP_LOGS=1 pnpm run --if-present test:e2e:source-control-golden
+        run: env SKIP_BUILD=1 WHALE_E2E_FORWARD_APP_LOGS=1 pnpm run --if-present test:e2e:source-control-golden
 
       - name: Upload Playwright traces
         if: failure()
@@ -1134,9 +1134,9 @@ jobs:
 
       - name: Run skill package, transaction, and compatibility suites
         env:
-          ORCA_VITEST_ISOLATE_EVERY_FILE: '1'
-          ORCA_REAL_PROCESS_SKILL_TEST: '1'
-          ORCA_REAL_WINDOWS_SKILL_TEST: ${{ runner.os == 'Windows' && '1' || '0' }}
+          WHALE_VITEST_ISOLATE_EVERY_FILE: '1'
+          WHALE_REAL_PROCESS_SKILL_TEST: '1'
+          WHALE_REAL_WINDOWS_SKILL_TEST: ${{ runner.os == 'Windows' && '1' || '0' }}
         run: pnpm test:skill-sharing:release --reporter=json --outputFile=skill-sharing-release-results.json
 
       - name: Archive bounded skill-sharing results
@@ -1185,8 +1185,8 @@ jobs:
 
       - name: Run skill package, transaction, and compatibility suites
         env:
-          ORCA_VITEST_ISOLATE_EVERY_FILE: '1'
-          ORCA_REAL_PROCESS_SKILL_TEST: '1'
+          WHALE_VITEST_ISOLATE_EVERY_FILE: '1'
+          WHALE_REAL_PROCESS_SKILL_TEST: '1'
         run: pnpm test:skill-sharing:release --reporter=json --outputFile=skill-sharing-release-results.json
 
       - name: Archive bounded skill-sharing results
@@ -1200,32 +1200,32 @@ jobs:
 
   # Why: these broader terminal rendering repros are useful release evidence,
   # but they include heavier app-like flows and must not block publishing.
-  orcad-template:
+  whaled-template:
     needs: cut
-    if: needs.cut.outputs.should_release == 'true' && needs.cut.outputs.ships_orcad_template == 'true'
+    if: needs.cut.outputs.should_release == 'true' && needs.cut.outputs.ships_whaled_template == 'true'
     permissions:
       contents: read
       actions: read
-    uses: ./.github/workflows/qualified-orcad-template.yml
+    uses: ./.github/workflows/qualified-whaled-template.yml
     with:
       ref: ${{ needs.cut.outputs.release_sha }}
-      standalone_bun: ${{ vars.ORCA_ORCAD_STANDALONE_BUN == 'true' }}
+      standalone_bun: ${{ vars.WHALE_WHALED_STANDALONE_BUN == 'true' }}
 
   # Server-only Linux tarballs from the same qualified template. Nothing depends on this job, so a
   # failure here never holds the desktop release.
-  orca-server-artifact:
+  whale-server-artifact:
     needs:
       - cut
-      - orcad-template
-    if: ${{ !cancelled() && needs.cut.outputs.should_release == 'true' && needs.orcad-template.result == 'success' }}
+      - whaled-template
+    if: ${{ !cancelled() && needs.cut.outputs.should_release == 'true' && needs.whaled-template.result == 'success' }}
     permissions:
       contents: read
       actions: read
-    uses: ./.github/workflows/orca-server-artifact.yml
+    uses: ./.github/workflows/whale-server-artifact.yml
     with:
       ref: ${{ needs.cut.outputs.release_sha }}
-      template_artifact: orcad-template
-      standalone_bun: ${{ vars.ORCA_ORCAD_STANDALONE_BUN == 'true' }}
+      template_artifact: whaled-template
+      standalone_bun: ${{ vars.WHALE_WHALED_STANDALONE_BUN == 'true' }}
 
   # Gate SignPath artifact requests behind blocking tests to avoid approvals for unpublishable builds.
   release-preflight:
@@ -1258,7 +1258,7 @@ jobs:
       ref: ${{ needs.cut.outputs.release_sha }}
       runner: ubuntu-latest
     secrets:
-      ORCA_POSTHOG_WRITE_KEY: ${{ secrets.ORCA_POSTHOG_WRITE_KEY }}
+      WHALE_POSTHOG_WRITE_KEY: ${{ secrets.WHALE_POSTHOG_WRITE_KEY }}
 
   build:
     needs:
@@ -1273,16 +1273,16 @@ jobs:
       needs.release-javascript.result == 'success'
     env:
       # beforePack and afterPack fail the package when the template is absent.
-      ORCA_REQUIRE_ORCAD_TEMPLATE: '1'
+      WHALE_REQUIRE_WHALED_TEMPLATE: '1'
       JOBS: ${{ startsWith(matrix.platform, 'win') && 'max' || '' }}
       # Empty outside win-arm64, which the packaging config treats as an x64 build.
-      ORCA_WINDOWS_ARM64_BUILD: ${{ matrix.platform == 'win-arm64' && '1' || '' }}
+      WHALE_WINDOWS_ARM64_BUILD: ${{ matrix.platform == 'win-arm64' && '1' || '' }}
       WIN_UNPACKED_DIR: ${{ matrix.platform == 'win-arm64' && 'dist/win-arm64-unpacked' || matrix.platform == 'win' && 'dist/win-unpacked' || '' }}
     strategy:
       fail-fast: false
       matrix:
         # Native Windows ARM64 desktop build is opt-in (release_windows_arm64=true). The x64 win leg
-        # still ships and signs the 7 bundled ARM64 template/ripgrep binaries via orcad-template.
+        # still ships and signs the 7 bundled ARM64 template/ripgrep binaries via whaled-template.
         platform: ${{ fromJSON(needs.cut.outputs.release_windows_arm64 == 'true' && '["win","win-arm64","linux-x64","linux-arm64"]' || '["win","linux-x64","linux-arm64"]') }}
 
     # Why windows-2022/ubuntu-24.04: windows-latest moved to VS 18 before node-gyp detected it; ubuntu-latest's GCC defaults to x86-64-v3 AVX (#41637).
@@ -1545,25 +1545,25 @@ jobs:
           # Why: Vite's web build crossed Node's default old-space ceiling on
           # the macOS release runner, leaving v1.4.2-rc.8 as an incomplete draft.
           NODE_OPTIONS: --max-old-space-size=4096
-          ORCA_BUILD_IDENTITY: ${{ steps.tag-classify.outputs.identity }}
+          WHALE_BUILD_IDENTITY: ${{ steps.tag-classify.outputs.identity }}
           SHARED_JAVASCRIPT: ${{ needs.release-javascript.outputs.supported }}
-          ORCA_RELEASE_JAVASCRIPT_SOURCE_SHA: ${{ needs.release-javascript.outputs.source_sha }}
-          ORCA_DIAGNOSTICS_TOKEN_URL: https://orca.dev/diagnostics/token
-          ORCA_POSTHOG_WRITE_KEY: ${{ secrets.ORCA_POSTHOG_WRITE_KEY }}
+          WHALE_RELEASE_JAVASCRIPT_SOURCE_SHA: ${{ needs.release-javascript.outputs.source_sha }}
+          WHALE_DIAGNOSTICS_TOKEN_URL: https://whale.dev/diagnostics/token
+          WHALE_POSTHOG_WRITE_KEY: ${{ secrets.WHALE_POSTHOG_WRITE_KEY }}
 
-      # Run Bun AOT build before waiting on release-preflight/orcad-template so it overlaps the wait.
+      # Run Bun AOT build before waiting on release-preflight/whaled-template so it overlaps the wait.
       - name: Build Bun AOT runtime asset
         if: "!startsWith(matrix.platform, 'win') || github.run_attempt == 1"
         uses: ./.github/actions/build-bun-aot-runtime-asset
 
-      # Overlap checkout/install/build with release-preflight and orcad-template; gate here before packaging/signing.
-      - name: Wait for release preflight and orcad template
+      # Overlap checkout/install/build with release-preflight and whaled-template; gate here before packaging/signing.
+      - name: Wait for release preflight and whaled template
         uses: actions/github-script@v8
         env:
-          SHIPS_ORCAD_TEMPLATE: ${{ needs.cut.outputs.ships_orcad_template }}
+          SHIPS_WHALED_TEMPLATE: ${{ needs.cut.outputs.ships_whaled_template }}
         with:
           script: |
-            const needTemplate = process.env.SHIPS_ORCAD_TEMPLATE === 'true'
+            const needTemplate = process.env.SHIPS_WHALED_TEMPLATE === 'true'
             const deadline = Date.now() + 30 * 60_000
             const badConclusions = ['failure', 'cancelled', 'timed_out', 'action_required', 'startup_failure']
             while (Date.now() < deadline) {
@@ -1583,26 +1583,26 @@ jobs:
 
               let templateReady = !needTemplate
               if (needTemplate) {
-                const lanes = jobs.filter(job => job.name.startsWith('orcad-template / '))
+                const lanes = jobs.filter(job => job.name.startsWith('whaled-template / '))
                 const failed = lanes.find(job => job.status === 'completed' && badConclusions.includes(job.conclusion))
                 if (failed) throw new Error(`Template qualification failed: ${failed.name} (${failed.conclusion})`)
                 const artifacts = await github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
                   ...context.repo, run_id: context.runId, per_page: 100
                 })
-                templateReady = artifacts.some(artifact => artifact.name === 'orcad-template' && !artifact.expired)
+                templateReady = artifacts.some(artifact => artifact.name === 'whaled-template' && !artifact.expired)
               }
               if (preflightReady && templateReady) return
               await new Promise(resolve => setTimeout(resolve, 15_000))
             }
-            throw new Error('Timed out waiting for release-preflight and orcad-template.')
+            throw new Error('Timed out waiting for release-preflight and whaled-template.')
 
       # After the app build so nothing that cleans out/ can drop it; electron-builder ships it.
-      - name: Download the orcad deployment template
-        if: needs.cut.outputs.ships_orcad_template == 'true'
+      - name: Download the whaled deployment template
+        if: needs.cut.outputs.ships_whaled_template == 'true'
         uses: actions/download-artifact@v8
         with:
-          name: orcad-template
-          path: out/orcad-template
+          name: whaled-template
+          path: out/whaled-template
 
       - name: Gate runtime file-watcher process isolation
         if: runner.os == 'Linux'
@@ -1639,8 +1639,8 @@ jobs:
           fi
           echo "has_maps=true" >>"$GITHUB_OUTPUT"
           # All-negation builder files prepend **/*; stage outside checkout to avoid packing maps into app.asar.
-          find out/main -name '*.js.map' -print | sort | zip -q -X "$RUNNER_TEMP/orca-sourcemaps-$TAG.zip" -@
-          ls -l "$RUNNER_TEMP/orca-sourcemaps-$TAG.zip"
+          find out/main -name '*.js.map' -print | sort | zip -q -X "$RUNNER_TEMP/whale-sourcemaps-$TAG.zip" -@
+          ls -l "$RUNNER_TEMP/whale-sourcemaps-$TAG.zip"
 
       - name: Publish main-process source maps
         if: matrix.platform == 'linux-x64' && steps.bundle-main-sourcemaps.outputs.has_maps == 'true'
@@ -1649,7 +1649,7 @@ jobs:
           timeout_minutes: 10
           max_attempts: 3
           retry_wait_seconds: 30
-          command: gh release upload "${{ needs.cut.outputs.tag }}" "${{ runner.temp }}/orca-sourcemaps-${{ needs.cut.outputs.tag }}.zip" --clobber --repo "${{ github.repository }}"
+          command: gh release upload "${{ needs.cut.outputs.tag }}" "${{ runner.temp }}/whale-sourcemaps-${{ needs.cut.outputs.tag }}.zip" --clobber --repo "${{ github.repository }}"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -1660,10 +1660,10 @@ jobs:
           timeout_minutes: 30
           max_attempts: 3
           retry_wait_seconds: 30
-          command: node "$(if [ -f config/scripts/native-build/node-addons/ensure-native-runtime.mjs ]; then printf %s config/scripts/native-build/node-addons/ensure-native-runtime.mjs; else printf %s config/scripts/ensure-native-runtime.mjs; fi)" --runtime=electron && ${{ matrix.platform == 'linux-arm64' && 'ORCA_LINUX_ARM64_RELEASE=1 ' || '' }}pnpm exec electron-builder --config config/electron-builder.config.cjs --linux AppImage deb rpm --${{ matrix.platform == 'linux-arm64' && 'arm64' || 'x64' }} --publish always -c.publish.releaseType=draft
+          command: node "$(if [ -f config/scripts/native-build/node-addons/ensure-native-runtime.mjs ]; then printf %s config/scripts/native-build/node-addons/ensure-native-runtime.mjs; else printf %s config/scripts/ensure-native-runtime.mjs; fi)" --runtime=electron && ${{ matrix.platform == 'linux-arm64' && 'WHALE_LINUX_ARM64_RELEASE=1 ' || '' }}pnpm exec electron-builder --config config/electron-builder.config.cjs --linux AppImage deb rpm --${{ matrix.platform == 'linux-arm64' && 'arm64' || 'x64' }} --publish always -c.publish.releaseType=draft
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          ORCA_REUSE_PREPARED_NATIVE_RUNTIME: '1'
+          WHALE_REUSE_PREPARED_NATIVE_RUNTIME: '1'
 
       - name: Load packaged node-pty on the Linux floor
         if: matrix.platform == 'linux-x64' || matrix.platform == 'linux-arm64'
@@ -1678,7 +1678,7 @@ jobs:
             --app-dir ${{ matrix.platform == 'linux-arm64' && 'dist/linux-arm64-unpacked' || 'dist/linux-unpacked' }}
         env:
           # Why: the public Ubuntu archive stalls apt-get update on x64 runners; ports.ubuntu.com (arm64) is fine.
-          ORCA_NODE_PTY_FLOOR_APT_MIRROR: ${{ matrix.platform == 'linux-x64' && 'http://azure.archive.ubuntu.com/ubuntu' || '' }}
+          WHALE_NODE_PTY_FLOOR_APT_MIRROR: ${{ matrix.platform == 'linux-x64' && 'http://azure.archive.ubuntu.com/ubuntu' || '' }}
 
       # Why: SignPath signs GitHub workflow artifacts, so Windows builds must
       # upload only after the production-signed installer has been returned.
@@ -1693,11 +1693,11 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # The release command prepares and verifies this host's Electron native modules first.
-          ORCA_REUSE_PREPARED_NATIVE_RUNTIME: '1'
+          WHALE_REUSE_PREPARED_NATIVE_RUNTIME: '1'
           # Stamp build-time signing provider marker for first-launch telemetry (app_opened.signing_provider).
-          ORCA_WINDOWS_SIGNING_PROVIDER: signpath
+          WHALE_WINDOWS_SIGNING_PROVIDER: signpath
           # Capture NSIS uninstaller in sign hook before builder embeds/deletes it, including it in inner-binary signing. Keep capture under runner.temp: all-negation files includes checkout leftovers, and retry would pack unsigned uninstaller into app.asar.
-          ORCA_WIN_UNINSTALLER_EXPORT_PATH: ${{ runner.temp }}\uninstaller-signing\unsigned\orca-uninstaller.exe
+          WHALE_WIN_UNINSTALLER_EXPORT_PATH: ${{ runner.temp }}\uninstaller-signing\unsigned\whale-uninstaller.exe
 
       - name: Verify Windows node-pty ConPTY runtime
         if: startsWith(matrix.platform, 'win') && github.run_attempt == 1
@@ -1708,7 +1708,7 @@ jobs:
             "$runtimeDir/conpty.node",
             "$runtimeDir/conpty/conpty.dll",
             "$runtimeDir/conpty/OpenConsole.exe",
-            "$env:WIN_UNPACKED_DIR/resources/bin/orca-terminal-host.exe"
+            "$env:WIN_UNPACKED_DIR/resources/bin/whale-terminal-host.exe"
           )
           foreach ($file in $requiredFiles) {
             if (-not (Test-Path -LiteralPath $file -PathType Leaf)) {
@@ -1734,9 +1734,9 @@ jobs:
             Where-Object { $_.Extension -in '.exe', '.dll', '.node' } |
             ForEach-Object {
               $relative = [System.IO.Path]::GetRelativePath($root, $_.FullName)
-              # The orcad template's Linux/macOS addons are data for SSH hosts, not PE files.
-              if ($relative -match '^resources[\\/]orcad-template[\\/]targets[\\/](?!win32-)') {
-                $skipped.Add("$relative  <non-Windows orcad template payload>")
+              # The whaled template's Linux/macOS addons are data for SSH hosts, not PE files.
+              if ($relative -match '^resources[\\/]whaled-template[\\/]targets[\\/](?!win32-)') {
+                $skipped.Add("$relative  <non-Windows whaled template payload>")
                 return
               }
               $signature = Get-AuthenticodeSignature -FilePath $_.FullName
@@ -1750,14 +1750,14 @@ jobs:
               $list.Add($relative)
             }
 
-          if (-not ($list -contains 'Orca.exe')) {
-            throw 'Orca.exe was not staged for signing; unpacked layout changed?'
+          if (-not ($list -contains 'Whale.exe')) {
+            throw 'Whale.exe was not staged for signing; unpacked layout changed?'
           }
           if (-not ($list | Where-Object { $_ -like '*conpty_console_list.node' })) {
             throw 'node-pty conpty_console_list.node was not staged; this is the file from issue #7785.'
           }
-          if (-not ($list -contains 'resources\bin\orca-terminal-host.exe')) {
-            throw 'resources\bin\orca-terminal-host.exe was not staged for signing; unpacked layout changed?'
+          if (-not ($list -contains 'resources\bin\whale-terminal-host.exe')) {
+            throw 'resources\bin\whale-terminal-host.exe was not staged for signing; unpacked layout changed?'
           }
 
           Set-Content -Path 'inner-signing-list.txt' -Value ($list -join "`n")
@@ -1766,22 +1766,22 @@ jobs:
           Write-Host "Skipped $($skipped.Count) already-signed files:"
           $skipped | ForEach-Object { Write-Host "  $_" }
 
-          # Include MDE-flagged old-uninstaller.exe/Uninstall Orca.exe in this approval without another wait.
+          # Include MDE-flagged old-uninstaller.exe/Uninstall Whale.exe in this approval without another wait.
           # Exclude it from win-unpacked’s copy-back list; the sign hook re-injects it during rebuild.
-          $exportedUninstaller = Join-Path $env:RUNNER_TEMP 'uninstaller-signing\unsigned\orca-uninstaller.exe'
+          $exportedUninstaller = Join-Path $env:RUNNER_TEMP 'uninstaller-signing\unsigned\whale-uninstaller.exe'
           if (-not (Test-Path -LiteralPath $exportedUninstaller)) {
             throw "No exported NSIS uninstaller at $exportedUninstaller."
           }
-          $uninstallerStagePath = Join-Path $stage.FullName 'uninstaller\orca-uninstaller.exe'
+          $uninstallerStagePath = Join-Path $stage.FullName 'uninstaller\whale-uninstaller.exe'
           New-Item -ItemType Directory -Force -Path (Split-Path $uninstallerStagePath) -ErrorAction Stop | Out-Null
           Copy-Item -LiteralPath $exportedUninstaller -Destination $uninstallerStagePath -Force -ErrorAction Stop
-          Write-Host 'Staged the NSIS uninstaller for signing: uninstaller\orca-uninstaller.exe'
+          Write-Host 'Staged the NSIS uninstaller for signing: uninstaller\whale-uninstaller.exe'
 
       - name: Upload Windows unsigned inner binaries for batched signing
         if: startsWith(matrix.platform, 'win') && github.run_attempt == 1 && steps.stage-inner.outcome == 'success'
         uses: actions/upload-artifact@v7
         with:
-          name: orca-windows-inner-stage-${{ needs.cut.outputs.tag }}-${{ matrix.platform == 'win-arm64' && 'arm64' || 'x64' }}
+          name: whale-windows-inner-stage-${{ needs.cut.outputs.tag }}-${{ matrix.platform == 'win-arm64' && 'arm64' || 'x64' }}
           path: |
             signing-stage/**
             inner-signing-list.txt
@@ -1789,12 +1789,12 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-      # include-hidden-files preserves dotfiles like resources/orcad-template/native-chat-visuals/.claude-plugin/plugin.json.
+      # include-hidden-files preserves dotfiles like resources/whaled-template/native-chat-visuals/.claude-plugin/plugin.json.
       - name: Upload Windows unpacked app for batched installer repack
         if: startsWith(matrix.platform, 'win') && github.run_attempt == 1 && steps.stage-inner.outcome == 'success'
         uses: actions/upload-artifact@v7
         with:
-          name: orca-windows-unpacked-${{ needs.cut.outputs.tag }}-${{ matrix.platform == 'win-arm64' && 'arm64' || 'x64' }}
+          name: whale-windows-unpacked-${{ needs.cut.outputs.tag }}-${{ matrix.platform == 'win-arm64' && 'arm64' || 'x64' }}
           path: |
             ${{ matrix.platform == 'win-arm64' && 'dist/win-arm64-unpacked' || 'dist/win-unpacked' }}/**
             dist/${{ matrix.platform == 'win-arm64' && 'latest-arm64.yml' || 'latest.yml' }}
@@ -1813,7 +1813,7 @@ jobs:
         run: |
           set -euo pipefail
           shopt -s nullglob
-          assets=(.build/bun-aot-runtime/orca-runtime-*)
+          assets=(.build/bun-aot-runtime/whale-runtime-*)
           if (( ${#assets[@]} > 0 )); then
             gh release upload "$TAG" "${assets[@]}" --repo "$GITHUB_REPOSITORY" --clobber
           fi
@@ -1881,13 +1881,13 @@ jobs:
         run: |
           set -euo pipefail
           x64_core_required=(
-            orca-windows-setup.exe
-            orca-windows-setup.exe.blockmap
+            whale-windows-setup.exe
+            whale-windows-setup.exe.blockmap
             latest.yml
           )
           arm64_core_required=(
-            orca-windows-setup-arm64.exe
-            orca-windows-setup-arm64.exe.blockmap
+            whale-windows-setup-arm64.exe
+            whale-windows-setup-arm64.exe.blockmap
             latest-arm64.yml
           )
           releases_json="$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100")"
@@ -1950,13 +1950,13 @@ jobs:
           if [ "${#missing_x64[@]}" -eq 0 ]; then
             x64_meta="$(read_draft_manifest_meta "latest.yml")"
             IFS=$'\t' read -r x64_manifest_version x64_manifest_size <<<"$x64_meta"
-            x64_exe_size="$(read_draft_asset_size "orca-windows-setup.exe")"
+            x64_exe_size="$(read_draft_asset_size "whale-windows-setup.exe")"
             if [ "$x64_manifest_version" != "$expected_version" ]; then
               echo "Draft $TAG has stale latest.yml version '${x64_manifest_version:-<missing>}' (expected $expected_version); treating x64 assets as missing."
               missing_x64+=("latest.yml(stale:${x64_manifest_version:-missing})")
             elif [ -z "$x64_manifest_size" ] || [ "$x64_manifest_size" != "$x64_exe_size" ]; then
-              echo "Draft $TAG has mismatched latest.yml size '${x64_manifest_size:-<missing>}' vs orca-windows-setup.exe '${x64_exe_size:-<missing>}'; treating x64 assets as missing."
-              missing_x64+=("orca-windows-setup.exe(size-mismatch)")
+              echo "Draft $TAG has mismatched latest.yml size '${x64_manifest_size:-<missing>}' vs whale-windows-setup.exe '${x64_exe_size:-<missing>}'; treating x64 assets as missing."
+              missing_x64+=("whale-windows-setup.exe(size-mismatch)")
             elif ! grep -Fxq "stable.yml" <<<"$release_assets" || ! draft_manifests_match "latest.yml" "stable.yml"; then
               echo "Draft $TAG has valid x64 core triple but missing/mismatched stable.yml; repairing bridge manifest without re-signing."
               repair_x64_bridge="true"
@@ -1983,13 +1983,13 @@ jobs:
             if [ "${#missing_arm64[@]}" -eq 0 ]; then
               arm64_meta="$(read_draft_manifest_meta "latest-arm64.yml")"
               IFS=$'\t' read -r arm64_manifest_version arm64_manifest_size <<<"$arm64_meta"
-              arm64_exe_size="$(read_draft_asset_size "orca-windows-setup-arm64.exe")"
+              arm64_exe_size="$(read_draft_asset_size "whale-windows-setup-arm64.exe")"
               if [ "$arm64_manifest_version" != "$expected_version" ]; then
                 echo "Draft $TAG has stale latest-arm64.yml version '${arm64_manifest_version:-<missing>}' (expected $expected_version); treating ARM64 assets as missing so opt-in signing replaces them."
                 missing_arm64+=("latest-arm64.yml(stale:${arm64_manifest_version:-missing})")
               elif [ -z "$arm64_manifest_size" ] || [ "$arm64_manifest_size" != "$arm64_exe_size" ]; then
-                echo "Draft $TAG has mismatched latest-arm64.yml size '${arm64_manifest_size:-<missing>}' vs orca-windows-setup-arm64.exe '${arm64_exe_size:-<missing>}'; treating ARM64 assets as missing so opt-in signing replaces them."
-                missing_arm64+=("orca-windows-setup-arm64.exe(size-mismatch)")
+                echo "Draft $TAG has mismatched latest-arm64.yml size '${arm64_manifest_size:-<missing>}' vs whale-windows-setup-arm64.exe '${arm64_exe_size:-<missing>}'; treating ARM64 assets as missing so opt-in signing replaces them."
+                missing_arm64+=("whale-windows-setup-arm64.exe(size-mismatch)")
               elif ! grep -Fxq "stable-arm64.yml" <<<"$release_assets" || ! draft_manifests_match "latest-arm64.yml" "stable-arm64.yml"; then
                 echo "Draft $TAG has valid fresh ARM64 core triple but missing/mismatched stable-arm64.yml; repairing bridge manifest without re-signing."
                 repair_arm64_bridge="true"
@@ -2039,7 +2039,7 @@ jobs:
             exit 0
           fi
 
-          prior_signing="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts?per_page=100" --jq ".artifacts[] | select(.expired == false and (.name == \"orca-windows-inner-unsigned-$TAG\" or .name == \"orca-windows-unsigned-$TAG\" or .name == \"orca-windows-unsigned-arm64-$TAG\")) | .name" | tr -d '\r')"
+          prior_signing="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts?per_page=100" --jq ".artifacts[] | select(.expired == false and (.name == \"whale-windows-inner-unsigned-$TAG\" or .name == \"whale-windows-unsigned-$TAG\" or .name == \"whale-windows-unsigned-arm64-$TAG\")) | .name" | tr -d '\r')"
           if [ -n "$prior_signing" ]; then
             echo "::error::Windows signing already submitted artifacts or completed signing for $TAG in run $RUN_ID ($prior_signing), while draft $TAG is still missing: ${missing_signed[*]}. Refusing duplicate SignPath submission."
             exit 1
@@ -2143,7 +2143,7 @@ jobs:
             throw "Failed to carry forward Windows ARM64 assets after 3 attempts."
           }
 
-          $installerPath = 'carried-arm64/orca-windows-setup-arm64.exe'
+          $installerPath = 'carried-arm64/whale-windows-setup-arm64.exe'
           $signature = Get-AuthenticodeSignature -FilePath $installerPath
           if ($signature.Status -ne 'Valid') {
             throw ($signature | Format-List * | Out-String)
@@ -2151,7 +2151,7 @@ jobs:
           if ($signature.SignerCertificate.Subject -notlike '*CN=SignPath Foundation*') {
             throw "Unexpected Windows signer for carried-forward ${installerPath}: $($signature.SignerCertificate.Subject)"
           }
-          Get-Item 'carried-arm64/orca-windows-setup-arm64.exe', 'carried-arm64/orca-windows-setup-arm64.exe.blockmap', 'carried-arm64/latest-arm64.yml', 'carried-arm64/stable-arm64.yml'
+          Get-Item 'carried-arm64/whale-windows-setup-arm64.exe', 'carried-arm64/whale-windows-setup-arm64.exe.blockmap', 'carried-arm64/latest-arm64.yml', 'carried-arm64/stable-arm64.yml'
           $signature.SignerCertificate | Format-List Subject,Issuer,NotBefore,NotAfter,Thumbprint
           $manifestLine = (Get-Content -LiteralPath 'carried-arm64/latest-arm64.yml' | Where-Object { $_ -match '^version:\s*' } | Select-Object -First 1)
           $carriedVersion = if ($manifestLine) { ($manifestLine -replace '^version:\s*', '').Trim().Trim("'").Trim('"') } else { 'unknown' }
@@ -2203,7 +2203,7 @@ jobs:
         continue-on-error: true
         uses: actions/download-artifact@v8
         with:
-          name: orca-windows-inner-stage-${{ needs.cut.outputs.tag }}-x64
+          name: whale-windows-inner-stage-${{ needs.cut.outputs.tag }}-x64
           path: inner-in/x64
 
       - name: Retry staged Windows x64 inner binaries download
@@ -2211,7 +2211,7 @@ jobs:
         timeout-minutes: 15
         uses: actions/download-artifact@v8
         with:
-          name: orca-windows-inner-stage-${{ needs.cut.outputs.tag }}-x64
+          name: whale-windows-inner-stage-${{ needs.cut.outputs.tag }}-x64
           path: inner-in/x64
 
       - name: Download staged Windows ARM64 inner binaries
@@ -2221,7 +2221,7 @@ jobs:
         continue-on-error: true
         uses: actions/download-artifact@v8
         with:
-          name: orca-windows-inner-stage-${{ needs.cut.outputs.tag }}-arm64
+          name: whale-windows-inner-stage-${{ needs.cut.outputs.tag }}-arm64
           path: inner-in/arm64
 
       - name: Retry staged Windows ARM64 inner binaries download
@@ -2229,10 +2229,10 @@ jobs:
         timeout-minutes: 15
         uses: actions/download-artifact@v8
         with:
-          name: orca-windows-inner-stage-${{ needs.cut.outputs.tag }}-arm64
+          name: whale-windows-inner-stage-${{ needs.cut.outputs.tag }}-arm64
           path: inner-in/arm64
 
-      # Why before the SignPath upload: until orca-windows-inner-unsigned exists, a failed job is safely rerunnable.
+      # Why before the SignPath upload: until whale-windows-inner-unsigned exists, a failed job is safely rerunnable.
       # Why one dir per arch and attempt: a retry never reuses a partial extract, and a missing arch cannot pass.
       - name: Download unpacked Windows x64 app
         id: download-unpacked-x64-1
@@ -2241,7 +2241,7 @@ jobs:
         continue-on-error: true
         uses: actions/download-artifact@v8
         with:
-          name: orca-windows-unpacked-${{ needs.cut.outputs.tag }}-x64
+          name: whale-windows-unpacked-${{ needs.cut.outputs.tag }}-x64
           path: unpacked-stage/x64-attempt-1
 
       - name: Retry unpacked Windows x64 app download
@@ -2250,7 +2250,7 @@ jobs:
         timeout-minutes: 45
         uses: actions/download-artifact@v8
         with:
-          name: orca-windows-unpacked-${{ needs.cut.outputs.tag }}-x64
+          name: whale-windows-unpacked-${{ needs.cut.outputs.tag }}-x64
           path: unpacked-stage/x64-attempt-2
 
       - name: Download unpacked Windows ARM64 app
@@ -2260,7 +2260,7 @@ jobs:
         continue-on-error: true
         uses: actions/download-artifact@v8
         with:
-          name: orca-windows-unpacked-${{ needs.cut.outputs.tag }}-arm64
+          name: whale-windows-unpacked-${{ needs.cut.outputs.tag }}-arm64
           path: unpacked-stage/arm64-attempt-1
 
       - name: Retry unpacked Windows ARM64 app download
@@ -2269,7 +2269,7 @@ jobs:
         timeout-minutes: 45
         uses: actions/download-artifact@v8
         with:
-          name: orca-windows-unpacked-${{ needs.cut.outputs.tag }}-arm64
+          name: whale-windows-unpacked-${{ needs.cut.outputs.tag }}-arm64
           path: unpacked-stage/arm64-attempt-2
 
       - name: Validate and stage unpacked Windows apps
@@ -2296,7 +2296,7 @@ jobs:
               throw "No successful unpacked Windows $($t.Arch) download (attempt outcomes: $($t.Outcomes -join ', '))."
             }
             $t.Source = "unpacked-stage/$($t.Arch)-attempt-$attempt"
-            foreach ($expected in @("$($t.Unpacked)/Orca.exe", $t.Manifest)) {
+            foreach ($expected in @("$($t.Unpacked)/Whale.exe", $t.Manifest)) {
               if (-not (Test-Path -LiteralPath (Join-Path $t.Source $expected) -PathType Leaf)) {
                 throw "Unpacked Windows $($t.Arch) download attempt $attempt is missing $expected."
               }
@@ -2325,11 +2325,11 @@ jobs:
         env:
           SIGNPATH_PE_CACHE_R2_READ_ACCESS_KEY_ID: ${{ secrets.SIGNPATH_PE_CACHE_R2_READ_ACCESS_KEY_ID }}
           SIGNPATH_PE_CACHE_R2_READ_SECRET_ACCESS_KEY: ${{ secrets.SIGNPATH_PE_CACHE_R2_READ_SECRET_ACCESS_KEY }}
-          R2_PE_CACHE_BUCKET: ${{ vars.ORCA_SIGNPATH_PE_CACHE_R2_BUCKET || 'orca-signpath-pe-cache' }}
+          R2_PE_CACHE_BUCKET: ${{ vars.WHALE_SIGNPATH_PE_CACHE_R2_BUCKET || 'whale-signpath-pe-cache' }}
           R2_PE_CACHE_PREFIX: signpath-signed-pe-v1
           SIGNING_ARCHES: ${{ steps.rerun-gate.outputs.signing_arches }}
         run: |
-          $peCacheDir = Join-Path $env:LOCALAPPDATA 'orca-signpath-pe-cache'
+          $peCacheDir = Join-Path $env:LOCALAPPDATA 'whale-signpath-pe-cache'
           New-Item -ItemType Directory -Force -Path $peCacheDir | Out-Null
           $summaryPath = 'r2-pe-cache-restore-summary.json'
           if (Test-Path -LiteralPath $summaryPath) {
@@ -2369,7 +2369,7 @@ jobs:
         continue-on-error: true
         uses: actions/cache/restore@v5
         with:
-          path: ~\AppData\Local\orca-signpath-pe-cache
+          path: ~\AppData\Local\whale-signpath-pe-cache
           key: signpath-signed-pe-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             signpath-signed-pe-v1-
@@ -2384,7 +2384,7 @@ jobs:
           if (Test-Path -LiteralPath 'combined-inner-stage') {
             Remove-Item -LiteralPath 'combined-inner-stage' -Recurse -Force
           }
-          $peCacheDir = Join-Path $env:LOCALAPPDATA 'orca-signpath-pe-cache'
+          $peCacheDir = Join-Path $env:LOCALAPPDATA 'whale-signpath-pe-cache'
           New-Item -ItemType Directory -Force -Path $peCacheDir | Out-Null
           $evicted = 0
           foreach ($cachedFile in Get-ChildItem -LiteralPath $peCacheDir -File -ErrorAction SilentlyContinue) {
@@ -2433,7 +2433,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ needs.cut.outputs.tag }}
-          SHIPS_ORCAD_TEMPLATE: ${{ needs.cut.outputs.ships_orcad_template }}
+          SHIPS_WHALED_TEMPLATE: ${{ needs.cut.outputs.ships_whaled_template }}
           SIGNPATH_API_TOKEN: ${{ secrets.SIGNPATH_API_TOKEN }}
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
           SIGN_X64: ${{ steps.rerun-gate.outputs.sign_x64 }}
@@ -2452,8 +2452,8 @@ jobs:
             throw "Draft release check failed for $env:TAG; aborting before SignPath submission."
           }
 
-          $peCacheDir = Join-Path $env:LOCALAPPDATA 'orca-signpath-pe-cache'
-          node config/scripts/desktop-distribution/windows/preflight-windows-signing.mjs --workspace . --cache-dir $peCacheDir --ships-orcad-template $env:SHIPS_ORCAD_TEMPLATE --arches $env:SIGNING_ARCHES
+          $peCacheDir = Join-Path $env:LOCALAPPDATA 'whale-signpath-pe-cache'
+          node config/scripts/desktop-distribution/windows/preflight-windows-signing.mjs --workspace . --cache-dir $peCacheDir --ships-whaled-template $env:SHIPS_WHALED_TEMPLATE --arches $env:SIGNING_ARCHES
           if ($LASTEXITCODE -ne 0) {
             throw "Windows signing payload preflight failed with exit code $LASTEXITCODE."
           }
@@ -2494,7 +2494,7 @@ jobs:
               Where-Object { $_.Extension -in '.exe', '.dll', '.node' } |
               ForEach-Object {
                 $rel = ([System.IO.Path]::GetRelativePath($root, $_.FullName)) -replace '\\', '/'
-                if ($rel -match '^resources/orcad-template/targets/(?!win32-)') { return }
+                if ($rel -match '^resources/whaled-template/targets/(?!win32-)') { return }
                 if ($listed.Contains($rel)) { return }
                 $sig = Get-AuthenticodeSignature -FilePath $_.FullName
                 $subj = if ($null -eq $sig.SignerCertificate) { '<none>' } else { $sig.SignerCertificate.Subject }
@@ -2513,7 +2513,7 @@ jobs:
         if: steps.rerun-gate.outputs.run_signing == 'true' && steps.preflight-signing.outcome == 'success' && steps.stage-inner.outputs.needs_inner_signing == 'true'
         uses: actions/upload-artifact@v7
         with:
-          name: orca-windows-inner-unsigned-${{ needs.cut.outputs.tag }}
+          name: whale-windows-inner-unsigned-${{ needs.cut.outputs.tag }}
           path: combined-inner-stage/**
           if-no-files-found: error
 
@@ -2553,7 +2553,7 @@ jobs:
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           organization-id: c37aa192-a27a-4377-9c90-5d6c95912dc0
-          project-slug: orca
+          project-slug: whale
           signing-policy-slug: release-signing
           artifact-configuration-slug: windows-inner-binaries-zip
           github-artifact-id: ${{ steps.upload-unsigned-inner.outputs.artifact-id }}
@@ -2618,7 +2618,7 @@ jobs:
           } else {
             'x64 only; ARM64 reused from draft'
           }
-          $message = "Orca Windows ($archLabel) release ``$($env:TAG)`` inner-binaries signing request (1 of 2) is ready for SignPath approval.`nSource: ``$sourceRef`` @ $commitLink · cut by $cutBy`n<$requestUrl|Open SignPath signing request>`n<$($env:GITHUB_RUN_URL)|Open GitHub Actions run>"
+          $message = "Whale Windows ($archLabel) release ``$($env:TAG)`` inner-binaries signing request (1 of 2) is ready for SignPath approval.`nSource: ``$sourceRef`` @ $commitLink · cut by $cutBy`n<$requestUrl|Open SignPath signing request>`n<$($env:GITHUB_RUN_URL)|Open GitHub Actions run>"
           $payload = @{
             text = $message
             blocks = @(
@@ -2654,14 +2654,14 @@ jobs:
           New-Item -ItemType Directory -Path signed-inner -Force
           Expand-Archive -Path signed-inner.zip -DestinationPath signed-inner -Force
 
-      # Copy back staged paths, reseal orcad-template, restore signed uninstaller, swap cached elevate.exe, and rebuild active NSIS installers.
+      # Copy back staged paths, reseal whaled-template, restore signed uninstaller, swap cached elevate.exe, and rebuild active NSIS installers.
       - name: Restore signed inner binaries and rebuild NSIS installers
         id: rebuild-nsis-signed
         if: steps.rerun-gate.outputs.run_signing == 'true' && steps.stage-unpacked.outcome == 'success' && steps.preflight-signing.outcome == 'success' && (steps.stage-inner.outputs.needs_inner_signing == 'false' || steps.download-signed-inner.outcome == 'success')
         shell: pwsh
         env:
           SIGNING_POLICY: release-signing
-          SHIPS_ORCAD_TEMPLATE: ${{ needs.cut.outputs.ships_orcad_template }}
+          SHIPS_WHALED_TEMPLATE: ${{ needs.cut.outputs.ships_whaled_template }}
           SIGN_X64: ${{ steps.rerun-gate.outputs.sign_x64 }}
           SIGN_ARM64: ${{ steps.rerun-gate.outputs.sign_arm64 }}
         run: |
@@ -2670,10 +2670,10 @@ jobs:
 
           $expectedFiles = @()
           if ($env:SIGN_X64 -eq 'true') {
-            $expectedFiles += @('dist/win-unpacked/Orca.exe', 'dist/latest.yml')
+            $expectedFiles += @('dist/win-unpacked/Whale.exe', 'dist/latest.yml')
           }
           if ($env:SIGN_ARM64 -eq 'true') {
-            $expectedFiles += @('dist/win-arm64-unpacked/Orca.exe', 'dist/latest-arm64.yml')
+            $expectedFiles += @('dist/win-arm64-unpacked/Whale.exe', 'dist/latest-arm64.yml')
           }
           foreach ($expected in $expectedFiles) {
             if (-not (Test-Path -LiteralPath $expected -PathType Leaf)) {
@@ -2685,16 +2685,16 @@ jobs:
           if ($null -eq $innerManifest -or $null -eq $innerManifest.entries) {
             throw 'Missing or invalid inner-signing-manifest.json.'
           }
-          $peCacheDir = Join-Path $env:LOCALAPPDATA 'orca-signpath-pe-cache'
+          $peCacheDir = Join-Path $env:LOCALAPPDATA 'whale-signpath-pe-cache'
           New-Item -ItemType Directory -Force -Path $peCacheDir | Out-Null
           $verifiedNewCacheFiles = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
 
           $targets = @()
           if ($env:SIGN_X64 -eq 'true') {
-            $targets += @{ Arch = 'x64'; Unpacked = 'dist/win-unpacked'; Installer = 'orca-windows-setup.exe'; Arm64Env = ''; BuilderArgs = @() }
+            $targets += @{ Arch = 'x64'; Unpacked = 'dist/win-unpacked'; Installer = 'whale-windows-setup.exe'; Arm64Env = ''; BuilderArgs = @() }
           }
           if ($env:SIGN_ARM64 -eq 'true') {
-            $targets += @{ Arch = 'arm64'; Unpacked = 'dist/win-arm64-unpacked'; Installer = 'orca-windows-setup-arm64.exe'; Arm64Env = '1'; BuilderArgs = @('--arm64') }
+            $targets += @{ Arch = 'arm64'; Unpacked = 'dist/win-arm64-unpacked'; Installer = 'whale-windows-setup-arm64.exe'; Arm64Env = '1'; BuilderArgs = @('--arm64') }
           }
 
           foreach ($t in $targets) {
@@ -2756,19 +2756,19 @@ jobs:
               throw "Signed inner artifact for $arch did not round-trip cleanly ($($failures.Count) failures)."
             }
 
-            if ($env:SHIPS_ORCAD_TEMPLATE -eq 'true') {
-              $resealScript = if (Test-Path config/scripts/orcad-distribution/template/packaged-orcad-template.cjs) {
-                'config/scripts/orcad-distribution/template/packaged-orcad-template.cjs'
+            if ($env:SHIPS_WHALED_TEMPLATE -eq 'true') {
+              $resealScript = if (Test-Path config/scripts/whaled-distribution/template/packaged-whaled-template.cjs) {
+                'config/scripts/whaled-distribution/template/packaged-whaled-template.cjs'
               } else {
-                'config/scripts/packaged-orcad-template.cjs'
+                'config/scripts/packaged-whaled-template.cjs'
               }
               node $resealScript --reseal-signed $t.Unpacked $listFile
-              if ($LASTEXITCODE -ne 0) { throw "Resealing orcad template for $arch failed with exit code $LASTEXITCODE" }
+              if ($LASTEXITCODE -ne 0) { throw "Resealing whaled template for $arch failed with exit code $LASTEXITCODE" }
             }
 
-            $uEntry = $archEntries['uninstaller/orca-uninstaller.exe']
+            $uEntry = $archEntries['uninstaller/whale-uninstaller.exe']
             if ($null -eq $uEntry) {
-              throw "Missing inner-signing-manifest mapping for $arch uninstaller/orca-uninstaller.exe."
+              throw "Missing inner-signing-manifest mapping for $arch uninstaller/whale-uninstaller.exe."
             }
             if ($uEntry.source -eq 'cache') {
               $cachedUninstallerPath = Join-Path $peCacheDir $uEntry.cacheFile
@@ -2779,14 +2779,14 @@ jobs:
             } else {
               $uStagedPath = $uEntry.stagedPath
               if ([string]::IsNullOrWhiteSpace($uStagedPath)) {
-                throw "Missing stagedPath in manifest for $arch uninstaller/orca-uninstaller.exe."
+                throw "Missing stagedPath in manifest for $arch uninstaller/whale-uninstaller.exe."
               }
               $uninstallerCandidates = @(
                 (Join-Path 'signed-inner' $uStagedPath),
                 (Join-Path 'signed-inner/combined-inner-stage' $uStagedPath)
               ) | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf }
               if (@($uninstallerCandidates).Count -ne 1) {
-                throw "Missing or ambiguous $arch/uninstaller/orca-uninstaller.exe in the signed artifact; check the windows-inner-binaries-zip configuration."
+                throw "Missing or ambiguous $arch/uninstaller/whale-uninstaller.exe in the signed artifact; check the windows-inner-binaries-zip configuration."
               }
               $signedUninstaller = Get-Item -LiteralPath @($uninstallerCandidates)[0]
             }
@@ -2800,7 +2800,7 @@ jobs:
             }
             $signedDir = Join-Path $env:RUNNER_TEMP "uninstaller-signing\signed\$arch"
             New-Item -ItemType Directory -Force -Path $signedDir | Out-Null
-            $stagedUninstaller = Join-Path $signedDir 'orca-uninstaller.exe'
+            $stagedUninstaller = Join-Path $signedDir 'whale-uninstaller.exe'
             Copy-Item -LiteralPath $signedUninstaller.FullName -Destination $stagedUninstaller -Force
             Write-Host ("[{0}] {1,-14} ({2}) uninstaller  <{3}>" -f $arch, $uSig.Status, $uEntry.source, $uSig.SignerCertificate.Subject)
 
@@ -2822,8 +2822,8 @@ jobs:
               throw $message
             }
 
-            $env:ORCA_WINDOWS_ARM64_BUILD = $t.Arm64Env
-            $env:ORCA_WIN_UNINSTALLER_SIGNED_PATH = $stagedUninstaller
+            $env:WHALE_WINDOWS_ARM64_BUILD = $t.Arm64Env
+            $env:WHALE_WIN_UNINSTALLER_SIGNED_PATH = $stagedUninstaller
             $prepackagedDir = Join-Path $env:GITHUB_WORKSPACE $t.Unpacked
             $ebArgs = @('exec', 'electron-builder', '--config', 'config/electron-builder.config.cjs', '--win') + $t.BuilderArgs + @('--publish', 'never', '--prepackaged', $prepackagedDir)
             & pnpm @ebArgs
@@ -2832,11 +2832,11 @@ jobs:
             if (-not (Test-Path -LiteralPath $builtInstaller -PathType Leaf)) {
               throw "electron-builder --prepackaged did not produce $builtInstaller"
             }
-            # SignPath's github-actions-windows-installer config only signs files named orca-windows-setup.exe.
+            # SignPath's github-actions-windows-installer config only signs files named whale-windows-setup.exe.
             # Stage each arch in its own directory under that name; Authenticode signs PE bytes, not the filename.
             $stageInstallerDir = "unsigned-installers/$arch"
             New-Item -ItemType Directory -Force -Path $stageInstallerDir | Out-Null
-            Copy-Item -LiteralPath $builtInstaller -Destination "$stageInstallerDir/orca-windows-setup.exe" -Force
+            Copy-Item -LiteralPath $builtInstaller -Destination "$stageInstallerDir/whale-windows-setup.exe" -Force
           }
 
           Set-Content -Path 'verified-new-pe-cache-files.txt' -Value (@($verifiedNewCacheFiles) -join "`n")
@@ -2848,7 +2848,7 @@ jobs:
       # Only the protected main release path may write verified SignPath-signed PEs to durable R2 storage.
       - name: Upload newly signed Windows PEs to R2 cache
         id: upload-r2-pe-cache
-        if: github.repository == 'stablyai/orca' && github.ref == 'refs/heads/main' && steps.rerun-gate.outputs.run_signing == 'true' && steps.rebuild-nsis-signed.outcome == 'success' && steps.stage-inner.outputs.needs_inner_signing == 'true'
+        if: github.repository == 'sparker2k9/Whale' && github.ref == 'refs/heads/main' && steps.rerun-gate.outputs.run_signing == 'true' && steps.rebuild-nsis-signed.outcome == 'success' && steps.stage-inner.outputs.needs_inner_signing == 'true'
         timeout-minutes: 20
         continue-on-error: true
         shell: pwsh
@@ -2856,10 +2856,10 @@ jobs:
           R2_PE_CACHE_ALLOW_WRITE: '1'
           SIGNPATH_PE_CACHE_R2_ACCESS_KEY_ID: ${{ secrets.SIGNPATH_PE_CACHE_R2_ACCESS_KEY_ID }}
           SIGNPATH_PE_CACHE_R2_SECRET_ACCESS_KEY: ${{ secrets.SIGNPATH_PE_CACHE_R2_SECRET_ACCESS_KEY }}
-          R2_PE_CACHE_BUCKET: ${{ vars.ORCA_SIGNPATH_PE_CACHE_R2_BUCKET || 'orca-signpath-pe-cache' }}
+          R2_PE_CACHE_BUCKET: ${{ vars.WHALE_SIGNPATH_PE_CACHE_R2_BUCKET || 'whale-signpath-pe-cache' }}
           R2_PE_CACHE_PREFIX: signpath-signed-pe-v1
         run: |
-          $peCacheDir = Join-Path $env:LOCALAPPDATA 'orca-signpath-pe-cache'
+          $peCacheDir = Join-Path $env:LOCALAPPDATA 'whale-signpath-pe-cache'
           $summaryPath = 'r2-pe-cache-upload-summary.json'
           if (Test-Path -LiteralPath $summaryPath) {
             Remove-Item -LiteralPath $summaryPath -Force
@@ -2887,19 +2887,19 @@ jobs:
         continue-on-error: true
         uses: actions/cache/save@v5
         with:
-          path: ~\AppData\Local\orca-signpath-pe-cache
+          path: ~\AppData\Local\whale-signpath-pe-cache
           key: signpath-signed-pe-v1-${{ github.run_id }}-${{ github.run_attempt }}
 
       # SignPath's windows-inner-binaries-zip requires **/*.node (min-matches="1"), so installer-only zips
-      # cannot use it. Submit each arch's orca-windows-setup.exe to github-actions-windows-installer in parallel
+      # cannot use it. Submit each arch's whale-windows-setup.exe to github-actions-windows-installer in parallel
       # with one combined Slack notification (3 total approvals).
       - name: Upload unsigned Windows x64 installer for SignPath
         if: steps.rerun-gate.outputs.sign_x64 == 'true' && steps.rebuild-nsis-signed.outcome == 'success'
         id: upload-unsigned-windows-installer
         uses: actions/upload-artifact@v7
         with:
-          name: orca-windows-unsigned-${{ needs.cut.outputs.tag }}
-          path: unsigned-installers/x64/orca-windows-setup.exe
+          name: whale-windows-unsigned-${{ needs.cut.outputs.tag }}
+          path: unsigned-installers/x64/whale-windows-setup.exe
           compression-level: 0
           if-no-files-found: error
 
@@ -2908,8 +2908,8 @@ jobs:
         id: upload-unsigned-windows-installer-arm64
         uses: actions/upload-artifact@v7
         with:
-          name: orca-windows-unsigned-arm64-${{ needs.cut.outputs.tag }}
-          path: unsigned-installers/arm64/orca-windows-setup.exe
+          name: whale-windows-unsigned-arm64-${{ needs.cut.outputs.tag }}
+          path: unsigned-installers/arm64/whale-windows-setup.exe
           compression-level: 0
           if-no-files-found: error
 
@@ -2934,7 +2934,7 @@ jobs:
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           organization-id: c37aa192-a27a-4377-9c90-5d6c95912dc0
-          project-slug: orca
+          project-slug: whale
           signing-policy-slug: release-signing
           artifact-configuration-slug: github-actions-windows-installer
           github-artifact-id: ${{ steps.upload-unsigned-windows-installer.outputs.artifact-id }}
@@ -2947,7 +2947,7 @@ jobs:
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           organization-id: c37aa192-a27a-4377-9c90-5d6c95912dc0
-          project-slug: orca
+          project-slug: whale
           signing-policy-slug: release-signing
           artifact-configuration-slug: github-actions-windows-installer
           github-artifact-id: ${{ steps.upload-unsigned-windows-installer-arm64.outputs.artifact-id }}
@@ -3033,7 +3033,7 @@ jobs:
           if ($includeX64) { $links += "<$x64Url|Open x64 installer SignPath request>" }
           if ($includeArm64) { $links += "<$arm64Url|Open ARM64 installer SignPath request>" }
           $requestLinks = $links -join ' · '
-          $message = "Orca Windows release ``$($env:TAG)`` $stage $verb ready for SignPath approval.`nSource: ``$sourceRef`` @ $commitLink · cut by $cutBy`n$requestLinks`n<$($env:GITHUB_RUN_URL)|Open GitHub Actions run>"
+          $message = "Whale Windows release ``$($env:TAG)`` $stage $verb ready for SignPath approval.`nSource: ``$sourceRef`` @ $commitLink · cut by $cutBy`n$requestLinks`n<$($env:GITHUB_RUN_URL)|Open GitHub Actions run>"
           $payload = @{
             text = $message
             blocks = @(
@@ -3090,14 +3090,14 @@ jobs:
         run: |
           $targets = @()
           if ($env:SIGN_X64 -eq 'true') {
-            $targets += @{ Arch = 'x64'; Installer = 'orca-windows-setup.exe'; Manifest = 'latest.yml'; BridgeManifest = 'stable.yml' }
+            $targets += @{ Arch = 'x64'; Installer = 'whale-windows-setup.exe'; Manifest = 'latest.yml'; BridgeManifest = 'stable.yml' }
           }
           if ($env:SIGN_ARM64 -eq 'true') {
-            $targets += @{ Arch = 'arm64'; Installer = 'orca-windows-setup-arm64.exe'; Manifest = 'latest-arm64.yml'; BridgeManifest = 'stable-arm64.yml' }
+            $targets += @{ Arch = 'arm64'; Installer = 'whale-windows-setup-arm64.exe'; Manifest = 'latest-arm64.yml'; BridgeManifest = 'stable-arm64.yml' }
           }
 
           foreach ($t in $targets) {
-            $signedInstaller = Get-ChildItem -Path "signed-windows/$($t.Arch)" -Recurse -File -Filter 'orca-windows-setup.exe' | Select-Object -First 1
+            $signedInstaller = Get-ChildItem -Path "signed-windows/$($t.Arch)" -Recurse -File -Filter 'whale-windows-setup.exe' | Select-Object -First 1
             if ($null -eq $signedInstaller) {
               throw "Signed Windows $($t.Arch) installer was not returned by SignPath."
             }
@@ -3154,12 +3154,12 @@ jobs:
         if: steps.rerun-gate.outputs.run_signing == 'true'
         shell: pwsh
         env:
-          ORCA_WINDOWS_INNER_SIGNATURE_REQUIRED: 'true'
+          WHALE_WINDOWS_INNER_SIGNATURE_REQUIRED: 'true'
           INNER_SIGNING_COMPLETED: ${{ steps.rebuild-nsis-signed.outcome == 'success' }}
           SIGN_X64: ${{ steps.rerun-gate.outputs.sign_x64 }}
           SIGN_ARM64: ${{ steps.rerun-gate.outputs.sign_arm64 }}
         run: |
-          $required = $env:ORCA_WINDOWS_INNER_SIGNATURE_REQUIRED -eq 'true'
+          $required = $env:WHALE_WINDOWS_INNER_SIGNATURE_REQUIRED -eq 'true'
 
           $7zaOutput = node config/scripts/archives/seven-zip/resolve-7za-path.mjs
           if ($LASTEXITCODE -ne 0) {
@@ -3172,10 +3172,10 @@ jobs:
 
           $archTargets = @()
           if ($env:SIGN_X64 -eq 'true') {
-            $archTargets += @{ Arch = 'x64'; Installer = 'orca-windows-setup.exe' }
+            $archTargets += @{ Arch = 'x64'; Installer = 'whale-windows-setup.exe' }
           }
           if ($env:SIGN_ARM64 -eq 'true') {
-            $archTargets += @{ Arch = 'arm64'; Installer = 'orca-windows-setup-arm64.exe' }
+            $archTargets += @{ Arch = 'arm64'; Installer = 'whale-windows-setup-arm64.exe' }
           }
 
           $anyPolicyFailure = $null
@@ -3207,11 +3207,11 @@ jobs:
 
             $root = Resolve-Path $extractDir
             $targets = @(Get-Content $listFile)
-            foreach ($requiredTarget in @('Orca.exe', 'resources\bin\orca.exe', 'resources\bin\orca-agent-hook.exe', 'resources\elevate.exe')) {
+            foreach ($requiredTarget in @('Whale.exe', 'resources\bin\whale.exe', 'resources\bin\whale-agent-hook.exe', 'resources\elevate.exe')) {
               if ($targets -notcontains $requiredTarget) { $targets += $requiredTarget }
             }
 
-            $signedUninstaller = Join-Path $env:RUNNER_TEMP "uninstaller-signing\signed\$arch\orca-uninstaller.exe"
+            $signedUninstaller = Join-Path $env:RUNNER_TEMP "uninstaller-signing\signed\$arch\whale-uninstaller.exe"
             $receipt = "$signedUninstaller.embedded-sha256"
             if (-not (Test-Path -LiteralPath $receipt)) {
               $failures.Add("[$arch] the sign hook did not embed the signed uninstaller into the rebuilt installer")
@@ -3220,13 +3220,13 @@ jobs:
               $actual = (Get-FileHash -LiteralPath $signedUninstaller -Algorithm SHA256).Hash.ToLowerInvariant()
               $signature = Get-AuthenticodeSignature -FilePath $signedUninstaller
               $subject = if ($null -eq $signature.SignerCertificate) { '<none>' } else { $signature.SignerCertificate.Subject }
-              $line = "[{0}] {1,-14} {2}  <{3}>" -f $arch, $signature.Status, 'Uninstall Orca.exe (embedded)', $subject
+              $line = "[{0}] {1,-14} {2}  <{3}>" -f $arch, $signature.Status, 'Uninstall Whale.exe (embedded)', $subject
               $report.Add($line)
               Write-Host $line
               if ($embedded -ne $actual) {
                 $failures.Add("[$arch] the rebuilt installer embedded different uninstaller bytes than the signed one ($embedded vs $actual)")
               } elseif ($signature.Status -ne 'Valid' -or $subject -notlike '*CN=SignPath Foundation*') {
-                $failures.Add("[$arch] not signed by SignPath Foundation: Uninstall Orca.exe ($($signature.Status), $subject)")
+                $failures.Add("[$arch] not signed by SignPath Foundation: Uninstall Whale.exe ($($signature.Status), $subject)")
               }
             }
 
@@ -3315,7 +3315,7 @@ jobs:
           } else {
             'x64'
           }
-          $message = "Orca Windows ($archLabel) release ``$($env:TAG)`` failed during $stage (including approval timeouts). Publication is blocked.`n<$($env:GITHUB_RUN_URL)|Open failed GitHub Actions run>"
+          $message = "Whale Windows ($archLabel) release ``$($env:TAG)`` failed during $stage (including approval timeouts). Publication is blocked.`n<$($env:GITHUB_RUN_URL)|Open failed GitHub Actions run>"
           foreach ($request in @(
             @{ Id = $env:INNER_REQUEST_ID; Label = 'Inner-binary signing request' },
             @{ Id = $env:INSTALLER_REQUEST_ID; Label = 'x64 installer signing request' },
@@ -3333,7 +3333,7 @@ jobs:
         if: always() && steps.rerun-gate.outputs.run_signing == 'true'
         uses: actions/upload-artifact@v7
         with:
-          name: orca-windows-inner-signing-evidence-${{ needs.cut.outputs.tag }}
+          name: whale-windows-inner-signing-evidence-${{ needs.cut.outputs.tag }}
           path: |
             inner-signing-evidence-x64.txt
             inner-signing-list-x64.txt
@@ -3349,7 +3349,7 @@ jobs:
           timeout_minutes: 10
           max_attempts: 3
           retry_wait_seconds: 30
-          command: gh release upload "${{ needs.cut.outputs.tag }}" "dist/orca-windows-setup.exe" "dist/orca-windows-setup.exe.blockmap" "dist/latest.yml" "dist/stable.yml" --clobber --repo "${{ github.repository }}"
+          command: gh release upload "${{ needs.cut.outputs.tag }}" "dist/whale-windows-setup.exe" "dist/whale-windows-setup.exe.blockmap" "dist/latest.yml" "dist/stable.yml" --clobber --repo "${{ github.repository }}"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -3360,7 +3360,7 @@ jobs:
           timeout_minutes: 10
           max_attempts: 3
           retry_wait_seconds: 30
-          command: gh release upload "${{ needs.cut.outputs.tag }}" "dist/orca-windows-setup-arm64.exe" "dist/orca-windows-setup-arm64.exe.blockmap" "dist/latest-arm64.yml" "dist/stable-arm64.yml" --clobber --repo "${{ github.repository }}"
+          command: gh release upload "${{ needs.cut.outputs.tag }}" "dist/whale-windows-setup-arm64.exe" "dist/whale-windows-setup-arm64.exe.blockmap" "dist/latest-arm64.yml" "dist/stable-arm64.yml" --clobber --repo "${{ github.repository }}"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -3371,7 +3371,7 @@ jobs:
           timeout_minutes: 10
           max_attempts: 3
           retry_wait_seconds: 30
-          command: gh release upload "${{ needs.cut.outputs.tag }}" "carried-arm64/orca-windows-setup-arm64.exe" "carried-arm64/orca-windows-setup-arm64.exe.blockmap" "carried-arm64/latest-arm64.yml" "carried-arm64/stable-arm64.yml" --clobber --repo "${{ github.repository }}"
+          command: gh release upload "${{ needs.cut.outputs.tag }}" "carried-arm64/whale-windows-setup-arm64.exe" "carried-arm64/whale-windows-setup-arm64.exe.blockmap" "carried-arm64/latest-arm64.yml" "carried-arm64/stable-arm64.yml" --clobber --repo "${{ github.repository }}"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -3525,7 +3525,7 @@ jobs:
     needs:
       - cut
       - create-release
-      - orcad-template
+      - whaled-template
       - build
       - sign-and-publish-windows
       - build-mac
@@ -3533,13 +3533,13 @@ jobs:
       - skill-sharing-linux-floor-release-gate
       - skill-sharing-release-gate
       - terminal-rendering-golden
-    # Why explicit: a skipped orcad-template (tags that predate it) would skip every job after it.
+    # Why explicit: a skipped whaled-template (tags that predate it) would skip every job after it.
     if: >-
       !cancelled() &&
       needs.cut.result == 'success' &&
       needs.create-release.result == 'success' &&
-      (needs.orcad-template.result == 'success' ||
-        (needs.orcad-template.result == 'skipped' && needs.cut.outputs.ships_orcad_template == 'false')) &&
+      (needs.whaled-template.result == 'success' ||
+        (needs.whaled-template.result == 'skipped' && needs.cut.outputs.ships_whaled_template == 'false')) &&
       needs.build.result == 'success' &&
       needs.sign-and-publish-windows.result == 'success' &&
       needs.build-mac.result == 'success' &&
@@ -3635,12 +3635,12 @@ jobs:
 
   # After publish: the draft's asset checks and undraft never see these, and a failure here only
   # leaves the server tarballs missing from an already published release.
-  publish-orca-server-artifact:
+  publish-whale-server-artifact:
     needs:
       - cut
       - publish-release
-      - orca-server-artifact
-    if: ${{ !cancelled() && needs.publish-release.result == 'success' && needs.orca-server-artifact.result == 'success' && needs.orca-server-artifact.outputs.packed == 'true' && needs.cut.outputs.tag != '' }}
+      - whale-server-artifact
+    if: ${{ !cancelled() && needs.publish-release.result == 'success' && needs.whale-server-artifact.result == 'success' && needs.whale-server-artifact.outputs.packed == 'true' && needs.cut.outputs.tag != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -3648,29 +3648,29 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with:
-          pattern: orca-server-linux-*
-          path: orca-server
+          pattern: whale-server-linux-*
+          path: whale-server
           merge-multiple: true
       - name: Write the checksum manifest and upload
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ needs.cut.outputs.tag }}
-        working-directory: orca-server
+        working-directory: whale-server
         run: |
           set -euo pipefail
-          cat orca-server-linux-x64.tar.gz.sha256 orca-server-linux-arm64.tar.gz.sha256 > orca-server-sha256sums.txt
-          sha256sum -c orca-server-sha256sums.txt
+          cat whale-server-linux-x64.tar.gz.sha256 whale-server-linux-arm64.tar.gz.sha256 > whale-server-sha256sums.txt
+          sha256sum -c whale-server-sha256sums.txt
           gh release upload "$TAG" \
-            orca-server-linux-x64.tar.gz \
-            orca-server-linux-arm64.tar.gz \
-            orca-server-sha256sums.txt \
+            whale-server-linux-x64.tar.gz \
+            whale-server-linux-arm64.tar.gz \
+            whale-server-sha256sums.txt \
             --clobber --repo "$GITHUB_REPOSITORY"
 
   post-release-e2e:
     needs:
       - cut
       - publish-release
-    # Why explicit: a skipped orcad-template (tags that predate it) would skip every job after it.
+    # Why explicit: a skipped whaled-template (tags that predate it) would skip every job after it.
     if: ${{ !cancelled() && needs.publish-release.result == 'success' && needs.cut.outputs.tag != '' }}
     runs-on: ubuntu-latest
     permissions:
@@ -3700,7 +3700,7 @@ jobs:
     # A release created with GITHUB_TOKEN does not reliably emit a release
     # event to other workflows. Dispatch the trusted default-branch workflow;
     # it validates and checks out the released tag before deploying.
-    # Why explicit: a skipped orcad-template (tags that predate it) would skip every job after it.
+    # Why explicit: a skipped whaled-template (tags that predate it) would skip every job after it.
     if: ${{ !cancelled() && needs.publish-release.result == 'success' && needs.cut.outputs.tag != '' }}
     runs-on: ubuntu-latest
     permissions:
@@ -3734,14 +3734,14 @@ jobs:
     needs:
       - cut
       - publish-release
-    # Why stable-only: orca.dev's mirror link tracks GitHub's latest release, which skips RCs.
+    # Why stable-only: whale.dev's mirror link tracks GitHub's latest release, which skips RCs.
     if: ${{ !cancelled() && needs.publish-release.result == 'success' && needs.cut.outputs.tag != '' && !contains(needs.cut.outputs.tag, '-rc.') && startsWith(needs.cut.outputs.tag, 'v') }}
     uses: ./.github/workflows/release-mirror-r2.yml
     with:
       tag: ${{ needs.cut.outputs.tag }}
     secrets: inherit
 
-  # Non-blocking async dispatch: builds an Azure-signed x64 twin installer to downloads.orca.dev/releases/<tag>/azure/
+  # Non-blocking async dispatch: builds an Azure-signed x64 twin installer to downloads.whale.dev/releases/<tag>/azure/
   # (+ latest/azure/) behind windows-signing approval so SmartScreen reputation builds without touching GitHub releases,
   # latest*.yml, stable*.yml, SignPath, or blocking/delaying the release-cut concurrency group.
   dispatch-windows-azure-twin:
@@ -3795,7 +3795,7 @@ jobs:
     needs:
       - cut
       - publish-release
-    # Why explicit: a skipped orcad-template (tags that predate it) would skip every job after it.
+    # Why explicit: a skipped whaled-template (tags that predate it) would skip every job after it.
     if: ${{ !cancelled() && needs.publish-release.result == 'success' && needs.cut.outputs.tag != '' && startsWith(needs.cut.outputs.tag, 'v') }}
     uses: ./.github/workflows/homebrew-bump.yml
     with:

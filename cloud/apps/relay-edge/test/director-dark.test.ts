@@ -164,7 +164,7 @@ describe('director hostname aliases', () => {
     const TOKEN = 't'.repeat(40)
     const lb = { INGRESS_TOKENS: TOKEN, INGRESS_ORIGINS: `https://${DIRECTOR_HOST},https://${ALIAS_HOST}`, INGRESS_SOURCE_CIDRS: '34.96.0.0/20' }
     const h = harness({ ...ALIASED, ...lb })
-    const via = (host: string) => ({ [INGRESS_HEADER]: `v1s lb https://${host} ${TOKEN}`, 'cf-connecting-ip': '34.96.3.9', 'x-orca-client-ip': '198.51.100.7', 'x-orca-client-country': 'US' })
+    const via = (host: string) => ({ [INGRESS_HEADER]: `v1s lb https://${host} ${TOKEN}`, 'cf-connecting-ip': '34.96.3.9', 'x-whale-client-ip': '198.51.100.7', 'x-whale-client-country': 'US' })
     expect((await h.send(EDGE_HOST, '/v1/regions', { headers: via(ALIAS_HOST) })).body).toBe(catalogFor(ALIAS_HOST))
     expect((await h.send(EDGE_HOST, '/v1/regions', { headers: via(DIRECTOR_HOST) })).body).toBe(catalogFor(DIRECTOR_HOST))
   })
@@ -227,7 +227,7 @@ describe('on the director hostname', () => {
     const TOKEN = 't'.repeat(40)
     const lb = { INGRESS_TOKENS: TOKEN, INGRESS_ORIGINS: `https://${DIRECTOR_HOST}`, INGRESS_SOURCE_CIDRS: '34.96.0.0/20', RELAY_JWKS: signer.jwks }
     const h = harness({ ...DIRECTOR_VARS, ...lb })
-    const headers = { [INGRESS_HEADER]: `v1s lb https://${DIRECTOR_HOST} ${TOKEN}`, 'cf-connecting-ip': '34.96.3.9', 'x-orca-client-ip': '198.51.100.7', 'x-orca-client-country': 'CN' }
+    const headers = { [INGRESS_HEADER]: `v1s lb https://${DIRECTOR_HOST} ${TOKEN}`, 'cf-connecting-ip': '34.96.3.9', 'x-whale-client-ip': '198.51.100.7', 'x-whale-client-country': 'CN' }
     // The Worker's own hostname is the edge's; the client dialled the director.
     expect((await h.send(EDGE_HOST, '/v1/regions', { headers })).status).toBe(200)
     expect((await h.send(EDGE_HOST, '/v1/resolve', { method: 'POST', headers, body: '{}' })).status).toBe(400)

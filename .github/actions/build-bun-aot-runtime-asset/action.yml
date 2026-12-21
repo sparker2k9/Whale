@@ -1,9 +1,9 @@
 name: Build Bun AOT Desktop Runtime Asset
-description: Build optional standalone Bun AOT orca-runtime release asset and SHA-256 checksum for the current runner platform/arch using a pinned official Bun binary.
+description: Build optional standalone Bun AOT whale-runtime release asset and SHA-256 checksum for the current runner platform/arch using a pinned official Bun binary.
 
 inputs:
   out-dir:
-    description: Output directory for orca-runtime-<platform>-<arch>[.exe] and .sha256
+    description: Output directory for whale-runtime-<platform>-<arch>[.exe] and .sha256
     required: false
     default: .build/bun-aot-runtime
 
@@ -108,7 +108,7 @@ runs:
         }
         const installRoot = join(
           process.env.RUNNER_TEMP || tmpdir(),
-          `orca-bun-aot-${version}`
+          `whale-bun-aot-${version}`
         )
         mkdirSync(installRoot, { recursive: true })
         writeFileSync(join(installRoot, 'bun.tgz'), tarball)
@@ -144,7 +144,7 @@ runs:
       shell: bash
       env:
         OUT_DIR: ${{ inputs.out-dir }}
-        ORCAD_BUN_EXECUTABLE: ${{ steps.bun_aot.outputs.bun_executable }}
+        WHALED_BUN_EXECUTABLE: ${{ steps.bun_aot.outputs.bun_executable }}
       run: |
         set -euo pipefail
         pnpm run build:packages

@@ -4,14 +4,14 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
-      - 'config/scripts/orcad-distribution/server-artifact/**'
-      - '.github/workflows/orca-server-artifact.yml'
+      - 'config/scripts/whaled-distribution/server-artifact/**'
+      - '.github/workflows/whale-server-artifact.yml'
       # The launcher relies on how the CLI picks and starts its serve runtime.
       - 'src/cli/runtime/launch.ts'
-      - 'src/cli/runtime/orca-app-executable.ts'
-      - 'src/cli/runtime/serve/startup/serve-orcad-launch.ts'
-      - 'src/shared/remote-runtime/serve-supervisor/orcad-local-serve-selection.ts'
-      - 'src/shared/remote-runtime/orcad-distribution/orcad-artifacts.ts'
+      - 'src/cli/runtime/whale-app-executable.ts'
+      - 'src/cli/runtime/serve/startup/serve-whaled-launch.ts'
+      - 'src/shared/remote-runtime/serve-supervisor/whaled-local-serve-selection.ts'
+      - 'src/shared/remote-runtime/whaled-distribution/whaled-artifacts.ts'
   # Catch serve regressions on main between releases.
   schedule:
     - cron: '45 11 * * *'
@@ -29,7 +29,7 @@ on:
         type: string
         required: true
       template_artifact:
-        description: Name of this run's qualified orcad-template artifact; blank builds the host slot
+        description: Name of this run's qualified whaled-template artifact; blank builds the host slot
         type: string
         default: ''
       standalone_bun:
@@ -45,7 +45,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: orca-server-artifact-${{ inputs.ref && format('run-{0}', github.run_id) || github.event.pull_request.number || github.ref }}
+  group: whale-server-artifact-${{ inputs.ref && format('run-{0}', github.run_id) || github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ !inputs.ref }}
 
 jobs:
@@ -65,7 +65,7 @@ jobs:
       contents: read
       actions: read
     env:
-      ORCA_BACKGROUND_LAUNCH: '1'
+      WHALE_BACKGROUND_LAUNCH: '1'
       TARGET: linux-${{ matrix.arch }}-glibc
     outputs:
       packed: ${{ steps.smoke.outcome == 'success' }}
@@ -78,7 +78,7 @@ jobs:
       - name: Check the ref can pack the tarball
         id: supported
         run: |
-          if [ -f config/scripts/orcad-distribution/server-artifact/pack-orcad-server-artifact.mjs ]; then
+          if [ -f config/scripts/whaled-distribution/server-artifact/pack-whaled-server-artifact.mjs ]; then
             echo 'supported=true' >> "$GITHUB_OUTPUT"
           else
             echo '::notice::This ref predates the server-only tarball; skipping it.'
@@ -101,7 +101,7 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: ${{ inputs.template_artifact }}
-          path: out/orcad-template
+          path: out/whaled-template
       # Without a release template, build this runner's slot the way the desktop template does.
       - uses: ./.github/actions/build-mobile-web-bundle
         if: steps.supported.outputs.supported == 'true' && inputs.template_artifact == ''
@@ -123,30 +123,30 @@ jobs:
       - name: Build Rust and POSIX helpers for standalone Bun slot
         if: steps.supported.outputs.supported == 'true' && inputs.template_artifact == '' && inputs.standalone_bun
         run: |
-          node config/scripts/native-build/build-orca-terminal-host.mjs --glibc-floor=server
-          node config/scripts/native-build/build-orca-sidecar.mjs --glibc-floor=server
+          node config/scripts/native-build/build-whale-terminal-host.mjs --glibc-floor=server
+          node config/scripts/native-build/build-whale-sidecar.mjs --glibc-floor=server
           node config/scripts/native-build/build-journal-file-lock.mjs
           node config/scripts/native-build/posix/build-provider-exec.mjs --target "$TARGET" --host-compiler
       - name: Build this runner's template slot
         if: steps.supported.outputs.supported == 'true' && inputs.template_artifact == ''
         env:
-          ORCA_ORCAD_STANDALONE_BUN: ${{ inputs.standalone_bun && '1' || '0' }}
-        run: pnpm build:orcad-template --targets "$TARGET"
+          WHALE_WHALED_STANDALONE_BUN: ${{ inputs.standalone_bun && '1' || '0' }}
+        run: pnpm build:whaled-template --targets "$TARGET"
       - name: Pack the tarball
         if: steps.supported.outputs.supported == 'true'
         run: |
           EXPECTED_RUNTIME="${{ inputs.standalone_bun && 'standalone-bun' || 'node' }}"
-          SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)" node config/scripts/orcad-distribution/server-artifact/pack-orcad-server-artifact.mjs --template out/orcad-template --target "$TARGET" --expected-runtime "$EXPECTED_RUNTIME" --out-dir out/orca-server
+          SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)" node config/scripts/whaled-distribution/server-artifact/pack-whaled-server-artifact.mjs --template out/whaled-template --target "$TARGET" --expected-runtime "$EXPECTED_RUNTIME" --out-dir out/whale-server
           {
-            echo "### orca-server-linux-${{ matrix.arch }}"
+            echo "### whale-server-linux-${{ matrix.arch }}"
             echo '```'
-            ls -l out/orca-server
-            cat out/orca-server/*.sha256
+            ls -l out/whale-server
+            cat out/whale-server/*.sha256
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Start and pair on the runner
         if: steps.supported.outputs.supported == 'true'
-        run: node config/scripts/orcad-distribution/server-artifact/smoke-orcad-server-artifact.mjs --archive "out/orca-server/orca-server-linux-${{ matrix.arch }}.tar.gz"
+        run: node config/scripts/whaled-distribution/server-artifact/smoke-whaled-server-artifact.mjs --archive "out/whale-server/whale-server-linux-${{ matrix.arch }}.tar.gz"
       - wait: pull-smoke-images
       # Bare images with no Node, display, GTK or X11: the tarball's own runtime runs the smoke.
       - name: Start and pair on minimal images
@@ -156,19 +156,19 @@ jobs:
           for image in ubuntu:24.04 debian:12-slim almalinux:8; do
             echo "::group::$image"
             docker run --rm --init \
-              -v "$PWD/out/orca-server:/artifacts:ro" \
-              -v "$PWD/config/scripts/orcad-distribution/server-artifact:/smoke:ro" \
+              -v "$PWD/out/whale-server:/artifacts:ro" \
+              -v "$PWD/config/scripts/whaled-distribution/server-artifact:/smoke:ro" \
               "$image" sh -ec '
                 mkdir -p /tmp/runtime
-                tar -xzf /artifacts/orca-server-linux-${{ matrix.arch }}.tar.gz -C /tmp/runtime --strip-components=1
-                if [ -x /tmp/runtime/orcad/orcad ] && [ ! -d /tmp/runtime/runtimes ]; then
-                  if [ "$(cat /tmp/runtime/orcad/.aot 2>/dev/null)" = "1" ]; then
-                    /tmp/runtime/orcad/orcad --orca-internal-child run-script /smoke/smoke-orcad-server-artifact.mjs --archive /artifacts/orca-server-linux-${{ matrix.arch }}.tar.gz
+                tar -xzf /artifacts/whale-server-linux-${{ matrix.arch }}.tar.gz -C /tmp/runtime --strip-components=1
+                if [ -x /tmp/runtime/whaled/whaled ] && [ ! -d /tmp/runtime/runtimes ]; then
+                  if [ "$(cat /tmp/runtime/whaled/.aot 2>/dev/null)" = "1" ]; then
+                    /tmp/runtime/whaled/whaled --whale-internal-child run-script /smoke/smoke-whaled-server-artifact.mjs --archive /artifacts/whale-server-linux-${{ matrix.arch }}.tar.gz
                   else
-                    BUN_BE_BUN=1 /tmp/runtime/orcad/orcad /smoke/smoke-orcad-server-artifact.mjs --archive /artifacts/orca-server-linux-${{ matrix.arch }}.tar.gz
+                    BUN_BE_BUN=1 /tmp/runtime/whaled/whaled /smoke/smoke-whaled-server-artifact.mjs --archive /artifacts/whale-server-linux-${{ matrix.arch }}.tar.gz
                   fi
                 else
-                  /tmp/runtime/runtimes/node-*/bin/node /smoke/smoke-orcad-server-artifact.mjs --archive /artifacts/orca-server-linux-${{ matrix.arch }}.tar.gz
+                  /tmp/runtime/runtimes/node-*/bin/node /smoke/smoke-whaled-server-artifact.mjs --archive /artifacts/whale-server-linux-${{ matrix.arch }}.tar.gz
                 fi
               '
             echo '::endgroup::'
@@ -176,9 +176,9 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: steps.supported.outputs.supported == 'true'
         with:
-          name: orca-server-linux-${{ matrix.arch }}
+          name: whale-server-linux-${{ matrix.arch }}
           path: |
-            out/orca-server/orca-server-linux-${{ matrix.arch }}.tar.gz
-            out/orca-server/orca-server-linux-${{ matrix.arch }}.tar.gz.sha256
+            out/whale-server/whale-server-linux-${{ matrix.arch }}.tar.gz
+            out/whale-server/whale-server-linux-${{ matrix.arch }}.tar.gz.sha256
           if-no-files-found: error
           retention-days: 7

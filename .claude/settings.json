@@ -1,11 +1,11 @@
 {
   "extraKnownMarketplaces": {
-    "orca-agent-plugins": {
+    "whale-agent-plugins": {
       "source": { "source": "directory", "path": "./config/agent-plugins" }
     }
   },
   "enabledPlugins": {
-    "orca-typescript@orca-agent-plugins": true,
+    "whale-typescript@whale-agent-plugins": true,
     "typescript-lsp@claude-plugins-official": false
   }
 }

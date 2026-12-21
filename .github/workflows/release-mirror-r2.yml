@@ -1,7 +1,7 @@
 name: Release Mirror (R2)
 
-# Copy published release downloads to the public R2 bucket behind https://downloads.orca.dev.
-# orca.dev keeps GitHub as the default download and offers this as an opt-in "mirror link"
+# Copy published release downloads to the public R2 bucket behind https://downloads.whale.dev.
+# whale.dev keeps GitHub as the default download and offers this as an opt-in "mirror link"
 # for when GitHub release downloads return 5xx. Called by release-cut (stable desktop tags) and
 # mobile-android-release after publishing; dispatch manually to backfill a tag.
 
@@ -13,7 +13,7 @@ on:
         required: true
         type: string
       assets:
-        description: Space-separated asset names (blank = the orca.dev download assets)
+        description: Space-separated asset names (blank = the whale.dev download assets)
         required: false
         default: ''
         type: string
@@ -29,7 +29,7 @@ on:
         required: true
         type: string
       assets:
-        description: Space-separated asset names (blank = the orca.dev download assets)
+        description: Space-separated asset names (blank = the whale.dev download assets)
         required: false
         default: ''
         type: string
@@ -68,7 +68,7 @@ jobs:
           ASSETS: ${{ inputs.assets }}
           # Enforce bridge manifests on automated release-cut mirrors; manual backfills default to false for pre-bridge tags.
           REQUIRE_BRIDGE_MANIFESTS: ${{ inputs.require_bridge_manifests && '1' || '0' }}
-          # R2 S3 API keys with Object Read & Write on the orca-downloads bucket.
+          # R2 S3 API keys with Object Read & Write on the whale-downloads bucket.
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           WORK_DIR: ${{ runner.temp }}/release-mirror

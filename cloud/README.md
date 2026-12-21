@@ -1,12 +1,12 @@
-# Orca Relay
+# Whale Relay
 
-The relay that connects the Orca mobile app to a desktop host. Phones and
+The relay that connects the Whale mobile app to a desktop host. Phones and
 desktops never talk to each other directly: each opens an outbound WebSocket
 to a relay cell, the relay pairs the two sessions, and it splices frames
 between them. A director assigns hosts to cells and coordinates migrations;
 cells carry the user connections.
 
-This directory is an independent pnpm workspace inside the Orca monorepo. Run
+This directory is an independent pnpm workspace inside the Whale monorepo. Run
 its commands from `cloud/`, not the repository root. The source is covered by
 the repository's root [MIT license](../LICENSE).
 
@@ -20,23 +20,23 @@ the validation required before rolling out the updated images and host pins.
   desktop app, and the mobile app (frame shapes, close codes, admission budgets,
   splice state machine).
 - `apps/relay`: the relay server. The same image runs as a director or a cell
-  depending on `ORCA_RELAY_ROLE`.
+  depending on `WHALE_RELAY_ROLE`.
 - `apps/relay-fence-broker`: a private, IAM-only service that owns the durable
   mutation lease, the Terraform checkout, and the narrow Compute mutation used
   when a registered target is superseded. The workflow that calls it holds read
   and invoke rights only, never those mutation permissions.
 - `apps/push` and `packages/push-contract`: the mobile push gateway that holds
   the APNs key and sends to phones through APNs and FCM, and its wire contract.
-  Deployment and operations are owned by the private `stablyai/orca-cloud` repository.
-- `packages/connector-contract`: the wire contract between Orca and the
+  Deployment and operations are owned by the private `sparker2k9/Whale-cloud` repository.
+- `packages/connector-contract`: the wire contract between Whale and the
   connector service, which receives Slack, Linear and GitHub events for signed-in
-  Orcas. The hosted service is run by Orca and is not in this repository; Orca
+  Whales. The hosted service is run by Whale and is not in this repository; Whale
   talks to it only through this contract.
 
 ## Mobile push gateway
 
 `apps/push` is a separate Cloud Run service from the relay. Phones never hold an
-Orca credential for it: the desktop host authenticates with the same X25519
+Whale credential for it: the desktop host authenticates with the same X25519
 key it uses for the relay, answering an encrypted challenge to mint a 24 hour
 session, then registers each paired phone's native push token and asks the
 gateway to push. The gateway queues each event as its own notification,
@@ -53,12 +53,12 @@ FCM notification messages are inherently collapsible while offline and have a
 small concurrent collapse-key budget, so every pending alert is not guaranteed.
 
 Storage follows the relay pattern: PostgreSQL in production, SQLite for tests
-and local development. Configure it with `ORCA_PUSH_PUBLIC_URL`, `ORCA_PUSH_FCM_PROJECT_ID`,
-`ORCA_PUSH_DATABASE_URL`, the three APNs variables (`ORCA_PUSH_APNS_KEY`,
-`ORCA_PUSH_APNS_KEY_ID`, `ORCA_PUSH_APPLE_TEAM_ID`, all three or none), and
-optionally `ORCA_PUSH_APNS_TOPIC`. The FCM credential comes from
+and local development. Configure it with `WHALE_PUSH_PUBLIC_URL`, `WHALE_PUSH_FCM_PROJECT_ID`,
+`WHALE_PUSH_DATABASE_URL`, the three APNs variables (`WHALE_PUSH_APNS_KEY`,
+`WHALE_PUSH_APNS_KEY_ID`, `WHALE_PUSH_APPLE_TEAM_ID`, all three or none), and
+optionally `WHALE_PUSH_APNS_TOPIC`. The FCM credential comes from
 the runtime service account, so no key material is configured for Android. See
-[push gateway operations](https://github.com/stablyai/orca-cloud/blob/main/cloud/docs/push-gateway.md) for deployment and recovery.
+[push gateway operations](https://github.com/sparker2k9/Whale-cloud/blob/main/cloud/docs/push-gateway.md) for deployment and recovery.
 
 Logging is aggregate counters only. Tokens, notification titles, notification
 bodies, and full host fingerprints never reach a log line.
@@ -67,7 +67,7 @@ bodies, and full host fingerprints never reach a log line.
 
 The relay runtime and wire contracts are public. Production and staging Terraform,
 backend configuration, operator tools, runbooks, broker image assembly, and deployment
-workflows live in the private `stablyai/orca-cloud` repository. That repository pins
+workflows live in the private `sparker2k9/Whale-cloud` repository. That repository pins
 an immutable public source revision and combines it with its deployment configuration.
 
 `Cloud Verify` here builds and tests public runtime code, audits dependencies, scans
@@ -84,17 +84,17 @@ pnpm test
 ```
 
 `pnpm test` runs the SQLite-backed suites. Tests that need PostgreSQL run only
-when `ORCA_RELAY_TEST_POSTGRES_URL` points at a disposable PostgreSQL 16 or 17
+when `WHALE_RELAY_TEST_POSTGRES_URL` points at a disposable PostgreSQL 16 or 17
 database, for example:
 
 ```sh
-docker run --rm -d --name orca-relay-pg -e POSTGRES_HOST_AUTH_METHOD=trust \
-  -e POSTGRES_DB=orca_relay_test -p 55440:5432 postgres:16-alpine
-ORCA_RELAY_TEST_POSTGRES_URL=postgres://postgres@127.0.0.1:55440/orca_relay_test \
-  pnpm --filter @orca-cloud/relay test
-docker rm -f orca-relay-pg
+docker run --rm -d --name whale-relay-pg -e POSTGRES_HOST_AUTH_METHOD=trust \
+  -e POSTGRES_DB=whale_relay_test -p 55440:5432 postgres:16-alpine
+WHALE_RELAY_TEST_POSTGRES_URL=postgres://postgres@127.0.0.1:55440/whale_relay_test \
+  pnpm --filter @whale-cloud/relay test
+docker rm -f whale-relay-pg
 ```
 
 Configuration is read from environment variables validated in
-`apps/relay/src/config.ts`. `ORCA_RELAY_ASSIGNMENT_SIGNING_KEY` (at least 32
+`apps/relay/src/config.ts`. `WHALE_RELAY_ASSIGNMENT_SIGNING_KEY` (at least 32
 bytes) is the only required value; everything else has a local default.

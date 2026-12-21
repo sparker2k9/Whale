@@ -33,13 +33,13 @@ on:
         required: false
         type: string
         default: ''
-      build_orcad:
-        description: Also build out/orcad so specs can run the Node server
+      build_whaled:
+        description: Also build out/whaled so specs can run the Node server
         required: false
         type: boolean
         default: false
       layout_cache_oracle:
-        description: Enable ORCA_LAYOUT_CACHE_ORACLE=1 and fail if any layout cache mismatch is logged
+        description: Enable WHALE_LAYOUT_CACHE_ORACLE=1 and fail if any layout cache mismatch is logged
         required: false
         type: boolean
         default: false
@@ -74,7 +74,7 @@ on:
         type: string
         default: ''
       layout_cache_oracle:
-        description: Enable ORCA_LAYOUT_CACHE_ORACLE=1 and fail if any layout cache mismatch is logged
+        description: Enable WHALE_LAYOUT_CACHE_ORACLE=1 and fail if any layout cache mismatch is logged
         required: false
         type: boolean
         default: false
@@ -86,9 +86,9 @@ jobs:
   build:
     name: build e2e app
     runs-on: ubuntu-24.04
-    timeout-minutes: ${{ inputs.build_orcad && 25 || 15 }}
+    timeout-minutes: ${{ inputs.build_whaled && 25 || 15 }}
     env:
-      ORCA_BACKGROUND_LAUNCH: '1'
+      WHALE_BACKGROUND_LAUNCH: '1'
 
     steps:
       - name: Checkout
@@ -98,13 +98,13 @@ jobs:
 
       - name: Install native build tools
         env:
-          ORCA_E2E_APT_PACKAGES: build-essential python3
+          WHALE_E2E_APT_PACKAGES: build-essential python3
         run: &install_e2e_tools |
-          if [ "$ORCA_E2E_APT_PACKAGES" = 'build-essential python3' ] &&
+          if [ "$WHALE_E2E_APT_PACKAGES" = 'build-essential python3' ] &&
             command -v make >/dev/null && command -v g++ >/dev/null && command -v python3 >/dev/null; then
             exit 0
           fi
-          read -r -a packages <<< "$ORCA_E2E_APT_PACKAGES"
+          read -r -a packages <<< "$WHALE_E2E_APT_PACKAGES"
           if [ -f .github/scripts/install-ubuntu-apt-packages.sh ]; then
             bash .github/scripts/install-ubuntu-apt-packages.sh "${packages[@]}"
             exit 0
@@ -118,7 +118,7 @@ jobs:
                 sudo sed -i 's|https*://azure\.archive\.ubuntu\.com/ubuntu|https://archive.ubuntu.com/ubuntu|g' "$source"
               fi
             done
-            sudo tee /etc/apt/apt.conf.d/99-orca-ci >/dev/null <<'APTCONF'
+            sudo tee /etc/apt/apt.conf.d/99-whale-ci >/dev/null <<'APTCONF'
           Acquire::http::Timeout "15";
           Acquire::https::Timeout "15";
           Acquire::Retries "1";
@@ -148,7 +148,7 @@ jobs:
       - name: Build E2E outputs
         env:
           VITE_EXPOSE_STORE: 'true'
-          ORCA_CI_MAIN_SOURCEMAPS: '0'
+          WHALE_CI_MAIN_SOURCEMAPS: '0'
         run: pnpm run build:electron-vite:parallel --mode e2e
 
       # The CLI emits into out/main too; start only after Electron finishes clearing that tree.
@@ -162,23 +162,23 @@ jobs:
             echo "Older ref: let each consumer build and install its CLI."
           fi
 
-      # After the Electron build: it clears out/, and orcad writes only out/orcad, out/runtimes, and out/mobile-web.
-      - name: Build orcad
-        id: e2e-orcad
-        if: inputs.build_orcad
+      # After the Electron build: it clears out/, and whaled writes only out/whaled, out/runtimes, and out/mobile-web.
+      - name: Build whaled
+        id: e2e-whaled
+        if: inputs.build_whaled
         background: true
         env:
-          ORCA_E2E_BUILD: '1'
+          WHALE_E2E_BUILD: '1'
         run: |
           node config/scripts/build/mobile-web-app/write-placeholder-mobile-web-bundle.mjs
-          pnpm run build:orcad
-          # Artifacts drop file modes; the test job restores these (orcad's Node and helpers).
-          find out/orcad out/runtimes -type f -perm -u+x > out/orcad-executables.txt
+          pnpm run build:whaled
+          # Artifacts drop file modes; the test job restores these (whaled's Node and helpers).
+          find out/whaled out/runtimes -type f -perm -u+x > out/whaled-executables.txt
 
       - name: Project shared E2E web client
         run: pnpm run build:web-from-renderer
 
-      - wait: [e2e-cli, e2e-orcad]
+      - wait: [e2e-cli, e2e-whaled]
 
       - name: Check shared native runtime action
         id: native-runtime-action
@@ -235,7 +235,7 @@ jobs:
         # The Azure archive took 16 minutes for one font package; bound setup
         # separately so a slow mirror cannot consume the test budget.
         env: &e2e_tool_packages
-          ORCA_E2E_APT_PACKAGES: build-essential fonts-noto-cjk openssh-client python3 ripgrep xvfb zsh openbox x11-utils xdotool
+          WHALE_E2E_APT_PACKAGES: build-essential fonts-noto-cjk openssh-client python3 ripgrep xvfb zsh openbox x11-utils xdotool
         run: *install_e2e_tools
 
       - uses: ./.github/actions/install-node-dependencies
@@ -254,7 +254,7 @@ jobs:
       - name: Run E2E tests
         env:
           PLAYWRIGHT_JSON_OUTPUT_FILE: e2e-results/results.json
-        run: xvfb-run --auto-servernum bash .github/scripts/e2e-with-window-manager.sh env SKIP_BUILD=1 ORCA_E2E_FORWARD_APP_LOGS=1 ORCA_E2E_WEB_CLIENT=1 pnpm run test:e2e --workers=1 --reporter=list,json
+        run: xvfb-run --auto-servernum bash .github/scripts/e2e-with-window-manager.sh env SKIP_BUILD=1 WHALE_E2E_FORWARD_APP_LOGS=1 WHALE_E2E_WEB_CLIENT=1 pnpm run test:e2e --workers=1 --reporter=list,json
 
       - name: Summarize E2E failures
         if: always()
@@ -274,7 +274,7 @@ jobs:
   changed-e2e:
     name: changed e2e specs
     env:
-      ORCA_BACKGROUND_LAUNCH: ${{ inputs.background_launch && '1' || '' }}
+      WHALE_BACKGROUND_LAUNCH: ${{ inputs.background_launch && '1' || '' }}
     needs: [build]
     if: inputs.test_files != ''
     runs-on: ubuntu-24.04
@@ -305,13 +305,13 @@ jobs:
 
       - wait: changed-e2e-tools
 
-      - name: Restore orcad executable modes
-        if: inputs.build_orcad
-        run: xargs -r chmod +x < out/orcad-executables.txt
+      - name: Restore whaled executable modes
+        if: inputs.build_whaled
+        run: xargs -r chmod +x < out/whaled-executables.txt
 
       - name: Download old release
         if: inputs.old_release != ''
-        uses: ./.github/actions/download-pinned-orca-release
+        uses: ./.github/actions/download-pinned-whale-release
         with:
           version: ${{ inputs.old_release }}
           sha512: ${{ inputs.old_release_sha512 }}
@@ -330,9 +330,9 @@ jobs:
             exit 0
           fi
           mkdir -p e2e-results
-          E2E_ENV=(SKIP_BUILD=1 ORCA_E2E_FORWARD_APP_LOGS=1 ORCA_E2E_WEB_CLIENT=1)
+          E2E_ENV=(SKIP_BUILD=1 WHALE_E2E_FORWARD_APP_LOGS=1 WHALE_E2E_WEB_CLIENT=1)
           if [ "$LAYOUT_CACHE_ORACLE" = 'true' ]; then
-            E2E_ENV+=(ORCA_LAYOUT_CACHE_ORACLE=1 ORCA_LAYOUT_CACHE_ORACLE_LOG="$PWD/e2e-results/cache-oracle-errors.jsonl")
+            E2E_ENV+=(WHALE_LAYOUT_CACHE_ORACLE=1 WHALE_LAYOUT_CACHE_ORACLE_LOG="$PWD/e2e-results/cache-oracle-errors.jsonl")
           fi
           run_spec_group() {
             local config="$1" results_file="$2"
@@ -400,7 +400,7 @@ jobs:
   changed-e2e-layout-oracle:
     name: changed e2e layout oracle (${{ matrix.shard }}/3)
     env:
-      ORCA_BACKGROUND_LAUNCH: ${{ inputs.background_launch && '1' || '' }}
+      WHALE_BACKGROUND_LAUNCH: ${{ inputs.background_launch && '1' || '' }}
     needs: [build]
     if: inputs.test_files != '' && contains(inputs.test_files, '"tests/layout-owner-e2e/workspace-layout-oracle.spec.ts"')
     runs-on: ubuntu-24.04
@@ -437,9 +437,9 @@ jobs:
           PLAYWRIGHT_SHARD: ${{ matrix.shard }}/3
         run: |
           mkdir -p e2e-results
-          E2E_ENV=(SKIP_BUILD=1 ORCA_E2E_FORWARD_APP_LOGS=1 ORCA_E2E_WEB_CLIENT=1)
+          E2E_ENV=(SKIP_BUILD=1 WHALE_E2E_FORWARD_APP_LOGS=1 WHALE_E2E_WEB_CLIENT=1)
           if [ "$LAYOUT_CACHE_ORACLE" = 'true' ]; then
-            E2E_ENV+=(ORCA_LAYOUT_CACHE_ORACLE=1 ORCA_LAYOUT_CACHE_ORACLE_LOG="$PWD/e2e-results/cache-oracle-errors.jsonl")
+            E2E_ENV+=(WHALE_LAYOUT_CACHE_ORACLE=1 WHALE_LAYOUT_CACHE_ORACLE_LOG="$PWD/e2e-results/cache-oracle-errors.jsonl")
           fi
           pnpm run ensure:electron-runtime
           xvfb-run --auto-servernum bash .github/scripts/e2e-with-window-manager.sh env \

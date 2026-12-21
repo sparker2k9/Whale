@@ -72,7 +72,7 @@ jobs:
                 .replace(/-nodev\d+\.\d+\.\d+/g, '-nodev')
                 .replace(/-v\d+\.\d+\.\d+/g, '-v')
                 .replace(/-rustc\d+\.\d+\.\d+-\d+\.\d+\.\d+/g, '-rustc')
-            const shortGracePrefixes = ['orcad-qualified-template-v2-', 'signpath-signed-pe-v1-']
+            const shortGracePrefixes = ['whaled-qualified-template-v2-', 'signpath-signed-pe-v1-']
             // Hosted Linux/Windows/macOS workflows stopped saving/restoring pnpm stores (direct installs beat restoration); sweep retired stores.
             const retiredMainPrefixes = ['node-cache-Linux-', 'node-cache-Windows-', 'node-cache-macOS-']
             const shortIdleMs = 1 * 60 * 60 * 1000

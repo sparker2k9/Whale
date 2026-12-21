@@ -11,11 +11,11 @@ on:
         type: boolean
         default: false
       standalone_bun:
-        description: Build standalone Bun zero-Node orcad template instead of pinned Node
+        description: Build standalone Bun zero-Node whaled template instead of pinned Node
         type: boolean
         default: false
       disable_cache:
-        description: Skip restoring or saving the cached orcad template (for credentialed signing workflows)
+        description: Skip restoring or saving the cached whaled template (for credentialed signing workflows)
         type: boolean
         default: false
 
@@ -23,7 +23,7 @@ permissions:
   contents: read
 
 env:
-  ORCA_BACKGROUND_LAUNCH: '1'
+  WHALE_BACKGROUND_LAUNCH: '1'
 
 jobs:
   cache:
@@ -41,8 +41,8 @@ jobs:
           sparse-checkout: |
             /package.json
             /config/dark-build-switches.cjs
-            /config/scripts/orcad-distribution/template/
-            /config/scripts/verify-packaged-orcad-template.cjs
+            /config/scripts/whaled-distribution/template/
+            /config/scripts/verify-packaged-whaled-template.cjs
           sparse-checkout-cone-mode: false
           persist-credentials: false
       - name: Checkout the workflow policy
@@ -61,34 +61,34 @@ jobs:
         shell: bash
         env:
           RUNNER_PROFILE: github-hosted
-          ORCAD_RUNTIME_MODE: ${{ inputs.standalone_bun && 'bun' || 'node' }}
-        run: echo "key=orcad-qualified-template-v2-$ORCAD_RUNTIME_MODE-$RUNNER_PROFILE-$(git -C .build/workflow-policy rev-parse HEAD:.github)-$(git rev-parse HEAD)-$(date -u +%Y%m%d)" >> "$GITHUB_OUTPUT"
+          WHALED_RUNTIME_MODE: ${{ inputs.standalone_bun && 'bun' || 'node' }}
+        run: echo "key=whaled-qualified-template-v2-$WHALED_RUNTIME_MODE-$RUNNER_PROFILE-$(git -C .build/workflow-policy rev-parse HEAD:.github)-$(git rev-parse HEAD)-$(date -u +%Y%m%d)" >> "$GITHUB_OUTPUT"
       - if: ${{ !inputs.disable_cache }}
         uses: actions/cache/restore@v5
         id: restore
         continue-on-error: true
         with:
-          path: out/orcad-template
+          path: out/whaled-template
           key: ${{ steps.identity.outputs.key }}
       - name: Validate the restored template
         id: validate
         if: ${{ !inputs.disable_cache && steps.restore.outputs.cache-hit == 'true' && steps.restore.outcome == 'success' }}
         shell: bash
         env:
-          ORCA_ORCAD_STANDALONE_BUN: ${{ inputs.standalone_bun && '1' || '0' }}
+          WHALE_WHALED_STANDALONE_BUN: ${{ inputs.standalone_bun && '1' || '0' }}
         run: |
-          if node -e "const fs=require('node:fs'); require('./config/dark-build-switches.cjs').assertNotDarkBuild(['out/orcad-template']); const m=JSON.parse(fs.readFileSync('out/orcad-template/orcad-template.json','utf8')); const wantBun=process.env.ORCA_ORCAD_STANDALONE_BUN==='1'; if ((m.runtime==='standalone-bun')!==wantBun) process.exit(1); require(fs.existsSync('./config/scripts/orcad-distribution/template/verify-packaged-orcad-template.cjs') ? './config/scripts/orcad-distribution/template/verify-packaged-orcad-template.cjs' : './config/scripts/verify-packaged-orcad-template.cjs').verifyPackagedOrcadTemplate('out')"; then
+          if node -e "const fs=require('node:fs'); require('./config/dark-build-switches.cjs').assertNotDarkBuild(['out/whaled-template']); const m=JSON.parse(fs.readFileSync('out/whaled-template/whaled-template.json','utf8')); const wantBun=process.env.WHALE_WHALED_STANDALONE_BUN==='1'; if ((m.runtime==='standalone-bun')!==wantBun) process.exit(1); require(fs.existsSync('./config/scripts/whaled-distribution/template/verify-packaged-whaled-template.cjs') ? './config/scripts/whaled-distribution/template/verify-packaged-whaled-template.cjs' : './config/scripts/verify-packaged-whaled-template.cjs').verifyPackagedWhaledTemplate('out')"; then
             echo 'valid=true' >> "$GITHUB_OUTPUT"
           else
-            rm -rf out/orcad-template
+            rm -rf out/whaled-template
             echo '::warning::Cached template failed validation; qualifying a fresh build.'
           fi
       - name: Reuse the qualified template in this run
         if: ${{ !inputs.disable_cache && steps.validate.outputs.valid == 'true' }}
         uses: actions/upload-artifact@v7
         with:
-          name: orcad-template
-          path: out/orcad-template/
+          name: whaled-template
+          path: out/whaled-template/
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 7
@@ -115,11 +115,11 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: orcad-template
-          path: out/orcad-template
+          name: whaled-template
+          path: out/whaled-template
       # Only the full successful qualification can produce a reusable cache entry.
       - uses: actions/cache/save@v5
         continue-on-error: true
         with:
-          path: out/orcad-template
+          path: out/whaled-template
           key: ${{ needs.cache.outputs.key }}

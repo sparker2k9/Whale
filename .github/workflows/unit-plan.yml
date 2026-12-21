@@ -46,11 +46,11 @@ jobs:
       - name: Plan unit selection
         id: plan
         env:
-          ORCA_UNIT_SELECTION_MODE: ${{ inputs.selection_mode }}
-          ORCA_PULL_REQUEST_DRAFT: ${{ github.event.pull_request.draft }}
+          WHALE_UNIT_SELECTION_MODE: ${{ inputs.selection_mode }}
+          WHALE_PULL_REQUEST_DRAFT: ${{ github.event.pull_request.draft }}
           # 32 free hosted ARM shards keep even the heaviest unit shard near ~2m-2m 30s.
           # The repository variable can request 2 to 32.
-          ORCA_UNIT_FULL_SHARD_COUNT: ${{ vars.ORCA_UNIT_FULL_SHARD_COUNT || '32' }}
+          WHALE_UNIT_FULL_SHARD_COUNT: ${{ vars.WHALE_UNIT_FULL_SHARD_COUNT || '32' }}
         run: |
           if [ "$DEFER_SHADOW" = true ]; then
             node config/scripts/ci/unit-selection/ci-unit-matrix.mjs

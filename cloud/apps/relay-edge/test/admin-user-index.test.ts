@@ -33,7 +33,7 @@ async function sign({ op, body, key = ADMIN_KEY, issuer = ADMIN_ISSUER, jti = ra
   return new SignJWT({ purpose: 'edge-admin', op, bodySha256: createHash('sha256').update(body).digest('base64url'), jti })
     .setProtectedHeader({ alg: 'HS256' })
     .setIssuer(issuer)
-    .setAudience('orca-relay-edge-admin')
+    .setAudience('whale-relay-edge-admin')
     .setIssuedAt(now)
     .setExpirationTime(now + 60)
     .sign(new TextEncoder().encode(key))

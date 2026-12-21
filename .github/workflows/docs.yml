@@ -94,7 +94,7 @@ jobs:
   release_gate:
     name: Authorize release
     if: >-
-      github.repository == 'stablyai/orca' &&
+      github.repository == 'sparker2k9/Whale' &&
       (github.event_name == 'release' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-slim
     timeout-minutes: 5
@@ -220,7 +220,7 @@ jobs:
     timeout-minutes: 15
     environment:
       name: docs-production
-      url: https://orca.dev/docs
+      url: https://whale.dev/docs
     env:
       VERCEL_TELEMETRY_DISABLED: '1'
     steps:
@@ -286,7 +286,7 @@ jobs:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: pnpm exec vercel deploy --prebuilt --prod --yes --non-interactive
 
-      - name: Purge Cloudflare cache for orca.dev
+      - name: Purge Cloudflare cache for whale.dev
         if: ${{ success() }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -302,11 +302,11 @@ jobs:
             -X POST "https://api.cloudflare.com/client/v4/zones/${CLOUDFLARE_ZONE_ID}/purge_cache" \
             -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
             -H "Content-Type: application/json" \
-            --data '{"hosts":["orca.dev"]}')"
+            --data '{"hosts":["whale.dev"]}')"
           status="${response##*$'\n'}"
           body="${response%$'\n'*}"
           if [[ "$status" -lt 200 || "$status" -ge 300 ]] || ! jq -e '.success == true' <<<"$body" >/dev/null; then
             echo "::error::Cloudflare cache purge failed with HTTP ${status}: ${body}"
             exit 1
           fi
-          echo "Purged Cloudflare cache for orca.dev."
+          echo "Purged Cloudflare cache for whale.dev."

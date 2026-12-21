@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   enforce:
-    if: github.repository == 'stablyai/orca'
+    if: github.repository == 'sparker2k9/Whale'
     runs-on: ubuntu-slim
     timeout-minutes: 5
     steps:

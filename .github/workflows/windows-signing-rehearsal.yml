@@ -23,7 +23,7 @@ on:
           - release-signing
           - dry-run-standin
       ref:
-        description: 'Exact 40-char current head SHA of an open non-fork PR targeting main in stablyai/orca (required for both test-signing and release-signing)'
+        description: 'Exact 40-char current head SHA of an open non-fork PR targeting main in sparker2k9/Whale (required for both test-signing and release-signing)'
         required: true
         type: string
         default: ''
@@ -78,8 +78,8 @@ jobs:
               echo "::error::Stand-in mode requires confirm-quota-spend=dry-run-standin (got '$CONFIRM')."
               exit 1
             fi
-            if [ "$GITHUB_REPO_FULL" != "stablyai/orca" ]; then
-              echo "::error::windows-signing-rehearsal.yml stand-in mode must run in stablyai/orca (got $GITHUB_REPO_FULL)."
+            if [ "$GITHUB_REPO_FULL" != "sparker2k9/Whale" ]; then
+              echo "::error::windows-signing-rehearsal.yml stand-in mode must run in sparker2k9/Whale (got $GITHUB_REPO_FULL)."
               exit 1
             fi
           else
@@ -88,8 +88,8 @@ jobs:
               exit 1
             fi
             # Apply the same trusted-main dispatch and exact open PR head gate to every credentialed path (both release-signing and test-signing).
-            if [ "$GITHUB_REPO_FULL" != "stablyai/orca" ] || [ "$GITHUB_REF_FULL" != "refs/heads/main" ]; then
-              echo "::error::windows-signing-rehearsal.yml must be dispatched from stablyai/orca refs/heads/main (got $GITHUB_REPO_FULL $GITHUB_REF_FULL)."
+            if [ "$GITHUB_REPO_FULL" != "sparker2k9/Whale" ] || [ "$GITHUB_REF_FULL" != "refs/heads/main" ]; then
+              echo "::error::windows-signing-rehearsal.yml must be dispatched from sparker2k9/Whale refs/heads/main (got $GITHUB_REPO_FULL $GITHUB_REF_FULL)."
               exit 1
             fi
           fi
@@ -121,11 +121,11 @@ jobs:
           fi
           RESOLVED_SHA="$INPUT_REF"
           export RESOLVED_SHA
-          gh api "repos/stablyai/orca/commits/${RESOLVED_SHA}" --jq '.sha' > /dev/null
+          gh api "repos/sparker2k9/Whale/commits/${RESOLVED_SHA}" --jq '.sha' > /dev/null
 
           # Stream paginated PR arrays with --slurp over stdin (no E2BIG or concatenated-JSON failure).
           # Require RESOLVED_SHA to be EXACTLY the current head SHA of an OPEN non-fork PR targeting main.
-          VERIFIED_PR="$(gh api --paginate --slurp "repos/stablyai/orca/commits/${RESOLVED_SHA}/pulls" | node -e '
+          VERIFIED_PR="$(gh api --paginate --slurp "repos/sparker2k9/Whale/commits/${RESOLVED_SHA}/pulls" | node -e '
             const fs = require("node:fs");
             const sha = process.env.RESOLVED_SHA || "";
             const pages = JSON.parse(fs.readFileSync(0, "utf8"));
@@ -133,13 +133,13 @@ jobs:
             const match = pulls.find((pr) =>
               pr &&
               pr.state === "open" &&
-              pr.base?.repo?.full_name === "stablyai/orca" &&
+              pr.base?.repo?.full_name === "sparker2k9/Whale" &&
               pr.base?.ref === "main" &&
-              pr.head?.repo?.full_name === "stablyai/orca" &&
+              pr.head?.repo?.full_name === "sparker2k9/Whale" &&
               pr.head?.sha === sha
             );
             if (!match) {
-              console.error(`Commit ${sha} is not the exact current head SHA of any open non-fork PR targeting main in stablyai/orca.`);
+              console.error(`Commit ${sha} is not the exact current head SHA of any open non-fork PR targeting main in sparker2k9/Whale.`);
               process.exit(1);
             }
             const safeTitle = String(match.title || "")
@@ -160,7 +160,7 @@ jobs:
             fi
 
             # Preflight: paginate ALL non-draft release tag names via --jq and stream newline-delimited over stdin (no E2BIG).
-            gh api --paginate "repos/stablyai/orca/releases?per_page=100" --jq '.[] | select(.draft == false) | .tag_name' | node -e '
+            gh api --paginate "repos/sparker2k9/Whale/releases?per_page=100" --jq '.[] | select(.draft == false) | .tag_name' | node -e '
               const fs = require("node:fs");
               const ver = process.env.VERSION_OVERRIDE || "";
               const tags = fs.readFileSync(0, "utf8").split(/\r?\n/).map((t) => t.trim()).filter(Boolean);
@@ -218,16 +218,16 @@ jobs:
 
   # Ship the same qualified template as release-cut so the reseal over SignPath-rewritten binaries is rehearsed too.
   # Disable cache restore and save so credentialed signing builds never reuse or pollute template caches.
-  orcad-template:
+  whaled-template:
     needs: quota-gate
     permissions:
       contents: read
       actions: read
-    uses: ./.github/workflows/qualified-orcad-template.yml
+    uses: ./.github/workflows/qualified-whaled-template.yml
     with:
       ref: ${{ needs.quota-gate.outputs.resolved_sha }}
       reuse_windows_prebuild_cache: false
-      standalone_bun: ${{ vars.ORCA_ORCAD_STANDALONE_BUN == 'true' }}
+      standalone_bun: ${{ vars.WHALE_WHALED_STANDALONE_BUN == 'true' }}
       disable_cache: true
 
   # Secretless build job: builds from resolved_sha without SignPath or Slack credentials and uploads
@@ -235,14 +235,14 @@ jobs:
   build-unsigned:
     needs:
       - quota-gate
-      - orcad-template
+      - whaled-template
     runs-on: windows-2022
     timeout-minutes: 90
     permissions:
       actions: read
       contents: read
     env:
-      ORCA_REQUIRE_ORCAD_TEMPLATE: '1'
+      WHALE_REQUIRE_WHALED_TEMPLATE: '1'
     outputs:
       inner_artifact_id: ${{ steps.upload-unsigned-inner.outputs.artifact-id }}
       unpacked_artifact_id: ${{ steps.upload-unpacked.outputs.artifact-id }}
@@ -305,18 +305,18 @@ jobs:
         env:
           NODE_OPTIONS: --max-old-space-size=4096
 
-      - name: Download the orcad deployment template
+      - name: Download the whaled deployment template
         uses: actions/download-artifact@v8
         with:
-          name: orcad-template
-          path: out/orcad-template
+          name: whaled-template
+          path: out/whaled-template
 
       - name: Package unsigned Windows app and export NSIS uninstaller
         shell: pwsh
         env:
-          ORCA_REUSE_PREPARED_NATIVE_RUNTIME: '1'
-          ORCA_WIN_UNINSTALLER_EXPORT_PATH: ${{ runner.temp }}\uninstaller-signing\unsigned\orca-uninstaller.exe
-          ORCA_LOCAL_BUILD_VERSION: ${{ inputs.version-override }}
+          WHALE_REUSE_PREPARED_NATIVE_RUNTIME: '1'
+          WHALE_WIN_UNINSTALLER_EXPORT_PATH: ${{ runner.temp }}\uninstaller-signing\unsigned\whale-uninstaller.exe
+          WHALE_LOCAL_BUILD_VERSION: ${{ inputs.version-override }}
         run: |
           $ErrorActionPreference = 'Stop'
           node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=electron
@@ -326,18 +326,18 @@ jobs:
           # requires resolved_sha itself to configure dual bridge publisherName (e.g. PR #63803) so
           # the audit proves the target commit's real config rather than faking it in the wrapper.
           $ebConfig = 'config/electron-builder.config.cjs'
-          if (-not [string]::IsNullOrWhiteSpace($env:ORCA_LOCAL_BUILD_VERSION)) {
-            $env:ORCA_BASE_EB_CONFIG = (Resolve-Path 'config/electron-builder.config.cjs').Path
+          if (-not [string]::IsNullOrWhiteSpace($env:WHALE_LOCAL_BUILD_VERSION)) {
+            $env:WHALE_BASE_EB_CONFIG = (Resolve-Path 'config/electron-builder.config.cjs').Path
             $wrapperConfig = Join-Path $env:RUNNER_TEMP 'rehearsal-e2etest-builder.config.cjs'
             $wrapperJs = @'
-          const base = require(process.env.ORCA_BASE_EB_CONFIG);
-          const ver = process.env.ORCA_LOCAL_BUILD_VERSION;
+          const base = require(process.env.WHALE_BASE_EB_CONFIG);
+          const ver = process.env.WHALE_LOCAL_BUILD_VERSION;
           module.exports = {
             ...base,
             extraMetadata: {
               ...(base.extraMetadata || {}),
-              orcaE2eTestBuild: true,
-              description: `Orca Windows Signing E2E Test Build (${ver})`,
+              whaleE2eTestBuild: true,
+              description: `Whale Windows Signing E2E Test Build (${ver})`,
             },
             win: {
               ...(base.win || {}),
@@ -345,7 +345,7 @@ jobs:
             },
             nsis: {
               ...(base.nsis || {}),
-              uninstallDisplayName: `Orca E2E Test ${ver}`,
+              uninstallDisplayName: `Whale E2E Test ${ver}`,
             },
           };
           '@
@@ -355,11 +355,11 @@ jobs:
 
           pnpm exec electron-builder --config $ebConfig --win --publish never
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          if (-not (Test-Path 'dist/win-unpacked/Orca.exe')) {
-            throw 'electron-builder --win did not produce dist/win-unpacked/Orca.exe'
+          if (-not (Test-Path 'dist/win-unpacked/Whale.exe')) {
+            throw 'electron-builder --win did not produce dist/win-unpacked/Whale.exe'
           }
-          if (-not (Test-Path -LiteralPath $env:ORCA_WIN_UNINSTALLER_EXPORT_PATH)) {
-            throw "The sign hook did not export the NSIS uninstaller to $env:ORCA_WIN_UNINSTALLER_EXPORT_PATH"
+          if (-not (Test-Path -LiteralPath $env:WHALE_WIN_UNINSTALLER_EXPORT_PATH)) {
+            throw "The sign hook did not export the NSIS uninstaller to $env:WHALE_WIN_UNINSTALLER_EXPORT_PATH"
           }
 
       - name: Audit built app, stage unsigned inner/unpacked sets under runner.temp, and hash every file
@@ -385,8 +385,8 @@ jobs:
             Where-Object { $_.Extension -in '.exe', '.dll', '.node' } |
             ForEach-Object {
               $relative = [System.IO.Path]::GetRelativePath($root, $_.FullName)
-              if ($relative -match '^resources[\\/]orcad-template[\\/]targets[\\/](?!win32-)') {
-                $skipped.Add("$relative  <non-Windows orcad template payload>")
+              if ($relative -match '^resources[\\/]whaled-template[\\/]targets[\\/](?!win32-)') {
+                $skipped.Add("$relative  <non-Windows whaled template payload>")
                 return
               }
               $signature = Get-AuthenticodeSignature -FilePath $_.FullName
@@ -400,18 +400,18 @@ jobs:
               $list.Add($relative)
             }
 
-          if (-not ($list -contains 'Orca.exe')) {
-            throw 'Orca.exe was not staged for signing; unpacked layout changed?'
+          if (-not ($list -contains 'Whale.exe')) {
+            throw 'Whale.exe was not staged for signing; unpacked layout changed?'
           }
           if (-not ($list | Where-Object { $_ -like '*conpty_console_list.node' })) {
             throw 'node-pty conpty_console_list.node was not staged; this is the file from issue #7785.'
           }
-          if (-not ($list -contains 'resources\bin\orca-terminal-host.exe')) {
-            throw 'resources\bin\orca-terminal-host.exe was not staged for signing; unpacked layout changed?'
+          if (-not ($list -contains 'resources\bin\whale-terminal-host.exe')) {
+            throw 'resources\bin\whale-terminal-host.exe was not staged for signing; unpacked layout changed?'
           }
 
-          $exportedUninstaller = Join-Path $env:RUNNER_TEMP 'uninstaller-signing\unsigned\orca-uninstaller.exe'
-          $uninstallerStagePath = Join-Path $innerStage 'uninstaller\orca-uninstaller.exe'
+          $exportedUninstaller = Join-Path $env:RUNNER_TEMP 'uninstaller-signing\unsigned\whale-uninstaller.exe'
+          $uninstallerStagePath = Join-Path $innerStage 'uninstaller\whale-uninstaller.exe'
           New-Item -ItemType Directory -Force -Path (Split-Path $uninstallerStagePath) | Out-Null
           Copy-Item -LiteralPath $exportedUninstaller -Destination $uninstallerStagePath -Force
 
@@ -496,15 +496,15 @@ jobs:
 
           const asarPath = path.join(winUnpacked, 'resources', 'app.asar');
           const { header, dataOffset } = readAsarHeader(asarPath);
-          const leaked = collectAsarPaths(header).filter((p) => /orca-windows-setup.*\.exe$/i.test(p));
+          const leaked = collectAsarPaths(header).filter((p) => /whale-windows-setup.*\.exe$/i.test(p));
           if (leaked.length > 0) throw new Error(`Leaked installer in app.asar: ${leaked.join(', ')}`);
           const asarPkg = JSON.parse(readAsarFile(asarPath, header, dataOffset, 'package.json').toString('utf8'));
           if (versionOverride) {
             if (asarPkg.version !== versionOverride) {
               throw new Error(`app.asar version '${asarPkg.version}' !== '${versionOverride}'`);
             }
-            if (asarPkg.orcaE2eTestBuild !== true) {
-              throw new Error('app.asar missing orcaE2eTestBuild=true test branding');
+            if (asarPkg.whaleE2eTestBuild !== true) {
+              throw new Error('app.asar missing whaleE2eTestBuild=true test branding');
             }
           }
 
@@ -560,7 +560,7 @@ jobs:
         id: upload-unsigned-inner
         uses: actions/upload-artifact@v7
         with:
-          name: orca-windows-inner-unsigned-${{ github.run_id }}
+          name: whale-windows-inner-unsigned-${{ github.run_id }}
           path: ${{ runner.temp }}/rehearsal-inner-stage/**
           include-hidden-files: true
           retention-days: 3
@@ -571,7 +571,7 @@ jobs:
         id: upload-unpacked
         uses: actions/upload-artifact@v7
         with:
-          name: orca-windows-unpacked-unsigned-${{ github.run_id }}
+          name: whale-windows-unpacked-unsigned-${{ github.run_id }}
           path: ${{ runner.temp }}/rehearsal-unpacked-stage/**
           include-hidden-files: true
           compression-level: 1
@@ -760,7 +760,7 @@ jobs:
             Where-Object { $_.Extension -in '.exe', '.dll', '.node' } |
             ForEach-Object {
               $relative = [System.IO.Path]::GetRelativePath($winUnpackedRoot, $_.FullName)
-              if ($relative -match '^resources[\\/]orcad-template[\\/]targets[\\/](?!win32-)') {
+              if ($relative -match '^resources[\\/]whaled-template[\\/]targets[\\/](?!win32-)') {
                 return
               }
               $signature = Get-AuthenticodeSignature -LiteralPath $_.FullName
@@ -903,7 +903,7 @@ jobs:
             throw new Error(`Downloaded app.asar size ${asarSize} exceeds 512 MiB contamination guard`);
           }
           const { header, dataOffset } = readAsarHeader(asarPath);
-          const leaked = collectAsarPaths(header).filter((p) => /orca-windows-setup.*\.exe$/i.test(p));
+          const leaked = collectAsarPaths(header).filter((p) => /whale-windows-setup.*\.exe$/i.test(p));
           if (leaked.length > 0) {
             throw new Error(`Leaked installer binary in downloaded app.asar: ${leaked.join(', ')}`);
           }
@@ -915,8 +915,8 @@ jobs:
             if (asarPkg.version !== versionOverride) {
               throw new Error(`Downloaded app.asar version '${asarPkg.version}' !== versionOverride '${versionOverride}'`);
             }
-            if (asarPkg.orcaE2eTestBuild !== true) {
-              throw new Error('Downloaded app.asar missing orcaE2eTestBuild=true test branding');
+            if (asarPkg.whaleE2eTestBuild !== true) {
+              throw new Error('Downloaded app.asar missing whaleE2eTestBuild=true test branding');
             }
           }
           const unpackedPkg = JSON.parse(
@@ -925,9 +925,9 @@ jobs:
           if (unpackedPkg.version !== builtVersion) {
             throw new Error(`Downloaded unpacked package.json version '${unpackedPkg.version}' !== '${builtVersion}'`);
           }
-          const orcaPeMachine = readPeMachine(path.join(winUnpacked, 'Orca.exe'));
-          if (orcaPeMachine !== 0x8664) {
-            throw new Error(`Downloaded Orca.exe PE machine 0x${orcaPeMachine.toString(16)} !== 0x8664 (x64)`);
+          const whalePeMachine = readPeMachine(path.join(winUnpacked, 'Whale.exe'));
+          if (whalePeMachine !== 0x8664) {
+            throw new Error(`Downloaded Whale.exe PE machine 0x${whalePeMachine.toString(16)} !== 0x8664 (x64)`);
           }
 
           const appUpdate = parseYaml(fs.readFileSync(path.join(winUnpacked, 'resources', 'app-update.yml'), 'utf8'));
@@ -946,7 +946,7 @@ jobs:
           if (!Array.isArray(builtLatest.files) || builtLatest.files.length !== 1) {
             throw new Error(`Trusted re-check failed: latest.yml must contain exactly 1 files entry`);
           }
-          if (builtLatest.path !== 'orca-windows-setup.exe' || builtLatest.files[0]?.url !== 'orca-windows-setup.exe') {
+          if (builtLatest.path !== 'whale-windows-setup.exe' || builtLatest.files[0]?.url !== 'whale-windows-setup.exe') {
             throw new Error(`Trusted re-check failed: unexpected latest.yml path/url`);
           }
           const builtProtocol = Number(builtLatest?.vendor?.daemonProtocolVersion || 0);
@@ -956,7 +956,7 @@ jobs:
 
           // 4. Verify main checkout compatibility contract matches built daemonProtocolVersion BEFORE spending.
           const mainContract = JSON.parse(
-            fs.readFileSync(path.join(process.cwd(), 'src/shared/remote-runtime/orcad-distribution/local-build-compatibility-contract.json'), 'utf8')
+            fs.readFileSync(path.join(process.cwd(), 'src/shared/remote-runtime/whaled-distribution/local-build-compatibility-contract.json'), 'utf8')
           );
           if (mainContract.daemonProtocolVersion !== expectedProtocol) {
             throw new Error(`Pre-spend protocol mismatch: main contract=${mainContract.daemonProtocolVersion} vs built=${expectedProtocol}`);
@@ -987,7 +987,7 @@ jobs:
             );
           }
 
-          const expectedInnerSet = new Set(['uninstaller/orca-uninstaller.exe']);
+          const expectedInnerSet = new Set(['uninstaller/whale-uninstaller.exe']);
           for (const norm of sortedBuilder) {
             if (norm.startsWith('/') || /^[A-Za-z]:/.test(norm) || norm.split('/').includes('..')) {
               throw new Error(`Unsafe relative path in inner-signing-list.txt: ${norm}`);
@@ -1005,14 +1005,14 @@ jobs:
           if (innerHashes.size !== expectedInnerSet.size) {
             throw new Error(`Unexpected extra files in inner artifact (inner=${innerHashes.size}, expected=${expectedInnerSet.size})`);
           }
-          for (const req of ['Orca.exe', 'resources/bin/orca.exe', 'resources/bin/orca-agent-hook.exe', 'resources/bin/orca-terminal-host.exe']) {
+          for (const req of ['Whale.exe', 'resources/bin/whale.exe', 'resources/bin/whale-agent-hook.exe', 'resources/bin/whale-terminal-host.exe']) {
             if (!expectedInnerSet.has(req)) throw new Error(`Canonical PE missing from inner inventory: ${req}`);
           }
           if (![...expectedInnerSet].some((p) => p.endsWith('conpty_console_list.node'))) {
             throw new Error('Canonical node-pty conpty_console_list.node missing from inner inventory');
           }
-          if (!innerHashes.has('uninstaller/orca-uninstaller.exe')) {
-            throw new Error('Missing uninstaller/orca-uninstaller.exe in inner artifact');
+          if (!innerHashes.has('uninstaller/whale-uninstaller.exe')) {
+            throw new Error('Missing uninstaller/whale-uninstaller.exe in inner artifact');
           }
 
           // 6. Verify hidden dotfiles round-tripped cleanly (e.g. .claude-plugin).
@@ -1035,14 +1035,14 @@ jobs:
           Copy-Item -Path (Join-Path $unpackedDir 'win-unpacked') -Destination 'dist\win-unpacked' -Recurse -Force
           Copy-Item -LiteralPath (Join-Path $unpackedDir 'inner-signing-list.txt') -Destination 'inner-signing-list.txt' -Force
 
-      # Pre-spend template verification: run both verifyPackagedOrcadTemplate and --reseal-signed
+      # Pre-spend template verification: run both verifyPackagedWhaledTemplate and --reseal-signed
       # from source-tree on a disposable copy BEFORE Request 1 so any template/inventory mismatch
       # fails with zero SignPath quota spent.
-      - name: Pre-spend verify and dry-reseal orcad template using source-tree tooling
+      - name: Pre-spend verify and dry-reseal whaled template using source-tree tooling
         shell: pwsh
         working-directory: source-tree
         env:
-          ORCA_REQUIRE_ORCAD_TEMPLATE: '1'
+          WHALE_REQUIRE_WHALED_TEMPLATE: '1'
         run: |
           $ErrorActionPreference = 'Stop'
           $checkDir = Join-Path $env:RUNNER_TEMP 'pre-spend-reseal-check'
@@ -1056,12 +1056,12 @@ jobs:
 
             $env:PRE_SPEND_RESOURCES_DIR = Join-Path $tmpAppDir 'resources'
             node -e '
-              const { verifyPackagedOrcadTemplate } = require("./config/scripts/orcad-distribution/template/verify-packaged-orcad-template.cjs");
-              verifyPackagedOrcadTemplate(process.env.PRE_SPEND_RESOURCES_DIR);
+              const { verifyPackagedWhaledTemplate } = require("./config/scripts/whaled-distribution/template/verify-packaged-whaled-template.cjs");
+              verifyPackagedWhaledTemplate(process.env.PRE_SPEND_RESOURCES_DIR);
             '
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-            node config/scripts/orcad-distribution/template/packaged-orcad-template.cjs --reseal-signed $tmpAppDir $tmpListFile
+            node config/scripts/whaled-distribution/template/packaged-whaled-template.cjs --reseal-signed $tmpAppDir $tmpListFile
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
             Write-Host 'Pre-spend source-tree template verification and dry-reseal passed before Request 1.'
           } finally {
@@ -1080,7 +1080,7 @@ jobs:
         id: upload-verified-inner
         uses: actions/upload-artifact@v7
         with:
-          name: orca-windows-inner-verified-${{ github.run_id }}
+          name: whale-windows-inner-verified-${{ github.run_id }}
           path: ${{ runner.temp }}/rehearsal-download/inner/**
           include-hidden-files: true
           retention-days: 3
@@ -1200,7 +1200,7 @@ jobs:
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           organization-id: c37aa192-a27a-4377-9c90-5d6c95912dc0
-          project-slug: orca
+          project-slug: whale
           signing-policy-slug: ${{ inputs.signing-policy-slug || 'test-signing' }}
           artifact-configuration-slug: windows-inner-binaries-zip
           github-artifact-id: ${{ steps.upload-verified-inner.outputs.artifact-id }}
@@ -1239,7 +1239,7 @@ jobs:
           } else {
             'unknown'
           }
-          $message = "Orca Windows (x64 rehearsal) ``$($env:TAG)`` inner-binaries signing request (1 of 2) is ready for SignPath approval.`nSource: $commitLink$prText · cut by $cutBy`n<$requestUrl|Open SignPath signing request>`n<$($env:GITHUB_RUN_URL)|Open GitHub Actions run>"
+          $message = "Whale Windows (x64 rehearsal) ``$($env:TAG)`` inner-binaries signing request (1 of 2) is ready for SignPath approval.`nSource: $commitLink$prText · cut by $cutBy`n<$requestUrl|Open SignPath signing request>`n<$($env:GITHUB_RUN_URL)|Open GitHub Actions run>"
           $payload = @{
             text = $message
             blocks = @(
@@ -1348,16 +1348,16 @@ jobs:
             throw "Signed inner artifact did not round-trip cleanly ($($failures.Count) failures)."
           }
 
-      - name: Reseal the orcad template over its signed binaries (source-tree tooling)
+      - name: Reseal the whaled template over its signed binaries (source-tree tooling)
         shell: pwsh
         working-directory: source-tree
         env:
-          ORCA_REQUIRE_ORCAD_TEMPLATE: '1'
+          WHALE_REQUIRE_WHALED_TEMPLATE: '1'
         run: |
           $ErrorActionPreference = 'Stop'
           $appDir = Join-Path $env:GITHUB_WORKSPACE 'dist\win-unpacked'
           $listFile = Join-Path $env:GITHUB_WORKSPACE 'inner-signing-list.txt'
-          node config/scripts/orcad-distribution/template/packaged-orcad-template.cjs --reseal-signed $appDir $listFile
+          node config/scripts/whaled-distribution/template/packaged-whaled-template.cjs --reseal-signed $appDir $listFile
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Restore signed uninstaller for the installer rebuild
@@ -1368,11 +1368,11 @@ jobs:
           $isStandIn = $env:SIGNING_POLICY -eq 'dry-run-standin'
           $requireValid = $env:SIGNING_POLICY -eq 'release-signing'
           $candidates = @(
-            (Join-Path 'signed-inner' 'uninstaller\orca-uninstaller.exe'),
-            (Join-Path 'signed-inner/rehearsal-inner-stage' 'uninstaller\orca-uninstaller.exe')
+            (Join-Path 'signed-inner' 'uninstaller\whale-uninstaller.exe'),
+            (Join-Path 'signed-inner/rehearsal-inner-stage' 'uninstaller\whale-uninstaller.exe')
           ) | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf }
           if (@($candidates).Count -ne 1) {
-            throw 'Missing or ambiguous uninstaller/orca-uninstaller.exe in the signed artifact; check the windows-inner-binaries-zip configuration.'
+            throw 'Missing or ambiguous uninstaller/whale-uninstaller.exe in the signed artifact; check the windows-inner-binaries-zip configuration.'
           }
           $signed = Get-Item -LiteralPath @($candidates)[0]
           $signature = Get-AuthenticodeSignature -FilePath $signed.FullName
@@ -1386,18 +1386,18 @@ jobs:
           }
           $signedDir = Join-Path $env:RUNNER_TEMP 'uninstaller-signing\signed'
           New-Item -ItemType Directory -Force -Path $signedDir | Out-Null
-          Copy-Item -LiteralPath $signed.FullName -Destination (Join-Path $signedDir 'orca-uninstaller.exe') -Force
+          Copy-Item -LiteralPath $signed.FullName -Destination (Join-Path $signedDir 'whale-uninstaller.exe') -Force
           Write-Host ("{0,-14} uninstaller  <{1}>" -f $signature.Status, $subject)
 
       - name: Build NSIS installer from signed unpacked app (source-tree tooling)
         shell: pwsh
         working-directory: source-tree
         env:
-          ORCA_REQUIRE_ORCAD_TEMPLATE: '1'
-          ORCA_WIN_UNINSTALLER_SIGNED_PATH: ${{ runner.temp }}\uninstaller-signing\signed\orca-uninstaller.exe
+          WHALE_REQUIRE_WHALED_TEMPLATE: '1'
+          WHALE_WIN_UNINSTALLER_SIGNED_PATH: ${{ runner.temp }}\uninstaller-signing\signed\whale-uninstaller.exe
           # Always pass built_version so prepackaged rebuild matches the built ref even when version-override is blank;
           # keep explicit e2etest branding conditional on version-override.
-          ORCA_LOCAL_BUILD_VERSION: ${{ needs.build-unsigned.outputs.built_version }}
+          WHALE_LOCAL_BUILD_VERSION: ${{ needs.build-unsigned.outputs.built_version }}
           VERSION_OVERRIDE: ${{ inputs.version-override }}
         run: |
           $ErrorActionPreference = 'Stop'
@@ -1406,17 +1406,17 @@ jobs:
           }
           $ebConfig = 'config/electron-builder.config.cjs'
           if (-not [string]::IsNullOrWhiteSpace($env:VERSION_OVERRIDE)) {
-            $env:ORCA_BASE_EB_CONFIG = (Resolve-Path 'config/electron-builder.config.cjs').Path
+            $env:WHALE_BASE_EB_CONFIG = (Resolve-Path 'config/electron-builder.config.cjs').Path
             $wrapperConfig = Join-Path $env:RUNNER_TEMP 'rehearsal-e2etest-builder.config.cjs'
             $wrapperJs = @'
-          const base = require(process.env.ORCA_BASE_EB_CONFIG);
-          const ver = process.env.ORCA_LOCAL_BUILD_VERSION;
+          const base = require(process.env.WHALE_BASE_EB_CONFIG);
+          const ver = process.env.WHALE_LOCAL_BUILD_VERSION;
           module.exports = {
             ...base,
             extraMetadata: {
               ...(base.extraMetadata || {}),
-              orcaE2eTestBuild: true,
-              description: `Orca Windows Signing E2E Test Build (${ver})`,
+              whaleE2eTestBuild: true,
+              description: `Whale Windows Signing E2E Test Build (${ver})`,
             },
             win: {
               ...(base.win || {}),
@@ -1424,7 +1424,7 @@ jobs:
             },
             nsis: {
               ...(base.nsis || {}),
-              uninstallDisplayName: `Orca E2E Test ${ver}`,
+              uninstallDisplayName: `Whale E2E Test ${ver}`,
             },
           };
           '@
@@ -1436,7 +1436,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $wsDist = Join-Path $env:GITHUB_WORKSPACE 'dist'
           New-Item -ItemType Directory -Force -Path $wsDist | Out-Null
-          foreach ($artifact in @('orca-windows-setup.exe', 'orca-windows-setup.exe.blockmap', 'latest.yml')) {
+          foreach ($artifact in @('whale-windows-setup.exe', 'whale-windows-setup.exe.blockmap', 'latest.yml')) {
             $src = Join-Path 'dist' $artifact
             if (-not (Test-Path -LiteralPath $src -PathType Leaf)) {
               throw "electron-builder --prepackaged (source-tree) did not produce $src"
@@ -1451,10 +1451,10 @@ jobs:
           VERSION_OVERRIDE: ${{ inputs.version-override }}
           BUILT_VERSION: ${{ needs.build-unsigned.outputs.built_version }}
           EXPECTED_PROTOCOL: ${{ needs.build-unsigned.outputs.daemon_protocol_version }}
-          SIGNED_UNINSTALLER_PATH: ${{ runner.temp }}\uninstaller-signing\signed\orca-uninstaller.exe
+          SIGNED_UNINSTALLER_PATH: ${{ runner.temp }}\uninstaller-signing\signed\whale-uninstaller.exe
         run: |
           $ErrorActionPreference = 'Stop'
-          $installer = Get-Item -LiteralPath 'dist/orca-windows-setup.exe'
+          $installer = Get-Item -LiteralPath 'dist/whale-windows-setup.exe'
           $outerSig = Get-AuthenticodeSignature -LiteralPath $installer.FullName
           if ($outerSig.Status -ne 'NotSigned') {
             throw "Expected rebuilt installer to be NotSigned before second submission, got $($outerSig.Status)"
@@ -1483,7 +1483,7 @@ jobs:
           $extractDir = Join-Path $env:RUNNER_TEMP 'pre-submit-extracted'
           if (Test-Path -LiteralPath $extractDir) { Remove-Item -LiteralPath $extractDir -Recurse -Force }
           New-Item -ItemType Directory -Force -Path $extractDir | Out-Null
-          & $7za x 'dist/orca-windows-setup.exe' "-o$extractDir" -y | Out-Null
+          & $7za x 'dist/whale-windows-setup.exe' "-o$extractDir" -y | Out-Null
           if ($LASTEXITCODE -ne 0) { throw "7za failed extracting rebuilt installer (exit $LASTEXITCODE)" }
 
           $env:PRE_SUBMIT_EXTRACT_DIR = $extractDir
@@ -1501,7 +1501,7 @@ jobs:
             const builtVersion = process.env.BUILT_VERSION;
             const expectedProtocol = Number(process.env.EXPECTED_PROTOCOL);
 
-            // Verify PE machine on rebuilt installer (NSIS stub) and extracted Orca.exe (x64 0x8664).
+            // Verify PE machine on rebuilt installer (NSIS stub) and extracted Whale.exe (x64 0x8664).
             const readPeMachine = (p) => {
               const fd = fs.openSync(p, "r");
               try {
@@ -1521,9 +1521,9 @@ jobs:
             if (installerMachine !== 0x8664 && installerMachine !== 0x014c) {
               throw new Error(`Unexpected NSIS installer PE machine 0x${installerMachine.toString(16)}`);
             }
-            const orcaMachine = readPeMachine(path.join(extractDir, "Orca.exe"));
-            if (orcaMachine !== 0x8664) {
-              throw new Error(`Pre-submit extracted Orca.exe PE machine 0x${orcaMachine.toString(16)} !== 0x8664 (x64)`);
+            const whaleMachine = readPeMachine(path.join(extractDir, "Whale.exe"));
+            if (whaleMachine !== 0x8664) {
+              throw new Error(`Pre-submit extracted Whale.exe PE machine 0x${whaleMachine.toString(16)} !== 0x8664 (x64)`);
             }
 
             // Verify rebuilt dist/latest.yml matches rebuilt installer bytes and protocol.
@@ -1532,11 +1532,11 @@ jobs:
             const mf = parseYaml(fs.readFileSync("dist/latest.yml", "utf8"));
             if (mf.version !== builtVersion) throw new Error(`Pre-submit latest.yml version ${mf.version} !== ${builtVersion}`);
             if (!Array.isArray(mf.files) || mf.files.length !== 1) throw new Error("Pre-submit latest.yml must have 1 files entry");
-            if (mf.path !== "orca-windows-setup.exe" || mf.files[0].url !== "orca-windows-setup.exe") throw new Error("Pre-submit latest.yml unexpected path/url");
+            if (mf.path !== "whale-windows-setup.exe" || mf.files[0].url !== "whale-windows-setup.exe") throw new Error("Pre-submit latest.yml unexpected path/url");
             if (mf.sha512 !== actualSha512 || mf.files[0].sha512 !== actualSha512) throw new Error("Pre-submit latest.yml sha512 mismatch");
             if (mf.files[0].size !== installerBytes.length) throw new Error(`Pre-submit latest.yml size ${mf.files[0].size} !== ${installerBytes.length}`);
-            const bmPath = "dist/orca-windows-setup.exe.blockmap";
-            if (!fs.existsSync(bmPath)) throw new Error("Pre-submit missing dist/orca-windows-setup.exe.blockmap");
+            const bmPath = "dist/whale-windows-setup.exe.blockmap";
+            if (!fs.existsSync(bmPath)) throw new Error("Pre-submit missing dist/whale-windows-setup.exe.blockmap");
             const bmSize = fs.statSync(bmPath).size;
             if (mf.files[0].blockMapSize !== undefined && mf.files[0].blockMapSize !== bmSize) {
               throw new Error(`Pre-submit latest.yml blockMapSize ${mf.files[0].blockMapSize} !== ${bmSize}`);
@@ -1576,8 +1576,8 @@ jobs:
               fs.readSync(afd, pkgBuf, 0, pkgNode.size, dataOffset + Number(pkgNode.offset));
               const asarPkg = JSON.parse(pkgBuf.toString("utf8"));
               if (asarPkg.version !== builtVersion) throw new Error(`Pre-submit app.asar version ${asarPkg.version} !== ${builtVersion}`);
-              if (versionOverride && asarPkg.orcaE2eTestBuild !== true) {
-                throw new Error("Pre-submit app.asar missing orcaE2eTestBuild=true");
+              if (versionOverride && asarPkg.whaleE2eTestBuild !== true) {
+                throw new Error("Pre-submit app.asar missing whaleE2eTestBuild=true");
               }
             } finally {
               fs.closeSync(afd);
@@ -1597,7 +1597,7 @@ jobs:
           $isStandIn = $env:SIGNING_POLICY -eq 'dry-run-standin'
           $requireValid = $env:SIGNING_POLICY -eq 'release-signing'
           $targets = @(Get-Content 'inner-signing-list.txt')
-          foreach ($req in @('Orca.exe', 'resources\bin\orca.exe', 'resources\bin\orca-agent-hook.exe')) {
+          foreach ($req in @('Whale.exe', 'resources\bin\whale.exe', 'resources\bin\whale-agent-hook.exe')) {
             if ($targets -notcontains $req) { $targets += $req }
           }
           foreach ($rel in $targets) {
@@ -1622,8 +1622,8 @@ jobs:
         id: upload-unsigned-installer
         uses: actions/upload-artifact@v7
         with:
-          name: orca-windows-installer-unsigned-${{ github.run_id }}
-          path: dist/orca-windows-setup.exe
+          name: whale-windows-installer-unsigned-${{ github.run_id }}
+          path: dist/whale-windows-setup.exe
           compression-level: 0
           if-no-files-found: error
           overwrite: false
@@ -1640,7 +1640,7 @@ jobs:
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           organization-id: c37aa192-a27a-4377-9c90-5d6c95912dc0
-          project-slug: orca
+          project-slug: whale
           signing-policy-slug: ${{ inputs.signing-policy-slug || 'test-signing' }}
           artifact-configuration-slug: github-actions-windows-installer
           github-artifact-id: ${{ steps.upload-unsigned-installer.outputs.artifact-id }}
@@ -1679,7 +1679,7 @@ jobs:
           } else {
             'unknown'
           }
-          $message = "Orca Windows rehearsal ``$($env:TAG)`` installer signing request (x64, 2 of 2) is ready for SignPath approval.`nSource: $commitLink$prText · cut by $cutBy`n<$requestUrl|Open x64 installer SignPath request>`n<$($env:GITHUB_RUN_URL)|Open GitHub Actions run>"
+          $message = "Whale Windows rehearsal ``$($env:TAG)`` installer signing request (x64, 2 of 2) is ready for SignPath approval.`nSource: $commitLink$prText · cut by $cutBy`n<$requestUrl|Open x64 installer SignPath request>`n<$($env:GITHUB_RUN_URL)|Open GitHub Actions run>"
           $payload = @{
             text = $message
             blocks = @(
@@ -1750,13 +1750,13 @@ jobs:
           BUILT_VERSION: ${{ needs.build-unsigned.outputs.built_version }}
         run: |
           $ErrorActionPreference = 'Stop'
-          $signedInstaller = Get-ChildItem -Path signed-windows -Recurse -File -Filter 'orca-windows-setup.exe' | Select-Object -First 1
+          $signedInstaller = Get-ChildItem -Path signed-windows -Recurse -File -Filter 'whale-windows-setup.exe' | Select-Object -First 1
           if ($null -eq $signedInstaller) {
             throw 'Signed Windows installer was not returned by SignPath.'
           }
-          Copy-Item -Path $signedInstaller.FullName -Destination 'dist/orca-windows-setup.exe' -Force
-          $wsExe = (Resolve-Path 'dist/orca-windows-setup.exe').Path
-          $wsBlockmap = Join-Path (Resolve-Path 'dist').Path 'orca-windows-setup.exe.blockmap'
+          Copy-Item -Path $signedInstaller.FullName -Destination 'dist/whale-windows-setup.exe' -Force
+          $wsExe = (Resolve-Path 'dist/whale-windows-setup.exe').Path
+          $wsBlockmap = Join-Path (Resolve-Path 'dist').Path 'whale-windows-setup.exe.blockmap'
           Push-Location 'source-tree'
           try {
             node config/scripts/desktop-distribution/windows/generate-windows-blockmap.mjs $wsExe $wsBlockmap
@@ -1765,8 +1765,8 @@ jobs:
             Pop-Location
           }
 
-          $installer = Get-Item 'dist/orca-windows-setup.exe'
-          $blockmap = Get-Item 'dist/orca-windows-setup.exe.blockmap'
+          $installer = Get-Item 'dist/whale-windows-setup.exe'
+          $blockmap = Get-Item 'dist/whale-windows-setup.exe.blockmap'
           $stream = [System.IO.File]::OpenRead($installer.FullName)
           try {
             $sha512 = [System.Security.Cryptography.SHA512]::Create()
@@ -1828,7 +1828,7 @@ jobs:
             const mf = parseYaml(fs.readFileSync("dist/latest.yml", "utf8"));
             if (mf.version !== process.env.BUILT_VERSION) throw new Error(`Manifest version mismatch: ${mf.version} !== ${process.env.BUILT_VERSION}`);
             if (!Array.isArray(mf.files) || mf.files.length !== 1) throw new Error("Expected 1 files entry");
-            if (mf.files[0].url !== "orca-windows-setup.exe" || mf.path !== "orca-windows-setup.exe") throw new Error("Unexpected url/path");
+            if (mf.files[0].url !== "whale-windows-setup.exe" || mf.path !== "whale-windows-setup.exe") throw new Error("Unexpected url/path");
             if (mf.files[0].sha512 !== process.env.EXPECTED_SHA512 || mf.sha512 !== process.env.EXPECTED_SHA512) throw new Error("SHA-512 postcondition failed");
             if (mf.files[0].size !== Number(process.env.EXPECTED_SIZE)) throw new Error("Size postcondition failed");
             if (mf.files[0].blockMapSize !== Number(process.env.EXPECTED_BLOCKMAP_SIZE)) throw new Error("blockMapSize postcondition failed");
@@ -1892,7 +1892,7 @@ jobs:
             }
           }
 
-          Test-Signature 'installer: orca-windows-setup.exe' 'dist/orca-windows-setup.exe'
+          Test-Signature 'installer: whale-windows-setup.exe' 'dist/whale-windows-setup.exe'
 
           $7zaOutput = node config/scripts/archives/seven-zip/resolve-7za-path.mjs
           $7zaExitCode = $LASTEXITCODE
@@ -1904,7 +1904,7 @@ jobs:
             throw "The 7za resolver returned an invalid path for the signing rehearsal: $7za"
           }
           New-Item -ItemType Directory -Path extracted-app -Force | Out-Null
-          & $7za x 'dist/orca-windows-setup.exe' '-oextracted-app' -y | Out-Null
+          & $7za x 'dist/whale-windows-setup.exe' '-oextracted-app' -y | Out-Null
 
           $root = Resolve-Path 'extracted-app'
 
@@ -1927,12 +1927,12 @@ jobs:
             if ($LASTEXITCODE -ne 0) { $failures.Add('final signed installer app-update.yml or version verification failed') }
           }
 
-          $signedUninstaller = Join-Path $env:RUNNER_TEMP 'uninstaller-signing\signed\orca-uninstaller.exe'
+          $signedUninstaller = Join-Path $env:RUNNER_TEMP 'uninstaller-signing\signed\whale-uninstaller.exe'
           $receipt = "$signedUninstaller.embedded-sha256"
           if (-not (Test-Path -LiteralPath $receipt)) {
             $failures.Add('the sign hook did not embed the signed uninstaller into the rebuilt installer')
           } else {
-            Test-Signature 'relayed: orca-uninstaller.exe' $signedUninstaller
+            Test-Signature 'relayed: whale-uninstaller.exe' $signedUninstaller
             Copy-Item -LiteralPath $receipt -Destination 'uninstaller.embedded-sha256' -Force
           }
 
@@ -1941,13 +1941,13 @@ jobs:
           $full7z = 'C:\Program Files\7-Zip\7z.exe'
           if (Test-Path -LiteralPath $full7z) {
             New-Item -ItemType Directory -Path nsis-extract -Force | Out-Null
-            & $full7z x -tnsis 'dist/orca-windows-setup.exe' '-onsis-extract' -y 2>&1 | Out-Null
+            & $full7z x -tnsis 'dist/whale-windows-setup.exe' '-onsis-extract' -y 2>&1 | Out-Null
             $installedUninstaller = Get-ChildItem -Path nsis-extract -Recurse -File -Filter 'Uninstall*.exe' -ErrorAction SilentlyContinue |
               Select-Object -First 1
             if ($null -ne $installedUninstaller -and $null -ne $expectedDigest) {
               $shippedDigest = (Get-FileHash -LiteralPath $installedUninstaller.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
               if ($shippedDigest -eq $expectedDigest) {
-                Test-Signature "shipped: Uninstall Orca.exe (via 7-Zip NSIS)" $installedUninstaller.FullName
+                Test-Signature "shipped: Uninstall Whale.exe (via 7-Zip NSIS)" $installedUninstaller.FullName
               } else {
                 Write-Host "7-Zip NSIS output digest differed ($shippedDigest vs $expectedDigest); deferring ground-truth install check to secretless verify-installed-uninstaller job."
               }
@@ -1955,7 +1955,7 @@ jobs:
           }
 
           $targets = @(Get-Content 'inner-signing-list.txt')
-          foreach ($requiredTarget in @('Orca.exe', 'resources\bin\orca.exe', 'resources\bin\orca-agent-hook.exe')) {
+          foreach ($requiredTarget in @('Whale.exe', 'resources\bin\whale.exe', 'resources\bin\whale-agent-hook.exe')) {
             if ($targets -notcontains $requiredTarget) { $targets += $requiredTarget }
           }
           foreach ($relative in $targets) {
@@ -2017,8 +2017,8 @@ jobs:
           )
           if ($env:SIGNED_VERIFIED -eq 'true') {
             foreach ($signedFile in @(
-              'dist/orca-windows-setup.exe',
-              'dist/orca-windows-setup.exe.blockmap',
+              'dist/whale-windows-setup.exe',
+              'dist/whale-windows-setup.exe.blockmap',
               'dist/latest.yml',
               'dist/stable.yml'
             )) {
@@ -2031,7 +2031,7 @@ jobs:
             }
           }
 
-          $exeOut = Join-Path $outDir 'orca-windows-setup.exe'
+          $exeOut = Join-Path $outDir 'whale-windows-setup.exe'
           $exeSha256 = $null
           $exeSha512 = $null
           $exeSize = $null
@@ -2085,7 +2085,7 @@ jobs:
           overwrite: false
 
   # Secretless post-signing verification: silently installs the signed installer on a clean runner
-  # with zero credentials to verify the installed Uninstall Orca.exe digest and signature.
+  # with zero credentials to verify the installed Uninstall Whale.exe digest and signature.
   verify-installed-uninstaller:
     needs:
       - quota-gate
@@ -2106,11 +2106,11 @@ jobs:
         shell: pwsh
         env:
           SIGNING_POLICY: ${{ inputs.signing-policy-slug || 'test-signing' }}
-          ORCA_BACKGROUND_LAUNCH: '1'
+          WHALE_BACKGROUND_LAUNCH: '1'
         run: |
           $ErrorActionPreference = 'Stop'
           $dir = Join-Path $env:RUNNER_TEMP 'verify-rehearsal'
-          $installer = Join-Path $dir 'orca-windows-setup.exe'
+          $installer = Join-Path $dir 'whale-windows-setup.exe'
           $receipt = Join-Path $dir 'uninstaller.embedded-sha256'
           if (-not (Test-Path -LiteralPath $installer -PathType Leaf)) {
             throw "Missing signed installer $installer"
@@ -2123,20 +2123,20 @@ jobs:
             throw 'Silent install timed out after 5 minutes.'
           }
           for ($i = 0; $i -lt 20; $i++) {
-            $running = @(Get-Process -Name 'Orca' -ErrorAction SilentlyContinue)
+            $running = @(Get-Process -Name 'Whale' -ErrorAction SilentlyContinue)
             if ($running.Count -gt 0) {
               $running | Stop-Process -Force -ErrorAction SilentlyContinue
               break
             }
             Start-Sleep -Milliseconds 500
           }
-          Get-Process -Name 'orca-terminal-daemon' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          Get-Process -Name 'whale-terminal-daemon' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
 
           $installedUninstaller = Get-ChildItem -Path "$env:LOCALAPPDATA\Programs" -Recurse -File -Filter 'Uninstall*.exe' -ErrorAction SilentlyContinue |
-            Where-Object { $_.FullName -like '*Orca*' } |
+            Where-Object { $_.FullName -like '*Whale*' } |
             Select-Object -First 1
           if ($null -eq $installedUninstaller) {
-            throw 'Installed Uninstall Orca.exe not found after silent install.'
+            throw 'Installed Uninstall Whale.exe not found after silent install.'
           }
           if ($null -ne $expectedDigest) {
             $actualDigest = (Get-FileHash -LiteralPath $installedUninstaller.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
@@ -2192,7 +2192,7 @@ jobs:
           fi
           PAYLOAD="$(node -e '
             const lines = [
-              `Orca Windows signing rehearsal \`${process.env.TAG}\` failed (sign-and-verify=${process.env.SIGN_RESULT}, verify-installed-uninstaller=${process.env.VERIFY_RESULT}).`,
+              `Whale Windows signing rehearsal \`${process.env.TAG}\` failed (sign-and-verify=${process.env.SIGN_RESULT}, verify-installed-uninstaller=${process.env.VERIFY_RESULT}).`,
               `<${process.env.GITHUB_RUN_URL}|Open failed GitHub Actions run>`,
             ];
             if (process.env.INNER_REQUEST_ID) {

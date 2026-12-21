@@ -30,9 +30,9 @@ jobs:
       - name: Rebuild shadow selection
         if: inputs.rebuild_plan
         env:
-          ORCA_UNIT_SELECTION_MODE: shadow
-          ORCA_PULL_REQUEST_DRAFT: ${{ github.event.pull_request.draft }}
-          ORCA_UNIT_FULL_SHARD_COUNT: ${{ vars.ORCA_UNIT_FULL_SHARD_COUNT || '32' }}
+          WHALE_UNIT_SELECTION_MODE: shadow
+          WHALE_PULL_REQUEST_DRAFT: ${{ github.event.pull_request.draft }}
+          WHALE_UNIT_FULL_SHARD_COUNT: ${{ vars.WHALE_UNIT_FULL_SHARD_COUNT || '32' }}
         run: node config/scripts/ci/unit-selection/ci-unit-plan.mjs
       - uses: actions/download-artifact@v8
         with:

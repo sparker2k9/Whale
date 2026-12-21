@@ -6,7 +6,7 @@ const healthy = { socket_open: 400, refuse_401: 3, refuse_country: 0, keys_unava
 type Row = typeof healthy
 const env: WakeAlertsEnv = {
   ACCOUNT_ID: 'acct',
-  DATASET: 'orca_connector_wake_test',
+  DATASET: 'whale_connector_wake_test',
   ENVIRONMENT: 'test',
   AE_READ_TOKEN: 'token',
   ALERT_WEBHOOK_URL: 'https://hook.test/post',
@@ -122,8 +122,8 @@ describe('wake alerts', () => {
   })
 
   it('reads Cloudflare errors for the wake Worker, never the relay edge', async () => {
-    expect((await run({})).graphqlScript).toBe('orca-connector-wake')
-    expect((await run({}, {}, { env: { CF_SCRIPT_NAME: 'orca-connector-wake-staging' } })).graphqlScript).toBe('orca-connector-wake-staging')
+    expect((await run({})).graphqlScript).toBe('whale-connector-wake')
+    expect((await run({}, {}, { env: { CF_SCRIPT_NAME: 'whale-connector-wake-staging' } })).graphqlScript).toBe('whale-connector-wake-staging')
   })
 
   it('fires cloudflare-errors from the GraphQL counts', async () => {
@@ -278,7 +278,7 @@ describe('wake alerts', () => {
     expect(line).toMatch(/^cloudflare analytics read failed \{/)
     expect(line).not.toMatch(/acct|token/)
     const logged = JSON.parse(line.slice(line.indexOf('{')))
-    expect(logged).toMatchObject({ reason: 'cloudflare analytics query returned errors', script: 'orca-connector-wake', status: 200, errors: [{ path: ['viewer', 'accounts'], code: 'authz' }] })
+    expect(logged).toMatchObject({ reason: 'cloudflare analytics query returned errors', script: 'whale-connector-wake', status: 200, errors: [{ path: ['viewer', 'accounts'], code: 'authz' }] })
     expect(logged.errors[0].message).toMatch(/^account \[redacted\] rejected key \[redacted\] x+…$/)
     expect(logged.errors[0].message).toHaveLength(200)
 

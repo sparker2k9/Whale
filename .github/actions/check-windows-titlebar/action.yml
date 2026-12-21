@@ -9,7 +9,7 @@ runs:
     - name: Check Windows title bar
       shell: bash
       env:
-        ORCA_BACKGROUND_LAUNCH: '1'
+        WHALE_BACKGROUND_LAUNCH: '1'
       run: node tests/windows-titlebar/check.mjs
     - uses: actions/upload-artifact@v7
       if: always()

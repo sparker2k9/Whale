@@ -1,6 +1,6 @@
 name: Hourly macOS Dev Build
 
-# Publish signed/notarized main builds to orca-hourly; notarization preserves TCC grants across updates. PR/release gates own validation. Separate repo avoids hourly tags crowding stable/RC Atom entries. Provision shared HOURLY_RELEASE_APP_ID/private key with setup-hourly-release-token.sh and App write access there. Refresh one-hour token after read-only build; a retry may still outlive it, leaving only an invisible draft whose build number remains reserved until manifests validate.
+# Publish signed/notarized main builds to whale-hourly; notarization preserves TCC grants across updates. PR/release gates own validation. Separate repo avoids hourly tags crowding stable/RC Atom entries. Provision shared HOURLY_RELEASE_APP_ID/private key with setup-hourly-release-token.sh and App write access there. Refresh one-hour token after read-only build; a retry may still outlive it, leaving only an invisible draft whose build number remains reserved until manifests validate.
 
 on:
   schedule:
@@ -22,14 +22,14 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  HOURLY_REPO: stablyai/orca-hourly
+  HOURLY_REPO: sparker2k9/Whale-hourly
   # Keep ~3 days of history so a regression can be bisected across a weekend.
   HOURLY_RETAIN_COUNT: 72
 
 jobs:
   # Avoid occupying the limited Mac pool when main has not moved.
   preflight:
-    if: github.repository == 'stablyai/orca'
+    if: github.repository == 'sparker2k9/Whale'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -42,8 +42,8 @@ jobs:
         with:
           app-id: ${{ secrets.HOURLY_RELEASE_APP_ID }}
           private-key: ${{ secrets.HOURLY_RELEASE_APP_PRIVATE_KEY }}
-          owner: stablyai
-          repositories: orca-hourly
+          owner: sparker2k9
+          repositories: whale-hourly
           permission-contents: read
 
       - name: Check whether main moved since the last hourly
@@ -82,17 +82,17 @@ jobs:
           fi
 
   # Reuse a qualified template when main's commit was already qualified (e.g. force dispatch or prior release/adhoc).
-  orcad-template:
+  whaled-template:
     needs: preflight
     if: needs.preflight.outputs.should_build == 'true'
     permissions:
       contents: read
       actions: read
-    uses: ./.github/workflows/qualified-orcad-template.yml
+    uses: ./.github/workflows/qualified-whaled-template.yml
     with:
       ref: ${{ needs.preflight.outputs.head_sha }}
       reuse_windows_prebuild_cache: true
-      standalone_bun: ${{ vars.ORCA_ORCAD_STANDALONE_BUN == 'true' }}
+      standalone_bun: ${{ vars.WHALE_WHALED_STANDALONE_BUN == 'true' }}
 
   release-javascript:
     needs: preflight
@@ -127,7 +127,7 @@ jobs:
             /config/scripts/release/versioning/
             /config/scripts/hourly-build-version.mjs
           sparse-checkout-cone-mode: false
-          # Read this repo without persisted credentials; write orca-hourly via env App token (zizmor: artipacked).
+          # Read this repo without persisted credentials; write whale-hourly via env App token (zizmor: artipacked).
           persist-credentials: false
 
       - name: Mint hourly repo token
@@ -136,8 +136,8 @@ jobs:
         with:
           app-id: ${{ secrets.HOURLY_RELEASE_APP_ID }}
           private-key: ${{ secrets.HOURLY_RELEASE_APP_PRIVATE_KEY }}
-          owner: stablyai
-          repositories: orca-hourly
+          owner: sparker2k9
+          repositories: whale-hourly
 
       - name: Setup Node.js
         uses: actions/setup-node@v6
@@ -168,7 +168,7 @@ jobs:
             --jq '.[].tagName' || true)"
           published="$main_tags"$'\n'"$channel_tags"
           echo "Published version sources: $(grep -c . <<<"$main_tags" || true) main tags, $(grep -c . <<<"$channel_tags" || true) channel tags"
-          ORCA_PUBLISHED_VERSIONS="$published" ORCA_HOURLY_RELEASE_NAMES="$names" \
+          WHALE_PUBLISHED_VERSIONS="$published" WHALE_HOURLY_RELEASE_NAMES="$names" \
             node "$(if [ -f config/scripts/release/versioning/hourly-build-version.mjs ]; then printf %s config/scripts/release/versioning/hourly-build-version.mjs; else printf %s config/scripts/hourly-build-version.mjs; fi)" \
             >"$RUNNER_TEMP/hourly-identity.txt"
           grep -E '^(version|build_number)=' "$RUNNER_TEMP/hourly-identity.txt"
@@ -199,15 +199,15 @@ jobs:
             --draft \
             --notes "Automated hourly macOS, Windows, and Linux dev build from commit \`$short_sha\`.
 
-          Built from [\`stablyai/orca@$short_sha\`](https://github.com/stablyai/orca/commit/$SHA).
+          Built from [\`sparker2k9/Whale@$short_sha\`](https://github.com/sparker2k9/Whale/commit/$SHA).
 
           **Unvetted.** No tests ran. The macOS build is signed and notarized like a
-          release, so it installs through Orca's in-app updater and opens from a manual
+          release, so it installs through Whale's in-app updater and opens from a manual
           download without a Gatekeeper prompt — but nothing here has been reviewed.
 
           **Windows builds are unsigned.** They install and update normally once you
           are on one, but a signed Stable or RC build cannot install one through the
-          in-app updater — download \`orca-windows-setup.exe\` below and run it once
+          in-app updater — download \`whale-windows-setup.exe\` below and run it once
           (SmartScreen will warn about an unknown publisher). Every later switch,
           including back to Stable, works in-app from there."
           echo "tag=$TAG" >>"$GITHUB_OUTPUT"
@@ -238,7 +238,7 @@ jobs:
           ref: ${{ needs.preflight.outputs.head_sha }}
           # Version helpers only read HEAD; published versions come from git tags.
           fetch-depth: 1
-          # Read this repo without persisted credentials; write orca-hourly via env App token (zizmor: artipacked).
+          # Read this repo without persisted credentials; write whale-hourly via env App token (zizmor: artipacked).
           persist-credentials: false
 
       - name: Setup pnpm
@@ -253,13 +253,13 @@ jobs:
       # Cache bundled host Node by exact pin without restore keys.
       - name: Locate the pinned Node runtime cache
         shell: bash
-        run: echo "ORCA_NODE_RUNTIME_CACHE_DIR=$HOME/Library/Caches/orca-node-runtime" >>"$GITHUB_ENV"
+        run: echo "WHALE_NODE_RUNTIME_CACHE_DIR=$HOME/Library/Caches/whale-node-runtime" >>"$GITHUB_ENV"
 
       - name: Cache the pinned Node runtime
         uses: actions/cache@v5
         with:
-          path: ~/Library/Caches/orca-node-runtime
-          key: orca-node-runtime-mac-${{ matrix.arch }}-${{ hashFiles('src/shared/node-runtime/node-runtime-pin.ts') }}
+          path: ~/Library/Caches/whale-node-runtime
+          key: whale-node-runtime-mac-${{ matrix.arch }}-${{ hashFiles('src/shared/node-runtime/node-runtime-pin.ts') }}
 
       - name: Resolve electron-builder download versions
         id: eb-versions
@@ -294,7 +294,7 @@ jobs:
       - uses: ./.github/actions/install-mobile-dependencies
         if: needs.release-javascript.outputs.supported != 'true'
 
-      # Require cert before expensive build; signing enables installation over existing Orca.
+      # Require cert before expensive build; signing enables installation over existing Whale.
       - name: Verify macOS signing environment
         run: node config/scripts/desktop-distribution/macos/verify-macos-release-env.mjs
         env:
@@ -327,7 +327,7 @@ jobs:
 
       - name: Build app
         run: |
-          if [ -n "$ORCA_RELEASE_JAVASCRIPT_SOURCE_SHA" ]; then
+          if [ -n "$WHALE_RELEASE_JAVASCRIPT_SOURCE_SHA" ]; then
             RELEASE_JAVASCRIPT_ARTIFACT='config/scripts/release/javascript-artifacts/release-javascript-artifact.mjs'
             if [ ! -f "$RELEASE_JAVASCRIPT_ARTIFACT" ]; then
               RELEASE_JAVASCRIPT_ARTIFACT='config/scripts/release-javascript-artifact.mjs'
@@ -339,18 +339,18 @@ jobs:
           fi
         env:
           NODE_OPTIONS: --max-old-space-size=4096
-          ORCA_REUSE_MACOS_NATIVE_HELPERS: ${{ steps.macos-native-helpers.outputs.cache-hit == 'true' && '1' || '' }}
-          ORCA_RELEASE_JAVASCRIPT_SOURCE_SHA: ${{ needs.release-javascript.outputs.supported == 'true' && needs.release-javascript.outputs.source_sha || '' }}
-          ORCA_RELEASE_JAVASCRIPT_BUILD_IDENTITY: dev
+          WHALE_REUSE_MACOS_NATIVE_HELPERS: ${{ steps.macos-native-helpers.outputs.cache-hit == 'true' && '1' || '' }}
+          WHALE_RELEASE_JAVASCRIPT_SOURCE_SHA: ${{ needs.release-javascript.outputs.supported == 'true' && needs.release-javascript.outputs.source_sha || '' }}
+          WHALE_RELEASE_JAVASCRIPT_BUILD_IDENTITY: dev
           # Unset dev identity so official-only stable/rc telemetry stays silent.
-          ORCA_DIAGNOSTICS_TOKEN_URL: https://orca.dev/diagnostics/token
+          WHALE_DIAGNOSTICS_TOKEN_URL: https://whale.dev/diagnostics/token
 
-      # Run Bun AOT build before waiting on orcad-template so checkout, install, app build, and Bun AOT overlap template qualification.
+      # Run Bun AOT build before waiting on whaled-template so checkout, install, app build, and Bun AOT overlap template qualification.
       - name: Build Bun AOT runtime asset (macOS ${{ matrix.arch }})
         uses: ./.github/actions/build-bun-aot-runtime-asset
 
-      # Overlap checkout/install/build with orcad-template; gate here before packaging.
-      - name: Wait for orcad template
+      # Overlap checkout/install/build with whaled-template; gate here before packaging.
+      - name: Wait for whaled template
         uses: actions/github-script@v8
         with:
           retries: 3
@@ -365,11 +365,11 @@ jobs:
                 const artifacts = await github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
                   ...context.repo, run_id: context.runId, per_page: 100
                 })
-                if (artifacts.some(artifact => artifact.name === 'orcad-template' && !artifact.expired)) return
+                if (artifacts.some(artifact => artifact.name === 'whaled-template' && !artifact.expired)) return
                 const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRun, {
                   ...context.repo, run_id: context.runId, filter: 'latest', per_page: 100
                 })
-                const lanes = jobs.filter(job => job.name.startsWith('orcad-template / '))
+                const lanes = jobs.filter(job => job.name.startsWith('whaled-template / '))
                 const failed = lanes.find(job => job.status === 'completed' && badConclusions.includes(job.conclusion))
                 if (failed) throw new Error(`Template qualification failed: ${failed.name} (${failed.conclusion})`)
                 consecutiveErrors = 0
@@ -380,20 +380,20 @@ jobs:
                 const headers = error?.response?.headers ?? {}
                 const resetMs = Number(headers['x-ratelimit-reset']) * 1000 - Date.now() + 2000
                 const delayMs = Math.max(pollIntervalMs, Math.min(Number.isFinite(resetMs) && resetMs > 0 ? resetMs : 60_000, 5 * 60_000))
-                core.warning(`Transient GitHub API error waiting for orcad-template (${status ?? error?.message}); retrying in ${Math.ceil(delayMs / 1000)}s`)
+                core.warning(`Transient GitHub API error waiting for whaled-template (${status ?? error?.message}); retrying in ${Math.ceil(delayMs / 1000)}s`)
                 await new Promise(resolve => setTimeout(resolve, Math.min(delayMs, Math.max(1000, deadline - Date.now()))))
                 continue
               }
               await new Promise(resolve => setTimeout(resolve, pollIntervalMs))
             }
-            throw new Error('Timed out waiting for orcad-template artifact.')
+            throw new Error('Timed out waiting for whaled-template artifact.')
 
       # After the app build so nothing that cleans out/ can drop it; electron-builder ships it.
-      - name: Download the orcad deployment template
+      - name: Download the whaled deployment template
         uses: actions/download-artifact@v8
         with:
-          name: orcad-template
-          path: out/orcad-template
+          name: whaled-template
+          path: out/whaled-template
 
       - name: Package and notarize this Mac architecture
         uses: nick-fields/retry@v4
@@ -402,13 +402,13 @@ jobs:
           timeout_minutes: 45
           max_attempts: 2
           retry_wait_seconds: 30
-          command: node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON "$(if [ -f config/scripts/orcad-distribution/prebuilds/pinned-node-downloads.mjs ]; then printf %s config/scripts/orcad-distribution/prebuilds/pinned-node-downloads.mjs; else printf %s config/scripts/pinned-node-downloads.mjs; fi)" darwin-${{ matrix.arch }} && node "$(if [ -f config/scripts/native-build/node-addons/ensure-native-runtime.mjs ]; then printf %s config/scripts/native-build/node-addons/ensure-native-runtime.mjs; else printf %s config/scripts/ensure-native-runtime.mjs; fi)" --runtime=electron && ORCA_MAC_HOURLY=1 pnpm exec electron-builder --config config/electron-builder.config.cjs --mac dmg zip --${{ matrix.arch }} --publish never
+          command: node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON "$(if [ -f config/scripts/whaled-distribution/prebuilds/pinned-node-downloads.mjs ]; then printf %s config/scripts/whaled-distribution/prebuilds/pinned-node-downloads.mjs; else printf %s config/scripts/pinned-node-downloads.mjs; fi)" darwin-${{ matrix.arch }} && node "$(if [ -f config/scripts/native-build/node-addons/ensure-native-runtime.mjs ]; then printf %s config/scripts/native-build/node-addons/ensure-native-runtime.mjs; else printf %s config/scripts/ensure-native-runtime.mjs; fi)" --runtime=electron && WHALE_MAC_HOURLY=1 pnpm exec electron-builder --config config/electron-builder.config.cjs --mac dmg zip --${{ matrix.arch }} --publish never
         env:
-          ORCA_HOURLY_BUILD_VERSION: ${{ needs.prepare-hourly-mac-release.outputs.version }}
-          ORCA_BUILD_COMMIT: ${{ needs.prepare-hourly-mac-release.outputs.commit }}
-          ORCA_REUSE_PREPARED_NATIVE_RUNTIME: '1'
+          WHALE_HOURLY_BUILD_VERSION: ${{ needs.prepare-hourly-mac-release.outputs.version }}
+          WHALE_BUILD_COMMIT: ${{ needs.prepare-hourly-mac-release.outputs.commit }}
+          WHALE_REUSE_PREPARED_NATIVE_RUNTIME: '1'
           # beforePack and afterPack fail the package when the template is absent.
-          ORCA_REQUIRE_ORCAD_TEMPLATE: '1'
+          WHALE_REQUIRE_WHALED_TEMPLATE: '1'
           CSC_LINK: ${{ secrets.MAC_CERTS }}
           CSC_KEY_PASSWORD: ${{ secrets.MAC_CERTS_PASSWORD }}
           # Require Apple id/app-specific password/team for notarization, separate from signing cert.
@@ -424,8 +424,8 @@ jobs:
           set -euo pipefail
           app_dir=dist/mac
           if [[ "$MAC_ARCH" == arm64 ]]; then app_dir=dist/mac-arm64; fi
-          codesign --verify --deep --strict "$app_dir/Orca.app"
-          xcrun stapler validate "$app_dir/Orca.app"
+          codesign --verify --deep --strict "$app_dir/Whale.app"
+          xcrun stapler validate "$app_dir/Whale.app"
 
       - name: Verify this architecture's updater files
         env:
@@ -444,8 +444,8 @@ jobs:
         with:
           app-id: ${{ secrets.HOURLY_RELEASE_APP_ID }}
           private-key: ${{ secrets.HOURLY_RELEASE_APP_PRIVATE_KEY }}
-          owner: stablyai
-          repositories: orca-hourly
+          owner: sparker2k9
+          repositories: whale-hourly
 
       - name: Upload verified architecture assets to the draft
         shell: bash
@@ -468,7 +468,7 @@ jobs:
         run: |
           set -euo pipefail
           shopt -s nullglob
-          assets=(.build/bun-aot-runtime/orca-runtime-*)
+          assets=(.build/bun-aot-runtime/whale-runtime-*)
           if (( ${#assets[@]} > 0 )); then
             gh release upload "$TAG" "${assets[@]}" --repo "$HOURLY_REPO" --clobber
           fi
@@ -504,8 +504,8 @@ jobs:
         with:
           app-id: ${{ secrets.HOURLY_RELEASE_APP_ID }}
           private-key: ${{ secrets.HOURLY_RELEASE_APP_PRIVATE_KEY }}
-          owner: stablyai
-          repositories: orca-hourly
+          owner: sparker2k9
+          repositories: whale-hourly
 
       - name: Require both architecture jobs
         env:
@@ -632,13 +632,13 @@ jobs:
     needs:
       - preflight
       - prepare-hourly-mac-release
-      - orcad-template
+      - whaled-template
       - release-javascript
     if: >-
       !cancelled() &&
       needs.preflight.outputs.should_build == 'true' &&
       needs.prepare-hourly-mac-release.result == 'success' &&
-      needs.orcad-template.result == 'success' &&
+      needs.whaled-template.result == 'success' &&
       needs.release-javascript.result == 'success'
     permissions:
       contents: read
@@ -650,7 +650,7 @@ jobs:
       tag: ${{ needs.prepare-hourly-mac-release.outputs.tag }}
       ref: ${{ needs.preflight.outputs.head_sha }}
       version: ${{ needs.prepare-hourly-mac-release.outputs.version }}
-      orcad_template: true
+      whaled_template: true
       stage_only: true
       javascript_source_sha: ${{ needs.release-javascript.outputs.supported == 'true' && needs.release-javascript.outputs.source_sha || '' }}
 
@@ -676,13 +676,13 @@ jobs:
     needs:
       - preflight
       - prepare-hourly-mac-release
-      - orcad-template
+      - whaled-template
       - release-javascript
     if: >-
       !cancelled() &&
       needs.preflight.outputs.should_build == 'true' &&
       needs.prepare-hourly-mac-release.result == 'success' &&
-      needs.orcad-template.result == 'success' &&
+      needs.whaled-template.result == 'success' &&
       needs.release-javascript.result == 'success'
     permissions:
       contents: read
@@ -694,7 +694,7 @@ jobs:
       tag: ${{ needs.prepare-hourly-mac-release.outputs.tag }}
       ref: ${{ needs.preflight.outputs.head_sha }}
       version: ${{ needs.prepare-hourly-mac-release.outputs.version }}
-      orcad_template: true
+      whaled_template: true
       stage_only: true
       javascript_source_sha: ${{ needs.release-javascript.outputs.supported == 'true' && needs.release-javascript.outputs.source_sha || '' }}
 

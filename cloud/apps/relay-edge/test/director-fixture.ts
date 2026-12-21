@@ -22,7 +22,7 @@ export function baseEnv(jwks: string): Record<string, unknown> {
     ADMIN_SIGNING_KEY: 'k'.repeat(40),
     ADMIN_ISSUER: 'https://director.test.invalid',
     RELAY_JWKS: jwks,
-    RELAY_JWT_AUDIENCE: 'orca-relay',
+    RELAY_JWT_AUDIENCE: 'whale-relay',
     PING_INTERVAL_MS: '30000',
     SILENCE_TIMEOUT_MS: '75000',
     ORPHAN_GRACE_MS: '30000'
@@ -43,7 +43,7 @@ export async function relaySigner(): Promise<RelaySigner> {
       new SignJWT({ prof: 'profile-1', relayHostId: host, purpose: 'host-control' })
         .setProtectedHeader({ alg: 'ES256', kid: 'k1' })
         .setSubject(user)
-        .setAudience('orca-relay')
+        .setAudience('whale-relay')
         .setExpirationTime('5m')
         .sign(key)
   }

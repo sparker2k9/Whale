@@ -123,7 +123,7 @@ describe('desktop: POST /v1/assign authOrigin', () => {
   const AUTH_ON = { DIRECTOR_FRONT_DOOR_AUTH: 'on' }
   const rawAssign = async (d: Director, country: string, capabilities?: string) => {
     const token = await signer.mint({ user: USER, host: HOST })
-    const headers: Record<string, string> = { authorization: `Bearer ${token}`, ...(capabilities ? { 'x-orca-host-capabilities': capabilities } : {}) }
+    const headers: Record<string, string> = { authorization: `Bearer ${token}`, ...(capabilities ? { 'x-whale-host-capabilities': capabilities } : {}) }
     const response = await d.fetchFrom(country)(`${DIRECTOR_URL}/v1/assign`, { method: 'POST', headers, body: JSON.stringify({ v: 1, relayHostId: HOST }) })
     expect(response.status).toBe(200)
     return response.json()

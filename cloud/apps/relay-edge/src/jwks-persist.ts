@@ -10,7 +10,7 @@ import { createLocalJWKSet, type FetchImplementation, type JSONWebKeySet, type J
 // may be held up to this long past its token's exp + 60 s grace, with reduced rights
 // (KEYS_UNAVAILABLE_AUTH_GRACE_MS, host-relay-base.ts).
 export const PERSISTED_JWKS_MAX_STALE_MS = 30 * 60 * 1000
-const STORED_AT_HEADER = 'x-orca-jwks-stored-at'
+const STORED_AT_HEADER = 'x-whale-jwks-stored-at'
 
 function edgeCache(): Cache | null {
   try {

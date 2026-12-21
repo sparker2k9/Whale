@@ -26,7 +26,7 @@ const RESUME_TOKEN = 'R'.repeat(43)
 const TOKEN = 't'.repeat(40)
 const LB_VARS = { INGRESS_TOKENS: TOKEN, INGRESS_ORIGINS: FRONT_DOOR_URL, INGRESS_SOURCE_CIDRS: '34.96.0.0/20' }
 // What the load balancer adds to every request it forwards.
-const LB_HEADERS = { [INGRESS_HEADER]: `v1s lb ${FRONT_DOOR_URL} ${TOKEN}`, 'cf-connecting-ip': '34.96.3.9', 'x-orca-client-ip': '198.51.100.7', 'x-orca-client-country': 'CN' }
+const LB_HEADERS = { [INGRESS_HEADER]: `v1s lb ${FRONT_DOOR_URL} ${TOKEN}`, 'cf-connecting-ip': '34.96.3.9', 'x-whale-client-ip': '198.51.100.7', 'x-whale-client-country': 'CN' }
 let signer: RelaySigner
 
 beforeAll(async () => {

@@ -1,6 +1,6 @@
-name: Windows packaged orcad serve switch E2E
+name: Windows packaged whaled serve switch E2E
 
-# D7 packaged Windows proof: relocated desktop daemon survives orcad serve adoption and desktop reattach, with settings writes after data-root ACL. Run install only on disposable CI; unpackaged E2E cannot exercise relocation.
+# D7 packaged Windows proof: relocated desktop daemon survives whaled serve adoption and desktop reattach, with settings writes after data-root ACL. Run install only on disposable CI; unpackaged E2E cannot exercise relocation.
 
 on:
   pull_request:
@@ -13,31 +13,31 @@ on:
       - '!src/main/daemon/executable-host/windows/testing/daemon-host-relocation.test-fixture.ts'
       - '!src/main/daemon/endpoint/publication/testing/daemon-endpoint-reachability-test-harness.ts'
       # D7 packages production entries; the unit jobs own these test roots.
-      - 'src/main/orcad/**'
-      - '!src/main/orcad/**/*.test.ts'
+      - 'src/main/whaled/**'
+      - '!src/main/whaled/**/*.test.ts'
       - 'src/cli/runtime/**'
       - '!src/cli/runtime/**/*.test.ts'
-      - 'src/shared/remote-runtime/serve-supervisor/orcad-local-serve-selection.ts'
+      - 'src/shared/remote-runtime/serve-supervisor/whaled-local-serve-selection.ts'
       - 'tests/tools/win-update-e2e/**'
-      - '.github/workflows/win-orcad-serve-switch-e2e.yml'
+      - '.github/workflows/win-whaled-serve-switch-e2e.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: win-orcad-serve-switch-e2e-${{ github.event.pull_request.number || github.ref }}
+  group: win-whaled-serve-switch-e2e-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
   serve-switch:
-    name: packaged Windows Electron/orcad serve switch (D7)
+    name: packaged Windows Electron/whaled serve switch (D7)
     if: github.event_name != 'pull_request' || github.event.pull_request.draft != true
     runs-on: windows-2022
     timeout-minutes: 75
     env:
       NODE_OPTIONS: --max-old-space-size=4096
-      ORCA_BACKGROUND_LAUNCH: '1'
+      WHALE_BACKGROUND_LAUNCH: '1'
 
     steps:
       - name: Parallelize Windows checkout and MSBuild
@@ -69,8 +69,8 @@ jobs:
       - name: Build Windows installer (unsigned)
         shell: bash
         env:
-          ORCA_REUSE_PREPARED_NATIVE_RUNTIME: '1'
-          ORCA_CI_MAIN_SOURCEMAPS: '0'
+          WHALE_REUSE_PREPARED_NATIVE_RUNTIME: '1'
+          WHALE_CI_MAIN_SOURCEMAPS: '0'
         run: |
           node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=electron
           pnpm run build:cli
@@ -81,36 +81,36 @@ jobs:
           pnpm exec electron-builder --config config/electron-builder.config.cjs --win --publish never
 
       # The win32-x64 template the harness drops into the install, which is where serve looks.
-      - uses: ./.github/actions/prepare-orcad-prebuilds
+      - uses: ./.github/actions/prepare-whaled-prebuilds
         with:
           resolve-windows-cache: 'true'
           restore-windows-cache: 'true'
       - uses: ./.github/actions/prepare-windows-cli-launcher
         with:
           arches: x64
-      - name: Build the win32-x64 orcad template
+      - name: Build the win32-x64 whaled template
         shell: bash
         env:
-          ORCA_REUSE_PREPARED_WINDOWS_SECURITY: 'true'
+          WHALE_REUSE_PREPARED_WINDOWS_SECURITY: 'true'
         run: |
           node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=node
           node config/scripts/native-build/windows/build-windows-process-tree-addon.mjs --arch=x64 --reuse-prepared-runtime
-          node config/scripts/orcad-distribution/template/build-orcad-template.mjs --targets win32-x64
+          node config/scripts/whaled-distribution/template/build-whaled-template.mjs --targets win32-x64
 
       - name: Switch serve hosts on the installed app's profile
         shell: bash
         run: |
           mkdir -p artifacts
           node tests/tools/win-update-e2e/serve-switch.mjs \
-            --installer dist/orca-windows-setup.exe \
-            --template out/orcad-template 2>&1 | tee artifacts/serve-switch.log
+            --installer dist/whale-windows-setup.exe \
+            --template out/whaled-template 2>&1 | tee artifacts/serve-switch.log
           exit "${PIPESTATUS[0]}"
 
       - name: Upload serve switch output
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: win-orcad-serve-switch-output
+          name: win-whaled-serve-switch-output
           path: artifacts/
           retention-days: 7
           if-no-files-found: warn

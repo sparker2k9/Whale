@@ -1,7 +1,7 @@
 name: Mobile Android Release
 
 # Release Android independently so App Store review cannot block its shipping cadence.
-# dev.orca.app ships on Google Play and as an APK on GitHub; both are the same Play-signed build.
+# dev.whale.app ships on Google Play and as an APK on GitHub; both are the same Play-signed build.
 on:
   push:
     tags:
@@ -51,14 +51,14 @@ jobs:
       # Play only accepts bundles signed with the upload key, and re-signs them with Google's app signing key.
       - name: Check upload key configuration
         env:
-          ORCA_ANDROID_KEYSTORE_BASE64: ${{ secrets.ORCA_ANDROID_KEYSTORE_BASE64 }}
-          ORCA_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ORCA_ANDROID_KEYSTORE_PASSWORD }}
-          ORCA_ANDROID_KEY_ALIAS: ${{ secrets.ORCA_ANDROID_KEY_ALIAS }}
-          ORCA_ANDROID_KEY_PASSWORD: ${{ secrets.ORCA_ANDROID_KEY_PASSWORD }}
+          WHALE_ANDROID_KEYSTORE_BASE64: ${{ secrets.WHALE_ANDROID_KEYSTORE_BASE64 }}
+          WHALE_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.WHALE_ANDROID_KEYSTORE_PASSWORD }}
+          WHALE_ANDROID_KEY_ALIAS: ${{ secrets.WHALE_ANDROID_KEY_ALIAS }}
+          WHALE_ANDROID_KEY_PASSWORD: ${{ secrets.WHALE_ANDROID_KEY_PASSWORD }}
         run: |
           set -euo pipefail
           missing=()
-          for name in ORCA_ANDROID_KEYSTORE_BASE64 ORCA_ANDROID_KEYSTORE_PASSWORD ORCA_ANDROID_KEY_ALIAS ORCA_ANDROID_KEY_PASSWORD; do
+          for name in WHALE_ANDROID_KEYSTORE_BASE64 WHALE_ANDROID_KEYSTORE_PASSWORD WHALE_ANDROID_KEY_ALIAS WHALE_ANDROID_KEY_PASSWORD; do
             if [ -z "${!name:-}" ]; then
               missing+=("$name")
             fi
@@ -100,29 +100,29 @@ jobs:
 
       - name: Decode upload keystore
         env:
-          ORCA_ANDROID_KEYSTORE_BASE64: ${{ secrets.ORCA_ANDROID_KEYSTORE_BASE64 }}
+          WHALE_ANDROID_KEYSTORE_BASE64: ${{ secrets.WHALE_ANDROID_KEYSTORE_BASE64 }}
         run: |
           set -euo pipefail
           umask 077
-          printf '%s' "$ORCA_ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/orca-release.keystore"
+          printf '%s' "$WHALE_ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/whale-release.keystore"
 
       - name: Build Play app bundle
         env:
-          ORCA_ANDROID_REQUIRE_RELEASE_SIGNING: 'true'
-          ORCA_ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/orca-release.keystore
-          ORCA_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ORCA_ANDROID_KEYSTORE_PASSWORD }}
-          ORCA_ANDROID_KEY_ALIAS: ${{ secrets.ORCA_ANDROID_KEY_ALIAS }}
-          ORCA_ANDROID_KEY_PASSWORD: ${{ secrets.ORCA_ANDROID_KEY_PASSWORD }}
+          WHALE_ANDROID_REQUIRE_RELEASE_SIGNING: 'true'
+          WHALE_ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/whale-release.keystore
+          WHALE_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.WHALE_ANDROID_KEYSTORE_PASSWORD }}
+          WHALE_ANDROID_KEY_ALIAS: ${{ secrets.WHALE_ANDROID_KEY_ALIAS }}
+          WHALE_ANDROID_KEY_PASSWORD: ${{ secrets.WHALE_ANDROID_KEY_PASSWORD }}
         run: cd android && ./gradlew bundleRelease --parallel --build-cache
 
       - name: Remove upload keystore
         if: always()
-        run: rm -f "$RUNNER_TEMP/orca-release.keystore"
+        run: rm -f "$RUNNER_TEMP/whale-release.keystore"
 
       - name: Upload AAB artifact
         uses: actions/upload-artifact@v7
         with:
-          name: orca-mobile-aab
+          name: whale-mobile-aab
           path: mobile/android/app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: error
 
@@ -152,7 +152,7 @@ jobs:
       - name: Download AAB artifact
         uses: actions/download-artifact@v8
         with:
-          name: orca-mobile-aab
+          name: whale-mobile-aab
           path: mobile/build/play
 
       - name: Setup Ruby and fastlane
@@ -164,13 +164,13 @@ jobs:
 
       - name: Write Play service account key
         env:
-          ORCA_PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.ORCA_PLAY_SERVICE_ACCOUNT_JSON }}
+          WHALE_PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.WHALE_PLAY_SERVICE_ACCOUNT_JSON }}
         run: |
           set -euo pipefail
           umask 077
           key="$RUNNER_TEMP/play-service-account.json"
-          printf '%s' "$ORCA_PLAY_SERVICE_ACCOUNT_JSON" > "$key"
-          echo "ORCA_PLAY_JSON_KEY_PATH=$key" >> "$GITHUB_ENV"
+          printf '%s' "$WHALE_PLAY_SERVICE_ACCOUNT_JSON" > "$key"
+          echo "WHALE_PLAY_JSON_KEY_PATH=$key" >> "$GITHUB_ENV"
 
       # Production promotion stays a manual step in Play Console.
       - name: Upload to the internal testing track
@@ -218,13 +218,13 @@ jobs:
 
       - name: Write Play service account key
         env:
-          ORCA_PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.ORCA_PLAY_SERVICE_ACCOUNT_JSON }}
+          WHALE_PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.WHALE_PLAY_SERVICE_ACCOUNT_JSON }}
         run: |
           set -euo pipefail
           umask 077
           key="$RUNNER_TEMP/play-service-account.json"
-          printf '%s' "$ORCA_PLAY_SERVICE_ACCOUNT_JSON" > "$key"
-          echo "ORCA_PLAY_JSON_KEY_PATH=$key" >> "$GITHUB_ENV"
+          printf '%s' "$WHALE_PLAY_SERVICE_ACCOUNT_JSON" > "$key"
+          echo "WHALE_PLAY_JSON_KEY_PATH=$key" >> "$GITHUB_ENV"
 
       # Fails unless the V3.0 signer is Google's Play app signing key.
       - name: Download and verify the Play-signed universal APK
@@ -256,7 +256,7 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v7
         with:
-          name: orca-mobile-apk
+          name: whale-mobile-apk
           path: |
             mobile/build/play/app-release.apk
             mobile/build/play/app-release.apk.sha256
@@ -345,13 +345,13 @@ jobs:
               fi
             fi
             if [ ! -s "$notes_file" ]; then
-              printf 'Orca Mobile Android %s\n' "$tag" > "$notes_file"
+              printf 'Whale Mobile Android %s\n' "$tag" > "$notes_file"
             fi
             write_notes_with_verification
 
             gh release create "$tag" \
               --repo "$GITHUB_REPOSITORY" \
-              --title "Orca Mobile Android $tag" \
+              --title "Whale Mobile Android $tag" \
               --prerelease \
               --latest=false \
               --notes-file "$notes_file" \

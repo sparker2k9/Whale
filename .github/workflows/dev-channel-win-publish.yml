@@ -26,7 +26,7 @@ concurrency:
 
 jobs:
   publish-win:
-    if: github.repository == 'stablyai/orca'
+    if: github.repository == 'sparker2k9/Whale'
     environment: adhoc-mac-build
     runs-on: ubuntu-latest
     timeout-minutes: 165
@@ -58,7 +58,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for required in orca-windows-setup.exe orca-windows-setup.exe.blockmap latest.yml; do
+          for required in whale-windows-setup.exe whale-windows-setup.exe.blockmap latest.yml; do
             if [[ ! -s "staged-windows/$required" ]]; then
               echo "::error::Missing or empty staged Windows artifact: $required"
               exit 1
@@ -92,8 +92,8 @@ jobs:
         with:
           app-id: ${{ secrets.HOURLY_RELEASE_APP_ID }}
           private-key: ${{ secrets.HOURLY_RELEASE_APP_PRIVATE_KEY }}
-          owner: stablyai
-          repositories: orca-${{ inputs.channel }}
+          owner: sparker2k9
+          repositories: whale-${{ inputs.channel }}
 
       - name: Confirm the target release is live
         shell: bash
@@ -101,7 +101,7 @@ jobs:
           GH_TOKEN: ${{ steps.app_token.outputs.token }}
         run: |
           set -euo pipefail
-          draft="$(gh release view "$TAG" --repo "stablyai/orca-$CHANNEL" --json isDraft --jq '.isDraft')"
+          draft="$(gh release view "$TAG" --repo "sparker2k9/Whale-$CHANNEL" --json isDraft --jq '.isDraft')"
           if [[ "$draft" != false ]]; then
             echo "::error::Release $TAG is not live; refusing to publish Windows artifacts."
             exit 1
@@ -113,7 +113,7 @@ jobs:
           timeout_minutes: 5
           max_attempts: 2
           retry_wait_seconds: 10
-          command: gh release upload "$TAG" staged-windows/orca-windows-setup.exe staged-windows/orca-windows-setup.exe.blockmap staged-windows/latest.yml --clobber --repo "stablyai/orca-$CHANNEL"
+          command: gh release upload "$TAG" staged-windows/whale-windows-setup.exe staged-windows/whale-windows-setup.exe.blockmap staged-windows/latest.yml --clobber --repo "sparker2k9/Whale-$CHANNEL"
         env:
           GH_TOKEN: ${{ steps.app_token.outputs.token }}
 
@@ -125,9 +125,9 @@ jobs:
         run: |
           set -euo pipefail
           shopt -s nullglob
-          assets=(staged-windows/orca-runtime-*)
+          assets=(staged-windows/whale-runtime-*)
           if (( ${#assets[@]} > 0 )); then
-            gh release upload "$TAG" "${assets[@]}" --clobber --repo "stablyai/orca-$CHANNEL"
+            gh release upload "$TAG" "${assets[@]}" --clobber --repo "sparker2k9/Whale-$CHANNEL"
           fi
 
       - name: Verify Windows update manifest published
@@ -136,8 +136,8 @@ jobs:
           GH_TOKEN: ${{ steps.app_token.outputs.token }}
         run: |
           set -euo pipefail
-          assets="$(gh release view "$TAG" --repo "stablyai/orca-$CHANNEL" --json assets --jq '.assets[].name')"
-          for required in latest.yml orca-windows-setup.exe orca-windows-setup.exe.blockmap; do
+          assets="$(gh release view "$TAG" --repo "sparker2k9/Whale-$CHANNEL" --json assets --jq '.assets[].name')"
+          for required in latest.yml whale-windows-setup.exe whale-windows-setup.exe.blockmap; do
             if ! grep -qx "$required" <<<"$assets"; then
               echo "::error::$TAG is missing $required; Windows could not install this build."
               exit 1
