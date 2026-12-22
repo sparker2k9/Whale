@@ -3,11 +3,11 @@ import { homedir } from 'node:os'
 import { join } from 'node:path'
 
 /**
- * One-time carry-forward after the Orca -> Whale rebrand: adopt the previous install's profile
- * data instead of starting empty. Only renames when the Whale target does not exist yet, so it
- * never overwrites newer data, and a failure is non-fatal (the app just starts with defaults).
+ * One-time carry-forward from the previous brand's install: adopt its profile data instead of
+ * starting empty. Only renames when the Whale target does not exist yet, so it never overwrites
+ * newer data, and a failure is non-fatal (the app just starts with defaults).
  */
-export function migrateLegacyOrcaDataRoots(appDataPath: string): void {
+export function migrateLegacyProfileRoots(appDataPath: string): void {
   const home = homedir()
   const legacy: readonly (readonly [string, string])[] = [
     [join(home, '.orca'), join(home, '.whale')],
@@ -27,7 +27,7 @@ export function migrateLegacyOrcaDataRoots(appDataPath: string): void {
         renameSync(source, target)
       }
     } catch (error) {
-      console.error('[startup] Legacy Orca data migration skipped:', error)
+      console.error('[startup] Legacy profile migration skipped:', error)
     }
   }
 }

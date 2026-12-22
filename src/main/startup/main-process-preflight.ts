@@ -92,7 +92,7 @@ import {
   handleMainProcessPreflightFailure
 } from './main-process-preflight-failure'
 import { ensureWindowsAppDataPath } from './windows-startup/windows-app-data-path'
-import { migrateLegacyOrcaDataRoots } from './legacy-orca-data-migration'
+import { migrateLegacyProfileRoots } from './legacy-profile-migration'
 
 export type MainProcessPreflightOptions = {
   focusExistingWindow: (request: { background?: boolean }) => void
@@ -116,7 +116,7 @@ function initializeMainProcessPreflight(options: MainProcessPreflightOptions): b
   // Resolve Windows appData before recovery/instance-lock steps can read userData.
   ensureWindowsAppDataPath(app)
   // Adopt the pre-rebrand install's data before any profile recovery or lock reads it.
-  migrateLegacyOrcaDataRoots(app.getPath('appData'))
+  migrateLegacyProfileRoots(app.getPath('appData'))
   if (runProfileStateRecoveryPreflight()) {
     return false
   }

@@ -172,15 +172,15 @@ overrides:
 pnpmfileChecksum: sha256-lFCdDJ2AaGSN2xM+bci/bqkT2K9B92Mupx5H1qmDicU=
 
 patchedDependencies:
-  '@xterm/addon-webgl@0.20.0-beta.333': faa812df61708f22d551502fb599839db2521c07ab9d7401a554fd6ca2d75383
+  '@xterm/addon-webgl@0.20.0-beta.333': 49cb8d77519759fba2576cf347f0fc6053d4595b14a56bbfb167dd503cfa8eec
   braces@3.0.3: c07bb14cec04bc891e1fe529720444cc9729a25117f9aaf24253cfe3132a34fd
   deepmerge@4.3.1: 5371a4fe16a3e7446d4718575820cf706b1ccafa19d2f5eeea9225df692f07b5
   picomatch@2.3.2: 1b0c918c7e8adbecf3de8436239bca899127fd7f80fdfa49dfbe76b352a0e254
   picomatch@4.0.7: 7c143f96c9f5a7cdcd18331c90fbedd016aef8b782982a2a6a015fa4087bf28c
   react-native-gesture-handler@3.4.0: 95cdc761c414c82017e83503b4529c11b96fd01560572189de12fc5bb5b41154
-  react-native-libsodium@1.7.0: e46ed1b8a9457ecdf094ecaaac179ecd2c1acb82d068e15687c1ba26902d8d3b
-  react-native-webview@14.0.1: d6807755ae92e65868534baef3aa3a33a644cc95c7e913e2ea35139551c44e9f
-  react-native@0.88.2: 421ceb99c80d69a601533b52fddf89690883eec999872e23e6d55ee25da30665
+  react-native-libsodium@1.7.0: a1f5386f710dae80dfe666e5ac88c6780feecc8a03602f84db197f7627ba17ab
+  react-native-webview@14.0.1: 0a3a8a231e7d036b2710c3fd436dd14ef4cd6bf2af0573e17685707ffc156bb0
+  react-native@0.88.2: cf6b58ceceba3050f73faab16df9366b69ce3cb95af72dea606fcde4574da718
   sprintf-js@1.1.3: 05316a8b01f155fe19a1e0cb4042c81d43d798a76755c407684e1199a18b1e08
 
 importers:
