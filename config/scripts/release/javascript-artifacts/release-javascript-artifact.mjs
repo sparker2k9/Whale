@@ -74,7 +74,11 @@ export function releaseJavascriptConfiguration(root, env = process.env) {
     assert(!env.WHALE_POSTHOG_WRITE_KEY, 'Development bundle must not set a release telemetry key')
   } else {
     assert.equal(env.WHALE_BUILD_IDENTITY, identity, 'Release build identity differs from version')
-    assert(env.WHALE_POSTHOG_WRITE_KEY, 'Missing release telemetry key')
+    // Forks without a PostHog project may opt out explicitly; official builds keep the hard fail.
+    assert(
+      env.WHALE_POSTHOG_WRITE_KEY || env.WHALE_RELEASE_ALLOW_MISSING_TELEMETRY,
+      'Missing release telemetry key (set WHALE_RELEASE_ALLOW_MISSING_TELEMETRY=1 to build without telemetry)'
+    )
   }
   assert(env.WHALE_DIAGNOSTICS_TOKEN_URL, 'Missing release diagnostics URL')
   return {
@@ -83,7 +87,10 @@ export function releaseJavascriptConfiguration(root, env = process.env) {
     packageManager,
     identity,
     diagnosticsTokenUrl: env.WHALE_DIAGNOSTICS_TOKEN_URL,
-    telemetryKeySha256: identity === 'dev' ? null : sha256(env.WHALE_POSTHOG_WRITE_KEY)
+    telemetryKeySha256:
+      identity === 'dev' || !env.WHALE_POSTHOG_WRITE_KEY
+        ? null
+        : sha256(env.WHALE_POSTHOG_WRITE_KEY)
   }
 }
 

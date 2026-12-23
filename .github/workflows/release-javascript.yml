@@ -104,6 +104,7 @@ jobs:
           WHALE_RELEASE_JAVASCRIPT_BUILD_IDENTITY: ${{ inputs.dev_build && 'dev' || '' }}
           WHALE_DIAGNOSTICS_TOKEN_URL: https://whale.dev/diagnostics/token
           WHALE_POSTHOG_WRITE_KEY: ${{ !inputs.dev_build && secrets.WHALE_POSTHOG_WRITE_KEY || '' }}
+          WHALE_RELEASE_ALLOW_MISSING_TELEMETRY: ${{ (!inputs.dev_build && secrets.WHALE_POSTHOG_WRITE_KEY == '') && '1' || '' }}
         run: |
           # Use parallel electron-vite targets on official releases too when the ref defines the script.
           if node -e 'process.exit(require("./package.json").scripts?.["build:release:javascript:parallel"] ? 0 : 1)'; then

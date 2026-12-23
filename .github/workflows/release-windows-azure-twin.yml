@@ -423,6 +423,7 @@ jobs:
           WHALE_BUILD_IDENTITY: ${{ inputs.mode == 'release' && 'stable' || '' }}
           WHALE_DIAGNOSTICS_TOKEN_URL: https://whale.dev/diagnostics/token
           WHALE_POSTHOG_WRITE_KEY: ${{ inputs.mode == 'release' && secrets.WHALE_POSTHOG_WRITE_KEY || '' }}
+          WHALE_RELEASE_ALLOW_MISSING_TELEMETRY: ${{ (inputs.mode == 'release' && secrets.WHALE_POSTHOG_WRITE_KEY == '') && '1' || '' }}
         run: |
           set -euo pipefail
           if [ "$SHARED_JAVASCRIPT" = "true" ]; then

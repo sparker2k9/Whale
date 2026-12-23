@@ -231,6 +231,7 @@ jobs:
           WHALE_RELEASE_JAVASCRIPT_SOURCE_SHA: ${{ inputs.javascript_source_sha }}
           WHALE_DIAGNOSTICS_TOKEN_URL: https://whale.dev/diagnostics/token
           WHALE_POSTHOG_WRITE_KEY: ${{ secrets.WHALE_POSTHOG_WRITE_KEY }}
+          WHALE_RELEASE_ALLOW_MISSING_TELEMETRY: ${{ secrets.WHALE_POSTHOG_WRITE_KEY == '' && '1' || '' }}
 
       # Keep the standalone runtime outside the app tree while the signed package builds.
       - name: Build Bun AOT runtime asset (macOS ${{ matrix.arch }})
