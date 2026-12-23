@@ -560,6 +560,9 @@ jobs:
           INPUT_REF: ${{ github.event_name == 'schedule' && 'main' || inputs.ref }}
           REPO: ${{ github.repository }}
           SERVER_URL: ${{ github.server_url }}
+          # Checkout above is persist-credentials: false; this private repo's
+          # fetch needs the read token, scoped to this step's env only.
+          RELEASE_READ_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           input_ref="${INPUT_REF:-main}"
@@ -570,6 +573,9 @@ jobs:
           echo "short_sha=$short_sha" >>"$GITHUB_OUTPUT"
 
           # Push the version bump to main only when cutting its exact tip; older/off-main refs publish tags only.
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0='http.https://github.com/.extraheader'
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$RELEASE_READ_TOKEN" | base64 -w0)"
           git fetch origin main --quiet
           main_sha="$(git rev-parse origin/main)"
           if [[ "$sha" == "$main_sha" ]]; then
