@@ -36,7 +36,21 @@ jobs:
       should_build: ${{ steps.freshness.outputs.should_build }}
       head_sha: ${{ steps.freshness.outputs.head_sha }}
     steps:
+      - name: Check hourly release app secret
+        id: app-secret-check
+        shell: bash
+        env:
+          HOURLY_RELEASE_APP_ID: ${{ secrets.HOURLY_RELEASE_APP_ID }}
+        run: |
+          if [ -n "$HOURLY_RELEASE_APP_ID" ]; then
+            echo "present=true" >>"$GITHUB_OUTPUT"
+          else
+            echo "present=false" >>"$GITHUB_OUTPUT"
+            echo "::warning::HOURLY_RELEASE_APP_ID is not configured; skipping hourly build. Provision with config/scripts/release/operations/setup-hourly-release-token.sh."
+          fi
+
       - name: Mint hourly repo token
+        if: steps.app-secret-check.outputs.present == 'true'
         id: app_token
         uses: actions/create-github-app-token@v2
         with:
@@ -47,6 +61,7 @@ jobs:
           permission-contents: read
 
       - name: Check whether main moved since the last hourly
+        if: steps.app-secret-check.outputs.present == 'true'
         id: freshness
         shell: bash
         env:
