@@ -56,8 +56,6 @@ import {
 } from '../browser/client-hosting/desktop-browser-bridge-protocol'
 import { MobileWebBundleChunkParamsSchema } from '../mobile-web-bundle/bundle-rpc-contract'
 import { MobileWebBundleLocaleCatalogParamsSchema } from '../mobile-web-bundle/locale-catalog-contract'
-import { WhaledMigrationBlobChunkRequestSchema } from '../whaled-migration/whaled-migration-blob-transfer'
-import { WhaledMigrationSnapshotChunkRequestSchema } from '../whaled-migration/whaled-migration-scrollback'
 import {
   WorkerDockAcknowledge,
   WorkerDockRead,
@@ -70,11 +68,6 @@ import {
   WorkerApprovalsUnsubscribeParams
 } from '../orchestration/orchestration-crew'
 import { PeerRunCancelParams } from '../orchestration/remote-owned-wire'
-import {
-  WhaledDeclareClientParamsSchema,
-  WhaledPeerDesktopsParamsSchema
-} from '../remote-runtime/whaled-lifecycle/whaled-peer-desktops-contract'
-import { WhaledTerminalCensusParamsSchema } from '../remote-runtime/whaled-lifecycle/whaled-terminal-census'
 import { DelegatedMobileDeviceSyncParamsSchema } from '../remote-runtime/pairing/delegated-mobile-device-contract'
 import { DelegatedPhoneServerOfferParamsSchema } from '../remote-runtime/pairing/delegated-phone-server-offer-contract'
 import { RegisterDeviceKeyParamsSchema } from '../remote-runtime/pairing/device-key-registration-contract'
@@ -93,6 +86,11 @@ import {
   PairingProvisionRelayParamsSchema
 } from '../remote-runtime/relay/mobile-relay-credential-contract'
 import { MobileRelayHostWorktreesParamsSchema } from '../remote-runtime/relay/mobile-relay-hosts-contract'
+import {
+  WhaledDeclareClientParamsSchema,
+  WhaledPeerDesktopsParamsSchema
+} from '../remote-runtime/whaled-lifecycle/whaled-peer-desktops-contract'
+import { WhaledTerminalCensusParamsSchema } from '../remote-runtime/whaled-lifecycle/whaled-terminal-census'
 import {
   AccountsUnsubscribeParams,
   AddClaudeFromConfigDirParams,
@@ -681,14 +679,14 @@ import {
   ManagedServerStatus,
   ManagedServerUpdate
 } from './host-management/managed-server-params'
+import { RecipeVmWakeParams } from './host-management/recipe-vm-wake-params'
+import { ClientCapabilitiesUpdate } from './host-management/runtime-client-capabilities-params'
+import { StatusGetParams } from './host-management/status-params'
 import {
   WhaledMigrationCatalogParams,
   WhaledMigrationCatalogReferenceParams,
   WhaledMigrationCommitCatalogParams
 } from './host-management/whaled-migration-params'
-import { RecipeVmWakeParams } from './host-management/recipe-vm-wake-params'
-import { ClientCapabilitiesUpdate } from './host-management/runtime-client-capabilities-params'
-import { StatusGetParams } from './host-management/status-params'
 import { JiraFavouriteFilterParams } from './jira/jira-favourite-filter-params'
 import {
   AssignableUsers,
@@ -784,14 +782,6 @@ import {
   NotificationUnsubscribeParams,
   NotificationsSubscribeParams
 } from './notifications/notifications-params'
-import {
-  WhaleAccountSelectOrgParams,
-  WhaleAccountSignInCompleteParams,
-  WhaleAccountSignInFlowParams,
-  WhaleAccountSignInStartParams,
-  WhaleAccountSignInWaitParams,
-  WhaleAccountUnsubscribeParams
-} from './whale-account-params'
 import { ApprovalAnswerParams } from './orchestration/orchestration-approval-answer-params'
 import {
   FederationDispatchParams,
@@ -1202,6 +1192,14 @@ import {
   WebhooksList
 } from './webhooks-params'
 import {
+  WhaleAccountSelectOrgParams,
+  WhaleAccountSignInCompleteParams,
+  WhaleAccountSignInFlowParams,
+  WhaleAccountSignInStartParams,
+  WhaleAccountSignInWaitParams,
+  WhaleAccountUnsubscribeParams
+} from './whale-account-params'
+import {
   WindowClaimParams,
   WindowDestinationsParams,
   WindowFocusParams,
@@ -1288,6 +1286,8 @@ import {
   SkillUploadChunkRequestSchema,
   SkillUploadCommitRequestSchema
 } from '../skills/sharing/skill-upload-session-contract'
+import { WhaledMigrationBlobChunkRequestSchema } from '../whaled-migration/whaled-migration-blob-transfer'
+import { WhaledMigrationSnapshotChunkRequestSchema } from '../whaled-migration/whaled-migration-scrollback'
 import { NetworkPortForwardAttachParams } from '../workspace/ports/port-forward-loopback-host'
 
 // Why: the host parses params with these schemas, so a client that matches this map
@@ -2253,23 +2253,6 @@ export const RPC_PARAMS_BY_METHOD = {
   'notifications.testPush': null,
   'notifications.unregisterPush': null,
   'notifications.unsubscribe': NotificationUnsubscribeParams,
-  'whaleAccount.selectOrg': WhaleAccountSelectOrgParams,
-  'whaleAccount.signIn.cancel': WhaleAccountSignInFlowParams,
-  'whaleAccount.signIn.complete': WhaleAccountSignInCompleteParams,
-  'whaleAccount.signIn.start': WhaleAccountSignInStartParams,
-  'whaleAccount.signIn.wait': WhaleAccountSignInWaitParams,
-  'whaleAccount.signOut': null,
-  'whaleAccount.status': null,
-  'whaleAccount.subscribe': null,
-  'whaleAccount.unsubscribe': WhaleAccountUnsubscribeParams,
-  'whaled.migration.abortCatalog': WhaledMigrationCatalogParams,
-  'whaled.migration.abortCatalogByReference': WhaledMigrationCatalogReferenceParams,
-  'whaled.migration.catalogState': WhaledMigrationCatalogParams,
-  'whaled.migration.commitCatalog': WhaledMigrationCommitCatalogParams,
-  'whaled.migration.stageBlobChunk': WhaledMigrationBlobChunkRequestSchema,
-  'whaled.migration.stageCatalog': WhaledMigrationCatalogParams,
-  'whaled.migration.stageSnapshotChunk': WhaledMigrationSnapshotChunkRequestSchema,
-  'whaled.terminalCensus': WhaledTerminalCensusParamsSchema,
   'orchestration.approvalAnswer': ApprovalAnswerParams,
   'orchestration.ask': AskParams,
   'orchestration.brief': BriefParams,
@@ -2602,6 +2585,23 @@ export const RPC_PARAMS_BY_METHOD = {
   'webhooks.rotate': WebhookRotate,
   'webhooks.sample': WebhookSample,
   'webhooks.secret': WebhookSecret,
+  'whaleAccount.selectOrg': WhaleAccountSelectOrgParams,
+  'whaleAccount.signIn.cancel': WhaleAccountSignInFlowParams,
+  'whaleAccount.signIn.complete': WhaleAccountSignInCompleteParams,
+  'whaleAccount.signIn.start': WhaleAccountSignInStartParams,
+  'whaleAccount.signIn.wait': WhaleAccountSignInWaitParams,
+  'whaleAccount.signOut': null,
+  'whaleAccount.status': null,
+  'whaleAccount.subscribe': null,
+  'whaleAccount.unsubscribe': WhaleAccountUnsubscribeParams,
+  'whaled.migration.abortCatalog': WhaledMigrationCatalogParams,
+  'whaled.migration.abortCatalogByReference': WhaledMigrationCatalogReferenceParams,
+  'whaled.migration.catalogState': WhaledMigrationCatalogParams,
+  'whaled.migration.commitCatalog': WhaledMigrationCommitCatalogParams,
+  'whaled.migration.stageBlobChunk': WhaledMigrationBlobChunkRequestSchema,
+  'whaled.migration.stageCatalog': WhaledMigrationCatalogParams,
+  'whaled.migration.stageSnapshotChunk': WhaledMigrationSnapshotChunkRequestSchema,
+  'whaled.terminalCensus': WhaledTerminalCensusParamsSchema,
   'window.claim': WindowClaimParams,
   'window.destinations': WindowDestinationsParams,
   'window.focus': WindowFocusParams,
@@ -2613,7 +2613,6 @@ export const RPC_PARAMS_BY_METHOD = {
   'workspaceCleanup.deleteOldWhaleChats': WorkspaceCleanupDeleteOldWhaleChatsParams,
   'workspaceCleanup.getCachedScan': null,
   'workspaceCleanup.oldWhaleChats': null,
-  'workspaceCleanup.whaleChatHistoryDiskUsage': null,
   'workspaceCleanup.preview': WorkspaceCleanupPreviewParams,
   'workspaceCleanup.releaseCodexHistoryDiskUsage':
     WorkspaceCleanupReleaseCodexHistoryDiskUsageParams,
@@ -2622,6 +2621,7 @@ export const RPC_PARAMS_BY_METHOD = {
   'workspaceCleanup.runNow': WorkspaceCleanupRunNowParams,
   'workspaceCleanup.scan': WorkspaceCleanupScanParams,
   'workspaceCleanup.scanStream': WorkspaceCleanupScanParams,
+  'workspaceCleanup.whaleChatHistoryDiskUsage': null,
   'workspacePorts.kill': WorkspacePortKillParams,
   'workspacePorts.killHost': WorkspacePortKillHostParams,
   'workspacePorts.probePage': WorkspacePortProbePageParams,
