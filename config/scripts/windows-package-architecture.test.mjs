@@ -2,7 +2,6 @@ import { createRequire } from 'node:module'
 import { describe, expect, it } from 'vitest'
 
 const require = createRequire(import.meta.url)
-const { parseDn } = require('builder-util-runtime')
 const {
   applyWindowsInstallerArchiveFilter,
   getWindowsInstallerArtifactName,
@@ -69,33 +68,15 @@ describe('Windows package architecture', () => {
     expect(customEnv.ELECTRON_BUILDER_7Z_FILTER).toBe('BCJ')
   })
 
-  it('configures dual bridge publisherName for release builds and omits it on unsigned dev channels', () => {
-    const releaseConfig = loadBuilderConfigWithEnv({})
-    expect(releaseConfig.win.signtoolOptions.publisherName).toEqual([
-      'SignPath Foundation',
-      'Lovecast Inc. d/b/a Stably AI'
-    ])
-    expect(releaseConfig.win.verifyUpdateCodeSignature).toBeUndefined()
-
-    // Prove electron-updater's CN-only comparison matches both SignPath and the Azure certificate subject.
-    const signPathSubject = parseDn(
-      'CN=SignPath Foundation, O=SignPath Foundation, L=Lewes, S=Delaware, C=US'
-    )
-    const azureSubject = parseDn(
-      'CN=Lovecast Inc. d/b/a Stably AI, O=Lovecast Inc. d/b/a Stably AI, L=San Francisco, S=California, C=US'
-    )
-    const publishers = releaseConfig.win.signtoolOptions.publisherName
-    expect(publishers.every((name) => parseDn(name).size === 0)).toBe(true)
-    expect(publishers.includes(signPathSubject.get('CN'))).toBe(true)
-    expect(publishers.includes(azureSubject.get('CN'))).toBe(true)
-
-    for (const devEnv of [
+  it('builds every channel unsigned and disables updater Authenticode checks', () => {
+    for (const env of [
+      {},
       { WHALE_WIN_HOURLY: '1', WHALE_HOURLY_BUILD_VERSION: '1.4.306-hourly.202612110100' },
       { WHALE_WIN_ADHOC: '1', WHALE_ADHOC_BUILD_VERSION: '1.4.306-adhoc.20261211010000' }
     ]) {
-      const devConfig = loadBuilderConfigWithEnv(devEnv)
-      expect(devConfig.win.signtoolOptions.publisherName).toBeUndefined()
-      expect(devConfig.win.verifyUpdateCodeSignature).toBe(false)
+      const config = loadBuilderConfigWithEnv(env)
+      expect(config.win.verifyUpdateCodeSignature).toBe(false)
+      expect(config.win.signtoolOptions).toBeUndefined()
     }
   })
 })

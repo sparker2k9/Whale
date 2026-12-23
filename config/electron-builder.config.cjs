@@ -124,9 +124,6 @@ const {
   verifyAppImageNodeRuntimeServesPty
 } = require('./scripts/desktop-distribution/linux/appimage-node-runtime.cjs')
 const {
-  signWindowsUninstallerViaSignPath
-} = require('./scripts/desktop-distribution/windows/windows-uninstaller-signing.cjs')
-const {
   buildElectronBuilderExtraMetadata,
   isWindowsElectronBuilderTarget
 } = require('./scripts/desktop-distribution/windows/windows-pe-short-version.cjs')
@@ -147,9 +144,6 @@ const {
   thinMacFatResourceBinaries
 } = require('./scripts/desktop-distribution/macos/thin-macos-fat-binaries.cjs')
 const { generateNodeCompileCache } = require('./scripts/generate-node-compile-cache.cjs')
-
-// Accept both the current SignPath certificate and Azure Artifact Signing so every release is a valid bridge.
-const WINDOWS_RELEASE_PUBLISHER_NAMES = ['SignPath Foundation', 'Lovecast Inc. d/b/a Stably AI']
 
 // Dev channels need release bundle ID/signature/notarization so Squirrel.Mac accepts updates and macOS retains app identity.
 const isMacHourly = process.env.WHALE_MAC_HOURLY === '1'
@@ -524,7 +518,11 @@ module.exports = {
     ensureProviderExec = ensureBundledProviderExec
   ) => {
     // The template is the server every SSH host gets, so a dark test template must never ship.
-    assertNotDarkBuild([join(__dirname, '..', 'out', 'main'), mobileWebBundleDir, whaledTemplateDir])
+    assertNotDarkBuild([
+      join(__dirname, '..', 'out', 'main'),
+      mobileWebBundleDir,
+      whaledTemplateDir
+    ])
     assertPackagedNativeVariantsInstalled(context.electronPlatformName, context.arch)
     assertBundledRipgrepInstalled()
     assertProcessHostOutputBuilt()
@@ -824,7 +822,11 @@ module.exports = {
       if (existsSync(whaleSidecarBin)) {
         await signMacStandaloneHelper(whaleSidecarBin, 'whale sidecar', context.packager)
       }
-      await signMacStandaloneHelper(packagedTerminalHostBin, 'whale terminal host', context.packager)
+      await signMacStandaloneHelper(
+        packagedTerminalHostBin,
+        'whale terminal host',
+        context.packager
+      )
       // Strip unreachable foreign CPU slices from host-macOS fat binaries before signing.
       thinMacFatResourceBinaries(resourcesDir, macSliceArch(context.arch, 'macOS binary thinning'))
       await signMacComputerUseHelper(join(resourcesDir, 'Whale Computer Use.app'), context.packager)
@@ -890,14 +892,8 @@ module.exports = {
   },
   win: {
     executableName: 'Whale',
-    // SignPath signs Windows installers after packaging, so set release publisherName explicitly.
-    // Unsigned dev channels omit it or updater signature checks reject dev updates and return to stable.
-    // Sign hook signs nothing: it relays transient NSIS uninstaller files to CI SignPath; unset relay env leaves local/dev builds inert.
-    signtoolOptions: {
-      sign: signWindowsUninstallerViaSignPath,
-      ...(isWinDevChannel ? {} : { publisherName: WINDOWS_RELEASE_PUBLISHER_NAMES })
-    },
-    ...(isWinDevChannel ? { verifyUpdateCodeSignature: false } : {}),
+    // Fork builds are unsigned; no publisherName and no Authenticode check so unsigned updates install.
+    verifyUpdateCodeSignature: false,
     extraResources: [
       ...commonExtraResources,
       ...createPlatformRustHelperResources('win32'),
