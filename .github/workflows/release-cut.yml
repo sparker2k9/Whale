@@ -811,8 +811,8 @@ jobs:
           cd release
           git config core.hooksPath /dev/null
           git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
-          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$CUT_FETCH_TOKEN" | base64 -w0)"
-          git fetch -q --no-tags --depth=1 origin "$SOURCE_SHA"
+          GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0='http.https://github.com/.extraheader' GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$CUT_FETCH_TOKEN" | base64 -w0)" \
+            git fetch -q --no-tags --depth=1 origin "$SOURCE_SHA"
 
       - name: Download release tag bundle
         if: needs.resolve.outputs.recovered_tag == ''
@@ -827,6 +827,7 @@ jobs:
           NEW_TAG: ${{ needs.prepare.outputs.new_tag }}
           VERSION: ${{ needs.resolve.outputs.version }}
           SLOT_SUFFIX: ${{ github.event_name == 'schedule' && format(' [rc-slot:{0}]', needs.resolve.outputs.slot) || '' }}
+          RELEASE_READ_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           fail() { echo "::error::Refusing $TAG: $1" >&2; exit 1; }
@@ -843,7 +844,7 @@ jobs:
           else
             [[ -z "$NEW_TAG" ]] || fail "prepare built a new tag for a recovered release"
             VERSION="${TAG#v}"
-            git -c transfer.fsckObjects=true fetch -q --no-tags --depth=1 origin "+refs/tags/$TAG:refs/tags/$TAG"
+            GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0='http.https://github.com/.extraheader' GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$RELEASE_READ_TOKEN" | base64 -w0)" git -c transfer.fsckObjects=true fetch -q --no-tags --depth=1 origin "+refs/tags/$TAG:refs/tags/$TAG"
           fi
           commit="$(git rev-parse "refs/tags/$TAG^{commit}")"
           [[ "$commit" == "$RELEASE_SHA" ]] || fail "tag commit $commit is not prepare's $RELEASE_SHA"
@@ -906,12 +907,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          main_sha="$(git ls-remote origin refs/heads/main | cut -f1)"
+          auth="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
+          main_sha="$(GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="http.$GITHUB_SERVER_URL/.extraheader" GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth" git ls-remote origin refs/heads/main | cut -f1)"
           if [[ "$main_sha" != "$SOURCE_SHA" ]]; then
             echo "Source is not main's tip; publishing only $TAG."
             exit 0
           fi
-          auth="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
           echo "::add-mask::$auth"
           push_log="$RUNNER_TEMP/release-push-main.log"
           if GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="http.$GITHUB_SERVER_URL/.extraheader" GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth" \
@@ -943,9 +944,11 @@ jobs:
       - name: Confirm the remote tag resolves to the release commit
         id: remote-tag
         if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          git fetch -q --no-tags --depth=1 origin "+refs/tags/$TAG:refs/remotes/origin-tags/$TAG"
+          GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="http.$GITHUB_SERVER_URL/.extraheader" GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)" git fetch -q --no-tags --depth=1 origin "+refs/tags/$TAG:refs/remotes/origin-tags/$TAG"
           remote_sha="$(git rev-parse "refs/remotes/origin-tags/$TAG^{commit}")"
           if [[ ! "$RELEASE_SHA" =~ ^[0-9a-f]{40}$ || "$remote_sha" != "$RELEASE_SHA" ]]; then
             echo "::error::Remote tag $TAG resolves to $remote_sha, not the verified release commit $RELEASE_SHA."
