@@ -1060,8 +1060,17 @@ jobs:
           npm install -g node-gyp@11.5.0
           echo "npm_config_node_gyp=$(npm root -g)/node-gyp/bin/node-gyp.js" >> "$GITHUB_ENV"
 
+      # macOS jobs are cancelled at 15 minutes on this repo's runners; the cold raw
+      # install below cannot fit. The cached composite install (warm store) can.
+      - name: Install dependencies (cached, macOS)
+        if: runner.os == 'macOS'
+        uses: ./.github/actions/install-node-dependencies
+        with:
+          native-runtime: electron
+
       # Retry node-gyp header fetch ECONNRESET so transient install failures cannot fail the whole release.
       - name: Install dependencies
+        if: runner.os == 'Linux'
         uses: nick-fields/retry@v4
         with:
           timeout_minutes: 10
