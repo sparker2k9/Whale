@@ -746,8 +746,11 @@ jobs:
         run: |
           set -euo pipefail
           # ls-tree, not cat-file -e: this blobless checkout has every tree but no blobs,
-          # and a promisor fetch here has no credentials on private repos.
-          if git ls-tree -r --name-only "refs/tags/${TAG}^{commit}" | grep -Fxq 'config/scripts/whaled-distribution/template/packaged-whaled-template.cjs' || git ls-tree -r --name-only "refs/tags/${TAG}^{commit}" | grep -Fxq 'config/scripts/packaged-whaled-template.cjs'; then
+          # and a promisor fetch here has no credentials on private repos. Capture the
+          # listing instead of piping into grep -q: under pipefail an early grep exit
+          # SIGPIPEs ls-tree and turns a match into a failed pipeline.
+          shipped="$(git ls-tree -r --name-only "refs/tags/${TAG}^{commit}" -- config/scripts/whaled-distribution/template/packaged-whaled-template.cjs config/scripts/packaged-whaled-template.cjs)"
+          if [[ -n "$shipped" ]]; then
             echo "ships=true" >>"$GITHUB_OUTPUT"
           else
             echo "ships=false" >>"$GITHUB_OUTPUT"
