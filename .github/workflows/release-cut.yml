@@ -870,9 +870,10 @@ jobs:
             fail "package.json differs from the source beyond its version"
 
       # Mint before moving main, so a key or App problem fails the cut before anything is pushed.
+      # Forks without the Release App fall back to GITHUB_TOKEN for the tag push below.
       - name: Mint release App token
         id: app-token
-        if: needs.resolve.outputs.recovered_tag == ''
+        if: needs.resolve.outputs.recovered_tag == '' && vars.RELEASE_APP_CLIENT_ID != ''
         uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
         with:
           client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
@@ -882,7 +883,7 @@ jobs:
 
       # Read-only proof of the token: repo scope, plus a write-access handshake that sends no refs or objects.
       - name: Check release App token access (dry run)
-        if: (github.event_name == 'workflow_dispatch' && inputs.dry_run)
+        if: (github.event_name == 'workflow_dispatch' && inputs.dry_run) && steps.app-token.outputs.token != ''
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
@@ -927,7 +928,8 @@ jobs:
       - name: Push release tag with the release App
         if: needs.resolve.outputs.recovered_tag == '' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run)
         env:
-          APP_TOKEN: ${{ steps.app-token.outputs.token }}
+          # Release commit touches only package.json, so GITHUB_TOKEN may push it when no App is provisioned.
+          APP_TOKEN: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           auth="$(printf 'x-access-token:%s' "$APP_TOKEN" | base64 -w0)"
