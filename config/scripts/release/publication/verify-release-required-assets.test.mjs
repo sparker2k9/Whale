@@ -304,4 +304,61 @@ describe('verify-release-required-assets', () => {
       rmSync(outDir, { recursive: true, force: true })
     }
   })
+
+  it('accepts a release without macOS assets only when macOS was skipped', async () => {
+    const tag = 'v1.4.309'
+    const triple = makeArm64Triple('1.4.309')
+    const requiredNames = getRequiredReleaseAssetNames(tag, { includeMac: false })
+    expect(requiredNames).not.toContain('latest-mac.yml')
+    expect(requiredNames).not.toContain('whale-macos-arm64.dmg')
+
+    const assets = []
+    const bodies = new Map()
+    let nextId = 1
+    for (const name of requiredNames) {
+      const id = nextId++
+      let body = Buffer.from(`dummy-${name}`)
+      if (name === WINDOWS_ARM64_INSTALLER_ASSET) {
+        body = triple.exeBytes
+      } else if (name === WINDOWS_ARM64_BLOCKMAP_ASSET) {
+        body = triple.blockmapBytes
+      } else if (
+        name === WINDOWS_ARM64_MANIFEST_ASSET ||
+        name === WINDOWS_ARM64_BRIDGE_MANIFEST_ASSET
+      ) {
+        body = triple.manifestBytes
+      } else if (name.endsWith('.yml')) {
+        body = Buffer.from('version: 1.4.309\n')
+      }
+      bodies.set(id, body)
+      assets.push({ id, name, size: body.length, state: 'uploaded' })
+    }
+    const fetchImpl = async (url) => {
+      if (url.includes('/releases?')) {
+        return makeMockResponse([{ tag_name: tag, draft: true, prerelease: false, assets }], {
+          isJson: true
+        })
+      }
+      const match = /\/releases\/assets\/(\d+)$/.exec(url)
+      if (match && bodies.has(Number(match[1]))) {
+        return makeMockResponse(bodies.get(Number(match[1])))
+      }
+      return makeMockResponse('not found', { status: 404 })
+    }
+
+    await expect(
+      verifyRequiredReleaseAssets({ repo: 'sparker2k9/Whale', tag, token: 'test-token', fetchImpl })
+    ).rejects.toThrow(/Missing:.*latest-mac\.yml/)
+
+    const result = await verifyRequiredReleaseAssets({
+      repo: 'sparker2k9/Whale',
+      tag,
+      token: 'test-token',
+      skipMacos: true,
+      fetchImpl
+    })
+    expect(result.checked).not.toContain('latest-mac.yml')
+    expect(result.checked.some((name) => name.includes('mac'))).toBe(false)
+    expect(result.windowsArm64.carriedForward).toBe(false)
+  })
 })

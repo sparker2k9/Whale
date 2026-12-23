@@ -15,12 +15,12 @@ import {
 
 const API_VERSION = '2022-11-28'
 
-export function getRequiredReleaseAssetNames(tag) {
+export function getRequiredReleaseAssetNames(tag, { includeMac = true } = {}) {
   const version = tag.replace(/^v/i, '')
   return [
     'latest-linux.yml',
     'latest-linux-arm64.yml',
-    'latest-mac.yml',
+    ...(includeMac ? ['latest-mac.yml'] : []),
     WINDOWS_X64_MANIFEST_ASSET,
     WINDOWS_X64_BRIDGE_MANIFEST_ASSET,
     WINDOWS_ARM64_MANIFEST_ASSET,
@@ -35,14 +35,18 @@ export function getRequiredReleaseAssetNames(tag) {
     'whale-windows-setup.exe.blockmap',
     'whale-windows-setup-arm64.exe',
     'whale-windows-setup-arm64.exe.blockmap',
-    `Whale-${version}-mac.zip`,
-    `Whale-${version}-mac.zip.blockmap`,
-    `Whale-${version}-arm64-mac.zip`,
-    `Whale-${version}-arm64-mac.zip.blockmap`,
-    'whale-macos-x64.dmg',
-    'whale-macos-x64.dmg.blockmap',
-    'whale-macos-arm64.dmg',
-    'whale-macos-arm64.dmg.blockmap'
+    ...(includeMac
+      ? [
+          `Whale-${version}-mac.zip`,
+          `Whale-${version}-mac.zip.blockmap`,
+          `Whale-${version}-arm64-mac.zip`,
+          `Whale-${version}-arm64-mac.zip.blockmap`,
+          'whale-macos-x64.dmg',
+          'whale-macos-x64.dmg.blockmap',
+          'whale-macos-arm64.dmg',
+          'whale-macos-arm64.dmg.blockmap'
+        ]
+      : [])
   ]
 }
 
@@ -138,12 +142,13 @@ export async function verifyRequiredReleaseAssets({
   tag,
   token,
   requireFreshWindowsArm64 = false,
+  skipMacos = false,
   fetchImpl = fetch
 }) {
   const release = await fetchRelease(repo, tag, token, fetchImpl)
   const assetsByName = new Map(release.assets.map((asset) => [asset.name, asset]))
 
-  const requiredNames = new Set(getRequiredReleaseAssetNames(tag))
+  const requiredNames = new Set(getRequiredReleaseAssetNames(tag, { includeMac: !skipMacos }))
   const manifestNames = [
     'latest-linux.yml',
     'latest-linux-arm64.yml',
@@ -262,10 +267,11 @@ export async function verifyRequiredReleaseAssets({
 async function main() {
   const args = process.argv.slice(2)
   const requireFreshFlag = args.includes('--require-fresh-windows-arm64')
+  const skipMacosFlag = args.includes('--skip-macos')
   const tag = args.find((arg) => !arg.startsWith('--'))
   if (!tag) {
     throw new Error(
-      'Usage: node config/scripts/release/publication/verify-release-required-assets.mjs <tag> [--require-fresh-windows-arm64]'
+      'Usage: node config/scripts/release/publication/verify-release-required-assets.mjs <tag> [--require-fresh-windows-arm64] [--skip-macos]'
     )
   }
   const token = process.env.GH_TOKEN || process.env.GITHUB_TOKEN
@@ -275,11 +281,13 @@ async function main() {
   const repo = process.env.GITHUB_REPOSITORY || 'sparker2k9/Whale'
   const requireFreshWindowsArm64 =
     requireFreshFlag || process.env.REQUIRE_FRESH_WINDOWS_ARM64 === 'true'
+  const skipMacos = skipMacosFlag || process.env.SKIP_MACOS === 'true'
   const result = await verifyRequiredReleaseAssets({
     repo,
     tag,
     token,
-    requireFreshWindowsArm64
+    requireFreshWindowsArm64,
+    skipMacos
   })
   const arm64Note = result.windowsArm64.carriedForward
     ? `Windows ARM64 ${result.windowsArm64.version} carried forward`

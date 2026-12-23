@@ -40,6 +40,11 @@ on:
         required: false
         type: boolean
         default: false
+      skip_macos:
+        description: Skip the macOS build, signing and verification for this cut. The release publishes without macOS assets, so macOS clients get no update from it.
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -1867,12 +1872,14 @@ jobs:
       - create-release
       - build
       - build-mac
+    # Why explicit: with skip_macos the macOS build is skipped on purpose; every other need still has to succeed.
     if: >-
       !cancelled() &&
       needs.cut.result == 'success' &&
       needs.create-release.result == 'success' &&
       needs.build.result == 'success' &&
-      needs.build-mac.result == 'success'
+      (needs.build-mac.result == 'success' ||
+        (inputs.skip_macos == true && needs.build-mac.result == 'skipped'))
     runs-on: windows-2022
     # Fit 1h inner+4h installer SignPath waits and repack under hosted runner’s 6h cap.
     timeout-minutes: 360
@@ -2555,8 +2562,14 @@ jobs:
         id: mac-signing-gate
         if: steps.rerun-gate.outputs.run_signing == 'true' && steps.preflight-signing.outcome == 'success'
         shell: bash
-        run: node config/scripts/release/operations/run-release-mac-build-workflow.mjs wait
+        run: |
+          if [ "$SKIP_MACOS" = "true" ]; then
+            echo "macOS is skipped for this cut; no macOS build to gate Windows signing."
+            exit 0
+          fi
+          node config/scripts/release/operations/run-release-mac-build-workflow.mjs wait
         env:
+          SKIP_MACOS: ${{ inputs.skip_macos }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_MAC_BUILD_REF: ${{ github.ref_name }}
           RELEASE_MAC_BUILD_RELEASE_RUN_ID: ${{ github.run_id }}
@@ -3461,7 +3474,8 @@ jobs:
       needs.cut.result == 'success' &&
       needs.cut.outputs.should_release == 'true' &&
       needs.create-release.result == 'success' &&
-      needs.release-javascript.result == 'success'
+      needs.release-javascript.result == 'success' &&
+      inputs.skip_macos != true
     # Keep release-mac-build isolated from SignPath's Windows signing workflow.
     runs-on: ubuntu-latest
     permissions:
@@ -3570,8 +3584,10 @@ jobs:
         (needs.whaled-template.result == 'skipped' && needs.cut.outputs.ships_whaled_template == 'false')) &&
       needs.build.result == 'success' &&
       needs.sign-and-publish-windows.result == 'success' &&
-      needs.build-mac.result == 'success' &&
-      needs.verify-mac-build.result == 'success' &&
+      (needs.build-mac.result == 'success' ||
+        (inputs.skip_macos == true && needs.build-mac.result == 'skipped')) &&
+      (needs.verify-mac-build.result == 'success' ||
+        (inputs.skip_macos == true && needs.verify-mac-build.result == 'skipped')) &&
       needs.skill-sharing-linux-floor-release-gate.result == 'success' &&
       needs.skill-sharing-release-gate.result == 'success' &&
       needs.terminal-rendering-golden.result == 'success'
@@ -3615,6 +3631,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ needs.cut.outputs.tag }}
           REQUIRE_FRESH_WINDOWS_ARM64: ${{ needs.cut.outputs.release_windows_arm64 }}
+          SKIP_MACOS: ${{ inputs.skip_macos }}
         run: node config/scripts/release/publication/verify-release-required-assets.mjs "$TAG"
 
       - name: Verify release tag still matches the drafted source
@@ -3824,7 +3841,7 @@ jobs:
       - cut
       - publish-release
     # Why explicit: a skipped whaled-template (tags that predate it) would skip every job after it.
-    if: ${{ !cancelled() && needs.publish-release.result == 'success' && needs.cut.outputs.tag != '' && startsWith(needs.cut.outputs.tag, 'v') }}
+    if: ${{ !cancelled() && needs.publish-release.result == 'success' && needs.cut.outputs.tag != '' && startsWith(needs.cut.outputs.tag, 'v') && inputs.skip_macos != true }}
     uses: ./.github/workflows/homebrew-bump.yml
     with:
       tag: ${{ needs.cut.outputs.tag }}
