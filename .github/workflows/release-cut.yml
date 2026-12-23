@@ -740,7 +740,9 @@ jobs:
           TAG: ${{ steps.tag.outputs.tag || needs.resolve.outputs.recovered_tag }}
         run: |
           set -euo pipefail
-          if git cat-file -e "refs/tags/${TAG}^{commit}:config/scripts/whaled-distribution/template/packaged-whaled-template.cjs" 2>/dev/null || git cat-file -e "refs/tags/${TAG}^{commit}:config/scripts/packaged-whaled-template.cjs" 2>/dev/null; then
+          # ls-tree, not cat-file -e: this blobless checkout has every tree but no blobs,
+          # and a promisor fetch here has no credentials on private repos.
+          if git ls-tree -r --name-only "refs/tags/${TAG}^{commit}" | grep -Fxq 'config/scripts/whaled-distribution/template/packaged-whaled-template.cjs' || git ls-tree -r --name-only "refs/tags/${TAG}^{commit}" | grep -Fxq 'config/scripts/packaged-whaled-template.cjs'; then
             echo "ships=true" >>"$GITHUB_OUTPUT"
           else
             echo "ships=false" >>"$GITHUB_OUTPUT"
