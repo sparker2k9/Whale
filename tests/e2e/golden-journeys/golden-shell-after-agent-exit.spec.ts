@@ -15,6 +15,7 @@ import { waitForRestoredTerminalInputReady } from '../terminal/readiness/restore
 import { focusActiveTerminalInput, waitForActivePanePtyId } from '../terminal/input/terminal'
 import { waitForTerminalOutput } from '../terminal/layout/terminal-pane-operations'
 import { createTerminalTabFromMenu } from '../terminal/layout/terminal-tab-menu'
+import { dismissSetupScriptPrompts } from '../workspaces/sidebar/sidebar-setup-prompt'
 
 test.use({ launchEnv: getGoldenStubAgentLaunchEnv() })
 
@@ -34,6 +35,9 @@ test('opens a clean live shell after an agent exits', async ({ whalePage }) => {
   await configureGoldenStubAgent(whalePage)
   await launchGoldenStubAgentFromNewTab(whalePage)
 
+  // The detected-setup card can appear mid-test and steal keyboard focus on slow CI runners.
+  await dismissSetupScriptPrompts(whalePage)
+  await focusActiveTerminalInput(whalePage)
   await whalePage.keyboard.type('exit')
   await whalePage.keyboard.press('Enter')
   await waitForTerminalOutput(whalePage, GOLDEN_STUB_EXIT_MARKER, 15_000)
