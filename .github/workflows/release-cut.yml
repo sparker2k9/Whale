@@ -797,6 +797,10 @@ jobs:
     steps:
       - name: Fetch release source as data only
         working-directory: .
+        env:
+          # Private repo: anonymous fetch cannot read the source. This job
+          # runs no release-source code, so a local extraheader is safe here.
+          CUT_FETCH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           if [[ ! "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ || "$PREPARED_SOURCE_SHA" != "$SOURCE_SHA" ]]; then
@@ -807,6 +811,7 @@ jobs:
           cd release
           git config core.hooksPath /dev/null
           git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$CUT_FETCH_TOKEN" | base64 -w0)"
           git fetch -q --no-tags --depth=1 origin "$SOURCE_SHA"
 
       - name: Download release tag bundle
